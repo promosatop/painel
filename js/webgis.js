@@ -14,6 +14,7 @@ var GRUPOS=[
   {id:'dis',n:'Distritos',k:'geo',on:true,src:'FJP/IDE-OP (2023)'},
   {id:'zon',n:'Zoneamento urbano de 2011 (vigente)',k:'zon',on:true,src:'LC nº 93/2011, Prefeitura de Ouro Preto (IDE-OP)'},
   {id:'bac',n:'Sub-bacias hidrográficas',k:'gj',url:'dados/mapa_subbacias.json',src:'Ottobacias da ANA (BHO 2017), via IDE-Sisema; agrupamento PromoSAT'},
+  {id:'bai',n:'Bairros oficiais (PMOP 2021)',k:'pmop',src:'Prefeitura de Ouro Preto, SMDUH (2021), ao vivo do webGIS municipal'},
   {id:'set',n:'Setores censitários (Censo 2022)',k:'gj',url:'dados/mapa_setores_censitarios.json',src:'IBGE, Censo 2022, via IDE-Sisema'},
   {id:'mask',n:'Esmaecer fora do município',k:'geo',on:true}]},
  {t:'Mineração e licenças',c:[
@@ -141,6 +142,19 @@ function gjLayer(L){var g=window.L.featureGroup();
   LIVE[L.id]=(d.features||[]).length;legend();}
  if(GJ[L.id])draw(GJ[L.id]);else fetch(L.url).then(function(r){return r.json();}).then(function(d){GJ[L.id]=d;draw(d);});
  return g;}
+/* Bairros oficiais: imagem única do GeoServer da Prefeitura (sem CORS para dados vetoriais), com estilo e rótulos via SLD. */
+var PMOP='https://webgis.ouropreto.mg.gov.br/geoserver/wms';
+var BAI_SLD='<StyledLayerDescriptor version="1.0.0" xmlns="http://www.opengis.net/sld" xmlns:ogc="http://www.opengis.net/ogc"><NamedLayer><Name>pmop:ide_limt_op_limite_bairros_smduh_2021_pol</Name><UserStyle><FeatureTypeStyle><Rule><PolygonSymbolizer><Stroke><CssParameter name="stroke">#a03bb8</CssParameter><CssParameter name="stroke-width">1.8</CssParameter></Stroke></PolygonSymbolizer><TextSymbolizer><Label><ogc:PropertyName>NOME_BAIRR</ogc:PropertyName></Label><Font><CssParameter name="font-family">SansSerif</CssParameter><CssParameter name="font-size">11</CssParameter><CssParameter name="font-weight">bold</CssParameter></Font><Halo><Radius>2</Radius><Fill><CssParameter name="fill">#ffffff</CssParameter></Fill></Halo><Fill><CssParameter name="fill">#4a1657</CssParameter></Fill><VendorOption name="autoWrap">80</VendorOption><VendorOption name="maxDisplacement">20</VendorOption><VendorOption name="goodnessOfFit">0.3</VendorOption></TextSymbolizer></Rule></FeatureTypeStyle></UserStyle></NamedLayer></StyledLayerDescriptor>';
+function pmopLayer(L){var g=window.L.layerGroup(),ov=null,op=L.op||1;
+ function upd(){if(!g._map)return;var m=g._map,b=m.getBounds(),sz=m.getSize(),r=Math.min(window.devicePixelRatio||1,2);
+  var u=PMOP+'?service=WMS&version=1.1.1&request=GetMap&layers=pmop:ide_limt_op_limite_bairros_smduh_2021_pol&srs=EPSG:4326&format=image/png&transparent=true'
+   +'&bbox='+[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].join(',')+'&width='+Math.round(sz.x*r)+'&height='+Math.round(sz.y*r)+'&SLD_BODY='+encodeURIComponent(BAI_SLD);
+  var nv=window.L.imageOverlay(u,b,{opacity:op,interactive:false,attribution:'Bairros: Prefeitura de Ouro Preto'});
+  nv.once('load',function(){if(ov)g.removeLayer(ov);ov=nv;});nv.once('error',function(){g.removeLayer(nv);LIVE.bai='O webGIS da Prefeitura não respondeu agora.';legend();});g.addLayer(nv);}
+ g.on('add',function(){g._map.on('moveend',upd);upd();});
+ g.on('remove',function(e){e.target._map&&e.target._map.off('moveend',upd);(MAP).off('moveend',upd);});
+ g.setOpacity=function(v){op=v;g.eachLayer(function(l){l.setOpacity(v);});};
+ return g;}
 function setOp(L,v){L.op=+v;var lay=ACTIVE[L.id];if(!lay)return;if(lay.setOpacity)lay.setOpacity(L.op);else if(lay.eachLayer)lay.eachLayer(function(p){if(p.setStyle)p.setStyle({fillOpacity:L.op});});}
 function toggle(L,on){
  var it=item(L);if(it)it.classList.toggle('on',on);
@@ -151,6 +165,7 @@ function toggle(L,on){
   else if(L.k==='ucm'){lay=ucmLayer(L);}
   else if(L.k==='rel'){lay=relLayer(L);}
   else if(L.k==='gj'){lay=gjLayer(L);}
+  else if(L.k==='pmop'){lay=pmopLayer(L);}
   else if(L.k==='alt'){lay=altLayer(L);}
   else if(L.k==='fog'){lay=fogLayer(L);}
   else lay=geoLayer(L);
@@ -171,6 +186,7 @@ function legend(){
  if(ACTIVE.ucm)h+='<b>UCs municipais</b><div><span class="wg-sw" style="background:#43a047;border:1px solid #1b5e20"></span>Proteção integral (6 UCs; 4 não constam do IDE-Sisema)</div>';
  if(ACTIVE.zon){h+='<b>Zoneamento de 2011</b>';ZON.forEach(function(z){h+='<div><span class="wg-sw" style="background:'+(ZCOR[z.zona]||'#999')+'"></span>'+esc(z.zona)+(ZNOME[z.zona]?' – '+ZNOME[z.zona]:'')+'</div>';});}
  GRUPOS.forEach(function(g){g.c.forEach(function(L){if(L.w&&ACTIVE[L.id])h+='<b>'+esc(L.n)+(L.ano?' ('+L.ano+')':'')+'</b><img alt="" loading="lazy" src="'+IDE+'?service=WMS&request=GetLegendGraphic&format=image/png&version=1.1.1&layer='+encodeURIComponent(wmsName(L))+'&legend_options=fontAntiAliasing:true;fontSize:10">'+'<div class="sub" style="font-size:11px">Fonte: '+esc(L.src)+'</div>';});});
+ if(ACTIVE.bai)h+='<b>Bairros oficiais (PMOP 2021)</b><div><span class="wg-sw" style="background:transparent;border:2px solid #a03bb8"></span>Limites dos bairros da sede'+(LIVE.bai?' · '+esc(LIVE.bai):'')+'</div>';
  LEG.innerHTML=h||'<span class="sub">Ligue uma camada para ver a legenda.</span>';
 }
 function featureInfo(e){
