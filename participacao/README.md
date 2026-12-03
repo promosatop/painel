@@ -15,7 +15,7 @@ Esta pasta guarda o formulário de relatos do PromoSAT-OP e o roteiro da triagem
 2. **New → Upload an XLSForm** e envie `relatos_promosat_op_kobo.xlsx`.
 3. Clique em **Deploy**.
 4. Em **Form → Collect data**, escolha **Online-Only (multiple submissions)** e copie o link (algo como `https://ee.kobotoolbox.org/x/AbCdEfGh`).
-5. Em `js/participe.js`, cole o link em `var KOBO_URL='';` e publique. A aba passa a mostrar o botão do formulário.
+5. Em `js/participe.js`, cole o link em `var KOBO_URL=...` e publique. A aba passa a mostrar o botão do formulário.
 
 Dica: em **Settings → Sharing**, deixe o formulário aberto a envios sem login ("Allow submissions to this form without a username and password"), senão o público não consegue enviar.
 
