@@ -93,7 +93,7 @@ var RCOR={'Desmatamento':'#2e7d32','Queimada':'#e65100','Mineração':'#6d4c41',
 function rcor(c){c=c||'';for(var k in RCOR){if(c.indexOf(k)===0)return RCOR[k];}return '#d81b60';}
 function relLayer(L){var g=window.L.layerGroup();REL.forEach(function(r){var la=parseFloat(r.lat),lo=parseFloat(r.lon);if(!isFinite(la)||!isFinite(lo))return;
   var m=window.L.circleMarker([la,lo],{radius:8,color:'#fff',weight:2,fillColor:rcor(r.categoria),fillOpacity:.95});
-  m.bindPopup('<div class="wg-pop"><h5>'+esc(r.categoria||r.tipo)+'</h5><table><tr><td>Protocolo</td><td>'+esc(r.protocolo)+'</td></tr><tr><td>Mês</td><td>'+esc(r.mes)+'</td></tr><tr><td>Distrito</td><td>'+esc(r.distrito)+'</td></tr><tr><td>Situação</td><td>'+esc(r.situacao)+'</td></tr><tr><td>Resumo</td><td>'+esc(r.resumo)+'</td></tr></table><div class="sub" style="font-size:11px;margin-top:4px">Localização aproximada (cerca de 500 m). Veja a aba Participe.</div></div>');m.addTo(g);});return g;}
+  m.bindPopup('<div class="wg-pop"><h5>'+esc(r.categoria||r.tipo)+'</h5><table><tr><td>Protocolo</td><td>'+esc(r.protocolo)+'</td></tr><tr><td>Mês</td><td>'+esc(r.mes)+'</td></tr><tr><td>Distrito</td><td>'+esc(r.distrito)+'</td></tr><tr><td>Situação</td><td>'+esc(r.situacao)+'</td></tr><tr><td>Resumo</td><td>'+esc(r.resumo)+'</td></tr></table><div class="sub" style="font-size:11px;margin-top:4px">Localização aproximada (cerca de 500 m). Veja a aba Participe!</div></div>');m.addTo(g);});return g;}
 function setOp(L,v){L.op=+v;var lay=ACTIVE[L.id];if(!lay)return;if(lay.setOpacity)lay.setOpacity(L.op);else if(lay.eachLayer)lay.eachLayer(function(p){if(p.setStyle)p.setStyle({fillOpacity:L.op});});}
 function toggle(L,on){
  var it=item(L);if(it)it.classList.toggle('on',on);
