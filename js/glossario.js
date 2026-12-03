@@ -4,6 +4,8 @@
 var G=[
  ['PER (Pressão–Estado–Resposta)',/\bPER\b|Pressão–Estado–Resposta/,'Modelo da OCDE que organiza os indicadores em três grupos: Pressão (o que transforma o território), Estado (como ele está) e Resposta (o que a sociedade e o poder público fazem).'],
  ['ADA',/\bADAs?\b/,'Área Diretamente Afetada: área ocupada pelas estruturas de um empreendimento licenciado, como cavas, pilhas de rejeito, barragens, plantas industriais e estradas.'],
+ ['IDHM',/\bIDHM\b/,'Índice de Desenvolvimento Humano Municipal: combina longevidade, educação e renda numa nota de 0 a 1. De 0,700 a 0,799 é desenvolvimento alto. O valor municipal mais recente é de 2010.'],
+ ['Índice de envelhecimento',/índice de envelhecimento/i,'Número de pessoas com 65 anos ou mais para cada 100 crianças de até 14 anos.'],
  ['ZPAM',/\bZPAM\b/,'Zona de Proteção Ambiental: zona do zoneamento municipal de 2011 (Lei Complementar nº 93/2011) em que a ocupação é restrita para proteger matas, nascentes e encostas.'],
  ['Antropizado',/antropizad[ao]s?/i,'Área transformada pela ação humana, como agropecuária, silvicultura, mineração e cidades. É o contrário de área natural.'],
  ['Vegetação nativa',/vegetação nativa/i,'Florestas, savanas, campos e afloramentos rochosos naturais, inclusive vegetação em regeneração, segundo as classes do MapBiomas.'],
