@@ -26,6 +26,7 @@
     <button role="tab" data-v="vegetacao" aria-selected="false">Vegetação</button>
     <button role="tab" data-v="urbanizacao" aria-selected="false">Urbanização</button>
     <button role="tab" data-v="mineracao" aria-selected="false">Mineração</button>
+    <button role="tab" data-v="mapa" aria-selected="false">Mapa interativo</button>
     <button role="tab" data-v="vizinhos" aria-selected="false">Comparação regional</button>
     <button role="tab" data-v="financas" aria-selected="false">Finanças e emprego</button>
     <button role="tab" data-v="relatorios" aria-selected="false">Relatórios Oficiais</button>
@@ -166,6 +167,10 @@
 </section>
 
 <!-- VIZINHOS -->
+<section class="view" id="v-mapa">
+  <div class="card" style="margin-bottom:12px"><h3>Mapa interativo do território (webGIS)</h3><p class="sub">Ligue e desligue camadas de limites, mineração, conservação, água e risco, troque o mapa de fundo e clique nas feições para ver seus atributos. As camadas do PromoSAT estão em dados/; as demais vêm ao vivo da IDE-Sisema.</p></div>
+  <div class="wg"><aside class="wg-side" id="wgSide"></aside><div class="wg-mapw"><div id="wgMap" role="region" aria-label="Mapa interativo de Ouro Preto"></div><div class="wg-leg" id="wgLeg"></div></div></div>
+</section>
 <section class="view" id="v-vizinhos">
   <h2>Comparação com Mariana e Itabirito</h2>
   <p class="lead">Os três municípios minerários vizinhos usam a mesma base de dados, o que ajuda a separar o que é próprio de Ouro Preto do que é regional.</p>
@@ -252,5 +257,6 @@
 
 <script src="js/painel.js"></script>
 <script src="js/mineracao.js"></script>
+<script src="js/webgis.js"></script>
 </body>
 </html>
