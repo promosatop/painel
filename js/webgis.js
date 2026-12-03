@@ -12,7 +12,7 @@ var GRUPOS=[
  {t:'Limites e base',c:[
   {id:'lim',n:'Limite municipal',k:'geo',on:true,src:'IDE-Sisema'},
   {id:'dis',n:'Distritos',k:'geo',on:true,src:'FJP/IDE-OP (2023)'},
-  {id:'zon',n:'Zoneamento consolidado (2024)',k:'zon',src:'Prefeitura de Ouro Preto, IDE-OP'},
+  {id:'zon',n:'Zoneamento urbano de 2011 (vigente)',k:'zon',src:'Prefeitura de Ouro Preto, IDE-OP'},
   {id:'mask',n:'Esmaecer fora do município',k:'geo',on:true}]},
  {t:'Mineração e licenças',c:[
   {id:'ada',n:'ADAs do licenciamento, por tipologia',k:'geo',on:true,src:'SLA/Semad; PromoSAT'},
@@ -85,7 +85,7 @@ function geoLayer(L){
    m.bindPopup('<div class="wg-pop"><h5>'+esc(b.nome)+'</h5><table><tr><td>Empreendedor</td><td>'+esc(b.emp)+'</td></tr><tr><td>Finalidade</td><td>'+esc(b.fin)+'</td></tr><tr><td>Dano potencial associado</td><td>'+esc(b.pda)+'</td></tr><tr><td>Classe</td><td>'+esc(b.classe)+'</td></tr><tr><td>Método construtivo</td><td>'+esc(b.met)+'</td></tr></table></div>');m.addTo(g3);});return g3;}
 }
 function zonLayer(L){var g=window.L.layerGroup();ZON.forEach(function(z){var c=ZCOR[z.zona]||'#999';z.p.forEach(function(poly){var p=window.L.polygon(poly.map(dec),{color:c,weight:1,fillColor:c,fillOpacity:L.op||.55});
-  p.bindPopup('<div class="wg-pop"><h5>'+esc(z.zona)+(ZNOME[z.zona]?' · '+ZNOME[z.zona]:'')+'</h5><table><tr><td>Área total da zona</td><td>'+z.ha.toLocaleString('pt-BR')+' ha</td></tr><tr><td>Fonte</td><td>Zoneamento consolidado de 2024, Prefeitura de Ouro Preto</td></tr></table></div>');p.addTo(g);});});return g;}
+  p.bindPopup('<div class="wg-pop"><h5>'+esc(z.zona)+(ZNOME[z.zona]?' · '+ZNOME[z.zona]:'')+'</h5><table><tr><td>Área total da zona</td><td>'+z.ha.toLocaleString('pt-BR')+' ha</td></tr><tr><td>Fonte</td><td>Zoneamento de 2011, Prefeitura de Ouro Preto (IDE-OP)</td></tr></table></div>');p.addTo(g);});});return g;}
 function setOp(L,v){L.op=+v;var lay=ACTIVE[L.id];if(!lay)return;if(lay.setOpacity)lay.setOpacity(L.op);else if(lay.eachLayer)lay.eachLayer(function(p){if(p.setStyle)p.setStyle({fillOpacity:L.op});});}
 function toggle(L,on){
  var it=item(L);if(it)it.classList.toggle('on',on);
@@ -103,7 +103,7 @@ function legend(){
  var h='';
  if(ACTIVE.ada){h+='<b>ADAs por tipologia</b>';GEO.grupos.forEach(function(g,i){h+='<div><span class="wg-sw" style="background:'+GCOR[i]+'"></span>'+esc(g)+'</div>';});}
  if(ACTIVE.bar)h+='<b>Barragens</b><div><span class="wg-sw" style="background:#1c1b19;border-radius:50%"></span>Dano potencial alto</div><div><span class="wg-sw" style="background:#fff;border:2px solid #1c1b19;border-radius:50%"></span>Outras</div>';
- if(ACTIVE.zon){h+='<b>Zoneamento (2024)</b>';ZON.forEach(function(z){h+='<div><span class="wg-sw" style="background:'+(ZCOR[z.zona]||'#999')+'"></span>'+esc(z.zona)+(ZNOME[z.zona]?' – '+ZNOME[z.zona]:'')+'</div>';});}
+ if(ACTIVE.zon){h+='<b>Zoneamento de 2011</b>';ZON.forEach(function(z){h+='<div><span class="wg-sw" style="background:'+(ZCOR[z.zona]||'#999')+'"></span>'+esc(z.zona)+(ZNOME[z.zona]?' – '+ZNOME[z.zona]:'')+'</div>';});}
  GRUPOS.forEach(function(g){g.c.forEach(function(L){if(L.w&&ACTIVE[L.id])h+='<b>'+esc(L.n)+(L.ano?' ('+L.ano+')':'')+'</b><img alt="" loading="lazy" src="'+IDE+'?service=WMS&request=GetLegendGraphic&format=image/png&version=1.1.1&layer='+encodeURIComponent(wmsName(L))+'&legend_options=fontAntiAliasing:true;fontSize:10">'+'<div class="sub" style="font-size:11px">Fonte: '+esc(L.src)+'</div>';});});
  LEG.innerHTML=h||'<span class="sub">Ligue uma camada para ver a legenda.</span>';
 }
