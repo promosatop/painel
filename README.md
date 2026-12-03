@@ -2,7 +2,7 @@
 
 Painel de indicadores do relatório **O Estado Socioambiental do Território Ouro-pretano (2026)**, do
 Programa de Monitoramento Socioambiental do Território Ouro-pretano (PromoSAT-OP), do
-Laboratório de Governança Ambiental (LiGA) da Universidade Federal de Ouro Preto.
+Laboratório de Gestão Ambiental (LiGA) da Universidade Federal de Ouro Preto.
 
 **Painel:** https://promosatop.github.io/painel/
 **Relatório completo:** https://liga.ufop.br/promosat
