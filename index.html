@@ -131,8 +131,37 @@
 <!-- MINERACAO -->
 <section class="view" id="v-mineracao">
   <h2>Mineração</h2>
-  <p class="lead">A área minerada cresceu 25% em três anos, de 4.463 ha em 2022 para 5.587 ha em 2025. A comparação com Mariana e Itabirito está na aba Comparação regional, e a receita da CFEM, na aba Finanças e emprego.</p>
-  <div class="card"><h3>Área minerada, 1985–2025</h3><p class="sub">Hectares</p><div class="chart" id="cMin"></div><div class="src"><span>Fonte: MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cMin">Ver dados</button></div><div class="tablewrap" id="t-cMin"></div></div>
+  <p class="lead">A área minerada cresceu 25% em três anos, de 4.463 ha em 2022 para 5.587 ha em 2025. As áreas diretamente afetadas (ADAs) declaradas no licenciamento estadual mostram onde a mineração avança: nove em cada dez hectares das ADAs de mineração estão em Miguel Burnier e Antônio Pereira. Processos minerários da ANM, em alguma fase, cobrem 86% do município.</p>
+  <div id="mErr" class="note" style="display:none;border-left-color:var(--critical)">Não foi possível carregar os dados de mineração.</div>
+  <div class="tiles">
+    <div class="tile"><div class="v">2,9%</div><div class="l">do município em ADAs de mineração declaradas no SLA (3.581 ha, 66 processos, 2020–2026)</div><div class="r">Fonte: SLA/Semad; cálculos do PromoSAT</div></div>
+    <div class="tile"><div class="v">12,7%</div><div class="l">do distrito de Miguel Burnier em ADAs de mineração (6,9% de Antônio Pereira)</div><div class="r">Limites distritais: FJP/IDE-OP (2023)</div></div>
+    <div class="tile"><div class="v">20</div><div class="l">barragens no município, 12 com dano potencial associado alto</div><div class="r">Fonte: cadastro estadual de barragens, ano-base 2024</div></div>
+    <div class="tile"><div class="v">R&#36; 174 mi</div><div class="l">de CFEM recolhida em Ouro Preto em 2025, 99% do minério de ferro</div><div class="r">Fonte: ANM, Maiores Arrecadadores</div></div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <h3>ADAs do licenciamento ambiental por tipologia, 2020–2026</h3>
+    <p class="sub">Áreas diretamente afetadas declaradas pelos empreendedores no Sistema de Licenciamento Ambiental (SLA), agrupadas pelos códigos de mineração da DN Copam 217/2017 (listagem A). Desmarque uma categoria para ocultá-la. Passe o mouse sobre um polígono ou barragem para ver os detalhes.</p>
+    <div class="legend" id="mLeg"></div>
+    <div class="chart" id="mMapa" style="max-width:820px;margin:0 auto"></div>
+    <div class="src"><span>Fonte: SLA/Semad (ADAs preliminares, sem validação pública; polígonos repetidos contados uma vez; linha de transmissão 2186/2023 excluída); IDE-Sisema (barragens, 2024); FJP/IDE-OP (distritos). Geometrias simplificadas para exibição.</span></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:16px">
+    <div class="card"><h3>Área de ADAs por tipologia</h3><p class="sub">Hectares, sem sobreposição dentro de cada tipologia.</p><div class="chart" id="mTip"></div><div class="src"><span>Fonte: SLA/Semad; cálculos do PromoSAT</span><button class="linkbtn" data-table="mTip">Ver dados</button></div><div class="tablewrap" id="t-mTip"></div></div>
+    <div class="card"><h3>ADAs de mineração por distrito</h3><p class="sub">% da área de cada distrito.</p><div class="chart" id="mDis"></div><div class="src"><span>Fonte: SLA/Semad; FJP/IDE-OP (2023)</span><button class="linkbtn" data-table="mDis">Ver dados</button></div><div class="tablewrap" id="t-mDis"></div></div>
+    <div class="card"><h3>Área minerada, 1985–2025</h3><p class="sub">Hectares</p><div class="chart" id="cMin"></div><div class="src"><span>Fonte: MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cMin">Ver dados</button></div><div class="tablewrap" id="t-cMin"></div></div>
+    <div class="card"><h3>Processos minerários da ANM por fase</h3><p class="sub">% do município coberto por processos ativos em cada fase (sem sobreposição dentro da fase). Em vermelho, as fases de lavra. Todas as fases juntas cobrem 85,6% do município.</p><div class="chart" id="mFase"></div><div class="src"><span>Fonte: ANM, processos minerários ativos (via IDE-Sisema)</span><button class="linkbtn" data-table="mFase">Ver dados</button></div><div class="tablewrap" id="t-mFase"></div></div>
+    <div class="card"><h3>CFEM recolhida em Ouro Preto, 2015–2025</h3><p class="sub">Milhões de reais correntes. O minério de ferro responde por 94% a 99% do total.</p><div class="chart" id="mCfem"></div><div class="src"><span>Fonte: ANM, Maiores Arrecadadores (por substância agrupadora)</span><button class="linkbtn" data-table="mCfem">Ver dados</button></div><div class="tablewrap" id="t-mCfem"></div></div>
+    <div class="card"><h3>Fiscalizações em atividades minerárias, 2016–2025</h3><p class="sub">Fiscalizações estaduais registradas em empreendimentos minerários (códigos da listagem A). 2025 está incompleto.</p><div class="chart" id="mFis"></div><div class="src"><span>Fonte: Semad, histórico de fiscalizações 2015–2025 (IDE-Sisema)</span><button class="linkbtn" data-table="mFis">Ver dados</button></div><div class="tablewrap" id="t-mFis"></div></div>
+    <div class="card"><h3>Água outorgada para a mineração</h3><p class="sub">Vazão máxima outorgada a empresas de mineração, por modo de uso (m³/h). A mineração detém 84% da vazão outorgada no município.</p><div class="chart" id="mOut"></div><div class="src"><span>Fonte: Igam, outorgas de direito de uso de recursos hídricos (IDE-Sisema)</span><button class="linkbtn" data-table="mOut">Ver dados</button></div><div class="tablewrap" id="t-mOut"></div></div>
+    <div class="card"><h3>Mineração em áreas protegidas</h3><p class="sub">Sobreposição, em hectares, com a Zona de Proteção Ambiental (ZPAM) e com unidades de conservação.</p><div style="overflow-x:auto" id="mAp"></div><div class="src"><span>Fonte: SLA/Semad; ANM; IDE-Sisema (UCs); IDE-OP (zoneamento consolidado de 2024)</span></div></div>
+  </div>
+  <div class="card">
+    <h3>Barragens de rejeitos e de contenção de sedimentos</h3>
+    <p class="sub">Estruturas localizadas dentro do município, pelo cadastro estadual (ano-base 2024).</p>
+    <div style="overflow-x:auto" id="mBar"></div>
+    <div class="src"><span>Fonte: Feam, cadastro de barragens (IDE-Sisema)</span></div>
+  </div>
 </section>
 
 <!-- VIZINHOS -->
@@ -214,5 +243,6 @@
 </div>
 
 <script src="js/painel.js"></script>
+<script src="js/mineracao.js"></script>
 </body>
 </html>
