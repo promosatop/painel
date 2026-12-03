@@ -2,7 +2,7 @@
 (function(){
 var IDE='https://geoserver.meioambiente.mg.gov.br/IDE/wms';
 var X0=611417.6557,Y1=7770041.8566;
-var MAP=null,LOADED=false,ACTIVE={},GEO=null,ZON=null,LEG=null,BASES={},CURBASE=null;
+var UCM=null,MAP=null,LOADED=false,ACTIVE={},GEO=null,ZON=null,LEG=null,BASES={},CURBASE=null;
 var ZCOR={ZPAM:'#2e7d32',ZPE:'#7b1fa2',ZA1:'#c62828',ZA2:'#ef6c00',ZAR1:'#f9a825',ZAR2:'#fdd835',ZAR3:'#fff59d',ZDE:'#5d4037',ZIE:'#1565c0',ZIM:'#6d4c41'};
 var ZNOME={ZPAM:'Zona de Proteção Ambiental',ZPE:'Zona de Proteção Especial',ZA1:'Zona de Adensamento 1',ZA2:'Zona de Adensamento 2',ZAR1:'Zona de Adensamento Restrito 1',ZAR2:'Zona de Adensamento Restrito 2',ZAR3:'Zona de Adensamento Restrito 3',ZDE:'Zona de Desenvolvimento Educacional',ZIE:'Zona de Intervenção Especial',ZIM:'Zona de Interesse Mineral'};
 var MBC={3:'Formação florestal',4:'Formação savânica',5:'Mangue',6:'Floresta alagável',9:'Silvicultura',11:'Campo alagado e área pantanosa',12:'Formação campestre',15:'Pastagem',19:'Lavoura temporária',20:'Cana',21:'Mosaico de usos',23:'Praia, duna e areal',24:'Área urbanizada',25:'Outras áreas não vegetadas',29:'Afloramento rochoso',30:'Mineração',31:'Aquicultura',33:'Rio, lago e oceano',35:'Dendê',36:'Lavoura perene',39:'Soja',40:'Arroz',41:'Outras lavouras temporárias',46:'Café',47:'Citrus',48:'Outras lavouras perenes',49:'Restinga arbórea',50:'Restinga herbácea',62:'Algodão',75:'Usina fotovoltaica'};
@@ -25,7 +25,7 @@ var GRUPOS=[
  {t:'Conservação e vegetação',c:[
   {id:'uce',n:'Unidades de conservação estaduais',w:'ide_2010_mg_unidades_conservacao_estaduais_pol',o:.6,src:'IEF, via IDE-Sisema'},
   {id:'ucf',n:'Unidades de conservação federais',w:'ide_2010_mg_unidades_conservacao_federais_pol',o:.6,src:'ICMBio, via IDE-Sisema'},
-  {id:'ucm',n:'Unidades de conservação municipais',w:'ide_2010_mg_unidades_conservacao_municipais_pol',o:.6,src:'IDE-Sisema'},
+  {id:'ucm',n:'Unidades de conservação municipais',k:'ucm',src:'Prefeitura de Ouro Preto (IDE-OP, 2026)'},
   {id:'rppn',n:'RPPNs',w:'ide_2010_mg_reservas_particulares_patrimonio_natural_pol',src:'IDE-Sisema'},
   {id:'mb',n:'Uso e cobertura da terra (MapBiomas)',w:'ide_1402_mg_uso_terra_mapbiomas_',ano:2025,o:.7,src:'MapBiomas, via IDE-Sisema'},
   {id:'apc',n:'Áreas prioritárias para conservação (ZEE)',w:'ide_2401_mg_areas_prioritarias_conservacao_pol',o:.5,src:'ZEE-MG, via IDE-Sisema'}]},
@@ -60,6 +60,9 @@ function css(){var s=document.createElement('style');s.textContent=[
 ].join('');document.head.appendChild(s);}
 function load(tag,attrs){return new Promise(function(ok,ko){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);e.onload=ok;e.onerror=ko;document.head.appendChild(e);});}
 function ll(gx,gy){var p=proj4('EPSG:31983','EPSG:4326',[X0+gx*25,Y1-gy*25]);return [p[1],p[0]];}
+function dec5(a){var pts=[[a[0],a[1]]];for(var i=2;i<a.length;i+=2){var p=pts[pts.length-1];pts.push([p[0]+a[i],p[1]+a[i+1]]);}return pts.map(function(q){return ll(q[0]/5,q[1]/5);});}
+function ucmLayer(L){var g=window.L.layerGroup();UCM.forEach(function(u){var sis=/Andorinhas|Lapa/.test(u.nome);var p=window.L.polygon(u.p.map(function(poly){return poly.map(dec5);}),{color:'#1b5e20',weight:1.5,fillColor:'#43a047',fillOpacity:L.op||.55});
+  p.bindPopup('<div class="wg-pop"><h5>'+esc(u.nome)+'</h5><table><tr><td>Ato legal</td><td>'+esc(u.lei)+'</td></tr><tr><td>Grupo</td><td>'+(u.grupo==='Protecao Integral'?'Proteção integral':'Uso sustentável')+'</td></tr><tr><td>Área</td><td>'+String(u.ha).replace('.',',')+' ha</td></tr><tr><td>No IDE-Sisema?</td><td>'+(sis?'Sim':'Não')+'</td></tr><tr><td>Fonte</td><td>webGIS da Prefeitura de Ouro Preto (IDE-OP, 2026)</td></tr></table></div>');p.addTo(g);});return g;}
 function dec(a){var pts=[[a[0],a[1]]];for(var i=2;i<a.length;i+=2){var p=pts[pts.length-1];pts.push([p[0]+a[i],p[1]+a[i+1]]);}return pts.map(function(q){return ll(q[0],q[1]);});}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function item(L){var a=L.id;return document.getElementById('wg-'+a);}
@@ -68,7 +71,7 @@ function buildSide(){
  GRUPOS.forEach(function(g){h+='<h4>'+g.t+'</h4>';g.c.forEach(function(L){
   h+='<div class="wg-it" id="wg-'+L.id+'"><label><input type="checkbox" data-l="'+L.id+'"'+(L.on?' checked':'')+'><span>'+L.n+'</span></label>';
   if(L.ano){h+='<select data-ano="'+L.id+'">';for(var y=2025;y>=1985;y--)h+='<option'+(y===L.ano?' selected':'')+'>'+y+'</option>';h+='</select>';}
-  if(L.w||L.k==='zon'||L.id==='ada')h+='<input type="range" min="0.1" max="1" step="0.05" value="'+(L.o||(L.w?.9:.75))+'" data-op="'+L.id+'" aria-label="Opacidade de '+esc(L.n)+'">';
+  if(L.w||L.k==='zon'||L.k==='ucm'||L.id==='ada')h+='<input type="range" min="0.1" max="1" step="0.05" value="'+(L.o||(L.w?.9:.75))+'" data-op="'+L.id+'" aria-label="Opacidade de '+esc(L.n)+'">';
   h+='</div>';});});
  h+='<p class="sub" style="margin-top:12px">Camadas marcadas "via IDE-Sisema" vêm ao vivo do servidor do Sistema Estadual de Meio Ambiente e podem demorar a aparecer. Clique no mapa para ver os atributos das camadas ligadas.</p>';
  document.getElementById('wgSide').innerHTML=h;
@@ -93,6 +96,7 @@ function toggle(L,on){
  if(on){var lay;
   if(L.w){lay=window.L.tileLayer.wms(IDE,{layers:wmsName(L),format:'image/png',transparent:true,version:'1.1.1',opacity:L.op||L.o||.9,attribution:'IDE-Sisema'});}
   else if(L.k==='zon'){lay=zonLayer(L);}
+  else if(L.k==='ucm'){lay=ucmLayer(L);}
   else lay=geoLayer(L);
   if(lay){lay.addTo(MAP);ACTIVE[L.id]=lay;}
   ['ada','bar','lim'].forEach(function(id){var a=ACTIVE[id];if(a&&id!==L.id){if(a.bringToFront)a.bringToFront();else if(a.eachLayer)a.eachLayer(function(p){if(p.bringToFront)p.bringToFront();});}});
@@ -103,6 +107,7 @@ function legend(){
  var h='';
  if(ACTIVE.ada){h+='<b>ADAs por tipologia</b>';GEO.grupos.forEach(function(g,i){h+='<div><span class="wg-sw" style="background:'+GCOR[i]+'"></span>'+esc(g)+'</div>';});}
  if(ACTIVE.bar)h+='<b>Barragens</b><div><span class="wg-sw" style="background:#1c1b19;border-radius:50%"></span>Dano potencial alto</div><div><span class="wg-sw" style="background:#fff;border:2px solid #1c1b19;border-radius:50%"></span>Outras</div>';
+ if(ACTIVE.ucm)h+='<b>UCs municipais</b><div><span class="wg-sw" style="background:#43a047;border:1px solid #1b5e20"></span>Proteção integral (6 UCs; 4 não constam do IDE-Sisema)</div>';
  if(ACTIVE.zon){h+='<b>Zoneamento de 2011</b>';ZON.forEach(function(z){h+='<div><span class="wg-sw" style="background:'+(ZCOR[z.zona]||'#999')+'"></span>'+esc(z.zona)+(ZNOME[z.zona]?' – '+ZNOME[z.zona]:'')+'</div>';});}
  GRUPOS.forEach(function(g){g.c.forEach(function(L){if(L.w&&ACTIVE[L.id])h+='<b>'+esc(L.n)+(L.ano?' ('+L.ano+')':'')+'</b><img alt="" loading="lazy" src="'+IDE+'?service=WMS&request=GetLegendGraphic&format=image/png&version=1.1.1&layer='+encodeURIComponent(wmsName(L))+'&legend_options=fontAntiAliasing:true;fontSize:10">'+'<div class="sub" style="font-size:11px">Fonte: '+esc(L.src)+'</div>';});});
  LEG.innerHTML=h||'<span class="sub">Ligue uma camada para ver a legenda.</span>';
@@ -136,8 +141,8 @@ function init(){
  load('link',{rel:'stylesheet',href:'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'});
  load('script',{src:'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'})
  .then(function(){return load('script',{src:'https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js'});})
- .then(function(){return Promise.all([fetch('dados/mapa_mineracao.json').then(function(r){return r.json();}),fetch('dados/mapa_zoneamento.json').then(function(r){return r.json();})]);})
- .then(function(d){GEO=d[0];ZON=d[1];
+ .then(function(){return Promise.all([fetch('dados/mapa_mineracao.json').then(function(r){return r.json();}),fetch('dados/mapa_zoneamento.json').then(function(r){return r.json();}),fetch('dados/mapa_ucs_municipais.json').then(function(r){return r.json();})]);})
+ .then(function(d){GEO=d[0];ZON=d[1];UCM=d[2];
   proj4.defs('EPSG:31983','+proj=utm +zone=23 +south +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs');
   buildSide();
   MAP=window.L.map('wgMap',{zoomControl:true,zoomSnap:0.25});MAP.fitBounds(window.L.polygon(GEO.municipio.map(dec)).getBounds(),{padding:[10,10]});
