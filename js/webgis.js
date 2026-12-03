@@ -1,0 +1,159 @@
+/* Aba Mapa interativo (webGIS) do painel PromoSAT-OP. Camadas ao vivo da IDE-Sisema (WMS) e camadas do PromoSAT (dados/). */
+(function(){
+var IDE='https://geoserver.meioambiente.mg.gov.br/IDE/wms';
+var X0=611417.6557,Y1=7770041.8566;
+var MAP=null,LOADED=false,ACTIVE={},GEO=null,ZON=null,LEG=null,BASES={},CURBASE=null;
+var ZCOR={ZPAM:'#2e7d32',ZPE:'#7b1fa2',ZA1:'#c62828',ZA2:'#ef6c00',ZAR1:'#f9a825',ZAR2:'#fdd835',ZAR3:'#fff59d',ZDE:'#5d4037',ZIE:'#1565c0',ZIM:'#6d4c41'};
+var ZNOME={ZPAM:'Zona de Proteção Ambiental',ZPE:'Zona de Proteção Especial',ZA1:'Zona de Adensamento 1',ZA2:'Zona de Adensamento 2',ZAR1:'Zona de Adensamento Restrito 1',ZAR2:'Zona de Adensamento Restrito 2',ZAR3:'Zona de Adensamento Restrito 3',ZDE:'Zona de Desenvolvimento Econômico'};
+var MBC={3:'Formação florestal',4:'Formação savânica',5:'Mangue',6:'Floresta alagável',9:'Silvicultura',11:'Campo alagado e área pantanosa',12:'Formação campestre',15:'Pastagem',19:'Lavoura temporária',20:'Cana',21:'Mosaico de usos',23:'Praia, duna e areal',24:'Área urbanizada',25:'Outras áreas não vegetadas',29:'Afloramento rochoso',30:'Mineração',31:'Aquicultura',33:'Rio, lago e oceano',35:'Dendê',36:'Lavoura perene',39:'Soja',40:'Arroz',41:'Outras lavouras temporárias',46:'Café',47:'Citrus',48:'Outras lavouras perenes',49:'Restinga arbórea',50:'Restinga herbácea',62:'Algodão',75:'Usina fotovoltaica'};
+var SKIP=['fid','gid','objectid','id','the_geom','geom'];
+var GCOR=['#dc3c3d','#f18a59','#4E6BDB','#0aac23','#fbb315','#a8a39b'];
+var GRUPOS=[
+ {t:'Limites e base',c:[
+  {id:'lim',n:'Limite municipal',k:'geo',on:true,src:'IDE-Sisema'},
+  {id:'dis',n:'Distritos',k:'geo',on:true,src:'FJP/IDE-OP (2023)'},
+  {id:'zon',n:'Zoneamento consolidado (2024)',k:'zon',src:'Prefeitura de Ouro Preto, IDE-OP'},
+  {id:'mask',n:'Esmaecer fora do município',k:'geo',on:true}]},
+ {t:'Mineração e licenças',c:[
+  {id:'ada',n:'ADAs do licenciamento, por tipologia',k:'geo',on:true,src:'SLA/Semad; PromoSAT'},
+  {id:'bar',n:'Barragens (cadastro 2024)',k:'geo',src:'Feam, via IDE-Sisema'},
+  {id:'anm',n:'Processos minerários (ANM)',w:'ide_1706_mg_processos_minerarios_pol',o:.55,src:'ANM, via IDE-Sisema'},
+  {id:'lic',n:'Licenças emitidas (SLA)',w:'ide_2101_mg_empreendimentos_licenciados_pto',src:'Semad, via IDE-Sisema'},
+  {id:'sup',n:'Supressão de vegetação autorizada (IEF)',w:'ide_2105_mg_area_autorizada_intervencao_ambiental_ief_pol',src:'IEF, via IDE-Sisema'},
+  {id:'emb',n:'Áreas embargadas',w:'ide_2304_mg_areas_embargadas_sisema_pol',src:'Sisema, via IDE-Sisema'},
+  {id:'fis',n:'Fiscalizações (2015–2025)',w:'ide_2301_mg_legado_sisfis_pto',src:'Semad, via IDE-Sisema'}]},
+ {t:'Conservação e vegetação',c:[
+  {id:'uce',n:'Unidades de conservação estaduais',w:'ide_2010_mg_unidades_conservacao_estaduais_pol',o:.6,src:'IEF, via IDE-Sisema'},
+  {id:'ucf',n:'Unidades de conservação federais',w:'ide_2010_mg_unidades_conservacao_federais_pol',o:.6,src:'ICMBio, via IDE-Sisema'},
+  {id:'ucm',n:'Unidades de conservação municipais',w:'ide_2010_mg_unidades_conservacao_municipais_pol',o:.6,src:'IDE-Sisema'},
+  {id:'rppn',n:'RPPNs',w:'ide_2010_mg_reservas_particulares_patrimonio_natural_pol',src:'IDE-Sisema'},
+  {id:'mb',n:'Uso e cobertura da terra (MapBiomas)',w:'ide_1402_mg_uso_terra_mapbiomas_',ano:2025,o:.7,src:'MapBiomas, Coleção 10, via IDE-Sisema'},
+  {id:'apc',n:'Áreas prioritárias para conservação (ZEE)',w:'ide_2401_mg_areas_prioritarias_conservacao_pol',o:.5,src:'ZEE-MG, via IDE-Sisema'}]},
+ {t:'Água e risco',c:[
+  {id:'hid',n:'Hidrografia detalhada',w:'ide_210603_mg_hid_trecho_drenagem_mapcar_os12_lin',o:.8,src:'FIP-CAR, via IDE-Sisema'},
+  {id:'nas',n:'Nascentes',w:'ide_210604_mg_analise_car_nasc_pto',src:'CAR, via IDE-Sisema'},
+  {id:'out',n:'Outorgas de uso da água',w:'ide_2103_mg_outorgas_uso_recursos_hidricos_pto',src:'Igam, via IDE-Sisema'},
+  {id:'con',n:'Áreas contaminadas e reabilitadas',w:'ide_1902_mg_areas_contaminadas_reabilitadas_pto',src:'Feam, via IDE-Sisema'},
+  {id:'zas',n:'Zonas de autossalvamento (PAE de barragens)',w:'ide_1903_mg_zas_pae_pol',o:.5,src:'Feam, via IDE-Sisema'},
+  {id:'inu',n:'Manchas de inundação (PAE de barragens)',w:'ide_1903_mg_mancha_inundacao_pae_pol',o:.5,src:'Feam, via IDE-Sisema'},
+  {id:'ero',n:'Risco de erosão e movimento de massa',w:'ide_1705_mg_risco_erosao_pol',o:.6,src:'IDE-Sisema'},
+  {id:'sus',n:'Suscetibilidade a movimentos de massa',w:'ide_0204_mg_suscet_mov_massa',o:.5,src:'IDE-Sisema'}]}
+];
+function css(){var s=document.createElement('style');s.textContent=[
+'.wg{display:grid;grid-template-columns:300px 1fr;gap:12px}',
+'.wg-side{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:12px 14px;max-height:660px;overflow:auto;font-size:13px}',
+'.wg-side h4{margin:12px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink)}',
+'.wg-side h4:first-child{margin-top:0}',
+'.wg-it{margin:3px 0}.wg-it label{display:flex;gap:7px;align-items:flex-start;cursor:pointer;line-height:1.3}',
+'.wg-it input[type=range]{width:120px;margin:2px 0 4px 24px;display:none}.wg-it.on input[type=range]{display:block}',
+'.wg-it select{margin:2px 0 4px 24px;display:none}.wg-it.on select{display:block}',
+'.wg-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}',
+'.wg-mapw{position:relative}#wgMap{height:660px;border-radius:12px;border:1px solid var(--border);background:#e9e6e0}',
+'.wg-leg{position:absolute;right:10px;bottom:22px;z-index:500;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);border-radius:10px;padding:8px 10px;max-height:300px;max-width:260px;overflow:auto;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}',
+'.wg-leg b{display:block;margin:6px 0 3px}.wg-leg b:first-child{margin-top:0}.wg-leg img{display:block;max-width:230px}',
+'.wg-bases{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.wg-bases button{font:inherit;font-size:12px;padding:4px 8px;border-radius:6px;border:1px solid var(--border);background:var(--page);color:var(--text-primary);cursor:pointer}',
+'.wg-bases button.on{background:var(--brand);color:#fff;border-color:var(--brand)}',
+'.wg-pop table{border-collapse:collapse;font-size:12px}.wg-pop td{padding:2px 6px;border-bottom:1px solid #eee;vertical-align:top}.wg-pop td:first-child{color:#666}',
+'.wg-mapw .leaflet-interactive:focus{outline:none}',
+'.wg-pop h5{margin:6px 0 3px;font-size:12px}.wg-pop{max-height:260px;overflow:auto}',
+'@media (max-width:820px){.wg{grid-template-columns:1fr}.wg-side{max-height:none}#wgMap{height:480px}}'
+].join('');document.head.appendChild(s);}
+function load(tag,attrs){return new Promise(function(ok,ko){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);e.onload=ok;e.onerror=ko;document.head.appendChild(e);});}
+function ll(gx,gy){var p=proj4('EPSG:31983','EPSG:4326',[X0+gx*25,Y1-gy*25]);return [p[1],p[0]];}
+function dec(a){var pts=[[a[0],a[1]]];for(var i=2;i<a.length;i+=2){var p=pts[pts.length-1];pts.push([p[0]+a[i],p[1]+a[i+1]]);}return pts.map(function(q){return ll(q[0],q[1]);});}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function item(L){var a=L.id;return document.getElementById('wg-'+a);}
+function buildSide(){
+ var h='<div class="wg-bases" id="wgBases"></div>';
+ GRUPOS.forEach(function(g){h+='<h4>'+g.t+'</h4>';g.c.forEach(function(L){
+  h+='<div class="wg-it" id="wg-'+L.id+'"><label><input type="checkbox" data-l="'+L.id+'"'+(L.on?' checked':'')+'><span>'+L.n+'</span></label>';
+  if(L.ano){h+='<select data-ano="'+L.id+'">';for(var y=2025;y>=1985;y--)h+='<option'+(y===L.ano?' selected':'')+'>'+y+'</option>';h+='</select>';}
+  if(L.w||L.k==='zon'||L.id==='ada')h+='<input type="range" min="0.1" max="1" step="0.05" value="'+(L.o||(L.w?.9:.75))+'" data-op="'+L.id+'" aria-label="Opacidade de '+esc(L.n)+'">';
+  h+='</div>';});});
+ h+='<p class="sub" style="margin-top:12px">Camadas marcadas "via IDE-Sisema" vêm ao vivo do servidor do Sistema Estadual de Meio Ambiente e podem demorar a aparecer. Clique no mapa para ver os atributos das camadas ligadas.</p>';
+ document.getElementById('wgSide').innerHTML=h;
+}
+function findL(id){var r=null;GRUPOS.forEach(function(g){g.c.forEach(function(L){if(L.id===id)r=L;});});return r;}
+function wmsName(L){return 'IDE:'+L.w+(L.ano?L.ano:'');}
+function geoLayer(L){
+ var M=GEO;if(L.id==='lim')return window.L.polygon(M.municipio.map(dec),{color:'#1c1b19',weight:2.5,fill:false,interactive:false});
+ if(L.id==='dis'){var g=window.L.layerGroup();M.distritos.forEach(function(d){var p=window.L.polygon(d.p.map(dec),{color:'#555',weight:1,dashArray:'4 3',fillOpacity:0});p.bindTooltip(d.nome,{sticky:true});p.addTo(g);});return g;}
+ if(L.id==='mask'){var world=[[-90,-180],[-90,180],[90,180],[90,-180]];return window.L.polygon([world].concat(M.municipio.map(dec)),{stroke:false,fillColor:'#1c1b19',fillOpacity:.35,interactive:false});}
+ if(L.id==='ada'){var g2=window.L.layerGroup();M.ada.forEach(function(a){var p=window.L.polygon(a[6].map(dec),{color:GCOR[a[0]],weight:1,fillColor:GCOR[a[0]],fillOpacity:.75});
+   p.bindPopup('<div class="wg-pop"><h5>ADA · '+esc(M.grupos[a[0]])+'</h5><table><tr><td>Processo SLA</td><td>'+esc(a[1])+'</td></tr><tr><td>Atividade</td><td>'+esc(M.cods[a[2]])+' – '+esc(M.descs[a[2]])+'</td></tr><tr><td>Empreendedor</td><td>'+esc(M.emps[a[3]])+'</td></tr><tr><td>Ano</td><td>'+(a[4]||'–')+'</td></tr><tr><td>Área no município</td><td>'+String(a[5]).replace('.',',')+' ha</td></tr></table></div>');p.addTo(g2);});return g2;}
+ if(L.id==='bar'){var g3=window.L.layerGroup();M.barragens.forEach(function(b){var alto=b.pda==='Alto';var m=window.L.circleMarker(ll(b.x,b.y),{radius:6,color:'#1c1b19',weight:2,fillColor:alto?'#1c1b19':'#ffffff',fillOpacity:1});
+   m.bindPopup('<div class="wg-pop"><h5>'+esc(b.nome)+'</h5><table><tr><td>Empreendedor</td><td>'+esc(b.emp)+'</td></tr><tr><td>Finalidade</td><td>'+esc(b.fin)+'</td></tr><tr><td>Dano potencial associado</td><td>'+esc(b.pda)+'</td></tr><tr><td>Classe</td><td>'+esc(b.classe)+'</td></tr><tr><td>Método construtivo</td><td>'+esc(b.met)+'</td></tr></table></div>');m.addTo(g3);});return g3;}
+}
+function zonLayer(L){var g=window.L.layerGroup();ZON.forEach(function(z){var c=ZCOR[z.zona]||'#999';z.p.forEach(function(poly){var p=window.L.polygon(poly.map(dec),{color:c,weight:1,fillColor:c,fillOpacity:L.op||.55});
+  p.bindPopup('<div class="wg-pop"><h5>'+esc(z.zona)+(ZNOME[z.zona]?' · '+ZNOME[z.zona]:'')+'</h5><table><tr><td>Área total da zona</td><td>'+z.ha.toLocaleString('pt-BR')+' ha</td></tr><tr><td>Fonte</td><td>Zoneamento consolidado de 2024, Prefeitura de Ouro Preto</td></tr></table></div>');p.addTo(g);});});return g;}
+function setOp(L,v){L.op=+v;var lay=ACTIVE[L.id];if(!lay)return;if(lay.setOpacity)lay.setOpacity(L.op);else if(lay.eachLayer)lay.eachLayer(function(p){if(p.setStyle)p.setStyle({fillOpacity:L.op});});}
+function toggle(L,on){
+ var it=item(L);if(it)it.classList.toggle('on',on);
+ if(ACTIVE[L.id]){MAP.removeLayer(ACTIVE[L.id]);delete ACTIVE[L.id];}
+ if(on){var lay;
+  if(L.w){lay=window.L.tileLayer.wms(IDE,{layers:wmsName(L),format:'image/png',transparent:true,version:'1.1.1',opacity:L.op||L.o||.9,attribution:'IDE-Sisema'});}
+  else if(L.k==='zon'){lay=zonLayer(L);}
+  else lay=geoLayer(L);
+  if(lay){lay.addTo(MAP);ACTIVE[L.id]=lay;}
+  ['ada','bar','lim'].forEach(function(id){var a=ACTIVE[id];if(a&&id!==L.id){if(a.bringToFront)a.bringToFront();else if(a.eachLayer)a.eachLayer(function(p){if(p.bringToFront)p.bringToFront();});}});
+ }
+ legend();
+}
+function legend(){
+ var h='';
+ if(ACTIVE.ada){h+='<b>ADAs por tipologia</b>';GEO.grupos.forEach(function(g,i){h+='<div><span class="wg-sw" style="background:'+GCOR[i]+'"></span>'+esc(g)+'</div>';});}
+ if(ACTIVE.bar)h+='<b>Barragens</b><div><span class="wg-sw" style="background:#1c1b19;border-radius:50%"></span>Dano potencial alto</div><div><span class="wg-sw" style="background:#fff;border:2px solid #1c1b19;border-radius:50%"></span>Outras</div>';
+ if(ACTIVE.zon){h+='<b>Zoneamento (2024)</b>';ZON.forEach(function(z){h+='<div><span class="wg-sw" style="background:'+(ZCOR[z.zona]||'#999')+'"></span>'+esc(z.zona)+(ZNOME[z.zona]?' – '+ZNOME[z.zona]:'')+'</div>';});}
+ GRUPOS.forEach(function(g){g.c.forEach(function(L){if(L.w&&ACTIVE[L.id])h+='<b>'+esc(L.n)+(L.ano?' ('+L.ano+')':'')+'</b><img alt="" loading="lazy" src="'+IDE+'?service=WMS&request=GetLegendGraphic&format=image/png&version=1.1.1&layer='+encodeURIComponent(wmsName(L))+'&legend_options=fontAntiAliasing:true;fontSize:10">'+'<div class="sub" style="font-size:11px">Fonte: '+esc(L.src)+'</div>';});});
+ LEG.innerHTML=h||'<span class="sub">Ligue uma camada para ver a legenda.</span>';
+}
+function featureInfo(e){
+ var act=[];GRUPOS.forEach(function(g){g.c.forEach(function(L){if(L.w&&ACTIVE[L.id])act.push(L);});});
+ if(!act.length)return;act=act.slice(-4).reverse();
+ var pt=MAP.latLngToContainerPoint(e.latlng,MAP.getZoom()),sz=MAP.getSize(),b=MAP.getBounds();
+ var bbox=[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].join(',');
+ var pop=window.L.popup({maxWidth:340}).setLatLng(e.latlng).setContent('<div class="wg-pop">Consultando a IDE-Sisema…</div>').openOn(MAP);
+ Promise.all(act.map(function(L){var n=wmsName(L);
+  var u=IDE+'?service=WMS&version=1.1.1&request=GetFeatureInfo&layers='+n+'&query_layers='+n+'&styles=&srs=EPSG:4326&bbox='+bbox+'&width='+sz.x+'&height='+sz.y+'&x='+Math.round(pt.x)+'&y='+Math.round(pt.y)+'&info_format=application/json&feature_count=3&buffer=6';
+  return fetch(u).then(function(r){return r.json();}).then(function(j){return {L:L,f:(j.features||[])};}).catch(function(){return {L:L,f:[],err:true};});}))
+ .then(function(rs){var h='';rs.forEach(function(r){if(!r.f.length)return;r.f.forEach(function(f){h+='<h5>'+esc(r.L.n)+'</h5><table>';var k=0;for(var p in f.properties){var v=f.properties[p];if(v===null||v===''||SKIP.indexOf(p.toLowerCase())>=0||p.toLowerCase().indexOf('shape_')===0)continue;if(++k>14)break;if(r.L.id==='mb'&&p==='GRAY_INDEX'){p='Classe';v=(MBC[v]||'Código')+' ('+v+')';}h+='<tr><td>'+esc(p)+'</td><td>'+esc(v)+'</td></tr>';}h+='</table>';});});
+  pop.setContent('<div class="wg-pop">'+(h||'Nenhum dado das camadas ligadas neste ponto.')+'</div>');});
+}
+function bases(){
+ var defs=[['Mapa claro','https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png','© OpenStreetMap, © CARTO'],
+  ['Satélite','https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}','Imagens © Esri, Maxar, Earthstar Geographics'],
+  ['Ruas','https://tile.openstreetmap.org/{z}/{x}/{y}.png','© colaboradores do OpenStreetMap'],
+  ['Relevo','https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png','© OpenStreetMap, SRTM, © OpenTopoMap (CC-BY-SA)']];
+ var box=document.getElementById('wgBases');
+ defs.forEach(function(d,i){BASES[d[0]]=window.L.tileLayer(d[1],{attribution:d[2],maxZoom:i===3?17:19});var bt=document.createElement('button');bt.textContent=d[0];bt.onclick=function(){setBase(d[0]);};box.appendChild(bt);});
+ setBase('Mapa claro');
+}
+function setBase(n){if(CURBASE)MAP.removeLayer(CURBASE);CURBASE=BASES[n].addTo(MAP);CURBASE.bringToBack();document.querySelectorAll('#wgBases button').forEach(function(b){b.classList.toggle('on',b.textContent===n);});}
+function init(){
+ if(LOADED){if(MAP)setTimeout(function(){MAP.invalidateSize();},50);return;}
+ LOADED=true;css();
+ var host=document.getElementById('wgSide');if(!host)return;host.innerHTML='<p class="sub">Carregando o mapa…</p>';
+ load('link',{rel:'stylesheet',href:'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'});
+ load('script',{src:'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'})
+ .then(function(){return load('script',{src:'https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js'});})
+ .then(function(){return Promise.all([fetch('dados/mapa_mineracao.json').then(function(r){return r.json();}),fetch('dados/mapa_zoneamento.json').then(function(r){return r.json();})]);})
+ .then(function(d){GEO=d[0];ZON=d[1];
+  proj4.defs('EPSG:31983','+proj=utm +zone=23 +south +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs');
+  buildSide();
+  MAP=window.L.map('wgMap',{zoomControl:true,zoomSnap:0.25});MAP.fitBounds(window.L.polygon(GEO.municipio.map(dec)).getBounds(),{padding:[10,10]});
+  window.L.control.scale({imperial:false}).addTo(MAP);
+  LEG=document.getElementById('wgLeg');window.L.DomEvent.disableScrollPropagation(LEG);window.L.DomEvent.disableClickPropagation(LEG);
+  bases();
+  GRUPOS.forEach(function(g){g.c.forEach(function(L){if(L.on)toggle(L,true);});});
+  MAP.on('click',featureInfo);
+  host.addEventListener('change',function(e){var t=e.target;
+   if(t.dataset.l)toggle(findL(t.dataset.l),t.checked);
+   if(t.dataset.op)setOp(findL(t.dataset.op),t.value);
+   if(t.dataset.ano){var L=findL(t.dataset.ano);L.ano=+t.value;if(ACTIVE[L.id])toggle(L,true);}});
+ }).catch(function(err){host.innerHTML='<p class="sub">Não foi possível carregar o mapa ('+esc(err&&err.message||err)+'). Recarregue a página.</p>';});
+}
+function check(){var s=document.getElementById('v-mapa');if(s&&s.classList.contains('on'))init();}
+document.addEventListener('click',function(e){if(e.target.closest('nav.tabs button'))setTimeout(check,30);});
+window.addEventListener('hashchange',function(){setTimeout(check,60);});
+window.addEventListener('load',function(){setTimeout(check,300);});
+})();
