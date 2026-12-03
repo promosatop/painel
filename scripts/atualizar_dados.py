@@ -33,7 +33,7 @@ def get(url, timeout=180, tentativas=3):
         except Exception:
             if i == tentativas - 1:
                 raise
-            time.sleep(10 * (i + 1))
+            time.sleep(30 * (i + 1))
 
 
 def get_json(url, **kw):
@@ -300,7 +300,7 @@ def cfem():
     atual = ler("mineracao_cfem_substancia.csv")
     ultimo = max(int(r["ano"]) for r in atual)
     alvo = HOJE.year - 1  # só anos completos
-    raw = get(CFEM_URL, timeout=900)
+    raw = get(CFEM_URL, timeout=900, tentativas=5)  # o servidor da ANM às vezes derruba downloads grandes
     txt = raw.decode("latin-1")
     sep = ";" if txt[:2000].count(";") > txt[:2000].count(",") else ","
     rd = csv.reader(io.StringIO(txt), delimiter=sep)
