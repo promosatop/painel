@@ -138,6 +138,7 @@ function build(){
 function redrawVisible(){Object.keys(REG).forEach(id=>{const h=document.getElementById(id);if(h.offsetParent!==null){REG[id].type==='line'?drawLine(id):drawHbar(id);}});postHeight();}
 function openTab(v){document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));redrawVisible();try{history.replaceState(null,'','#'+v);}catch(e){}window.scrollTo(0,0);}
 document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>openTab(b.dataset.v)));
+window.addEventListener('hashchange',()=>{let h=location.hash.slice(1);if(h==='pressoes')h='urbanizacao';if(D&&h&&document.getElementById('v-'+h))openTab(h);});
 document.getElementById('themeBtn').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('promosat-theme',r.dataset.theme);}catch(e){}redrawVisible();drawSummary();setThemeLabel();};
 function setThemeLabel(){document.getElementById('themeBtn').textContent=document.documentElement.dataset.theme==='dark'?'Tema claro':'Tema escuro';}
 try{const t=localStorage.getItem('promosat-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
@@ -185,5 +186,5 @@ async function loadData(){
   U=D.uso;
   document.getElementById('dataLinks').innerHTML=Object.values(FILES).map(f=>`<li><a href="dados/${f}" download>${f}</a></li>`).join('');
   build();buildFilters();drawInd();drawSummary();
-  const h=location.hash.slice(1);if(h&&document.getElementById('v-'+h))openTab(h);else redrawVisible();
+  let h=location.hash.slice(1);if(h==='pressoes')h='urbanizacao';if(h&&document.getElementById('v-'+h))openTab(h);else redrawVisible();
 })();
