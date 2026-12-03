@@ -5,7 +5,7 @@ type: dataset
 authors:
   - family-names: Fonseca
     given-names: Alberto
-    affiliation: "Laboratório de Governança Ambiental (LiGA), Universidade Federal de Ouro Preto"
+    affiliation: "Laboratório de Gestão Ambiental (LiGA), Universidade Federal de Ouro Preto"
 version: "2026.1"
 date-released: 2026-12-03
 license: CC-BY-4.0
