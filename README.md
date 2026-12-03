@@ -1,4 +1,4 @@
-# PromoSAT-OP · Painel de dados
+# PromoSAT-OP · Painel do Estado Socioambiental do Território Ouro-pretano
 
 Painel de indicadores do relatório **O Estado Socioambiental do Território Ouro-pretano (2026)**, do
 Programa de Monitoramento Socioambiental do Território Ouro-pretano (PromoSAT-OP), do
