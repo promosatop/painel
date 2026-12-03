@@ -96,7 +96,7 @@ function drawSummary(){
 // ---- charts ----
 let U=null;
 function build(){
-  lineChart('cResumoVeg',{x:U.anos,series:[{name:'Vegetação nativa',values:U.vegetacao_nativa,color:'--s1'}],ref:{v:91983,label:'2006: 91.983 ha'},unit:'ha',aria:'Vegetação nativa de 1985 a 2025'});
+  if(document.getElementById('cResumoVeg')) lineChart('cResumoVeg',{x:U.anos,series:[{name:'Vegetação nativa',values:U.vegetacao_nativa,color:'--s1'}],ref:{v:91983,label:'2006: 91.983 ha'},unit:'ha',aria:'Vegetação nativa de 1985 a 2025'});
   lineChart('cVeg',{x:U.anos,series:[{name:'Vegetação nativa',values:U.vegetacao_nativa,color:'--s1'}],ref:{v:91983,label:'2006: 91.983 ha'},unit:'ha'});
   seriesTable('cVeg',U.anos,[{name:'Vegetação nativa (ha)',values:U.vegetacao_nativa}]);
   const F=D.fluxos;

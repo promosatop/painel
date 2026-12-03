@@ -83,3 +83,4 @@ footer a,.lead a,.card a{color:var(--brand-ink)}
 @media (max-width:640px){.top-row h1 small,.top-row .liga{display:none}.top-row h1{font-size:16px}.top-row img.pm{height:36px}main{padding:14px}.g2{grid-template-columns:1fr}.tile .v{font-size:28px}header.top{padding:14px 14px 0}}
 @media (forced-colors:active){.status .dot{border:1px solid CanvasText}}
 .ind-src{display:block;font-weight:400;font-size:12px;color:var(--text-secondary);margin-top:2px}
+.card video.tl{display:block;width:100%;height:auto;border-radius:8px;background:#0f1412;margin-top:4px}
