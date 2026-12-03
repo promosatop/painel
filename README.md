@@ -45,7 +45,7 @@ Os dados e análises podem conter equívocos e pequenas divergências em relaç�
         width="100%" height="950" style="border:0" loading="lazy"></iframe>
 ```
 
-Para abrir direto numa aba, acrescente ao endereço `#indicadores`, `#vegetacao`, `#pressoes`, `#vizinhos`, `#financas` ou `#sobre`.
+Para abrir direto numa aba, acrescente ao endereço `#indicadores`, `#vegetacao`, `#urbanizacao`, `#mineracao`, `#vizinhos`, `#financas`, `#relatorios` ou `#sobre`.
 
 ## Fontes
 
