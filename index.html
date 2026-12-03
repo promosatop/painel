@@ -17,18 +17,19 @@
     <h1>Painel de dados · O Estado Socioambiental do Território Ouro-pretano
       <small>Indicadores do PromoSAT-OP 2026 · Laboratório de Gestão Ambiental (LiGA) · UFOP</small></h1>
     <span class="liga"><img src="assets/logo_liga.png" alt="LiGA UFOP"></span>
+    <a class="ig-btn" href="https://www.instagram.com/observa.ouropreto/" target="_blank" rel="noopener" title="Instagram do PromoSAT-OP (@observa.ouropreto)" aria-label="Instagram do PromoSAT-OP" style="color:#fff;display:flex;align-items:center;opacity:.85"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
     <button class="theme-btn" id="themeBtn" aria-label="Alternar tema claro ou escuro">Tema escuro</button>
   </div>
   <nav class="tabs" role="tablist" aria-label="Seções do painel">
     <button role="tab" data-v="resumo" aria-selected="true">Resumo</button>
-    <button role="tab" data-v="indicadores" aria-selected="false">25 indicadores</button>
+    <button role="tab" data-v="indicadores" aria-selected="false">25 Indicadores P-S-R</button>
     <button role="tab" data-v="vegetacao" aria-selected="false">Vegetação</button>
     <button role="tab" data-v="urbanizacao" aria-selected="false">Urbanização</button>
     <button role="tab" data-v="mineracao" aria-selected="false">Mineração</button>
     <button role="tab" data-v="vizinhos" aria-selected="false">Comparação regional</button>
     <button role="tab" data-v="financas" aria-selected="false">Finanças e emprego</button>
     <button role="tab" data-v="relatorios" aria-selected="false">Relatórios Oficiais</button>
-    <button role="tab" data-v="sobre" aria-selected="false">Sobre os dados</button>
+    <button role="tab" data-v="sobre" aria-selected="false">Sobre os dados e o autor</button>
   </nav>
 </header>
 
@@ -216,7 +217,14 @@
 
 <!-- SOBRE -->
 <section class="view" id="v-sobre">
-  <h2>Sobre os dados</h2>
+  <h2>Sobre os dados e o autor</h2>
+  <div class="card" style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px">
+    <img src="data:image/jpeg;base64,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" alt="Alberto Fonseca" width="104" height="104" style="flex:none;width:104px;height:104px;border-radius:50%;object-fit:cover">
+    <div style="flex:1;min-width:240px"><div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-ink)">Sobre o autor</div>
+      <h3 style="margin:4px 0 6px;font-size:19px">Alberto Fonseca</h3>
+      <p class="sub" style="color:var(--text-primary);font-size:14px;line-height:1.55;margin:0">Alberto Fonseca é professor associado do Departamento de Engenharia Ambiental da Universidade Federal de Ouro Preto (UFOP) e docente permanente do Programa de Pós-Graduação em Engenharia Ambiental (ProAmb), onde coordena o PromoSAT e o Observatório de Política Ambiental. É engenheiro civil e sanitarista (UFMG), mestre em Engenharia Ambiental (UFOP) e doutor em Geografia pela University of Waterloo (Canadá), onde também fez pós-doutorado. Especialista em licenciamento e avaliação de impacto ambiental, análise espacial e efetividade de políticas ambientais, trabalhou na Feam, no Igam, no Ministério do Meio Ambiente, na Vale e na Golder Associates. É presidente da International Association for Impact Assessment (IAIA) e coeditor-chefe da revista <i>Environmental Impact Assessment Review</i>.</p>
+      <p class="sub" style="color:var(--text-primary);margin:10px 0 0">Contato: <a href="mailto:alberto.fonseca@ufop.edu.br">alberto.fonseca@ufop.edu.br</a> · Instagram: <a href="https://www.instagram.com/observa.ouropreto/" target="_blank" rel="noopener">@observa.ouropreto</a></p></div>
+  </div>
   <div class="grid g2">
     <div class="card">
       <h3>Fontes</h3>
