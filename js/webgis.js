@@ -106,7 +106,7 @@ var DRV={mining:'Mineração',agriculture:'Agropecuária',urban_expansion:'Expan
 function nfd(v,d){return Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
 function dbr(s){if(!s)return '';var m=String(s).match(/(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+'/'+m[2]+'/'+m[1]:s;}
 function altLayer(L){var g=window.L.featureGroup();LIVE.alt='';
-  var cql="cities='Ouro Preto' OR cities LIKE 'Ouro Preto,%' OR cities LIKE '%,Ouro Preto' OR cities LIKE '%,Ouro Preto,%'";
+  var cql="BBOX(geom,-43.94,-20.64,-43.40,-20.15,'CRS:84') AND (cities='Ouro Preto' OR cities LIKE 'Ouro Preto,%' OR cities LIKE '%,Ouro Preto' OR cities LIKE '%,Ouro Preto,%')";
   var u=ALERTA+'?service=WFS&version=2.0.0&request=GetFeature&typeNames=mapbiomas-alertas:dashboard-alert-shapefile&outputFormat=application/json&srsName=EPSG:4326&CQL_FILTER='+encodeURIComponent(cql);
   fetch(u).then(function(r){return r.json();}).then(function(j){var lim=new Date();lim.setFullYear(lim.getFullYear()-1);var ha=0,n=0,rec=0;
    (j.features||[]).forEach(function(f){var p=f.properties;n++;ha+=+p.area_ha||0;var recent=new Date(p.detected_at)>=lim;if(recent)rec++;
