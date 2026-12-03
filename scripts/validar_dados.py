@@ -84,6 +84,36 @@ for arq, (cols, nao_neg) in ESPERADO.items():
         if len(anos) != len(set(anos)):
             erro(arq, "há anos repetidos")
 
+# relatos da população (aba Participe): estrutura e proteção de dados pessoais
+import re
+p = DADOS / "relatos.csv"
+if not p.exists():
+    erro("relatos.csv", "arquivo não encontrado")
+else:
+    with open(p, encoding="utf-8-sig", newline="") as f:
+        rd = csv.DictReader(f); linhas = list(rd); campos = rd.fieldnames or []
+    falt = [c for c in ["protocolo", "mes", "categoria", "distrito", "situacao", "resumo", "lat", "lon"] if c not in campos]
+    if falt:
+        erro("relatos.csv", f"faltam as colunas {falt}")
+    proibidas = [c for c in campos if c.lower() in ("nome", "contato", "email", "telefone", "descricao", "lat_exata", "lon_exata", "foto1", "foto2")]
+    if proibidas:
+        erro("relatos.csv", f"colunas com dados pessoais não podem ser publicadas: {proibidas}")
+    vistos = set()
+    for i, l in enumerate(linhas, start=2):
+        if l.get("protocolo") in vistos:
+            erro("relatos.csv", f"linha {i}: protocolo repetido ({l.get('protocolo')})")
+        vistos.add(l.get("protocolo"))
+        if l.get("lat") or l.get("lon"):
+            try:
+                la, lo = float(l["lat"]), float(l["lon"])
+                if not (-20.70 <= la <= -20.10 and -44.00 <= lo <= -43.35):
+                    erro("relatos.csv", f"linha {i}: coordenada fora de Ouro Preto ({la}, {lo})")
+            except ValueError:
+                erro("relatos.csv", f"linha {i}: lat/lon não numéricos")
+        texto = " ".join(l.get(c, "") for c in ("resumo", "encaminhamento"))
+        if re.search(r"[\w.+-]+@[\w-]+\.[\w.]+|\(?\d{2}\)?\s?9?\d{4}-?\d{4}", texto):
+            erro("relatos.csv", f"linha {i}: o resumo ou o encaminhamento parece conter e-mail ou telefone")
+
 if erros:
     print("Problemas encontrados nos dados:\n")
     print("\n".join(" - " + e for e in erros))

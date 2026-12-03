@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Painel e Mapa de Dados PromoSAT-OP · Ouro Preto</title>
 <meta name="description" content="Painel de indicadores socioambientais do território de Ouro Preto (MG), do Programa de Monitoramento Socioambiental do Território Ouro-pretano (PromoSAT-OP), LiGA/UFOP.">
-<link rel="stylesheet" href="css/painel.css?v=2">
+<link rel="stylesheet" href="css/painel.css?v=3">
 <link rel="icon" href="assets/logo_promosat_branco.png">
 
 </head>
@@ -24,6 +24,7 @@
     <button role="tab" data-v="resumo" aria-selected="true">Resumo</button>
     <button role="tab" data-v="indicadores" aria-selected="false">25 Indicadores P-S-R</button>
     <button role="tab" data-v="mapa" aria-selected="false">Mapa interativo</button>
+    <button role="tab" data-v="participe" aria-selected="false">Participe</button>
     <button role="tab" data-v="vegetacao" aria-selected="false">Vegetação</button>
     <button role="tab" data-v="urbanizacao" aria-selected="false">Urbanização</button>
     <button role="tab" data-v="mineracao" aria-selected="false">Mineração</button>
@@ -70,6 +71,59 @@
     <div style="overflow-x:auto"><table class="data ind-table" id="indTable"></table></div>
   </div>
   <p class="note">Grupos: <b>Pressão</b> (o que altera o território), <b>Estado</b> (como ele está) e <b>Resposta</b> (o que a sociedade e o poder público fazem), no modelo Pressão–Estado–Resposta. Ritmos pela inclinação de Sen desde 2015, salvo indicação em contrário.</p>
+</section>
+
+<!-- PARTICIPE -->
+<section class="view" id="v-participe">
+  <h2>Participe do monitoramento</h2>
+  <p class="lead">Quem vive em Ouro Preto vê primeiro o que muda no território. Envie ao PromoSAT-OP relatos de problemas ambientais, sugestões e correções de dados. Os relatos são triados todo mês; os verificados entram no mapa do painel, e o andamento de cada um fica público nesta página.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Envie um relato</h3>
+      <p class="sub">Desmatamento, queimadas, mineração, barragens, água e esgoto, lixo, loteamentos irregulares, danos a cavernas e nascentes, fauna. Também vale sugerir indicadores ou apontar um dado errado no painel.</p>
+      <ul class="pt-list">
+        <li>Leva cerca de 3 minutos e funciona no celular, com localização no mapa e fotos.</li>
+        <li>Pode ser anônimo. Se quiser retorno, deixe um contato, que nunca é publicado.</li>
+        <li>Ao final você recebe um número de protocolo para acompanhar o relato aqui.</li>
+      </ul>
+      <div id="ptForm"></div>
+      <p class="pt-warn"><b>Segurança em primeiro lugar.</b> Não entre em áreas de mina, barragens, propriedades privadas ou locais de risco para registrar algo, e não fotografe pessoas.</p>
+    </div>
+    <div class="card">
+      <h3>Denúncia oficial: a quem recorrer</h3>
+      <p class="sub">O PromoSAT-OP é um projeto de extensão da UFOP e não tem poder de fiscalização. Para que um órgão público apure, registre a denúncia também no canal competente. A maioria aceita denúncias anônimas; guarde o protocolo e, se quiser, informe-o no seu relato.</p>
+      <table class="data pt-canais"><tbody>
+        <tr><td><b>Risco imediato</b><br><span class="sub">fogo se espalhando, trincas ou vazamento em barragem, deslizamento</span></td><td>Bombeiros <b>193</b> · Defesa Civil <b>199</b> · Polícia Militar, inclusive a de Meio Ambiente, <b>190</b></td></tr>
+        <tr><td><b>Desmatamento, queimadas, poluição, mineração irregular, fauna</b><br><span class="sub">fiscalização ambiental estadual</span></td><td>Semad: LigMinas <b>155, opção 7</b>, ou <a href="https://meioambiente.mg.gov.br/web/semad/formulario-denuncia" target="_blank" rel="noopener">formulário de denúncia</a></td></tr>
+        <tr><td><b>Infrações de competência federal</b></td><td>Ibama: Linha Verde <b>0800 061 8080</b> ou <a href="https://www.gov.br/pt-br/servicos/apresentar-denuncia-ambiental" target="_blank" rel="noopener">denúncia pelo Fala.BR</a></td></tr>
+        <tr><td><b>Lavra irregular e barragens de mineração</b></td><td>Agência Nacional de Mineração: <a href="https://www.gov.br/pt-br/servicos/denunciar-irregularidades-na-area-ou-na-atividade-de-mineracao" target="_blank" rel="noopener">denúncia pelo Fala.BR</a>, que pode ser anônima</td></tr>
+        <tr><td><b>Danos coletivos ao meio ambiente ou omissão do poder público</b></td><td>Ministério Público de Minas Gerais: Ouvidoria, <b>127</b>, ou <a href="https://aplicacao.mpmg.mp.br/ouvidoria/service/ouvidoria" target="_blank" rel="noopener">formulário online</a></td></tr>
+        <tr><td><b>Obras, loteamentos e uso do solo urbano</b></td><td><a href="https://www.ouropreto.mg.gov.br/" target="_blank" rel="noopener">Prefeitura de Ouro Preto</a> (zoneamento e posturas municipais)</td></tr>
+      </tbody></table>
+      <div class="src"><span>Canais conferidos em dezembro de 2026.</span></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>O que acontece com seu relato</h3>
+    <ol class="pt-steps">
+      <li><b>Recebido.</b> O relato chega à coordenação do projeto com um número de protocolo.</li>
+      <li><b>Triagem mensal.</b> Todo mês a coordenação lê os relatos novos e separa sugestões, correções de dados e problemas ambientais.</li>
+      <li><b>Verificação.</b> O problema é conferido com imagens de satélite, licenças, autorizações e outras bases públicas. Relatos que não puderem ser confirmados ficam registrados como "não confirmado".</li>
+      <li><b>Encaminhamento.</b> Casos graves podem ser comunicados pelo projeto ao órgão competente, sem identificar quem relatou.</li>
+      <li><b>Publicação.</b> A situação de cada protocolo aparece na tabela abaixo. Relatos verificados, com autorização de quem enviou, entram no Mapa interativo com localização aproximada (cerca de 500 m) e um resumo escrito pela equipe.</li>
+    </ol>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Acompanhe os relatos</h3>
+    <p class="sub" id="ptSub">Busque pelo seu protocolo ou veja todos os relatos já triados.</p>
+    <input id="ptBusca" class="pt-busca" type="search" placeholder="Protocolo (ex.: OP-2612-a1b2)" aria-label="Buscar relato pelo protocolo">
+    <div class="tablewrap on" id="ptTab" style="display:block"></div>
+    <div class="src"><span>Atualizado a cada triagem mensal · <a href="dados/relatos.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-goto="mapa">Ver relatos no Mapa interativo →</button></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Privacidade</h3>
+    <p class="sub" style="margin:0">Nome e contato, quando informados, são vistos apenas pela coordenação do PromoSAT-OP (LiGA/UFOP), usados só para analisar o relato e dar retorno, e nunca publicados ou repassados sem autorização (Lei nº 13.709/2018, LGPD). No mapa público não aparecem nomes, contatos nem fotos de pessoas, e a localização é aproximada. Para pedir a exclusão dos seus dados, escreva para <a href="mailto:alberto.fonseca@ufop.edu.br">alberto.fonseca@ufop.edu.br</a> informando o protocolo.</p>
+  </div>
 </section>
 
 <!-- VEGETACAO -->
@@ -257,6 +311,7 @@
 
 <script src="js/painel.js?v=3"></script>
 <script src="js/mineracao.js"></script>
-<script src="js/webgis.js?v=6"></script>
+<script src="js/webgis.js?v=7"></script>
+<script src="js/participe.js?v=1"></script>
 </body>
 </html>
