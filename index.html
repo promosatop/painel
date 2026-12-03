@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://promosatop.github.io/painel/assets/timelapse_poster.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=5">
+<link rel="stylesheet" href="css/painel.css?v=6">
 <link rel="icon" href="assets/logo_promosat_branco.png">
 
 </head>
@@ -313,7 +313,7 @@
       <h3 style="margin-top:12px">Métodos</h3>
       <p class="sub" style="color:var(--text-primary)">Tendências pelo teste de Mann-Kendall modificado (Hamed e Rao), com p &lt; 0,05, e taxas pela inclinação de Sen. Valores financeiros em reais correntes por habitante. Detalhes, limitações e referências completas estão nos anexos do relatório.</p>
       <h3 style="margin-top:12px">Dados abertos</h3>
-      <p class="sub" style="color:var(--text-primary)">Todos os números deste painel estão em arquivos CSV, com licença CC BY 4.0, no repositório <a href="https://github.com/promosatop/painel" target="_blank" rel="noopener">github.com/promosatop/painel</a>. Encontrou um erro? <a href="https://github.com/promosatop/painel/issues" target="_blank" rel="noopener">Avise aqui</a>.</p>
+      <p class="sub" style="color:var(--text-primary)">Todos os números deste painel estão em arquivos CSV, com licença CC BY 4.0, no repositório <a href="https://github.com/promosatop/painel" target="_blank" rel="noopener">github.com/promosatop/painel</a>. Encontrou um erro? <button class="linkbtn lk" data-goto="correcoes">Veja como avisar</button>.</p>
       <ul class="sub" id="dataLinks" style="color:var(--text-primary);padding-left:18px;margin:4px 0"></ul>
       <div class="src"><button class="linkbtn" id="dlCsv">Baixar todos os dados num só arquivo (CSV)</button></div>
     </div>
@@ -322,18 +322,40 @@
       <p class="sub" style="color:var(--text-primary)">Os dados e análises apresentados podem conter equívocos e pequenas divergências em relação a outras fontes, por diferenças de método, de data de acesso ou de versão das bases. Comparações com a edição de 2022 devem considerar as mudanças nas coleções do MapBiomas.</p>
       <h3 style="margin-top:12px">Créditos</h3>
       <p class="sub" style="color:var(--text-primary)">Coordenação: Alberto Fonseca, Laboratório de Gestão Ambiental (LiGA), Departamento de Engenharia Ambiental, Universidade Federal de Ouro Preto. O PromoSAT teve apoio financeiro do CNPq (processo 311990/2021-5).</p>
-      <p class="sub" style="color:var(--text-primary)">Relatório completo: <a href="https://liga.ufop.br/promosat" target="_top">liga.ufop.br/promosat</a></p>
+      <p class="sub" style="color:var(--text-primary)">Relatório completo: <a href="promosat-op_2026_estado_socioambiental_ouro_preto.pdf" target="_blank" rel="noopener">O Estado Socioambiental do Território Ouro-pretano (PDF)</a></p>
+      <h3 style="margin-top:12px">Privacidade</h3>
+      <p class="sub" style="color:var(--text-primary)">Este painel conta as visitas com o <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>, um contador de código aberto que não usa cookies nem coleta dados pessoais. Os números servem apenas para acompanhar o alcance do projeto. Os dados enviados pela aba Participe! seguem a política descrita naquela aba.</p>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card" id="citar">
+      <h3>Como citar</h3>
+      <p class="sub">Você pode usar, copiar, adaptar e redistribuir os textos, gráficos e dados deste painel para qualquer fim, inclusive comercial, desde que cite a fonte. O conteúdo está sob a licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" target="_blank" rel="license noopener">Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)</a>; o código, sob a <a href="https://github.com/promosatop/painel/blob/main/LICENSE" target="_blank" rel="noopener">licença MIT</a>.</p>
+      <div class="cite"><div class="cite-h">Painel <button class="linkbtn" data-copy="citePainel">copiar</button></div>
+        <p id="citePainel">FONSECA, Alberto. <i>Painel do Estado Socioambiental do Território Ouro-pretano</i>: indicadores, mapa interativo e monitoramento participativo. Ouro Preto: Laboratório de Gestão Ambiental (LiGA), Universidade Federal de Ouro Preto, 2026. Disponível em: https://promosatop.github.io/painel/. Acesso em: <span class="cite-hoje"></span>.</p></div>
+      <div class="cite"><div class="cite-h">Relatório <button class="linkbtn" data-copy="citeRel">copiar</button></div>
+        <p id="citeRel">FONSECA, Alberto. <i>O Estado Socioambiental do Território Ouro-pretano</i>: relatório PromoSAT-OP 2026. Ouro Preto: Laboratório de Gestão Ambiental (LiGA), Universidade Federal de Ouro Preto, 2026. Disponível em: https://promosatop.github.io/painel/promosat-op_2026_estado_socioambiental_ouro_preto.pdf. Acesso em: <span class="cite-hoje"></span>.</p></div>
+      <p class="sub" style="margin:10px 0 0">Formato ABNT (NBR 6023). Os dados de origem (MapBiomas, IBGE, INPE, IDE-Sisema e outros) mantêm suas próprias licenças e formas de citação, indicadas nas fontes de cada gráfico e camada.</p>
+    </div>
+    <div class="card" id="correcoes">
+      <h3>Registro de correções</h3>
+      <p class="sub">Todo erro encontrado depois da publicação é corrigido e registrado aqui, com o valor anterior e o novo, para que qualquer pessoa possa conferir o que mudou e por quê. Mudanças de redação que não alteram números ou conclusões não são listadas.</p>
+      <div id="corTab" class="tablewrap on" style="display:block"></div>
+      <p class="sub" style="margin:10px 0 0"><b>Encontrou um erro?</b> Envie pelo <button class="linkbtn lk" data-goto="participe">formulário de relatos</button> (opção "correção de dado") ou escreva para <a href="mailto:alberto.fonseca@ufop.edu.br?subject=Corre%C3%A7%C3%A3o%20no%20painel%20PromoSAT-OP">alberto.fonseca@ufop.edu.br</a>. Toda indicação é analisada, e as procedentes entram neste registro.</p>
+      <div class="src"><span><a href="dados/correcoes.csv">baixar o registro (CSV)</a></span></div>
     </div>
   </div>
 </section>
 </main>
-<footer>PromoSAT-OP · Programa de Monitoramento Socioambiental do Território Ouro-pretano · LiGA/UFOP · Apoio CNPq 311990/2021-5 · Dados atualizados em dezembro de 2026.</footer>
+<footer>PromoSAT-OP · Programa de Monitoramento Socioambiental do Território Ouro-pretano · LiGA/UFOP · Apoio CNPq 311990/2021-5 · Dados atualizados em dezembro de 2026 · Conteúdo e dados sob licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" target="_blank" rel="license noopener">CC BY 4.0</a> · <button class="linkbtn lk" data-goto="citar">Como citar</button> · <button class="linkbtn lk" data-goto="correcoes">Correções</button></footer>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/painel.js?v=4"></script>
+<script src="js/painel.js?v=5"></script>
 <script src="js/mineracao.js"></script>
 <script src="js/webgis.js?v=10"></script>
 <script src="js/participe.js?v=2"></script>
+<script src="js/sobre.js?v=1"></script>
+<script src="js/contador.js?v=1"></script>
 </body>
 </html>

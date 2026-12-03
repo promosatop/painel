@@ -7,8 +7,11 @@ https://creativecommons.org/licenses/by/4.0/deed.pt_BR
 Você pode copiar, redistribuir, adaptar e usar os dados para qualquer fim, inclusive comercial,
 desde que dê o crédito:
 
-> Fonseca, A. (2026). *PromoSAT-OP: painel de dados do Estado Socioambiental do Território Ouro-pretano*.
-> Laboratório de Gestão Ambiental (LiGA), Universidade Federal de Ouro Preto. https://github.com/promosatop/painel
+> FONSECA, Alberto. *Painel do Estado Socioambiental do Território Ouro-pretano*: indicadores, mapa interativo e
+> monitoramento participativo. Ouro Preto: Laboratório de Gestão Ambiental (LiGA), Universidade Federal de Ouro Preto, 2026.
+> Disponível em: https://promosatop.github.io/painel/.
+
+Veja também a seção "Como citar" na aba Sobre do painel e o registro de correções (`dados/correcoes.csv`).
 
 Os dados derivam de bases públicas (MapBiomas, IBGE, SINISA/SNIS, SICONFI, IDE-Sisema, IDE Ouro Preto e outras),
 que mantêm suas próprias licenças e condições de citação. O MapBiomas, por exemplo, pede a citação

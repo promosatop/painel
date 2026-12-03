@@ -107,3 +107,8 @@ nav.tabs .tm-btn.on{color:#fff;border-bottom-color:var(--brand)}
 .ps-foot{font-size:13px;color:var(--text-secondary);margin:12px 0 0}
 .ps-foot .linkbtn{font-size:13px}
 .lead .linkbtn.lk{font-size:inherit;color:var(--brand-ink);font-weight:600}
+.cite{background:var(--surface-2,rgba(0,0,0,.035));border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-top:10px}
+.cite-h{font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.04em;color:var(--text-secondary);display:flex;justify-content:space-between}
+.cite p{font-size:13px;line-height:1.5;margin:4px 0 0;color:var(--text-primary);word-break:break-word}
+table.cor td{font-size:13px}.cor-antes{text-decoration:line-through;color:var(--text-secondary)}
+footer .linkbtn.lk{font-size:inherit;color:inherit;text-decoration:underline}
