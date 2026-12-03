@@ -348,13 +348,16 @@ FONTES = [
     ("Processos minerários da ANM (IDE-Sisema)", "mineracao_processos_anm_fase.csv", processos_anm),
     ("SICONFI/DCA (Tesouro) e estimativas de população (IBGE)", "financas_municipais.csv", financas),
     ("IBGE, Cadastro Central de Empresas", "emprego_industria_extrativa.csv", emprego),
-    ("ANM, arrecadação da CFEM", "mineracao_cfem_substancia.csv", cfem),
 ]
+# CFEM por substância: o servidor da ANM derruba o download a partir do GitHub Actions
+# (conexão reiniciada). A função cfem() fica disponível para rodar à mão:
+#   python scripts/atualizar_dados.py cfem
+FONTES_MANUAIS = [("ANM, arrecadação da CFEM", "mineracao_cfem_substancia.csv", cfem)]
 
 
 def main():
     so = set(sys.argv[1:])
-    for fonte, arq, fn in FONTES:
+    for fonte, arq, fn in FONTES + (FONTES_MANUAIS if 'cfem' in so else []):
         if so and fn.__name__ not in so:
             continue
         try:

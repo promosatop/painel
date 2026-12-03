@@ -85,7 +85,7 @@ function buildSide(){
 function findL(id){var r=null;GRUPOS.forEach(function(g){g.c.forEach(function(L){if(L.id===id)r=L;});});return r;}
 function wmsName(L){return 'IDE:'+L.w+(L.ano?L.ano:'');}
 function geoLayer(L){
- var M=GEO;if(L.id==='lim')return window.L.polygon(M.municipio.map(dec),{color:'#1c1b19',weight:2.5,fill:false,interactive:false});
+ var M=GEO;if(L.id==='lim'){var pl=M.municipio.map(dec);return window.L.featureGroup([window.L.polygon(pl,{color:'#1c1b19',opacity:.55,weight:5.5,fill:false,interactive:false}),window.L.polygon(pl,{color:'#ffa31a',weight:2.8,fill:false,interactive:false})]);}
  if(L.id==='dis'){var g=window.L.layerGroup();M.distritos.forEach(function(d){var p=window.L.polygon(d.p.map(dec),{color:'#555',weight:1,dashArray:'4 3',fillOpacity:0});p.bindTooltip(d.nome,{sticky:true});p.addTo(g);});return g;}
  if(L.id==='mask'){var world=[[-90,-180],[-90,180],[90,180],[90,-180]];return window.L.polygon([world].concat(M.municipio.map(dec)),{stroke:false,fillColor:'#1c1b19',fillOpacity:.35,interactive:false});}
  if(L.id==='ada'){var g2=window.L.layerGroup();M.ada.forEach(function(a){var p=window.L.polygon(a[6].map(dec),{color:GCOR[a[0]],weight:1,fillColor:GCOR[a[0]],fillOpacity:.75});
