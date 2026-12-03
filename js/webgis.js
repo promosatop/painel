@@ -120,12 +120,12 @@ function featureInfo(e){
   pop.setContent('<div class="wg-pop">'+(h||'Nenhum dado das camadas ligadas neste ponto.')+'</div>');});
 }
 function bases(){
- var defs=[['Mapa claro','https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png','© OpenStreetMap, © CARTO'],
+ var defs=[['Mapa claro','https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}','Mapa base © Esri, HERE, Garmin, © OpenStreetMap'],
   ['Satélite','https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}','Imagens © Esri, Maxar, Earthstar Geographics'],
   ['Ruas','https://tile.openstreetmap.org/{z}/{x}/{y}.png','© colaboradores do OpenStreetMap'],
   ['Relevo','https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png','© OpenStreetMap, SRTM, © OpenTopoMap (CC-BY-SA)']];
  var box=document.getElementById('wgBases');
- defs.forEach(function(d,i){BASES[d[0]]=window.L.tileLayer(d[1],{attribution:d[2],maxZoom:i===3?17:19});var bt=document.createElement('button');bt.textContent=d[0];bt.onclick=function(){setBase(d[0]);};box.appendChild(bt);});
+ defs.forEach(function(d,i){BASES[d[0]]=window.L.tileLayer(d[1],{attribution:d[2],maxZoom:i===3?17:(i===0?16:19)});var bt=document.createElement('button');bt.textContent=d[0];bt.onclick=function(){setBase(d[0]);};box.appendChild(bt);});
  setBase('Mapa claro');
 }
 function setBase(n){if(CURBASE)MAP.removeLayer(CURBASE);CURBASE=BASES[n].addTo(MAP);CURBASE.bringToBack();document.querySelectorAll('#wgBases button').forEach(function(b){b.classList.toggle('on',b.textContent===n);});}
