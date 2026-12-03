@@ -23,9 +23,11 @@
     <button role="tab" data-v="resumo" aria-selected="true">Resumo</button>
     <button role="tab" data-v="indicadores" aria-selected="false">25 indicadores</button>
     <button role="tab" data-v="vegetacao" aria-selected="false">Vegetação</button>
-    <button role="tab" data-v="pressoes" aria-selected="false">Mineração e cidade</button>
+    <button role="tab" data-v="urbanizacao" aria-selected="false">Urbanização</button>
+    <button role="tab" data-v="mineracao" aria-selected="false">Mineração</button>
     <button role="tab" data-v="vizinhos" aria-selected="false">Comparação regional</button>
     <button role="tab" data-v="financas" aria-selected="false">Finanças e emprego</button>
+    <button role="tab" data-v="relatorios" aria-selected="false">Relatórios Oficiais</button>
     <button role="tab" data-v="sobre" aria-selected="false">Sobre os dados</button>
   </nav>
 </header>
@@ -101,18 +103,21 @@
       <div class="src"><span>Fonte: MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cAgua">Ver dados</button></div>
       <div class="tablewrap" id="t-cAgua"></div>
     </div>
+    <div class="card">
+      <h3>Silvicultura, 1985–2025</h3>
+      <p class="sub">Hectares de florestas plantadas.</p>
+      <div class="chart" id="cSil"></div>
+      <div class="src"><span>Fonte: MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cSil">Ver dados</button></div>
+      <div class="tablewrap" id="t-cSil"></div>
+    </div>
   </div>
 </section>
 
-<!-- PRESSOES -->
-<section class="view" id="v-pressoes">
-  <h2>Mineração e cidade</h2>
-  <p class="lead">A mineração cresceu 25% em três anos. A cidade cresce sobretudo fora das zonas onde o plano diretor de 2011 previa o adensamento: entre 2022 e 2025, só 3% da nova área urbanizada ficou nas zonas de adensamento, e um terço surgiu fora de qualquer zona urbana.</p>
-  <div class="mini" style="margin-bottom:16px">
-    <div class="card"><h3>Mineração</h3><p class="sub">Hectares, 1985–2025</p><div class="chart" id="cMin"></div><div class="src"><span>MapBiomas, Col. 11</span><button class="linkbtn" data-table="cMin">Ver dados</button></div><div class="tablewrap" id="t-cMin"></div></div>
-    <div class="card"><h3>Área urbanizada</h3><p class="sub">Hectares, 1985–2025</p><div class="chart" id="cUrb"></div><div class="src"><span>MapBiomas, Col. 11</span><button class="linkbtn" data-table="cUrb">Ver dados</button></div><div class="tablewrap" id="t-cUrb"></div></div>
-    <div class="card"><h3>Silvicultura</h3><p class="sub">Hectares, 1985–2025</p><div class="chart" id="cSil"></div><div class="src"><span>MapBiomas, Col. 11</span><button class="linkbtn" data-table="cSil">Ver dados</button></div><div class="tablewrap" id="t-cSil"></div></div>
-  </div>
+<!-- URBANIZACAO -->
+<section class="view" id="v-urbanizacao">
+  <h2>Urbanização</h2>
+  <p class="lead">A área urbanizada cresce sobretudo fora das zonas onde o plano diretor de 2011 previa o adensamento: entre 2022 e 2025, só 3% da nova área urbanizada ficou nas zonas de adensamento, e um terço surgiu fora de qualquer zona urbana.</p>
+  <div class="card" style="margin-bottom:16px"><h3>Área urbanizada, 1985–2025</h3><p class="sub">Hectares</p><div class="chart" id="cUrb"></div><div class="src"><span>Fonte: MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cUrb">Ver dados</button></div><div class="tablewrap" id="t-cUrb"></div></div>
   <div class="card">
     <h3>Onde a cidade cresceu: nova área urbanizada por zona do zoneamento de 2011, 2022–2025</h3>
     <p class="sub">Ganho bruto em hectares (total: 238,6 ha). Zonas de adensamento (ZA) são onde o plano previa concentrar o crescimento.</p>
@@ -121,6 +126,13 @@
     <div class="src"><span>Fonte: cálculos do PromoSAT com MapBiomas (10 m, 2022 e 2025) e zoneamento oficial de 2011 (IDE-OP). Não usa o zoneamento consolidado de 2024, que não é oficial.</span><button class="linkbtn" data-table="cZonas">Ver dados</button></div>
     <div class="tablewrap" id="t-cZonas"></div>
   </div>
+</section>
+
+<!-- MINERACAO -->
+<section class="view" id="v-mineracao">
+  <h2>Mineração</h2>
+  <p class="lead">A área minerada cresceu 25% em três anos, de 4.463 ha em 2022 para 5.587 ha em 2025. A comparação com Mariana e Itabirito está na aba Comparação regional, e a receita da CFEM, na aba Finanças e emprego.</p>
+  <div class="card"><h3>Área minerada, 1985–2025</h3><p class="sub">Hectares</p><div class="chart" id="cMin"></div><div class="src"><span>Fonte: MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cMin">Ver dados</button></div><div class="tablewrap" id="t-cMin"></div></div>
 </section>
 
 <!-- VIZINHOS -->
@@ -151,6 +163,24 @@
       <h3>2027: uma oportunidade</h3>
       <p class="sub" style="font-size:14px;color:var(--text-primary)">A Lei nº 8.001/1990 recomenda aplicar pelo menos 20% da CFEM em diversificação econômica e desenvolvimento científico e tecnológico. Ouro Preto não publica a destinação da CFEM. Com a receita prevista para 2027, há espaço para investir em saneamento, recuperação de áreas degradadas, unidades de conservação e fiscalização.</p>
       <div class="src"><span>Ver o capítulo 5 do relatório</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATORIOS -->
+<section class="view" id="v-relatorios">
+  <h2>Relatórios Oficiais</h2>
+  <p class="lead">Os relatórios do PromoSAT-OP trazem as análises completas, os métodos e as referências por trás dos números deste painel.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>O Estado Socioambiental do Território Ouro-pretano (2026)</h3>
+      <p class="sub">Edição atual e base deste painel: 25 indicadores de pressão, estado e resposta, com dados até 2025.</p>
+      <div class="src"><a class="linkbtn" href="https://liga.ufop.br/sites/default/files/liga/files/promosat-op_2026_estado_socioambiental_ouro_preto.pdf" target="_blank" rel="noopener">Baixar o relatório de 2026 (PDF, 3,2 MB)</a></div>
+    </div>
+    <div class="card">
+      <h3>Relatório de 2022</h3>
+      <p class="sub">Edição anterior do relatório do PromoSAT-OP.</p>
+      <div class="src"><a class="linkbtn" href="https://doi.org/10.13140/RG.2.2.18723.32802/1" target="_blank" rel="noopener">Acessar o relatório de 2022 (DOI)</a></div>
     </div>
   </div>
 </section>
