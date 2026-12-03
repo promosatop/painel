@@ -12,10 +12,12 @@ var GRUPOS=[
  {t:'Limites e base',c:[
   {id:'lim',n:'Limite municipal',k:'geo',on:true,src:'IDE-Sisema'},
   {id:'dis',n:'Distritos',k:'geo',on:true,src:'FJP/IDE-OP (2023)'},
-  {id:'zon',n:'Zoneamento urbano de 2011 (vigente)',k:'zon',src:'LC nº 93/2011, Prefeitura de Ouro Preto (IDE-OP)'},
+  {id:'zon',n:'Zoneamento urbano de 2011 (vigente)',k:'zon',on:true,src:'LC nº 93/2011, Prefeitura de Ouro Preto (IDE-OP)'},
+  {id:'bac',n:'Sub-bacias hidrográficas',k:'gj',url:'dados/mapa_subbacias.json',src:'Ottobacias da ANA (BHO 2017), via IDE-Sisema; agrupamento PromoSAT'},
+  {id:'set',n:'Setores censitários (Censo 2022)',k:'gj',url:'dados/mapa_setores_censitarios.json',src:'IBGE, Censo 2022, via IDE-Sisema'},
   {id:'mask',n:'Esmaecer fora do município',k:'geo',on:true}]},
  {t:'Mineração e licenças',c:[
-  {id:'ada',n:'ADAs do licenciamento, por tipologia',k:'geo',on:true,src:'SLA/Semad; PromoSAT'},
+  {id:'ada',n:'ADAs do licenciamento, por tipologia',k:'geo',src:'SLA/Semad; PromoSAT'},
   {id:'bar',n:'Barragens (cadastro 2024)',k:'geo',src:'Feam, via IDE-Sisema'},
   {id:'anm',n:'Processos minerários (ANM)',w:'ide_1706_mg_processos_minerarios_pol',o:.55,src:'ANM, via IDE-Sisema'},
   {id:'lic',n:'Licenças emitidas (SLA)',w:'ide_2101_mg_empreendimentos_licenciados_pto',src:'Semad, via IDE-Sisema'},
@@ -128,6 +130,17 @@ function fogLayer(L){var g=window.L.featureGroup();LIVE.fog='';var per=L.per||'a
    LIVE.fog=(fs.length?nfd(fs.length)+(fs.length===1?' foco':' focos'):'Nenhum foco')+' em Ouro Preto '+lab;legend();})
   .catch(function(){LIVE.fog='Não foi possível consultar o INPE agora. Tente mais tarde.';legend();});
   return g;}
+var GJ={};
+var BCOR=['#1f77b4','#2a9d8f','#e76f51','#8e5ea2','#e9c46a','#3a86ff','#d62828','#6a994e','#bc6c25','#118ab2','#ef476f','#06d6a0'];
+function gjLayer(L){var g=window.L.featureGroup();
+ function draw(d){
+  if(L.id==='bac'){var i=0;window.L.geoJSON(d,{style:function(){var c=BCOR[(i++)%BCOR.length];return {color:'#0b3c5d',weight:1.6,fillColor:c,fillOpacity:.18};},
+    onEachFeature:function(f,l){var p=f.properties;l.bindPopup('<div class="wg-pop"><h5>'+esc(p.nome)+'</h5><table><tr><td>Área no município</td><td>'+nfd(p.km2_no_municipio,1)+' km²</td></tr><tr><td>Área total</td><td>'+nfd(p.km2_total,1)+' km²</td></tr><tr><td>Circunscrição hidrográfica</td><td>'+esc(p.ch)+'</td></tr><tr><td>Código otto</td><td>'+esc(p.otto)+'</td></tr></table><div class="sub" style="font-size:11px;margin-top:4px">"Interbacia" é a área que drena diretamente para o rio principal entre dois afluentes.</div></div>');l.options.bubblingMouseEvents=false;}}).addTo(g);}
+  else{window.L.geoJSON(d,{style:{color:'#6d597a',weight:.8,fillColor:'#b5838d',fillOpacity:.06},
+    onEachFeature:function(f,l){var p=f.properties;l.bindPopup('<div class="wg-pop"><h5>Setor censitário '+esc(p.setor)+'</h5><table><tr><td>Distrito</td><td>'+esc(p.distrito)+'</td></tr><tr><td>Pessoas (2022)</td><td>'+nfd(p.pessoas)+'</td></tr><tr><td>Domicílios</td><td>'+nfd(p.domicilios)+'</td></tr><tr><td>Moradores por domicílio</td><td>'+nfd(p.moradores_por_domicilio,1)+'</td></tr><tr><td>Área</td><td>'+nfd(p.area_km2,2)+' km²</td></tr></table></div>');l.options.bubblingMouseEvents=false;}}).addTo(g);}
+  LIVE[L.id]=(d.features||[]).length;legend();}
+ if(GJ[L.id])draw(GJ[L.id]);else fetch(L.url).then(function(r){return r.json();}).then(function(d){GJ[L.id]=d;draw(d);});
+ return g;}
 function setOp(L,v){L.op=+v;var lay=ACTIVE[L.id];if(!lay)return;if(lay.setOpacity)lay.setOpacity(L.op);else if(lay.eachLayer)lay.eachLayer(function(p){if(p.setStyle)p.setStyle({fillOpacity:L.op});});}
 function toggle(L,on){
  var it=item(L);if(it)it.classList.toggle('on',on);
@@ -137,6 +150,7 @@ function toggle(L,on){
   else if(L.k==='zon'){lay=zonLayer(L);}
   else if(L.k==='ucm'){lay=ucmLayer(L);}
   else if(L.k==='rel'){lay=relLayer(L);}
+  else if(L.k==='gj'){lay=gjLayer(L);}
   else if(L.k==='alt'){lay=altLayer(L);}
   else if(L.k==='fog'){lay=fogLayer(L);}
   else lay=geoLayer(L);
@@ -149,6 +163,8 @@ function legend(){
  var h='';
  if(ACTIVE.ada){h+='<b>ADAs por tipologia</b>';GEO.grupos.forEach(function(g,i){h+='<div><span class="wg-sw" style="background:'+GCOR[i]+'"></span>'+esc(g)+'</div>';});}
  if(ACTIVE.bar)h+='<b>Barragens</b><div><span class="wg-sw" style="background:#1c1b19;border-radius:50%"></span>Dano potencial alto</div><div><span class="wg-sw" style="background:#fff;border:2px solid #1c1b19;border-radius:50%"></span>Outras</div>';
+ if(ACTIVE.bac)h+='<b>Sub-bacias hidrográficas</b><div>'+(LIVE.bac||'')+' sub-bacias e interbacias (ottobacias de nível 7); clique para ver o nome</div><div class="sub" style="font-size:11px">Fonte: ANA (BHO 2017), via IDE-Sisema; agrupamento PromoSAT</div>';
+ if(ACTIVE.set)h+='<b>Setores censitários (2022)</b><div>'+(LIVE.set||'')+' setores; clique para ver população e domicílios</div><div class="sub" style="font-size:11px">Fonte: IBGE, Censo 2022, via IDE-Sisema</div>';
  if(ACTIVE.alt){h+='<b>Alertas de desmatamento (MapBiomas Alerta)</b>'+(LIVE.alt?'<div>'+LIVE.alt+'</div>':'<div>Carregando…</div>')+'<div><span class="wg-sw" style="background:#ffd23f;border:1px solid #7a1d0c"></span>Detectado nos últimos 12 meses</div><div><span class="wg-sw" style="background:#d81b1b;border:1px solid #7a1d0c"></span>Mais antigo</div><div class="sub" style="font-size:11px">Clique num alerta para ver o laudo. Fonte: MapBiomas Alerta, ao vivo.</div>';}
  if(ACTIVE.fog){h+='<b>Focos de calor (INPE)</b>'+(LIVE.fog?'<div>'+LIVE.fog+'</div>':'<div>Carregando…</div>')+'<div class="sub" style="font-size:11px">Satélite de referência do INPE, que permite comparar anos. Um foco indica fogo ativo no momento da passagem do satélite, não a área queimada. Fonte: Programa Queimadas/INPE, ao vivo.</div>';}
  if(ACTIVE.rel){var nr=REL.filter(function(r){return isFinite(parseFloat(r.lat));}).length;h+='<b>Relatos verificados</b>'+(nr?'<div>'+nr+' relato(s) publicado(s), localização aproximada</div>':'<div>Ainda não há relatos publicados</div>');}
