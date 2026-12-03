@@ -2,7 +2,7 @@
    Para ativar, crie a conta gratuita em https://www.goatcounter.com e cole aqui o código escolhido
    (o que vem antes de .goatcounter.com). Enquanto estiver vazio, nada é contado nem carregado. */
 (function(){
-var GC_CODE='';
+var GC_CODE='promosatop';
 if(!GC_CODE||/^(localhost|127\.)/.test(location.hostname))return;
 var last='';
 function path(){return location.pathname+(location.hash&&location.hash!=='#'?location.hash:'#resumo');}
