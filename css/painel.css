@@ -106,3 +106,4 @@ nav.tabs .tm-btn.on{color:#fff;border-bottom-color:var(--brand)}
 .ps-list b{display:block;font-size:15px;margin-bottom:2px}
 .ps-foot{font-size:13px;color:var(--text-secondary);margin:12px 0 0}
 .ps-foot .linkbtn{font-size:13px}
+.lead .linkbtn.lk{font-size:inherit;color:var(--brand-ink);font-weight:600}
