@@ -1,16 +1,62 @@
-## Hi there 👋
+# PromoSAT-OP · Painel de dados
 
-<!--
-**promosatop/promosatop** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Painel de indicadores do relatório **O Estado Socioambiental do Território Ouro-pretano (2026)**, do
+Programa de Monitoramento Socioambiental do Território Ouro-pretano (PromoSAT-OP), do
+Laboratório de Governança Ambiental (LiGA) da Universidade Federal de Ouro Preto.
 
-Here are some ideas to get you started:
+**Painel:** https://promosatop.github.io/painel/
+**Relatório completo:** https://liga.ufop.br/promosat
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+O painel acompanha 25 indicadores de pressão, estado e resposta do município de Ouro Preto (MG), com
+séries de uso e cobertura da terra de 1985 a 2025, expansão urbana pelas zonas do zoneamento oficial de 2011,
+saneamento, finanças municipais e comparação com Mariana e Itabirito.
+
+## Estrutura
+
+| Pasta ou arquivo | O que contém |
+|---|---|
+| `index.html` | A página do painel |
+| `css/`, `js/` | Aparência e funcionamento (gráficos feitos em SVG, sem bibliotecas externas) |
+| `dados/` | **Todos os números do painel**, em CSV. Ver o [dicionário de dados](dados/DICIONARIO.md) |
+| `assets/` | Logos |
+| `scripts/validar_dados.py` | Confere os CSV antes da publicação |
+| `.github/workflows/` | Rotina automática que roda a conferência a cada alteração nos dados |
+
+## Como atualizar um número
+
+1. Abra o arquivo em `dados/` no GitHub e clique no ícone de lápis (**Edit this file**).
+2. Altere o valor. Use **ponto** como separador decimal (`70.8`, não `70,8`) e não apague as vírgulas que separam as colunas.
+3. Clique em **Commit changes**. Em um ou dois minutos o painel publicado mostra o novo valor.
+4. A aba **Actions** mostra se a conferência automática passou (✓ verde) ou encontrou um problema (✗ vermelho, com a explicação).
+
+Os textos da tabela de indicadores (referência, situação atual, avaliação) estão em `dados/indicadores.csv`.
+A avaliação usa um destes códigos: `afastando`, `distante`, `proximo`, `na_referencia` ou `sem_dados`.
+Os quatro números de destaque da aba "Resumo" e os textos de introdução estão em `index.html`.
+
+## Encontrou um erro?
+
+Abra uma [issue](https://github.com/promosatop/painel/issues) descrevendo o problema e, se possível, a fonte correta.
+Os dados e análises podem conter equívocos e pequenas divergências em relação a outras fontes.
+
+## Embutir em outro site
+
+```html
+<iframe src="https://promosatop.github.io/painel/" title="Painel de dados PromoSAT-OP"
+        width="100%" height="950" style="border:0" loading="lazy"></iframe>
+```
+
+Para abrir direto numa aba, acrescente ao endereço `#indicadores`, `#vegetacao`, `#pressoes`, `#vizinhos`, `#financas` ou `#sobre`.
+
+## Fontes
+
+MapBiomas (Coleção 11; Fogo, Coleção 5.1; mapas de 10 m), IBGE, SINISA/SNIS, SICONFI, DataSUS, IDE-Sisema,
+IDE Ouro Preto (zoneamento de 2011 e unidades de conservação municipais) e Plano Municipal de Saneamento Básico (PLAMSAB 2025).
+Métodos e limitações estão nos anexos do relatório.
+
+## Licenças e citação
+
+- Dados e textos: [CC BY 4.0](LICENCA-DADOS.md)
+- Código: [MIT](LICENSE)
+- Como citar: veja [CITATION.cff](CITATION.cff) ou o botão **Cite this repository** ao lado.
+
+Coordenação: Alberto Fonseca (LiGA/UFOP). O PromoSAT teve apoio financeiro do CNPq (processo 311990/2021-5).

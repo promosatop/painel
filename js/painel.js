@@ -1,0 +1,190 @@
+let D = null;
+const MUN = ['Ouro Preto','Mariana','Itabirito'];
+const MV = {'Ouro Preto':'--s1','Mariana':'--s2','Itabirito':'--s3'};
+const css = v => getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(v).trim();
+const nf = (v,d=0) => v==null||isNaN(v) ? '–' : v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+const tip=document.getElementById('tip');
+function showTip(html,evt,host){tip.innerHTML=html;tip.style.opacity=1;const r=host.getBoundingClientRect();let x=evt.clientX+14,y=evt.clientY+14;const w=tip.offsetWidth,h=tip.offsetHeight;if(x+w>window.innerWidth-8)x=evt.clientX-w-14;if(y+h>window.innerHeight-8)y=evt.clientY-h-14;tip.style.left=(x+window.scrollX)+'px';tip.style.top=(y+window.scrollY)+'px';}
+function hideTip(){tip.style.opacity=0;}
+function niceTicks(min,max,n=5){const span=max-min||1;const step0=span/n;const mag=Math.pow(10,Math.floor(Math.log10(step0)));const s=[1,2,2.5,5,10].map(m=>m*mag).find(s=>s>=step0);const lo=Math.floor(min/s)*s,hi=Math.ceil(max/s)*s;const t=[];for(let v=lo;v<=hi+s/2;v+=s)t.push(+v.toFixed(10));return t;}
+
+const REG={};
+// ---- line chart ----
+function lineChart(id,o){REG[id]={type:'line',o};drawLine(id);}
+function drawLine(id){
+  const o=REG[id].o, host=document.getElementById(id); host.innerHTML='';
+  const W=Math.max(host.clientWidth,260), H=o.h||(W<420?220:260);
+  const m={t:12,r:o.directLabels?92:16,b:26,l:o.ylw||54};
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':o.aria||''},host);
+  const xs=o.x, all=o.series.flatMap(s=>s.values).filter(v=>v!=null).concat(o.ref?[o.ref.v]:[]);
+  let ymin=o.zero?0:Math.min(...all), ymax=Math.max(...all);
+  if(!o.zero){const pad=(ymax-ymin)*.08;ymin-=pad;ymax+=pad;}
+  const ticks=niceTicks(ymin,ymax,4); ymin=Math.min(ymin,ticks[0]); ymax=ticks[ticks.length-1]; if(o.zero) ymin=0;
+  const X=i=>m.l+(i/(xs.length-1))*(W-m.l-m.r), Y=v=>H-m.b-((v-ymin)/(ymax-ymin))*(H-m.t-m.b);
+  ticks.filter(t=>t>=ymin&&t<=ymax).forEach(t=>{el('line',{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),stroke:css('--grid'),'stroke-width':1},svg);const tx=el('text',{x:m.l-8,y:Y(t)+4,'text-anchor':'end','font-size':11.5,fill:css('--text-secondary'),'font-variant-numeric':'tabular-nums'},svg);tx.textContent=(o.yfmt||nf)(t);});
+  el('line',{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:css('--axis')},svg);
+  const step=xs.length>30?(W<500?10:5):(xs.length>12?(W<500?4:2):1);
+  xs.forEach((x,i)=>{if((x%step===0&&xs.length>12)||xs.length<=12&&(i%step===0)||i===xs.length-1&&xs.length<=12){const t=el('text',{x:X(i),y:H-m.b+17,'text-anchor':'middle','font-size':11.5,fill:css('--text-secondary')},svg);t.textContent=x;}});
+  if(o.ref){const y=Y(o.ref.v);el('line',{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:css('--text-secondary'),'stroke-dasharray':'5 4','stroke-width':1.3},svg);const t=el('text',{x:W-m.r,y:y-6,'text-anchor':'end','font-size':11.5,fill:css('--text-secondary')},svg);t.textContent=o.ref.label;}
+  o.series.forEach(s=>{let d='';s.values.forEach((v,i)=>{if(v==null)return;d+=(d?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1);});el('path',{d,fill:'none',stroke:css(s.color),'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},svg);});
+  if(o.directLabels){const pts=o.series.map(s=>{let i=s.values.length-1;while(s.values[i]==null)i--;return {s,y:Y(s.values[i]),i};}).sort((a,b)=>a.y-b.y);for(let k=1;k<pts.length;k++)if(pts[k].y-pts[k-1].y<15)pts[k].y=pts[k-1].y+15;pts.forEach(p=>{el('circle',{cx:X(p.i),cy:Y(p.s.values[p.i]),r:3.5,fill:css(p.s.color),stroke:css('--surface-1'),'stroke-width':2},svg);const t=el('text',{x:X(p.i)+8,y:p.y+4,'font-size':12,fill:css('--text-primary'),'font-weight':600},svg);t.textContent=p.s.name;});}
+  // hover
+  const cross=el('line',{y1:m.t,y2:H-m.b,stroke:css('--axis'),'stroke-width':1,opacity:0},svg);
+  const dots=o.series.map(s=>el('circle',{r:4.5,fill:css(s.color),stroke:css('--surface-1'),'stroke-width':2,opacity:0},svg));
+  const hit=el('rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b,fill:'transparent'},svg);
+  const move=e=>{const r=svg.getBoundingClientRect();const px=(e.clientX-r.left)*W/r.width;let i=Math.round((px-m.l)/(W-m.l-m.r)*(xs.length-1));i=Math.max(0,Math.min(xs.length-1,i));cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));cross.setAttribute('opacity',1);let html=`<b>${xs[i]}</b>`;o.series.forEach((s,k)=>{const v=s.values[i];if(v==null){dots[k].setAttribute('opacity',0);return;}dots[k].setAttribute('cx',X(i));dots[k].setAttribute('cy',Y(v));dots[k].setAttribute('opacity',1);html+=`<br><span class="sw" style="background:${css(s.color)}"></span>${s.name}: <b>${(o.tfmt||o.yfmt||nf)(v)}</b>${o.unit?' '+o.unit:''}`;});showTip(html,e,host);};
+  hit.addEventListener('mousemove',move);hit.addEventListener('touchstart',e=>move(e.touches[0]),{passive:true});
+  hit.addEventListener('mouseleave',()=>{cross.setAttribute('opacity',0);dots.forEach(d=>d.setAttribute('opacity',0));hideTip();});
+}
+// ---- horizontal bars ----
+function hbar(id,o){REG[id]={type:'hbar',o};drawHbar(id);}
+function drawHbar(id){
+  const o=REG[id].o, host=document.getElementById(id); host.innerHTML='';
+  const W=Math.max(host.clientWidth,260), bh=22, gap=8, m={t:4,r:70,b:4,l:W<500?150:230};
+  const H=m.t+m.b+o.items.length*(bh+gap);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':o.aria||''},host);
+  const max=Math.max(...o.items.map(d=>d.v));const X=v=>(v/max)*(W-m.l-m.r);
+  o.items.forEach((d,i)=>{const y=m.t+i*(bh+gap);
+    const t=el('text',{x:m.l-10,y:y+bh/2+4,'text-anchor':'end','font-size':12.5,fill:css('--text-primary')},svg);t.textContent=d.label;
+    const w=Math.max(X(d.v),2);
+    el('path',{d:`M${m.l},${y} h${Math.max(w-4,0)} q4,0 4,4 v${bh-8} q0,4 -4,4 h${-Math.max(w-4,0)} z`,fill:css(d.color||'--s1')},svg);
+    const v=el('text',{x:m.l+w+6,y:y+bh/2+4,'font-size':12.5,fill:css('--text-primary'),'font-weight':600,'font-variant-numeric':'tabular-nums'},svg);v.textContent=o.fmt(d);
+    const hit=el('rect',{x:0,y:y-gap/2,width:W,height:bh+gap,fill:'transparent'},svg);
+    hit.addEventListener('mousemove',e=>showTip(o.tip(d),e,host));hit.addEventListener('mouseleave',hideTip);
+  });
+}
+// ---- tables ----
+function tableHTML(head,rows){return '<table class="data"><thead><tr>'+head.map((h,i)=>`<th${i?' style="text-align:right"':''}>${h}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>`<td${i?' class="n"':''}>${c}</td>`).join('')+'</tr>').join('')+'</tbody></table>';}
+const TABLES={};
+function seriesTable(id,x,series,fmt=nf){TABLES[id]=()=>tableHTML(['Ano',...series.map(s=>s.name)],x.map((y,i)=>[y,...series.map(s=>fmt(s.values[i]))]));}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-table]');if(b){const id=b.dataset.table,w=document.getElementById('t-'+id);if(!w.innerHTML)w.innerHTML=TABLES[id]();w.classList.toggle('on');b.textContent=w.classList.contains('on')?'Ocultar dados':'Ver dados';}
+  const g=e.target.closest('[data-goto]');if(g)openTab(g.dataset.goto);});
+
+// ---- indicators ----
+const ST={
+ crit:{label:'Afastando-se',cls:'critical',icon:'↘'},
+ ser:{label:'Distante ou avanço insuficiente',cls:'serious',icon:'!'},
+ warn:{label:'Próximo ou estável, sem avanço',cls:'warning',icon:'–'},
+ good:{label:'Na referência',cls:'good',icon:'✓'},
+ na:{label:'Sem dados',cls:'neutral',icon:'?'}};
+let IND=[];
+const CODE={afastando:'crit',distante:'ser',proximo:'warn',na_referencia:'good',sem_dados:'na'};
+function statusHTML(k,txt){const s=ST[k];return `<span class="status"><span class="dot k-${s.cls}" style="background:var(--${s.cls})" aria-hidden="true">${s.icon}</span>${txt||s.label}</span>`;}
+let fGroup='Todos',fStat='Todos';
+function drawInd(){
+  const rows=IND.filter(r=>(fGroup==='Todos'||r[1]===fGroup)&&(fStat==='Todos'||r[4]===fStat));
+  document.getElementById('indTable').innerHTML='<thead><tr><th>Indicador</th><th>Grupo</th><th>Referência</th><th>Situação atual</th><th>Avaliação</th></tr></thead><tbody>'+
+   rows.map(r=>`<tr><td>${r[0]}<span class="ind-src">Fonte: ${r[6]}</span></td><td class="small">${r[1]}</td><td class="small">${r[2]}</td><td class="small">${r[3]}</td><td>${statusHTML(r[4],r[5])}</td></tr>`).join('')+'</tbody>';
+}
+function buildFilters(){
+  const f=document.getElementById('indFilters');
+  const mk=(lab,opts,get,set)=>{const s=document.createElement('span');s.className='lab';s.textContent=lab;f.appendChild(s);opts.forEach(([v,t])=>{const b=document.createElement('button');b.className='chipbtn';b.textContent=t;b.setAttribute('aria-pressed',get()===v);b.onclick=()=>{set(v);[...f.querySelectorAll(`[data-grp="${lab}"]`)].forEach(x=>x.setAttribute('aria-pressed',x===b));drawInd();};b.dataset.grp=lab;f.appendChild(b);});};
+  mk('Grupo',[['Todos','Todos'],['Pressão','Pressão'],['Estado','Estado'],['Resposta','Resposta']],()=>fGroup,v=>fGroup=v);
+  const sp=document.createElement('span');sp.style.width='12px';f.appendChild(sp);
+  mk('Avaliação',[['Todos','Todas'],...Object.entries(ST).map(([k,s])=>[k,s.label])],()=>fStat,v=>fStat=v);
+}
+function drawSummary(){
+  const order=['crit','ser','warn','good','na'];const c={};IND.forEach(r=>c[r[4]]=(c[r[4]]||0)+1);
+  const host=document.getElementById('sumBar');
+  document.getElementById('sumSub').textContent=`${c.crit||0} se afastam da meta ou da referência; ${c.good||0} estão dentro dela.`;
+  host.innerHTML='<div class="summarybar" role="img" aria-label="'+order.map(k=>c[k]+' '+ST[k].label).join(', ')+'">'+order.map(k=>`<div style="flex:${c[k]};background:var(--${ST[k].cls})" data-k="${k}"></div>`).join('')+'</div>'+
+   '<div class="summarylegend">'+order.map(k=>`<span>${statusHTML(k,`<b style="font-size:16px;margin-right:2px">${c[k]}</b> ${ST[k].label.toLowerCase()}`)}</span>`).join('')+'</div>';
+  host.querySelectorAll('.summarybar div').forEach(d=>{d.addEventListener('mousemove',e=>showTip(`<b>${c[d.dataset.k]}</b> de 25 · ${ST[d.dataset.k].label}`,e,host));d.addEventListener('mouseleave',hideTip);d.style.cursor='pointer';d.addEventListener('click',()=>{fStat=d.dataset.k;fGroup='Todos';document.getElementById('indFilters').innerHTML='';buildFilters();drawInd();openTab('indicadores');});});
+}
+
+// ---- charts ----
+let U=null;
+function build(){
+  lineChart('cResumoVeg',{x:U.anos,series:[{name:'Vegetação nativa',values:U.vegetacao_nativa,color:'--s1'}],ref:{v:91983,label:'2006: 91.983 ha'},unit:'ha',aria:'Vegetação nativa de 1985 a 2025'});
+  lineChart('cVeg',{x:U.anos,series:[{name:'Vegetação nativa',values:U.vegetacao_nativa,color:'--s1'}],ref:{v:91983,label:'2006: 91.983 ha'},unit:'ha'});
+  seriesTable('cVeg',U.anos,[{name:'Vegetação nativa (ha)',values:U.vegetacao_nativa}]);
+  const F=D.fluxos;
+  lineChart('cFlux',{x:F.anos,zero:true,directLabels:true,series:[{name:'Desmatamento',values:F.desmatamento,color:'--s1'},{name:'Recuperação',values:F.recuperacao,color:'--s2'}],unit:'ha'});
+  seriesTable('cFlux',F.anos,[{name:'Desmatamento bruto (ha)',values:F.desmatamento},{name:'Recuperação (ha)',values:F.recuperacao}]);
+  lineChart('cForCampo',{x:U.anos,zero:true,directLabels:true,series:[{name:'Floresta',values:U.formacao_florestal,color:'--s2'},{name:'Campos',values:U.campos,color:'--s1'}],unit:'ha'});
+  seriesTable('cForCampo',U.anos,[{name:'Formação florestal (ha)',values:U.formacao_florestal},{name:'Campos e afloramentos (ha)',values:U.campos}]);
+  lineChart('cAgua',{x:U.anos,zero:true,series:[{name:'Rios e lagos',values:U.agua,color:'--s3'}],ref:{v:941,label:'1985–1990: 941 ha'},unit:'ha'});
+  seriesTable('cAgua',U.anos,[{name:'Rios e lagos (ha)',values:U.agua}]);
+  [['cMin','mineracao','Mineração'],['cUrb','urbano','Área urbanizada'],['cSil','silvicultura','Silvicultura']].forEach(([id,k,n])=>{lineChart(id,{x:U.anos,zero:true,h:180,series:[{name:n,values:U[k],color:'--s1'}],unit:'ha'});seriesTable(id,U.anos,[{name:n+' (ha)',values:U[k]}]);});
+  const Z=D.zonas, grp=z=>z.startsWith('ZAR')?'Adensamento restrito':z.startsWith('ZA')?'Adensamento':z==='Fora do zoneamento'?'Fora do zoneamento':z==='ZPAM'?'Proteção ambiental':'Outras zonas';
+  const zname={ZA1:'ZA1 · adensamento',ZA2:'ZA2 · adensamento',ZAR1:'ZAR1 · adens. restrito',ZAR2:'ZAR2 · adens. restrito',ZAR3:'ZAR3 · adens. restrito',ZPAM:'ZPAM · proteção ambiental',ZPE:'ZPE · proteção especial',ZIE:'ZIE · interesse especial',ZIM:'ZIM',ZDE:'ZDE · desenv. econômico','Fora do zoneamento':'Fora do zoneamento'};
+  const tot=Z.ganho_bruto_ha.reduce((a,b)=>a+b,0);
+  const items=Z.zona.map((z,i)=>({z,label:zname[z]||z,v:Z.ganho_bruto_ha[i],a22:Z.urbanizada_2022_ha[i],a25:Z.urbanizada_2025_ha[i],color:(z.startsWith('ZA')&&!z.startsWith('ZAR'))?'--s2':'--s1'})).sort((a,b)=>b.v-a.v);
+  hbar('cZonas',{items,fmt:d=>nf(d.v,1)+' ha',tip:d=>`<b>${d.label}</b><br>Ganho bruto: <b>${nf(d.v,1)} ha</b> (${nf(d.v/tot*100,1)}% do total)<br>Urbanizada: ${nf(d.a22,1)} ha (2022) → ${nf(d.a25,1)} ha (2025)<br>Variação: ${nf((d.a25/d.a22-1)*100,0)}%`});
+  TABLES['cZonas']=()=>tableHTML(['Zona','Urbanizada 2022 (ha)','Urbanizada 2025 (ha)','Ganho bruto (ha)','Perda bruta (ha)'],Z.zona.map((z,i)=>[z,nf(Z.urbanizada_2022_ha[i],1),nf(Z.urbanizada_2025_ha[i],1),nf(Z.ganho_bruto_ha[i],1),nf(Z.perda_bruta_ha[i],1)]));
+  // vizinhos
+  const V=D.vizinhos, ms=k=>MUN.map(m=>({name:m,values:V[m][k],color:MV[m]}));
+  lineChart('cVizVeg',{x:V.anos,directLabels:true,series:ms('nativa_pct'),yfmt:v=>nf(v,0)+'%',tfmt:v=>nf(v,1)+'%'});
+  seriesTable('cVizVeg',V.anos,ms('nativa_pct'),v=>nf(v,1)+'%');
+  lineChart('cVizMin',{x:V.anos,zero:true,directLabels:true,series:ms('mineracao_ha'),unit:'ha'});
+  seriesTable('cVizMin',V.anos,ms('mineracao_ha'));
+  const FG=D.fogo, fs=MUN.map(m=>({name:m,values:FG[m].map(v=>v/D.area_ha[m]*100),color:MV[m]}));
+  lineChart('cVizFogo',{x:FG.anos,zero:true,directLabels:true,series:fs,yfmt:v=>nf(v,0)+'%',tfmt:v=>nf(v,1)+'%'});
+  TABLES['cVizFogo']=()=>tableHTML(['Ano',...MUN.map(m=>m+' (ha)')],FG.anos.map((y,i)=>[y,...MUN.map(m=>nf(FG[m][i]))]));
+  document.getElementById('vizTable').innerHTML='<thead><tr><th>Indicador</th>'+MUN.map(m=>`<th style="text-align:right">${m}</th>`).join('')+'</tr></thead><tbody>'+D.comparacao.map(r=>[r.indicador,r['Ouro Preto'],r['Mariana'],r['Itabirito']]).map(r=>'<tr>'+r.map((c,i)=>`<td${i?' class="n"':''}>${c}</td>`).join('')+'</tr>').join('')+'</tbody>';
+  
+  // finanças
+  const FI=D.financas, fa=FI['Ouro Preto'].anos, fm=k=>MUN.map(m=>({name:m,values:FI[m][k],color:MV[m]}));
+  lineChart('cAmb',{x:fa,zero:true,directLabels:true,series:fm('amb_pc'),yfmt:v=>'R$ '+nf(v),tfmt:v=>'R$ '+nf(v,0)});
+  seriesTable('cAmb',fa,fm('amb_pc'),v=>'R$ '+nf(v,0));
+  lineChart('cCfem',{x:fa,zero:true,directLabels:true,series:fm('cfem_pc'),yfmt:v=>'R$ '+nf(v),tfmt:v=>'R$ '+nf(v,0),ylw:62});
+  seriesTable('cCfem',fa,fm('cfem_pc'),v=>'R$ '+nf(v,0));
+  const E=D.emprego;
+  lineChart('cEmp',{x:E.anos,zero:true,directLabels:true,series:MUN.map(m=>({name:m,values:E[m],color:MV[m]})),yfmt:v=>nf(v,0)+'%',tfmt:v=>nf(v,1)+'%'});
+  seriesTable('cEmp',E.anos,MUN.map(m=>({name:m,values:E[m]})),v=>nf(v,1)+'%');
+  document.querySelectorAll('.lg3').forEach(l=>l.innerHTML=MUN.map(m=>`<span><i style="background:var(${MV[m]})"></i>${m}</span>`).join(''));
+}
+function redrawVisible(){Object.keys(REG).forEach(id=>{const h=document.getElementById(id);if(h.offsetParent!==null){REG[id].type==='line'?drawLine(id):drawHbar(id);}});postHeight();}
+function openTab(v){document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));redrawVisible();try{history.replaceState(null,'','#'+v);}catch(e){}window.scrollTo(0,0);}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>openTab(b.dataset.v)));
+document.getElementById('themeBtn').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('promosat-theme',r.dataset.theme);}catch(e){}redrawVisible();drawSummary();setThemeLabel();};
+function setThemeLabel(){document.getElementById('themeBtn').textContent=document.documentElement.dataset.theme==='dark'?'Tema claro':'Tema escuro';}
+try{const t=localStorage.getItem('promosat-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+setThemeLabel();
+// CSV
+document.getElementById('dlCsv').onclick=()=>{
+  const rows=[['serie','municipio','ano','valor','unidade','fonte']];
+  const U=D.uso;['vegetacao_nativa','formacao_florestal','campos','mineracao','urbano','silvicultura','pastagem_mosaico','agua'].forEach(k=>U.anos.forEach((y,i)=>rows.push([k,'Ouro Preto',y,U[k][i],'ha','MapBiomas Col. 11'])));
+  D.fluxos.anos.forEach((y,i)=>{rows.push(['desmatamento_bruto','Ouro Preto',y,D.fluxos.desmatamento[i],'ha/ano','MapBiomas Col. 11']);rows.push(['recuperacao_secundaria','Ouro Preto',y,D.fluxos.recuperacao[i],'ha/ano','MapBiomas Col. 11']);});
+  MUN.forEach(m=>{D.vizinhos.anos.forEach((y,i)=>{rows.push(['vegetacao_nativa_pct',m,y,D.vizinhos[m].nativa_pct[i],'%','MapBiomas Col. 11']);rows.push(['mineracao',m,y,D.vizinhos[m].mineracao_ha[i],'ha','MapBiomas Col. 11']);});
+    D.fogo.anos.forEach((y,i)=>rows.push(['area_queimada',m,y,D.fogo[m][i],'ha','MapBiomas Fogo Col. 5.1']));
+    D.financas[m].anos.forEach((y,i)=>{rows.push(['gasto_gestao_ambiental_per_capita',m,y,D.financas[m].amb_pc[i],'R$/hab','SICONFI; IBGE']);rows.push(['cfem_per_capita',m,y,D.financas[m].cfem_pc[i],'R$/hab','SICONFI; IBGE']);});
+    D.emprego.anos.forEach((y,i)=>rows.push(['emprego_industria_extrativa',m,y,D.emprego[m][i],'% pessoal ocupado','IBGE CEMPRE']));});
+  D.zonas.zona.forEach((z,i)=>rows.push(['ganho_bruto_urbano_2022_2025',z,'2022-2025',D.zonas.ganho_bruto_ha[i],'ha','PromoSAT; MapBiomas 10 m; zoneamento 2011']));
+  const csv='﻿'+rows.map(r=>r.map(c=>/[;,"\n]/.test(String(c))?'"'+String(c).replace(/"/g,'""')+'"':c).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='promosat-op_painel_dados.csv';document.body.appendChild(a);a.click();a.remove();
+};
+// height for iframe auto-resize (optional, parent page may listen)
+function postHeight(){try{parent.postMessage({promosatHeight:document.documentElement.scrollHeight},'*');}catch(e){}}
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(redrawVisible,120);});
+
+// ---- carregamento dos dados (pasta dados/) ----
+const FILES={uso:'uso_solo_ouro_preto.csv',fluxos:'fluxos_vegetacao_ouro_preto.csv',viz:'vizinhos_uso_solo.csv',fogo:'area_queimada.csv',fin:'financas_municipais.csv',emp:'emprego_industria_extrativa.csv',zonas:'expansao_urbana_zonas_2011_2022_2025.csv',ind:'indicadores.csv',cmp:'comparacao_regional.csv'};
+function parseCSV(txt){const rows=[];let row=[],f='',q=false;txt=txt.replace(/^﻿/,'');for(let i=0;i<txt.length;i++){const c=txt[i];if(q){if(c=='"'){if(txt[i+1]=='"'){f+='"';i++;}else q=false;}else f+=c;}else if(c=='"')q=true;else if(c==','){row.push(f);f='';}else if(c=='\n'||c=='\r'){if(c=='\r'&&txt[i+1]=='\n')i++;row.push(f);f='';if(row.length>1||row[0]!=='')rows.push(row);row=[];}else f+=c;}if(f!==''||row.length){row.push(f);rows.push(row);}const h=rows.shift();return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]])));}
+const num=v=>v===''||v==null?null:+v;
+async function loadData(){
+  const T={};await Promise.all(Object.entries(FILES).map(async([k,f])=>{const r=await fetch('dados/'+f,{cache:'no-cache'});if(!r.ok)throw new Error(f);T[k]=parseCSV(await r.text());}));
+  const col=(rows,k)=>rows.map(r=>num(r[k]));
+  const D={};
+  D.uso={anos:col(T.uso,'ano')};['vegetacao_nativa','formacao_florestal','campos','mineracao','urbano','silvicultura','pastagem_mosaico','agua'].forEach(k=>D.uso[k]=col(T.uso,k+'_ha'));
+  D.fluxos={anos:col(T.fluxos,'ano'),desmatamento:col(T.fluxos,'desmatamento_bruto_ha'),recuperacao:col(T.fluxos,'recuperacao_secundaria_ha')};
+  const by=(rows,m)=>rows.filter(r=>r.municipio===m);
+  D.vizinhos={anos:col(by(T.viz,'Ouro Preto'),'ano')};D.fogo={anos:col(by(T.fogo,'Ouro Preto'),'ano')};D.financas={};D.emprego={anos:col(by(T.emp,'Ouro Preto'),'ano')};D.area_ha={};
+  MUN.forEach(m=>{D.vizinhos[m]={nativa_pct:col(by(T.viz,m),'vegetacao_nativa_pct'),mineracao_ha:col(by(T.viz,m),'mineracao_ha')};
+    D.fogo[m]=col(by(T.fogo,m),'area_queimada_ha');D.area_ha[m]=num(by(T.fogo,m)[0].area_municipio_ha);
+    D.financas[m]={anos:col(by(T.fin,m),'ano'),amb_pc:col(by(T.fin,m),'gasto_gestao_ambiental_rs_hab'),cfem_pc:col(by(T.fin,m),'cfem_rs_hab')};
+    D.emprego[m]=col(by(T.emp,m),'pct_pessoal_ocupado');});
+  D.zonas={zona:T.zonas.map(r=>r.zona)};['urbanizada_2022_ha','urbanizada_2025_ha','ganho_bruto_ha','perda_bruta_ha'].forEach(k=>D.zonas[k]=col(T.zonas,k));
+  D.comparacao=T.cmp;
+  IND=T.ind.map(r=>[r.indicador,r.grupo,r.referencia,r.situacao_atual,CODE[r.avaliacao]||'na',r.avaliacao_texto,r.fonte]);
+  return D;
+}
+(async()=>{
+  try{D=await loadData();}catch(e){document.getElementById('loadErr').style.display='block';console.error(e);return;}
+  U=D.uso;
+  document.getElementById('dataLinks').innerHTML=Object.values(FILES).map(f=>`<li><a href="dados/${f}" download>${f}</a></li>`).join('');
+  build();buildFilters();drawInd();drawSummary();
+  const h=location.hash.slice(1);if(h&&document.getElementById('v-'+h))openTab(h);else redrawVisible();
+})();

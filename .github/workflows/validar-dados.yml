@@ -1,0 +1,22 @@
+name: Conferir dados
+
+on:
+  push:
+    paths: ["dados/**", "scripts/validar_dados.py", ".github/workflows/validar-dados.yml"]
+  pull_request:
+    paths: ["dados/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Conferir os arquivos da pasta dados/
+        run: python scripts/validar_dados.py

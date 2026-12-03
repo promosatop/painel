@@ -1,0 +1,26 @@
+id,indicador,grupo,referencia,situacao_atual,avaliacao,avaliacao_texto,fonte
+1,Vegetação nativa total,Estado,Perda líquida zero (Lei nº 11.428/2006); 91.983 ha em 2006,88.140 ha em 2025 (−3.843 ha desde 2006); −394 ha/ano desde 2015,afastando,"Afastando-se, em aceleração","MapBiomas, Coleção 11"
+2,Formação florestal,Estado,Deter a perda florestal até 2030; 57.185 ha em 2006,54.535 ha; −163 ha/ano,afastando,"Afastando-se, mais devagar","MapBiomas, Coleção 11"
+3,Vegetação primária,Estado,Supressão só em casos excepcionais (Lei nº 11.428/2006),76.716 ha; −282 ha/ano,afastando,Afastando-se,"MapBiomas, Coleção 11 (vegetação primária e secundária)"
+4,Rios e lagos,Estado,941 ha (média 1985–1990),586 ha (−38%); −8 ha/ano,afastando,Afastando-se (incerteza alta),"MapBiomas, Coleção 11"
+5,Esgotamento sanitário adequado (Censo),Estado,90% até 2033 (Lei nº 14.026/2020),"77,4% em 2022; +0,15 ponto/ano (necessário +1,15)",distante,Avanço insuficiente,"IBGE, Censo Demográfico 2010 e 2022"
+6,Perdas de água e esgoto tratado (SINISA),Estado,Perdas de até 25%; 90% de esgoto tratado até 2033,"Perdas de 39,3%; 1,9% do esgoto coletado é tratado (2024)",distante,Distante,SINISA/SNIS 2024; PLAMSAB 2025
+7,População em áreas de risco,Estado,"Nenhuma família em risco muito alto (PMRR, 2023)",Cerca de 3.000 pessoas em risco alto ou muito alto; 184 setores,distante,Distante,"Plano Municipal de Redução de Risco (PMRR, 2023)"
+8,Famílias no Bolsa Família,Estado,"Mariana 10,5 e Itabirito 4,9 por 100 habitantes","7,0 por 100 habitantes (2025)",proximo,"Estável, entre os vizinhos","MDS, Cadastro Único e Bolsa Família"
+9,Salário médio formal,Estado,"Belo Horizonte: 3,5 salários mínimos (2021)","3,2 salários mínimos em 2023",proximo,"Próximo, sem avanço","IBGE, Cadastro Central de Empresas"
+10,Mortalidade infantil,Estado,"Até 11,1 por mil (meta estadual)","10,2 por mil (média 2023–2025)",na_referencia,Na referência (série instável),DataSUS (SIM e SINASC)
+11,Desmatamento bruto anual,Pressão,Desmatamento zero até 2030,505 ha/ano (média 2022–2024); +19 ha/ano a cada ano,afastando,Afastando-se,"MapBiomas, Coleção 11 (perda de vegetação primária e secundária)"
+12,Mineração,Pressão,Estabilizar na área de 2022 (4.463 ha),5.587 ha em 2025 (+25%); +76 ha/ano,afastando,"Afastando-se, em aceleração","MapBiomas, Coleção 11"
+13,Silvicultura,Pressão,Área de 2022 (5.445 ha) e vizinhos,"5.494 ha (+0,9%); estável desde 2020",proximo,Próximo da referência,"MapBiomas, Coleção 11"
+14,Área urbanizada,Pressão,Solo urbano crescendo no máximo no ritmo da população (ODS 11.3.1),"Razão de 3,0 em 2010–2022; 253 m² por habitante",afastando,Afastando-se,"MapBiomas, Coleção 11; IBGE (população)"
+15,Expansão urbana por zona (2022–2025),Pressão,Expansão concentrada nas zonas de adensamento (zoneamento de 2011),3% nas zonas de adensamento; 49% nas de adensamento restrito; 32% fora do zoneamento; ZPAM +20%,afastando,Afastando-se,PromoSAT com MapBiomas 10 m e zoneamento de 2011 (IDE Ouro Preto)
+16,Área antrópica total,Pressão,Área de 2022 (34.406 ha) e vizinhos,"35.744 ha (+3,9%); +399 ha/ano",afastando,"Afastando-se, em aceleração","MapBiomas, Coleção 11"
+17,Área queimada,Pressão,3.900 ha/ano (média 1985–2014),3.310 ha/ano (média 2015–2025); 7.562 ha em 2024,na_referencia,"Na referência, com extremos","MapBiomas Fogo, Coleção 5.1"
+18,Emprego na indústria extrativa,Pressão,"Mariana 10,9% e Itabirito 13,0% (2024)","17,5% do pessoal ocupado (2024); +0,8 ponto/ano",afastando,Afastando-se,"IBGE, Cadastro Central de Empresas"
+19,PIB real × área antrópica,Pressão,"Desacoplamento forte (Tapio, 2005)","Elasticidade −0,45, com PIB em queda (2010–2023)",afastando,Afastando-se,"IBGE (PIB municipal); MapBiomas, Coleção 11"
+20,Recuperação para vegetação secundária,Resposta,Recuperação igual ou maior que o desmatamento,"0,50 ha recuperado por hectare desmatado (2018–2024)",afastando,Afastando-se,"MapBiomas, Coleção 11"
+21,Unidades de conservação,Resposta,30% do território até 2030 (EPANB 2025–2030),"22,1% (7,6% em proteção integral); faltam cerca de 9.810 ha",distante,"Distante, sem trajetória definida",IDE-Sisema; IDE Ouro Preto (UCs municipais); CNUC não verificado
+22,Receita municipal e destinação da CFEM,Resposta,Pelo menos 20% da CFEM em diversificação econômica (Lei nº 8.001/1990),Destinação não publicada,sem_dados,Sem dados,SICONFI; ANM
+23,Gasto com gestão ambiental,Resposta,Itabirito: R$ 732 por habitante (2023–2025),R$ 146 por habitante (2023–2025); era R$ 17 dez anos antes,distante,Avanço insuficiente,SICONFI (Declaração de Contas Anuais); IBGE (população)
+24,Fiscalizações estaduais,Resposta,Controle proporcional às pressões,"De 11 para 140 ações por ano; 7,5 ha embargados (0,3% da conversão)",distante,Avanço insuficiente,"Semad/Feam, autos de fiscalização e embargos"
+25,Barragens a montante,Resposta,Descaracterização até 2022 (Lei nº 23.291/2019),Forquilha I a III com obras até 2035,distante,Avanço insuficiente,"Feam, Sistema de Gestão de Barragens; ANM"

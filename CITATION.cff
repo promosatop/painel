@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Se usar estes dados, cite-os como abaixo."
+title: "PromoSAT-OP: painel de dados do Estado Socioambiental do Território Ouro-pretano"
+type: dataset
+authors:
+  - family-names: Fonseca
+    given-names: Alberto
+    affiliation: "Laboratório de Governança Ambiental (LiGA), Universidade Federal de Ouro Preto"
+version: "2026.1"
+date-released: 2026-12-03
+license: CC-BY-4.0
+repository-code: "https://github.com/promosatop/painel"
+url: "https://promosatop.github.io/painel/"
+keywords:
+  - Ouro Preto
+  - indicadores socioambientais
+  - uso e cobertura da terra
+  - MapBiomas
+  - mineração
+  - saneamento
+  - estado do meio ambiente
+abstract: >-
+  Painel de dados e indicadores do Programa de Monitoramento Socioambiental do
+  Território Ouro-pretano (PromoSAT-OP), que acompanha 25 indicadores de pressão,
+  estado e resposta do município de Ouro Preto (MG), com comparação com Mariana e
+  Itabirito. Projeto com apoio financeiro do CNPq (processo 311990/2021-5).
