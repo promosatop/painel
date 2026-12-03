@@ -1,0 +1,53 @@
+name: Atualizar dados
+
+# Toda segunda-feira às 6h17 (horário de Brasília) e quando acionado à mão em Actions > Atualizar dados > Run workflow.
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/atualizar_dados.py", ".github/workflows/atualizar-dados.yml"]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependências
+        run: pip install shapely pyproj
+      - name: Consultar as fontes e atualizar dados/
+        id: atu
+        run: python scripts/atualizar_dados.py
+      - name: Conferir os arquivos
+        run: python scripts/validar_dados.py
+      - name: Publicar o que mudou
+        run: |
+          git config user.name "PromoSAT-OP (atualização automática)"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dados/
+          if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
+          git commit -m "Atualização automática de dados ($(TZ=America/Sao_Paulo date +%Y-%m-%d))"
+          git push
+      - name: Avisar falhas numa issue
+        if: steps.atu.outputs.falhas != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          corpo="$(python -c "import csv;print('\n'.join(f'- **{r[\"arquivo\"]}** ({r[\"fonte\"]}): {r[\"detalhe\"]}' for r in csv.DictReader(open('dados/atualizacoes.csv')) if r['status']=='falhou'))")"
+          titulo="Atualização automática: fonte com falha"
+          n=$(gh issue list --state open --search "$titulo in:title" --json number -q '.[0].number')
+          texto="$(printf 'A rotina de %s não conseguiu atualizar:\n\n%s\n\nOs arquivos dessas fontes foram mantidos como estavam. Detalhes em Actions > Atualizar dados.' "$(TZ=America/Sao_Paulo date '+%d/%m/%Y')" "$corpo")"
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$texto"; else gh issue create --title "$titulo" --body "$texto"; fi

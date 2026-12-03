@@ -1,0 +1,373 @@
+"""Atualização automática dos dados do painel PromoSAT-OP.
+
+Roda toda semana no GitHub Actions (.github/workflows/atualizar-dados.yml) e também
+pode ser rodado à mão:  python scripts/atualizar_dados.py
+
+Cada fonte é tratada de forma independente. Um arquivo da pasta dados/ só é reescrito
+quando a consulta deu certo E o resultado passou nas conferências. Séries históricas
+curadas (finanças, emprego, CFEM) só recebem anos novos: valores antigos nunca são
+substituídos automaticamente; se a fonte revisar um ano antigo, isso fica registrado.
+
+O resultado de cada fonte vai para dados/atualizacoes.csv, que a aba Sobre mostra.
+Dependências: shapely e pyproj (pip install shapely pyproj).
+"""
+import csv, io, json, os, sys, time, unicodedata, urllib.parse, urllib.request, zipfile
+from collections import Counter, defaultdict
+from datetime import datetime, timezone, timedelta
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DADOS = os.path.join(RAIZ, "dados")
+HOJE = datetime.now(timezone(timedelta(hours=-3)))
+COD = {"Ouro Preto": "3146107", "Mariana": "3140001", "Itabirito": "3131901"}
+WFS = "https://geoserver.meioambiente.mg.gov.br/IDE/wfs"
+UA = {"User-Agent": "PromoSAT-OP painel (UFOP; github.com/promosatop/painel)"}
+LOG = []
+
+
+# ---------------------------------------------------------------- utilidades
+def get(url, timeout=180, tentativas=3):
+    for i in range(tentativas):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+                return r.read()
+        except Exception:
+            if i == tentativas - 1:
+                raise
+            time.sleep(10 * (i + 1))
+
+
+def get_json(url, **kw):
+    return json.loads(get(url, **kw).decode("utf-8"))
+
+
+def norm(s):
+    s = unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode()
+    return " ".join(s.lower().replace("_", " ").split())
+
+
+def ler(arquivo):
+    with open(os.path.join(DADOS, arquivo), encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def escrever(arquivo, campos, linhas):
+    """Escreve só se o conteúdo mudou. Devolve True se mudou."""
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=campos, lineterminator="\n")
+    w.writeheader()
+    w.writerows(linhas)
+    novo = buf.getvalue()
+    p = os.path.join(DADOS, arquivo)
+    velho = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
+    if novo.replace("\r\n", "\n") == velho.replace("\r\n", "\n"):
+        return False
+    with open(p, "w", encoding="utf-8", newline="") as f:
+        f.write(novo)
+    return True
+
+
+def registra(fonte, arquivo, status, detalhe):
+    LOG.append({"fonte": fonte, "arquivo": arquivo, "status": status, "detalhe": detalhe,
+                "verificado_em": HOJE.strftime("%Y-%m-%d %H:%M")})
+    print(f"[{status}] {arquivo}: {detalhe}", flush=True)
+
+
+def wfs(camada, bbox=None, cql=None):
+    q = {"service": "WFS", "version": "1.0.0", "request": "GetFeature",
+         "typeName": "IDE:" + camada, "outputFormat": "application/json", "srsName": "EPSG:4326"}
+    if cql:
+        q["CQL_FILTER"] = cql
+    elif bbox:
+        q["bbox"] = ",".join(map(str, bbox)) + ",EPSG:4326"
+    return get_json(WFS + "?" + urllib.parse.urlencode(q), timeout=300)["features"]
+
+
+_MUN = {}
+def municipio():
+    """Polígono oficial de Ouro Preto (IDE-Sisema), em graus e em metros (SIRGAS 2000 / UTM 23S)."""
+    if not _MUN:
+        from shapely.geometry import shape
+        import warnings; warnings.filterwarnings('ignore', category=DeprecationWarning)
+        from shapely.ops import transform
+        from pyproj import Transformer
+        f = wfs("ide_1103_mg_municipios_pol", cql="geocodigo='3146107'")
+        g = shape(f[0]["geometry"])
+        T = Transformer.from_crs(4326, 31983, always_xy=True).transform
+        _MUN.update(geo=g, utm=transform(T, g), T=T, bbox=g.bounds)
+    return _MUN
+
+
+# ------------------------------------------------------- 1. barragens (IDE)
+def barragens():
+    from shapely.geometry import shape
+    M = municipio()
+    fs = wfs("ide_1901_mg_barragens_rejeitos_residuos_pto", bbox=M["bbox"])
+    linhas = []
+    for f in fs:
+        if not M["geo"].contains(shape(f["geometry"])):
+            continue
+        p = f["properties"]
+        linhas.append({"estrutura": p.get("nome_estru"), "empreendedor": p.get("empreended"),
+                       "finalidade": p.get("finalidade"), "classe": p.get("classe"),
+                       "dano_potencial": (p.get("pda") or "").capitalize(),
+                       "metodo_alteamento": p.get("metodo_con"), "residuo": p.get("classifica"),
+                       "municipio_cadastro": p.get("municipio")})
+    antigas = ler("mineracao_barragens.csv")
+    if not 5 <= len(linhas) <= 3 * max(len(antigas), 10):
+        raise ValueError(f"{len(linhas)} barragens no município: número fora do esperado, arquivo mantido")
+    linhas.sort(key=lambda r: [antigas.index(a) for a in antigas if a["estrutura"] == r["estrutura"]] or [999])
+    mudou = escrever("mineracao_barragens.csv", list(linhas[0].keys()), linhas)
+    return mudou, f"{len(linhas)} barragens dentro do município (antes: {len(antigas)})"
+
+
+# ------------------------------------------- 2. processos minerários (ANM via IDE)
+def processos_anm():
+    from shapely.geometry import shape
+    from shapely.ops import transform, unary_union
+    M = municipio()
+    fs = wfs("ide_1706_mg_processos_minerarios_pol", bbox=M["bbox"])
+    por_fase, geoms, subs = defaultdict(int), defaultdict(list), Counter()
+    for f in fs:
+        g = transform(M["T"], shape(f["geometry"]))
+        if not g.is_valid:
+            g = g.buffer(0)
+        if not g.intersects(M["utm"]):
+            continue
+        i = g.intersection(M["utm"])
+        if i.area <= 0:
+            continue
+        p = f["properties"]
+        por_fase[p["fase"]] += 1
+        geoms[p["fase"]].append(i)
+        subs[p["subs"]] += 1
+    total = sum(por_fase.values())
+    antigas = ler("mineracao_processos_anm_fase.csv")
+    antes = sum(int(r["processos"]) for r in antigas)
+    if total < 100 or abs(total - antes) > 0.4 * antes:
+        raise ValueError(f"{total} processos (antes {antes}): variação grande demais, arquivo mantido para conferência manual")
+    area_mun = M["utm"].area / 1e4
+    nome_fase = {norm(r["fase"]): r["fase"] for r in antigas}
+    fases = []
+    for k, n in sorted(por_fase.items(), key=lambda x: -x[1]):
+        a = unary_union(geoms[k]).area / 1e4  # área sem dupla contagem de sobreposições
+        fases.append({"fase": nome_fase.get(norm(k), k.capitalize()), "processos": n,
+                      "area_ha": round(a), "pct_municipio": round(a / area_mun * 100, 1)})
+    fases.sort(key=lambda r: -r["area_ha"])
+    m1 = escrever("mineracao_processos_anm_fase.csv", ["fase", "processos", "area_ha", "pct_municipio"], fases)
+    # substâncias: "FERRO" e "MINÉRIO DE FERRO" são o mesmo bem no cadastro
+    junta = {"ferro": "minerio de ferro", "ouro": "minerio de ouro", "dado nao cadastrado": "nao informado"}
+    nome_sub = {norm(r["substancia"]): r["substancia"] for r in ler("mineracao_processos_anm_substancia.csv")}
+    agg = Counter()
+    for s, n in subs.items():
+        agg[junta.get(norm(s), norm(s))] += n
+    ordem = list(nome_sub)
+    sub = [{"substancia": nome_sub.get(k, k.capitalize()), "processos": n}
+           for k, n in sorted(agg.items(), key=lambda x: (-x[1], ordem.index(x[0]) if x[0] in ordem else 999, x[0]))]
+    m2 = escrever("mineracao_processos_anm_substancia.csv", ["substancia", "processos"], sub)
+    return m1 or m2, f"{total} processos ativos em Ouro Preto (antes: {antes})"
+
+
+# ------------------------------------------------ 3. finanças (SICONFI + IBGE)
+def populacao(ano):
+    url = f"https://apisidra.ibge.gov.br/values/t/6579/n6/{','.join(COD.values())}/v/9324/p/{ano}"
+    try:
+        d = get_json(url)
+    except Exception:
+        return None
+    out = {}
+    for r in d[1:]:
+        for m, c in COD.items():
+            if r.get("D1C") == c and r.get("V") not in (None, "", "...", "-"):
+                out[m] = float(r["V"])
+    return out if len(out) == 3 else None
+
+
+def dca(ano, cod, anexo):
+    url = ("https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?"
+           + urllib.parse.urlencode({"an_exercicio": ano, "no_anexo": anexo, "id_ente": cod}))
+    return get_json(url).get("items", [])
+
+
+def financas_ano(ano):
+    pop = populacao(ano)
+    if not pop:
+        return None, "estimativa de população do IBGE ainda não publicada"
+    linhas = []
+    for m, c in COD.items():
+        ie, ic = dca(ano, c, "DCA-Anexo I-E"), dca(ano, c, "DCA-Anexo I-C")
+        amb = [x["valor"] for x in ie if x["coluna"] == "Despesas Empenhadas" and str(x["conta"]).startswith("18 - ")]
+        cfem = [x["valor"] for x in ic if x["coluna"] == "Receitas Brutas Realizadas" and str(x["cod_conta"]).startswith("RO1.7.1.2.51")]
+        if not ie or not ic:
+            return None, f"DCA {ano} de {m} ainda não entregue ao Tesouro"
+        linhas.append({"municipio": m, "ano": ano,
+                       "gasto_gestao_ambiental_rs_hab": round((amb[0] if amb else 0) / pop[m], 1),
+                       "cfem_rs_hab": round((cfem[0] if cfem else 0) / pop[m])})
+    return linhas, ""
+
+
+def financas():
+    atual = ler("financas_municipais.csv")
+    ultimo = max(int(r["ano"]) for r in atual)
+    det = []
+    # conferência: recalcula o último ano já publicado e compara
+    chk, _ = financas_ano(ultimo)
+    if chk:
+        for r in chk:
+            v = next(a for a in atual if a["municipio"] == r["municipio"] and int(a["ano"]) == ultimo)
+            for k in ("gasto_gestao_ambiental_rs_hab", "cfem_rs_hab"):
+                if abs(float(v[k]) - float(r[k])) > max(1.0, 0.02 * float(v[k])):
+                    det.append(f"revisão na fonte: {r['municipio']} {ultimo} {k} {v[k]}→{r[k]} (não aplicada)")
+    novos = []
+    for ano in range(ultimo + 1, HOJE.year):
+        l, motivo = financas_ano(ano)
+        if not l:
+            det.append(f"{ano}: {motivo}")
+            break
+        novos += l
+    if not novos:
+        return False, "; ".join(det) or f"nenhum ano novo depois de {ultimo}"
+    linhas = sorted(atual + novos, key=lambda r: (list(COD).index(r["municipio"]), int(r["ano"])))
+    escrever("financas_municipais.csv", list(atual[0].keys()), linhas)
+    return True, f"acrescentado(s) {sorted({r['ano'] for r in novos})}" + ("; " + "; ".join(det) if det else "")
+
+
+# --------------------------------------- 4. emprego na indústria extrativa (CEMPRE)
+def emprego():
+    atual = ler("emprego_industria_extrativa.csv")
+    ultimo = max(int(r["ano"]) for r in atual)
+    lista = get_json("https://servicodados.ibge.gov.br/api/v3/agregados?pesquisa=CL")
+    cands = []
+    for grupo in lista:
+        for t in grupo.get("agregados", []):
+            n = norm(t["nome"])
+            if "cnae 2.0" in n and "pessoal ocupado" in n and "secao" in n:
+                cands.append(t["id"])
+    melhor = None
+    for tid in cands:
+        meta = get_json(f"https://servicodados.ibge.gov.br/api/v3/agregados/{tid}/metadados")
+        if "N6" not in meta.get("nivelTerritorial", {}).get("Administrativo", []):
+            continue
+        fim = int(meta["periodicidade"]["fim"])
+        if melhor is None or fim > melhor[1]:
+            melhor = (tid, fim, meta)
+    if not melhor:
+        raise ValueError("nenhuma tabela do Cadastro Central de Empresas por seção da CNAE com dados municipais")
+    tid, fim, meta = melhor
+    if fim <= ultimo:
+        return False, f"tabela {tid} do IBGE vai até {fim}; nada novo depois de {ultimo}"
+    var = next(v["id"] for v in meta["variaveis"] if norm(v["nome"]) == "pessoal ocupado total")
+    cl = next(c for c in meta["classificacoes"] if "cnae" in norm(c["nome"]))
+    tot = next(c["id"] for c in cl["categorias"] if norm(c["nome"]) == "total")
+    ext = next(c["id"] for c in cl["categorias"] if norm(c["nome"]).startswith("b ") and "extrativ" in norm(c["nome"]))
+    url = (f"https://servicodados.ibge.gov.br/api/v3/agregados/{tid}/periodos/{ultimo}-{fim}/variaveis/{var}"
+           f"?localidades=N6[{','.join(COD.values())}]&classificacao={cl['id']}[{tot},{ext}]")
+    res = get_json(url)
+    val = defaultdict(dict)  # (municipio, ano) -> {cat: valor}
+    for r in res[0]["resultados"]:
+        cat = list(r["classificacoes"][0]["categoria"].keys())[0]
+        for s in r["series"]:
+            m = next(k for k, c in COD.items() if c == s["localidade"]["id"])
+            for ano, v in s["serie"].items():
+                try:
+                    val[(m, int(ano))][cat] = float(v)
+                except ValueError:
+                    pass
+    det = []
+    for m in COD:  # conferência com o último ano publicado
+        d = val.get((m, ultimo), {})
+        if str(tot) in d and str(ext) in d:
+            v = round(d[str(ext)] / d[str(tot)] * 100, 2)
+            a = float(next(r["pct_pessoal_ocupado"] for r in atual if r["municipio"] == m and int(r["ano"]) == ultimo))
+            if abs(v - a) > 0.3:
+                det.append(f"revisão na fonte: {m} {ultimo} {a}→{v} (não aplicada)")
+    novos = []
+    for (m, ano), d in val.items():
+        if ano > ultimo and str(tot) in d and str(ext) in d and d[str(tot)] > 0:
+            novos.append({"municipio": m, "ano": ano, "pct_pessoal_ocupado": round(d[str(ext)] / d[str(tot)] * 100, 2)})
+    anos_ok = sorted({r["ano"] for r in novos if sum(1 for x in novos if x["ano"] == r["ano"]) == 3})
+    novos = [r for r in novos if r["ano"] in anos_ok]
+    if not novos:
+        return False, "; ".join(det) or "sem anos novos completos para os três municípios"
+    linhas = sorted(atual + novos, key=lambda r: (list(COD).index(r["municipio"]), int(r["ano"])))
+    escrever("emprego_industria_extrativa.csv", list(atual[0].keys()), linhas)
+    return True, f"tabela {tid}: acrescentado(s) {anos_ok}" + ("; " + "; ".join(det) if det else "")
+
+
+# ------------------------------------------------ 5. CFEM por substância (ANM)
+CFEM_URL = "https://app.anm.gov.br/dadosabertos/ARRECADACAO/CFEM_Arrecadacao.csv"
+
+def cfem():
+    atual = ler("mineracao_cfem_substancia.csv")
+    ultimo = max(int(r["ano"]) for r in atual)
+    alvo = HOJE.year - 1  # só anos completos
+    raw = get(CFEM_URL, timeout=900)
+    txt = raw.decode("latin-1")
+    sep = ";" if txt[:2000].count(";") > txt[:2000].count(",") else ","
+    rd = csv.reader(io.StringIO(txt), delimiter=sep)
+    cab = [norm(c) for c in next(rd)]
+    def col(*nomes):
+        for i, c in enumerate(cab):
+            if any(n == c or n in c for n in nomes):
+                return i
+        raise ValueError(f"coluna {nomes} não encontrada no arquivo da ANM: {cab}")
+    i_ano, i_sub, i_mun = col("ano"), col("substancia"), col("municipio")
+    i_uf, i_val, i_proc = col("uf"), col("valorrecolhido", "valor recolhido", "valor"), col("processo")
+    soma, procs = defaultdict(float), defaultdict(set)
+    for r in rd:
+        if len(r) <= max(i_ano, i_sub, i_mun, i_uf, i_val, i_proc):
+            continue
+        if norm(r[i_uf]) != "mg" or norm(r[i_mun]) != "ouro preto":
+            continue
+        try:
+            ano = int(r[i_ano][:4])
+            v = float(r[i_val].replace(".", "").replace(",", ".")) if "," in r[i_val] else float(r[i_val])
+        except ValueError:
+            continue
+        k = (ano, norm(r[i_sub]))
+        soma[k] += v
+        procs[k].add(r[i_proc])
+    nome = {norm(r["substancia"]): r["substancia"] for r in atual}
+    # conferência com o último ano já publicado
+    pub = sum(float(r["cfem_rs"]) for r in atual if int(r["ano"]) == ultimo)
+    rec = sum(v for (a, _), v in soma.items() if a == ultimo)
+    det = [f"conferência {ultimo}: arquivo R$ {pub:,.0f}, ANM agora R$ {rec:,.0f}"]
+    novos = []
+    for ano in range(ultimo + 1, alvo + 1):
+        ks = sorted([k for k in soma if k[0] == ano], key=lambda k: -soma[k])
+        novos += [{"ano": ano, "substancia": nome.get(k[1], k[1].capitalize()), "titulos": len(procs[k]),
+                   "cfem_rs": round(soma[k], 2)} for k in ks]
+    if not novos:
+        return False, f"nenhum ano completo novo depois de {ultimo}; " + det[0]
+    escrever("mineracao_cfem_substancia.csv", list(atual[0].keys()), atual + novos)
+    return True, f"acrescentado(s) {sorted({r['ano'] for r in novos})}; " + det[0]
+
+
+# ------------------------------------------------------------------- execução
+FONTES = [
+    ("Cadastro estadual de barragens (IDE-Sisema)", "mineracao_barragens.csv", barragens),
+    ("Processos minerários da ANM (IDE-Sisema)", "mineracao_processos_anm_fase.csv", processos_anm),
+    ("SICONFI/DCA (Tesouro) e estimativas de população (IBGE)", "financas_municipais.csv", financas),
+    ("IBGE, Cadastro Central de Empresas", "emprego_industria_extrativa.csv", emprego),
+    ("ANM, arrecadação da CFEM", "mineracao_cfem_substancia.csv", cfem),
+]
+
+
+def main():
+    so = set(sys.argv[1:])
+    for fonte, arq, fn in FONTES:
+        if so and fn.__name__ not in so:
+            continue
+        try:
+            mudou, det = fn()
+            registra(fonte, arq, "atualizado" if mudou else "sem novidade", det)
+        except Exception as e:
+            registra(fonte, arq, "falhou", f"{type(e).__name__}: {e}"[:400])
+    if not so:
+        escrever("atualizacoes.csv", ["fonte", "arquivo", "status", "detalhe", "verificado_em"], LOG)
+    falhas = [l for l in LOG if l["status"] == "falhou"]
+    with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as f:
+        f.write(f"falhas={len(falhas)}\n")
+
+
+if __name__ == "__main__":
+    main()

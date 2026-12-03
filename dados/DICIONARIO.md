@@ -14,3 +14,5 @@ Todos os arquivos estão em CSV (UTF-8, separados por vírgula, ponto como separ
 | `expansao_urbana_zonas_2011_2022_2025.csv` | `zona` do zoneamento oficial de 2011 (ou "Fora do zoneamento"); `urbanizada_2022_ha`, `urbanizada_2025_ha`; `ganho_bruto_ha` e `perda_bruta_ha` entre 2022 e 2025 | Cálculos do PromoSAT com mapas do MapBiomas de 10 m e o zoneamento de 2011 (IDE Ouro Preto). Uma quadrícula de cerca de 523 ha perto de Cachoeira do Campo ficou sem leitura em 2025 e foi excluída dos dois anos. |
 | `indicadores.csv` | `id`, `indicador`, `grupo` (Pressão, Estado ou Resposta), `referencia`, `situacao_atual`, `avaliacao` (código: `afastando`, `distante`, `proximo`, `na_referencia`, `sem_dados`), `avaliacao_texto`, `fonte` | PromoSAT-OP 2026 |
 | `comparacao_regional.csv` | `indicador` e o valor já formatado para cada município | PromoSAT-OP 2026, com MapBiomas e IBGE |
+
+| `atualizacoes.csv` | `fonte`, `arquivo`, `status` (`atualizado`, `sem novidade` ou `falhou`), `detalhe`, `verificado_em` (horário de Brasília) | Gerado toda semana por `scripts/atualizar_dados.py` (GitHub Actions, workflow "Atualizar dados") |

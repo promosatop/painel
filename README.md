@@ -60,3 +60,14 @@ Métodos e limitações estão nos anexos do relatório.
 - Como citar: veja [CITATION.cff](CITATION.cff) ou o botão **Cite this repository** ao lado.
 
 Coordenação: Alberto Fonseca (LiGA/UFOP). O PromoSAT teve apoio financeiro do CNPq (processo 311990/2021-5).
+
+## Atualização automática
+
+Toda segunda-feira, às 6h17 (Brasília), o workflow **Atualizar dados** (`.github/workflows/atualizar-dados.yml`) roda `scripts/atualizar_dados.py`, que consulta:
+
+- IDE-Sisema: barragens e processos minerários dentro do polígono oficial do município;
+- SICONFI/DCA (Tesouro Nacional) e estimativas de população do IBGE: gasto em gestão ambiental e CFEM por habitante;
+- IBGE, Cadastro Central de Empresas: emprego na indústria extrativa;
+- ANM: arrecadação da CFEM por substância.
+
+Séries históricas só recebem anos novos; revisões de anos antigos nas fontes ficam registradas em `dados/atualizacoes.csv`, mas não são aplicadas sem conferência. Cada arquivo só é reescrito se a consulta funcionou e passou nas conferências; em seguida roda `scripts/validar_dados.py`. Se alguma fonte falhar, o workflow abre (ou comenta) uma issue "Atualização automática: fonte com falha". Para rodar na hora: Actions > Atualizar dados > Run workflow. Localmente: `pip install shapely pyproj && python scripts/atualizar_dados.py`.

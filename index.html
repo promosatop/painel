@@ -30,7 +30,6 @@
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav"><span class="nt-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="nt-lab">Seções:</span> <b id="ntCur">Panorama</b><span class="nt-car" aria-hidden="true">▾</span></button>
   <nav class="tabs" id="mainNav" role="tablist" aria-label="Seções do painel">
     <button role="tab" data-v="resumo" aria-selected="true">Panorama</button>
-    <button role="tab" data-v="indicadores" aria-selected="false">25 Indicadores PER</button>
     <button role="tab" data-v="mapa" aria-selected="false">Mapa interativo</button>
     <div class="tm">
       <button class="tm-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tmMenu">Temas <span aria-hidden="true">▾</span></button>
@@ -46,6 +45,7 @@
         <button role="menuitem" data-v="vizinhos" aria-selected="false">Comparação regional</button>
       </div>
     </div>
+    <button role="tab" data-v="indicadores" aria-selected="false">25 Indicadores PER</button>
     <button role="tab" data-v="relatorios" aria-selected="false">Relatórios Oficiais</button>
     <button role="tab" data-v="participe" aria-selected="false">Participe!</button>
     <button role="tab" data-v="sobre" aria-selected="false">Sobre</button>
@@ -460,6 +460,17 @@
         <p id="citeRel">FONSECA, Alberto. <i>O Estado Socioambiental do Território Ouro-pretano</i>: relatório PromoSAT-OP 2026. Ouro Preto: Laboratório de Gestão Ambiental (LiGA), Universidade Federal de Ouro Preto, 2026. Disponível em: https://promosatop.github.io/painel/promosat-op_2026_estado_socioambiental_ouro_preto.pdf. Acesso em: <span class="cite-hoje"></span>.</p></div>
       <p class="sub" style="margin:10px 0 0">Formato ABNT (NBR 6023). Os dados de origem (MapBiomas, IBGE, INPE, IDE-Sisema e outros) mantêm suas próprias licenças e formas de citação, indicadas nas fontes de cada gráfico e camada.</p>
     </div>
+    <div class="card" id="atualizacao">
+      <h3>Como o painel se atualiza</h3>
+      <p class="sub" style="color:var(--text-primary)">Parte dos dados é consultada ao vivo, parte é conferida toda semana por uma rotina automática e parte depende de novas edições do relatório.</p>
+      <ul class="pt-list">
+        <li><b>Ao vivo, a cada visita:</b> focos de calor (INPE), alertas de desmatamento validados (MapBiomas Alerta) e as camadas da IDE-Sisema no mapa.</li>
+        <li><b>Toda segunda-feira, automaticamente:</b> barragens e processos minerários no município, gasto ambiental e CFEM por habitante (SICONFI e IBGE), emprego na indústria extrativa (IBGE) e CFEM por substância (ANM). Anos novos entram assim que as fontes os publicam; valores já publicados não são alterados sem revisão.</li>
+        <li><b>A cada edição do relatório:</b> uso do solo e fogo (MapBiomas, coleções anuais), saneamento, indicadores sociais do Censo e a avaliação dos 25 indicadores PER, que exige leitura técnica.</li>
+      </ul>
+      <div id="atuTab" style="overflow-x:auto"></div>
+      <div class="src"><span><a href="dados/atualizacoes.csv">baixar o registro (CSV)</a></span></div>
+    </div>
     <div class="card" id="correcoes">
       <h3>Registro de correções</h3>
       <p class="sub">Todo erro encontrado depois da publicação é corrigido e registrado aqui, com o valor anterior e o novo, para que qualquer pessoa possa conferir o que mudou e por quê. Mudanças de redação que não alteram números ou conclusões não são listadas.</p>
@@ -470,7 +481,7 @@
   </div>
 </section>
 </main>
-<footer>PromoSAT-OP · Programa de Monitoramento Socioambiental do Território Ouro-pretano · LiGA/UFOP · Apoio CNPq 311990/2021-5 · Dados atualizados em dezembro de 2026 · Conteúdo e dados sob licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" target="_blank" rel="license noopener">CC BY 4.0</a> · <button class="linkbtn lk" data-goto="citar">Como citar</button> · <button class="linkbtn lk" data-goto="correcoes">Correções</button> · <button class="linkbtn lk" data-goto="glossario">Glossário</button></footer>
+<footer>PromoSAT-OP · Programa de Monitoramento Socioambiental do Território Ouro-pretano · LiGA/UFOP · Apoio CNPq 311990/2021-5 · <span id="ftAtu">Dados atualizados em dezembro de 2026</span> · Conteúdo e dados sob licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" target="_blank" rel="license noopener">CC BY 4.0</a> · <button class="linkbtn lk" data-goto="citar">Como citar</button> · <button class="linkbtn lk" data-goto="correcoes">Correções</button> · <button class="linkbtn lk" data-goto="glossario">Glossário</button></footer>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 </div>
 
@@ -478,7 +489,7 @@
 <script src="js/mineracao.js"></script>
 <script src="js/webgis.js?v=11"></script>
 <script src="js/participe.js?v=2"></script>
-<script src="js/sobre.js?v=1"></script>
+<script src="js/sobre.js?v=2"></script>
 <script src="js/contador.js?v=2"></script>
 <script src="js/glossario.js?v=3"></script>
 <script src="js/temas2.js?v=1"></script>

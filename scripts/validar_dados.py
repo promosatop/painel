@@ -24,6 +24,11 @@ ESPERADO = {
                                                  ["urbanizada_2022_ha", "urbanizada_2025_ha", "ganho_bruto_ha", "perda_bruta_ha"]),
     "indicadores.csv": (["id", "indicador", "grupo", "referencia", "situacao_atual", "avaliacao", "avaliacao_texto", "fonte"], []),
     "comparacao_regional.csv": (["indicador", "Ouro Preto", "Mariana", "Itabirito"], []),
+    "mineracao_cfem_substancia.csv": (["ano", "titulos", "cfem_rs"], "todas"),
+    "mineracao_processos_anm_fase.csv": (["processos", "area_ha", "pct_municipio"], "todas"),
+    "mineracao_processos_anm_substancia.csv": (["processos"], "todas"),
+    "mineracao_barragens.csv": (["estrutura", "classe", "dano_potencial"], []),
+    "atualizacoes.csv": (["fonte", "arquivo", "status", "detalhe", "verificado_em"], []),
 }
 
 erros = []
@@ -43,7 +48,8 @@ for arq, (cols, nao_neg) in ESPERADO.items():
     if faltam:
         erro(arq, f"faltam as colunas {faltam}"); continue
     numericas = [c for c in cols if c not in ("municipio", "zona", "indicador", "grupo", "referencia", "situacao_atual",
-                                               "avaliacao", "avaliacao_texto", "fonte", "Ouro Preto", "Mariana", "Itabirito")]
+                                               "avaliacao", "avaliacao_texto", "fonte", "Ouro Preto", "Mariana", "Itabirito",
+                                               "estrutura", "classe", "dano_potencial", "arquivo", "status", "detalhe", "verificado_em")]
     checar = numericas if nao_neg == "todas" else nao_neg
     for i, l in enumerate(linhas, start=2):
         for c in numericas:
@@ -79,7 +85,7 @@ for arq, (cols, nao_neg) in ESPERADO.items():
             if k in vistos:
                 erro(arq, f"linha {i}: município e ano repetidos {k}")
             vistos.add(k)
-    elif "ano" in linhas[0]:
+    elif "ano" in linhas[0] and "substancia" not in linhas[0]:
         anos = [l["ano"] for l in linhas]
         if len(anos) != len(set(anos)):
             erro(arq, "há anos repetidos")
