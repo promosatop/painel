@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://promosatop.github.io/painel/assets/timelapse_poster.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=8">
+<link rel="stylesheet" href="css/painel.css?v=9">
 <link rel="icon" href="assets/logo_promosat_branco.png">
 
 </head>
@@ -27,7 +27,8 @@
     <a class="ig-btn" href="https://www.instagram.com/observa.ouropreto/" target="_blank" rel="noopener" title="Instagram do PromoSAT-OP (@observa.ouropreto)" aria-label="Instagram do PromoSAT-OP" style="color:#fff;display:flex;align-items:center;opacity:.85"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
     <button class="theme-btn" id="themeBtn" aria-label="Alternar tema claro ou escuro">Tema escuro</button>
   </div>
-  <nav class="tabs" role="tablist" aria-label="Seções do painel">
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav"><span class="nt-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="nt-lab">Seções:</span> <b id="ntCur">Panorama</b><span class="nt-car" aria-hidden="true">▾</span></button>
+  <nav class="tabs" id="mainNav" role="tablist" aria-label="Seções do painel">
     <button role="tab" data-v="resumo" aria-selected="true">Panorama</button>
     <button role="tab" data-v="indicadores" aria-selected="false">25 Indicadores PER</button>
     <button role="tab" data-v="mapa" aria-selected="false">Mapa interativo</button>
@@ -356,7 +357,7 @@
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/painel.js?v=5"></script>
+<script src="js/painel.js?v=6"></script>
 <script src="js/mineracao.js"></script>
 <script src="js/webgis.js?v=10"></script>
 <script src="js/participe.js?v=2"></script>

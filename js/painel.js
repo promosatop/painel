@@ -136,8 +136,12 @@ function build(){
   document.querySelectorAll('.lg3').forEach(l=>l.innerHTML=MUN.map(m=>`<span><i style="background:var(${MV[m]})"></i>${m}</span>`).join(''));
 }
 function redrawVisible(){Object.keys(REG).forEach(id=>{const h=document.getElementById(id);if(h.offsetParent!==null){REG[id].type==='line'?drawLine(id):drawHbar(id);}});postHeight();}
-function openTab(v){if(!v)return;let alvo=null;if(!document.getElementById('v-'+v)){const el=document.getElementById(v),sec=el&&el.closest('section.view');if(!sec)return;alvo=el;v=sec.id.slice(2);}document.querySelectorAll('nav.tabs button[data-v]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));temasSync();document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));redrawVisible();try{history.replaceState(null,'','#'+(alvo?alvo.id:v));}catch(e){}if(alvo)setTimeout(()=>alvo.scrollIntoView({behavior:'smooth',block:'start'}),60);else window.scrollTo(0,0);}
+function openTab(v){if(!v)return;let alvo=null;if(!document.getElementById('v-'+v)){const el=document.getElementById(v),sec=el&&el.closest('section.view');if(!sec)return;alvo=el;v=sec.id.slice(2);}document.querySelectorAll('nav.tabs button[data-v]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));temasSync();navSync(v);document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));redrawVisible();try{history.replaceState(null,'','#'+(alvo?alvo.id:v));}catch(e){}if(alvo)setTimeout(()=>alvo.scrollIntoView({behavior:'smooth',block:'start'}),60);else window.scrollTo(0,0);}
 document.querySelectorAll('nav.tabs button[data-v]').forEach(b=>b.addEventListener('click',()=>{temasClose();openTab(b.dataset.v);}));
+// ---- menu no celular ----
+var NT=document.querySelector('.nav-toggle'),NAV=document.getElementById('mainNav');
+function navSync(v){if(!NT)return;var bt=document.querySelector('nav.tabs button[data-v="'+v+'"]');if(bt)document.getElementById('ntCur').textContent=bt.textContent.trim();NAV.classList.remove('open');NT.setAttribute('aria-expanded','false');}
+if(NT){NT.addEventListener('click',function(){var o=NAV.classList.toggle('open');NT.setAttribute('aria-expanded',o?'true':'false');});}
 // ---- menu Temas ----
 var TMB=document.querySelector('.tm-btn'),TMM=document.getElementById('tmMenu');
 function temasClose(){if(!TMM)return;TMM.hidden=true;TMB.setAttribute('aria-expanded','false');}
