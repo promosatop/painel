@@ -31,7 +31,7 @@ saneamento, finanças municipais e comparação com Mariana e Itabirito.
 
 Os textos da tabela de indicadores (referência, situação atual, avaliação) estão em `dados/indicadores.csv`.
 A avaliação usa um destes códigos: `afastando`, `distante`, `proximo`, `na_referencia` ou `sem_dados`.
-Os quatro números de destaque da aba "Resumo" e os textos de introdução estão em `index.html`.
+Os quatro números de destaque da aba "Panorama" e os textos de introdução estão em `index.html`.
 
 ## Encontrou um erro?
 
