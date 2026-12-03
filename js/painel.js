@@ -84,7 +84,14 @@ function buildFilters(){
   const sp=document.createElement('span');sp.style.width='12px';f.appendChild(sp);
   mk('Avaliação',[['Todos','Todas'],...Object.entries(ST).map(([k,s])=>[k,s.label])],()=>fStat,v=>fStat=v);
 }
-function drawSummary(){
+function drawMosaic(){const h=document.getElementById('sumMosaic');if(!h)return;
+  const gr=['Pressão','Estado','Resposta'],gd={'Pressão':'o que transforma o território','Estado':'como ele está','Resposta':'o que o poder público faz'};
+  h.innerHTML=gr.map(g=>'<div class="mz-col"><div class="mz-h">'+g+' <span>'+gd[g]+'</span></div>'+IND.map((r,i)=>[r,i]).filter(([r])=>r[1]===g).map(([r,i])=>`<button class="mz k-${ST[r[4]].cls}" data-i="${i}" style="--c:var(--${ST[r[4]].cls})"><span class="mz-d" aria-hidden="true">${ST[r[4]].icon}</span><span class="mz-n">${r[0]}</span><span class="vh">: ${ST[r[4]].label}</span></button>`).join('')+'</div>').join('');
+  h.querySelectorAll('.mz').forEach(b=>{const r=IND[+b.dataset.i];
+    b.addEventListener('mousemove',e=>showTip(`<b>${r[0]}</b><br>${ST[r[4]].label}<br><span style="opacity:.85">${r[3]}</span>`,e,h));b.addEventListener('mouseleave',hideTip);
+    b.addEventListener('click',()=>{hideTip();fStat='Todos';fGroup='Todos';document.getElementById('indFilters').innerHTML='';buildFilters();drawInd();openTab('indicadores');
+      setTimeout(()=>{const tr=[...document.querySelectorAll('#indTable tbody tr')].find(t=>t.cells[0].textContent.startsWith(r[0]));if(tr){tr.scrollIntoView({behavior:'smooth',block:'center'});tr.classList.add('flash');setTimeout(()=>tr.classList.remove('flash'),2200);}},120);});});}
+function drawSummary(){drawMosaic();
   const order=['crit','ser','warn','good','na'];const c={};IND.forEach(r=>c[r[4]]=(c[r[4]]||0)+1);
   const host=document.getElementById('sumBar');
   document.getElementById('sumSub').textContent=`${c.crit||0} se afastam da meta ou da referência; ${c.good||0} estão dentro dela.`;

@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://promosatop.github.io/painel/assets/timelapse_poster.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=9">
+<link rel="stylesheet" href="css/painel.css?v=10">
 <link rel="icon" href="assets/logo_promosat_branco.png">
 
 </head>
@@ -54,36 +54,35 @@
 <div id="loadErr" class="note" style="display:none;border-left-color:var(--critical)">Não foi possível carregar os dados. Abra o painel pelo endereço publicado (GitHub Pages), não como arquivo local.</div>
 <!-- RESUMO -->
 <section class="view on" id="v-resumo">
-  <p class="lead">Ouro Preto tem 1.246 km² de biodiversidade, águas, serras, pessoas, cultura e economia. Este painel acompanha como esse território está mudando e convida você a acompanhar junto. Aqui estão os <button class="linkbtn lk" data-goto="indicadores">25 indicadores</button> do relatório <b>O Estado Socioambiental do Território Ouro-pretano (2026)</b>, um <button class="linkbtn lk" data-goto="mapa">mapa interativo</button> com 26 camadas, entre elas alertas de desmatamento e focos de queimada atualizados ao vivo, quatro décadas de transformação em imagens de satélite, a comparação com Mariana e Itabirito e todos os dados abertos para baixar. E, se você vê algo acontecendo no território, pode <button class="linkbtn lk" data-goto="participe">enviar um relato</button>.</p>
-  <div class="card ps">
+  <div class="card hero">
+    <div class="hero-head">
+      <h2>Como o território de Ouro Preto mudou desde 1985</h2>
+      <p>Ouro Preto tem 1.246 km² de biodiversidade, águas, serras, pessoas, cultura e economia. Em verde, a vegetação nativa; em vermelho, o que virou agropecuária, silvicultura, mineração ou cidade.</p>
+    </div>
+    <video class="tl" src="assets/timelapse_mapbiomas_ouro_preto_1985_2025.mp4" poster="assets/timelapse_poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Timelapse da cobertura e uso da terra em Ouro Preto de 1985 a 2025: as áreas antropizadas, em vermelho, avançam sobre a vegetação nativa, em verde, e passam de 23,0% para 28,7% do município"></video>
+    <div class="src"><span>MapBiomas, mapas anuais de 30 m, via IDE-Sisema · <a href="assets/timelapse_mapbiomas_ouro_preto_1985_2025.mp4" download>baixar vídeo (MP4)</a></span><button class="linkbtn" data-goto="vegetacao">Mais sobre vegetação →</button></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Situação dos 25 indicadores</h3>
+    <p class="sub" id="sumSub"></p>
+    <div id="sumBar"></div>
+    <div class="mosaic" id="sumMosaic"></div>
+    <div class="src"><span>Cada indicador comparado com uma meta legal, uma linha de base ou os municípios vizinhos. Clique num indicador para ver os detalhes.</span><button class="linkbtn" data-goto="indicadores">Ver os 25 indicadores →</button></div>
+  </div>
+  <div class="card ps" style="margin-top:16px">
     <h3>O que você precisa saber</h3>
-    <ol class="ps-list">
-      <li><b>A vegetação nativa está encolhendo, e mais rápido.</b> Ouro Preto perdeu 6.335 ha de vegetação nativa desde 1985. A perda média, que era de 73 ha por ano até 2018, passou a 437 ha por ano depois.</li>
-      <li><b>A mineração voltou a crescer com força.</b> A área minerada aumentou 25% em apenas três anos, de 4.463 ha em 2022 para 5.587 ha em 2025, o maior salto da série. É mais que o dobro de 1985.</li>
-      <li><b>Mais dinheiro da mineração não significa um município mais forte.</b> A CFEM paga pelas mineradoras quase quadruplicou desde 2015 e chegou a R$ 174 milhões em 2025, mas a receita da Prefeitura caiu com a paralisação da Mina de Fábrica em 2026.</li>
-      <li><b>Saneamento e ocupação urbana estão longe das metas.</b> Só 1,9% do esgoto coletado é tratado, para uma meta legal de 90% até 2033, e 37% da expansão urbana de 2019 a 2022 ocorreu fora do zoneamento.</li>
-    </ol>
-    <p class="ps-foot">12 dos 25 indicadores estão se afastando de suas referências. A revisão do Plano Diretor, o novo Plano Municipal de Saneamento e o orçamento de 2027 são a chance de mudar esse rumo. <button class="linkbtn" data-goto="indicadores">Ver os indicadores</button> · <button class="linkbtn" data-goto="participe">Participe!</button></p>
-  </div>
-  <div class="tiles">
-    <div class="tile"><div class="v">≈ 1 ha/dia</div><div class="l">de vegetação nativa perdida em média desde 2015 (−394 ha/ano)</div><div class="r">Referência: perda líquida zero (Lei da Mata Atlântica)</div></div>
-    <div class="tile"><div class="v">+25%</div><div class="l">de área minerada entre 2022 e 2025 (4.463 → 5.587 ha)</div><div class="r">Referência: estabilizar na área de 2022</div></div>
-    <div class="tile"><div class="v">1,9%</div><div class="l">do esgoto coletado é tratado (SINISA, 2024)</div><div class="r">Meta legal: 90% até 2033</div></div>
-    <div class="tile"><div class="v">22,1%</div><div class="l">do território em unidades de conservação (7,6% em proteção integral)</div><div class="r">Meta nacional: 30% até 2030</div></div>
-  </div>
-  <div class="grid g2">
-    <div class="card">
-      <h3>Situação dos 25 indicadores em relação às suas referências</h3>
-      <p class="sub" id="sumSub"></p>
-      <div id="sumBar"></div>
-      <div class="src"><span>Fonte: PromoSAT-OP 2026</span><button class="linkbtn" data-goto="indicadores">Ver os 25 indicadores →</button></div>
+    <div class="ps-grid">
+      <div><div class="ps-n">6.335 ha</div><div class="ps-t">de vegetação nativa perdidos desde 1985; a perda acelerou depois de 2018</div></div>
+      <div><div class="ps-n">+25%</div><div class="ps-t">de área minerada em apenas três anos, de 2022 a 2025</div></div>
+      <div><div class="ps-n">R$ 174 mi</div><div class="ps-t">de CFEM em 2025, mas a receita da Prefeitura caiu</div></div>
+      <div><div class="ps-n">1,9%</div><div class="ps-t">do esgoto coletado é tratado; a meta é 90% até 2033</div></div>
     </div>
-    <div class="card">
-      <h3>Áreas naturais e antropizadas, 1985–2025</h3>
-      <p class="sub">Timelapse anual do MapBiomas. Verde: vegetação nativa; vermelho: áreas convertidas em agropecuária, silvicultura, mineração ou área urbana (amarelo marca o ano da conversão).</p>
-      <video class="tl" src="assets/timelapse_mapbiomas_ouro_preto_1985_2025.mp4" poster="assets/timelapse_poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Timelapse da cobertura e uso da terra em Ouro Preto de 1985 a 2025: as áreas antropizadas, em vermelho, avançam sobre a vegetação nativa, em verde, e passam de 23,0% para 28,7% do município"></video>
-      <div class="src"><span>Fonte: MapBiomas (mapas anuais, 30 m), via IDE-Sisema · <a href="assets/timelapse_mapbiomas_ouro_preto_1985_2025.mp4" download>baixar vídeo (MP4)</a></span><button class="linkbtn" data-goto="vegetacao">Mais sobre vegetação →</button></div>
-    </div>
+    <p class="ps-foot">A revisão do Plano Diretor, o novo Plano Municipal de Saneamento e o orçamento de 2027 são a chance de mudar esse rumo.</p>
+  </div>
+  <div class="go-grid">
+    <button class="go" data-goto="mapa"><b>Mapa interativo</b><span>26 camadas, com alertas de desmatamento e focos de queimada ao vivo</span></button>
+    <button class="go" data-goto="participe"><b>Participe!</b><span>Relate o que você vê no território e acompanhe pelo protocolo</span></button>
+    <a class="go" href="promosat-op_2026_estado_socioambiental_ouro_preto.pdf" target="_blank" rel="noopener"><b>Relatório 2026</b><span>O Estado Socioambiental do Território Ouro-pretano, em PDF</span></a>
   </div>
 </section>
 
@@ -422,7 +421,7 @@
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/painel.js?v=6"></script>
+<script src="js/painel.js?v=7"></script>
 <script src="js/mineracao.js"></script>
 <script src="js/webgis.js?v=10"></script>
 <script src="js/participe.js?v=2"></script>
