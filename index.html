@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://promosatop.github.io/painel/assets/timelapse_poster.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=6">
+<link rel="stylesheet" href="css/painel.css?v=7">
 <link rel="icon" href="assets/logo_promosat_branco.png">
 
 </head>
@@ -29,7 +29,7 @@
   </div>
   <nav class="tabs" role="tablist" aria-label="Seções do painel">
     <button role="tab" data-v="resumo" aria-selected="true">Panorama</button>
-    <button role="tab" data-v="indicadores" aria-selected="false">25 Indicadores P-S-R</button>
+    <button role="tab" data-v="indicadores" aria-selected="false">25 Indicadores PER</button>
     <button role="tab" data-v="mapa" aria-selected="false">Mapa interativo</button>
     <div class="tm">
       <button class="tm-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tmMenu">Temas <span aria-hidden="true">▾</span></button>
@@ -92,7 +92,7 @@
   <div class="card" style="padding:6px 10px">
     <div style="overflow-x:auto"><table class="data ind-table" id="indTable"></table></div>
   </div>
-  <p class="note">Grupos: <b>Pressão</b> (o que altera o território), <b>Estado</b> (como ele está) e <b>Resposta</b> (o que a sociedade e o poder público fazem), no modelo Pressão–Estado–Resposta. Ritmos pela inclinação de Sen desde 2015, salvo indicação em contrário.</p>
+  <p class="note">Grupos: <b>Pressão</b> (o que altera o território), <b>Estado</b> (como ele está) e <b>Resposta</b> (o que a sociedade e o poder público fazem), no modelo Pressão–Estado–Resposta (PER). Ritmos pela inclinação de Sen desde 2015, salvo indicação em contrário.</p>
 </section>
 
 <!-- PARTICIPE -->
@@ -328,6 +328,11 @@
     </div>
   </div>
   <div class="grid g2" style="margin-top:16px">
+    <div class="card" id="glossario" style="grid-column:1/-1">
+      <h3>Glossário</h3>
+      <p class="sub">Siglas e termos técnicos usados no painel. Nas outras abas, os termos sublinhados com pontos mostram esta explicação ao passar o mouse ou tocar.</p>
+      <dl class="gl-lista" id="glLista"></dl>
+    </div>
     <div class="card" id="citar">
       <h3>Como citar</h3>
       <p class="sub">Você pode usar, copiar, adaptar e redistribuir os textos, gráficos e dados deste painel para qualquer fim, inclusive comercial, desde que cite a fonte. O conteúdo está sob a licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" target="_blank" rel="license noopener">Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)</a>; o código, sob a <a href="https://github.com/promosatop/painel/blob/main/LICENSE" target="_blank" rel="noopener">licença MIT</a>.</p>
@@ -347,7 +352,7 @@
   </div>
 </section>
 </main>
-<footer>PromoSAT-OP · Programa de Monitoramento Socioambiental do Território Ouro-pretano · LiGA/UFOP · Apoio CNPq 311990/2021-5 · Dados atualizados em dezembro de 2026 · Conteúdo e dados sob licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" target="_blank" rel="license noopener">CC BY 4.0</a> · <button class="linkbtn lk" data-goto="citar">Como citar</button> · <button class="linkbtn lk" data-goto="correcoes">Correções</button></footer>
+<footer>PromoSAT-OP · Programa de Monitoramento Socioambiental do Território Ouro-pretano · LiGA/UFOP · Apoio CNPq 311990/2021-5 · Dados atualizados em dezembro de 2026 · Conteúdo e dados sob licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" target="_blank" rel="license noopener">CC BY 4.0</a> · <button class="linkbtn lk" data-goto="citar">Como citar</button> · <button class="linkbtn lk" data-goto="correcoes">Correções</button> · <button class="linkbtn lk" data-goto="glossario">Glossário</button></footer>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 </div>
 
@@ -357,5 +362,6 @@
 <script src="js/participe.js?v=2"></script>
 <script src="js/sobre.js?v=1"></script>
 <script src="js/contador.js?v=2"></script>
+<script src="js/glossario.js?v=1"></script>
 </body>
 </html>

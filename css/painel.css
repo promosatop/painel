@@ -112,3 +112,11 @@ nav.tabs .tm-btn.on{color:#fff;border-bottom-color:var(--brand)}
 .cite p{font-size:13px;line-height:1.5;margin:4px 0 0;color:var(--text-primary);word-break:break-word}
 table.cor td{font-size:13px}.cor-antes{text-decoration:line-through;color:var(--text-secondary)}
 footer .linkbtn.lk{font-size:inherit;color:inherit;text-decoration:underline}
+.gl{text-decoration:underline dotted;text-decoration-color:var(--brand);text-underline-offset:3px;text-decoration-thickness:1.5px;cursor:help}
+.gl:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:2px}
+.gl-tip{position:fixed;z-index:3000;background:#1c1b19;color:#ece9e2;font-size:13px;line-height:1.45;padding:9px 12px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.3);pointer-events:none}
+.gl-tip b{display:block;color:#fff;margin-bottom:2px}
+.gl-tip[hidden]{display:none}
+.gl-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 28px;margin:8px 0 0}
+.gl-lista dt{font-weight:650;font-size:14px;margin-top:8px}
+.gl-lista dd{margin:2px 0 0;font-size:13px;color:var(--text-secondary);line-height:1.45}
