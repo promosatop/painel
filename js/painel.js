@@ -136,8 +136,19 @@ function build(){
   document.querySelectorAll('.lg3').forEach(l=>l.innerHTML=MUN.map(m=>`<span><i style="background:var(${MV[m]})"></i>${m}</span>`).join(''));
 }
 function redrawVisible(){Object.keys(REG).forEach(id=>{const h=document.getElementById(id);if(h.offsetParent!==null){REG[id].type==='line'?drawLine(id):drawHbar(id);}});postHeight();}
-function openTab(v){document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));redrawVisible();try{history.replaceState(null,'','#'+v);}catch(e){}window.scrollTo(0,0);}
-document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>openTab(b.dataset.v)));
+function openTab(v){if(!v)return;document.querySelectorAll('nav.tabs button[data-v]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));temasSync();document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));redrawVisible();try{history.replaceState(null,'','#'+v);}catch(e){}window.scrollTo(0,0);}
+document.querySelectorAll('nav.tabs button[data-v]').forEach(b=>b.addEventListener('click',()=>{temasClose();openTab(b.dataset.v);}));
+// ---- menu Temas ----
+var TMB=document.querySelector('.tm-btn'),TMM=document.getElementById('tmMenu');
+function temasClose(){if(!TMM)return;TMM.hidden=true;TMB.setAttribute('aria-expanded','false');}
+function temasOpen(){const r=TMB.getBoundingClientRect();TMM.style.left=Math.max(8,Math.min(r.left,window.innerWidth-TMM.offsetWidth-8))+'px';TMM.style.top=(r.bottom+2)+'px';TMM.hidden=false;TMB.setAttribute('aria-expanded','true');
+  const l=TMM.offsetWidth;TMM.style.left=Math.max(8,Math.min(r.left,window.innerWidth-l-8))+'px';(TMM.querySelector('[aria-selected="true"]')||TMM.querySelector('button')).focus({preventScroll:true});}
+function temasSync(){if(!TMB)return;const sel=TMM.querySelector('button[aria-selected="true"]');TMB.classList.toggle('on',!!sel);TMB.firstChild.textContent=sel?'Temas · '+sel.textContent+' ':'Temas ';}
+if(TMB){TMB.addEventListener('click',e=>{e.stopPropagation();TMM.hidden?temasOpen():temasClose();});
+ document.addEventListener('click',e=>{if(!TMM.hidden&&!e.target.closest('.tm'))temasClose();});
+ document.addEventListener('keydown',e=>{if(TMM.hidden)return;const it=[...TMM.querySelectorAll('button')],i=it.indexOf(document.activeElement);
+  if(e.key==='Escape'){temasClose();TMB.focus();}else if(e.key==='ArrowDown'){e.preventDefault();it[(i+1)%it.length].focus({preventScroll:true});}else if(e.key==='ArrowUp'){e.preventDefault();it[(i-1+it.length)%it.length].focus({preventScroll:true});}});
+ window.addEventListener('resize',temasClose);document.querySelector('nav.tabs').addEventListener('scroll',()=>{if(!TMM.hidden){const r=TMB.getBoundingClientRect();TMM.style.left=Math.max(8,Math.min(r.left,window.innerWidth-TMM.offsetWidth-8))+'px';}});}
 window.addEventListener('hashchange',()=>{let h=location.hash.slice(1);if(h==='pressoes')h='urbanizacao';if(D&&h&&document.getElementById('v-'+h))openTab(h);});
 document.getElementById('themeBtn').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('promosat-theme',r.dataset.theme);}catch(e){}redrawVisible();drawSummary();setThemeLabel();};
 function setThemeLabel(){document.getElementById('themeBtn').textContent=document.documentElement.dataset.theme==='dark'?'Tema claro':'Tema escuro';}

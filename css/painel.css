@@ -94,3 +94,15 @@ footer a,.lead a,.card a{color:var(--brand-ink)}
 .pt-steps{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.55}.pt-steps li{margin-bottom:4px}
 .pt-busca{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;width:min(320px,100%);margin:2px 0 10px;background:var(--surface-1);color:inherit}
 .pt-sit{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.tm{display:flex}
+nav.tabs .tm-btn.on{color:#fff;border-bottom-color:var(--brand)}
+.tm-menu{position:fixed;z-index:2000;min-width:220px;background:#1c1b19;border:1px solid #3a3733;border-radius:10px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.tm-menu[hidden]{display:none}
+.tm-menu button{background:transparent;border:0;color:#d9d3c9;font:inherit;font-size:14px;font-weight:550;text-align:left;padding:9px 12px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.tm-menu button:hover,.tm-menu button:focus-visible{background:#2c2a27;color:#fff;outline:none}
+.tm-menu button[aria-selected="true"]{color:#fff;background:#2c2a27;box-shadow:inset 3px 0 0 var(--brand)}
+.card.ps{margin-bottom:16px;border-left:4px solid var(--brand)}
+.ps-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 22px;margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.5}
+.ps-list b{display:block;font-size:15px;margin-bottom:2px}
+.ps-foot{font-size:13px;color:var(--text-secondary);margin:12px 0 0}
+.ps-foot .linkbtn{font-size:13px}

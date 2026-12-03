@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://promosatop.github.io/painel/assets/timelapse_poster.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=3">
+<link rel="stylesheet" href="css/painel.css?v=4">
 <link rel="icon" href="assets/logo_promosat_branco.png">
 
 </head>
@@ -31,11 +31,16 @@
     <button role="tab" data-v="resumo" aria-selected="true">Resumo</button>
     <button role="tab" data-v="indicadores" aria-selected="false">25 Indicadores P-S-R</button>
     <button role="tab" data-v="mapa" aria-selected="false">Mapa interativo</button>
-    <button role="tab" data-v="vegetacao" aria-selected="false">Vegetação</button>
-    <button role="tab" data-v="urbanizacao" aria-selected="false">Urbanização</button>
-    <button role="tab" data-v="mineracao" aria-selected="false">Mineração</button>
-    <button role="tab" data-v="vizinhos" aria-selected="false">Comparação regional</button>
-    <button role="tab" data-v="financas" aria-selected="false">Finanças e emprego</button>
+    <div class="tm">
+      <button class="tm-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tmMenu">Temas <span aria-hidden="true">▾</span></button>
+      <div class="tm-menu" id="tmMenu" role="menu" hidden>
+        <button role="menuitem" data-v="vegetacao" aria-selected="false">Vegetação</button>
+        <button role="menuitem" data-v="urbanizacao" aria-selected="false">Urbanização</button>
+        <button role="menuitem" data-v="mineracao" aria-selected="false">Mineração</button>
+        <button role="menuitem" data-v="vizinhos" aria-selected="false">Comparação regional</button>
+        <button role="menuitem" data-v="financas" aria-selected="false">Finanças e emprego</button>
+      </div>
+    </div>
     <button role="tab" data-v="relatorios" aria-selected="false">Relatórios Oficiais</button>
     <button role="tab" data-v="participe" aria-selected="false">Participe!</button>
     <button role="tab" data-v="sobre" aria-selected="false">Sobre</button>
@@ -47,6 +52,16 @@
 <!-- RESUMO -->
 <section class="view on" id="v-resumo">
   <p class="lead">Ouro Preto tem 1.246 km² de serras, campos, florestas, cidades e minas. Este painel reúne os principais números do relatório <b>O Estado Socioambiental do Território Ouro-pretano (2026)</b>, com dados públicos e imagens de satélite. Passe o mouse sobre os gráficos para ver os valores, ou use "Ver dados" para a tabela.</p>
+  <div class="card ps">
+    <h3>O que você precisa saber</h3>
+    <ol class="ps-list">
+      <li><b>A vegetação nativa está encolhendo, e mais rápido.</b> Ouro Preto perdeu 6.335 ha de vegetação nativa desde 1985. A perda média, que era de 73 ha por ano até 2018, passou a 437 ha por ano depois.</li>
+      <li><b>A mineração voltou a crescer com força.</b> A área minerada aumentou 25% em apenas três anos, de 4.463 ha em 2022 para 5.587 ha em 2025, o maior salto da série. É mais que o dobro de 1985.</li>
+      <li><b>Mais dinheiro da mineração não significa um município mais forte.</b> A CFEM paga pelas mineradoras quase quadruplicou desde 2015 e chegou a R$ 174 milhões em 2025, mas a receita da Prefeitura caiu com a paralisação da Mina de Fábrica em 2026.</li>
+      <li><b>Saneamento e ocupação urbana estão longe das metas.</b> Só 1,9% do esgoto coletado é tratado, para uma meta legal de 90% até 2033, e 37% da expansão urbana de 2019 a 2022 ocorreu fora do zoneamento.</li>
+    </ol>
+    <p class="ps-foot">12 dos 25 indicadores estão se afastando de suas referências. A revisão do Plano Diretor, o novo Plano Municipal de Saneamento e o orçamento de 2027 são a chance de mudar esse rumo. <button class="linkbtn" data-goto="indicadores">Ver os indicadores</button> · <button class="linkbtn" data-goto="participe">Participe!</button></p>
+  </div>
   <div class="tiles">
     <div class="tile"><div class="v">≈ 1 ha/dia</div><div class="l">de vegetação nativa perdida em média desde 2015 (−394 ha/ano)</div><div class="r">Referência: perda líquida zero (Lei da Mata Atlântica)</div></div>
     <div class="tile"><div class="v">+25%</div><div class="l">de área minerada entre 2022 e 2025 (4.463 → 5.587 ha)</div><div class="r">Referência: estabilizar na área de 2022</div></div>
@@ -316,9 +331,9 @@
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/painel.js?v=3"></script>
+<script src="js/painel.js?v=4"></script>
 <script src="js/mineracao.js"></script>
-<script src="js/webgis.js?v=8"></script>
+<script src="js/webgis.js?v=9"></script>
 <script src="js/participe.js?v=2"></script>
 </body>
 </html>

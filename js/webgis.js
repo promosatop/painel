@@ -29,6 +29,9 @@ var GRUPOS=[
   {id:'rppn',n:'RPPNs',w:'ide_2010_mg_reservas_particulares_patrimonio_natural_pol',src:'IDE-Sisema'},
   {id:'mb',n:'Uso e cobertura da terra (MapBiomas)',w:'ide_1402_mg_uso_terra_mapbiomas_',ano:2025,o:.7,src:'MapBiomas, via IDE-Sisema'},
   {id:'apc',n:'Áreas prioritárias para conservação (ZEE)',w:'ide_2401_mg_areas_prioritarias_conservacao_pol',o:.5,src:'ZEE-MG, via IDE-Sisema'}]},
+ {t:'Monitoramento ao vivo',c:[
+  {id:'alt',n:'Alertas de desmatamento validados (MapBiomas Alerta, 2019 em diante)',k:'alt',src:'MapBiomas Alerta, ao vivo'},
+  {id:'fog',n:'Focos de calor (INPE)',k:'fog',per:'ano',src:'Programa Queimadas/INPE, ao vivo'}]},
  {t:'Participação',c:[
   {id:'rel',n:'Relatos verificados da população',k:'rel',src:'PromoSAT-OP (relatos triados mensalmente; localização aproximada)'}]},
  {t:'Água e risco',c:[
@@ -70,6 +73,7 @@ function buildSide(){
  var h='<div class="wg-bases" id="wgBases"></div>';
  GRUPOS.forEach(function(g){h+='<h4>'+g.t+'</h4>';g.c.forEach(function(L){
   h+='<div class="wg-it" id="wg-'+L.id+'"><label><input type="checkbox" data-l="'+L.id+'"'+(L.on?' checked':'')+'><span>'+L.n+'</span></label>';
+  if(L.per){h+='<select data-per="'+L.id+'">';FPER.forEach(function(o){h+='<option value="'+o[0]+'"'+(o[0]===L.per?' selected':'')+'>'+o[1]+'</option>';});h+='</select>';}
   if(L.ano){h+='<select data-ano="'+L.id+'">';for(var y=2025;y>=1985;y--)h+='<option'+(y===L.ano?' selected':'')+'>'+y+'</option>';h+='</select>';}
   if(L.w||L.k==='zon'||L.k==='ucm'||L.id==='ada')h+='<input type="range" min="0.1" max="1" step="0.05" value="'+(L.o||(L.w?.9:.75))+'" data-op="'+L.id+'" aria-label="Opacidade de '+esc(L.n)+'">';
   h+='</div>';});});
@@ -92,8 +96,38 @@ function zonLayer(L){var g=window.L.layerGroup();ZON.forEach(function(z){var c=Z
 var RCOR={'Desmatamento':'#2e7d32','Queimada':'#e65100','Mineração':'#6d4c41','Barragem':'#37474f','Água e esgoto':'#1565c0','Lixo':'#8e24aa','Loteamento':'#c62828','Cavernas':'#00838f','Fauna':'#9e9d24'};
 function rcor(c){c=c||'';for(var k in RCOR){if(c.indexOf(k)===0)return RCOR[k];}return '#d81b60';}
 function relLayer(L){var g=window.L.layerGroup();REL.forEach(function(r){var la=parseFloat(r.lat),lo=parseFloat(r.lon);if(!isFinite(la)||!isFinite(lo))return;
-  var m=window.L.circleMarker([la,lo],{radius:8,color:'#fff',weight:2,fillColor:rcor(r.categoria),fillOpacity:.95});
+  var m=window.L.circleMarker([la,lo],{radius:8,color:'#fff',weight:2,fillColor:rcor(r.categoria),fillOpacity:.95,bubblingMouseEvents:false});
   m.bindPopup('<div class="wg-pop"><h5>'+esc(r.categoria||r.tipo)+'</h5><table><tr><td>Protocolo</td><td>'+esc(r.protocolo)+'</td></tr><tr><td>Mês</td><td>'+esc(r.mes)+'</td></tr><tr><td>Distrito</td><td>'+esc(r.distrito)+'</td></tr><tr><td>Situação</td><td>'+esc(r.situacao)+'</td></tr><tr><td>Resumo</td><td>'+esc(r.resumo)+'</td></tr></table><div class="sub" style="font-size:11px;margin-top:4px">Localização aproximada (cerca de 500 m). Veja a aba Participe!</div></div>');m.addTo(g);});return g;}
+var LIVE={};
+var FPER=[['48h','Últimas 48 horas'],['mes','Mês atual'],['ano','Ano atual']];(function(){for(var y=2025;y>=2020;y--)FPER.push([String(y),String(y)]);})();
+var INPE='https://terrabrasilis.dpi.inpe.br/queimadas/geoserver/wfs';
+var ALERTA='https://geoserver.alerta.mapbiomas.org/geoserver/wfs';
+var DRV={mining:'Mineração',agriculture:'Agropecuária',urban_expansion:'Expansão urbana',reservoir:'Reservatório ou barragem',renewable_energy:'Energia renovável',natural_causes:'Causas naturais',other:'Outros',others:'Outros'};
+function nfd(v,d){return Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+function dbr(s){if(!s)return '';var m=String(s).match(/(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+'/'+m[2]+'/'+m[1]:s;}
+function altLayer(L){var g=window.L.featureGroup();LIVE.alt='';
+  var cql="cities='Ouro Preto' OR cities LIKE 'Ouro Preto,%' OR cities LIKE '%,Ouro Preto' OR cities LIKE '%,Ouro Preto,%'";
+  var u=ALERTA+'?service=WFS&version=2.0.0&request=GetFeature&typeNames=mapbiomas-alertas:dashboard-alert-shapefile&outputFormat=application/json&srsName=EPSG:4326&CQL_FILTER='+encodeURIComponent(cql);
+  fetch(u).then(function(r){return r.json();}).then(function(j){var lim=new Date();lim.setFullYear(lim.getFullYear()-1);var ha=0,n=0,rec=0;
+   (j.features||[]).forEach(function(f){var p=f.properties;n++;ha+=+p.area_ha||0;var recent=new Date(p.detected_at)>=lim;if(recent)rec++;
+    var col=recent?'#ffd23f':'#d81b1b';
+    var pop='<div class="wg-pop"><h5>Alerta de desmatamento nº '+esc(p.alert_code)+'</h5><table><tr><td>Detectado em</td><td>'+dbr(p.detected_at)+'</td></tr><tr><td>Área</td><td>'+nfd(p.area_ha,2)+' ha</td></tr><tr><td>Vetor</td><td>'+esc(DRV[p.deforestation_driver]||p.deforestation_driver||'')+'</td></tr><tr><td>Municípios</td><td>'+esc(p.cities)+'</td></tr><tr><td>Imagens</td><td>'+dbr(p.image_before_at)+' e '+dbr(p.image_after_at)+'</td></tr>'+(p.crossed_special_territories?'<tr><td>Sobreposição</td><td>'+esc(p.crossed_special_territories)+'</td></tr>':'')+'</table><a href="https://plataforma.alerta.mapbiomas.org/alerta/'+encodeURIComponent(p.alert_code)+'" target="_blank" rel="noopener">Ver o laudo no MapBiomas Alerta →</a></div>';
+    var gj=window.L.geoJSON(f,{style:{color:'#7a1d0c',weight:1.5,fillColor:col,fillOpacity:.8,bubblingMouseEvents:false}}).bindPopup(pop);gj.addTo(g);
+    var la=parseFloat(p.lat),lo=parseFloat(p.lng);if(isFinite(la)&&isFinite(lo))window.L.circleMarker([la,lo],{radius:5,color:'#7a1d0c',weight:1.5,fillColor:col,fillOpacity:1,bubblingMouseEvents:false}).bindPopup(pop).addTo(g);});
+   LIVE.alt=n?nfd(n)+' alertas desde 2019, somando '+nfd(ha,1)+' ha'+(rec?'; '+rec+' nos últimos 12 meses':''):'Nenhum alerta publicado para Ouro Preto';legend();})
+  .catch(function(){LIVE.alt='Não foi possível consultar o MapBiomas Alerta agora. Tente mais tarde.';legend();});
+  return g;}
+function fogLayer(L){var g=window.L.featureGroup();LIVE.fog='';var per=L.per||'ano';
+  var lay={'48h':'focos_48h_br_satref','mes':'focos_mesatual_br_satref','ano':'focos_ano_atual_br_satref'}[per]||('focos_'+per+'_br_satref');
+  var lab={'48h':'nas últimas 48 horas','mes':'no mês atual','ano':'no ano atual'}[per]||('em '+per);
+  var u=INPE+'?service=WFS&version=2.0.0&request=GetFeature&typeNames=dados_abertos:'+lay+'&outputFormat=application/json&srsName=EPSG:4326&CQL_FILTER=id_2=3146107&propertyName=data_hora_gmt,satelite,vegetacao,frp,numero_dias_sem_chuva,geometria';
+  fetch(u).then(function(r){return r.json();}).then(function(j){var fs=j.features||[];
+   fs.forEach(function(f){var p=f.properties,c=f.geometry&&f.geometry.coordinates;if(!c)return;
+    var dt=p.data_hora_gmt?new Date(p.data_hora_gmt):null;var dl=dt?dt.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'}):'';
+    window.L.circleMarker([c[1],c[0]],{radius:6,color:'#fff',weight:1.5,fillColor:'#ff5a1f',fillOpacity:.95,bubblingMouseEvents:false}).bindPopup('<div class="wg-pop"><h5>Foco de calor</h5><table><tr><td>Data e hora</td><td>'+esc(dl)+'</td></tr><tr><td>Satélite</td><td>'+esc(p.satelite)+'</td></tr><tr><td>Vegetação</td><td>'+esc(p.vegetacao)+'</td></tr>'+(p.numero_dias_sem_chuva>=0?'<tr><td>Dias sem chuva</td><td>'+esc(p.numero_dias_sem_chuva)+'</td></tr>':'')+(p.frp?'<tr><td>Potência radiativa</td><td>'+nfd(p.frp,1)+' MW</td></tr>':'')+'</table></div>').addTo(g);});
+   LIVE.fog=(fs.length?nfd(fs.length)+(fs.length===1?' foco':' focos'):'Nenhum foco')+' em Ouro Preto '+lab;legend();})
+  .catch(function(){LIVE.fog='Não foi possível consultar o INPE agora. Tente mais tarde.';legend();});
+  return g;}
 function setOp(L,v){L.op=+v;var lay=ACTIVE[L.id];if(!lay)return;if(lay.setOpacity)lay.setOpacity(L.op);else if(lay.eachLayer)lay.eachLayer(function(p){if(p.setStyle)p.setStyle({fillOpacity:L.op});});}
 function toggle(L,on){
  var it=item(L);if(it)it.classList.toggle('on',on);
@@ -103,6 +137,8 @@ function toggle(L,on){
   else if(L.k==='zon'){lay=zonLayer(L);}
   else if(L.k==='ucm'){lay=ucmLayer(L);}
   else if(L.k==='rel'){lay=relLayer(L);}
+  else if(L.k==='alt'){lay=altLayer(L);}
+  else if(L.k==='fog'){lay=fogLayer(L);}
   else lay=geoLayer(L);
   if(lay){lay.addTo(MAP);ACTIVE[L.id]=lay;}
   ['ada','bar','lim'].forEach(function(id){var a=ACTIVE[id];if(a&&id!==L.id){if(a.bringToFront)a.bringToFront();else if(a.eachLayer)a.eachLayer(function(p){if(p.bringToFront)p.bringToFront();});}});
@@ -113,6 +149,8 @@ function legend(){
  var h='';
  if(ACTIVE.ada){h+='<b>ADAs por tipologia</b>';GEO.grupos.forEach(function(g,i){h+='<div><span class="wg-sw" style="background:'+GCOR[i]+'"></span>'+esc(g)+'</div>';});}
  if(ACTIVE.bar)h+='<b>Barragens</b><div><span class="wg-sw" style="background:#1c1b19;border-radius:50%"></span>Dano potencial alto</div><div><span class="wg-sw" style="background:#fff;border:2px solid #1c1b19;border-radius:50%"></span>Outras</div>';
+ if(ACTIVE.alt){h+='<b>Alertas de desmatamento (MapBiomas Alerta)</b>'+(LIVE.alt?'<div>'+LIVE.alt+'</div>':'<div>Carregando…</div>')+'<div><span class="wg-sw" style="background:#ffd23f;border:1px solid #7a1d0c"></span>Detectado nos últimos 12 meses</div><div><span class="wg-sw" style="background:#d81b1b;border:1px solid #7a1d0c"></span>Mais antigo</div><div class="sub" style="font-size:11px">Clique num alerta para ver o laudo. Fonte: MapBiomas Alerta, ao vivo.</div>';}
+ if(ACTIVE.fog){h+='<b>Focos de calor (INPE)</b>'+(LIVE.fog?'<div>'+LIVE.fog+'</div>':'<div>Carregando…</div>')+'<div class="sub" style="font-size:11px">Satélite de referência do INPE, que permite comparar anos. Um foco indica fogo ativo no momento da passagem do satélite, não a área queimada. Fonte: Programa Queimadas/INPE, ao vivo.</div>';}
  if(ACTIVE.rel){var nr=REL.filter(function(r){return isFinite(parseFloat(r.lat));}).length;h+='<b>Relatos verificados</b>'+(nr?'<div>'+nr+' relato(s) publicado(s), localização aproximada</div>':'<div>Ainda não há relatos publicados</div>');}
  if(ACTIVE.ucm)h+='<b>UCs municipais</b><div><span class="wg-sw" style="background:#43a047;border:1px solid #1b5e20"></span>Proteção integral (6 UCs; 4 não constam do IDE-Sisema)</div>';
  if(ACTIVE.zon){h+='<b>Zoneamento de 2011</b>';ZON.forEach(function(z){h+='<div><span class="wg-sw" style="background:'+(ZCOR[z.zona]||'#999')+'"></span>'+esc(z.zona)+(ZNOME[z.zona]?' – '+ZNOME[z.zona]:'')+'</div>';});}
@@ -161,6 +199,7 @@ function init(){
   host.addEventListener('change',function(e){var t=e.target;
    if(t.dataset.l)toggle(findL(t.dataset.l),t.checked);
    if(t.dataset.op)setOp(findL(t.dataset.op),t.value);
+   if(t.dataset.per){var Lp=findL(t.dataset.per);Lp.per=t.value;if(ACTIVE[Lp.id])toggle(Lp,true);}
    if(t.dataset.ano){var L=findL(t.dataset.ano);L.ano=+t.value;if(ACTIVE[L.id])toggle(L,true);}});
  }).catch(function(err){host.innerHTML='<p class="sub">Não foi possível carregar o mapa ('+esc(err&&err.message||err)+'). Recarregue a página.</p>';});
 }
