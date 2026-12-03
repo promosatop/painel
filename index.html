@@ -38,6 +38,8 @@
         <button role="menuitem" data-v="vegetacao" aria-selected="false">Vegetação</button>
         <button role="menuitem" data-v="urbanizacao" aria-selected="false">Urbanização</button>
         <button role="menuitem" data-v="mineracao" aria-selected="false">Mineração</button>
+        <button role="menuitem" data-v="saneamento" aria-selected="false">Água e saneamento</button>
+        <button role="menuitem" data-v="riscos" aria-selected="false">Riscos e desastres</button>
         <button role="menuitem" data-v="vizinhos" aria-selected="false">Comparação regional</button>
         <button role="menuitem" data-v="financas" aria-selected="false">Finanças e emprego</button>
       </div>
@@ -243,6 +245,69 @@
   </div>
 </section>
 
+<!-- SANEAMENTO -->
+<section class="view" id="v-saneamento">
+  <h2>Água e saneamento</h2>
+  <p class="lead">O saneamento é o indicador mais distante da meta entre os 25 do relatório. Ouro Preto coleta o esgoto de sete em cada dez moradores, mas trata menos de 2% do que coleta: quase todo o esgoto da sede e dos distritos chega sem tratamento aos córregos das bacias do Rio das Velhas e do Rio Doce.</p>
+  <div class="tiles">
+    <div class="tile"><div class="v">1,9%</div><div class="l">do esgoto coletado é tratado (2024)</div><div class="r">Meta legal: 90% até 2033</div></div>
+    <div class="tile"><div class="v">69,4%</div><div class="l">da população tem coleta de esgoto</div><div class="r">Mariana 92,4% · Itabirito 96,0%</div></div>
+    <div class="tile"><div class="v">39,3%</div><div class="l">da água tratada se perde na distribuição</div><div class="r">Referência: perdas de até 25%</div></div>
+    <div class="tile"><div class="v">0%</div><div class="l">da população rural com rede de água (cerca de 7.300 pessoas)</div><div class="r">Mariana 100% · Itabirito 80%</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Esgoto tratado sobre o coletado, 2024</h3><p class="sub">Parcela do esgoto coletado que passa por tratamento.</p><div class="chart" id="cSanTrat"></div><div class="src"><span>SINISA 2025 (ano de referência 2024)</span></div></div>
+    <div class="card"><h3>Perdas de água na distribuição, 2024</h3><p class="sub">Água tratada que se perde em vazamentos, ligações irregulares e falhas de medição. Referência: até 25%.</p><div class="chart" id="cSanPerdas"></div><div class="src"><span>SINISA 2025 (ano de referência 2024)</span></div></div>
+    <div class="card"><h3>Rios e lagos (ha), 1985–2025</h3><p class="sub">Superfície de água visível nos mapas de satélite, que inclui represas e lagoas de mineração.</p><div class="chart" id="cSanAgua"></div><div class="src"><span>MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cSanAgua">Ver dados</button></div><div class="tablewrap" id="t-cSanAgua"></div></div>
+    <div class="card" style="grid-column:1/-1"><h3>Saneamento básico comparado, 2024</h3><div style="overflow-x:auto"><table class="data" id="sanTable"></table></div><div class="src"><span>Ministério das Cidades, SINISA 2025 (ano de referência 2024) · <a href="dados/saneamento_2024.csv">baixar dados (CSV)</a></span></div></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>O que está em jogo</h3>
+    <ul class="pt-list" style="margin-bottom:0">
+      <li><b>Meta legal distante.</b> O marco do saneamento (Lei nº 14.026/2020) exige 90% da população com coleta e tratamento de esgoto até 2033. Pelo Censo, o esgotamento adequado passou de 75,6% em 2010 para 77,4% em 2022: faltam 12,6 pontos em 11 anos, depois de um avanço de 1,8 ponto em 12.</li>
+      <li><b>Concessão e plano.</b> Os serviços da sede estão concedidos à Saneouro desde 2020, por 35 anos. A revisão do Plano Municipal de Saneamento, publicada em 2025 para consulta, prevê cerca de R$ 383 milhões em 20 anos, R$ 183 milhões para esgoto, mas a maior parte das metas ainda não tem percentuais nem prazos.</li>
+      <li><b>Zona rural sem rede.</b> Os cerca de 7.300 moradores rurais dependem de poços e nascentes. As nascentes, os rios e as outorgas de uso da água podem ser vistos no <button class="linkbtn lk" data-goto="mapa">Mapa interativo</button>, no grupo "Água e risco".</li>
+      <li><b>Receita perdida.</b> O ICMS Ecológico exige tratamento de esgoto para pelo menos 50% da população urbana. O relatório recomenda pactuar com a concessionária metas anuais de tratamento e de redução de perdas.</li>
+    </ul>
+    <div class="src"><span>Fontes: SINISA 2025; IBGE, Censos de 2010 e 2022; PLAMSAB (Consane, 2025); PromoSAT-OP 2026</span></div>
+  </div>
+</section>
+
+<!-- RISCOS -->
+<section class="view" id="v-riscos">
+  <h2>Riscos e desastres</h2>
+  <p class="lead">Encostas íngremes, chuvas concentradas no verão, barragens de rejeito e fogo na seca fazem de Ouro Preto um município exposto a desastres. Os levantamentos oficiais contam cerca de 3.000 pessoas em áreas de risco geológico alto ou muito alto.</p>
+  <div class="tiles">
+    <div class="tile"><div class="v">≈ 3.000</div><div class="l">pessoas em áreas de risco geológico alto ou muito alto (882 domicílios)</div><div class="r">Serviço Geológico do Brasil, 2021</div></div>
+    <div class="tile"><div class="v">184</div><div class="l">setores de risco médio a muito alto</div><div class="r">Plano Municipal de Redução de Riscos, 2023</div></div>
+    <div class="tile"><div class="v">12 de 20</div><div class="l">barragens cadastradas têm dano potencial alto</div><div class="r">Cadastro estadual, via IDE-Sisema</div></div>
+    <div class="tile"><div class="v">2035</div><div class="l">fim previsto das obras nas barragens Forquilha I, II e III</div><div class="r">O prazo legal venceu em 2022</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Deslizamentos e áreas de risco</h3>
+      <p class="sub" style="color:var(--text-primary)">O Serviço Geológico do Brasil contou, em 2021, 882 domicílios e cerca de 3.000 moradores em áreas de risco geológico alto ou muito alto, sobretudo de deslizamento. O Plano Municipal de Redução de Riscos (2023) delimitou 184 setores de risco médio a muito alto e recomenda remover moradores em três deles, como as 42 famílias do bairro Taquaral.</p>
+      <p class="sub">Os levantamentos usam métodos diferentes (IBGE e Cemaden em 2010, SGB em 2021, PMRR em 2023) e não formam uma série: não dá para dizer se o número de pessoas em risco aumentou ou diminuiu.</p>
+      <div class="src"><span>Fontes: SGB (2021); PMRR (2023)</span></div>
+    </div>
+    <div class="card">
+      <h3>Barragens</h3>
+      <div id="barResumo"></div>
+      <p class="sub" style="color:var(--text-primary)">Entre as barragens alteadas a montante, Grupo (Vale) e Vigia (CSN) foram descaracterizadas em 2025 e 2026, e Doutor (Vale) foi reclassificada. As três Forquilha, da Vale, na Mina de Fábrica, seguem com obras até dezembro de 2035, treze anos depois do prazo da Lei estadual nº 23.291/2019. A população nas zonas de autossalvamento não é publicada.</p>
+      <div class="src"><span>Fontes: cadastro estadual de barragens (IDE-Sisema); PromoSAT-OP 2026</span><button class="linkbtn" data-goto="mineracao">Lista completa na aba Mineração →</button></div>
+    </div>
+    <div class="card"><h3>Área queimada em Ouro Preto (ha), 1985–2025</h3><p class="sub">Média de 3.310 ha por ano desde 2015, sem tendência de queda; 2024 teve 7.562 ha queimados, um dos piores anos da série.</p><div class="chart" id="cRisFogo"></div><div class="src"><span>MapBiomas Fogo, Coleção 5.1</span><button class="linkbtn" data-table="cRisFogo">Ver dados</button></div><div class="tablewrap" id="t-cRisFogo"></div></div>
+    <div class="card">
+      <h3>Acompanhe ao vivo e saiba a quem recorrer</h3>
+      <ul class="pt-list" style="margin-bottom:0">
+        <li>Focos de calor detectados por satélite, das últimas 48 horas aos anos anteriores, e alertas de desmatamento estão no <button class="linkbtn lk" data-goto="mapa">Mapa interativo</button>, no grupo "Monitoramento ao vivo".</li>
+        <li>Barragens, zonas de autossalvamento e manchas de inundação das barragens também estão no mapa, nos grupos "Mineração e licenças" e "Água e risco".</li>
+        <li><b>Em caso de risco imediato:</b> Bombeiros <b>193</b>, Defesa Civil <b>199</b> ou Polícia Militar <b>190</b>. Para relatar uma situação ao projeto, use a aba <button class="linkbtn lk" data-goto="participe">Participe!</button>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- VIZINHOS -->
 <section class="view" id="v-mapa">
   <div class="card" style="margin-bottom:12px"><h3>Mapa interativo do território (webGIS)</h3><p class="sub">Ligue e desligue camadas de limites, mineração, conservação, água e risco, troque o mapa de fundo e clique nas feições para ver seus atributos. Algumas camadas são geradas pelo projeto PromoSAT utilizando bases públicas, outras vêm ao vivo da IDE-Sisema.</p></div>
@@ -363,6 +428,7 @@
 <script src="js/participe.js?v=2"></script>
 <script src="js/sobre.js?v=1"></script>
 <script src="js/contador.js?v=2"></script>
-<script src="js/glossario.js?v=1"></script>
+<script src="js/glossario.js?v=2"></script>
+<script src="js/temas2.js?v=1"></script>
 </body>
 </html>
