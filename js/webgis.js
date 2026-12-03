@@ -35,9 +35,7 @@ var GRUPOS=[
   {id:'out',n:'Outorgas de uso da água',w:'ide_2103_mg_outorgas_uso_recursos_hidricos_pto',src:'Igam, via IDE-Sisema'},
   {id:'con',n:'Áreas contaminadas e reabilitadas',w:'ide_1902_mg_areas_contaminadas_reabilitadas_pto',src:'Feam, via IDE-Sisema'},
   {id:'zas',n:'Zonas de autossalvamento (PAE de barragens)',w:'ide_1903_mg_zas_pae_pol',o:.5,src:'Feam, via IDE-Sisema'},
-  {id:'inu',n:'Manchas de inundação (PAE de barragens)',w:'ide_1903_mg_mancha_inundacao_pae_pol',o:.5,src:'Feam, via IDE-Sisema'},
-  {id:'ero',n:'Risco de erosão e movimento de massa',w:'ide_1705_mg_risco_erosao_pol',o:.6,src:'IDE-Sisema'},
-  {id:'sus',n:'Suscetibilidade a movimentos de massa',w:'ide_0204_mg_suscet_mov_massa',o:.5,src:'IDE-Sisema'}]}
+  {id:'inu',n:'Manchas de inundação (PAE de barragens)',w:'ide_1903_mg_mancha_inundacao_pae_pol',o:.5,src:'Feam, via IDE-Sisema'}]}
 ];
 function css(){var s=document.createElement('style');s.textContent=[
 '.wg{display:grid;grid-template-columns:300px 1fr;gap:12px}',
