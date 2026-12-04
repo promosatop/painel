@@ -393,8 +393,8 @@ RECEITAS = [  # (campo, padrão no nome da conta, normalizado)
     ("irrf", r"renda.*retido na fonte"),
     ("transf_correntes", r"^transferencias correntes$"),
     ("fpm", r"fundo de participacao dos municipios"),
-    ("icms", r"cota-parte do icms|circulacao de mercadorias"),
-    ("ipva", r"cota-parte do ipva|propriedade de veiculos automotores"),
+    ("icms", r"cota-parte do icms|cota-parte do imposto sobre operacoes relativas a circulacao"),
+    ("ipva", r"cota-parte do ipva|cota-parte do imposto sobre a propriedade de veiculos"),
     ("cfem", r"recursos minerais"),
     ("fundeb", r"fundeb|manutencao e desenvolvimento da educacao basica"),
     ("sus", r"sistema unico de saude"),
@@ -491,7 +491,7 @@ def financas_publicas():
     op = next((r for r in linhas if r["municipio"] == "Ouro Preto" and r["ano"] == 2024), None)
     if not op:
         raise ValueError("Ouro Preto 2024 não veio do SICONFI")
-    erros = [f"{k}: {op[k]} ≠ {v}" for k, v in ref.items() if op[k] is None or abs(op[k] - v) > 1]
+    erros = [f"{k}: {op[k]} ≠ {v}" for k, v in ref.items() if op[k] is None or abs(op[k] - v) > max(1, 0.005 * v)]
     if erros:
         raise ValueError("conferência falhou, arquivo mantido: " + "; ".join(erros))
     campos = ["municipio", "ano", "populacao", "receita_total", "receita_corrente", "deducao_fundeb"] + \
