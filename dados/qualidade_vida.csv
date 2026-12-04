@@ -1,0 +1,12 @@
+dimensao,indicador,antes,ano_antes,agora,ano_agora,leitura,fonte
+Saúde,Mortalidade infantil (por mil nascidos vivos; média de 3 anos),15.0,2018–2020,10.2,2023–2025,melhora,DATASUS via IBGE Cidades
+Educação,Escolarização de 6 a 14 anos (%),98.8,2010,99.4,2022,melhora,IBGE Censo
+Educação,Alfabetização de 15 anos ou mais (%),,,96.35,2022,boa,IBGE Censo 2022
+Renda e trabalho,Salário médio dos empregos formais (salários mínimos),3.4,2006,3.2,2023,piora,IBGE Cadastro Central de Empresas
+Renda e trabalho,Empregos formais,17841,2010,25781,2023,melhora,IBGE Cadastro Central de Empresas
+Renda e trabalho,Famílias no Bolsa Família por 100 habitantes,,,7.0,2025,estavel,MDS
+Moradia e saneamento,Domicílios com esgotamento sanitário adequado (%),75.6,2010,77.4,2022,parado,IBGE Censo
+Moradia e saneamento,Esgoto coletado que é tratado (%),,,1.9,2024,distante,SINISA
+Ambiente urbano,Domicílios em vias arborizadas (%),18.9,2010,33.7,2022,melhora,IBGE Censo
+Segurança e riscos,Pessoas em áreas de risco geológico alto ou muito alto,,,3000,2021,distante,Serviço Geológico do Brasil
+Síntese,Índice de Progresso Social (0 a 100),,,66.80,2026,boa,IPS Brasil 2026 (Imazon e parceiros)

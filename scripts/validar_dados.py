@@ -53,7 +53,7 @@ for arq, (cols, nao_neg) in ESPERADO.items():
     numericas = [c for c in cols if c not in ("municipio", "zona", "indicador", "grupo", "referencia", "situacao_atual",
                                                "avaliacao", "avaliacao_texto", "fonte", "Ouro Preto", "Mariana", "Itabirito",
                                                "estrutura", "classe", "dano_potencial", "arquivo", "status", "detalhe", "verificado_em",
-                                               "ator", "recomendacao", "capitulos", "aba", "aba_nome")]
+                                               "ator", "recomendacao", "capitulos", "aba", "aba_nome", "dimensao", "indicador", "leitura", "ano_antes", "ano_agora", "antes", "agora")]
     checar = numericas if nao_neg == "todas" else nao_neg
     for i, l in enumerate(linhas, start=2):
         for c in numericas:
