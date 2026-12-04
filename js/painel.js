@@ -72,25 +72,31 @@ const ST={
 let IND=[];
 const CODE={afastando:'crit',distante:'ser',proximo:'warn',na_referencia:'good',sem_dados:'na'};
 function statusHTML(k,txt){const s=ST[k];return `<span class="status"><span class="dot k-${s.cls}" style="background:var(--${s.cls})" aria-hidden="true">${s.icon}</span>${txt||s.label}</span>`;}
-let fGroup='Todos',fStat='Todos';
+let fGroup='Todos',fStat='Todos',fCad='Todas';
 function drawInd(){
-  const rows=IND.filter(r=>(fGroup==='Todos'||r[1]===fGroup)&&(fStat==='Todos'||r[4]===fStat));
-  document.getElementById('indTable').innerHTML='<thead><tr><th>Indicador</th><th>Grupo</th><th>Referência</th><th>Situação atual</th><th>Avaliação</th></tr></thead><tbody>'+
-   rows.map(r=>`<tr><td>${r[0]}<span class="ind-src">Fonte: ${r[6]}</span></td><td class="small">${r[1]}</td><td class="small">${r[2]}</td><td class="small">${r[3]}</td><td>${statusHTML(r[4],r[5])}</td></tr>`).join('')+'</tbody>';
+  const rows=IND.filter(r=>(fGroup==='Todos'||r[1]===fGroup)&&(fStat==='Todos'||r[4]===fStat)&&(fCad==='Todas'||r[7]===fCad));
+  document.getElementById('indTable').innerHTML='<thead><tr><th>Indicador</th><th>Cadeia e grupo</th><th>Referência</th><th>Situação atual</th><th>Avaliação</th></tr></thead><tbody>'+
+   rows.map(r=>`<tr><td>${r[0]}<span class="ind-src">Fonte: ${r[6]}</span></td><td class="small">${r[7]?r[7]+'<br>':''}<b>${r[1]}</b></td><td class="small">${r[2]}</td><td class="small">${r[3]}</td><td>${statusHTML(r[4],r[5])}</td></tr>`).join('')+'</tbody>';
 }
 function buildFilters(){
   const f=document.getElementById('indFilters');
   const mk=(lab,opts,get,set)=>{const s=document.createElement('span');s.className='lab';s.textContent=lab;f.appendChild(s);opts.forEach(([v,t])=>{const b=document.createElement('button');b.className='chipbtn';b.textContent=t;b.setAttribute('aria-pressed',get()===v);b.onclick=()=>{set(v);[...f.querySelectorAll(`[data-grp="${lab}"]`)].forEach(x=>x.setAttribute('aria-pressed',x===b));drawInd();};b.dataset.grp=lab;f.appendChild(b);});};
+  const cads=[...new Set(IND.map(r=>r[7]).filter(Boolean))];if(cads.length){mk('Cadeia',[['Todas','Todas'],...cads.map(c=>[c,c])],()=>fCad,v=>fCad=v);const br=document.createElement('span');br.style.flexBasis='100%';f.appendChild(br);}
   mk('Grupo',[['Todos','Todos'],['Pressão','Pressão'],['Estado','Estado'],['Resposta','Resposta']],()=>fGroup,v=>fGroup=v);
   const sp=document.createElement('span');sp.style.width='12px';f.appendChild(sp);
   mk('Avaliação',[['Todos','Todas'],...Object.entries(ST).map(([k,s])=>[k,s.label])],()=>fStat,v=>fStat=v);
 }
 function drawMosaic(){const h=document.getElementById('sumMosaic');if(!h)return;
-  const gr=['Pressão','Estado','Resposta'],gd={'Pressão':'o que transforma o território','Estado':'como ele está','Resposta':'o que o poder público faz'};
-  h.innerHTML=gr.map(g=>'<div class="mz-col"><div class="mz-h">'+g+' <span>'+gd[g]+'</span></div>'+IND.map((r,i)=>[r,i]).filter(([r])=>r[1]===g).map(([r,i])=>`<button class="mz k-${ST[r[4]].cls}" data-i="${i}" style="--c:var(--${ST[r[4]].cls})"><span class="mz-d" aria-hidden="true">${ST[r[4]].icon}</span><span class="mz-n">${r[0]}</span><span class="vh">: ${ST[r[4]].label}</span></button>`).join('')+'</div>').join('');
+  const gr=['Pressão','Estado','Resposta'],gd={'Pressão':'o que transforma o território','Estado':'como ele está','Resposta':'o que se faz a respeito'};
+  const cads=[...new Set(IND.map(r=>r[7]).filter(Boolean))];
+  const btn=i=>{const r=IND[i];return `<button class="mz k-${ST[r[4]].cls}" data-i="${i}" style="--c:var(--${ST[r[4]].cls})"><span class="mz-d" aria-hidden="true">${ST[r[4]].icon}</span><span class="mz-n">${r[0]}</span><span class="vh">: ${ST[r[4]].label}</span></button>`;};
+  const idx=(c,g)=>IND.map((r,i)=>[r,i]).filter(([r])=>r[7]===c&&r[1]===g).map(([,i])=>i);
+  h.classList.add('mz-matrix');
+  h.innerHTML='<div class="mz-row mz-head"><div></div>'+gr.map(g=>'<div class="mz-h">'+g+' <span>'+gd[g]+'</span></div>').join('')+'</div>'+
+   cads.map(c=>'<div class="mz-row"><div class="mz-cad">'+c+'</div>'+gr.map(g=>{const ii=idx(c,g);return '<div class="mz-cell" data-g="'+g+'">'+(ii.length?ii.map(btn).join(''):'<span class="mz-vazio">sem indicador disponível</span>')+'</div>';}).join('')+'</div>').join('');
   h.querySelectorAll('.mz').forEach(b=>{const r=IND[+b.dataset.i];
-    b.addEventListener('mousemove',e=>showTip(`<b>${r[0]}</b><br>${ST[r[4]].label}<br><span style="opacity:.85">${r[3]}</span>`,e,h));b.addEventListener('mouseleave',hideTip);
-    b.addEventListener('click',()=>{hideTip();fStat='Todos';fGroup='Todos';document.getElementById('indFilters').innerHTML='';buildFilters();drawInd();openTab('indicadores');
+    b.addEventListener('mousemove',e=>showTip(`<b>${r[0]}</b><br>${r[7]} · ${r[1]}<br>${ST[r[4]].label}<br><span style="opacity:.85">${r[3]}</span>`,e,h));b.addEventListener('mouseleave',hideTip);
+    b.addEventListener('click',()=>{hideTip();fStat='Todos';fGroup='Todos';fCad='Todas';document.getElementById('indFilters').innerHTML='';buildFilters();drawInd();openTab('indicadores');
       setTimeout(()=>{const tr=[...document.querySelectorAll('#indTable tbody tr')].find(t=>t.cells[0].textContent.startsWith(r[0]));if(tr){tr.scrollIntoView({behavior:'smooth',block:'center'});tr.classList.add('flash');setTimeout(()=>tr.classList.remove('flash'),2200);}},120);});});}
 function drawSummary(){drawMosaic();
   const order=['crit','ser','warn','good','na'];const c={};IND.forEach(r=>c[r[4]]=(c[r[4]]||0)+1);
@@ -201,7 +207,7 @@ async function loadData(){
     D.emprego[m]=col(by(T.emp,m),'pct_pessoal_ocupado');});
   D.zonas={zona:T.zonas.map(r=>r.zona)};['urbanizada_2022_ha','urbanizada_2025_ha','ganho_bruto_ha','perda_bruta_ha'].forEach(k=>D.zonas[k]=col(T.zonas,k));
   D.comparacao=T.cmp;
-  IND=T.ind.map(r=>[r.indicador,r.grupo,r.referencia,r.situacao_atual,CODE[r.avaliacao]||'na',r.avaliacao_texto,r.fonte]);
+  IND=T.ind.map(r=>[r.indicador,r.grupo,r.referencia,r.situacao_atual,CODE[r.avaliacao]||'na',r.avaliacao_texto,r.fonte,r.cadeia||'']);
   return D;
 }
 (async()=>{

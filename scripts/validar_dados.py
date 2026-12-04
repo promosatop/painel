@@ -22,7 +22,7 @@ ESPERADO = {
     "emprego_industria_extrativa.csv": (["municipio", "ano", "pct_pessoal_ocupado"], ["pct_pessoal_ocupado"]),
     "expansao_urbana_zonas_2011_2022_2025.csv": (["zona", "urbanizada_2022_ha", "urbanizada_2025_ha", "ganho_bruto_ha", "perda_bruta_ha"],
                                                  ["urbanizada_2022_ha", "urbanizada_2025_ha", "ganho_bruto_ha", "perda_bruta_ha"]),
-    "indicadores.csv": (["id", "indicador", "grupo", "referencia", "situacao_atual", "avaliacao", "avaliacao_texto", "fonte"], []),
+    "indicadores.csv": (["id", "cadeia", "indicador", "grupo", "referencia", "situacao_atual", "avaliacao", "avaliacao_texto", "fonte"], []),
     "comparacao_regional.csv": (["indicador", "Ouro Preto", "Mariana", "Itabirito"], []),
     "mineracao_cfem_substancia.csv": (["ano", "titulos", "cfem_rs"], "todas"),
     "mineracao_processos_anm_fase.csv": (["processos", "area_ha", "pct_municipio"], "todas"),
@@ -53,7 +53,7 @@ for arq, (cols, nao_neg) in ESPERADO.items():
     numericas = [c for c in cols if c not in ("municipio", "zona", "indicador", "grupo", "referencia", "situacao_atual",
                                                "avaliacao", "avaliacao_texto", "fonte", "Ouro Preto", "Mariana", "Itabirito",
                                                "estrutura", "classe", "dano_potencial", "arquivo", "status", "detalhe", "verificado_em",
-                                               "ator", "recomendacao", "capitulos", "aba", "aba_nome", "dimensao", "indicador", "leitura", "ano_antes", "ano_agora", "antes", "agora")]
+                                               "ator", "recomendacao", "cadeia", "capitulos", "aba", "aba_nome", "dimensao", "indicador", "leitura", "ano_antes", "ano_agora", "antes", "agora")]
     checar = numericas if nao_neg == "todas" else nao_neg
     for i, l in enumerate(linhas, start=2):
         for c in numericas:

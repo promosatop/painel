@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://promosatop.github.io/painel/assets/timelapse_poster.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=19">
+<link rel="stylesheet" href="css/painel.css?v=20">
 <link rel="icon" href="assets/logo_promosat_branco.png">
 
 </head>
@@ -70,7 +70,7 @@
     <div class="src"><span>MapBiomas, mapas anuais de 30 m, via IDE-Sisema · <a href="assets/timelapse_mapbiomas_ouro_preto_1985_2025.mp4" download>baixar vídeo (MP4)</a></span><button class="linkbtn" data-goto="vegetacao">Mais sobre vegetação →</button></div>
   </div>
   <div class="card" style="margin-top:16px">
-    <h3>Situação dos 25 indicadores</h3>
+    <h3>Situação dos 25 indicadores, por cadeia</h3>
     <p class="sub" id="sumSub"></p>
     <div id="sumBar"></div>
     <div class="mosaic" id="sumMosaic"></div>
@@ -104,7 +104,8 @@
 <!-- INDICADORES -->
 <section class="view" id="v-indicadores">
   <h2>Os 25 indicadores do PromoSAT-OP</h2>
-  <p class="lead">Cada indicador foi comparado com a referência mais forte disponível: meta legal ou de política pública, referência técnica, linha de base histórica ou municípios vizinhos. A avaliação compara o ritmo observado com o ritmo necessário para chegar à referência.</p>
+  <p class="lead">Os indicadores estão organizados em cinco cadeias de causa e efeito. Em cada uma, a <b>pressão</b> mostra o que transforma o território, o <b>estado</b> mostra como ele está e a <b>resposta</b> mostra o que se faz a respeito. Cada indicador foi comparado com a referência mais forte disponível: meta legal ou de política pública, referência técnica, linha de base histórica ou municípios vizinhos.</p>
+  <p class="sub" style="margin:-4px 0 12px">Conjunto revisto em dezembro de 2026. O relatório de 2026 usa o conjunto anterior; a <a href="dados/indicadores_correspondencia.csv">tabela de correspondência (CSV)</a> mostra o que foi mantido, dividido, removido e incluído, e por quê.</p>
   <div class="filters" id="indFilters"></div>
   <div class="card" style="padding:6px 10px">
     <div style="overflow-x:auto"><table class="data ind-table" id="indTable"></table></div>
@@ -728,7 +729,7 @@
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/painel.js?v=8"></script>
+<script src="js/painel.js?v=9"></script>
 <script src="js/mineracao.js"></script>
 <script src="js/webgis.js?v=16"></script>
 <script src="js/participe.js?v=2"></script>

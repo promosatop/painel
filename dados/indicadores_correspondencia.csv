@@ -1,0 +1,33 @@
+id_antigo,indicador_antigo,situacao,indicador_novo,motivo
+1,Vegetação nativa total,mantido,Vegetação nativa total,
+2,Formação florestal,removido,,"Redundante com vegetação nativa total; substituído por campos e campos rupestres, onde se concentra a perda"
+3,Vegetação primária,removido,,Redundante com vegetação nativa total
+4,Rios e lagos,removido,,Pouco sensível; a água passa a ser acompanhada pelo saneamento (qualidade da água do Igam a incluir)
+5,Esgotamento sanitário adequado (Censo),mantido,Esgotamento sanitário adequado (Censo),
+6,Perdas de água e esgoto tratado (SINISA),dividido,Esgoto coletado sem tratamento; Perdas de água na distribuição,
+7,População em áreas de risco,mantido,População em áreas de risco,
+8,Famílias no Bolsa Família,removido,,Direção ambígua (pode refletir mais pobreza ou mais cobertura); segue no tema Qualidade de vida
+9,Salário médio formal,mantido,Salário médio formal,
+10,Mortalidade infantil,mantido,Mortalidade infantil,
+11,Desmatamento bruto anual,mantido,Desmatamento bruto anual,
+12,Mineração,mantido (renomeado ou reagrupado),Área minerada,
+13,Silvicultura,removido,,Direção ambígua e pressão pequena no município
+14,Área urbanizada,mantido,Área urbanizada,
+15,Expansão urbana por zona (2022–2025),mantido,Expansão urbana por zona (2022–2025),
+16,Área antrópica total,removido,,"Soma de mineração e urbanização, já acompanhadas separadamente"
+17,Área queimada,mantido,Área queimada,
+18,Emprego na indústria extrativa,mantido,Emprego na indústria extrativa,
+19,PIB real × área antrópica,removido,,"Passa a ser a manchete do trade-off no Panorama, fora do PER"
+20,Recuperação para vegetação secundária,removido,,"Regeneração natural, não uma resposta de política pública"
+21,Unidades de conservação,mantido,Unidades de conservação,
+22,Receita municipal e destinação da CFEM,mantido (renomeado ou reagrupado),Destinação da CFEM,
+23,Gasto com gestão ambiental,mantido,Gasto com gestão ambiental,
+24,Fiscalizações estaduais,mantido (renomeado ou reagrupado),Fiscalização e embargos,
+25,Barragens a montante,mantido,Barragens a montante não descaracterizadas,
+,,novo,Campos e campos rupestres,
+,,novo,Bocas de mina e poços abertos em área urbana,
+,,novo,Regularização fundiária (Reurb),
+,,novo,Metas anuais de saneamento pactuadas,
+,,novo,Índice de Progresso Social,
+,,novo,Poupança corrente,
+,,novo,Investimento por habitante,
