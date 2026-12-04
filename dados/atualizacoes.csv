@@ -1,7 +1,8 @@
 fonte,arquivo,status,detalhe,verificado_em
-Cadastro estadual de barragens (IDE-Sisema),mineracao_barragens.csv,sem novidade,20 barragens dentro do município (antes: 20),2026-12-04 10:08
-Processos minerários da ANM (IDE-Sisema),mineracao_processos_anm_fase.csv,sem novidade,573 processos ativos em Ouro Preto (antes: 573),2026-12-04 10:08
-SICONFI/DCA (Tesouro) e estimativas de população (IBGE),financas_municipais.csv,sem novidade,nenhum ano novo depois de 2025,2026-12-04 10:08
-"IBGE, Cadastro Central de Empresas",emprego_industria_extrativa.csv,sem novidade,tabela 9418 do IBGE vai até 2024; nada novo depois de 2024,2026-12-04 10:08
-Fontes consultadas ao vivo pelo mapa,(sem arquivo),ok,"todas respondendo: INPE, focos de calor, MapBiomas Alerta, IDE-Sisema (camadas do mapa), Prefeitura, bairros oficiais",2026-12-04 10:08
-Links externos do painel,(sem arquivo),ok,11 links externos respondendo,2026-12-04 10:08
+Cadastro estadual de barragens (IDE-Sisema),mineracao_barragens.csv,sem novidade,20 barragens dentro do município (antes: 20),2026-12-04 10:17
+Processos minerários da ANM (IDE-Sisema),mineracao_processos_anm_fase.csv,sem novidade,573 processos ativos em Ouro Preto (antes: 573),2026-12-04 10:17
+SICONFI/DCA (Tesouro) e estimativas de população (IBGE),financas_municipais.csv,sem novidade,nenhum ano novo depois de 2025,2026-12-04 10:17
+"IBGE, Cadastro Central de Empresas",emprego_industria_extrativa.csv,sem novidade,tabela 9418 do IBGE vai até 2024; nada novo depois de 2024,2026-12-04 10:17
+"SICONFI (receitas e despesas), IBGE (PIB por setor e IPCA)",financas_publicas.csv,falhou,"ValueError: conferência falhou, arquivo mantido: icms: 459580411.92 ≠ 257163625.17; cfem: 84268392.94 ≠ 84218236.18",2026-12-04 10:17
+Fontes consultadas ao vivo pelo mapa,(sem arquivo),ok,"todas respondendo: INPE, focos de calor, MapBiomas Alerta, IDE-Sisema (camadas do mapa), Prefeitura, bairros oficiais",2026-12-04 10:17
+Links externos do painel,(sem arquivo),ok,11 links externos respondendo,2026-12-04 10:17
