@@ -55,8 +55,11 @@ Métodos e limitações estão nos anexos do relatório.
 
 ## Licenças e citação
 
-- Dados e textos: [CC BY 4.0](LICENCA-DADOS.md)
-- Código: [MIT](LICENSE)
+- Dados (`dados/`): [CC BY 4.0](LICENCA-DADOS.md)
+- Textos, metodologia, relatório, ilustrações e desenho: [CC BY-NC-SA 4.0](LICENCA-DADOS.md) (uso comercial só com autorização)
+- Código: [AGPL-3.0](LICENSE)
+- Marcas PromoSAT-OP e LiGA e logotipos da UFOP: não licenciados
+- Versões até 4/12/2026: CC BY 4.0 (dados e textos) e MIT (código)
 - Como citar: veja [CITATION.cff](CITATION.cff) ou o botão **Cite this repository** ao lado.
 
 Coordenação: Alberto Fonseca (LiGA/UFOP). O PromoSAT teve apoio financeiro do CNPq (processo 311990/2021-5).

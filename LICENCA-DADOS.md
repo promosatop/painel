@@ -1,20 +1,45 @@
-# Licença dos dados
+# Licenças
 
-Os arquivos da pasta `dados/` e os textos do painel estão sob a licença
-**Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)**:
+Este repositório tem três licenças, conforme o tipo de conteúdo. Elas valem a partir de 4 de dezembro de 2026;
+versões anteriores continuam sob as licenças com que foram publicadas (CC BY 4.0 para dados e textos, MIT para o código).
+
+## 1. Dados: CC BY 4.0
+
+Os arquivos da pasta `dados/` estão sob a licença **Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)**:
 https://creativecommons.org/licenses/by/4.0/deed.pt_BR
 
-Você pode copiar, redistribuir, adaptar e usar os dados para qualquer fim, inclusive comercial,
-desde que dê o crédito:
+Você pode copiar, redistribuir, adaptar e usar os dados para qualquer fim, desde que dê o crédito (veja "Como citar").
+Os dados derivam de bases públicas (MapBiomas, IBGE, SINISA/SNIS, SICONFI, IDE-Sisema, IDE Ouro Preto, CECAV e outras),
+que mantêm suas próprias licenças e condições de citação. O MapBiomas, por exemplo, pede a citação
+"Projeto MapBiomas – Coleção 11 da Série Anual de Mapas de Cobertura e Uso da Terra do Brasil".
+
+## 2. Textos, metodologia, relatório, ilustrações e desenho do painel: CC BY-NC-SA 4.0
+
+Os textos do painel, a descrição da metodologia (escolha, referências e avaliação dos indicadores), o relatório,
+as ilustrações e o desenho visual estão sob a licença
+**Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0)**:
+https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt_BR
+
+Você pode usar e adaptar esse conteúdo para fins não comerciais (ensino, pesquisa, imprensa, gestão pública,
+movimentos sociais), desde que cite a fonte e distribua o que criar sob a mesma licença.
+**Uso comercial**, inclusive a oferta do painel ou de sua metodologia como produto ou serviço a terceiros,
+exige autorização prévia: alberto.fonseca@ufop.edu.br.
+
+## 3. Código: AGPL-3.0
+
+O código (HTML, CSS, JavaScript e scripts) está sob a **GNU Affero General Public License v3.0** (arquivo `LICENSE`).
+Quem usar, modificar ou disponibilizar o código, inclusive num site, deve publicar o código-fonte completo
+da sua versão sob a mesma licença e manter os créditos.
+
+## Marcas
+
+Os nomes e logotipos PromoSAT-OP e LiGA e os logotipos da UFOP não estão cobertos por essas licenças
+e não podem ser usados para identificar outros produtos ou serviços.
+
+## Como citar
 
 > FONSECA, Alberto. *Painel do Estado Socioambiental do Território Ouro-pretano*: indicadores, mapa interativo e
 > monitoramento participativo. Ouro Preto: Laboratório Interdisciplinar de Gestão Ambiental (LiGA), Universidade Federal de Ouro Preto, 2026.
 > Disponível em: https://promosatop.github.io/painel/.
 
 Veja também a seção "Como citar" na aba Sobre do painel e o registro de correções (`dados/correcoes.csv`).
-
-Os dados derivam de bases públicas (MapBiomas, IBGE, SINISA/SNIS, SICONFI, IDE-Sisema, IDE Ouro Preto e outras),
-que mantêm suas próprias licenças e condições de citação. O MapBiomas, por exemplo, pede a citação
-"Projeto MapBiomas – Coleção 11 da Série Anual de Mapas de Cobertura e Uso da Terra do Brasil".
-
-O código do painel (HTML, CSS, JavaScript e scripts) está sob a licença MIT (arquivo `LICENSE`).
