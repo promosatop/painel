@@ -596,7 +596,7 @@ def minas_historicas():
     if len(feats) < 5:
         raise ValueError(f"o mapa trouxe só {len(feats)} feições; arquivo mantido")
     novo = json.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False, separators=(",", ":"))
-    pth = os.path.join(DADOS, "mapa_minas_historicas.json")
+    pth = os.path.join(DADOS, "mapa_minas_historicas_kml.json")
     mudou = not os.path.exists(pth) or open(pth, encoding="utf-8").read() != novo
     if mudou:
         open(pth, "w", encoding="utf-8").write(novo)
@@ -612,19 +612,19 @@ FONTES = [
     ("IBGE, Cadastro Central de Empresas", "emprego_industria_extrativa.csv", emprego),
     ("SICONFI (receitas e despesas), IBGE (PIB por setor e IPCA)", "financas_publicas.csv", financas_publicas),
     ("CECAV/ICMBio, cavidades naturais (via IDE-Sisema)", "mapa_cavidades.json", cavidades),
-    ("Minas e estruturas históricas (mapa colaborativo no Google My Maps)", "mapa_minas_historicas.json", minas_historicas),
     ("Fontes consultadas ao vivo pelo mapa", "(sem arquivo)", fontes_ao_vivo),
     ("Links externos do painel", "(sem arquivo)", links),
 ]
 # CFEM por substância: o servidor da ANM derruba o download a partir do GitHub Actions
 # (conexão reiniciada). A função cfem() fica disponível para rodar à mão:
 #   python scripts/atualizar_dados.py cfem
-FONTES_MANUAIS = [("ANM, arrecadação da CFEM", "mineracao_cfem_substancia.csv", cfem)]
+FONTES_MANUAIS = [("ANM, arrecadação da CFEM", "mineracao_cfem_substancia.csv", cfem),
+                  ("Minas históricas (Google My Maps; só à mão, pois o painel usa os shapefiles do PromoSAT)", "mapa_minas_historicas_kml.json", minas_historicas)]
 
 
 def main():
     so = set(sys.argv[1:])
-    for fonte, arq, fn in FONTES + (FONTES_MANUAIS if 'cfem' in so else []):
+    for fonte, arq, fn in FONTES + [x for x in FONTES_MANUAIS if x[2].__name__ in so]:
         if so and fn.__name__ not in so:
             continue
         try:
