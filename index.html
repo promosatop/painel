@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://promosatop.github.io/painel/assets/timelapse_poster.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=20">
+<link rel="stylesheet" href="css/painel.css?v=21">
 <link rel="icon" href="assets/logo_promosat_branco.png">
 
 </head>
@@ -350,6 +350,7 @@
     <div class="card"><h3>Esgoto tratado sobre o coletado, 2024</h3><p class="sub">Parcela do esgoto coletado que passa por tratamento.</p><div class="chart" id="cSanTrat"></div><div class="src"><span>SINISA 2025 (ano de referência 2024)</span></div></div>
     <div class="card"><h3>Perdas de água na distribuição, 2024</h3><p class="sub">Água tratada que se perde em vazamentos, ligações irregulares e falhas de medição. Referência: até 25%.</p><div class="chart" id="cSanPerdas"></div><div class="src"><span>SINISA 2025 (ano de referência 2024)</span></div></div>
     <div class="card"><h3>Rios e lagos (ha), 1985–2025</h3><p class="sub">Superfície de água visível nos mapas de satélite, que inclui represas e lagoas de mineração.</p><div class="chart" id="cSanAgua"></div><div class="src"><span>MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cSanAgua">Ver dados</button></div><div class="tablewrap" id="t-cSanAgua"></div></div>
+    <div class="card" style="grid-column:1/-1"><h3>Qualidade da água dos rios (Índice de Qualidade das Águas, IQA)</h3><p class="sub">Classe anual em cada estação de monitoramento do Igam no município. Passe o mouse para ver o valor. O IQA combina oxigênio, coliformes, nutrientes, turbidez e outros parâmetros; acima de 70 é "bom".</p><div id="iqaGrid" style="overflow-x:auto" tabindex="0" role="region" aria-label="Classe do IQA por estação e ano"></div><div class="src"><span>Igam, Índice de Qualidade das Águas, via IDE-Sisema; atualizado toda semana · <a href="dados/qualidade_agua_iqa.csv">baixar dados (CSV)</a></span><button class="linkbtn lk" data-goto="mapa">Ver estações no mapa →</button></div></div>
     <div class="card" style="grid-column:1/-1"><h3>Saneamento básico comparado, 2024</h3><div style="overflow-x:auto" tabindex="0" role="region" aria-label="Tabela de saneamento comparado"><table class="data" id="sanTable"></table></div><div class="src"><span>Ministério das Cidades, SINISA 2025 (ano de referência 2024) · <a href="dados/saneamento_2024.csv">baixar dados (CSV)</a></span></div></div>
   </div>
   <div class="card" style="margin-top:16px">
@@ -731,15 +732,16 @@
 
 <script src="js/painel.js?v=9"></script>
 <script src="js/mineracao.js"></script>
-<script src="js/webgis.js?v=16"></script>
+<script src="js/webgis.js?v=17"></script>
 <script src="js/participe.js?v=2"></script>
 <script src="js/sobre.js?v=4"></script>
 <script src="js/contador.js?v=2"></script>
-<script src="js/glossario.js?v=3"></script>
+<script src="js/glossario.js?v=4"></script>
 <script src="js/temas2.js?v=1"></script>
 <script src="js/temas3.js?v=3"></script>
 <script src="js/solucoes.js?v=2"></script>
 <script src="js/economia.js?v=1"></script>
 <script src="js/qualidade.js?v=3"></script>
+<script src="js/iqa.js?v=1"></script>
 </body>
 </html>

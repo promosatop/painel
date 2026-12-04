@@ -604,6 +604,42 @@ def minas_historicas():
     return mudou, f"{len(feats)} feições em {len(cam)} camadas: " + "; ".join(f"{k or 'sem nome'} ({v})" for k, v in cam.most_common())[:300]
 
 
+# ------------------------------------- 9. qualidade da água (IQA do Igam, via IDE-Sisema)
+def iqa():
+    from shapely.geometry import shape as _shape
+    M = municipio()
+    fs = wfs("ide_2201_mg_indice_qualidade_agua_pto", bbox=M["bbox"])
+    nomes = {"Medio": "Médio", "Bom": "Bom", "Ruim": "Ruim", "Muito Ruim": "Muito ruim", "Excelente": "Excelente"}
+    def cl(x): return "Excelente" if x > 90 else "Bom" if x > 70 else "Médio" if x > 50 else "Ruim" if x > 25 else "Muito ruim"
+    rows, pts = [], []
+    for f in fs:
+        p = f["properties"]; g = _shape(f["geometry"])
+        if not M["geo"].contains(g):
+            continue
+        est = p.get("estação") or p.get("estacao")
+        nome = " ".join(t for t in [p.get("nogenerico"), p.get("noligacao"), p.get("noespecif")] if t)
+        for a in range(2000, HOJE.year):
+            v = p.get(f"iqa{a}")
+            if isinstance(v, (int, float)):
+                c = nomes.get(p.get(f"iqa_{a}_v") or p.get(f"iqa{a}_fa") or "", "") or cl(v)
+                rows.append({"estacao": est, "curso_dagua": nome, "bacia": "Rio das Velhas" if est.startswith(("AV", "BV")) else "Rio Doce", "ano": a, "iqa": v, "classe": c})
+            elif v and "Nao" not in str(v) and "Não" not in str(v):
+                rows.append({"estacao": est, "curso_dagua": nome, "bacia": "Rio das Velhas" if est.startswith(("AV", "BV")) else "Rio Doce", "ano": a, "iqa": "", "classe": nomes.get(v, v)})
+        mine = [r for r in rows if r["estacao"] == est]
+        u = max(mine, key=lambda r: r["ano"]) if mine else {}
+        pts.append({"type": "Feature", "properties": {"estacao": est, "curso": nome, "ano": u.get("ano"), "iqa": u.get("iqa"), "classe": u.get("classe")}, "geometry": {"type": "Point", "coordinates": [round(g.x, 5), round(g.y, 5)]}})
+    if len(pts) < 3:
+        raise ValueError(f"só {len(pts)} estações no município; arquivo mantido")
+    m1 = escrever("qualidade_agua_iqa.csv", ["estacao", "curso_dagua", "bacia", "ano", "iqa", "classe"], rows)
+    novo = json.dumps({"type": "FeatureCollection", "features": pts}, ensure_ascii=False, separators=(",", ":"))
+    pth = os.path.join(DADOS, "mapa_estacoes_iqa.json")
+    m2 = not os.path.exists(pth) or open(pth, encoding="utf-8").read() != novo
+    if m2:
+        open(pth, "w", encoding="utf-8").write(novo)
+    ult = max(r["ano"] for r in rows)
+    return (m1 or m2), f"{len(pts)} estações do Igam no município; último ano com IQA: {ult}"
+
+
 # ------------------------------------------------------------------- execução
 FONTES = [
     ("Cadastro estadual de barragens (IDE-Sisema)", "mineracao_barragens.csv", barragens),
@@ -612,6 +648,7 @@ FONTES = [
     ("IBGE, Cadastro Central de Empresas", "emprego_industria_extrativa.csv", emprego),
     ("SICONFI (receitas e despesas), IBGE (PIB por setor e IPCA)", "financas_publicas.csv", financas_publicas),
     ("CECAV/ICMBio, cavidades naturais (via IDE-Sisema)", "mapa_cavidades.json", cavidades),
+    ("Igam, Índice de Qualidade das Águas (via IDE-Sisema)", "qualidade_agua_iqa.csv", iqa),
     ("Fontes consultadas ao vivo pelo mapa", "(sem arquivo)", fontes_ao_vivo),
     ("Links externos do painel", "(sem arquivo)", links),
 ]

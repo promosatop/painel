@@ -2,8 +2,8 @@ id_antigo,indicador_antigo,situacao,indicador_novo,motivo
 1,Vegetação nativa total,mantido,Vegetação nativa total,
 2,Formação florestal,removido,,"Redundante com vegetação nativa total; substituído por campos e campos rupestres, onde se concentra a perda"
 3,Vegetação primária,removido,,Redundante com vegetação nativa total
-4,Rios e lagos,removido,,Pouco sensível; a água passa a ser acompanhada pelo saneamento (qualidade da água do Igam a incluir)
-5,Esgotamento sanitário adequado (Censo),mantido,Esgotamento sanitário adequado (Censo),
+4,Rios e lagos,removido,,Pouco sensível; substituído pela qualidade da água medida pelo Igam (IQA)
+5,Esgotamento sanitário adequado (Censo),removido,,"Medida do Censo, só a cada dez anos e próxima do esgoto do SINISA; segue no tema Qualidade de vida"
 6,Perdas de água e esgoto tratado (SINISA),dividido,Esgoto coletado sem tratamento; Perdas de água na distribuição,
 7,População em áreas de risco,mantido,População em áreas de risco,
 8,Famílias no Bolsa Família,removido,,Direção ambígua (pode refletir mais pobreza ou mais cobertura); segue no tema Qualidade de vida
@@ -31,3 +31,4 @@ id_antigo,indicador_antigo,situacao,indicador_novo,motivo
 ,,novo,Índice de Progresso Social,
 ,,novo,Poupança corrente,
 ,,novo,Investimento por habitante,
+,,novo,Qualidade da água dos rios (IQA),

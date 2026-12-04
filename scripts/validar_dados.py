@@ -31,6 +31,7 @@ ESPERADO = {
     "financas_publicas.csv": (["municipio", "ano", "receita_corrente"], ["receita_corrente", "populacao"]),
     "vab_setores.csv": (["municipio", "ano", "industria"], ["industria", "servicos"]),
     "recomendacoes.csv": (["ator", "recomendacao"], []),
+    "qualidade_agua_iqa.csv": (["estacao", "ano", "classe"], []),
     "atualizacoes.csv": (["fonte", "arquivo", "status", "detalhe", "verificado_em"], []),
 }
 
@@ -53,7 +54,7 @@ for arq, (cols, nao_neg) in ESPERADO.items():
     numericas = [c for c in cols if c not in ("municipio", "zona", "indicador", "grupo", "referencia", "situacao_atual",
                                                "avaliacao", "avaliacao_texto", "fonte", "Ouro Preto", "Mariana", "Itabirito",
                                                "estrutura", "classe", "dano_potencial", "arquivo", "status", "detalhe", "verificado_em",
-                                               "ator", "recomendacao", "cadeia", "capitulos", "aba", "aba_nome", "dimensao", "indicador", "leitura", "ano_antes", "ano_agora", "antes", "agora")]
+                                               "ator", "recomendacao", "cadeia", "capitulos", "aba", "aba_nome", "dimensao", "indicador", "leitura", "estacao", "curso_dagua", "bacia", "classe", "iqa", "ano_antes", "ano_agora", "antes", "agora")]
     checar = numericas if nao_neg == "todas" else nao_neg
     for i, l in enumerate(linhas, start=2):
         for c in numericas:
