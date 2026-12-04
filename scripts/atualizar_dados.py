@@ -384,12 +384,144 @@ def fontes_ao_vivo():
     return False, "todas respondendo: " + ", ".join(testes)
 
 
+# ------------------------------------- 7. finanças públicas detalhadas (SICONFI/DCA)
+RECEITAS = [  # (campo, padrão no nome da conta, normalizado)
+    ("impostos_taxas", r"^impostos, taxas e contribuicoes de melhoria$"),
+    ("iss", r"servicos de qualquer natureza|issqn"),
+    ("iptu", r"propriedade predial"),
+    ("itbi", r"inter vivos"),
+    ("irrf", r"renda.*retido na fonte"),
+    ("transf_correntes", r"^transferencias correntes$"),
+    ("fpm", r"fundo de participacao dos municipios"),
+    ("icms", r"cota-parte do icms|circulacao de mercadorias"),
+    ("ipva", r"cota-parte do ipva|propriedade de veiculos automotores"),
+    ("cfem", r"recursos minerais"),
+    ("fundeb", r"fundeb|manutencao e desenvolvimento da educacao basica"),
+    ("sus", r"sistema unico de saude"),
+    ("receita_capital", r"^receitas de capital$"),
+    ("receita_corrente", r"^receitas correntes$"),
+]
+DESPESAS = [
+    ("desp_corrente", r"^despesas correntes$"), ("pessoal", r"^pessoal e encargos sociais$"),
+    ("juros", r"^juros e encargos da divida$"), ("desp_capital", r"^despesas de capital$"),
+    ("investimentos", r"^investimentos$"), ("amortizacao", r"^amortizacao da divida$"),
+]
+
+
+def _conta(x):
+    """('1.7.1.1.51', 'cota-parte do fundo ...') a partir do texto da conta."""
+    import re
+    t = str(x.get("conta") or "")
+    m = re.match(r"\s*([\d.]+)\s*-\s*(.*)$", t)
+    if not m:
+        return "", norm(t)
+    cod = re.sub(r"(\.0+)+$", "", m.group(1).strip("."))
+    return cod, norm(m.group(2))
+
+
+def _soma(itens, coluna, padrao):
+    import re
+    achados = []
+    for x in itens:
+        if x.get("coluna") != coluna:
+            continue
+        cod, nome = _conta(x)
+        if not cod or nome.startswith("deducao") or not re.search(padrao, nome):
+            continue
+        achados.append((cod, float(x["valor"] or 0)))
+    # fica só com as contas mais agregadas (descarta as que são subcontas de outra achada)
+    cods = {c for c, _ in achados}
+    topo = [(c, v) for c, v in achados if not any(c != o and c.startswith(o + ".") for o in cods)]
+    vistos, total = set(), 0.0
+    for c, v in topo:
+        if c not in vistos:
+            vistos.add(c)
+            total += v
+    return round(total, 2) if topo else None
+
+
+def _populacoes(anos):
+    pop = defaultdict(dict)
+    try:
+        d = get_json(f"https://apisidra.ibge.gov.br/values/t/6579/n6/{','.join(COD.values())}/v/9324/p/all")
+        for r in d[1:]:
+            m = next((k for k, c in COD.items() if c == r.get("D1C")), None)
+            if m and r.get("V") not in (None, "", "...", "-"):
+                pop[m][int(r["D3C"])] = float(r["V"])
+    except Exception:
+        pass
+    censo = {"Ouro Preto": 74821, "Mariana": 61387, "Itabirito": 53365}
+    for m in COD:
+        pop[m][2022] = censo[m]
+        conhecidos = sorted(pop[m])
+        for a in anos:  # interpola anos sem estimativa
+            if a not in pop[m]:
+                ant = [k for k in conhecidos if k < a]
+                dep = [k for k in conhecidos if k > a]
+                if ant and dep:
+                    a0, a1 = ant[-1], dep[0]
+                    pop[m][a] = pop[m][a0] + (pop[m][a1] - pop[m][a0]) * (a - a0) / (a1 - a0)
+                elif ant:
+                    pop[m][a] = pop[m][ant[-1]]
+    return pop
+
+
+def financas_publicas():
+    anos = list(range(2015, HOJE.year))
+    pop = _populacoes(anos)
+    linhas = []
+    for m, c in COD.items():
+        for ano in anos:
+            ic, idd = dca(ano, c, "DCA-Anexo I-C"), dca(ano, c, "DCA-Anexo I-D")
+            if not ic or not idd:
+                continue
+            r = {"municipio": m, "ano": ano, "populacao": round(pop[m].get(ano) or 0)}
+            r["receita_total"] = next((float(x["valor"]) for x in ic if x["cod_conta"] == "TotalReceitas" and x["coluna"] == "Receitas Brutas Realizadas"), None)
+            for campo, pad in RECEITAS:
+                r[campo] = _soma(ic, "Receitas Brutas Realizadas", pad)
+            ded = [float(x["valor"] or 0) for x in ic if x["coluna"] == "Deduções - FUNDEB" and x["cod_conta"] == "TotalReceitas"]
+            ded = ded or [float(x["valor"] or 0) for x in ic if x["coluna"] == "Deduções - FUNDEB" and _conta(x)[1] == "receitas correntes"]
+            r["deducao_fundeb"] = round(ded[0], 2) if ded else None
+            r["despesa_total"] = next((float(x["valor"]) for x in idd if x["cod_conta"] == "TotalDespesas" and x["coluna"] == "Despesas Liquidadas"), None)
+            for campo, pad in DESPESAS:
+                r[campo] = _soma(idd, "Despesas Liquidadas", pad)
+            linhas.append(r)
+    # conferência com valores lidos à mão no SICONFI (Ouro Preto, 2024)
+    ref = {"iss": 202416786.75, "icms": 257163625.17, "cfem": 84218236.18, "investimentos": 158414935.37, "pessoal": 260241855.01}
+    op = next((r for r in linhas if r["municipio"] == "Ouro Preto" and r["ano"] == 2024), None)
+    if not op:
+        raise ValueError("Ouro Preto 2024 não veio do SICONFI")
+    erros = [f"{k}: {op[k]} ≠ {v}" for k, v in ref.items() if op[k] is None or abs(op[k] - v) > 1]
+    if erros:
+        raise ValueError("conferência falhou, arquivo mantido: " + "; ".join(erros))
+    campos = ["municipio", "ano", "populacao", "receita_total", "receita_corrente", "deducao_fundeb"] + \
+             [c for c, _ in RECEITAS if c != "receita_corrente"] + ["despesa_total"] + [c for c, _ in DESPESAS]
+    mudou = escrever("financas_publicas.csv", campos, linhas)
+    # IPCA (dezembro de cada ano) para valores reais
+    d = get_json("https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/2266/p/all")
+    ipca = [{"ano": int(x["D3C"][:4]), "indice_dezembro": float(x["V"])} for x in d[1:] if x["D3C"].endswith("12") and int(x["D3C"][:4]) >= 2010]
+    m2 = escrever("ipca_dezembro.csv", ["ano", "indice_dezembro"], ipca)
+    # valor adicionado bruto por setor (PIB dos municípios)
+    d = get_json(f"https://apisidra.ibge.gov.br/values/t/5938/n6/{','.join(COD.values())}/v/513,517,6575,525/p/all")
+    nomes = {"513": "agropecuaria", "517": "industria", "6575": "servicos", "525": "administracao_publica"}
+    vab = defaultdict(dict)
+    for x in d[1:]:
+        mm = next((k for k, cc in COD.items() if cc == x["D1C"]), None)
+        if mm and x["V"] not in ("", "...", "-"):
+            vab[(mm, int(x["D3C"]))][nomes[x["D2C"]]] = float(x["V"])
+    vl = [{"municipio": k[0], "ano": k[1], **{n: v.get(n) for n in nomes.values()}} for k, v in sorted(vab.items(), key=lambda z: (list(COD).index(z[0][0]), z[0][1])) if len(v) == 4]
+    m3 = escrever("vab_setores.csv", ["municipio", "ano"] + list(nomes.values()), vl)
+    anos_ok = sorted({r["ano"] for r in linhas})
+    return (mudou or m2 or m3), f"{len(linhas)} anos-município ({anos_ok[0]}–{anos_ok[-1]}); conferência com 2024 ok; VAB até {max(r['ano'] for r in vl)}"
+
+
 # ------------------------------------------------------------------- execução
 FONTES = [
     ("Cadastro estadual de barragens (IDE-Sisema)", "mineracao_barragens.csv", barragens),
     ("Processos minerários da ANM (IDE-Sisema)", "mineracao_processos_anm_fase.csv", processos_anm),
     ("SICONFI/DCA (Tesouro) e estimativas de população (IBGE)", "financas_municipais.csv", financas),
     ("IBGE, Cadastro Central de Empresas", "emprego_industria_extrativa.csv", emprego),
+    ("SICONFI (receitas e despesas), IBGE (PIB por setor e IPCA)", "financas_publicas.csv", financas_publicas),
     ("Fontes consultadas ao vivo pelo mapa", "(sem arquivo)", fontes_ao_vivo),
     ("Links externos do painel", "(sem arquivo)", links),
 ]
