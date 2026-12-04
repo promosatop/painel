@@ -670,6 +670,18 @@ def main():
         except Exception as e:
             registra(fonte, arq, "falhou", f"{type(e).__name__}: {e}"[:400])
     if not so:
+        # tendência dos indicadores (protocolo 1.0), recalculada com os dados da semana
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import avaliar_tendencias
+            antes = (avaliar_tendencias.D / "indicadores.csv").read_text(encoding="utf-8")
+            det = avaliar_tendencias.main()
+            depois = (avaliar_tendencias.D / "indicadores.csv").read_text(encoding="utf-8")
+            n = sum(1 for d in det.values() if d["tendencia"] != "sem_serie")
+            registra("Tendência dos indicadores (Mann-Kendall)", "tendencias_indicadores.csv",
+                     "atualizado" if antes != depois else "sem novidade", f"{n} indicadores com série testados")
+        except Exception as e:
+            registra("Tendência dos indicadores (Mann-Kendall)", "tendencias_indicadores.csv", "falhou", f"{type(e).__name__}: {e}"[:400])
         escrever("atualizacoes.csv", ["fonte", "arquivo", "status", "detalhe", "verificado_em"], LOG)
     falhas = [l for l in LOG if l["status"] == "falhou"]
     with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as f:

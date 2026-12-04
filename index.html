@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://promosatop.github.io/painel/assets/timelapse_poster.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=21">
+<link rel="stylesheet" href="css/painel.css?v=22">
 <link rel="icon" href="assets/logo_promosat_branco.png">
 
 </head>
@@ -49,7 +49,7 @@
         <button role="menuitem" data-v="vizinhos" aria-selected="false">Comparação regional</button>
       </div>
     </div>
-    <button role="tab" data-v="indicadores" aria-selected="false">25 Indicadores PER</button>
+    <button role="tab" data-v="indicadores" aria-selected="false">Indicadores PER</button>
     <button role="tab" data-v="solucoes" aria-selected="false">Soluções</button>
     <button role="tab" data-v="relatorios" aria-selected="false">Relatórios Oficiais</button>
     <button role="tab" data-v="participe" aria-selected="false">Participe!</button>
@@ -70,11 +70,13 @@
     <div class="src"><span>MapBiomas, mapas anuais de 30 m, via IDE-Sisema · <a href="assets/timelapse_mapbiomas_ouro_preto_1985_2025.mp4" download>baixar vídeo (MP4)</a></span><button class="linkbtn" data-goto="vegetacao">Mais sobre vegetação →</button></div>
   </div>
   <div class="card" style="margin-top:16px">
-    <h3>Situação dos 25 indicadores, por cadeia</h3>
+    <h3>Os indicadores do núcleo, por cadeia</h3>
     <p class="sub" id="sumSub"></p>
     <div id="sumBar"></div>
+    <p class="mz-key"><b>Como ler:</b> a cor mostra a situação diante da referência; a seta mostra a tendência (↗ melhorando, → sem tendência clara, ↘ piorando, · sem série).</p>
     <div class="mosaic" id="sumMosaic"></div>
-    <div class="src"><span>Cada indicador comparado com uma meta legal, uma linha de base ou os municípios vizinhos. Clique num indicador para ver os detalhes.</span><button class="linkbtn" data-goto="indicadores">Ver os 25 indicadores →</button></div>
+    <button class="chipbtn" id="mzToggle" aria-pressed="false" style="margin-top:6px">Mostrar também complementares e em construção</button>
+    <div class="src"><span>Indicadores escolhidos e avaliados pelo protocolo do PromoSAT-OP (versão 1.0). Clique num indicador para ver a ficha.</span><button class="linkbtn" data-goto="indicadores">Ver todos os indicadores →</button></div>
   </div>
   <div class="card tradeoff" style="margin-top:16px" id="tradeoff">
     <h3>Em resumo: um trade-off que ainda não se paga</h3>
@@ -103,26 +105,47 @@
 
 <!-- INDICADORES -->
 <section class="view" id="v-indicadores">
-  <h2>Os 25 indicadores do PromoSAT-OP</h2>
-  <p class="lead">Os indicadores estão organizados em cinco cadeias de causa e efeito. Em cada uma, a <b>pressão</b> mostra o que transforma o território, o <b>estado</b> mostra como ele está e a <b>resposta</b> mostra o que se faz a respeito. Cada indicador foi comparado com a referência mais forte disponível: meta legal ou de política pública, referência técnica, linha de base histórica ou municípios vizinhos.</p>
-  <p class="sub" style="margin:-4px 0 12px">Conjunto revisto em dezembro de 2026. O relatório de 2026 usa o conjunto anterior; a <a href="dados/indicadores_correspondencia.csv">tabela de correspondência (CSV)</a> mostra o que foi mantido, dividido, removido e incluído, e por quê.</p>
-  <div class="filters" id="indFilters"></div>
+  <h2>Indicadores do PromoSAT-OP</h2>
+  <p class="lead">Os indicadores estão organizados em seis cadeias de causa e efeito. Em cada uma, a <b>pressão</b> mostra o que transforma o território, o <b>estado</b> mostra como ele está e a <b>resposta</b> mostra o que se faz a respeito. Cada indicador é avaliado em duas dimensões: a <b>situação</b> diante da referência e a <b>tendência</b> nos últimos 10 anos.</p>
+  <p class="sub" style="margin:-4px 0 12px">Os indicadores foram escolhidos por um protocolo público, com notas em cinco critérios. Os 15 do <b>núcleo</b> resumem o estado do território; os <b>complementares</b> têm dados, mas alguma fragilidade; os <b>em construção</b> são lacunas que ainda não têm dado público. O relatório em PDF de 2026 usa um conjunto anterior; a <a href="dados/indicadores_correspondencia.csv">tabela de correspondência (CSV)</a> mostra o que mudou.</p>
+  <div class="filters filters-col" id="indFilters"></div>
+  <p class="sub" id="indCount" aria-live="polite" style="margin:4px 0 8px"></p>
   <div class="card" style="padding:6px 10px">
     <div style="overflow-x:auto"><table class="data ind-table" id="indTable"></table></div>
   </div>
-  <p class="note">Grupos: <b>Pressão</b> (o que altera o território), <b>Estado</b> (como ele está) e <b>Resposta</b> (o que a sociedade e o poder público fazem), no modelo Pressão–Estado–Resposta (PER). Ritmos pela inclinação de Sen desde 2015, salvo indicação em contrário.</p>
 
-  <div class="card" style="margin-top:16px" id="como-ler">
+  <div class="grid g2" style="margin-top:16px">
+  <div class="card" id="como-ler">
     <h3>Como ler a avaliação</h3>
+    <p class="sub" style="margin:0 0 8px"><b>Situação diante da referência</b></p>
     <dl class="so-def">
-      <div><dt><span class="sw" style="background:var(--critical)"></span>Afastando-se</dt><dd>O indicador piora: o ritmo observado leva o município para longe da referência.</dd></div>
-      <div><dt><span class="sw" style="background:var(--serious)"></span>Distante ou avanço insuficiente</dt><dd>Longe da referência, e o ritmo atual não basta para alcançá-la no prazo.</dd></div>
-      <div><dt><span class="sw" style="background:var(--warning)"></span>Próximo ou estável, sem avanço</dt><dd>Perto da referência, ou parado: sem piora, mas também sem melhora.</dd></div>
-      <div><dt><span class="sw" style="background:var(--good)"></span>Na referência</dt><dd>A meta ou referência foi alcançada; o desafio é mantê-la.</dd></div>
-      <div><dt><span class="sw" style="background:var(--neutral)"></span>Sem dados</dt><dd>Não há dado público suficiente para avaliar; a lacuna também é um resultado.</dd></div>
+      <div><dt><span class="sw" style="background:var(--critical)"></span>Distante</dt><dd>A mais de 10% da referência.</dd></div>
+      <div><dt><span class="sw" style="background:var(--warning)"></span>Próximo</dt><dd>Não cumpre a referência, mas está a até 10% dela.</dd></div>
+      <div><dt><span class="sw" style="background:var(--good)"></span>Na referência</dt><dd>Cumpre a referência; o desafio é mantê-la.</dd></div>
+      <div><dt><span class="sw" style="background:var(--neutral)"></span>Sem dados</dt><dd>Não há dado público; a lacuna também é um resultado.</dd></div>
     </dl>
-    <p class="sub" style="margin:10px 0 0">Ordem de preferência da referência: meta legal ou de política pública; referência técnica; linha de base histórica do próprio município; municípios vizinhos (Mariana e Itabirito). Tendências pelo teste de Mann-Kendall modificado (p &lt; 0,05) e taxas pela inclinação de Sen.</p>
-    <div class="src"><span>PromoSAT-OP 2026, Anexo A. A fonte de cada indicador está na tabela acima · <a href="dados/indicadores.csv">baixar dados (CSV)</a></span></div>
+    <p class="sub" style="margin:12px 0 8px"><b>Tendência nos últimos 10 anos</b></p>
+    <dl class="so-def">
+      <div><dt><span class="tend-i" aria-hidden="true">↗</span> Melhorando</dt><dd>Muda no sentido desejado (Mann-Kendall, p &lt; 0,10).</dd></div>
+      <div><dt><span class="tend-i" aria-hidden="true">→</span> Sem tendência clara</dt><dd>Sem mudança estatisticamente significativa.</dd></div>
+      <div><dt><span class="tend-i" aria-hidden="true">↘</span> Piorando</dt><dd>Muda no sentido contrário ao desejado.</dd></div>
+      <div><dt><span class="tend-i" aria-hidden="true">·</span> Sem série</dt><dd>Menos de seis anos de dados anuais no painel.</dd></div>
+    </dl>
+    <p class="sub" style="margin:10px 0 0">Ordem de preferência da referência: meta legal; meta de plano oficial; referência técnica; vizinho com melhor desempenho; linha de base histórica. A tendência é recalculada toda semana, com os dados atualizados.</p>
+  </div>
+  <div class="card" id="protocolo">
+    <h3>Protocolo de seleção</h3>
+    <p class="sub" style="margin:0 0 8px">Cada indicador recebe de 0 a 2 pontos em cinco critérios:</p>
+    <table class="data small" style="margin-bottom:10px"><thead><tr><th>Critério</th><th>2 pontos quando…</th></tr></thead><tbody>
+      <tr><td><b>Relevância</b></td><td>liga-se a uma decisão municipal ou a uma meta legal aplicável</td></tr>
+      <tr><td><b>Solidez</b></td><td>a direção é inequívoca e a ligação com a cadeia é clara</td></tr>
+      <tr><td><b>Fonte</b></td><td>a fonte é oficial ou científica, com método documentado</td></tr>
+      <tr><td><b>Série</b></td><td>há série anual de 8 anos ou mais, atualizada com regularidade</td></tr>
+      <tr><td><b>Referência</b></td><td>a referência é uma meta legal ou de plano oficial</td></tr>
+    </tbody></table>
+    <p class="sub" style="margin:0">Entra no <b>núcleo</b> quem soma 7 pontos ou mais, tem solidez 2 e pelo menos 1 ponto em fonte e em série. Se dois indicadores do núcleo medem a mesma coisa, fica o de dados mais sólidos. As notas de cada indicador estão na ficha. São provisórias: serão submetidas a validação externa depois do lançamento.</p>
+    <div class="src"><span>Protocolo de indicadores do PromoSAT-OP, versão 1.0 (dez. 2026) · <a href="https://github.com/promosatop/painel/blob/main/METODOLOGIA_INDICADORES.md">ler o protocolo</a> · <a href="dados/indicadores.csv">indicadores (CSV)</a> · <a href="dados/fichas_indicadores.csv">fichas (CSV)</a> · <a href="dados/tendencias_indicadores.csv">tendências (CSV)</a></span></div>
+  </div>
   </div>
 </section>
 
@@ -637,7 +660,7 @@
   <div class="grid g2">
     <div class="card">
       <h3>O Estado Socioambiental do Território Ouro-pretano (2026)</h3>
-      <p class="sub">Edição atual e base deste painel: 25 indicadores de pressão, estado e resposta, com dados até 2025.</p>
+      <p class="sub">Edição atual: 25 indicadores de pressão, estado e resposta, com dados até 2025. O painel já usa o protocolo de indicadores revisto em dezembro de 2026.</p>
       <div class="src"><a class="linkbtn" href="promosat-op_2026_estado_socioambiental_ouro_preto.pdf" target="_blank" rel="noopener">Baixar o relatório de 2026 (PDF, 6 MB)</a></div>
     </div>
     <div class="card">
@@ -689,6 +712,7 @@
         <li><b>Indicadores sociais:</b> o IDHM, a renda e o Gini municipais disponíveis são de 2010; o Cadastro Único estava fora do ar nesta edição.</li>
         <li><b>Saneamento:</b> os dados do SINISA são declarados pelo prestador e cobrem um único ano de referência (2024).</li>
         <li><b>Relatos da população:</b> só aparecem depois da triagem mensal e indicam um problema relatado, não uma infração comprovada.</li>
+        <li><b>Indicadores:</b> as notas do protocolo são um juízo da equipe, ainda sem validação externa; 8 dos 15 indicadores do núcleo não têm série anual no painel, e a cadeia do patrimônio cultural ainda não tem indicador no núcleo.</li>
       </ul>
     </div>
     <div class="card" id="glossario" style="grid-column:1/-1">
@@ -730,7 +754,7 @@
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/painel.js?v=9"></script>
+<script src="js/painel.js?v=10"></script>
 <script src="js/mineracao.js"></script>
 <script src="js/webgis.js?v=17"></script>
 <script src="js/participe.js?v=2"></script>

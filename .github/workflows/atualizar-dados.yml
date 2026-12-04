@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/atualizar_dados.py", ".github/workflows/atualizar-dados.yml"]
+    paths: ["scripts/atualizar_dados.py", "scripts/avaliar_tendencias.py", ".github/workflows/atualizar-dados.yml"]
 
 permissions:
   contents: write

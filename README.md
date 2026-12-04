@@ -7,7 +7,7 @@ Laboratório Interdisciplinar de Gestão Ambiental (LiGA) da Universidade Federa
 **Painel:** https://promosatop.github.io/painel/
 **Relatório completo:** https://liga.ufop.br/promosat
 
-O painel acompanha 25 indicadores de pressão, estado e resposta do município de Ouro Preto (MG), com
+O painel acompanha 28 indicadores de pressão, estado e resposta do município de Ouro Preto (MG), 15 deles no núcleo, escolhidos e avaliados pelo [protocolo de indicadores](METODOLOGIA_INDICADORES.md), com
 séries de uso e cobertura da terra de 1985 a 2025, expansão urbana pelas zonas do zoneamento oficial de 2011,
 saneamento, finanças municipais e comparação com Mariana e Itabirito.
 
@@ -29,7 +29,7 @@ saneamento, finanças municipais e comparação com Mariana e Itabirito.
 3. Clique em **Commit changes**. Em um ou dois minutos o painel publicado mostra o novo valor.
 4. A aba **Actions** mostra se a conferência automática passou (✓ verde) ou encontrou um problema (✗ vermelho, com a explicação).
 
-Os textos da tabela de indicadores (referência, situação atual, avaliação) estão em `dados/indicadores.csv`.
+Os indicadores (camada, notas, referência, situação e tendência) estão em `dados/indicadores.csv`; as fichas metodológicas, em `dados/fichas_indicadores.csv`. A tendência é recalculada toda semana por `scripts/avaliar_tendencias.py`. O método está em [METODOLOGIA_INDICADORES.md](METODOLOGIA_INDICADORES.md).
 A avaliação usa um destes códigos: `afastando`, `distante`, `proximo`, `na_referencia` ou `sem_dados`.
 Os quatro números de destaque da aba "Panorama" e os textos de introdução estão em `index.html`.
 

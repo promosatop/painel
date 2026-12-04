@@ -8,7 +8,9 @@ from pathlib import Path
 
 DADOS = Path(__file__).resolve().parent.parent / "dados"
 MUN = {"Ouro Preto", "Mariana", "Itabirito"}
-AVALIACOES = {"afastando", "distante", "proximo", "na_referencia", "sem_dados"}
+SITUACOES = {"na_referencia", "proximo", "distante", "sem_dados"}
+TENDENCIAS = {"melhorando", "estavel", "piorando", "sem_serie"}
+CAMADAS = {"nucleo", "complementar", "em_construcao"}
 GRUPOS = {"Pressão", "Estado", "Resposta"}
 
 # arquivo: (colunas obrigatórias, colunas numéricas que não podem ser negativas)
@@ -22,7 +24,15 @@ ESPERADO = {
     "emprego_industria_extrativa.csv": (["municipio", "ano", "pct_pessoal_ocupado"], ["pct_pessoal_ocupado"]),
     "expansao_urbana_zonas_2011_2022_2025.csv": (["zona", "urbanizada_2022_ha", "urbanizada_2025_ha", "ganho_bruto_ha", "perda_bruta_ha"],
                                                  ["urbanizada_2022_ha", "urbanizada_2025_ha", "ganho_bruto_ha", "perda_bruta_ha"]),
-    "indicadores.csv": (["id", "cadeia", "indicador", "grupo", "referencia", "situacao_atual", "avaliacao", "avaliacao_texto", "fonte"], []),
+    "indicadores.csv": (["id", "cadeia", "indicador", "grupo", "camada", "referencia", "tipo_referencia", "situacao_atual", "situacao",
+                         "tendencia", "tendencia_texto", "nota_relevancia", "nota_solidez", "nota_fonte", "nota_serie",
+                         "nota_referencia", "nota_total", "fonte"],
+                        ["nota_relevancia", "nota_solidez", "nota_fonte", "nota_serie", "nota_referencia", "nota_total"]),
+    "fichas_indicadores.csv": (["id", "indicador", "definicao", "formula", "unidade", "sentido", "fonte", "frequencia", "serie",
+                                "referencia", "tipo_referencia", "justificativa_referencia", "regra_situacao", "incerteza",
+                                "sensibilidade", "justificativa_notas"], []),
+    "tendencias_indicadores.csv": (["id", "tendencia", "ano_inicio", "ano_fim", "n_anos", "inclinacao_sen_por_ano",
+                                    "p_mann_kendall", "sentido_desejado"], []),
     "comparacao_regional.csv": (["indicador", "Ouro Preto", "Mariana", "Itabirito"], []),
     "mineracao_cfem_substancia.csv": (["ano", "titulos", "cfem_rs"], "todas"),
     "mineracao_processos_anm_fase.csv": (["processos", "area_ha", "pct_municipio"], "todas"),
@@ -54,7 +64,10 @@ for arq, (cols, nao_neg) in ESPERADO.items():
     numericas = [c for c in cols if c not in ("municipio", "zona", "indicador", "grupo", "referencia", "situacao_atual",
                                                "avaliacao", "avaliacao_texto", "fonte", "Ouro Preto", "Mariana", "Itabirito",
                                                "estrutura", "classe", "dano_potencial", "arquivo", "status", "detalhe", "verificado_em",
-                                               "ator", "recomendacao", "cadeia", "capitulos", "aba", "aba_nome", "dimensao", "indicador", "leitura", "estacao", "curso_dagua", "bacia", "classe", "iqa", "ano_antes", "ano_agora", "antes", "agora")]
+                                               "ator", "recomendacao", "cadeia", "capitulos", "aba", "aba_nome", "dimensao", "indicador", "leitura", "estacao", "curso_dagua", "bacia", "classe", "iqa", "ano_antes", "ano_agora", "antes", "agora",
+                                               "camada", "tipo_referencia", "situacao", "tendencia", "tendencia_texto", "definicao", "formula", "unidade", "sentido",
+                                               "frequencia", "serie", "justificativa_referencia", "regra_situacao", "incerteza", "sensibilidade", "justificativa_notas",
+                                               "ano_inicio", "ano_fim", "n_anos", "inclinacao_sen_por_ano", "p_mann_kendall", "sentido_desejado")]
     checar = numericas if nao_neg == "todas" else nao_neg
     for i, l in enumerate(linhas, start=2):
         for c in numericas:
@@ -76,8 +89,15 @@ for arq, (cols, nao_neg) in ESPERADO.items():
             erro(arq, f"linha {i}: município desconhecido '{l['municipio']}'")
     if arq == "indicadores.csv":
         for i, l in enumerate(linhas, start=2):
-            if l["avaliacao"] not in AVALIACOES:
-                erro(arq, f"linha {i}: avaliação '{l['avaliacao']}' inválida; use uma de {sorted(AVALIACOES)}")
+            if l["situacao"] not in SITUACOES:
+                erro(arq, f"linha {i}: situação '{l['situacao']}' inválida; use uma de {sorted(SITUACOES)}")
+            if l["tendencia"] not in TENDENCIAS:
+                erro(arq, f"linha {i}: tendência '{l['tendencia']}' inválida; use uma de {sorted(TENDENCIAS)}")
+            if l["camada"] not in CAMADAS:
+                erro(arq, f"linha {i}: camada '{l['camada']}' inválida; use uma de {sorted(CAMADAS)}")
+            notas = [int(float(l[c])) for c in ("nota_relevancia", "nota_solidez", "nota_fonte", "nota_serie", "nota_referencia")]
+            if any(n not in (0, 1, 2) for n in notas) or sum(notas) != int(float(l["nota_total"])):
+                erro(arq, f"linha {i}: notas inválidas ou total não confere")
             if l["grupo"] not in GRUPOS:
                 erro(arq, f"linha {i}: grupo '{l['grupo']}' inválido; use Pressão, Estado ou Resposta")
         ids = [l["id"] for l in linhas]

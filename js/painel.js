@@ -62,50 +62,77 @@ function seriesTable(id,x,series,fmt=nf){TABLES[id]=()=>tableHTML(['Ano',...seri
 document.addEventListener('click',e=>{const b=e.target.closest('[data-table]');if(b){const id=b.dataset.table,w=document.getElementById('t-'+id);if(!w.innerHTML)w.innerHTML=TABLES[id]();w.classList.toggle('on');b.textContent=w.classList.contains('on')?'Ocultar dados':'Ver dados';}
   const g=e.target.closest('[data-goto]');if(g)openTab(g.dataset.goto);});
 
-// ---- indicators ----
-const ST={
- crit:{label:'Afastando-se',cls:'critical',icon:'↘'},
- ser:{label:'Distante ou avanço insuficiente',cls:'serious',icon:'!'},
- warn:{label:'Próximo ou estável, sem avanço',cls:'warning',icon:'–'},
- good:{label:'Na referência',cls:'good',icon:'✓'},
- na:{label:'Sem dados',cls:'neutral',icon:'?'}};
-let IND=[];
-const CODE={afastando:'crit',distante:'ser',proximo:'warn',na_referencia:'good',sem_dados:'na'};
-function statusHTML(k,txt){const s=ST[k];return `<span class="status"><span class="dot k-${s.cls}" style="background:var(--${s.cls})" aria-hidden="true">${s.icon}</span>${txt||s.label}</span>`;}
-let fGroup='Todos',fStat='Todos',fCad='Todas';
+// ---- indicators (protocolo 1.0: camadas, situação × tendência) ----
+const SIT={
+ distante:{label:'Distante',cls:'critical',desc:'a mais de 10% da referência'},
+ proximo:{label:'Próximo',cls:'warning',desc:'a até 10% da referência'},
+ na_referencia:{label:'Na referência',cls:'good',desc:'cumpre a referência'},
+ sem_dados:{label:'Sem dados',cls:'neutral',desc:'dado não publicado'}};
+const TEN={
+ piorando:{label:'Piorando',icon:'↘'},
+ estavel:{label:'Sem tendência clara',icon:'→'},
+ melhorando:{label:'Melhorando',icon:'↗'},
+ sem_serie:{label:'Sem série',icon:'·'}};
+const CAM={nucleo:'Núcleo',complementar:'Complementares',em_construcao:'Em construção'};
+const CRIT=[['nota_relevancia','Relevância'],['nota_solidez','Solidez'],['nota_fonte','Fonte'],['nota_serie','Série'],['nota_referencia','Referência']];
+const TIPOREF={legal:'meta legal',plano:'meta de plano oficial',tecnica:'referência técnica',vizinhos:'municípios vizinhos',linha_de_base:'linha de base do painel',nenhuma:'sem referência numérica'};
+let IND=[],FICHA={};
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function sitHTML(k){const s=SIT[k]||SIT.sem_dados;return `<span class="status"><span class="dot k-${s.cls}" style="background:var(--${s.cls})" aria-hidden="true"></span>${s.label}</span>`;}
+function tenHTML(k,txt){const t=TEN[k]||TEN.sem_serie;return `<span class="tend t-${k}"><span class="tend-i" aria-hidden="true">${t.icon}</span><b>${t.label}</b>${txt&&k!=='sem_serie'?'<span class="tend-t">'+esc(txt.replace(/^[^:]*:\s*/,''))+'</span>':(txt?'<span class="tend-t">'+esc(txt)+'</span>':'')}</span>`;}
+let fCam='nucleo',fGroup='Todos',fSit='Todos',fTen='Todos',fCad='Todas';
+function fichaHTML(r){const f=FICHA[r.id]||{};const L=(t,v)=>v?`<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`:'';
+  return `<div class="ficha"><dl>`+L('Definição',f.definicao)+L('Fórmula',f.formula)+L('Unidade e sentido',(f.unidade||'')+(f.sentido?' · '+f.sentido:''))+L('Fonte',r.fonte)+L('Frequência',f.frequencia)+L('Série no painel',f.serie)+
+   L('Referência',r.referencia+' ('+(TIPOREF[r.tipo_referencia]||r.tipo_referencia)+')')+L('Por que esta referência',f.justificativa_referencia)+L('Regra da situação',f.regra_situacao)+L('Tendência',r.tendencia_texto)+L('Incerteza',f.incerteza)+L('E se a referência mudar?',f.sensibilidade)+
+   `<div><dt>Notas no protocolo</dt><dd>${CRIT.map(([c,t])=>t+' '+r[c]).join(' · ')} · <b>total ${r.nota_total} de 10</b>${f.justificativa_notas?'<br>'+esc(f.justificativa_notas):''}</dd></div></dl>`+
+   `<p class="ficha-cit">Ficha ${r.id}, protocolo de indicadores do PromoSAT-OP, versão 1.0 (dez. 2026) · <a href="dados/fichas_indicadores.csv">todas as fichas (CSV)</a> · <a href="https://github.com/promosatop/painel/blob/main/METODOLOGIA_INDICADORES.md">protocolo completo</a></p></div>`;}
 function drawInd(){
-  const rows=IND.filter(r=>(fGroup==='Todos'||r[1]===fGroup)&&(fStat==='Todos'||r[4]===fStat)&&(fCad==='Todas'||r[7]===fCad));
-  document.getElementById('indTable').innerHTML='<thead><tr><th>Indicador</th><th>Cadeia e grupo</th><th>Referência</th><th>Situação atual</th><th>Avaliação</th></tr></thead><tbody>'+
-   rows.map(r=>`<tr><td>${r[0]}<span class="ind-src">Fonte: ${r[6]}</span></td><td class="small">${r[7]?r[7]+'<br>':''}<b>${r[1]}</b></td><td class="small">${r[2]}</td><td class="small">${r[3]}</td><td>${statusHTML(r[4],r[5])}</td></tr>`).join('')+'</tbody>';
+  const rows=IND.filter(r=>(fCam==='Todas'||r.camada===fCam)&&(fGroup==='Todos'||r.grupo===fGroup)&&(fSit==='Todos'||r.situacao===fSit)&&(fTen==='Todos'||r.tendencia===fTen)&&(fCad==='Todas'||r.cadeia===fCad));
+  document.getElementById('indTable').innerHTML='<thead><tr><th>Indicador</th><th>Cadeia e grupo</th><th>Referência</th><th>Situação atual</th><th>Situação</th><th>Tendência</th><th>Ficha</th></tr></thead><tbody>'+
+   (rows.length?rows.map(r=>`<tr data-id="${r.id}" class="ind-main"><td>${esc(r.indicador)}<span class="ind-src">${({nucleo:'Núcleo',complementar:'Complementar',em_construcao:'Em construção'})[r.camada]} · nota ${r.nota_total}/10 · Fonte: ${esc(r.fonte)}</span></td><td class="small" data-l="Cadeia e grupo">${esc(r.cadeia)}<br><b>${r.grupo}</b></td><td class="small" data-l="Referência">${esc(r.referencia)}</td><td class="small" data-l="Situação atual">${esc(r.situacao_atual)}</td><td data-l="Situação">${sitHTML(r.situacao)}</td><td class="small" data-l="Tendência">${tenHTML(r.tendencia,r.tendencia_texto)}</td><td><button class="linkbtn fichabtn" aria-expanded="false" aria-controls="fi-${r.id}">Ver ficha</button></td></tr><tr class="ficha-row" id="fi-${r.id}" hidden><td colspan="7">${fichaHTML(r)}</td></tr>`).join(''):'<tr><td colspan="7" class="small">Nenhum indicador com esses filtros.</td></tr>')+'</tbody>';
+  document.querySelectorAll('#indTable .fichabtn').forEach(b=>b.onclick=()=>{const tr=document.getElementById(b.getAttribute('aria-controls'));const open=tr.hidden;tr.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'Fechar ficha':'Ver ficha';});
+  const n=document.getElementById('indCount');if(n)n.textContent=rows.length+(rows.length===1?' indicador':' indicadores');
 }
 function buildFilters(){
-  const f=document.getElementById('indFilters');
-  const mk=(lab,opts,get,set)=>{const s=document.createElement('span');s.className='lab';s.textContent=lab;f.appendChild(s);opts.forEach(([v,t])=>{const b=document.createElement('button');b.className='chipbtn';b.textContent=t;b.setAttribute('aria-pressed',get()===v);b.onclick=()=>{set(v);[...f.querySelectorAll(`[data-grp="${lab}"]`)].forEach(x=>x.setAttribute('aria-pressed',x===b));drawInd();};b.dataset.grp=lab;f.appendChild(b);});};
-  const cads=[...new Set(IND.map(r=>r[7]).filter(Boolean))];if(cads.length){mk('Cadeia',[['Todas','Todas'],...cads.map(c=>[c,c])],()=>fCad,v=>fCad=v);const br=document.createElement('span');br.style.flexBasis='100%';f.appendChild(br);}
+  const f=document.getElementById('indFilters');f.innerHTML='';
+  const mk=(lab,opts,get,set)=>{const w=document.createElement('div');w.className='frow';const s=document.createElement('span');s.className='lab';s.textContent=lab;w.appendChild(s);opts.forEach(([v,t])=>{const b=document.createElement('button');b.className='chipbtn';b.textContent=t;b.setAttribute('aria-pressed',get()===v);b.onclick=()=>{set(v);[...w.querySelectorAll('.chipbtn')].forEach(x=>x.setAttribute('aria-pressed',x===b));drawInd();};w.appendChild(b);});f.appendChild(w);};
+  const cnt=k=>IND.filter(r=>r.camada===k).length;
+  mk('Camada',[['nucleo',`Núcleo (${cnt('nucleo')})`],['complementar',`Complementares (${cnt('complementar')})`],['em_construcao',`Em construção (${cnt('em_construcao')})`],['Todas',`Todas (${IND.length})`]],()=>fCam,v=>fCam=v);
+  const cads=[...new Set(IND.map(r=>r.cadeia))];mk('Cadeia',[['Todas','Todas'],...cads.map(c=>[c,c])],()=>fCad,v=>fCad=v);
   mk('Grupo',[['Todos','Todos'],['Pressão','Pressão'],['Estado','Estado'],['Resposta','Resposta']],()=>fGroup,v=>fGroup=v);
-  const sp=document.createElement('span');sp.style.width='12px';f.appendChild(sp);
-  mk('Avaliação',[['Todos','Todas'],...Object.entries(ST).map(([k,s])=>[k,s.label])],()=>fStat,v=>fStat=v);
+  mk('Situação',[['Todos','Todas'],...Object.entries(SIT).map(([k,s])=>[k,s.label])],()=>fSit,v=>fSit=v);
+  mk('Tendência',[['Todos','Todas'],...Object.entries(TEN).map(([k,s])=>[k,s.label])],()=>fTen,v=>fTen=v);
 }
+function gotoInd(r){hideTip();fCam=r.camada;fGroup='Todos';fSit='Todos';fTen='Todos';fCad='Todas';buildFilters();drawInd();openTab('indicadores');
+  setTimeout(()=>{const tr=document.querySelector(`#indTable tr[data-id="${r.id}"]`);if(tr){tr.scrollIntoView({behavior:'smooth',block:'center'});tr.classList.add('flash');setTimeout(()=>tr.classList.remove('flash'),2200);}},120);}
+let mzAll=false;
 function drawMosaic(){const h=document.getElementById('sumMosaic');if(!h)return;
   const gr=['Pressão','Estado','Resposta'],gd={'Pressão':'o que transforma o território','Estado':'como ele está','Resposta':'o que se faz a respeito'};
-  const cads=[...new Set(IND.map(r=>r[7]).filter(Boolean))];
-  const btn=i=>{const r=IND[i];return `<button class="mz k-${ST[r[4]].cls}" data-i="${i}" style="--c:var(--${ST[r[4]].cls})"><span class="mz-d" aria-hidden="true">${ST[r[4]].icon}</span><span class="mz-n">${r[0]}</span><span class="vh">: ${ST[r[4]].label}</span></button>`;};
-  const idx=(c,g)=>IND.map((r,i)=>[r,i]).filter(([r])=>r[7]===c&&r[1]===g).map(([,i])=>i);
+  const cads=[...new Set(IND.map(r=>r.cadeia))];
+  const vis=r=>mzAll||r.camada==='nucleo';
+  const btn=r=>{const s=SIT[r.situacao],t=TEN[r.tendencia];return `<button class="mz k-${s.cls}${r.camada!=='nucleo'?' mz-sec':''}" data-id="${r.id}" style="--c:var(--${s.cls})"><span class="mz-d" aria-hidden="true">${t.icon}</span><span class="mz-n">${esc(r.indicador)}</span><span class="vh">: situação ${s.label.toLowerCase()}, tendência ${t.label.toLowerCase()}${r.camada!=='nucleo'?', '+CAM[r.camada].toLowerCase():''}</span></button>`;};
   h.classList.add('mz-matrix');
   h.innerHTML='<div class="mz-row mz-head"><div></div>'+gr.map(g=>'<div class="mz-h">'+g+' <span>'+gd[g]+'</span></div>').join('')+'</div>'+
-   cads.map(c=>'<div class="mz-row"><div class="mz-cad">'+c+'</div>'+gr.map(g=>{const ii=idx(c,g);return '<div class="mz-cell" data-g="'+g+'">'+(ii.length?ii.map(btn).join(''):'<span class="mz-vazio">sem indicador disponível</span>')+'</div>';}).join('')+'</div>').join('');
-  h.querySelectorAll('.mz').forEach(b=>{const r=IND[+b.dataset.i];
-    b.addEventListener('mousemove',e=>showTip(`<b>${r[0]}</b><br>${r[7]} · ${r[1]}<br>${ST[r[4]].label}<br><span style="opacity:.85">${r[3]}</span>`,e,h));b.addEventListener('mouseleave',hideTip);
-    b.addEventListener('click',()=>{hideTip();fStat='Todos';fGroup='Todos';fCad='Todas';document.getElementById('indFilters').innerHTML='';buildFilters();drawInd();openTab('indicadores');
-      setTimeout(()=>{const tr=[...document.querySelectorAll('#indTable tbody tr')].find(t=>t.cells[0].textContent.startsWith(r[0]));if(tr){tr.scrollIntoView({behavior:'smooth',block:'center'});tr.classList.add('flash');setTimeout(()=>tr.classList.remove('flash'),2200);}},120);});});}
-function drawSummary(){drawMosaic();
-  const order=['crit','ser','warn','good','na'];const c={};IND.forEach(r=>c[r[4]]=(c[r[4]]||0)+1);
-  const host=document.getElementById('sumBar');
-  document.getElementById('sumSub').textContent=`${c.crit||0} se afastam da meta ou da referência; ${c.good||0} estão dentro dela.`;
-  host.innerHTML='<div class="summarybar" role="img" aria-label="'+order.map(k=>c[k]+' '+ST[k].label).join(', ')+'">'+order.map(k=>`<div style="flex:${c[k]};background:var(--${ST[k].cls})" data-k="${k}"></div>`).join('')+'</div>'+
-   '<div class="summarylegend">'+order.map(k=>`<span>${statusHTML(k,`<b style="font-size:16px;margin-right:2px">${c[k]}</b> ${ST[k].label.toLowerCase()}`)}</span>`).join('')+'</div>';
-  host.querySelectorAll('.summarybar div').forEach(d=>{d.addEventListener('mousemove',e=>showTip(`<b>${c[d.dataset.k]}</b> de 25 · ${ST[d.dataset.k].label}`,e,host));d.addEventListener('mouseleave',hideTip);d.style.cursor='pointer';d.addEventListener('click',()=>{fStat=d.dataset.k;fGroup='Todos';document.getElementById('indFilters').innerHTML='';buildFilters();drawInd();openTab('indicadores');});});
+   cads.map(c=>'<div class="mz-row"><div class="mz-cad">'+c+'</div>'+gr.map(g=>{const rr=IND.filter(r=>r.cadeia===c&&r.grupo===g&&vis(r));return '<div class="mz-cell" data-g="'+g+'">'+(rr.length?rr.map(btn).join(''):'<span class="mz-vazio">'+(mzAll?'sem indicador':'sem indicador no núcleo')+'</span>')+'</div>';}).join('')+'</div>').join('');
+  h.querySelectorAll('.mz').forEach(b=>{const r=IND.find(x=>x.id===b.dataset.id);
+    b.addEventListener('mousemove',e=>showTip(`<b>${esc(r.indicador)}</b><br>${esc(r.cadeia)} · ${r.grupo} · ${CAM[r.camada]}<br>Situação: ${SIT[r.situacao].label}<br>Tendência: ${TEN[r.tendencia].label}<br><span style="opacity:.85">${esc(r.situacao_atual)}</span>`,e,h));b.addEventListener('mouseleave',hideTip);
+    b.addEventListener('click',()=>gotoInd(r));});
+  const t=document.getElementById('mzToggle');if(t){t.setAttribute('aria-pressed',mzAll);t.textContent=mzAll?'Mostrar só o núcleo':'Mostrar também complementares e em construção';}
 }
+function drawSummary(){drawMosaic();
+  const nuc=IND.filter(r=>r.camada==='nucleo');
+  const cs={},ct={};nuc.forEach(r=>{cs[r.situacao]=(cs[r.situacao]||0)+1;ct[r.tendencia]=(ct[r.tendencia]||0)+1;});
+  const so=['distante','proximo','na_referencia'],to=['piorando','estavel','melhorando','sem_serie'];
+  document.getElementById('sumSub').textContent=`${nuc.length} indicadores no núcleo: ${cs.distante||0} distantes da referência, ${ct.piorando||0} piorando.`;
+  const tcol={piorando:'var(--critical)',estavel:'var(--text-secondary)',melhorando:'var(--good)',sem_serie:'var(--border)'};
+  const bar=(lab,ord,c,col,lbl)=>`<div class="sumdim"><div class="sumdim-l">${lab}</div><div class="summarybar" role="img" aria-label="${lab}: ${ord.filter(k=>c[k]).map(k=>c[k]+' '+lbl(k).toLowerCase()).join(', ')}">`+ord.filter(k=>c[k]).map(k=>`<div style="flex:${c[k]};background:${col(k)}" data-k="${k}" data-d="${lab}"></div>`).join('')+'</div><div class="summarylegend">'+ord.filter(k=>c[k]).map(k=>`<span><span class="dot" style="background:${col(k)}" aria-hidden="true"></span><b style="font-size:16px;margin:0 3px">${c[k]}</b>${lbl(k).toLowerCase()}</span>`).join('')+'</div></div>';
+  const host=document.getElementById('sumBar');
+  host.innerHTML=bar('Situação diante da referência',so,cs,k=>'var(--'+SIT[k].cls+')',k=>SIT[k].label)+bar('Tendência nos últimos 10 anos',to,ct,k=>tcol[k],k=>k==='sem_serie'?'sem série anual':TEN[k].label);
+  host.querySelectorAll('.summarybar div').forEach(d=>{const isS=d.dataset.d.startsWith('Situação');const k=d.dataset.k;
+    d.addEventListener('mousemove',e=>showTip(`<b>${(isS?cs:ct)[k]}</b> de ${nuc.length} · ${isS?SIT[k].label:TEN[k].label}`,e,host));d.addEventListener('mouseleave',hideTip);d.style.cursor='pointer';
+    d.addEventListener('click',()=>{fCam='nucleo';fGroup='Todos';fCad='Todas';fSit=isS?k:'Todos';fTen=isS?'Todos':k;buildFilters();drawInd();openTab('indicadores');});});
+}
+document.addEventListener('click',e=>{if(e.target.id==='mzToggle'){mzAll=!mzAll;drawMosaic();}});
 
 // ---- charts ----
 let U=null;
@@ -190,7 +217,7 @@ function postHeight(){try{parent.postMessage({promosatHeight:document.documentEl
 let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(redrawVisible,120);});
 
 // ---- carregamento dos dados (pasta dados/) ----
-const FILES={uso:'uso_solo_ouro_preto.csv',fluxos:'fluxos_vegetacao_ouro_preto.csv',viz:'vizinhos_uso_solo.csv',fogo:'area_queimada.csv',fin:'financas_municipais.csv',emp:'emprego_industria_extrativa.csv',zonas:'expansao_urbana_zonas_2011_2022_2025.csv',ind:'indicadores.csv',cmp:'comparacao_regional.csv'};
+const FILES={uso:'uso_solo_ouro_preto.csv',fluxos:'fluxos_vegetacao_ouro_preto.csv',viz:'vizinhos_uso_solo.csv',fogo:'area_queimada.csv',fin:'financas_municipais.csv',emp:'emprego_industria_extrativa.csv',zonas:'expansao_urbana_zonas_2011_2022_2025.csv',ind:'indicadores.csv',fic:'fichas_indicadores.csv',cmp:'comparacao_regional.csv'};
 function parseCSV(txt){const rows=[];let row=[],f='',q=false;txt=txt.replace(/^﻿/,'');for(let i=0;i<txt.length;i++){const c=txt[i];if(q){if(c=='"'){if(txt[i+1]=='"'){f+='"';i++;}else q=false;}else f+=c;}else if(c=='"')q=true;else if(c==','){row.push(f);f='';}else if(c=='\n'||c=='\r'){if(c=='\r'&&txt[i+1]=='\n')i++;row.push(f);f='';if(row.length>1||row[0]!=='')rows.push(row);row=[];}else f+=c;}if(f!==''||row.length){row.push(f);rows.push(row);}const h=rows.shift();return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]])));}
 const num=v=>v===''||v==null?null:+v;
 async function loadData(){
@@ -207,7 +234,7 @@ async function loadData(){
     D.emprego[m]=col(by(T.emp,m),'pct_pessoal_ocupado');});
   D.zonas={zona:T.zonas.map(r=>r.zona)};['urbanizada_2022_ha','urbanizada_2025_ha','ganho_bruto_ha','perda_bruta_ha'].forEach(k=>D.zonas[k]=col(T.zonas,k));
   D.comparacao=T.cmp;
-  IND=T.ind.map(r=>[r.indicador,r.grupo,r.referencia,r.situacao_atual,CODE[r.avaliacao]||'na',r.avaliacao_texto,r.fonte,r.cadeia||'']);
+  IND=T.ind;T.fic.forEach(f=>FICHA[f.id]=f);
   return D;
 }
 (async()=>{
