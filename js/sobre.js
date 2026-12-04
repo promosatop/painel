@@ -22,7 +22,7 @@ function atualizacoes(){
   var R=window.parseCSV(t).filter(function(r){return r.arquivo;});if(!R.length)return;
   var ult=R.map(function(r){return r.verificado_em;}).sort().pop()||'';
   var ft=document.getElementById('ftAtu');if(ft&&ult)ft.textContent='Dados conferidos automaticamente em '+dbr(ult);
-  var cor={'ok':'var(--good)','atualizado':'var(--good)','sem novidade':'var(--text-secondary)','falhou':'var(--critical)'};
+  var cor={'ok':'var(--good-ink)','atualizado':'var(--good-ink)','sem novidade':'var(--text-secondary)','falhou':'var(--critical-ink)'};
   var box=document.getElementById('atuTab');if(!box)return;
   box.innerHTML='<p class="sub" style="margin:6px 0">Última verificação automática: <b>'+dbr(ult)+(ult.length>10?' às '+esc(ult.slice(11)):'')+'</b></p><table class="data"><thead><tr><th>Fonte</th><th>Resultado</th></tr></thead><tbody>'+R.map(function(r){
    return '<tr><td><b>'+esc(r.fonte)+'</b>'+(r.arquivo.charAt(0)==='('?'':'<div class="sub" style="margin-top:2px"><a href="dados/'+esc(r.arquivo)+'">'+esc(r.arquivo)+'</a></div>')+'</td><td><span style="color:'+(cor[r.status]||'inherit')+';font-weight:600">'+esc(r.status)+'</span><div class="sub" style="margin-top:2px">'+esc(r.detalhe)+'</div></td></tr>';}).join('')+'</tbody></table>';}).catch(function(){});}

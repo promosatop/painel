@@ -12,11 +12,12 @@
 <meta property="og:image" content="https://promosatop.github.io/painel/assets/timelapse_poster.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=13">
+<link rel="stylesheet" href="css/painel.css?v=14">
 <link rel="icon" href="assets/logo_promosat_branco.png">
 
 </head>
 <body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="viz-root">
 <header class="top">
   <div class="top-row">
@@ -31,8 +32,8 @@
   <nav class="tabs" id="mainNav" role="tablist" aria-label="Seções do painel">
     <button role="tab" data-v="resumo" aria-selected="true">Panorama</button>
     <button role="tab" data-v="mapa" aria-selected="false">Mapa interativo</button>
-    <div class="tm">
-      <button class="tm-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tmMenu">Temas <span aria-hidden="true">▾</span></button>
+    <div class="tm" role="none">
+      <button class="tm-btn" type="button" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" aria-controls="tmMenu">Temas <span aria-hidden="true">▾</span></button>
       <div class="tm-menu" id="tmMenu" role="menu" hidden>
         <button role="menuitem" data-v="vegetacao" aria-selected="false">Vegetação</button>
         <button role="menuitem" data-v="urbanizacao" aria-selected="false">Urbanização</button>
@@ -53,7 +54,7 @@
   </nav>
 </header>
 
-<main>
+<main id="conteudo" tabindex="-1">
 <div id="loadErr" class="note" style="display:none;border-left-color:var(--critical)">Não foi possível carregar os dados. Abra o painel pelo endereço publicado (GitHub Pages), não como arquivo local.</div>
 <!-- RESUMO -->
 <section class="view on" id="v-resumo">
@@ -261,7 +262,7 @@
     <div class="card"><h3>Esgoto tratado sobre o coletado, 2024</h3><p class="sub">Parcela do esgoto coletado que passa por tratamento.</p><div class="chart" id="cSanTrat"></div><div class="src"><span>SINISA 2025 (ano de referência 2024)</span></div></div>
     <div class="card"><h3>Perdas de água na distribuição, 2024</h3><p class="sub">Água tratada que se perde em vazamentos, ligações irregulares e falhas de medição. Referência: até 25%.</p><div class="chart" id="cSanPerdas"></div><div class="src"><span>SINISA 2025 (ano de referência 2024)</span></div></div>
     <div class="card"><h3>Rios e lagos (ha), 1985–2025</h3><p class="sub">Superfície de água visível nos mapas de satélite, que inclui represas e lagoas de mineração.</p><div class="chart" id="cSanAgua"></div><div class="src"><span>MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cSanAgua">Ver dados</button></div><div class="tablewrap" id="t-cSanAgua"></div></div>
-    <div class="card" style="grid-column:1/-1"><h3>Saneamento básico comparado, 2024</h3><div style="overflow-x:auto"><table class="data" id="sanTable"></table></div><div class="src"><span>Ministério das Cidades, SINISA 2025 (ano de referência 2024) · <a href="dados/saneamento_2024.csv">baixar dados (CSV)</a></span></div></div>
+    <div class="card" style="grid-column:1/-1"><h3>Saneamento básico comparado, 2024</h3><div style="overflow-x:auto" tabindex="0" role="region" aria-label="Tabela de saneamento comparado"><table class="data" id="sanTable"></table></div><div class="src"><span>Ministério das Cidades, SINISA 2025 (ano de referência 2024) · <a href="dados/saneamento_2024.csv">baixar dados (CSV)</a></span></div></div>
   </div>
   <div class="card" style="margin-top:16px">
     <h3>O que está em jogo</h3>
@@ -344,7 +345,7 @@
     <div class="tile"><div class="v">10,2</div><div class="l">mortes de bebês por mil nascidos vivos (média 2023–2025), abaixo da meta estadual de 11,1; eram 15,0</div><div class="r">DATASUS, via IBGE Cidades</div></div>
     <div class="tile"><div class="v">5.436</div><div class="l">famílias recebem o Bolsa Família (7 por 100 habitantes), R$ 34,2 milhões em 2025</div><div class="r">MDS, 2025</div></div>
   </div>
-  <div class="card" style="margin-bottom:16px"><h3>Saúde e escola melhoram; a renda do trabalho, não</h3><div id="cvTable" style="overflow-x:auto"></div><p class="sub" style="margin-top:8px">O PIB por habitante saltou de R$ 42 mil (2019) para R$ 127 mil (2021) com o preço do minério e depois recuou: mede a riqueza que passa pelo município, não a renda de quem mora nele. Em termos reais, o PIB caiu 15% entre 2010–12 e 2021–23. O salário médio formal oscila entre 3,0 e 3,7 salários mínimos desde 2006.</p><div class="src"><span>IBGE Cidades@, Censo 2022, Cadastro Central de Empresas; PromoSAT-OP 2026, tabela 3.3</span></div></div>
+  <div class="card" style="margin-bottom:16px"><h3>Saúde e escola melhoram; a renda do trabalho, não</h3><div id="cvTable" style="overflow-x:auto" tabindex="0" role="region" aria-label="Tabela: saúde, escola e renda"></div><p class="sub" style="margin-top:8px">O PIB por habitante saltou de R$ 42 mil (2019) para R$ 127 mil (2021) com o preço do minério e depois recuou: mede a riqueza que passa pelo município, não a renda de quem mora nele. Em termos reais, o PIB caiu 15% entre 2010–12 e 2021–23. O salário médio formal oscila entre 3,0 e 3,7 salários mínimos desde 2006.</p><div class="src"><span>IBGE Cidades@, Censo 2022, Cadastro Central de Empresas; PromoSAT-OP 2026, tabela 3.3</span></div></div>
   <div class="grid g2">
     <div class="card"><h3>Taxa de alfabetização, 15 anos ou mais (%), 2022</h3><div class="chart" id="cCvAlfa"></div><div class="src"><span>IBGE, Censo 2022 (SIDRA, tabela 9543)</span></div></div>
     <div class="card"><h3>Famílias no Bolsa Família por 100 habitantes, 2025</h3><div class="chart" id="cCvBolsa"></div><p class="sub">Pago por habitante: Ouro Preto R$ 439, Mariana R$ 699, Itabirito R$ 299. Em 2020, 22.817 ouro-pretanos, quase um terço da população, receberam o Auxílio Emergencial.</p><div class="src"><span>MDS; PromoSAT-OP 2026</span></div></div>
@@ -491,13 +492,13 @@
         <li><b>Toda segunda-feira, automaticamente:</b> confere se as fontes ao vivo e os links externos respondem, e atualiza barragens e processos minerários no município, gasto ambiental e CFEM por habitante (SICONFI e IBGE), e emprego na indústria extrativa (IBGE). Anos novos entram assim que as fontes os publicam; valores já publicados não são alterados sem revisão.</li>
         <li><b>A cada edição do relatório:</b> CFEM por substância (o servidor da ANM não aceita a consulta automática), uso do solo e fogo (MapBiomas, coleções anuais), saneamento, indicadores sociais do Censo e a avaliação dos 25 indicadores PER, que exige leitura técnica.</li>
       </ul>
-      <div id="atuTab" style="overflow-x:auto"></div>
+      <div id="atuTab" style="overflow-x:auto" tabindex="0" role="region" aria-label="Resultado da última verificação automática"></div>
       <div class="src"><span><a href="dados/atualizacoes.csv">baixar o registro (CSV)</a></span></div>
     </div>
     <div class="card" id="correcoes">
       <h3>Registro de correções</h3>
       <p class="sub">Todo erro encontrado depois da publicação é corrigido e registrado aqui, com o valor anterior e o novo, para que qualquer pessoa possa conferir o que mudou e por quê. Mudanças de redação que não alteram números ou conclusões não são listadas.</p>
-      <div id="corTab" class="tablewrap on" style="display:block"></div>
+      <div id="corTab" class="tablewrap on" style="display:block" tabindex="0" role="region" aria-label="Tabela de correções"></div>
       <p class="sub" style="margin:10px 0 0"><b>Encontrou um erro?</b> Envie pelo <button class="linkbtn lk" data-goto="participe">formulário de relatos</button> (opção "correção de dado") ou escreva para <a href="mailto:alberto.fonseca@ufop.edu.br?subject=Corre%C3%A7%C3%A3o%20no%20painel%20PromoSAT-OP">alberto.fonseca@ufop.edu.br</a>. Toda indicação é analisada, e as procedentes entram neste registro.</p>
       <div class="src"><span><a href="dados/correcoes.csv">baixar o registro (CSV)</a></span></div>
     </div>
@@ -508,15 +509,15 @@
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/painel.js?v=7"></script>
+<script src="js/painel.js?v=8"></script>
 <script src="js/mineracao.js"></script>
 <script src="js/webgis.js?v=13"></script>
 <script src="js/participe.js?v=2"></script>
-<script src="js/sobre.js?v=3"></script>
+<script src="js/sobre.js?v=4"></script>
 <script src="js/contador.js?v=2"></script>
 <script src="js/glossario.js?v=3"></script>
 <script src="js/temas2.js?v=1"></script>
-<script src="js/temas3.js?v=1"></script>
+<script src="js/temas3.js?v=3"></script>
 <script src="js/solucoes.js?v=1"></script>
 </body>
 </html>

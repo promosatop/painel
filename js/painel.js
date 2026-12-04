@@ -12,12 +12,13 @@ function niceTicks(min,max,n=5){const span=max-min||1;const step0=span/n;const m
 
 const REG={};
 // ---- line chart ----
+function chartLabel(h){var c=h&&h.closest&&h.closest('.card'),t=c&&c.querySelector('h3');return 'Gráfico: '+(t?t.textContent.trim():(h.id||''));}
 function lineChart(id,o){REG[id]={type:'line',o};drawLine(id);}
 function drawLine(id){
   const o=REG[id].o, host=document.getElementById(id); host.innerHTML='';
   const W=Math.max(host.clientWidth,260), H=o.h||(W<420?220:260);
   const m={t:12,r:o.directLabels?92:16,b:26,l:o.ylw||54};
-  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':o.aria||''},host);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':o.aria||chartLabel(host)},host);
   const xs=o.x, all=o.series.flatMap(s=>s.values).filter(v=>v!=null).concat(o.ref?[o.ref.v]:[]);
   let ymin=o.zero?0:Math.min(...all), ymax=Math.max(...all);
   if(!o.zero){const pad=(ymax-ymin)*.08;ymin-=pad;ymax+=pad;}
@@ -43,7 +44,7 @@ function drawHbar(id){
   const o=REG[id].o, host=document.getElementById(id); host.innerHTML='';
   const W=Math.max(host.clientWidth,260), bh=22, gap=8, m={t:4,r:70,b:4,l:W<500?150:230};
   const H=m.t+m.b+o.items.length*(bh+gap);
-  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':o.aria||''},host);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':o.aria||chartLabel(host)},host);
   const max=Math.max(...o.items.map(d=>d.v));const X=v=>(v/max)*(W-m.l-m.r);
   o.items.forEach((d,i)=>{const y=m.t+i*(bh+gap);
     const t=el('text',{x:m.l-10,y:y+bh/2+4,'text-anchor':'end','font-size':12.5,fill:css('--text-primary')},svg);t.textContent=d.label;

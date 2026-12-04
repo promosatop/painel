@@ -29,16 +29,20 @@ function idade(T){var host=document.getElementById('cPopIdade');if(!host)return;
  if(window.ResizeObserver)new ResizeObserver(maybe).observe(host);else window.addEventListener('resize',maybe);maybe();
  TABLES['cPopIdade']=function(){return tableHTML(['Faixa de idade','Ouro Preto','Mariana','Itabirito','Minas Gerais'],T.map(function(r){return [r.grupo_idade+' anos',nf(+r['Ouro Preto'],0),nf(+r['Mariana'],0),nf(+r['Itabirito'],0),nf(+r['Minas Gerais'],0)];}));};
 }
+function lum(c){var m=c.match(/\d+(\.\d+)?/g);if(!m)return 1;var v=m.slice(0,3).map(function(x){x=x/255;return x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4);});return 0.2126*v[0]+0.7152*v[1]+0.0722*v[2];}
+function fixInk(box){[].forEach.call(box.querySelectorAll('.cor-bar span'),function(sp){var L=lum(getComputedStyle(sp).backgroundColor);sp.style.color=(1.05/(L+0.05))>=3.2?'#fff':'#1c1b19';});}
+document.addEventListener('click',function(e){if(e.target.closest('#themeBtn,.theme-toggle,[data-theme-toggle],button'))setTimeout(function(){var b=document.getElementById('popCor');if(b)fixInk(b);},60);});
 function cor(T){var box=document.getElementById('popCor');if(!box)return;
- var K=[['branca','Branca','--s3'],['preta','Preta','--s1'],['parda','Parda','--s2'],['outra','Amarela ou indígena','--axis']];
+ var K=[['branca','Branca','--cor-b'],['preta','Preta','--cor-p'],['parda','Parda','--cor-d'],['outra','Amarela ou indígena','--cor-o']];
  var rows=T.filter(function(r){return r.ano==='2022';});
  box.innerHTML='<div class="cor-leg">'+K.map(function(k){return '<span><i style="background:var('+k[2]+')"></i>'+k[1]+'</span>';}).join('')+'</div>'+rows.map(function(r){var t=+r.total,v={branca:+r.branca,preta:+r.preta,parda:+r.parda,outra:+r.amarela+ +r.indigena};
   return '<div class="cor-row"><div class="cor-lab">'+r.local+'</div><div class="cor-bar">'+K.map(function(k){var p=v[k[0]]/t*100;return '<span style="width:'+p.toFixed(2)+'%;background:var('+k[2]+')" title="'+k[1]+': '+nf(p,1)+'%">'+(p>=9?nf(p,0)+'%':'')+'</span>';}).join('')+'</div></div>';}).join('');
+ fixInk(box);
  TABLES['popCor']=function(){return tableHTML(['Local e ano','Branca','Preta','Parda','Amarela','Indígena','Total'],T.map(function(r){return [r.local+', '+r.ano,nf(+r.branca,0),nf(+r.preta,0),nf(+r.parda,0),nf(+r.amarela,0),nf(+r.indigena,0),nf(+r.total,0)];}));};
 }
 function cvTable(T){var t=document.getElementById('cvTable');if(!t)return;
  function f(v){v=+v;return v>=1000?nf(v,0):nf(v,1);}
- var ic={melhora:'<span style="color:var(--good)">↗ melhora</span>',piora:'<span style="color:var(--critical)">↘ piora</span>','ver nota':'<span style="color:var(--text-secondary)">ver nota</span>'};
+ var ic={melhora:'<span style="color:var(--good-ink)">↗ melhora</span>',piora:'<span style="color:var(--critical-ink)">↘ piora</span>','ver nota':'<span style="color:var(--text-secondary)">ver nota</span>'};
  t.innerHTML='<table class="data"><thead><tr><th>Indicador</th><th style="text-align:right">Antes</th><th style="text-align:right">Agora</th><th style="text-align:right">Leitura</th></tr></thead><tbody>'+T.map(function(r){return '<tr><td>'+r.indicador+'</td><td class="n">'+f(r.antes)+' <small style="color:var(--text-secondary)">('+r.ano_antes+')</small></td><td class="n"><b>'+f(r.agora)+'</b> <small style="color:var(--text-secondary)">('+r.ano_agora+')</small></td><td class="n">'+(ic[r.leitura]||r.leitura)+'</td></tr>';}).join('')+'</tbody></table>';}
 function init(){
  function get(u,cb){fetch(u,{cache:'no-cache'}).then(function(r){return r.text();}).then(function(t){cb(parseCSV(t));});}
