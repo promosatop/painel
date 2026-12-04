@@ -11,6 +11,16 @@ date-released: 2026-12-03
 license: CC-BY-NC-SA-4.0
 repository-code: "https://github.com/promosatop/painel"
 url: "https://promosatop.ufop.br/"
+references:
+  - type: report
+    title: "PromoSAT-OP Relatório 2026: O Estado Socioambiental do Território Ouro-pretano"
+    authors:
+      - family-names: Fonseca
+        given-names: Alberto
+    year: 2026
+    publisher:
+      name: Zenodo
+    doi: 10.5281/zenodo.24848451
 keywords:
   - Ouro Preto
   - indicadores socioambientais

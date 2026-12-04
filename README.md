@@ -60,6 +60,7 @@ Métodos e limitações estão nos anexos do relatório.
 - Código: [AGPL-3.0](LICENSE)
 - Marcas PromoSAT-OP e LiGA e logotipos da UFOP: não licenciados
 - Versões até 4/12/2026: CC BY 4.0 (dados e textos) e MIT (código)
+- Relatório 2026 (PDF): DOI [10.5281/zenodo.24848451](https://doi.org/10.5281/zenodo.24848451).
 - Como citar: veja [CITATION.cff](CITATION.cff) ou o botão **Cite this repository** ao lado.
 
 Coordenação: Alberto Fonseca (LiGA/UFOP). O PromoSAT teve apoio financeiro do CNPq (processo 311990/2021-5).
