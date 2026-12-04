@@ -195,3 +195,9 @@ footer .linkbtn.lk{font-size:inherit;color:inherit;text-decoration:underline}
 .skip{position:absolute;left:-9999px;top:8px;z-index:5000;background:#fff;color:#1c1b19;padding:8px 14px;border-radius:6px;font-weight:600}
 .skip:focus{left:8px}
 main:focus{outline:none}
+.so-def{margin:0;display:grid;gap:8px}
+.so-def>div{display:grid;grid-template-columns:minmax(180px,260px) 1fr;gap:12px;align-items:baseline}
+.so-def dt{font-weight:650;font-size:14px;display:flex;align-items:center;gap:8px}
+.so-def dd{margin:0;font-size:14px;line-height:1.5;color:var(--text-secondary)}
+.so-def .sw{width:12px;height:12px;border-radius:3px;flex:0 0 auto}
+@media(max-width:640px){.so-def>div{grid-template-columns:1fr;gap:2px}}

@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://promosatop.github.io/painel/assets/timelapse_poster.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=14">
+<link rel="stylesheet" href="css/painel.css?v=15">
 <link rel="icon" href="assets/logo_promosat_branco.png">
 
 </head>
@@ -99,6 +99,19 @@
     <div style="overflow-x:auto"><table class="data ind-table" id="indTable"></table></div>
   </div>
   <p class="note">Grupos: <b>Pressão</b> (o que altera o território), <b>Estado</b> (como ele está) e <b>Resposta</b> (o que a sociedade e o poder público fazem), no modelo Pressão–Estado–Resposta (PER). Ritmos pela inclinação de Sen desde 2015, salvo indicação em contrário.</p>
+
+  <div class="card" style="margin-top:16px" id="como-ler">
+    <h3>Como ler a avaliação</h3>
+    <dl class="so-def">
+      <div><dt><span class="sw" style="background:var(--critical)"></span>Afastando-se</dt><dd>O indicador piora: o ritmo observado leva o município para longe da referência.</dd></div>
+      <div><dt><span class="sw" style="background:var(--serious)"></span>Distante ou avanço insuficiente</dt><dd>Longe da referência, e o ritmo atual não basta para alcançá-la no prazo.</dd></div>
+      <div><dt><span class="sw" style="background:var(--warning)"></span>Próximo ou estável, sem avanço</dt><dd>Perto da referência, ou parado: sem piora, mas também sem melhora.</dd></div>
+      <div><dt><span class="sw" style="background:var(--good)"></span>Na referência</dt><dd>A meta ou referência foi alcançada; o desafio é mantê-la.</dd></div>
+      <div><dt><span class="sw" style="background:var(--neutral)"></span>Sem dados</dt><dd>Não há dado público suficiente para avaliar; a lacuna também é um resultado.</dd></div>
+    </dl>
+    <p class="sub" style="margin:10px 0 0">Ordem de preferência da referência: meta legal ou de política pública; referência técnica; linha de base histórica do próprio município; municípios vizinhos (Mariana e Itabirito). Tendências pelo teste de Mann-Kendall modificado (p &lt; 0,05) e taxas pela inclinação de Sen.</p>
+    <div class="src"><span>PromoSAT-OP 2026, Anexo A. A fonte de cada indicador está na tabela acima · <a href="dados/indicadores.csv">baixar dados (CSV)</a></span></div>
+  </div>
 </section>
 
 <!-- PARTICIPE -->
@@ -470,6 +483,16 @@
     </div>
   </div>
   <div class="grid g2" style="margin-top:16px">
+    <div class="card" id="limitacoes">
+      <h3>Limitações conhecidas</h3>
+      <ul class="pt-list" style="margin-bottom:0">
+        <li><b>Mapas de satélite:</b> o MapBiomas revisa toda a série a cada coleção; números deste painel (Coleção 11) não devem ser comparados diretamente com os da edição de 2022.</li>
+        <li><b>Áreas do licenciamento (ADAs):</b> são polígonos declarados no SLA, ainda sem validação pública; sobreposições foram contadas uma vez.</li>
+        <li><b>Indicadores sociais:</b> o IDHM, a renda e o Gini municipais disponíveis são de 2010; o Cadastro Único estava fora do ar nesta edição.</li>
+        <li><b>Saneamento:</b> os dados do SINISA são declarados pelo prestador e cobrem um único ano de referência (2024).</li>
+        <li><b>Relatos da população:</b> só aparecem depois da triagem mensal e indicam um problema relatado, não uma infração comprovada.</li>
+      </ul>
+    </div>
     <div class="card" id="glossario" style="grid-column:1/-1">
       <h3>Glossário</h3>
       <p class="sub">Siglas e termos técnicos usados no painel. Nas outras abas, os termos sublinhados com pontos mostram esta explicação ao passar o mouse ou tocar.</p>
