@@ -201,3 +201,11 @@ main:focus{outline:none}
 .so-def dd{margin:0;font-size:14px;line-height:1.5;color:var(--text-secondary)}
 .so-def .sw{width:12px;height:12px;border-radius:3px;flex:0 0 auto}
 @media(max-width:640px){.so-def>div{grid-template-columns:1fr;gap:2px}}
+.so-fig{margin:4px auto 14px;max-width:560px}
+.so-fig svg{width:100%;height:auto;display:block}
+.so-road{fill:#d9d4cc}.so-lane{stroke:#ffffff}
+.so-t1{font-size:16px;font-weight:650;fill:var(--text-primary)}.so-t2{font-size:13px;fill:var(--text-secondary)}
+:root[data-theme="dark"] .so-road{fill:#4a4743}:root[data-theme="dark"] .so-lane{stroke:#8f8a82}
+.so-k{stroke:#2f2c29}.so-kf{fill:#2f2c29}.so-g{stroke:#8f8a82}
+:root[data-theme="dark"] .so-k{stroke:#e6e1d9}:root[data-theme="dark"] .so-kf{fill:#e6e1d9}
+@media(max-width:640px){.so-t1{font-size:20px}.so-t2{font-size:15px}}
