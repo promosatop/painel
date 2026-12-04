@@ -17,6 +17,12 @@ var GRUPOS=[
   {id:'bai',n:'Bairros oficiais (PMOP 2021)',k:'pmop',src:'Prefeitura de Ouro Preto, SMDUH (2021), ao vivo do webGIS municipal'},
   {id:'set',n:'Setores censitários (Censo 2022)',k:'gj',url:'dados/mapa_setores_censitarios.json',src:'IBGE, Censo 2022, via IDE-Sisema'},
   {id:'mask',n:'Esmaecer fora do município',k:'geo',on:true}]},
+ {t:'Patrimônio cultural',c:[
+  {id:'tfe',n:'Perímetro tombado pelo Iphan (federal)',k:'pmop',pl:'pmop:ide_rvpd_lim_tombamento_fed_iphan_2026_pol',cor:'#9a2f8a',src:'Iphan, via IDE Ouro Preto (2026), ao vivo'},
+  {id:'tes',n:'Perímetro tombado pelo Iepha (estadual)',k:'pmop',pl:'pmop:ide_rvpd_lim_tombamento_est_iepha_2026_pol',cor:'#1f6fb2',dash:true,src:'Iepha-MG, via IDE Ouro Preto (2026), ao vivo'},
+  {id:'tmu',n:'Perímetros tombados pelo município',k:'pmop',pl:'pmop:ide_rvpd_lim_tombamento_mun_pmop_2026_pol',cor:'#c2531b',dash:true,src:'Prefeitura de Ouro Preto (2026), ao vivo'},
+  {id:'btr',n:'Bens tombados e registrados',k:'pmop',pl:'pmop:ide_pclt_op_reg_tomb_fg_2023_pto',src:'Fundação Gorceix para a Prefeitura (2023), via IDE Ouro Preto, ao vivo'},
+  {id:'bin',n:'Bens inventariados',k:'pmop',pl:'pmop:ide_pclt_op_bens_inventariados_fg_2024_pto',src:'Fundação Gorceix para a Prefeitura (2024), via IDE Ouro Preto, ao vivo'}]},
  {t:'Mineração e licenças',c:[
   {id:'ada',n:'ADAs do licenciamento, por tipologia',k:'geo',src:'SLA/Semad; PromoSAT'},
   {id:'bar',n:'Barragens (cadastro 2024)',k:'geo',src:'Feam, via IDE-Sisema'},
@@ -145,12 +151,14 @@ function gjLayer(L){var g=window.L.featureGroup();
 /* Bairros oficiais: imagem única do GeoServer da Prefeitura (sem CORS para dados vetoriais), com estilo e rótulos via SLD. */
 var PMOP='https://webgis.ouropreto.mg.gov.br/geoserver/wms';
 var BAI_SLD='<StyledLayerDescriptor version="1.0.0" xmlns="http://www.opengis.net/sld" xmlns:ogc="http://www.opengis.net/ogc"><NamedLayer><Name>pmop:ide_limt_op_limite_bairros_smduh_2021_pol</Name><UserStyle><FeatureTypeStyle><Rule><PolygonSymbolizer><Stroke><CssParameter name="stroke">#a03bb8</CssParameter><CssParameter name="stroke-width">1.8</CssParameter></Stroke></PolygonSymbolizer><TextSymbolizer><Label><ogc:PropertyName>NOME_BAIRR</ogc:PropertyName></Label><Font><CssParameter name="font-family">SansSerif</CssParameter><CssParameter name="font-size">11</CssParameter><CssParameter name="font-weight">bold</CssParameter></Font><Halo><Radius>2</Radius><Fill><CssParameter name="fill">#ffffff</CssParameter></Fill></Halo><Fill><CssParameter name="fill">#4a1657</CssParameter></Fill><VendorOption name="autoWrap">80</VendorOption><VendorOption name="maxDisplacement">20</VendorOption><VendorOption name="goodnessOfFit">0.3</VendorOption></TextSymbolizer></Rule></FeatureTypeStyle></UserStyle></NamedLayer></StyledLayerDescriptor>';
+function polySld(n,c,dash){return '<StyledLayerDescriptor version="1.0.0" xmlns="http://www.opengis.net/sld" xmlns:ogc="http://www.opengis.net/ogc"><NamedLayer><Name>'+n+'</Name><UserStyle><FeatureTypeStyle><Rule><PolygonSymbolizer><Fill><CssParameter name="fill">'+c+'</CssParameter><CssParameter name="fill-opacity">0.10</CssParameter></Fill><Stroke><CssParameter name="stroke">'+c+'</CssParameter><CssParameter name="stroke-width">2.4</CssParameter>'+(dash?'<CssParameter name="stroke-dasharray">8 5</CssParameter>':'')+'</Stroke></PolygonSymbolizer></Rule></FeatureTypeStyle></UserStyle></NamedLayer></StyledLayerDescriptor>';}
 function pmopLayer(L){var g=window.L.layerGroup(),ov=null,op=L.op||1;
  function upd(){if(!g._map)return;var m=g._map,b=m.getBounds(),sz=m.getSize(),r=Math.min(window.devicePixelRatio||1,2);
-  var u=PMOP+'?service=WMS&version=1.1.1&request=GetMap&layers=pmop:ide_limt_op_limite_bairros_smduh_2021_pol&srs=EPSG:4326&format=image/png&transparent=true'
-   +'&bbox='+[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].join(',')+'&width='+Math.round(sz.x*r)+'&height='+Math.round(sz.y*r)+'&SLD_BODY='+encodeURIComponent(BAI_SLD);
-  var nv=window.L.imageOverlay(u,b,{opacity:op,interactive:false,attribution:'Bairros: Prefeitura de Ouro Preto'});
-  nv.once('load',function(){if(ov)g.removeLayer(ov);ov=nv;});nv.once('error',function(){g.removeLayer(nv);LIVE.bai='O webGIS da Prefeitura não respondeu agora.';legend();});g.addLayer(nv);}
+  var lyr=L.pl||'pmop:ide_limt_op_limite_bairros_smduh_2021_pol',sld=L.id==='bai'?BAI_SLD:(L.cor?polySld(lyr,L.cor,L.dash):null);
+  var u=PMOP+'?service=WMS&version=1.1.1&request=GetMap&layers='+lyr+'&srs=EPSG:4326&format=image/png&transparent=true'
+   +'&bbox='+[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].join(',')+'&width='+Math.round(sz.x*r)+'&height='+Math.round(sz.y*r)+(sld?'&SLD_BODY='+encodeURIComponent(sld):'');
+  var nv=window.L.imageOverlay(u,b,{opacity:op,interactive:false,attribution:'Prefeitura de Ouro Preto (IDE-OP)'});
+  nv.once('load',function(){if(ov)g.removeLayer(ov);ov=nv;});nv.once('error',function(){g.removeLayer(nv);LIVE[L.id]='O webGIS da Prefeitura não respondeu agora.';legend();});g.addLayer(nv);}
  g.on('add',function(){g._map.on('moveend',upd);upd();});
  g.on('remove',function(e){e.target._map&&e.target._map.off('moveend',upd);(MAP).off('moveend',upd);});
  g.setOpacity=function(v){op=v;g.eachLayer(function(l){l.setOpacity(v);});};
@@ -186,6 +194,7 @@ function legend(){
  if(ACTIVE.ucm)h+='<b>UCs municipais</b><div><span class="wg-sw" style="background:#43a047;border:1px solid #1b5e20"></span>Proteção integral (6 UCs; 4 não constam do IDE-Sisema)</div>';
  if(ACTIVE.zon){h+='<b>Zoneamento de 2011</b>';ZON.forEach(function(z){h+='<div><span class="wg-sw" style="background:'+(ZCOR[z.zona]||'#999')+'"></span>'+esc(z.zona)+(ZNOME[z.zona]?' – '+ZNOME[z.zona]:'')+'</div>';});}
  GRUPOS.forEach(function(g){g.c.forEach(function(L){if(L.w&&ACTIVE[L.id])h+='<b>'+esc(L.n)+(L.ano?' ('+L.ano+')':'')+'</b><img alt="" loading="lazy" src="'+IDE+'?service=WMS&request=GetLegendGraphic&format=image/png&version=1.1.1&layer='+encodeURIComponent(wmsName(L))+'&legend_options=fontAntiAliasing:true;fontSize:10">'+'<div class="sub" style="font-size:11px">Fonte: '+esc(L.src)+'</div>';});});
+ GRUPOS.forEach(function(g){g.c.forEach(function(Lx){if(Lx.k==='pmop'&&Lx.id!=='bai'&&ACTIVE[Lx.id]){h+='<b>'+esc(Lx.n)+'</b>'+(Lx.cor?'<div><span class="wg-sw" style="background:transparent;border:2px '+(Lx.dash?'dashed ':'solid ')+Lx.cor+'"></span>limite do perímetro</div>':'<img alt="" loading="lazy" src="'+PMOP+'?service=WMS&request=GetLegendGraphic&format=image/png&version=1.1.1&layer='+encodeURIComponent(Lx.pl)+'">')+(LIVE[Lx.id]?'<div class="sub">'+esc(LIVE[Lx.id])+'</div>':'');}});});
  if(ACTIVE.bai)h+='<b>Bairros oficiais (PMOP 2021)</b><div><span class="wg-sw" style="background:transparent;border:2px solid #a03bb8"></span>Limites dos bairros da sede'+(LIVE.bai?' · '+esc(LIVE.bai):'')+'</div>';
  LEG.innerHTML=h||'<span class="sub">Ligue uma camada para ver a legenda.</span>';
 }
