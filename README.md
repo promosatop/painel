@@ -4,7 +4,7 @@ Painel de indicadores do relatório **O Estado Socioambiental do Território Our
 Programa de Monitoramento Socioambiental do Território Ouro-pretano (PromoSAT-OP), do
 Laboratório Interdisciplinar de Gestão Ambiental (LiGA) da Universidade Federal de Ouro Preto.
 
-**Painel:** https://promosatop.github.io/painel/
+**Painel:** https://promosatop.ufop.br/
 **Relatório completo:** https://liga.ufop.br/promosat
 
 O painel acompanha 38 indicadores de pressão, estado e resposta do município de Ouro Preto (MG), 15 deles no núcleo, escolhidos e avaliados pelo [protocolo de indicadores](METODOLOGIA_INDICADORES.md), com
@@ -41,7 +41,7 @@ Os dados e análises podem conter equívocos e pequenas divergências em relaç�
 ## Embutir em outro site
 
 ```html
-<iframe src="https://promosatop.github.io/painel/" title="Painel de dados PromoSAT-OP"
+<iframe src="https://promosatop.ufop.br/" title="Painel de dados PromoSAT-OP"
         width="100%" height="950" style="border:0" loading="lazy"></iframe>
 ```
 

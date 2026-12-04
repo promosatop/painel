@@ -2,7 +2,7 @@
 
 Versão 2.0, dezembro de 2026. Laboratório Interdisciplinar de Gestão Ambiental (LiGA), Universidade Federal de Ouro Preto.
 
-Como citar: Fonseca, A. (coord.). *Protocolo de seleção e avaliação dos indicadores do PromoSAT-OP*, versão 2.0. Ouro Preto: LiGA/UFOP, 2026. Disponível em https://promosatop.github.io/painel.
+Como citar: Fonseca, A. (coord.). *Protocolo de seleção e avaliação dos indicadores do PromoSAT-OP*, versão 2.0. Ouro Preto: LiGA/UFOP, 2026. Disponível em https://promosatop.ufop.br.
 
 Este protocolo diz como os indicadores do painel são escolhidos, classificados e avaliados. Ele é provisório: as notas foram atribuídas pela equipe do PromoSAT-OP e ainda serão submetidas a validação externa (especialistas e atores locais) depois do lançamento.
 

@@ -40,6 +40,6 @@ e não podem ser usados para identificar outros produtos ou serviços.
 
 > FONSECA, Alberto. *Painel Socioambiental do Território Ouro-pretano*: indicadores, mapa interativo e
 > monitoramento participativo. Ouro Preto: Laboratório Interdisciplinar de Gestão Ambiental (LiGA), Universidade Federal de Ouro Preto, 2026.
-> Disponível em: https://promosatop.github.io/painel/.
+> Disponível em: https://promosatop.ufop.br/.
 
 Veja também a seção "Como citar" na aba Sobre do painel e o registro de correções (`dados/correcoes.csv`).
