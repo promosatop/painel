@@ -11,7 +11,7 @@ substituídos automaticamente; se a fonte revisar um ano antigo, isso fica regis
 O resultado de cada fonte vai para dados/atualizacoes.csv, que a aba Sobre mostra.
 Dependências: shapely e pyproj (pip install shapely pyproj).
 """
-import csv, io, json, os, sys, time, unicodedata, urllib.parse, urllib.request, zipfile
+import csv, io, json, os, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request, zipfile
 from collections import Counter, defaultdict
 from datetime import datetime, timezone, timedelta
 
@@ -342,12 +342,56 @@ def cfem():
     return True, f"acrescentado(s) {sorted({r['ano'] for r in novos})}; " + det[0]
 
 
+# ------------------------------------- 6. links externos e fontes ao vivo do mapa
+def status_url(url, timeout=40):
+    try:
+        req = urllib.request.Request(url, headers={**UA, "User-Agent": "Mozilla/5.0 (PromoSAT-OP link check)"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            r.read(2048)
+            return r.status
+    except urllib.error.HTTPError as e:
+        return e.code
+    except Exception as e:
+        return type(e).__name__
+
+
+def links():
+    import re
+    html = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read()
+    urls = sorted(set(re.findall(r'href="(https?://[^"]+)"', html)))
+    quebrados = []
+    for u in urls:
+        st = status_url(u)
+        # 401, 403 e 429: o site existe mas recusa robôs; não é link quebrado
+        if not (isinstance(st, int) and (st < 400 or st in (401, 403, 405, 429))):
+            quebrados.append(f"{u} ({st})")
+    if len(quebrados) > 0:
+        raise ValueError(f"{len(quebrados)} de {len(urls)} links sem resposta: " + "; ".join(quebrados))
+    return False, f"{len(urls)} links externos respondendo"
+
+
+def fontes_ao_vivo():
+    hoje = HOJE.year
+    testes = {
+        "INPE, focos de calor": "https://terrabrasilis.dpi.inpe.br/queimadas/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dados_abertos:focos_mesatual_br_satref&outputFormat=application/json&count=1",
+        "MapBiomas Alerta": "https://geoserver.alerta.mapbiomas.org/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=mapbiomas-alertas:dashboard-alert-shapefile&maxFeatures=1&outputFormat=application/json",
+        "IDE-Sisema (camadas do mapa)": WFS.replace("/wfs", "/wms") + "?service=WMS&request=GetCapabilities&version=1.1.1",
+        "Prefeitura, bairros oficiais": "https://webgis.ouropreto.mg.gov.br/geoserver/wms?service=WMS&version=1.1.1&request=GetMap&layers=pmop:ide_limt_op_limite_bairros_smduh_2021_pol&srs=EPSG:4326&bbox=-43.53,-20.41,-43.47,-20.36&width=64&height=64&format=image/png",
+    }
+    fora = [f"{n} ({st})" for n, u in testes.items() if not (isinstance(st := status_url(u, 90), int) and st < 400)]
+    if fora:
+        raise ValueError("fora do ar agora: " + "; ".join(fora))
+    return False, "todas respondendo: " + ", ".join(testes)
+
+
 # ------------------------------------------------------------------- execução
 FONTES = [
     ("Cadastro estadual de barragens (IDE-Sisema)", "mineracao_barragens.csv", barragens),
     ("Processos minerários da ANM (IDE-Sisema)", "mineracao_processos_anm_fase.csv", processos_anm),
     ("SICONFI/DCA (Tesouro) e estimativas de população (IBGE)", "financas_municipais.csv", financas),
     ("IBGE, Cadastro Central de Empresas", "emprego_industria_extrativa.csv", emprego),
+    ("Fontes consultadas ao vivo pelo mapa", "(sem arquivo)", fontes_ao_vivo),
+    ("Links externos do painel", "(sem arquivo)", links),
 ]
 # CFEM por substância: o servidor da ANM derruba o download a partir do GitHub Actions
 # (conexão reiniciada). A função cfem() fica disponível para rodar à mão:
@@ -362,7 +406,7 @@ def main():
             continue
         try:
             mudou, det = fn()
-            registra(fonte, arq, "atualizado" if mudou else "sem novidade", det)
+            registra(fonte, arq, "atualizado" if mudou else ("ok" if arq.startswith("(") else "sem novidade"), det)
         except Exception as e:
             registra(fonte, arq, "falhou", f"{type(e).__name__}: {e}"[:400])
     if not so:
