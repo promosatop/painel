@@ -45,7 +45,7 @@ Os dados e análises podem conter equívocos e pequenas divergências em relaç�
         width="100%" height="950" style="border:0" loading="lazy"></iframe>
 ```
 
-Para abrir direto numa aba, acrescente ao endereço `#indicadores`, `#vegetacao`, `#urbanizacao`, `#mineracao`, `#saneamento`, `#riscos`, `#populacao`, `#condicoes` (renda, educação e saúde), `#mapa` (mapa interativo), `#participe` (relatos da população), `#vizinhos`, `#financas`, `#relatorios` ou `#sobre`.
+Para abrir direto numa aba, acrescente ao endereço `#indicadores`, `#vegetacao`, `#urbanizacao`, `#mineracao`, `#saneamento`, `#riscos`, `#populacao`, `#condicoes` (renda, educação e saúde), `#economia` (diversificação econômica), `#solucoes`, `#mapa` (mapa interativo), `#participe` (relatos da população), `#vizinhos`, `#financas`, `#relatorios` ou `#sobre`.
 
 ## Fontes
 
@@ -68,5 +68,6 @@ Toda segunda-feira, às 6h17 (Brasília), o workflow **Atualizar dados** (`.gith
 - IDE-Sisema: barragens e processos minerários dentro do polígono oficial do município;
 - SICONFI/DCA (Tesouro Nacional) e estimativas de população do IBGE: gasto em gestão ambiental e CFEM por habitante;
 - IBGE, Cadastro Central de Empresas: emprego na indústria extrativa;
+- SICONFI/DCA: receitas por fonte e despesas por natureza dos três municípios (tema Diversificação econômica), com IPCA e PIB por setor do IBGE;
 
 Séries históricas só recebem anos novos; revisões de anos antigos nas fontes ficam registradas em `dados/atualizacoes.csv`, mas não são aplicadas sem conferência. Cada arquivo só é reescrito se a consulta funcionou e passou nas conferências; em seguida roda `scripts/validar_dados.py`. Se alguma fonte falhar, o workflow abre (ou comenta) uma issue "Atualização automática: fonte com falha". A CFEM por substância (ANM) fica de fora porque o servidor da ANM derruba o download feito pelo GitHub; rode à mão com `python scripts/atualizar_dados.py cfem`. Para rodar na hora: Actions > Atualizar dados > Run workflow. Localmente: `pip install shapely pyproj && python scripts/atualizar_dados.py`.

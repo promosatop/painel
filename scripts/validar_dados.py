@@ -28,6 +28,9 @@ ESPERADO = {
     "mineracao_processos_anm_fase.csv": (["processos", "area_ha", "pct_municipio"], "todas"),
     "mineracao_processos_anm_substancia.csv": (["processos"], "todas"),
     "mineracao_barragens.csv": (["estrutura", "classe", "dano_potencial"], []),
+    "financas_publicas.csv": (["municipio", "ano", "receita_corrente"], ["receita_corrente", "populacao"]),
+    "vab_setores.csv": (["municipio", "ano", "industria"], ["industria", "servicos"]),
+    "recomendacoes.csv": (["ator", "recomendacao"], []),
     "atualizacoes.csv": (["fonte", "arquivo", "status", "detalhe", "verificado_em"], []),
 }
 
@@ -49,7 +52,8 @@ for arq, (cols, nao_neg) in ESPERADO.items():
         erro(arq, f"faltam as colunas {faltam}"); continue
     numericas = [c for c in cols if c not in ("municipio", "zona", "indicador", "grupo", "referencia", "situacao_atual",
                                                "avaliacao", "avaliacao_texto", "fonte", "Ouro Preto", "Mariana", "Itabirito",
-                                               "estrutura", "classe", "dano_potencial", "arquivo", "status", "detalhe", "verificado_em")]
+                                               "estrutura", "classe", "dano_potencial", "arquivo", "status", "detalhe", "verificado_em",
+                                               "ator", "recomendacao", "capitulos", "aba", "aba_nome")]
     checar = numericas if nao_neg == "todas" else nao_neg
     for i, l in enumerate(linhas, start=2):
         for c in numericas:
