@@ -386,13 +386,13 @@ def fontes_ao_vivo():
 
 # ------------------------------------- 7. finanças públicas detalhadas (SICONFI/DCA)
 RECEITAS = [  # (campo, padrão no nome da conta, normalizado)
-    ("impostos_taxas", r"^impostos, taxas e contribuicoes de melhoria$"),
+    ("impostos_taxas", r"^impostos, taxas e contribuicoes de melhoria$|^receita tributaria$"),
     ("iss", r"servicos de qualquer natureza|issqn"),
     ("iptu", r"propriedade predial"),
     ("itbi", r"inter vivos"),
     ("irrf", r"renda.*retido na fonte"),
     ("transf_correntes", r"^transferencias correntes$"),
-    ("fpm", r"fundo de participacao dos municipios"),
+    ("fpm", r"fundo de participacao dos? municipios"),
     ("icms", r"cota-parte do icms|cota-parte do imposto sobre operacoes relativas a circulacao"),
     ("ipva", r"cota-parte do ipva|cota-parte do imposto sobre a propriedade de veiculos"),
     ("cfem", r"recursos minerais"),
@@ -412,11 +412,12 @@ def _conta(x):
     """('1.7.1.1.51', 'cota-parte do fundo ...') a partir do texto da conta."""
     import re
     t = str(x.get("conta") or "")
-    m = re.match(r"\s*([\d.]+)\s*-\s*(.*)$", t)
-    if not m:
-        return "", norm(t)
-    cod = re.sub(r"(\.0+)+$", "", m.group(1).strip("."))
-    return cod, norm(m.group(2))
+    m = re.match(r"\s*([\d.]+)\s*-?\s*(.*)$", t)
+    nome = norm(m.group(2) if m else t)
+    cc = re.match(r"[A-Z]{2}([\d.]+)$", str(x.get("cod_conta") or ""))
+    bruto = cc.group(1) if cc else (m.group(1) if m else "")
+    cod = re.sub(r"(\.0+)+$", "", bruto.strip("."))
+    return cod, nome
 
 
 def _soma(itens, coluna, padrao):
