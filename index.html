@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://promosatop.github.io/painel/assets/timelapse_poster.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=11">
+<link rel="stylesheet" href="css/painel.css?v=12">
 <link rel="icon" href="assets/logo_promosat_branco.png">
 
 </head>
@@ -46,6 +46,7 @@
       </div>
     </div>
     <button role="tab" data-v="indicadores" aria-selected="false">25 Indicadores PER</button>
+    <button role="tab" data-v="solucoes" aria-selected="false">Soluções</button>
     <button role="tab" data-v="relatorios" aria-selected="false">Relatórios Oficiais</button>
     <button role="tab" data-v="participe" aria-selected="false">Participe!</button>
     <button role="tab" data-v="sobre" aria-selected="false">Sobre</button>
@@ -397,6 +398,28 @@
 </section>
 
 <!-- RELATORIOS -->
+<section class="view" id="v-solucoes">
+  <h2>Soluções: o que fazer, e quem pode fazer</h2>
+  <p class="lead">O desenvolvimento de Ouro Preto não depende de frear a economia, mas de orientar a ocupação do território pela capacidade de suporte do ambiente e pelo bem-estar da população. As recomendações abaixo saem dos indicadores do relatório e estão organizadas por quem pode agir.</p>
+  <div class="card so-principio">
+    <h3>Para todos: fazer a lei valer e tornar a legalidade vantajosa</h3>
+    <p>Os indicadores repetem um padrão: os instrumentos existem no papel, mas raramente mudam o comportamento de quem transforma o território. A área embargada equivale a 0,3% da vegetação nativa convertida em agropecuária, a cidade cresce fora das zonas previstas para o adensamento e a fiscalização costuma chegar depois do dano.</p>
+    <div class="so-duo">
+      <div><b>Sanção</b><span>Fiscalização preventiva e contínua, embargos e multas efetivamente cobrados, obrigação de recuperar áreas degradadas e transparência sobre as autuações.</span></div>
+      <div><b>Incentivo</b><span>Benefícios fiscais condicionados ao cumprimento das normas, crédito e pagamento por serviços ambientais, prioridade em compras públicas, assistência técnica, regularização fundiária e acesso a mercados para quem produz dentro da lei.</span></div>
+    </div>
+    <p class="sub" style="margin-bottom:0">Sanção sem incentivo empurra atividades para a informalidade; incentivo sem sanção premia quem descumpre as regras. As recomendações por ator aplicam esse princípio.</p>
+  </div>
+  <div class="so-filtro" id="soFiltro" role="group" aria-label="Filtrar recomendações por ator"></div>
+  <div id="soLista" class="so-lista"></div>
+  <div class="card" style="margin-top:16px">
+    <h3>E você?</h3>
+    <p style="margin:0 0 10px">Viu um problema ambiental no território, ou tem uma sugestão? Seu relato entra no monitoramento do PromoSAT-OP.</p>
+    <button class="pt-cta" style="border:0;cursor:pointer" data-goto="participe">Participe! →</button>
+  </div>
+  <div class="src" style="margin-top:10px"><span>Fonte: PromoSAT-OP, <i>O Estado Socioambiental do Território Ouro-pretano</i> (2026), capítulo 7. Cada cartão indica a seção do relatório que sustenta a recomendação.</span></div>
+</section>
+
 <section class="view" id="v-relatorios">
   <h2>Relatórios Oficiais</h2>
   <p class="lead">Os relatórios do PromoSAT-OP trazem as análises completas, os métodos e as referências por trás dos números deste painel.</p>
@@ -494,5 +517,6 @@
 <script src="js/glossario.js?v=3"></script>
 <script src="js/temas2.js?v=1"></script>
 <script src="js/temas3.js?v=1"></script>
+<script src="js/solucoes.js?v=1"></script>
 </body>
 </html>
