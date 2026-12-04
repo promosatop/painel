@@ -22,6 +22,7 @@ var GRUPOS=[
   {id:'tes',n:'Perímetro tombado pelo Iepha (estadual)',k:'pmop',pl:'pmop:ide_rvpd_lim_tombamento_est_iepha_2026_pol',cor:'#1f6fb2',dash:true,src:'Iepha-MG, via IDE Ouro Preto (2026), ao vivo'},
   {id:'tmu',n:'Perímetros tombados pelo município',k:'pmop',pl:'pmop:ide_rvpd_lim_tombamento_mun_pmop_2026_pol',cor:'#c2531b',dash:true,src:'Prefeitura de Ouro Preto (2026), ao vivo'},
   {id:'btr',n:'Bens tombados e registrados',k:'pmop',pl:'pmop:ide_pclt_op_reg_tomb_fg_2023_pto',src:'Fundação Gorceix para a Prefeitura (2023), via IDE Ouro Preto, ao vivo'},
+  {id:'min',n:'Minas e estruturas históricas da mineração',k:'gj',url:'dados/mapa_minas_historicas.json',src:'Mapa colaborativo no Google My Maps (minas de ouro abandonadas e infraestrutura associada); atualizado toda semana'},
   {id:'bin',n:'Bens inventariados',k:'pmop',pl:'pmop:ide_pclt_op_bens_inventariados_fg_2024_pto',src:'Fundação Gorceix para a Prefeitura (2024), via IDE Ouro Preto, ao vivo'}]},
  {t:'Mineração e licenças',c:[
   {id:'ada',n:'ADAs do licenciamento, por tipologia',k:'geo',src:'SLA/Semad; PromoSAT'},
@@ -34,6 +35,7 @@ var GRUPOS=[
  {t:'Conservação e vegetação',c:[
   {id:'uce',n:'Unidades de conservação estaduais',w:'ide_2010_mg_unidades_conservacao_estaduais_pol',o:.6,src:'IEF, via IDE-Sisema'},
   {id:'ucf',n:'Unidades de conservação federais',w:'ide_2010_mg_unidades_conservacao_federais_pol',o:.6,src:'ICMBio, via IDE-Sisema'},
+  {id:'cav',n:'Cavidades naturais (CECAV)',k:'gj',url:'dados/mapa_cavidades.json',src:'CECAV/ICMBio, Cadastro Nacional de Informações Espeleológicas (CANIE), via IDE-Sisema; atualizado toda semana'},
   {id:'ucm',n:'Unidades de conservação municipais',k:'ucm',src:'Prefeitura de Ouro Preto (IDE-OP, 2026)'},
   {id:'rppn',n:'RPPNs',w:'ide_2010_mg_reservas_particulares_patrimonio_natural_pol',src:'IDE-Sisema'},
   {id:'mb',n:'Uso e cobertura da terra (MapBiomas)',w:'ide_1402_mg_uso_terra_mapbiomas_',ano:2025,o:.7,src:'MapBiomas, via IDE-Sisema'},
@@ -143,10 +145,14 @@ function gjLayer(L){var g=window.L.featureGroup();
  function draw(d){
   if(L.id==='bac'){var i=0;window.L.geoJSON(d,{style:function(){var c=BCOR[(i++)%BCOR.length];return {color:'#0b3c5d',weight:1.6,fillColor:c,fillOpacity:.18};},
     onEachFeature:function(f,l){var p=f.properties;l.bindPopup('<div class="wg-pop"><h5>'+esc(p.nome)+'</h5><table><tr><td>Área no município</td><td>'+nfd(p.km2_no_municipio,1)+' km²</td></tr><tr><td>Área total</td><td>'+nfd(p.km2_total,1)+' km²</td></tr><tr><td>Circunscrição hidrográfica</td><td>'+esc(p.ch)+'</td></tr><tr><td>Código otto</td><td>'+esc(p.otto)+'</td></tr></table><div class="sub" style="font-size:11px;margin-top:4px">"Interbacia" é a área que drena diretamente para o rio principal entre dois afluentes.</div></div>');l.options.bubblingMouseEvents=false;}}).addTo(g);}
+  else if(L.id==='cav'){window.L.geoJSON(d,{pointToLayer:function(f,ll){return window.L.circleMarker(ll,{radius:4.5,color:'#ffffff',weight:1.2,fillColor:'#5b3a8c',fillOpacity:.95,bubblingMouseEvents:false});},
+    onEachFeature:function(f,l){var p=f.properties;l.bindPopup('<div class="wg-pop"><h5>'+esc(p.nome||'Cavidade')+'</h5><table><tr><td>Registro no CANIE</td><td>'+esc(p.canie)+'</td></tr><tr><td>Validação da posição</td><td>'+esc(p.validacao)+'</td></tr></table><div class="sub">Fonte: CECAV/ICMBio, via IDE-Sisema</div></div>');}}).addTo(g);}
+  else if(L.id==='min'){window.L.geoJSON(d,{style:{color:'#7a4e1d',weight:2.5,fillColor:'#c08a4a',fillOpacity:.25},pointToLayer:function(f,ll){return window.L.circleMarker(ll,{radius:5,color:'#ffffff',weight:1.2,fillColor:'#7a4e1d',fillOpacity:.95,bubblingMouseEvents:false});},
+    onEachFeature:function(f,l){var p=f.properties;l.bindPopup('<div class="wg-pop"><h5>'+esc(p.nome||'Sem nome')+'</h5>'+(p.camada?'<div class="sub">'+esc(p.camada)+'</div>':'')+(p.descricao?'<p style="margin:6px 0 0;white-space:pre-line">'+esc(p.descricao)+'</p>':'')+'</div>');}}).addTo(g);}
   else{window.L.geoJSON(d,{style:{color:'#6d597a',weight:.8,fillColor:'#b5838d',fillOpacity:.06},
     onEachFeature:function(f,l){var p=f.properties;l.bindPopup('<div class="wg-pop"><h5>Setor censitário '+esc(p.setor)+'</h5><table><tr><td>Distrito</td><td>'+esc(p.distrito)+'</td></tr><tr><td>Pessoas (2022)</td><td>'+nfd(p.pessoas)+'</td></tr><tr><td>Domicílios</td><td>'+nfd(p.domicilios)+'</td></tr><tr><td>Moradores por domicílio</td><td>'+nfd(p.moradores_por_domicilio,1)+'</td></tr><tr><td>Área</td><td>'+nfd(p.area_km2,2)+' km²</td></tr></table></div>');l.options.bubblingMouseEvents=false;}}).addTo(g);}
   LIVE[L.id]=(d.features||[]).length;legend();}
- if(GJ[L.id])draw(GJ[L.id]);else fetch(L.url).then(function(r){return r.json();}).then(function(d){GJ[L.id]=d;draw(d);});
+ if(GJ[L.id])draw(GJ[L.id]);else fetch(L.url,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){GJ[L.id]=d;draw(d);}).catch(function(){LIVE[L.id]='Dados ainda não disponíveis.';legend();});
  return g;}
 /* Bairros oficiais: imagem única do GeoServer da Prefeitura (sem CORS para dados vetoriais), com estilo e rótulos via SLD. */
 var PMOP='https://webgis.ouropreto.mg.gov.br/geoserver/wms';
@@ -187,6 +193,8 @@ function legend(){
  if(ACTIVE.ada){h+='<b>ADAs por tipologia</b>';GEO.grupos.forEach(function(g,i){h+='<div><span class="wg-sw" style="background:'+GCOR[i]+'"></span>'+esc(g)+'</div>';});}
  if(ACTIVE.bar)h+='<b>Barragens</b><div><span class="wg-sw" style="background:#1c1b19;border-radius:50%"></span>Dano potencial alto</div><div><span class="wg-sw" style="background:#fff;border:2px solid #1c1b19;border-radius:50%"></span>Outras</div>';
  if(ACTIVE.bac)h+='<b>Sub-bacias hidrográficas</b><div>'+(LIVE.bac||'')+' sub-bacias e interbacias (ottobacias de nível 7); clique para ver o nome</div><div class="sub" style="font-size:11px">Fonte: ANA (BHO 2017), via IDE-Sisema; agrupamento PromoSAT</div>';
+ if(ACTIVE.cav)h+='<b>Cavidades naturais</b><div><span class="wg-sw" style="background:#5b3a8c;border-radius:50%"></span>'+(typeof LIVE.cav==='number'?nfd(LIVE.cav)+' cavidades registradas no CANIE':esc(LIVE.cav||''))+'; clique para ver o registro</div><div class="sub" style="font-size:11px">Fonte: CECAV/ICMBio, via IDE-Sisema</div>';
+ if(ACTIVE.min)h+='<b>Minas e estruturas históricas</b><div><span class="wg-sw" style="background:#7a4e1d;border-radius:50%"></span>'+(typeof LIVE.min==='number'?nfd(LIVE.min)+' elementos mapeados':esc(LIVE.min||''))+'; clique para ver a descrição</div><div class="sub" style="font-size:11px">Fonte: mapa colaborativo no Google My Maps</div>';
  if(ACTIVE.set)h+='<b>Setores censitários (2022)</b><div>'+(LIVE.set||'')+' setores; clique para ver população e domicílios</div><div class="sub" style="font-size:11px">Fonte: IBGE, Censo 2022, via IDE-Sisema</div>';
  if(ACTIVE.alt){h+='<b>Alertas de desmatamento (MapBiomas Alerta)</b>'+(LIVE.alt?'<div>'+LIVE.alt+'</div>':'<div>Carregando…</div>')+'<div><span class="wg-sw" style="background:#ffd23f;border:1px solid #7a1d0c"></span>Detectado nos últimos 12 meses</div><div><span class="wg-sw" style="background:#d81b1b;border:1px solid #7a1d0c"></span>Mais antigo</div><div class="sub" style="font-size:11px">Clique num alerta para ver o laudo. Fonte: MapBiomas Alerta, ao vivo.</div>';}
  if(ACTIVE.fog){h+='<b>Focos de calor (INPE)</b>'+(LIVE.fog?'<div>'+LIVE.fog+'</div>':'<div>Carregando…</div>')+'<div class="sub" style="font-size:11px">Satélite de referência do INPE, que permite comparar anos. Um foco indica fogo ativo no momento da passagem do satélite, não a área queimada. Fonte: Programa Queimadas/INPE, ao vivo.</div>';}

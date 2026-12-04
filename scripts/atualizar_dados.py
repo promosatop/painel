@@ -516,6 +516,94 @@ def financas_publicas():
     return (mudou or m2 or m3), f"{len(linhas)} anos-município ({anos_ok[0]}–{anos_ok[-1]}); conferência com 2024 ok; VAB até {max(r['ano'] for r in vl)}"
 
 
+# ------------------------------------- 8. cavidades (CECAV via IDE-Sisema) e minas históricas (KML)
+def cavidades():
+    from shapely.geometry import Point
+    M = municipio()
+    fs = wfs("ide_2001_mg_raio_protecao_cavidades_pol", bbox=M["bbox"])
+    out, vistos = [], set()
+    for f in fs:
+        p = f["properties"]
+        try:
+            pt = Point(float(p["longitude"]), float(p["latitude"]))
+        except (TypeError, ValueError, KeyError):
+            continue
+        if p.get("num_canie") in vistos or not M["geo"].contains(pt):
+            continue
+        vistos.add(p.get("num_canie"))
+        out.append({"type": "Feature", "properties": {"nome": p.get("nome"), "canie": p.get("num_canie"), "validacao": p.get("nvl_valida")},
+                    "geometry": {"type": "Point", "coordinates": [round(pt.x, 5), round(pt.y, 5)]}})
+    antes = len(json.load(open(os.path.join(DADOS, "mapa_cavidades.json")))["features"]) if os.path.exists(os.path.join(DADOS, "mapa_cavidades.json")) else 0
+    if len(out) < 100 or (antes and len(out) < 0.7 * antes):
+        raise ValueError(f"{len(out)} cavidades (antes {antes}): número fora do esperado, arquivo mantido")
+    novo = json.dumps({"type": "FeatureCollection", "features": out}, ensure_ascii=False, separators=(",", ":"))
+    pth = os.path.join(DADOS, "mapa_cavidades.json")
+    mudou = not os.path.exists(pth) or open(pth, encoding="utf-8").read() != novo
+    if mudou:
+        open(pth, "w", encoding="utf-8").write(novo)
+    return mudou, f"{len(out)} cavidades do CANIE dentro do município (antes: {antes})"
+
+
+MINAS_MID = "1U5ggzlsWZH0d0tNrV_oiopm3ctA"
+
+def minas_historicas():
+    import re, html as _h
+    import xml.etree.ElementTree as ET
+    raw = get(f"https://www.google.com/maps/d/kml?mid={MINAS_MID}&forcekml=1", timeout=180)
+    if raw[:2] == b"PK":
+        raw = zipfile.ZipFile(io.BytesIO(raw)).read("doc.kml")
+    root = ET.fromstring(raw)
+    ns = {"k": root.tag.split("}")[0].strip("{")} if root.tag.startswith("{") else {"k": ""}
+    q = lambda t: f"k:{t}" if ns["k"] else t
+    def coords(txt):
+        pts = []
+        for c in (txt or "").split():
+            v = c.split(",")
+            if len(v) >= 2:
+                pts.append([round(float(v[0]), 6), round(float(v[1]), 6)])
+        return pts
+    def limpa(t):
+        t = re.sub(r"<br\s*/?>", "\n", t or "", flags=re.I)
+        t = re.sub(r"<[^>]+>", "", t)
+        return _h.unescape(t).strip()[:600]
+    feats = []
+    def walk(el, pasta):
+        for ch in el:
+            tag = ch.tag.split("}")[-1]
+            if tag in ("Folder", "Document"):
+                nm = ch.find(q("name"))
+                walk(ch, (nm.text.strip() if nm is not None and nm.text else pasta))
+            elif tag == "Placemark":
+                nm = ch.find(q("name")); ds = ch.find(q("description"))
+                props = {"nome": (nm.text or "").strip() if nm is not None else "", "camada": pasta or "",
+                         "descricao": limpa(ds.text if ds is not None else "")}
+                geoms = []
+                for g in ch.iter():
+                    gt = g.tag.split("}")[-1]
+                    if gt == "Point":
+                        c = coords(g.find(q("coordinates")).text)
+                        if c: geoms.append({"type": "Point", "coordinates": c[0]})
+                    elif gt == "LineString":
+                        c = coords(g.find(q("coordinates")).text)
+                        if len(c) > 1: geoms.append({"type": "LineString", "coordinates": c})
+                    elif gt == "Polygon":
+                        ob = g.find(f"{q('outerBoundaryIs')}/{q('LinearRing')}/{q('coordinates')}")
+                        c = coords(ob.text if ob is not None else "")
+                        if len(c) > 2: geoms.append({"type": "Polygon", "coordinates": [c]})
+                for gm in geoms:
+                    feats.append({"type": "Feature", "properties": props, "geometry": gm})
+    walk(root, "")
+    if len(feats) < 5:
+        raise ValueError(f"o mapa trouxe só {len(feats)} feições; arquivo mantido")
+    novo = json.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False, separators=(",", ":"))
+    pth = os.path.join(DADOS, "mapa_minas_historicas.json")
+    mudou = not os.path.exists(pth) or open(pth, encoding="utf-8").read() != novo
+    if mudou:
+        open(pth, "w", encoding="utf-8").write(novo)
+    cam = Counter(f["properties"]["camada"] for f in feats)
+    return mudou, f"{len(feats)} feições em {len(cam)} camadas: " + "; ".join(f"{k or 'sem nome'} ({v})" for k, v in cam.most_common())[:300]
+
+
 # ------------------------------------------------------------------- execução
 FONTES = [
     ("Cadastro estadual de barragens (IDE-Sisema)", "mineracao_barragens.csv", barragens),
@@ -523,6 +611,8 @@ FONTES = [
     ("SICONFI/DCA (Tesouro) e estimativas de população (IBGE)", "financas_municipais.csv", financas),
     ("IBGE, Cadastro Central de Empresas", "emprego_industria_extrativa.csv", emprego),
     ("SICONFI (receitas e despesas), IBGE (PIB por setor e IPCA)", "financas_publicas.csv", financas_publicas),
+    ("CECAV/ICMBio, cavidades naturais (via IDE-Sisema)", "mapa_cavidades.json", cavidades),
+    ("Minas e estruturas históricas (mapa colaborativo no Google My Maps)", "mapa_minas_historicas.json", minas_historicas),
     ("Fontes consultadas ao vivo pelo mapa", "(sem arquivo)", fontes_ao_vivo),
     ("Links externos do painel", "(sem arquivo)", links),
 ]
