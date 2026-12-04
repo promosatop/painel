@@ -1,10 +1,9 @@
 fonte,arquivo,status,detalhe,verificado_em
-Cadastro estadual de barragens (IDE-Sisema),mineracao_barragens.csv,sem novidade,20 barragens dentro do município (antes: 20),2026-12-04 11:12
-Processos minerários da ANM (IDE-Sisema),mineracao_processos_anm_fase.csv,sem novidade,573 processos ativos em Ouro Preto (antes: 573),2026-12-04 11:12
-SICONFI/DCA (Tesouro) e estimativas de população (IBGE),financas_municipais.csv,sem novidade,nenhum ano novo depois de 2025,2026-12-04 11:12
-"IBGE, Cadastro Central de Empresas",emprego_industria_extrativa.csv,sem novidade,tabela 9418 do IBGE vai até 2024; nada novo depois de 2024,2026-12-04 11:12
-"SICONFI (receitas e despesas), IBGE (PIB por setor e IPCA)",financas_publicas.csv,sem novidade,33 anos-município (2015–2025); conferência com 2024 ok; VAB até 2021,2026-12-04 11:12
-"CECAV/ICMBio, cavidades naturais (via IDE-Sisema)",mapa_cavidades.json,sem novidade,474 cavidades do CANIE dentro do município (antes: 474),2026-12-04 11:12
-Minas e estruturas históricas (mapa colaborativo no Google My Maps),mapa_minas_historicas.json,falhou,AttributeError: 'NoneType' object has no attribute 'text',2026-12-04 11:12
-Fontes consultadas ao vivo pelo mapa,(sem arquivo),ok,"todas respondendo: INPE, focos de calor, MapBiomas Alerta, IDE-Sisema (camadas do mapa), Prefeitura, bairros oficiais",2026-12-04 11:12
-Links externos do painel,(sem arquivo),ok,11 links externos respondendo,2026-12-04 11:12
+Cadastro estadual de barragens (IDE-Sisema),mineracao_barragens.csv,sem novidade,20 barragens dentro do município (antes: 20),2026-12-04 11:24
+Processos minerários da ANM (IDE-Sisema),mineracao_processos_anm_fase.csv,sem novidade,573 processos ativos em Ouro Preto (antes: 573),2026-12-04 11:24
+SICONFI/DCA (Tesouro) e estimativas de população (IBGE),financas_municipais.csv,sem novidade,nenhum ano novo depois de 2025,2026-12-04 11:24
+"IBGE, Cadastro Central de Empresas",emprego_industria_extrativa.csv,sem novidade,tabela 9418 do IBGE vai até 2024; nada novo depois de 2024,2026-12-04 11:24
+"SICONFI (receitas e despesas), IBGE (PIB por setor e IPCA)",financas_publicas.csv,sem novidade,33 anos-município (2015–2025); conferência com 2024 ok; VAB até 2021,2026-12-04 11:24
+"CECAV/ICMBio, cavidades naturais (via IDE-Sisema)",mapa_cavidades.json,sem novidade,474 cavidades do CANIE dentro do município (antes: 474),2026-12-04 11:24
+Fontes consultadas ao vivo pelo mapa,(sem arquivo),ok,"todas respondendo: INPE, focos de calor, MapBiomas Alerta, IDE-Sisema (camadas do mapa), Prefeitura, bairros oficiais",2026-12-04 11:24
+Links externos do painel,(sem arquivo),ok,11 links externos respondendo,2026-12-04 11:24
