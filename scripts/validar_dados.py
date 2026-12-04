@@ -90,7 +90,7 @@ for arq, (cols, nao_neg) in ESPERADO.items():
             if k in vistos:
                 erro(arq, f"linha {i}: município e ano repetidos {k}")
             vistos.add(k)
-    elif "ano" in linhas[0] and "substancia" not in linhas[0]:
+    elif "ano" in linhas[0] and "substancia" not in linhas[0] and "estacao" not in linhas[0]:
         anos = [l["ano"] for l in linhas]
         if len(anos) != len(set(anos)):
             erro(arq, "há anos repetidos")
