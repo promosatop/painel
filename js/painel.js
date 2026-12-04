@@ -76,7 +76,7 @@ const TEN={
 const CAM={nucleo:'Núcleo',complementar:'Complementares',em_construcao:'Em construção'};
 const CRIT=[['nota_relevancia','Relevância'],['nota_solidez','Solidez'],['nota_fonte','Fonte'],['nota_serie','Série'],['nota_referencia','Referência']];
 const TIPOREF={legal:'meta legal',plano:'meta de plano oficial',tecnica:'referência técnica',vizinhos:'municípios vizinhos',linha_de_base:'linha de base do painel',nenhuma:'sem referência numérica'};
-let IND=[],FICHA={};
+let IND=[],FICHA={},PERG={};
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function sitHTML(k){const s=SIT[k]||SIT.sem_dados;return `<span class="status"><span class="dot k-${s.cls}" style="background:var(--${s.cls})" aria-hidden="true"></span>${s.label}</span>`;}
 function tenHTML(k,txt){const t=TEN[k]||TEN.sem_serie;return `<span class="tend t-${k}"><span class="tend-i" aria-hidden="true">${t.icon}</span><b>${t.label}</b>${txt&&k!=='sem_serie'?'<span class="tend-t">'+esc(txt.replace(/^[^:]*:\s*/,''))+'</span>':(txt?'<span class="tend-t">'+esc(txt)+'</span>':'')}</span>`;}
@@ -85,7 +85,7 @@ function fichaHTML(r){const f=FICHA[r.id]||{};const L=(t,v)=>v?`<div><dt>${t}</d
   return `<div class="ficha"><dl>`+L('Definição',f.definicao)+L('Fórmula',f.formula)+L('Unidade e sentido',(f.unidade||'')+(f.sentido?' · '+f.sentido:''))+L('Fonte',r.fonte)+L('Frequência',f.frequencia)+L('Série no painel',f.serie)+
    L('Referência',r.referencia+' ('+(TIPOREF[r.tipo_referencia]||r.tipo_referencia)+')')+L('Por que esta referência',f.justificativa_referencia)+L('Regra da situação',f.regra_situacao)+L('Tendência',r.tendencia_texto)+L('Incerteza',f.incerteza)+L('E se a referência mudar?',f.sensibilidade)+
    `<div><dt>Notas no protocolo</dt><dd>${CRIT.map(([c,t])=>t+' '+r[c]).join(' · ')} · <b>total ${r.nota_total} de 10</b>${f.justificativa_notas?'<br>'+esc(f.justificativa_notas):''}</dd></div></dl>`+
-   `<p class="ficha-cit">Ficha ${r.id}, protocolo de indicadores do PromoSAT-OP, versão 1.0 (dez. 2026) · <a href="dados/fichas_indicadores.csv">todas as fichas (CSV)</a> · <a href="https://github.com/promosatop/painel/blob/main/METODOLOGIA_INDICADORES.md">protocolo completo</a></p></div>`;}
+   `<p class="ficha-cit">Ficha ${r.id}, protocolo de indicadores do PromoSAT-OP, versão 2.0 (dez. 2026) · <a href="dados/fichas_indicadores.csv">todas as fichas (CSV)</a> · <a href="https://github.com/promosatop/painel/blob/main/METODOLOGIA_INDICADORES.md">protocolo completo</a></p></div>`;}
 function drawInd(){
   const rows=IND.filter(r=>(fCam==='Todas'||r.camada===fCam)&&(fGroup==='Todos'||r.grupo===fGroup)&&(fSit==='Todos'||r.situacao===fSit)&&(fTen==='Todos'||r.tendencia===fTen)&&(fCad==='Todas'||r.cadeia===fCad));
   document.getElementById('indTable').innerHTML='<thead><tr><th>Indicador</th><th>Cadeia e grupo</th><th>Referência</th><th>Situação atual</th><th>Situação</th><th>Tendência</th><th>Ficha</th></tr></thead><tbody>'+
@@ -113,7 +113,7 @@ function drawMosaic(){const h=document.getElementById('sumMosaic');if(!h)return;
   const btn=r=>{const s=SIT[r.situacao],t=TEN[r.tendencia];return `<button class="mz k-${s.cls}${r.camada!=='nucleo'?' mz-sec':''}" data-id="${r.id}" style="--c:var(--${s.cls})"><span class="mz-d" aria-hidden="true">${t.icon}</span><span class="mz-n">${esc(r.indicador)}</span><span class="vh">: situação ${s.label.toLowerCase()}, tendência ${t.label.toLowerCase()}${r.camada!=='nucleo'?', '+CAM[r.camada].toLowerCase():''}</span></button>`;};
   h.classList.add('mz-matrix');
   h.innerHTML='<div class="mz-row mz-head"><div></div>'+gr.map(g=>'<div class="mz-h">'+g+' <span>'+gd[g]+'</span></div>').join('')+'</div>'+
-   cads.map(c=>'<div class="mz-row"><div class="mz-cad">'+c+'</div>'+gr.map(g=>{const rr=IND.filter(r=>r.cadeia===c&&r.grupo===g&&vis(r));return '<div class="mz-cell" data-g="'+g+'">'+(rr.length?rr.map(btn).join(''):'<span class="mz-vazio">'+(mzAll?'sem indicador':'sem indicador no núcleo')+'</span>')+'</div>';}).join('')+'</div>').join('');
+   cads.map(c=>'<div class="mz-row"><div class="mz-cad">'+c+(PERG[c]?'<span class="mz-q">'+esc(PERG[c])+'</span>':'')+'</div>'+gr.map(g=>{const rr=IND.filter(r=>r.cadeia===c&&r.grupo===g&&vis(r));return '<div class="mz-cell" data-g="'+g+'">'+(rr.length?rr.map(btn).join(''):'<span class="mz-vazio">'+(mzAll?'sem indicador':'sem indicador no núcleo')+'</span>')+'</div>';}).join('')+'</div>').join('');
   h.querySelectorAll('.mz').forEach(b=>{const r=IND.find(x=>x.id===b.dataset.id);
     b.addEventListener('mousemove',e=>showTip(`<b>${esc(r.indicador)}</b><br>${esc(r.cadeia)} · ${r.grupo} · ${CAM[r.camada]}<br>Situação: ${SIT[r.situacao].label}<br>Tendência: ${TEN[r.tendencia].label}<br><span style="opacity:.85">${esc(r.situacao_atual)}</span>`,e,h));b.addEventListener('mouseleave',hideTip);
     b.addEventListener('click',()=>gotoInd(r));});
@@ -124,7 +124,7 @@ function drawSummary(){drawMosaic();
   const cs={},ct={};nuc.forEach(r=>{cs[r.situacao]=(cs[r.situacao]||0)+1;ct[r.tendencia]=(ct[r.tendencia]||0)+1;});
   const so=['distante','proximo','na_referencia'],to=['piorando','estavel','melhorando','sem_serie'];
   document.getElementById('sumSub').textContent=`${nuc.length} indicadores no núcleo: ${cs.distante||0} distantes da referência, ${ct.piorando||0} piorando.`;
-  const tcol={piorando:'var(--critical)',estavel:'var(--text-secondary)',melhorando:'var(--good)',sem_serie:'var(--border)'};
+  const tcol={piorando:'var(--critical)',estavel:'var(--text-secondary)',melhorando:'var(--good)',sem_serie:'var(--neutral)'};
   const bar=(lab,ord,c,col,lbl)=>`<div class="sumdim"><div class="sumdim-l">${lab}</div><div class="summarybar" role="img" aria-label="${lab}: ${ord.filter(k=>c[k]).map(k=>c[k]+' '+lbl(k).toLowerCase()).join(', ')}">`+ord.filter(k=>c[k]).map(k=>`<div style="flex:${c[k]};background:${col(k)}" data-k="${k}" data-d="${lab}"></div>`).join('')+'</div><div class="summarylegend">'+ord.filter(k=>c[k]).map(k=>`<span><span class="dot" style="background:${col(k)}" aria-hidden="true"></span><b style="font-size:16px;margin:0 3px">${c[k]}</b>${lbl(k).toLowerCase()}</span>`).join('')+'</div></div>';
   const host=document.getElementById('sumBar');
   host.innerHTML=bar('Situação diante da referência',so,cs,k=>'var(--'+SIT[k].cls+')',k=>SIT[k].label)+bar('Tendência nos últimos 10 anos',to,ct,k=>tcol[k],k=>k==='sem_serie'?'sem série anual':TEN[k].label);
@@ -217,7 +217,7 @@ function postHeight(){try{parent.postMessage({promosatHeight:document.documentEl
 let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(redrawVisible,120);});
 
 // ---- carregamento dos dados (pasta dados/) ----
-const FILES={uso:'uso_solo_ouro_preto.csv',fluxos:'fluxos_vegetacao_ouro_preto.csv',viz:'vizinhos_uso_solo.csv',fogo:'area_queimada.csv',fin:'financas_municipais.csv',emp:'emprego_industria_extrativa.csv',zonas:'expansao_urbana_zonas_2011_2022_2025.csv',ind:'indicadores.csv',fic:'fichas_indicadores.csv',cmp:'comparacao_regional.csv'};
+const FILES={uso:'uso_solo_ouro_preto.csv',fluxos:'fluxos_vegetacao_ouro_preto.csv',viz:'vizinhos_uso_solo.csv',fogo:'area_queimada.csv',fin:'financas_municipais.csv',emp:'emprego_industria_extrativa.csv',zonas:'expansao_urbana_zonas_2011_2022_2025.csv',ind:'indicadores.csv',fic:'fichas_indicadores.csv',cad:'cadeias_indicadores.csv',cmp:'comparacao_regional.csv'};
 function parseCSV(txt){const rows=[];let row=[],f='',q=false;txt=txt.replace(/^﻿/,'');for(let i=0;i<txt.length;i++){const c=txt[i];if(q){if(c=='"'){if(txt[i+1]=='"'){f+='"';i++;}else q=false;}else f+=c;}else if(c=='"')q=true;else if(c==','){row.push(f);f='';}else if(c=='\n'||c=='\r'){if(c=='\r'&&txt[i+1]=='\n')i++;row.push(f);f='';if(row.length>1||row[0]!=='')rows.push(row);row=[];}else f+=c;}if(f!==''||row.length){row.push(f);rows.push(row);}const h=rows.shift();return rows.map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]])));}
 const num=v=>v===''||v==null?null:+v;
 async function loadData(){
@@ -234,7 +234,7 @@ async function loadData(){
     D.emprego[m]=col(by(T.emp,m),'pct_pessoal_ocupado');});
   D.zonas={zona:T.zonas.map(r=>r.zona)};['urbanizada_2022_ha','urbanizada_2025_ha','ganho_bruto_ha','perda_bruta_ha'].forEach(k=>D.zonas[k]=col(T.zonas,k));
   D.comparacao=T.cmp;
-  IND=T.ind;T.fic.forEach(f=>FICHA[f.id]=f);
+  IND=T.ind;T.fic.forEach(f=>FICHA[f.id]=f);T.cad.forEach(c=>PERG[c.cadeia]=c.pergunta);
   return D;
 }
 (async()=>{

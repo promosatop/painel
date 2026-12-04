@@ -7,7 +7,7 @@ Laboratório Interdisciplinar de Gestão Ambiental (LiGA) da Universidade Federa
 **Painel:** https://promosatop.github.io/painel/
 **Relatório completo:** https://liga.ufop.br/promosat
 
-O painel acompanha 28 indicadores de pressão, estado e resposta do município de Ouro Preto (MG), 15 deles no núcleo, escolhidos e avaliados pelo [protocolo de indicadores](METODOLOGIA_INDICADORES.md), com
+O painel acompanha 38 indicadores de pressão, estado e resposta do município de Ouro Preto (MG), 15 deles no núcleo, escolhidos e avaliados pelo [protocolo de indicadores](METODOLOGIA_INDICADORES.md), com
 séries de uso e cobertura da terra de 1985 a 2025, expansão urbana pelas zonas do zoneamento oficial de 2011,
 saneamento, finanças municipais e comparação com Mariana e Itabirito.
 

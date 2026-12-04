@@ -69,6 +69,24 @@ def serie_iqa():
     return sorted((a, 100 * sum(v) / len(v)) for a, v in por_ano.items() if len(v) >= 4)
 
 
+def serie_ct():
+    por_ano = {}
+    for r in ler("contaminacao_toxicos_igam.csv"):
+        por_ano.setdefault(int(r["ano"]), []).append(r["ct"].strip().lower() in ("alta", "media", "média"))
+    return sorted((a, 100 * sum(v) / len(v)) for a, v in por_ano.items() if len(v) >= 4)
+
+
+def serie_dependencia_cfem():
+    out = []
+    for r in ler("financas_publicas.csv"):
+        if r["municipio"] != "Ouro Preto":
+            continue
+        rc, fu, cf = num(r["receita_corrente"]), num(r["deducao_fundeb"]) or 0, num(r["cfem"])
+        if rc and cf is not None:
+            out.append((int(r["ano"]), 100 * cf / (rc - fu)))
+    return sorted(out)
+
+
 def serie_financas(kind):
     ipca = {int(r["ano"]): float(r["indice_dezembro"]) for r in ler("ipca_dezembro.csv")}
     ref = ipca[max(ipca)]
@@ -102,6 +120,13 @@ SERIES = {
     "19": (lambda: serie_coluna("emprego_industria_extrativa.csv", "pct_pessoal_ocupado", {"municipio": "Ouro Preto"}), -1, "ponto percentual", 2),
     "23": (lambda: serie_financas("poupanca"), +1, "ponto percentual", 1),
     "24": (lambda: serie_financas("investimento"), +1, "R$ por habitante", 0),
+    "29": (lambda: serie_coluna("paisagem_mapbiomas_ouro_preto.csv", "conv_campos_pers_ha"), -1, "ha", 0),
+    "30": (lambda: serie_coluna("paisagem_mapbiomas_ouro_preto.csv", "nucleo_pct"), +1, "ponto percentual", 2),
+    "32": (lambda: serie_coluna("paisagem_mapbiomas_ouro_preto.csv", "mineracao_sobre_nativa_pers_ha"), -1, "ha", 0),
+    "34": (lambda: serie_coluna("paisagem_mapbiomas_ouro_preto.csv", "minerada_revegetada_pct"), +1, "ponto percentual", 2),
+    "35": (lambda: serie_coluna("paisagem_mapbiomas_ouro_preto.csv", "nova_urbana_decliv20_ha"), -1, "ha", 1),
+    "37": (serie_ct, -1, "pontos percentuais na fração de estações com contaminação média ou alta", 1),
+    "38": (serie_dependencia_cfem, -1, "ponto percentual", 2),
     "25": (lambda: serie_coluna("financas_municipais.csv", "gasto_gestao_ambiental_rs_hab", {"municipio": "Ouro Preto"}), +1, "R$ por habitante", 1),
 }
 

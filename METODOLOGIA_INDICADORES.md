@@ -1,14 +1,25 @@
 # Protocolo de seleção e avaliação dos indicadores do PromoSAT-OP
 
-Versão 1.0, dezembro de 2026. Laboratório Interdisciplinar de Gestão Ambiental (LiGA), Universidade Federal de Ouro Preto.
+Versão 2.0, dezembro de 2026. Laboratório Interdisciplinar de Gestão Ambiental (LiGA), Universidade Federal de Ouro Preto.
 
-Como citar: Fonseca, A. (coord.). *Protocolo de seleção e avaliação dos indicadores do PromoSAT-OP*, versão 1.0. Ouro Preto: LiGA/UFOP, 2026. Disponível em https://promosatop.github.io/painel.
+Como citar: Fonseca, A. (coord.). *Protocolo de seleção e avaliação dos indicadores do PromoSAT-OP*, versão 2.0. Ouro Preto: LiGA/UFOP, 2026. Disponível em https://promosatop.github.io/painel.
 
 Este protocolo diz como os indicadores do painel são escolhidos, classificados e avaliados. Ele é provisório: as notas foram atribuídas pela equipe do PromoSAT-OP e ainda serão submetidas a validação externa (especialistas e atores locais) depois do lançamento.
 
 ## 1. Estrutura
 
-Os indicadores estão organizados em seis cadeias de causa e efeito no modelo pressão-estado-resposta (PER): vegetação e biodiversidade; mineração; território urbano; água e saneamento; economia, finanças e bem-estar; patrimônio cultural. Em cada cadeia, a pressão mostra o que transforma o território, o estado mostra como ele está e a resposta mostra o que se faz a respeito.
+Os indicadores estão organizados em seis cadeias de causa e efeito no modelo pressão-estado-resposta (PER). Em cada cadeia, a pressão mostra o que transforma o território, o estado mostra como ele está e a resposta mostra o que se faz a respeito. Desde a versão 2.0, cada cadeia parte de uma pergunta-chave sobre Ouro Preto, e os indicadores são escolhidos para respondê-la, não por estarem disponíveis:
+
+| Cadeia | Pergunta-chave |
+|---|---|
+| Vegetação e biodiversidade | Estamos perdendo ecossistemas únicos, e o controle funciona? |
+| Mineração | Sobre o que a mineração avança, e os passivos estão sendo resolvidos? |
+| Território urbano | A cidade cresce onde deveria e protege quem mora em risco? |
+| Água e saneamento | Os rios estão melhorando, e o saneamento avança no ritmo da lei? |
+| Economia, finanças e bem-estar | A renda mineral vira bem-estar e capacidade futura, ou só dependência? |
+| Patrimônio cultural | O conjunto protegido está sendo conservado, e a política funciona? |
+
+Planos e programas sem meta mensurável publicada (planos de mobilidade e de habitação, revisão do plano de saneamento, Plano de Apoio à Diversificação Econômica) são acompanhados como contexto e só entram como indicador quando publicarem metas com prazo e linha de base. O cumprimento do prazo legal de revisão do Plano Diretor, que é mensurável, já é indicador.
 
 ## 2. Critérios de seleção
 
@@ -24,10 +35,10 @@ Cada indicador recebe uma nota de 0 a 2 em cinco critérios (total de 0 a 10).
 
 ## 3. Camadas
 
-- **Núcleo**: nota total de 7 ou mais, solidez conceitual 2, fonte e série com pelo menos 1. São os indicadores que resumem o estado do território.
+- **Núcleo**: nota total de 8 ou mais, solidez conceitual 2, fonte e série com pelo menos 1. São os indicadores que resumem o estado do território.
 - **Complementar**: tem dados, mas não cumpre alguma das condições do núcleo. Aparece no painel, com a mesma avaliação, mas não entra no resumo.
 - **Em construção**: o dado ainda não existe ou não está no painel. Fica visível, como agenda, e não entra na avaliação.
-- **Redundância**: quando dois indicadores do núcleo medem a mesma pressão, fica no núcleo o de dados mais sólidos (maior soma de C3 e C4); o outro passa a complementar.
+- **Redundância**: quando dois ou mais indicadores do núcleo medem a mesma pressão, fica no núcleo o de maior nota total e, no empate, o de dados mais sólidos (maior soma de C3 e C4); os outros passam a complementares. Grupos atuais: área urbanizada, expansão por zona e nova área urbana em encostas; área minerada e mineração sobre vegetação nativa; desmatamento bruto e conversão de campos rupestres.
 
 ## 4. Avaliação em duas dimensões
 
@@ -51,15 +62,19 @@ Cada indicador tem uma ficha em `dados/fichas_indicadores.csv`, com definição,
 - `dados/indicadores.csv`: indicadores, camadas, notas, situação e tendência.
 - `dados/fichas_indicadores.csv`: fichas metodológicas.
 - `dados/tendencias_indicadores.csv`: estatísticas do teste de tendência.
+- `dados/cadeias_indicadores.csv`: perguntas-chave das cadeias.
+- `dados/paisagem_mapbiomas_ouro_preto.csv`: fragmentação, conversões, revegetação de áreas mineradas e expansão urbana em encostas, calculadas pelo PromoSAT sobre o MapBiomas (Coleção 11) e o TOPODATA.
 - `dados/indicadores_correspondencia.csv`: correspondência com o conjunto do relatório de 2022.
 
 ## 7. Limitações conhecidas
 
 - As notas são um juízo da equipe, ainda sem validação externa.
-- Oito indicadores do núcleo ainda não têm série anual no painel, sobretudo os de saneamento (falta incorporar a série do antigo SNIS) e os de risco.
-- A coluna Resposta é a mais fraca: três das cinco cadeias não têm resposta no núcleo.
+- Sete indicadores do núcleo ainda não têm série anual no painel, sobretudo os de saneamento (falta incorporar a série do antigo SNIS) e os de risco.
+- A coluna Resposta continua a mais fraca: vegetação, mineração, água e patrimônio não têm resposta no núcleo. O indicador mais esperado, a parte da supressão de vegetação que tem autorização, depende de as autorizações concedidas no licenciamento serem publicadas como polígonos.
+- Vários indicadores novos (conversão de campos, área núcleo, mineração sobre vegetação nativa, áreas mineradas revegetadas, encostas) são cálculos do PromoSAT sobre o MapBiomas, ainda não validados em campo.
 - A cadeia do patrimônio cultural ainda não tem indicador no núcleo. O indicador de pressão usa a Zona de Proteção Especial como aproximação do perímetro tombado. A pontuação no ICMS Patrimônio Cultural deve entrar assim que a série for extraída.
 
 ## Histórico
 
 - 1.0 (dezembro de 2026): primeira versão. 28 indicadores em seis cadeias: 15 no núcleo, 8 complementares e 5 em construção.
+- 2.0 (dezembro de 2026): perguntas-chave por cadeia; 10 indicadores novos (conversão de campos rupestres, área núcleo da vegetação, supressão autorizada, mineração sobre vegetação nativa, cavidades em áreas de lavra, áreas mineradas revegetadas, nova área urbana em encostas, revisão do Plano Diretor, contaminação por tóxicos, dependência fiscal da CFEM); núcleo a partir de 8 pontos; regra de redundância por grupos. 38 indicadores: 15 no núcleo, 17 complementares e 6 em construção.

@@ -541,7 +541,44 @@ def cavidades():
     mudou = not os.path.exists(pth) or open(pth, encoding="utf-8").read() != novo
     if mudou:
         open(pth, "w", encoding="utf-8").write(novo)
-    return mudou, f"{len(out)} cavidades do CANIE dentro do município (antes: {antes})"
+    extra = ""
+    try:
+        extra = "; " + cavidades_em_lavra(out, M)
+    except Exception as e:  # o cruzamento é complementar: não derruba a atualização das cavidades
+        extra = f"; cruzamento com processos falhou ({type(e).__name__})"
+    return mudou, f"{len(out)} cavidades do CANIE dentro do município (antes: {antes}){extra}"
+
+
+FASES_LAVRA = {"CONCESSÃO DE LAVRA", "REQUERIMENTO DE LAVRA", "LAVRA GARIMPEIRA", "REQUERIMENTO DE LAVRA GARIMPEIRA",
+               "LICENCIAMENTO", "REQUERIMENTO DE LICENCIAMENTO", "DIREITO DE REQUERER A LAVRA"}
+
+def cavidades_em_lavra(cavs, M):
+    """Cavidades dentro de processos minerários da ANM, e em fase de lavra; guarda a série em cavidades_em_processos.csv."""
+    from shapely.geometry import shape as _shape, Point
+    polys = []
+    for f in wfs("ide_1706_mg_processos_minerarios_pol", bbox=M["bbox"]):
+        try:
+            g = _shape(f["geometry"]).buffer(0)
+        except Exception:
+            continue
+        if g.intersects(M["geo"]):
+            polys.append((g, str(f["properties"].get("fase") or "").upper()))
+    tot = dentro = lavra = 0
+    for c in cavs:
+        pt = Point(*c["geometry"]["coordinates"])
+        tot += 1
+        fases = [fz for g, fz in polys if g.contains(pt)]
+        dentro += bool(fases)
+        lavra += any(fz in FASES_LAVRA for fz in fases)
+    pth = os.path.join(DADOS, "cavidades_em_processos.csv")
+    campos = ["data", "cavidades", "em_processos", "em_fase_lavra", "pct_em_fase_lavra"]
+    linhas = list(csv.DictReader(open(pth, encoding="utf-8"))) if os.path.exists(pth) else []
+    nova = {"data": HOJE.strftime("%Y-%m-%d"), "cavidades": tot, "em_processos": dentro, "em_fase_lavra": lavra,
+            "pct_em_fase_lavra": round(100 * lavra / tot, 1) if tot else ""}
+    if not linhas or any(str(linhas[-1][k]) != str(nova[k]) for k in campos[1:]):
+        linhas.append(nova)
+        escrever("cavidades_em_processos.csv", campos, linhas)
+    return f"{lavra} em áreas com fase de lavra ({nova['pct_em_fase_lavra']}%)"
 
 
 MINAS_MID = "1U5ggzlsWZH0d0tNrV_oiopm3ctA"
@@ -640,6 +677,29 @@ def iqa():
     return (m1 or m2), f"{len(pts)} estações do Igam no município; último ano com IQA: {ult}"
 
 
+# --------------------------------- 10. contaminação por tóxicos (CT do Igam, via IDE-Sisema)
+def contaminacao_toxicos():
+    from shapely.geometry import shape as _shape
+    M = municipio()
+    rows = []
+    for f in wfs("ide_2201_mg_contaminacao_toxicos_pto", bbox=M["bbox"]):
+        p = f["properties"]
+        if not M["geo"].contains(_shape(f["geometry"])):
+            continue
+        est = p.get("estação") or p.get("estacao")
+        for a in range(2000, HOJE.year):
+            v = p.get(f"ct{a}")
+            if v and "Nao" not in str(v) and "Não" not in str(v):
+                rows.append({"estacao": est, "curso": p.get("noriocomp"), "ano": a, "ct": v})
+    if len({r["estacao"] for r in rows}) < 3:
+        raise ValueError("menos de 3 estações com CT no município; arquivo mantido")
+    rows.sort(key=lambda r: (r["estacao"], r["ano"]))
+    m = escrever("contaminacao_toxicos_igam.csv", ["estacao", "curso", "ano", "ct"], rows)
+    ult = max(r["ano"] for r in rows)
+    altas = sum(1 for r in rows if r["ano"] == ult and r["ct"] in ("Alta", "Media", "Média"))
+    return m, f"{len({r['estacao'] for r in rows})} estações; em {ult}, {altas} com contaminação média ou alta"
+
+
 # ------------------------------------------------------------------- execução
 FONTES = [
     ("Cadastro estadual de barragens (IDE-Sisema)", "mineracao_barragens.csv", barragens),
@@ -648,6 +708,7 @@ FONTES = [
     ("IBGE, Cadastro Central de Empresas", "emprego_industria_extrativa.csv", emprego),
     ("SICONFI (receitas e despesas), IBGE (PIB por setor e IPCA)", "financas_publicas.csv", financas_publicas),
     ("CECAV/ICMBio, cavidades naturais (via IDE-Sisema)", "mapa_cavidades.json", cavidades),
+    ("Igam, contaminação por tóxicos (via IDE-Sisema)", "contaminacao_toxicos_igam.csv", contaminacao_toxicos),
     ("Igam, Índice de Qualidade das Águas (via IDE-Sisema)", "qualidade_agua_iqa.csv", iqa),
     ("Fontes consultadas ao vivo pelo mapa", "(sem arquivo)", fontes_ao_vivo),
     ("Links externos do painel", "(sem arquivo)", links),

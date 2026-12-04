@@ -31,6 +31,11 @@ ESPERADO = {
     "fichas_indicadores.csv": (["id", "indicador", "definicao", "formula", "unidade", "sentido", "fonte", "frequencia", "serie",
                                 "referencia", "tipo_referencia", "justificativa_referencia", "regra_situacao", "incerteza",
                                 "sensibilidade", "justificativa_notas"], []),
+    "paisagem_mapbiomas_ouro_preto.csv": (["ano", "nativa_ha", "nucleo_pct", "conv_campos_pers_ha", "mineracao_sobre_nativa_pers_ha",
+                                           "minerada_revegetada_pct", "nova_urbana_decliv20_ha"], "todas"),
+    "contaminacao_toxicos_igam.csv": (["estacao", "curso", "ano", "ct"], []),
+    "cavidades_em_processos.csv": (["data", "cavidades", "em_processos", "em_fase_lavra", "pct_em_fase_lavra"], ["cavidades", "em_processos", "em_fase_lavra"]),
+    "cadeias_indicadores.csv": (["cadeia", "pergunta"], []),
     "tendencias_indicadores.csv": (["id", "tendencia", "ano_inicio", "ano_fim", "n_anos", "inclinacao_sen_por_ano",
                                     "p_mann_kendall", "sentido_desejado"], []),
     "comparacao_regional.csv": (["indicador", "Ouro Preto", "Mariana", "Itabirito"], []),
@@ -67,7 +72,7 @@ for arq, (cols, nao_neg) in ESPERADO.items():
                                                "ator", "recomendacao", "cadeia", "capitulos", "aba", "aba_nome", "dimensao", "indicador", "leitura", "estacao", "curso_dagua", "bacia", "classe", "iqa", "ano_antes", "ano_agora", "antes", "agora",
                                                "camada", "tipo_referencia", "situacao", "tendencia", "tendencia_texto", "definicao", "formula", "unidade", "sentido",
                                                "frequencia", "serie", "justificativa_referencia", "regra_situacao", "incerteza", "sensibilidade", "justificativa_notas",
-                                               "ano_inicio", "ano_fim", "n_anos", "inclinacao_sen_por_ano", "p_mann_kendall", "sentido_desejado")]
+                                               "ano_inicio", "ano_fim", "n_anos", "inclinacao_sen_por_ano", "p_mann_kendall", "sentido_desejado", "curso", "ct", "data", "pergunta")]
     checar = numericas if nao_neg == "todas" else nao_neg
     for i, l in enumerate(linhas, start=2):
         for c in numericas:

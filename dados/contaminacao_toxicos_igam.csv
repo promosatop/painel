@@ -1,0 +1,97 @@
+estacao,curso,ano,ct
+AV007,Ribeirão Funil,2006,Baixa
+AV007,Ribeirão Funil,2007,Baixa
+AV007,Ribeirão Funil,2008,Baixa
+AV007,Ribeirão Funil,2009,Baixa
+AV007,Ribeirão Funil,2010,Baixa
+AV007,Ribeirão Funil,2011,Alta
+AV007,Ribeirão Funil,2012,Baixa
+AV007,Ribeirão Funil,2013,Baixa
+AV007,Ribeirão Funil,2014,Baixa
+AV007,Ribeirão Funil,2015,Baixa
+AV007,Ribeirão Funil,2016,Baixa
+AV007,Ribeirão Funil,2017,Baixa
+AV007,Ribeirão Funil,2018,Baixa
+AV007,Ribeirão Funil,2019,Alta
+AV007,Ribeirão Funil,2020,Baixa
+AV007,Ribeirão Funil,2021,Baixa
+AV007,Ribeirão Funil,2022,Baixa
+AV007,Ribeirão Funil,2023,Baixa
+AV007,Ribeirão Funil,2024,Baixa
+AV010,Rio das Velhas,2003,Media
+AV010,Rio das Velhas,2004,Media
+AV010,Rio das Velhas,2006,Baixa
+AV010,Rio das Velhas,2007,Alta
+AV010,Rio das Velhas,2008,Alta
+AV010,Rio das Velhas,2009,Baixa
+AV010,Rio das Velhas,2010,Media
+AV010,Rio das Velhas,2011,Alta
+AV010,Rio das Velhas,2012,Baixa
+AV010,Rio das Velhas,2013,Baixa
+AV010,Rio das Velhas,2014,Baixa
+AV010,Rio das Velhas,2015,Baixa
+AV010,Rio das Velhas,2016,Baixa
+AV010,Rio das Velhas,2017,Baixa
+AV010,Rio das Velhas,2018,Baixa
+AV010,Rio das Velhas,2019,Baixa
+AV010,Rio das Velhas,2020,Baixa
+AV010,Rio das Velhas,2021,Baixa
+AV010,Rio das Velhas,2022,Media
+AV010,Rio das Velhas,2023,Baixa
+AV010,Rio das Velhas,2024,Baixa
+AV020,Rio Maracujá,2003,Baixa
+AV020,Rio Maracujá,2004,Alta
+AV020,Rio Maracujá,2006,Baixa
+AV020,Rio Maracujá,2007,Baixa
+AV020,Rio Maracujá,2008,Baixa
+AV020,Rio Maracujá,2009,Baixa
+AV020,Rio Maracujá,2010,Baixa
+AV020,Rio Maracujá,2011,Alta
+AV020,Rio Maracujá,2012,Baixa
+AV020,Rio Maracujá,2013,Baixa
+AV020,Rio Maracujá,2014,Baixa
+AV020,Rio Maracujá,2015,Baixa
+AV020,Rio Maracujá,2016,Baixa
+AV020,Rio Maracujá,2017,Baixa
+AV020,Rio Maracujá,2018,Baixa
+AV020,Rio Maracujá,2019,Baixa
+AV020,Rio Maracujá,2020,Baixa
+AV020,Rio Maracujá,2021,Baixa
+AV020,Rio Maracujá,2022,Baixa
+AV020,Rio Maracujá,2023,Alta
+AV020,Rio Maracujá,2024,Baixa
+AV070,Ribeirão Mata Porcos,2003,Media
+AV070,Ribeirão Mata Porcos,2004,Alta
+AV070,Ribeirão Mata Porcos,2006,Baixa
+AV070,Ribeirão Mata Porcos,2007,Baixa
+AV070,Ribeirão Mata Porcos,2008,Baixa
+AV070,Ribeirão Mata Porcos,2009,Alta
+AV070,Ribeirão Mata Porcos,2010,Baixa
+AV070,Ribeirão Mata Porcos,2011,Baixa
+AV070,Ribeirão Mata Porcos,2012,Baixa
+AV070,Ribeirão Mata Porcos,2013,Media
+AV070,Ribeirão Mata Porcos,2014,Baixa
+AV070,Ribeirão Mata Porcos,2015,Baixa
+AV070,Ribeirão Mata Porcos,2016,Baixa
+AV070,Ribeirão Mata Porcos,2017,Baixa
+AV070,Ribeirão Mata Porcos,2018,Media
+AV070,Ribeirão Mata Porcos,2019,Baixa
+AV070,Ribeirão Mata Porcos,2020,Baixa
+AV070,Ribeirão Mata Porcos,2021,Baixa
+AV070,Ribeirão Mata Porcos,2022,Baixa
+AV070,Ribeirão Mata Porcos,2023,Baixa
+AV070,Ribeirão Mata Porcos,2024,Baixa
+BV001,Rio das Velhas,2021,Classe Especial
+BV001,Rio das Velhas,2022,Classe Especial
+BV001,Rio das Velhas,2023,Classe Especial
+BV001,Rio das Velhas,2024,Classe Especial
+RD008,Córrego Tripuí,2020,Baixa
+RD008,Córrego Tripuí,2021,Media
+RD008,Córrego Tripuí,2022,Baixa
+RD008,Córrego Tripuí,2023,Baixa
+RD008,Córrego Tripuí,2024,Baixa
+RD010,Rio Mainart,2020,Baixa
+RD010,Rio Mainart,2021,Baixa
+RD010,Rio Mainart,2022,Baixa
+RD010,Rio Mainart,2023,Baixa
+RD010,Rio Mainart,2024,Baixa
