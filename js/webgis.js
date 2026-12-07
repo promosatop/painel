@@ -20,6 +20,10 @@ var GRUPOS=[
  {t:'Relevo',c:[
   {id:'mde',n:'Altitude e relevo sombreado (Topodata 30 m)',k:'img',o:.8,src:'Topodata/INPE (30 m), via IDE-Sisema; relevo sombreado PromoSAT'},
   {id:'dec',n:'Declividade (classes Embrapa)',w:'ide_0201_mg_decliv_topodata',o:.6,src:'Topodata/INPE, via IDE-Sisema'}]},
+ {t:'Atrativos naturais',c:[
+  {id:'cac',n:'Cachoeiras e poços de banho',k:'atr',src:'OpenStreetMap; balneabilidade: UFOP e Prefeitura (2022)'},
+  {id:'tri',n:'Trilhas e caminhos',k:'atr',src:'OpenStreetMap (colaborativo)'},
+  {id:'mir',n:'Mirantes, picos e grutas',k:'atr',src:'OpenStreetMap (colaborativo)'}]},
  {t:'Patrimônio cultural',c:[
   {id:'tfe',n:'Perímetro tombado pelo Iphan (federal)',k:'pmop',pl:'pmop:ide_rvpd_lim_tombamento_fed_iphan_2026_pol',cor:'#9a2f8a',src:'Iphan, via IDE Ouro Preto (2026), ao vivo'},
   {id:'tes',n:'Perímetro tombado pelo Iepha (estadual)',k:'pmop',pl:'pmop:ide_rvpd_lim_tombamento_est_iepha_2026_pol',cor:'#1f6fb2',dash:true,src:'Iepha-MG, via IDE Ouro Preto (2026), ao vivo'},
@@ -188,6 +192,30 @@ function imgLayer(L){var g=window.L.layerGroup(),op=L.op||L.o||.8;
  window.L.marker([-20.4304,-43.4751],{icon:tri}).bindPopup('<div class="wg-pop"><h5>Pico do Itacolomi</h5><table><tr><td>Altitude</td><td>1.772 m</td></tr><tr><td>Município</td><td>Mariana (cerca de 800 m além da divisa com Ouro Preto)</td></tr></table><div class="sub">Limites municipais: IDE-Sisema.</div></div>').addTo(g);
  g.setOpacity=function(v){op=v;ov.setOpacity(v);};
  return g;}
+var ACOR={aberto:'#2e9d4f',sem_info:'#f2c14e',restrito:'#c62828'},ANOME={aberto:'Visitação conhecida',sem_info:'Sem informação de acesso',restrito:'Acesso restrito ou particular'};
+var TCOR={cachoeira:'#1f78b4',poco:'#4fb3e8',mirante:'#8e24aa',pico:'#6d4c41',gruta:'#5b3a8c',nascente:'#26a69a'},TNOME={cachoeira:'Cachoeira',poco:'Poço ou área de banho',mirante:'Mirante',pico:'Pico',gruta:'Gruta ou entrada de caverna',nascente:'Bica ou fonte'};
+var BALC={'Excelente':'#1b7f3b','Muito Boa':'#2e9d4f','Satisfatória':'#7cb342','Própria':'#2e9d4f','Imprópria':'#c62828'};
+function atrData(){return getGJ('atr','dados/mapa_atrativos.json');}
+function atrPop(a){var r=function(k,v){return v?'<tr><td>'+k+'</td><td>'+v+'</td></tr>':'';};
+ var bal=a.balneab?'<span style="color:'+(BALC[a.condicao]||BALC[a.balneab]||'#333')+';font-weight:600">'+esc(a.balneab)+(a.condicao&&a.condicao!==a.balneab?' ('+esc(a.condicao.toLowerCase())+')':'')+'</span> no estudo de 2022'+(a.nome_bal&&a.nome_bal!==a.nome?' ("'+esc(a.nome_bal)+'")':''):'';
+ return '<div class="wg-pop"><button class="wg-fxbtn" data-la="'+a.lat+'" data-lo="'+a.lon+'">Ficha deste lugar: o que vale aqui</button><h5>'+esc(a.nome||TNOME[a.tipo])+'</h5><table>'+r('Tipo',TNOME[a.tipo])+r('Acesso','<span style="color:'+(a.acesso==='sem_info'?'#8a6d00':ACOR[a.acesso])+';font-weight:600">'+ANOME[a.acesso]+'</span>')+r('Unidade de conservação',a.uc?esc(a.uc):'')+r('Balneabilidade',bal)+r('Altitude',a.ele?esc(String(a.ele).replace('.',','))+' m':'')+'</table>'+
+  (a.acesso==='sem_info'?'<div class="sub" style="font-size:11px;margin-top:4px">Muitas cachoeiras ficam em propriedades particulares: peça autorização ao dono antes de entrar.</div>':'')+
+  (a.balneab?'<div class="sub" style="font-size:11px;margin-top:4px">A qualidade da água muda com a chuva: depois de temporais, evite o banho por 24 a 48 horas.</div>':'')+
+  '<div style="margin-top:6px;font-size:12px"><a href="https://www.google.com/maps/dir/?api=1&destination='+a.lat+','+a.lon+'" target="_blank" rel="noopener">Como chegar</a>'+(a.osm?' · <a href="https://www.openstreetmap.org/'+esc(a.osm)+'" target="_blank" rel="noopener">Ver ou corrigir no OpenStreetMap</a>':'')+'</div></div>';}
+function atrLayer(L){var g=window.L.featureGroup();
+ atrData().then(function(d){
+  if(L.id==='tri'){var n=0,km=0;(d.trilhas||[]).forEach(function(t){var cor=t.acesso==='restrito'?'#c62828':(t.tipo==='rota'?'#e76f00':'#8d5524');n++;km+=t.km||0;
+    var pl=window.L.polyline(t.linhas.map(function(l){return l.map(function(c){return [c[1],c[0]];});}),{color:cor,weight:t.tipo==='rota'?4:3,opacity:.9,dashArray:t.tipo==='rota'?null:'6 4'});
+    pl.bindPopup('<div class="wg-pop"><h5>'+esc(t.nome||'Trilha sem nome')+'</h5><table><tr><td>Tipo</td><td>'+(t.tipo==='rota'?'Rota de caminhada':'Trilha ou caminho')+'</td></tr><tr><td>Extensão no município</td><td>cerca de '+nfd(t.km,1)+' km</td></tr><tr><td>Acesso</td><td>'+ANOME[t.acesso]+'</td></tr>'+(t.sac?'<tr><td>Dificuldade (SAC)</td><td>'+esc(t.sac.replace(/_/g,' '))+'</td></tr>':'')+'</table><div class="sub" style="font-size:11px;margin-top:4px">Traçado do OpenStreetMap, feito por voluntários. Não vá sozinho, avise alguém do roteiro e evite trilhas em dias de chuva.</div><div style="margin-top:6px;font-size:12px"><a href="https://www.openstreetmap.org/'+esc(t.osm)+'" target="_blank" rel="noopener">Ver ou corrigir no OpenStreetMap</a></div></div>');pl.addTo(g);});
+   LIVE.tri=nfd(n)+' trilhas e rotas, cerca de '+nfd(km)+' km.';}
+  else{var tipos=L.id==='cac'?['cachoeira','poco']:['mirante','pico','gruta','nascente'],n=0;
+   (d.pontos||[]).forEach(function(a){if(tipos.indexOf(a.tipo)<0)return;n++;
+    var m=L.id==='cac'?window.L.circleMarker([a.lat,a.lon],{radius:8,color:TCOR[a.tipo],weight:3,fillColor:ACOR[a.acesso],fillOpacity:1,bubblingMouseEvents:false}):window.L.circleMarker([a.lat,a.lon],{radius:6,color:'#fff',weight:1.5,fillColor:TCOR[a.tipo],fillOpacity:1,bubblingMouseEvents:false});
+    m.bindPopup(atrPop(a),{maxWidth:300});if(a.nome)m.bindTooltip(a.nome,{direction:'top',offset:[0,-6]});m.addTo(g);});
+   LIVE[L.id]=nfd(n)+(L.id==='cac'?' cachoeiras e poços.':' pontos.');}
+  legend();
+ }).catch(function(){LIVE[L.id]='Dados ainda não disponíveis.';legend();});
+ return g;}
 function setOp(L,v){L.op=+v;var lay=ACTIVE[L.id];if(!lay)return;if(lay.setOpacity)lay.setOpacity(L.op);else if(lay.eachLayer)lay.eachLayer(function(p){if(p.setStyle)p.setStyle({fillOpacity:L.op});});}
 function toggle(L,on){
  var it=item(L);if(it)it.classList.toggle('on',on);
@@ -202,6 +230,7 @@ function toggle(L,on){
   else if(L.k==='alt'){lay=altLayer(L);}
   else if(L.k==='fog'){lay=fogLayer(L);}
   else if(L.k==='img'){lay=imgLayer(L);}
+  else if(L.k==='atr'){lay=atrLayer(L);}
   else lay=geoLayer(L);
   if(lay){lay.addTo(MAP);ACTIVE[L.id]=lay;}
   ['ada','bar','lim'].forEach(function(id){var a=ACTIVE[id];if(a&&id!==L.id){if(a.bringToFront)a.bringToFront();else if(a.eachLayer)a.eachLayer(function(p){if(p.bringToFront)p.bringToFront();});}});
@@ -221,6 +250,9 @@ function legend(){
  if(ACTIVE.fog){h+='<b>Focos de calor (INPE)</b>'+(LIVE.fog?'<div>'+LIVE.fog+'</div>':'<div>Carregando…</div>')+'<div class="sub" style="font-size:11px">Satélite de referência do INPE, que permite comparar anos. Um foco indica fogo ativo no momento da passagem do satélite, não a área queimada. Fonte: Programa Queimadas/INPE, ao vivo.</div>';}
  if(ACTIVE.rel){var nr=REL.filter(function(r){return isFinite(parseFloat(r.lat));}).length;h+='<b>Relatos verificados</b>'+(nr?'<div>'+nr+' relato(s) publicado(s), localização aproximada</div>':'<div>Ainda não há relatos publicados</div>');}
  if(ACTIVE.mde)h+='<b>Altitude e relevo sombreado</b><div style="height:12px;border-radius:3px;background:linear-gradient(90deg,#ffffe9,#feeeb0,#fec663,#f28c3b,#c25f29,#7d462b)"></div><div style="display:flex;justify-content:space-between;font-size:11px"><span>600 m</span><span>1.250 m</span><span>1.900 m</span></div><div><span style="color:#C2531B">&#9733;</span> Ponto mais alto de Ouro Preto (cerca de 1.890 m)</div><div><span style="color:#fffcd8;text-shadow:0 0 1px #1c1b19,0 0 2px #1c1b19">&#9733;</span> Ponto mais baixo de Ouro Preto (cerca de 680 m)</div><div>&#9650; Pico do Itacolomi (1.772 m, em Mariana)</div><div class="sub" style="font-size:11px">Clique no mapa para ver a altitude do ponto. Fonte: Topodata/INPE (30 m), via IDE-Sisema</div>';
+ if(ACTIVE.cac)h+='<b>Cachoeiras e poços</b>'+[['aberto','Visitação conhecida (parque, ponto monitorado ou atrativo turístico)'],['sem_info','Sem informação de acesso: pode ser área particular'],['restrito','Acesso restrito ou particular']].map(function(x){return '<div><span class="wg-sw" style="background:'+ACOR[x[0]]+';border-radius:50%;border:2px solid #1f78b4"></span>'+x[1]+'</div>';}).join('')+'<div class="sub" style="font-size:11px">'+(LIVE.cac||'')+' Clique para ver a balneabilidade (UFOP/Prefeitura, 2022), quando houver.</div>';
+ if(ACTIVE.tri)h+='<b>Trilhas e caminhos</b><div><span class="wg-sw" style="background:#8d5524;height:3px;vertical-align:3px"></span>Trilha ou caminho com nome</div><div><span class="wg-sw" style="background:#e76f00;height:4px;vertical-align:3px"></span>Rota de caminhada</div><div><span class="wg-sw" style="background:#c62828;height:3px;vertical-align:3px"></span>Acesso restrito</div><div class="sub" style="font-size:11px">'+(LIVE.tri||'')+' Traçado colaborativo do OpenStreetMap: confira as condições antes de sair.</div>';
+ if(ACTIVE.mir)h+='<b>Mirantes, picos e grutas</b>'+[['mirante','Mirante'],['pico','Pico'],['gruta','Gruta ou entrada de caverna'],['nascente','Bica ou fonte']].map(function(x){return '<div><span class="wg-sw" style="background:'+TCOR[x[0]]+';border-radius:50%"></span>'+x[1]+'</div>';}).join('');
  if(ACTIVE.ucm)h+='<b>UCs municipais</b><div><span class="wg-sw" style="background:#43a047;border:1px solid #1b5e20"></span>Proteção integral (6 UCs; 4 não constam do IDE-Sisema)</div>';
  if(ACTIVE.zon){h+='<b>Zoneamento de 2011</b>';ZON.forEach(function(z){h+='<div><span class="wg-sw" style="background:'+(ZCOR[z.zona]||'#999')+'"></span>'+esc(z.zona)+(ZNOME[z.zona]?' – '+ZNOME[z.zona]:'')+'</div>';});}
  GRUPOS.forEach(function(g){g.c.forEach(function(L){if(L.w&&ACTIVE[L.id])h+='<b>'+esc(L.n)+(L.ano?' ('+L.ano+')':'')+'</b><img alt="" loading="lazy" src="'+IDE+'?service=WMS&request=GetLegendGraphic&format=image/png&version=1.1.1&layer='+encodeURIComponent(wmsName(L))+'&legend_options=fontAntiAliasing:true;fontSize:10">'+'<div class="sub" style="font-size:11px">Fonte: '+esc(L.src)+'</div>';});});

@@ -866,6 +866,8 @@ def atrativos():
         nome = (t.get("name") or "").strip()
         if tipo == "nascente" and not re.search(r"bica|fonte|chafariz|mina d", nome, re.I):
             continue
+        if tipo == "pico" and not re.search(r"morro|pico|serra|pedra|alto|monte|ponta|cume|itacolomi", nome, re.I):
+            continue
         feats.append({"tipo": tipo, "nome": nome, "acesso": acesso(t), "lat": round(la, 5), "lon": round(lo, 5),
                       "ele": t.get("ele", ""), "osm": f"{e['type']}/{e['id']}", "fonte": "OpenStreetMap"})
     # balneabilidade (UFOP, 2022) no webGIS da Prefeitura
@@ -874,8 +876,16 @@ def atrativos():
     bal = get_json(PMOP_WFS + "?" + urllib.parse.urlencode(q), timeout=200)["features"]
     for f in bal:
         lo, la = f["geometry"]["coordinates"][:2]; pr = f["properties"]
-        perto = [x for x in feats if x["tipo"] in ("cachoeira", "poco") and abs(x["lat"] - la) < .003 and abs(x["lon"] - lo) < .003]
-        alvo = min(perto, key=lambda x: (x["lat"] - la) ** 2 + (x["lon"] - lo) ** 2) if perto else None
+        def pal(t):
+            return {w for w in norm(t).split() if len(w) > 3 and w not in ("cachoeira", "cascata", "poco", "ponte", "das", "dos")}
+        perto = []
+        for x in feats:
+            if x["fonte"] != "OpenStreetMap" or x.get("balneab") or x["tipo"] not in ("cachoeira", "poco"):
+                continue
+            dm = ((x["lat"] - la) ** 2 + ((x["lon"] - lo) * .94) ** 2) ** .5 * 111000
+            if dm < 80 or (dm < 400 and pal(x["nome"]) & pal(pr["nome"])) or (dm < 400 and norm(pr["nome"]).replace("3", "tres") in norm(x["nome"])):
+                perto.append((dm, x))
+        alvo = min(perto, key=lambda z: z[0])[1] if perto else None
         if alvo is None:
             alvo = {"tipo": "cachoeira" if re.search(r"cachoeira|cascata|pingos|moinhos|castelinho", pr["nome"], re.I) else "poco",
                     "nome": "", "acesso": "aberto", "lat": round(la, 5), "lon": round(lo, 5), "ele": "", "osm": "", "fonte": "UFOP/Prefeitura"}
@@ -884,6 +894,30 @@ def atrativos():
         alvo["acesso"] = "aberto" if alvo["acesso"] != "restrito" else "restrito"
         if not alvo["nome"]:
             alvo["nome"] = alvo["nome_bal"]
+    # pontos dentro de parques abertos à visitação (Itacolomi, estadual; Andorinhas, municipal)
+    parques = []
+    try:
+        for f in wfs("ide_2010_mg_unidades_conservacao_estaduais_pol", bbox=M["bbox"]):
+            n = f["properties"].get("nome_uc") or ""
+            if re.search(r"itacolomi", n, re.I):
+                parques.append((n, shape(f["geometry"]).buffer(0)))
+    except Exception:
+        pass
+    try:
+        q = {"service": "WFS", "version": "1.0.0", "request": "GetFeature", "typeName": "pmop:ide_ramb_op_uc_mun_2023_pol",
+             "outputFormat": "application/json", "srsName": "EPSG:4326"}
+        for f in get_json(PMOP_WFS + "?" + urllib.parse.urlencode(q), timeout=200)["features"]:
+            n = next((str(v) for k, v in f["properties"].items() if v and re.search(r"nome|uc|denomin", k, re.I) and re.search(r"[a-z]", str(v), re.I)), "")
+            if re.search(r"andorinhas", n, re.I) and re.search(r"parque", n, re.I):
+                parques.append((n, shape(f["geometry"]).buffer(0)))
+    except Exception:
+        pass
+    for x in feats:
+        for n, g in parques:
+            if g.contains(Point(x["lon"], x["lat"])):
+                x["uc"] = n
+                if x["acesso"] == "sem_info":
+                    x["acesso"] = "aberto"
     # trilhas
     trilhas = []
     for e in lin:
@@ -906,10 +940,15 @@ def atrativos():
         if not out:
             continue
         nome = (t.get("name") or "").strip()
+        if re.match(r"(rua|beco|travessa|avenida|escadaria|ladeira|praca|praça)\b", nome, re.I):
+            continue
         km = sum(LineString(c).length for c in out) * 104  # graus -> km, aproximado nesta latitude
         if e["type"] == "way" and km < 0.15:
             continue
-        trilhas.append({"tipo": "rota" if e["type"] == "relation" else "trilha", "nome": nome, "acesso": acesso(t),
+        ac = acesso(t)
+        if ac == "sem_info" and any(g.intersects(LineString(out[0])) for _, g in parques):
+            ac = "aberto"
+        trilhas.append({"tipo": "rota" if e["type"] == "relation" else "trilha", "nome": nome, "acesso": ac,
                         "sac": t.get("sac_scale", ""), "km": round(km, 1), "linhas": out, "osm": f"{e['type']}/{e['id']}"})
     # junta trechos com o mesmo nome
     jt = {}
@@ -929,7 +968,7 @@ def atrativos():
         return False, "sem mudança"
     open(p, "w", encoding="utf-8").write(novo)
     from collections import Counter as C
-    return True, ", ".join(f"{k}: {v}" for k, v in C(x["tipo"] for x in feats).items()) + f", trilhas e rotas: {len(jt)}"
+    return True, ", ".join(f"{k}: {v}" for k, v in C(x["tipo"] for x in feats).items()) + f", trilhas e rotas: {len(jt)}; parques: {len(parques)}"
 
 
 FONTES = [
