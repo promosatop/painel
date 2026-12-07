@@ -809,18 +809,24 @@ OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.sy
             "https://overpass.private.coffee/api/interpreter"]
 
 
-def overpass(q):
+def overpass(q, tentativas=7):
+    """Consulta o Overpass com espera crescente entre tentativas (os servidores públicos ficam lotados)."""
     erro = None
-    for u in OVERPASS:
-        try:
-            req = urllib.request.Request(u, data=urllib.parse.urlencode({"data": q}).encode(), headers=UA)
-            with urllib.request.urlopen(req, timeout=300) as r:
-                t = r.read().decode("utf-8")
-            if t.lstrip().startswith("{"):
-                return json.loads(t)["elements"]
-            erro = t[:200]
-        except Exception as e:
-            erro = e
+    for i in range(tentativas):
+        for u in OVERPASS:
+            try:
+                req = urllib.request.Request(u, data=urllib.parse.urlencode({"data": q}).encode(), headers=UA)
+                with urllib.request.urlopen(req, timeout=300) as r:
+                    t = r.read().decode("utf-8")
+                if t.lstrip().startswith("{"):
+                    j = json.loads(t)
+                    if "remark" in j and not j.get("elements"):
+                        erro = j["remark"][:200]; continue
+                    return j["elements"]
+                erro = re.sub(r"<[^>]+>|\s+", " ", t)[:200]
+            except Exception as e:
+                erro = e
+        time.sleep(min(30 * 2 ** i, 300))
     raise RuntimeError(f"Overpass indisponível: {erro}")
 
 
