@@ -743,6 +743,67 @@ def pmop_ficha():
     return True, ", ".join(f"{k}: {len(v)}" for k, v in out["camadas"].items())
 
 
+# ---------------------------------------------- endereços do Censo 2022 (CNEFE/IBGE) para a busca do mapa
+CNEFE = ("https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/"
+         "Arquivos_CNEFE/CSV/Municipio/31_MG/3146107_OURO_PRETO.zip")
+
+
+def cnefe():
+    """Índice de logradouros e números com coordenadas (CNEFE, Censo 2022) para a busca de endereços do mapa.
+    Guarda só logradouro, localidade, número, CEP e coordenada: nenhum nome de pessoa ou estabelecimento."""
+    z = zipfile.ZipFile(io.BytesIO(get(CNEFE, timeout=300)))
+    nome = next(n for n in z.namelist() if n.lower().endswith(".csv"))
+    raw = z.read(nome)
+    try:
+        txt = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        txt = raw.decode("latin-1")
+    sep = ";" if txt[:2000].count(";") > txt[:2000].count(",") else ","
+    rd = csv.DictReader(io.StringIO(txt), delimiter=sep)
+    cols = {c.upper(): c for c in rd.fieldnames}
+    def col(r, k):
+        c = cols.get(k)
+        return (r.get(c) or "").strip() if c else ""
+    ruas, ceps = {}, defaultdict(list)
+    for r in rd:
+        try:
+            la = float(col(r, "LATITUDE").replace(",", ".")); lo = float(col(r, "LONGITUDE").replace(",", "."))
+        except ValueError:
+            continue
+        nv = col(r, "NV_GEO_COORD") or "9"
+        log = " ".join(x for x in (col(r, "NOM_TIPO_SEGLOGR"), col(r, "NOM_TITULO_SEGLOGR"), col(r, "NOM_SEGLOGR")) if x)
+        if not log:
+            continue
+        loc = col(r, "DSC_LOCALIDADE")
+        try:
+            num = int(re.sub(r"\D", "", col(r, "NUM_ENDERECO")) or 0)
+        except ValueError:
+            num = 0
+        x, y = round((lo + 43.94) * 1e5), round((la + 20.64) * 1e5)
+        k = (log.title(), loc.title())
+        d = ruas.setdefault(k, {})
+        if num not in d or nv < d[num][2]:
+            d[num] = (x, y, nv)
+        cep = re.sub(r"\D", "", col(r, "CEP"))
+        if len(cep) == 8 and nv <= "3":
+            ceps[cep].append((x, y))
+    out = {"fonte": "IBGE, Cadastro Nacional de Endereços para Fins Estatísticos (CNEFE), Censo 2022",
+           "origem": "lon=x/1e5-43.94, lat=y/1e5-20.64", "ruas": [], "ceps": {}}
+    for (log, loc), d in sorted(ruas.items()):
+        pts = sorted(d.items())
+        out["ruas"].append([log, loc, [[n, v[0], v[1]] for n, v in pts]])
+    for c, v in ceps.items():
+        v.sort()
+        out["ceps"][c] = list(v[len(v) // 2])
+    novo = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
+    p = os.path.join(DADOS, "enderecos_cnefe.json")
+    velho = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
+    if novo == velho:
+        return False, "sem mudança"
+    open(p, "w", encoding="utf-8").write(novo)
+    return True, f"{len(out['ruas'])} logradouros, {sum(len(r[2]) for r in out['ruas'])} números, {len(out['ceps'])} CEPs"
+
+
 FONTES = [
     ("Cadastro estadual de barragens (IDE-Sisema)", "mineracao_barragens.csv", barragens),
     ("Processos minerários da ANM (IDE-Sisema)", "mineracao_processos_anm_fase.csv", processos_anm),
@@ -755,6 +816,7 @@ FONTES = [
     ("Fontes consultadas ao vivo pelo mapa", "(sem arquivo)", fontes_ao_vivo),
     ("Links externos do painel", "(sem arquivo)", links),
     ("Prefeitura de Ouro Preto, tombamentos e bairros (IDE-OP)", "mapa_pmop_ficha.json", pmop_ficha),
+    ("IBGE, endereços do Censo 2022 (CNEFE)", "enderecos_cnefe.json", cnefe),
 ]
 # CFEM por substância: o servidor da ANM derruba o download a partir do GitHub Actions
 # (conexão reiniciada). A função cfem() fica disponível para rodar à mão:
