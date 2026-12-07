@@ -616,13 +616,13 @@ function fxBusca(q){var res=document.getElementById('wgRes');if(!q.trim())return
 function fxGps(bt){if(!navigator.geolocation){bt.textContent='Localização indisponível';return;}var o=bt.textContent;bt.textContent='Localizando…';
  navigator.geolocation.getCurrentPosition(function(p){bt.textContent=o;openFicha(p.coords.latitude,p.coords.longitude,'Minha localização');},function(){bt.textContent=o;var r=document.getElementById('wgRes');if(r)r.innerHTML='<p class="sub">Não foi possível obter sua localização. Permita o acesso no navegador ou busque o endereço.</p>';},{enableHighAccuracy:true,timeout:15000});}
 /* --- antes e depois (Sentinel-2 cloudless, EOX) --- */
-function eox(y){var l=y==='2016'?'s2cloudless_3857':'s2cloudless-'+y+'_3857';return window.L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/'+l+'/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg',{maxZoom:18,maxNativeZoom:15,attribution:'Sentinel-2 cloudless '+y+' – <a href="https://s2maps.eu" target="_blank" rel="noopener">s2maps.eu</a>, EOX IT Services (contém dados Copernicus Sentinel modificados)'});}
+function eox(y){var l=y==='2016'?'s2cloudless_3857':'s2cloudless-'+y+'_3857';return window.L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/'+l+'/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg',{maxZoom:20,maxNativeZoom:15,attribution:'Sentinel-2 cloudless '+y+' – <a href="https://s2maps.eu" target="_blank" rel="noopener">s2maps.eu</a>, EOX IT Services (contém dados Copernicus Sentinel modificados)'});}
 function swClip(){if(!SW.on)return;var sz=MAP.getSize(),nw=MAP.containerPointToLayerPoint([0,0]),se=MAP.containerPointToLayerPoint(sz),x=nw.x+sz.x*SW.pos;
  MAP.getPane('swA').style.clip='rect('+nw.y+'px,'+x+'px,'+se.y+'px,'+nw.x+'px)';MAP.getPane('swB').style.clip='rect('+nw.y+'px,'+se.x+'px,'+se.y+'px,'+x+'px)';
  var ln=document.querySelector('.wg-swline');if(ln)ln.style.left=(SW.pos*100)+'%';}
 function swSet(on){SW.on=on;var bt=document.getElementById('wgSwipe');if(bt)bt.classList.toggle('on',on);var ui=document.querySelector('.wg-swui');
  if(SW.la){MAP.removeLayer(SW.la);MAP.removeLayer(SW.lb);SW.la=SW.lb=null;}if(ui)ui.remove();
- if(on){if(!MAP.getPane('swA')){MAP.createPane('swA').style.zIndex=250;MAP.createPane('swB').style.zIndex=250;}
+ if(on){if(MAP.getZoom()>16)MAP.setZoom(16);if(!MAP.getPane('swA')){MAP.createPane('swA').style.zIndex=250;MAP.createPane('swB').style.zIndex=250;}
   SW.la=eox(SW.a);SW.la.options.pane='swA';SW.la.addTo(MAP);SW.lb=eox(SW.b);SW.lb.options.pane='swB';SW.lb.addTo(MAP);
   var opt=function(sel){return SWY.map(function(y){return '<option'+(y===sel?' selected':'')+'>'+y+'</option>';}).join('');};
   ui=document.createElement('div');ui.className='wg-swui';ui.innerHTML='<div class="wg-swline"></div><input type="range" min="0" max="1" step="0.001" value="'+SW.pos+'" aria-label="Mover a cortina entre as duas imagens"><div class="wg-swlab a">Antes<select data-sw="a" aria-label="Ano da imagem da esquerda">'+opt(SW.a)+'</select></div><div class="wg-swlab b">Depois<select data-sw="b" aria-label="Ano da imagem da direita">'+opt(SW.b)+'</select></div>';
