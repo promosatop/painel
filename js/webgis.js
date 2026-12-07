@@ -64,7 +64,7 @@ var GRUPOS=[
   {id:'inu',n:'Manchas de inundação (PAE de barragens)',w:'ide_1903_mg_mancha_inundacao_pae_pol',o:.5,src:'Feam, via IDE-Sisema'}]}
 ];
 function css(){var s=document.createElement('style');s.textContent=[
-'.wg{display:grid;grid-template-columns:300px 1fr;grid-template-rows:auto 1fr;grid-template-areas:"start map" "side map";gap:12px}',
+'.wg{display:grid;grid-template-columns:300px 1fr;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"start map" "side map";gap:12px}',
 '.wg-start{grid-area:start}.wg-side{grid-area:side}.wg-mapw{grid-area:map}',
 '.wg-side{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:12px 14px;min-height:0;overflow:auto;font-size:13px}',
 '.wg-start .wg-busca{margin:0;background:var(--surface-1)}.wg-pre{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.wg-pre .wg-btn{text-align:left;padding:7px 8px;line-height:1.25}',
