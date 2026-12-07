@@ -1023,8 +1023,14 @@ def risco_deslizamento():
 
 
 # ------------------------------------------- "Em tramitação": eventos minerários recentes (ANM)
-ANM_REL = re.compile(r"PROTOCOL|ALVAR|OUTORG|CONCED|CONCESS|GUIA|REQ LAV|REQUERIMENTO DE LAVRA|LICENCIAMENTO|DISPONIB|CESS|ARREND|"
-                     r"RELAT[ÓO]RIO.{0,20}APROV|PLANO DE APROVEITAMENTO|PAE|IMISS|LAVRA INICIADA|CADUC|INDEFER|NEGAD|EXTIN|RENÚNCIA|RENUNCIA", re.I)
+ANM_REL = re.compile(r"REQUERIMENTO|ALVAR|OUTORG|CONCESS|PORTARIA|GUIA|LICEN[ÇC]A AMBIENTAL|DISPONIB|\bCESS[ÃA]O|TRANSF|ARREND|"
+                     r"RELAT[ÓO]RIO.{0,25}APROV|PLANO DE APROVEITAMENTO|IMISS|LAVRA INICIADA|CADUC|INDEFER|NEGAD|EXTIN|REN[ÚU]NCIA|ARQUIV|AUTORIZA", re.I)
+
+
+def anm_relevante(ev):
+    """Olha só a ação (depois da barra), para não confundir a fase ou "processo" com o evento."""
+    a = ev.split("/", 1)[1] if "/" in ev else ev
+    return bool(ANM_REL.search(a)) and not re.search(r"TAH|MULTA|COBRAN", a, re.I)
 
 
 def tramitacao():
@@ -1052,7 +1058,7 @@ def tramitacao():
         num = str(pr.get("processo") or "")
         minera.append({"processo": num, "fase": (pr.get("fase") or "").title(), "subs": (pr.get("subs") or "").capitalize(),
                        "uso": pr.get("uso") or "", "area_ha": round(float(pr.get("area_ha") or 0), 1), "evento": texto.capitalize(),
-                       "data": d.isoformat(), "relevante": bool(ANM_REL.search(texto)), "lat": round(c.y, 5), "lon": round(c.x, 5)})
+                       "data": d.isoformat(), "relevante": anm_relevante(texto), "lat": round(c.y, 5), "lon": round(c.x, 5)})
     minera.sort(key=lambda x: (x["data"], x["processo"]), reverse=True)
     out = {"fontes": "ANM (Cadastro Mineiro/SIGMINE), via IDE-Sisema", "mineracao": minera}
     novo = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
