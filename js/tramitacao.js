@@ -1,4 +1,4 @@
-/* Tema Em tramitação: eventos minerários recentes (ANM) */
+/* Bloco Em tramitação, no tema Mineração: eventos minerários recentes (ANM) */
 (function(){
 var D=null;
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -12,7 +12,7 @@ function fill(){if(D)return;D={};fetch('dados/tramitacao.json',{cache:'no-cache'
  document.getElementById('trTiles').innerHTML=[[d.mineracao.length,'processos minerários no município com movimento na ANM nos últimos 12 meses'],[rel.filter(function(x){return x.data>=d90;}).length,'eventos relevantes na ANM nos últimos 90 dias'],[d.mineracao.filter(function(x){return x.data>=d90;}).length,'movimentos de qualquer tipo nos últimos 90 dias'],[(function(){var c={};rel.forEach(function(x){c[x.subs]=(c[x.subs]||0)+1;});var k=Object.keys(c).sort(function(a,b){return c[b]-c[a];})[0];return k?esc(k):'–';})(),'substância com mais eventos relevantes em 12 meses']].map(function(x){return '<div class="tile"><div class="v">'+x[0]+'</div><div class="l">'+x[1]+'</div></div>';}).join('');
  minLista();
  }).catch(function(){D=null;var t=document.querySelector('#trMin tbody');if(t)t.innerHTML='<tr><td colspan="6" class="sub">Dados ainda não disponíveis.</td></tr>';});}
-function check(){var s=document.getElementById('v-tramitacao');if(s&&s.classList.contains('on'))fill();}
+function check(){var s=document.getElementById('v-mineracao');if(s&&s.classList.contains('on'))fill();}
 document.addEventListener('input',function(e){if(e.target.id==='trQ')minLista();});document.addEventListener('change',function(e){if(e.target.id==='trAll')minLista();});
 window.addEventListener('hashchange',function(){setTimeout(check,80);});window.addEventListener('load',function(){setTimeout(check,400);});setInterval(check,1500);
 })();

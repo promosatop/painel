@@ -39,7 +39,6 @@
         <button role="menuitem" data-v="urbanizacao" aria-selected="false">Urbanização</button>
         <button role="menuitem" data-v="patrimonio" aria-selected="false">Patrimônio</button>
         <button role="menuitem" data-v="atrativos" aria-selected="false">Atrativos naturais</button>
-        <button role="menuitem" data-v="tramitacao" aria-selected="false">Em tramitação</button>
         <button role="menuitem" data-v="mineracao" aria-selected="false">Mineração</button>
         <button role="menuitem" data-v="saneamento" aria-selected="false">Água e saneamento</button>
         <button role="menuitem" data-v="riscos" aria-selected="false">Riscos e desastres</button>
@@ -414,21 +413,6 @@
     <p style="margin:0;line-height:1.55">O traçado das trilhas e a localização das cachoeiras vêm do OpenStreetMap, um mapa colaborativo feito por voluntários. Para ver mais percursos gravados por praticantes, use os links "Wikiloc" e "Strava" na lista acima ou nos balões do mapa: eles abrem o site de cada plataforma já no lugar escolhido, com as regras de uso dela (o mapa de calor do Strava pede uma conta gratuita). O PromoSAT-OP não copia nem republica esses dados. Se faltar uma cachoeira ou trilha, ou se o acesso mudou, corrija no <a href="https://www.openstreetmap.org/#map=12/-20.40/-43.55" target="_blank" rel="noopener">OpenStreetMap</a> (o painel se atualiza toda semana) ou envie um relato em <a href="#participe">Participe!</a>. As informações desta página são orientativas: condições de acesso, horários e preços mudam, então confirme com os parques, os guias locais e a Prefeitura antes de ir.</p>
   </div>
 </section>
-<section class="view" id="v-tramitacao">
-  <h2>Em tramitação</h2>
-  <p class="lead">O que está andando agora na mineração em Ouro Preto: os movimentos mais recentes dos processos minerários com área no município, registrados na Agência Nacional de Mineração (ANM). Atualizado toda semana, a partir de dados públicos oficiais.</p>
-  <div class="tiles" id="trTiles"><div class="tile"><div class="v">–</div><div class="l">Carregando…</div></div></div>
-  <div class="card" style="margin-top:12px">
-    <h3>Mineração: últimos movimentos na ANM (12 meses)</h3>
-    <p class="sub" style="margin-top:0">Cada linha é o evento mais recente de um processo minerário com área dentro do município. Por padrão aparecem os eventos que mudam a situação do processo (novos requerimentos, autorizações, concessões, guias de utilização, indeferimentos, renúncias); marque a opção para ver também despachos e trâmites de rotina.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px">
-      <input type="search" id="trQ" placeholder="Filtrar por substância, fase ou número" aria-label="Filtrar processos minerários" style="font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface-1);color:var(--text-primary);min-width:260px">
-      <label style="font-size:13px"><input type="checkbox" id="trAll"> mostrar também trâmites de rotina</label>
-    </div>
-    <div class="tablewrap" style="display:block;max-height:520px;overflow:auto"><table class="data" id="trMin"><thead><tr><th>Data</th><th>Processo</th><th>Fase</th><th>Substância</th><th>Último evento</th><th></th></tr></thead><tbody><tr><td colspan="6" class="sub">Carregando…</td></tr></tbody></table></div>
-    <div class="src"><span>ANM, Cadastro Mineiro (SIGMINE), via IDE-Sisema. Ter um processo na ANM não autoriza a lavra: é preciso também o licenciamento ambiental.</span></div>
-  </div>
-</section>
 <section class="view" id="v-mineracao">
   <h2>Mineração</h2>
   <p class="lead">A área minerada cresceu 25% em três anos, de 4.463 ha em 2022 para 5.587 ha em 2025. As áreas diretamente afetadas (ADAs) declaradas no licenciamento estadual mostram onde a mineração avança: nove em cada dez hectares das ADAs de mineração estão em Miguel Burnier e Antônio Pereira. Processos minerários da ANM, em alguma fase, cobrem 86% do município.</p>
@@ -461,6 +445,21 @@
     <p class="sub">Estruturas localizadas dentro do município, pelo cadastro estadual (ano-base 2024).</p>
     <div style="overflow-x:auto" id="mBar"></div>
     <div class="src"><span>Fonte: Feam, cadastro de barragens (IDE-Sisema)</span></div>
+  </div>
+  <div id="trBloco">
+  <h3 style="margin-top:28px">Em tramitação: últimos movimentos na ANM</h3>
+  <p class="sub">O que está andando agora na mineração em Ouro Preto: os movimentos mais recentes dos processos minerários com área no município, registrados na Agência Nacional de Mineração (ANM). Atualizado toda semana, a partir de dados públicos oficiais.</p>
+  <div class="tiles" id="trTiles"><div class="tile"><div class="v">–</div><div class="l">Carregando…</div></div></div>
+  <div class="card" style="margin-top:12px">
+    <h3>Processos com movimento nos últimos 12 meses</h3>
+    <p class="sub" style="margin-top:0">Cada linha é o evento mais recente de um processo minerário com área dentro do município. Por padrão aparecem os eventos que mudam a situação do processo (novos requerimentos, autorizações, concessões, guias de utilização, indeferimentos, renúncias); marque a opção para ver também despachos e trâmites de rotina.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px">
+      <input type="search" id="trQ" placeholder="Filtrar por substância, fase ou número" aria-label="Filtrar processos minerários" style="font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface-1);color:var(--text-primary);min-width:260px">
+      <label style="font-size:13px"><input type="checkbox" id="trAll"> mostrar também trâmites de rotina</label>
+    </div>
+    <div class="tablewrap" style="display:block;max-height:520px;overflow:auto"><table class="data" id="trMin"><thead><tr><th>Data</th><th>Processo</th><th>Fase</th><th>Substância</th><th>Último evento</th><th></th></tr></thead><tbody><tr><td colspan="6" class="sub">Carregando…</td></tr></tbody></table></div>
+    <div class="src"><span>ANM, Cadastro Mineiro (SIGMINE), via IDE-Sisema. Ter um processo na ANM não autoriza a lavra: é preciso também o licenciamento ambiental.</span></div>
+  </div>
   </div>
 </section>
 
@@ -866,7 +865,7 @@
 <script src="js/sobre.js?v=4"></script>
 <script src="js/atrativos.js?v=3"></script>
 <script src="js/app.js?v=1"></script>
-<script src="js/tramitacao.js?v=1"></script>
+<script src="js/tramitacao.js?v=2"></script>
 <script src="js/contador.js?v=3"></script>
 <script src="js/glossario.js?v=4"></script>
 <script src="js/temas2.js?v=1"></script>
