@@ -300,6 +300,7 @@ function fxCss(){var s=document.createElement('style');s.textContent=[
 '.wg-fx .pend{color:var(--text-secondary,#777);font-style:italic}',
 '.wg-fx ul{margin:2px 0;padding-left:16px}.wg-fx li{margin:2px 0}',
 '.wg-fx-f{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px}',
+'.wg-fx-of{margin:10px 14px 2px;padding:8px 10px;border-radius:8px;background:#fdf1e9;border:1px solid #e9b796;color:#5a2a0e;font-size:12px;line-height:1.4}.wg-fx-of b{display:block;margin-bottom:2px}',
 '.wg-fx-av{font-size:11px;color:var(--text-secondary,#666);padding:0 14px 12px;margin:0}',
 '.wg-pin{width:18px;height:18px;border-radius:50% 50% 50% 0;background:#c2531b;border:2px solid #fff;transform:rotate(-45deg);box-shadow:0 1px 4px rgba(0,0,0,.5)}',
 '.wg-fxbtn{display:block;width:100%;margin:0 0 6px;font:inherit;font-size:12px;font-weight:600;padding:5px 8px;border-radius:6px;border:0;background:#c2531b;color:#fff;cursor:pointer}',
@@ -316,7 +317,7 @@ function fxCss(){var s=document.createElement('style');s.textContent=[
 ].join('');document.head.appendChild(s);}
 function fxSideHtml(){return '<div class="wg-busca"><b>O que vale para este lugar?</b><form id="wgBusca"><input id="wgQ" type="search" placeholder="Rua e número, bairro ou distrito" aria-label="Buscar endereço em Ouro Preto"><button class="wg-btn pri">Buscar</button></form>'+
  '<div class="wg-bb"><button type="button" class="wg-btn" id="wgGps">Onde estou</button><button type="button" class="wg-btn" id="wgLink">Copiar link do mapa</button></div><div id="wgRes"></div>'+
- '<p class="sub" style="margin:6px 0 0;font-size:12px">Ou clique em qualquer ponto do mapa e escolha "Ficha deste lugar": zoneamento, patrimônio, natureza, mineração, risco e licenças por perto.</p></div>';}
+ '<p class="sub" style="margin:6px 0 0;font-size:12px">Ou clique em qualquer ponto do mapa e escolha "Ficha deste lugar": zoneamento, patrimônio, natureza, mineração, risco e licenças por perto.</p><p class="sub" style="margin:6px 0 0;font-size:11px"><b>Não é levantamento oficial:</b> para fins legais, consulte a Prefeitura.</p></div>';}
 function fetchT(u,ms){var c=window.AbortController?new AbortController():null;var t=setTimeout(function(){if(c)c.abort();},ms||30000);return fetch(u,c?{signal:c.signal}:{}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);return r;});}
 function retry(fn){return fn().catch(function(){return new Promise(function(ok){setTimeout(ok,1500);}).then(fn);});}
 function getGJ(id,url){if(GJ[id])return Promise.resolve(GJ[id]);return fetch(url).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){GJ[id]=d;return d;});}
@@ -359,9 +360,10 @@ function openFicha(la,lo,label,noFly){
  if(FX.mk)MAP.removeLayer(FX.mk);FX.mk=window.L.marker(FX.pt,{icon:window.L.divIcon({className:'',html:'<div class="wg-pin"></div>',iconSize:[18,18],iconAnchor:[9,22]}),keyboard:false,zIndexOffset:1000}).addTo(MAP);
  MAP.closePopup();if(!noFly)MAP.setView(FX.pt,Math.max(MAP.getZoom(),16));
  var b=fxBox();FX.sec={};var h='<div class="wg-fx-h"><div><small>Ficha do lugar</small><h4 id="fxT">'+esc(label||'Ponto selecionado no mapa')+'</h4><div class="sub" style="font-size:12px">'+la.toFixed(5).replace('.',',')+' ; '+lo.toFixed(5).replace('.',',')+'</div></div><button class="wg-x" aria-label="Fechar a ficha">×</button></div>';
+ h+='<div class="wg-fx-of" role="note"><b>Não é um levantamento oficial.</b>Esta ficha reúne dados públicos para orientação. Informações oficiais sobre o que é permitido num imóvel ou terreno (zoneamento, parâmetros de construção, tombamento) só podem ser obtidas na Prefeitura de Ouro Preto, por meio de consulta prévia ou certidão.</div>';
  SEC.forEach(function(s){FX.sec[s[0]]={rows:[],pend:0};h+='<section><h5>'+s[1]+'</h5><table id="fx-'+s[0]+'"></table></section>';});
  h+='<div class="wg-fx-f"><button class="wg-btn pri" id="fxPrint">Imprimir ou salvar em PDF</button><button class="wg-btn" id="fxShare">Copiar link desta ficha</button></div>'+
-  '<p class="wg-fx-av">Ficha informativa, gerada automaticamente em '+new Date().toLocaleDateString('pt-BR')+' com dados públicos da Prefeitura, do Sisema, da ANM, do IBGE, do MapBiomas e do PromoSAT-OP. Posições e distâncias são aproximadas. Não substitui certidão, consulta prévia, licença ou parecer dos órgãos competentes (Prefeitura de Ouro Preto, Iphan, Iepha, Semad, IEF, ANM). Em emergência com barragem, ligue 199 (Defesa Civil) ou 193 (Bombeiros).</p>';
+  '<p class="wg-fx-av"><b>Aviso:</b> ficha gerada automaticamente em '+new Date().toLocaleDateString('pt-BR')+' pelo PromoSAT-OP (UFOP), um projeto de extensão universitária, com dados públicos da Prefeitura, do Sisema, da ANM, do IBGE e do MapBiomas. Não é documento oficial, não tem valor legal e pode conter erros, defasagens ou imprecisões de posição; as distâncias são aproximadas. O levantamento oficial só pode e deve ser feito pela Prefeitura de Ouro Preto (consulta prévia ou certidão de uso e ocupação do solo) e, conforme o caso, pelo Iphan, Iepha, Semad, IEF e ANM. Não use esta ficha para comprar, vender, parcelar ou construir sem essa consulta. Em emergência com barragem, ligue 199 (Defesa Civil) ou 193 (Bombeiros).</p>';
  b.innerHTML=h;b.scrollTop=0;if(window.innerWidth<=820)setTimeout(function(){b.scrollIntoView({behavior:'smooth',block:'start'});},100);
  writeHash();
  var live=function(){return seq===FX.seq;};
