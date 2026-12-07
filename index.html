@@ -257,6 +257,18 @@
       <div class="tablewrap" id="t-cSil"></div>
     </div>
   </div>
+  <div class="card" style="margin-top:12px" id="appCard">
+    <h3>Áreas de preservação permanente (APPs): quanto ainda tem vegetação nativa</h3>
+    <p class="sub" style="margin-top:0">APPs são as margens de rios e nascentes, os entornos de represas, os topos de morro e as encostas muito íngremes, que o Código Florestal manda manter com vegetação. O PromoSAT-OP cruzou as APPs mapeadas pela Semad (Zoneamento Ambiental Produtivo de Ouro Preto) e pelo MapCAR com a cobertura do solo do MapBiomas.</p>
+    <div class="tiles" id="appTiles"><div class="tile"><div class="v">–</div><div class="l">Carregando…</div></div></div>
+    <div class="grid g2" style="margin-top:10px">
+      <div><h4 style="margin:4px 0 6px">O que ocupa as APPs sem vegetação nativa (2025)</h4><div id="appUsos"></div></div>
+      <div><h4 style="margin:4px 0 6px">Por tipo de APP</h4><table class="data small" id="appTipos"><thead><tr><th>Tipo</th><th>Área (ha)</th><th>Sem vegetação nativa</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <h4 style="margin:12px 0 6px">APPs sem vegetação nativa, 1985–2025 (ha)</h4><div id="appSerie"></div>
+    <p class="sub" style="font-size:12px">Como ler: são indícios para priorizar a recuperação, não prova de irregularidade. O Código Florestal admite usos consolidados em APP até 22/7/2008, com regras de recomposição, e a classificação por satélite (30 m) tem erros, sobretudo em faixas estreitas. A verificação caso a caso é do IEF/Semad.</p>
+    <div class="src"><span>APPs: Semad (ZAP de Ouro Preto) e MapCAR, via IDE-Sisema; cobertura: MapBiomas Coleção 11; cruzamento: PromoSAT-OP</span><a class="linkbtn lk" href="#mapa?c=-20.39673,-43.66753,10.75&l=lim,dis,mask,apd,ap8&b=Sat%C3%A9lite">Ver no mapa →</a></div>
+  </div>
 </section>
 
 <!-- URBANIZACAO -->
@@ -833,10 +845,11 @@
 
 <script src="js/painel.js?v=12"></script>
 <script src="js/mineracao.js"></script>
-<script src="js/webgis.js?v=32"></script>
+<script src="js/webgis.js?v=34"></script>
 <script src="js/participe.js?v=2"></script>
 <script src="js/sobre.js?v=4"></script>
 <script src="js/atrativos.js?v=3"></script>
+<script src="js/app.js?v=1"></script>
 <script src="js/contador.js?v=3"></script>
 <script src="js/glossario.js?v=4"></script>
 <script src="js/temas2.js?v=1"></script>

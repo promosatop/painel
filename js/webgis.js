@@ -47,6 +47,13 @@ var GRUPOS=[
   {id:'rppn',n:'RPPNs',w:'ide_2010_mg_reservas_particulares_patrimonio_natural_pol',src:'IDE-Sisema'},
   {id:'mb',n:'Uso e cobertura da terra (MapBiomas)',w:'ide_1402_mg_uso_terra_mapbiomas_',ano:2025,o:.7,src:'MapBiomas, via IDE-Sisema'},
   {id:'apc',n:'Áreas prioritárias para conservação (ZEE)',w:'ide_2401_mg_areas_prioritarias_conservacao_pol',o:.5,src:'ZEE-MG, via IDE-Sisema'}]},
+ {t:'Código Florestal e CAR',c:[
+  {id:'apz',n:'APPs mapeadas: rios, nascentes, represas e declividade (Semad)',w:'ide_240222_op_apps_pol',o:.7,src:'Semad, Zoneamento Ambiental Produtivo (ZAP) de Ouro Preto, via IDE-Sisema'},
+  {id:'atm',n:'APPs de topo de morro (MapCAR)',w:'ide_210603_mg_rel_app_topo_morro_mapcar_os11_pol',o:.7,src:'MapCAR/Semad, via IDE-Sisema'},
+  {id:'apd',n:'APPs sem vegetação nativa em 2025, por uso',k:'apg',png:'dados/app_sem_vegetacao_2025.png',o:.9,src:'Cruzamento PromoSAT-OP: APPs (Semad e MapCAR) e MapBiomas 2025'},
+  {id:'ap8',n:'APPs que tinham vegetação nativa em 2008 e não têm mais',k:'apg',png:'dados/app_convertida_pos2008.png',o:.9,src:'Cruzamento PromoSAT-OP: APPs e MapBiomas 2008 e 2025'},
+  {id:'rl',n:'Reservas legais declaradas no CAR (2023)',k:'pmop',pl:'pmop:ide_ramb_op_reserva_legal_sicar_2023_pol',cor:'#2e7d32',src:'SiCAR, via webGIS da Prefeitura (2023); autodeclaratório'},
+  {id:'crc',n:'Imóveis rurais com APP a recompor declarada no CAR',w:'ide_210602_mg_imoveis_recomp_apps_declarado_car_pol',o:.6,src:'SiCAR/Semad, via IDE-Sisema; autodeclaratório'}]},
  {t:'Monitoramento ao vivo',c:[
   {id:'alt',n:'Alertas de desmatamento validados (MapBiomas Alerta, 2019 em diante)',k:'alt',src:'MapBiomas Alerta, ao vivo'},
   {id:'fog',n:'Focos de calor (INPE)',k:'fog',per:'ano',src:'Programa Queimadas/INPE, ao vivo'},
@@ -65,7 +72,7 @@ var GRUPOS=[
 ];
 function css(){var s=document.createElement('style');s.textContent=[
 '.wg{display:grid;grid-template-columns:300px 1fr;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"start map" "side map";gap:12px}',
-'.wg-start{grid-area:start}.wg-side{grid-area:side}.wg-mapw{grid-area:map}',
+'.wg-start{grid-area:start}.wg-side{grid-area:side}.wg-mapw{grid-area:map}@media (min-width:821px){#v-mapa .wg{height:660px}}',
 '.wg-side{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:12px 14px;min-height:0;overflow:auto;font-size:13px}',
 '.wg-start .wg-busca{margin:0;background:var(--surface-1)}.wg-pre{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.wg-pre .wg-btn{text-align:left;padding:7px 8px;line-height:1.25}',
 '.wg-side h4{margin:12px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink)}',
@@ -99,7 +106,7 @@ function buildSide(){
   h+='<div class="wg-it" id="wg-'+L.id+'"><label><input type="checkbox" data-l="'+L.id+'"'+(L.on?' checked':'')+'><span>'+L.n+'</span></label>';
   if(L.per){h+='<select data-per="'+L.id+'">';FPER.forEach(function(o){h+='<option value="'+o[0]+'"'+(o[0]===L.per?' selected':'')+'>'+o[1]+'</option>';});h+='</select>';}
   if(L.ano){h+='<select data-ano="'+L.id+'">';for(var y=2025;y>=1985;y--)h+='<option'+(y===L.ano?' selected':'')+'>'+y+'</option>';h+='</select>';}
-  if(L.w||L.k==='zon'||L.k==='ucm'||L.k==='des'||L.id==='ada')h+='<input type="range" min="0.1" max="1" step="0.05" value="'+(L.o||(L.w?.9:.75))+'" data-op="'+L.id+'" aria-label="Opacidade de '+esc(L.n)+'">';
+  if(L.w||L.k==='zon'||L.k==='ucm'||L.k==='des'||L.k==='apg'||L.id==='ada')h+='<input type="range" min="0.1" max="1" step="0.05" value="'+(L.o||(L.w?.9:.75))+'" data-op="'+L.id+'" aria-label="Opacidade de '+esc(L.n)+'">';
   h+='</div>';});});
  h+='<p class="sub" style="margin-top:12px">Camadas marcadas "via IDE-Sisema" vêm ao vivo do servidor do Sistema Estadual de Meio Ambiente e podem demorar a aparecer. Clique no mapa para ver os atributos das camadas ligadas.</p>';
  document.getElementById('wgSide').innerHTML=h;
@@ -257,6 +264,17 @@ function alertaInmet(){var host=document.getElementById('v-mapa');if(!host||docu
   var wg=host.querySelector('.wg');host.insertBefore(d,wg);
   d.querySelector('#wgAlChu').onclick=function(){var L=findL('chu'),cb=document.querySelector('[data-l="chu"]');if(cb)cb.checked=true;if(!ACTIVE.chu)toggle(L,true);MAP.setView([-20.40,-43.55],10.5);document.getElementById('wgMap').scrollIntoView({behavior:'smooth',block:'center'});};
  }).catch(function(){});}
+var APPM=null;
+function appMeta(){if(APPM)return APPM;APPM=fetch('dados/app_vegetacao.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();});APPM.catch(function(){APPM=null;});return APPM;}
+function apgLayer(L){var g=window.L.layerGroup();appMeta().then(function(m){if(ACTIVE[L.id]!==g)return;var ov=window.L.imageOverlay(L.png,m.bounds,{opacity:L.op||L.o||.9,interactive:false,attribution:'MapBiomas; Semad'});g.addLayer(ov);g.setOpacity=function(v){ov.setOpacity(v);};
+ if(L.id==='apd')LIVE.apd=nfd(m.total.antropica_ha)+' ha, '+nfd(m.total.pct_antropica,1).replace('.',',')+'% das APPs do município.';else LIVE.ap8=nfd(m.convertida_pos2008_ha)+' ha.';legend();}).catch(function(){LIVE[L.id]='Dados ainda não disponíveis.';legend();});return g;}
+var IMGC={};
+function pngPx(src,m,la,lo,R){var b=m.bounds,px=Math.floor((lo-b[0][1])/m.res_graus),py=Math.floor((b[1][0]-la)/m.res_graus);if(px<0||py<0||px>=m.w||py>=m.h)return Promise.resolve(null);
+ return (IMGC[src]||(IMGC[src]=new Promise(function(ok,ko){var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=im.width;c.height=im.height;var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);ok(x);};im.onerror=ko;im.src=src;}))).then(function(x){
+  var c=x.getImageData(px,py,1,1).data,near=null;if(R){var x0=Math.max(0,px-R),y0=Math.max(0,py-R),d=x.getImageData(x0,y0,2*R+1,2*R+1).data;for(var i=0;i<d.length;i+=4)if(d[i+3]>10){near=[d[i],d[i+1],d[i+2]];break;}}
+  return {c:c[3]>10?[c[0],c[1],c[2]]:null,near:near};});}
+var USOS=[[230,180,34,'pastagem, mosaico de usos ou lavoura'],[142,94,162,'silvicultura (eucalipto)'],[122,78,29,'mineração'],[214,40,40,'área urbanizada'],[136,136,136,'outra área não vegetada']];
+function usoDe(rgb){if(!rgb)return null;var best=null,bd=1e9;USOS.forEach(function(u){var d=Math.abs(u[0]-rgb[0])+Math.abs(u[1]-rgb[1])+Math.abs(u[2]-rgb[2]);if(d<bd){bd=d;best=u[3];}});return best;}
 function setOp(L,v){L.op=+v;var lay=ACTIVE[L.id];if(!lay)return;if(lay.setOpacity)lay.setOpacity(L.op);else if(lay.eachLayer)lay.eachLayer(function(p){if(p.setStyle)p.setStyle({fillOpacity:L.op});});}
 function toggle(L,on){
  var it=item(L);if(it)it.classList.toggle('on',on);
@@ -273,6 +291,7 @@ function toggle(L,on){
   else if(L.k==='img'){lay=imgLayer(L);}
   else if(L.k==='atr'){lay=atrLayer(L);}
   else if(L.k==='des'){lay=desLayer(L);}
+  else if(L.k==='apg'){lay=apgLayer(L);}
   else if(L.k==='chu'){lay=chuLayer(L);}
   else lay=geoLayer(L);
   if(lay){lay.addTo(MAP);ACTIVE[L.id]=lay;}
@@ -295,6 +314,8 @@ function legend(){
  if(ACTIVE.mde)h+='<b>Altitude e relevo sombreado</b><div style="height:12px;border-radius:3px;background:linear-gradient(90deg,#ffffe9,#feeeb0,#fec663,#f28c3b,#c25f29,#7d462b)"></div><div style="display:flex;justify-content:space-between;font-size:11px"><span>600 m</span><span>1.250 m</span><span>1.900 m</span></div><div><span style="color:#C2531B">&#9733;</span> Ponto mais alto de Ouro Preto (cerca de 1.890 m)</div><div><span style="color:#fffcd8;text-shadow:0 0 1px #1c1b19,0 0 2px #1c1b19">&#9733;</span> Ponto mais baixo de Ouro Preto (cerca de 680 m)</div><div>&#9650; Pico do Itacolomi (1.772 m, em Mariana)</div><div class="sub" style="font-size:11px">Clique no mapa para ver a altitude do ponto. Fonte: Topodata/INPE (30 m), via IDE-Sisema</div>';
  if(ACTIVE.des)h+='<b>Suscetibilidade a deslizamentos</b>'+[['#c81e1e','Alta'],['#f59628','Média'],['#ffe678','Baixa']].map(function(x){return '<div><span class="wg-sw" style="background:'+x[0]+'"></span>'+x[1]+'</div>';}).join('')+'<div class="sub" style="font-size:11px">Propensão natural do terreno a deslizar; não é o mapa de áreas de risco da Defesa Civil. Fonte: SGB/CPRM (2024), via Prefeitura.</div>';
  if(ACTIVE.chu)h+='<b>Chuva nas últimas 24 h (Cemaden)</b>'+[['#cfd8dc','menos de 1 mm'],['#90caf9','1 a 10 mm'],['#1e88e5','10 a 30 mm'],['#5e35b1','30 a 60 mm'],['#c62828','mais de 60 mm'],['#9e9e9e','sem dado no momento']].map(function(x){return '<div><span class="wg-sw" style="background:'+x[0]+';border-radius:50%"></span>'+x[1]+'</div>';}).join('')+'<div class="sub" style="font-size:11px">'+(LIVE.chu||'Carregando…')+(LIVE.inm&&LIVE.inm.length?' Linha tracejada: área do alerta do Inmet.':'')+'</div>';
+ if(ACTIVE.apd)h+='<b>APPs sem vegetação nativa (2025)</b>'+[['#e6b422','Pastagem, mosaico de usos e lavouras'],['#8e5ea2','Silvicultura (eucalipto)'],['#7a4e1d','Mineração'],['#d62828','Área urbanizada'],['#888888','Outras áreas não vegetadas']].map(function(x){return '<div><span class="wg-sw" style="background:'+x[0]+'"></span>'+x[1]+'</div>';}).join('')+'<div class="sub" style="font-size:11px">'+(LIVE.apd||'')+' Indícios para priorizar recuperação, não prova de irregularidade: o Código Florestal admite usos consolidados antes de 22/7/2008 e a classificação por satélite tem erros.</div>';
+ if(ACTIVE.ap8)h+='<b>APPs convertidas depois de 2008</b><div><span class="wg-sw" style="background:#e0218a"></span>Vegetação nativa em 2008, uso antrópico em 2025</div><div class="sub" style="font-size:11px">'+(LIVE.ap8||'')+' 22/7/2008 é o marco do Código Florestal para áreas consolidadas. Indício a ser verificado em campo.</div>';
  if(ACTIVE.cac)h+='<b>Cachoeiras e poços</b>'+[['aberto','Visitação conhecida (parque, ponto monitorado ou atrativo turístico)'],['sem_info','Sem informação de acesso: pode ser área particular'],['restrito','Acesso restrito ou particular']].map(function(x){return '<div><span class="wg-sw" style="background:'+ACOR[x[0]]+';border-radius:50%;border:2px solid #1f78b4"></span>'+x[1]+'</div>';}).join('')+'<div class="sub" style="font-size:11px">'+(LIVE.cac||'')+' Clique para ver a balneabilidade (UFOP/Prefeitura, 2022), quando houver.</div>';
  if(ACTIVE.tri)h+='<b>Trilhas e caminhos</b><div><span class="wg-sw" style="background:#8d5524;height:3px;vertical-align:3px"></span>Trilha ou caminho com nome</div><div><span class="wg-sw" style="background:#e76f00;height:4px;vertical-align:3px"></span>Rota de caminhada</div><div><span class="wg-sw" style="background:#c62828;height:3px;vertical-align:3px"></span>Acesso restrito</div><div class="sub" style="font-size:11px">'+(LIVE.tri||'')+' Traçado colaborativo do OpenStreetMap: confira as condições antes de sair.</div>';
  if(ACTIVE.mir)h+='<b>Mirantes, picos e grutas</b>'+[['mirante','Mirante'],['pico','Pico'],['gruta','Gruta ou entrada de caverna'],['nascente','Bica ou fonte']].map(function(x){return '<div><span class="wg-sw" style="background:'+TCOR[x[0]]+';border-radius:50%"></span>'+x[1]+'</div>';}).join('');
@@ -491,6 +512,14 @@ function fxLocal(la,lo,live){
  pend('s1',1);getGJ('bac','dados/mapa_subbacias.json').then(function(d){if(!live())return;var f=(d.features||[]).filter(function(f){if(!f._r)f._r=gjRings(f.geometry);return inRings(f._r,la,lo);})[0];if(f)add('s1','Bacia hidrográfica',esc(f.properties.nome)+' ('+esc(f.properties.ch)+')');pend('s1',-1);}).catch(function(){pend('s1',-1);});
  pend('s3',1);getGJ('cav','dados/mapa_cavidades.json').then(function(d){if(!live())return;var c=(d.features||[]).map(function(f){var p=ptOf(f);return p?{f:f,d:dm(la,lo,p[0],p[1])}:null;}).filter(Boolean).sort(function(a,b){return a.d-b.d;})[0];
   if(c)add('s3','Caverna mais próxima (CECAV)',esc(c.f.properties.nome||'Cavidade sem nome')+', '+fdist(c.d)+(c.d<250?'.<br>Dentro do raio de 250 m que a Resolução Conama nº 347/2004 adota como área de influência provisória de cavernas: obras podem exigir estudo espeleológico.':'.'),c.d<250?'al':'');pend('s3',-1);}).catch(function(){pend('s3',-1);});
+ pend('s3',1);appMeta().then(function(m){return Promise.all([pngPx('dados/app_tipos.png',m,la,lo,1),pngPx('dados/app_sem_vegetacao_2025.png',m,la,lo,0),pngPx('dados/app_convertida_pos2008.png',m,la,lo,0)]).then(function(r){if(!live())return;
+  var tp=r[0],tn=function(rgb){return rgb?m.tipos[Math.round(rgb[0]/10)-1]:null;};
+  if(!tp){pend('s3',-1);return;}
+  if(tp.c){var t=tn(tp.c),uso=r[1]&&usoDe(r[1].c),pos=r[2]&&r[2].c;
+   add('s3','Área de preservação permanente (APP)','Dentro de APP mapeada ('+esc((t||'').toLowerCase())+').'+(uso?' Em 2025 o ponto não tinha vegetação nativa: <b>'+uso+'</b>'+(pos?', e tinha vegetação nativa em 2008.':'.'):' Em 2025 havia vegetação nativa ou água.')+'<br><span class="sub">Mapeamento da Semad (ZAP) e do MapCAR, com cobertura do MapBiomas (30 m). A delimitação oficial e eventuais usos consolidados são verificados pelo órgão ambiental (IEF/Semad) e pela Prefeitura.</span>','al');}
+  else if(tp.near)add('s3','Área de preservação permanente (APP)','Há APP mapeada ('+esc((tn(tp.near)||'').toLowerCase())+') a menos de cerca de 30 m.');
+  else add('s3','Área de preservação permanente (APP)','Fora das APPs mapeadas pela Semad e pelo MapCAR');
+  pend('s3',-1);});}).catch(function(){if(live())pend('s3',-1);});
  pend('s4',1);riscoData().then(function(m){if(!live())return;var r=riscoClasse(m,la,lo,5);if(!r){pend('s4',-1);return;}var N=['','baixa','média','alta'];
   var v=r.c?'Suscetibilidade <b>'+N[r.c]+'</b> no ponto':'Fora das áreas mapeadas como suscetíveis';if(r.max>r.c)v+='; há área de suscetibilidade '+N[r.max]+' a menos de 100 m';
   if(r.c===3||r.max===3)v+='.<br>Em chuva forte, fique atento a trincas e rachaduras, árvores, muros ou postes inclinados e água brotando do terreno, e siga as orientações da Defesa Civil (199). Antes de construir ou cortar o terreno, procure a Prefeitura.';else v+='.';
