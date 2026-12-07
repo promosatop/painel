@@ -971,6 +971,49 @@ def atrativos():
     return True, ", ".join(f"{k}: {v}" for k, v in C(x["tipo"] for x in feats).items()) + f", trilhas e rotas: {len(jt)}; parques: {len(parques)}"
 
 
+# ------------------------------------- suscetibilidade a deslizamentos (CPRM 2024), em grade, para o mapa e a ficha
+def risco_deslizamento():
+    """Rasteriza a carta de suscetibilidade a movimentos de massa do SGB/CPRM (2024), publicada no webGIS da Prefeitura,
+    numa grade de cerca de 20 m (PNG com paleta: 1 baixa, 2 média, 3 alta). A camada original tem dezenas de MB."""
+    from PIL import Image, ImageDraw
+    M = municipio(); x0, y0, x1, y1 = M["bbox"]
+    x0 -= .005; y0 -= .005; x1 += .005; y1 += .005
+    r = 0.0002
+    W, H = int((x1 - x0) / r) + 1, int((y1 - y0) / r) + 1
+    q = {"service": "WFS", "version": "1.0.0", "request": "GetFeature", "typeName": "pmop:ide_sgri_op_risco_mov_massa_cprm_2024_pol",
+         "outputFormat": "application/json", "srsName": "EPSG:4326"}
+    feats = json.loads(get(PMOP_WFS + "?" + urllib.parse.urlencode(q), timeout=900).decode("utf-8"))["features"]
+    img = Image.new("P", (W, H), 0); dr = ImageDraw.Draw(img)
+    CL = {"baixa": 1, "media": 2, "alta": 3}
+    n = Counter()
+    for nivel in (1, 2, 3):
+        for f in feats:
+            c = CL.get(norm(f["properties"].get("classe")).replace("é", "e"))
+            if c != nivel or not f.get("geometry"):
+                continue
+            g = f["geometry"]; polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+            for poly in polys:
+                for k, ring in enumerate(poly):
+                    pts = [((p[0] - x0) / r, (y1 - p[1]) / r) for p in ring]
+                    if len(pts) > 2:
+                        dr.polygon(pts, fill=(nivel if k == 0 else 0))
+            n[nivel] += 1
+    img.putpalette([0, 0, 0, 255, 230, 120, 245, 150, 40, 200, 30, 30] + [0] * (256 * 3 - 12))
+    img.info["transparency"] = 0
+    buf = io.BytesIO(); img.save(buf, "PNG", optimize=True, transparency=0)
+    novo = buf.getvalue()
+    p = os.path.join(DADOS, "risco_deslizamento_cprm.png")
+    velho = open(p, "rb").read() if os.path.exists(p) else b""
+    meta = {"fonte": "Serviço Geológico do Brasil (SGB/CPRM), carta de suscetibilidade a movimentos gravitacionais de massa (2024), via webGIS da Prefeitura de Ouro Preto",
+            "bounds": [[round(y0, 6), round(x0, 6)], [round(y1, 6), round(x1, 6)]], "res_graus": r, "w": W, "h": H,
+            "classes": {"1": "Baixa", "2": "Média", "3": "Alta"}, "cores": {"1": "#ffe678", "2": "#f59628", "3": "#c81e1e"}}
+    json.dump(meta, open(os.path.join(DADOS, "risco_deslizamento_cprm.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    if novo == velho:
+        return False, "sem mudança"
+    open(p, "wb").write(novo)
+    return True, f"{W}x{H} px, {len(novo)//1024} KB; polígonos: baixa {n[1]}, média {n[2]}, alta {n[3]}"
+
+
 FONTES = [
     ("Cadastro estadual de barragens (IDE-Sisema)", "mineracao_barragens.csv", barragens),
     ("Processos minerários da ANM (IDE-Sisema)", "mineracao_processos_anm_fase.csv", processos_anm),
@@ -985,6 +1028,7 @@ FONTES = [
     ("Prefeitura de Ouro Preto, tombamentos e bairros (IDE-OP)", "mapa_pmop_ficha.json", pmop_ficha),
     ("IBGE, endereços do Censo 2022 (CNEFE)", "enderecos_cnefe.json", cnefe),
     ("OpenStreetMap e UFOP, atrativos naturais", "mapa_atrativos.json", atrativos),
+    ("SGB/CPRM, suscetibilidade a deslizamentos (via Prefeitura)", "risco_deslizamento_cprm.png", risco_deslizamento),
 ]
 # CFEM por substância: o servidor da ANM derruba o download a partir do GitHub Actions
 # (conexão reiniciada). A função cfem() fica disponível para rodar à mão:
