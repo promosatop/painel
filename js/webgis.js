@@ -290,7 +290,7 @@ function fxCss(){var s=document.createElement('style');s.textContent=[
 '.wg-bb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}',
 '#wgRes button{display:block;width:100%;text-align:left;margin-top:4px;font-size:12px}',
 '.wg-fx{position:absolute;left:54px;top:10px;z-index:650;width:370px;max-height:calc(100% - 20px);overflow:auto;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.2);font-size:13px}',
-'.wg-fx-h{display:flex;justify-content:space-between;gap:8px;padding:12px 14px 8px;border-bottom:3px solid var(--brand)}',
+'.wg-fx-h{display:flex;justify-content:space-between;gap:8px;padding:12px 14px 8px;border-bottom:3px solid var(--brand);position:sticky;top:0;background:var(--surface-1);z-index:2}',
 '.wg-fx-h small{text-transform:uppercase;letter-spacing:.06em;font-size:11px;color:var(--brand-ink)}.wg-fx-h h4{margin:2px 0;font-size:16px;line-height:1.25}',
 '.wg-x{font-size:22px;line-height:1;border:0;background:none;color:inherit;cursor:pointer;padding:0 4px}',
 '.wg-fx section{padding:8px 14px;border-bottom:1px solid var(--border)}.wg-fx h5{margin:2px 0 6px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--brand-ink)}',
@@ -447,7 +447,7 @@ function fxRemote(la,lo,live){
 /* --- busca e geolocalização --- */
 function fxBusca(q){var res=document.getElementById('wgRes');if(!q.trim())return;res.innerHTML='<p class="sub">Buscando…</p>';
  fetchT('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&countrycodes=br&accept-language=pt-BR&viewbox=-43.94,-20.16,-43.40,-20.64&bounded=1&q='+encodeURIComponent(q),15000).then(function(r){return r.json();}).then(function(j){
-  if(!GEO._mr)GEO._mr=GEO.municipio.map(dec);var ok=j.filter(function(x){return inRings(GEO._mr,+x.lat,+x.lon);});
+  if(!GEO._mr)GEO._mr=GEO.municipio.map(dec);var seen={},ok=j.filter(function(x){var k=x.display_name.split(',').slice(0,3).join(',');if(seen[k])return false;seen[k]=1;return inRings(GEO._mr,+x.lat,+x.lon);});
   if(!ok.length){res.innerHTML='<p class="sub">Nada encontrado no município. Tente outro nome ou clique no mapa.</p>';return;}
   if(ok.length===1){res.innerHTML='';openFicha(+ok[0].lat,+ok[0].lon,ok[0].display_name.split(',').slice(0,2).join(','));return;}
   res.innerHTML=ok.map(function(x,i){return '<button class="wg-btn" data-i="'+i+'">'+esc(x.display_name.split(',').slice(0,3).join(','))+'</button>';}).join('');
