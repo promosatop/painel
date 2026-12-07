@@ -1022,6 +1022,71 @@ def risco_deslizamento():
     return True, f"{W}x{H} px, {len(novo)//1024} KB; polígonos: baixa {n[1]}, média {n[2]}, alta {n[3]}"
 
 
+# ------------------------------------------- "Em tramitação": eventos minerários recentes (ANM) e proposições na ALMG
+ANM_REL = re.compile(r"PROTOCOL|ALVAR|OUTORG|CONCED|CONCESS|GUIA|REQ LAV|REQUERIMENTO DE LAVRA|LICENCIAMENTO|DISPONIB|CESS|ARREND|"
+                     r"RELAT[ÓO]RIO.{0,20}APROV|PLANO DE APROVEITAMENTO|PAE|IMISS|LAVRA INICIADA|CADUC|INDEFER|NEGAD|EXTIN|RENÚNCIA|RENUNCIA", re.I)
+
+
+def tramitacao():
+    """Últimos eventos dos processos minerários no município (ANM, via IDE-Sisema) e proposições da ALMG que citam Ouro Preto.
+    Nenhum nome de titular ou interessado: só número, fase, substância, evento e data."""
+    from shapely.geometry import shape
+    import datetime as dt
+    import warnings; warnings.filterwarnings("ignore")
+    hoje = dt.date.today(); M = municipio(); G = M["geo"]
+    feats = wfs("ide_1706_mg_processos_minerarios_pol", bbox=M["bbox"])
+    minera = []
+    for f in feats:
+        pr = f["properties"]; ev = (pr.get("ult_evento") or "").strip()
+        m = re.search(r"(\d{2})/(\d{2})/(\d{4})", ev)
+        if not m or not f.get("geometry"):
+            continue
+        d = dt.date(int(m[3]), int(m[2]), int(m[1]))
+        if (hoje - d).days > 365:
+            continue
+        g = shape(f["geometry"]).buffer(0)
+        if not g.intersects(G):
+            continue
+        c = g.representative_point()
+        texto = re.sub(r"^\d+\s*-\s*", "", ev)
+        num = str(pr.get("processo") or "")
+        minera.append({"processo": num, "fase": (pr.get("fase") or "").title(), "subs": (pr.get("subs") or "").capitalize(),
+                       "uso": pr.get("uso") or "", "area_ha": round(float(pr.get("area_ha") or 0), 1), "evento": texto.capitalize(),
+                       "data": d.isoformat(), "relevante": bool(ANM_REL.search(texto)), "lat": round(c.y, 5), "lon": round(c.x, 5)})
+    minera.sort(key=lambda x: (x["data"], x["processo"]), reverse=True)
+    # ALMG
+    almg = []
+    try:
+        ini = (hoje - dt.timedelta(days=730)).strftime("%Y%m%d"); pag = 1
+        while pag < 400:
+            u = f"https://dadosabertos.almg.gov.br/api/v2/proposicoes/pesquisa/direcionada?formato=json&ini={ini}&tp=100&p={pag}&ord=0"
+            r = get_json(u, timeout=120)["resultado"]; itens = r.get("listaItem") or []
+            for it in itens:
+                txt = (it.get("indexacao") or "") + " " + (it.get("ementa") or "")
+                if re.search(r"Ouro Preto(?! do Oeste)", txt):
+                    almg.append({"sigla": it.get("siglaTipoProjeto"), "tipo": (it.get("tipoProjeto") or "").capitalize(), "numero": it.get("numero"),
+                                 "ano": it.get("ano"), "ementa": (it.get("ementa") or "").strip(), "autor": re.sub(r"\s+", " ", it.get("autor") or "").strip(),
+                                 "situacao": it.get("situacaoGeral") or it.get("situacao") or "", "data": it.get("dataPublicacao") or ""})
+            if len(itens) < 100 or pag * 100 >= int(r.get("noOcorrencias") or 0):
+                break
+            pag += 1
+    except Exception as e:
+        print("ALMG indisponível:", e)
+        p0 = os.path.join(DADOS, "tramitacao.json")
+        if os.path.exists(p0):
+            almg = json.load(open(p0, encoding="utf-8")).get("almg", [])
+    almg.sort(key=lambda x: x["data"], reverse=True)
+    out = {"fontes": "ANM (Cadastro Mineiro/SIGMINE), via IDE-Sisema; Assembleia Legislativa de Minas Gerais, dados abertos",
+           "mineracao": minera, "almg": almg}
+    novo = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
+    p = os.path.join(DADOS, "tramitacao.json")
+    velho = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
+    if novo == velho:
+        return False, "sem mudança"
+    open(p, "w", encoding="utf-8").write(novo)
+    return True, f"mineração: {len(minera)} eventos em 12 meses ({sum(x['relevante'] for x in minera)} relevantes); ALMG: {len(almg)} proposições"
+
+
 FONTES = [
     ("Cadastro estadual de barragens (IDE-Sisema)", "mineracao_barragens.csv", barragens),
     ("Processos minerários da ANM (IDE-Sisema)", "mineracao_processos_anm_fase.csv", processos_anm),
@@ -1037,6 +1102,7 @@ FONTES = [
     ("IBGE, endereços do Censo 2022 (CNEFE)", "enderecos_cnefe.json", cnefe),
     ("OpenStreetMap e UFOP, atrativos naturais", "mapa_atrativos.json", atrativos),
     ("SGB/CPRM, suscetibilidade a deslizamentos (via Prefeitura)", "risco_deslizamento_cprm.png", risco_deslizamento),
+    ("ANM e ALMG, em tramitação", "tramitacao.json", tramitacao),
 ]
 # CFEM por substância: o servidor da ANM derruba o download a partir do GitHub Actions
 # (conexão reiniciada). A função cfem() fica disponível para rodar à mão:
