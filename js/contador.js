@@ -5,7 +5,7 @@
 var GC_CODE='promosatop';
 if(!GC_CODE||/^(localhost|127\.)/.test(location.hostname))return;
 var last='';
-function path(){return location.pathname+(location.hash&&location.hash!=='#'?location.hash:'#resumo');}
+function path(){return location.pathname+(location.hash&&location.hash!=='#'?location.hash.split('?')[0]:'#resumo');}
 function count(){var p=path();if(p===last||!window.goatcounter||!window.goatcounter.count)return;last=p;
  window.goatcounter.count({path:p,title:document.title,referrer:last?null:document.referrer});}
 window.goatcounter={no_onload:true};
