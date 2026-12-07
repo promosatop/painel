@@ -983,21 +983,29 @@ def risco_deslizamento():
     q = {"service": "WFS", "version": "1.0.0", "request": "GetFeature", "typeName": "pmop:ide_sgri_op_risco_mov_massa_cprm_2024_pol",
          "outputFormat": "application/json", "srsName": "EPSG:4326"}
     feats = json.loads(get(PMOP_WFS + "?" + urllib.parse.urlencode(q), timeout=900).decode("utf-8"))["features"]
-    img = Image.new("P", (W, H), 0); dr = ImageDraw.Draw(img)
+    import numpy as np
     CL = {"baixa": 1, "media": 2, "alta": 3}
-    n = Counter()
+    n = Counter(); final = np.zeros((H, W), dtype=np.uint8)
     for nivel in (1, 2, 3):
+        mask = Image.new("L", (W, H), 0); dr = ImageDraw.Draw(mask)
         for f in feats:
-            c = CL.get(norm(f["properties"].get("classe")).replace("é", "e"))
+            c = CL.get(norm(f["properties"].get("classe")))
             if c != nivel or not f.get("geometry"):
                 continue
             g = f["geometry"]; polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
-            for poly in polys:
+            for poly in polys:  # cada polígono com seus buracos, desenhado numa camada própria da classe
+                sub = Image.new("1", (W, H), 0); ds = ImageDraw.Draw(sub)
                 for k, ring in enumerate(poly):
                     pts = [((p[0] - x0) / r, (y1 - p[1]) / r) for p in ring]
                     if len(pts) > 2:
-                        dr.polygon(pts, fill=(nivel if k == 0 else 0))
+                        ds.polygon(pts, fill=(1 if k == 0 else 0))
+                if len(poly) == 1:
+                    dr.polygon([((p[0] - x0) / r, (y1 - p[1]) / r) for p in poly[0]], fill=255)
+                else:
+                    mask.paste(255, mask=sub)
             n[nivel] += 1
+        final[np.array(mask) > 0] = nivel
+    img = Image.frombytes("P", (W, H), final.tobytes())
     img.putpalette([0, 0, 0, 255, 230, 120, 245, 150, 40, 200, 30, 30] + [0] * (256 * 3 - 12))
     img.info["transparency"] = 0
     buf = io.BytesIO(); img.save(buf, "PNG", optimize=True, transparency=0)

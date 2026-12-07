@@ -18,7 +18,14 @@ function fill(){if(D)return;fetch('dados/mapa_atrativos.json',{cache:'no-cache'}
  var imp=bal.filter(function(p){return p.balneab!=='Própria';}).map(function(p){return p.nome_bal||p.nome;});
  if(imp.length)document.getElementById('atImp').textContent='No estudo de 2022, '+(imp.length===1?'um ponto foi classificado como impróprio: ':imp.length+' pontos foram classificados como impróprios: ')+imp.join('; ')+'.';
  lista();}).catch(function(){var tb=document.querySelector('#atTable tbody');if(tb)tb.innerHTML='<tr><td colspan="5" class="sub">Dados ainda não disponíveis.</td></tr>';});}
-function check(){var s=document.getElementById('v-atrativos');if(s&&s.classList.contains('on'))fill();}
+var AL=false;
+function dia(d,h){var m=String(d||'').match(/(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+'/'+m[2]+(h?' às '+h:''):'';}
+function alerta(){if(AL)return;AL=true;fetch('https://apiprevmet3.inmet.gov.br/avisos/ativos').then(function(r){return r.json();}).then(function(j){
+ var as=[].concat(j.hoje||[],j.futuro||[]).filter(function(a){return (','+a.geocodes+',').indexOf(',3146107,')>=0;});if(!as.length)return;
+ var el=document.getElementById('atAlerta');if(!el)return;el.hidden=false;
+ el.innerHTML='<b>Alerta do Inmet para Ouro Preto: atenção redobrada em cachoeiras e trilhas</b><ul>'+as.map(function(a){return '<li style="border-left:5px solid '+esc(a.aviso_cor||'#e0b000')+'"><b>'+esc(a.descricao)+'</b> · '+esc(a.severidade)+' · de '+dia(a.data_inicio,a.hora_inicio)+' até '+dia(a.data_fim,a.hora_fim)+'</li>';}).join('')+'</ul><div style="font-size:12.5px">Com chuva forte, os rios podem subir de repente (cabeça d\'água) e as trilhas ficam escorregadias. Adie o passeio ou fique longe dos leitos dos rios. <a href="#mapa?l=lim,dis,mask,cac,chu&c=-20.40000,-43.55000,10.5">Ver a chuva agora no mapa</a>.</div>';
+}).catch(function(){AL=false;});}
+function check(){var s=document.getElementById('v-atrativos');if(s&&s.classList.contains('on')){fill();alerta();}}
 document.addEventListener('input',function(e){if(e.target.id==='atQ')lista();});
 document.addEventListener('change',function(e){if(e.target.id==='atF')lista();});
 document.addEventListener('click',function(e){if(e.target.closest('nav.tabs button, .tm-menu button'))setTimeout(check,40);});

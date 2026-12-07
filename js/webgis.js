@@ -49,10 +49,12 @@ var GRUPOS=[
   {id:'apc',n:'Áreas prioritárias para conservação (ZEE)',w:'ide_2401_mg_areas_prioritarias_conservacao_pol',o:.5,src:'ZEE-MG, via IDE-Sisema'}]},
  {t:'Monitoramento ao vivo',c:[
   {id:'alt',n:'Alertas de desmatamento validados (MapBiomas Alerta, 2019 em diante)',k:'alt',src:'MapBiomas Alerta, ao vivo'},
-  {id:'fog',n:'Focos de calor (INPE)',k:'fog',per:'ano',src:'Programa Queimadas/INPE, ao vivo'}]},
+  {id:'fog',n:'Focos de calor (INPE)',k:'fog',per:'ano',src:'Programa Queimadas/INPE, ao vivo'},
+  {id:'chu',n:'Chuva nas últimas 24 h e alertas (Cemaden e Inmet)',k:'chu',src:'Cemaden e Inmet, ao vivo'}]},
  {t:'Participação',c:[
   {id:'rel',n:'Relatos verificados da população',k:'rel',src:'PromoSAT-OP (relatos triados mensalmente; localização aproximada)'}]},
  {t:'Água e risco',c:[
+  {id:'des',n:'Suscetibilidade a deslizamentos (SGB/CPRM, 2024)',k:'des',o:.6,src:'Serviço Geológico do Brasil (SGB/CPRM), 2024, via webGIS da Prefeitura'},
   {id:'iqa',n:'Qualidade da água (IQA, Igam)',k:'gj',url:'dados/mapa_estacoes_iqa.json',src:'Igam, via IDE-Sisema; atualizado toda semana'},
   {id:'hid',n:'Hidrografia detalhada',w:'ide_210603_mg_hid_trecho_drenagem_mapcar_os12_lin',o:.8,src:'FIP-CAR, via IDE-Sisema'},
   {id:'nas',n:'Nascentes',w:'ide_210604_mg_analise_car_nasc_pto',src:'CAR, via IDE-Sisema'},
@@ -94,7 +96,7 @@ function buildSide(){
   h+='<div class="wg-it" id="wg-'+L.id+'"><label><input type="checkbox" data-l="'+L.id+'"'+(L.on?' checked':'')+'><span>'+L.n+'</span></label>';
   if(L.per){h+='<select data-per="'+L.id+'">';FPER.forEach(function(o){h+='<option value="'+o[0]+'"'+(o[0]===L.per?' selected':'')+'>'+o[1]+'</option>';});h+='</select>';}
   if(L.ano){h+='<select data-ano="'+L.id+'">';for(var y=2025;y>=1985;y--)h+='<option'+(y===L.ano?' selected':'')+'>'+y+'</option>';h+='</select>';}
-  if(L.w||L.k==='zon'||L.k==='ucm'||L.id==='ada')h+='<input type="range" min="0.1" max="1" step="0.05" value="'+(L.o||(L.w?.9:.75))+'" data-op="'+L.id+'" aria-label="Opacidade de '+esc(L.n)+'">';
+  if(L.w||L.k==='zon'||L.k==='ucm'||L.k==='des'||L.id==='ada')h+='<input type="range" min="0.1" max="1" step="0.05" value="'+(L.o||(L.w?.9:.75))+'" data-op="'+L.id+'" aria-label="Opacidade de '+esc(L.n)+'">';
   h+='</div>';});});
  h+='<p class="sub" style="margin-top:12px">Camadas marcadas "via IDE-Sisema" vêm ao vivo do servidor do Sistema Estadual de Meio Ambiente e podem demorar a aparecer. Clique no mapa para ver os atributos das camadas ligadas.</p>';
  document.getElementById('wgSide').innerHTML=h;
@@ -218,6 +220,40 @@ function atrLayer(L){var g=window.L.featureGroup();
   legend();
  }).catch(function(){LIVE[L.id]='Dados ainda não disponíveis.';legend();});
  return g;}
+/* --- suscetibilidade a deslizamentos (grade gerada pela atualização semanal) --- */
+var RISCO=null;
+function riscoData(){if(RISCO)return RISCO;RISCO=fetch('dados/risco_deslizamento_cprm.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(m){return new Promise(function(ok,ko){var im=new Image();im.onload=function(){m.img=im;m.src=im.src;ok(m);};im.onerror=ko;im.src='dados/risco_deslizamento_cprm.png?d='+new Date().toISOString().slice(0,10);});});RISCO.catch(function(){RISCO=null;});return RISCO;}
+function riscoCtx(m){if(!m.ctx){var c=document.createElement('canvas');c.width=m.img.width;c.height=m.img.height;m.ctx=c.getContext('2d',{willReadFrequently:true});m.ctx.drawImage(m.img,0,0);}return m.ctx;}
+function rcl(d,i){if(d[i+3]<10)return 0;return d[i+1]>200?1:(d[i+1]<80?3:2);}
+function riscoClasse(m,la,lo,R){var b=m.bounds,px=Math.round((lo-b[0][1])/m.res_graus),py=Math.round((b[1][0]-la)/m.res_graus);if(px<0||py<0||px>=m.w||py>=m.h)return null;
+ var x=riscoCtx(m),x0=Math.max(0,px-R),y0=Math.max(0,py-R),d=x.getImageData(x0,y0,Math.min(m.w-x0,2*R+1),Math.min(m.h-y0,2*R+1)).data,mx=0;for(var i=0;i<d.length;i+=4){var c=rcl(d,i);if(c>mx)mx=c;}
+ return {c:rcl(x.getImageData(px,py,1,1).data,0),max:mx};}
+function desLayer(L){var g=window.L.layerGroup();riscoData().then(function(m){if(ACTIVE[L.id]!==g)return;var ov=window.L.imageOverlay(m.src,m.bounds,{opacity:L.op||L.o||.6,interactive:false,attribution:'SGB/CPRM'});g.addLayer(ov);g.setOpacity=function(v){ov.setOpacity(v);};}).catch(function(){LIVE.des='Dados ainda não disponíveis.';legend();});return g;}
+/* --- chuva ao vivo (Cemaden) e alertas (Inmet) --- */
+var CEM=null,INM=null;
+function cemaden(){if(CEM&&Date.now()-CEM.t<6e5)return CEM.p;var p=new Promise(function(ok,ko){var done=false;window.estacoes=function(d){done=true;ok(d&&d[0]);};var sc=document.createElement('script');sc.src='https://resources.cemaden.gov.br/dados/311_24.json?callback=estacoes&_='+Date.now();sc.onerror=function(){ko();};document.head.appendChild(sc);setTimeout(function(){if(!done)ko();},20000);});CEM={t:Date.now(),p:p};p.catch(function(){CEM=null;});return p;}
+function inmet(){if(INM)return INM;INM=fetchT('https://apiprevmet3.inmet.gov.br/avisos/ativos',30000).then(function(r){return r.json();}).then(function(j){return [].concat(j.hoje||[],j.futuro||[]).filter(function(a){return (','+a.geocodes+',').indexOf(',3146107,')>=0;});});INM.catch(function(){INM=null;});return INM;}
+function fmtUTC(s){var d=new Date(String(s||'').replace(' UTC','Z').replace(' ','T'));return isNaN(d)?String(s||''):d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}
+function dia(d,h){var m=String(d||'').match(/(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+'/'+m[2]+(h?' às '+h:''):'';}
+function capw(t){t=String(t||'');return t===t.toUpperCase()?bonito(t.toLowerCase().replace(/(^|\s)(\S)/g,function(a,x,y){return x+y.toUpperCase();})):t;}
+function chuCor(v){return v==null?'#9e9e9e':v<1?'#cfd8dc':v<10?'#90caf9':v<30?'#1e88e5':v<60?'#5e35b1':'#c62828';}
+function chuLayer(L){var g=window.L.featureGroup();LIVE.chu='';
+ cemaden().then(function(d){var est=((d&&d.estacao)||[]).filter(function(x){return x.latitude>-20.75&&x.latitude<-20.05&&x.longitude>-44.05&&x.longitude<-43.25;});
+  est.forEach(function(x){var v=x.acumulado,m=window.L.circleMarker([x.latitude,x.longitude],{radius:9,color:'#fff',weight:2,fillColor:chuCor(v),fillOpacity:1,bubblingMouseEvents:false});
+   m.bindTooltip(v==null?'s/d':nfd(v,1)+' mm',{permanent:true,direction:'right',offset:[8,0],className:'wg-chut'});
+   m.bindPopup('<div class="wg-pop"><h5>'+esc(x.nomeestacao)+'</h5><table><tr><td>Chuva nas últimas 24 h</td><td>'+(v==null?'sem dado no momento':nfd(v,1)+' mm')+'</td></tr><tr><td>Município</td><td>'+esc(capw(x.cidade))+'</td></tr><tr><td>Rede</td><td>'+esc(x.sigla||'')+'</td></tr></table><div class="sub" style="font-size:11px;margin-top:4px">Atualizado em '+esc(fmtUTC(d.atualizado))+'. Fonte: Cemaden, ao vivo.</div></div>');m.addTo(g);});
+  var ok=est.filter(function(x){return x.acumulado!=null;}),mx=ok.reduce(function(a,x){return Math.max(a,x.acumulado);},0);
+  LIVE.chu=nfd(est.length)+' pluviômetros na região ('+nfd(ok.length)+' transmitindo)'+(ok.length?'; maior acumulado em 24 h: '+nfd(mx,1)+' mm':'')+'. Atualizado em '+fmtUTC(d.atualizado)+'. Fonte: Cemaden.';legend();
+ }).catch(function(){LIVE.chu='O Cemaden não respondeu agora. Tente de novo em alguns minutos.';legend();});
+ inmet().then(function(as){LIVE.inm=as;as.forEach(function(a){try{var gj=typeof a.poligono==='string'?JSON.parse(a.poligono):a.poligono;window.L.geoJSON(gj,{style:{color:a.aviso_cor||'#e0b000',weight:2,fill:false,dashArray:'6 4'},interactive:false}).addTo(g);}catch(e){}});legend();}).catch(function(){});
+ return g;}
+function alertaInmet(){var host=document.getElementById('v-mapa');if(!host||document.getElementById('wgAlerta'))return;
+ inmet().then(function(as){if(!as.length)return;var d=document.createElement('div');d.id='wgAlerta';d.className='wg-alerta';d.setAttribute('role','status');
+  d.innerHTML='<b>Alerta do Inmet para Ouro Preto</b><ul>'+as.map(function(a){return '<li style="border-left:5px solid '+esc(a.aviso_cor||'#e0b000')+'"><b>'+esc(a.descricao)+'</b> · '+esc(a.severidade)+' · de '+dia(a.data_inicio,a.hora_inicio)+' até '+dia(a.data_fim,a.hora_fim)+(a.riscos&&a.riscos.length?'<br><span class="sub">'+esc([].concat(a.riscos).join(' '))+'</span>':'')+'</li>';}).join('')+'</ul>'+
+   '<div class="wg-bb"><button type="button" class="wg-btn pri" id="wgAlChu">Ver a chuva agora no mapa</button><a class="wg-btn" href="https://alertas2.inmet.gov.br" target="_blank" rel="noopener">Orientações do Inmet</a></div><div class="sub" style="font-size:11px;margin-top:4px">Receba alertas da Defesa Civil por SMS: envie seu CEP para 40199. Emergência: 199 (Defesa Civil) ou 193 (Bombeiros).</div>';
+  var wg=host.querySelector('.wg');host.insertBefore(d,wg);
+  d.querySelector('#wgAlChu').onclick=function(){var L=findL('chu'),cb=document.querySelector('[data-l="chu"]');if(cb)cb.checked=true;if(!ACTIVE.chu)toggle(L,true);MAP.setView([-20.40,-43.55],10.5);document.getElementById('wgMap').scrollIntoView({behavior:'smooth',block:'center'});};
+ }).catch(function(){});}
 function setOp(L,v){L.op=+v;var lay=ACTIVE[L.id];if(!lay)return;if(lay.setOpacity)lay.setOpacity(L.op);else if(lay.eachLayer)lay.eachLayer(function(p){if(p.setStyle)p.setStyle({fillOpacity:L.op});});}
 function toggle(L,on){
  var it=item(L);if(it)it.classList.toggle('on',on);
@@ -233,6 +269,8 @@ function toggle(L,on){
   else if(L.k==='fog'){lay=fogLayer(L);}
   else if(L.k==='img'){lay=imgLayer(L);}
   else if(L.k==='atr'){lay=atrLayer(L);}
+  else if(L.k==='des'){lay=desLayer(L);}
+  else if(L.k==='chu'){lay=chuLayer(L);}
   else lay=geoLayer(L);
   if(lay){lay.addTo(MAP);ACTIVE[L.id]=lay;}
   ['ada','bar','lim'].forEach(function(id){var a=ACTIVE[id];if(a&&id!==L.id){if(a.bringToFront)a.bringToFront();else if(a.eachLayer)a.eachLayer(function(p){if(p.bringToFront)p.bringToFront();});}});
@@ -252,6 +290,8 @@ function legend(){
  if(ACTIVE.fog){h+='<b>Focos de calor (INPE)</b>'+(LIVE.fog?'<div>'+LIVE.fog+'</div>':'<div>Carregando…</div>')+'<div class="sub" style="font-size:11px">Satélite de referência do INPE, que permite comparar anos. Um foco indica fogo ativo no momento da passagem do satélite, não a área queimada. Fonte: Programa Queimadas/INPE, ao vivo.</div>';}
  if(ACTIVE.rel){var nr=REL.filter(function(r){return isFinite(parseFloat(r.lat));}).length;h+='<b>Relatos verificados</b>'+(nr?'<div>'+nr+' relato(s) publicado(s), localização aproximada</div>':'<div>Ainda não há relatos publicados</div>');}
  if(ACTIVE.mde)h+='<b>Altitude e relevo sombreado</b><div style="height:12px;border-radius:3px;background:linear-gradient(90deg,#ffffe9,#feeeb0,#fec663,#f28c3b,#c25f29,#7d462b)"></div><div style="display:flex;justify-content:space-between;font-size:11px"><span>600 m</span><span>1.250 m</span><span>1.900 m</span></div><div><span style="color:#C2531B">&#9733;</span> Ponto mais alto de Ouro Preto (cerca de 1.890 m)</div><div><span style="color:#fffcd8;text-shadow:0 0 1px #1c1b19,0 0 2px #1c1b19">&#9733;</span> Ponto mais baixo de Ouro Preto (cerca de 680 m)</div><div>&#9650; Pico do Itacolomi (1.772 m, em Mariana)</div><div class="sub" style="font-size:11px">Clique no mapa para ver a altitude do ponto. Fonte: Topodata/INPE (30 m), via IDE-Sisema</div>';
+ if(ACTIVE.des)h+='<b>Suscetibilidade a deslizamentos</b>'+[['#c81e1e','Alta'],['#f59628','Média'],['#ffe678','Baixa']].map(function(x){return '<div><span class="wg-sw" style="background:'+x[0]+'"></span>'+x[1]+'</div>';}).join('')+'<div class="sub" style="font-size:11px">Propensão natural do terreno a deslizar; não é o mapa de áreas de risco da Defesa Civil. Fonte: SGB/CPRM (2024), via Prefeitura.</div>';
+ if(ACTIVE.chu)h+='<b>Chuva nas últimas 24 h (Cemaden)</b>'+[['#cfd8dc','menos de 1 mm'],['#90caf9','1 a 10 mm'],['#1e88e5','10 a 30 mm'],['#5e35b1','30 a 60 mm'],['#c62828','mais de 60 mm'],['#9e9e9e','sem dado no momento']].map(function(x){return '<div><span class="wg-sw" style="background:'+x[0]+';border-radius:50%"></span>'+x[1]+'</div>';}).join('')+'<div class="sub" style="font-size:11px">'+(LIVE.chu||'Carregando…')+(LIVE.inm&&LIVE.inm.length?' Linha tracejada: área do alerta do Inmet.':'')+'</div>';
  if(ACTIVE.cac)h+='<b>Cachoeiras e poços</b>'+[['aberto','Visitação conhecida (parque, ponto monitorado ou atrativo turístico)'],['sem_info','Sem informação de acesso: pode ser área particular'],['restrito','Acesso restrito ou particular']].map(function(x){return '<div><span class="wg-sw" style="background:'+ACOR[x[0]]+';border-radius:50%;border:2px solid #1f78b4"></span>'+x[1]+'</div>';}).join('')+'<div class="sub" style="font-size:11px">'+(LIVE.cac||'')+' Clique para ver a balneabilidade (UFOP/Prefeitura, 2022), quando houver.</div>';
  if(ACTIVE.tri)h+='<b>Trilhas e caminhos</b><div><span class="wg-sw" style="background:#8d5524;height:3px;vertical-align:3px"></span>Trilha ou caminho com nome</div><div><span class="wg-sw" style="background:#e76f00;height:4px;vertical-align:3px"></span>Rota de caminhada</div><div><span class="wg-sw" style="background:#c62828;height:3px;vertical-align:3px"></span>Acesso restrito</div><div class="sub" style="font-size:11px">'+(LIVE.tri||'')+' Traçado colaborativo do OpenStreetMap: confira as condições antes de sair.</div>';
  if(ACTIVE.mir)h+='<b>Mirantes, picos e grutas</b>'+[['mirante','Mirante'],['pico','Pico'],['gruta','Gruta ou entrada de caverna'],['nascente','Bica ou fonte']].map(function(x){return '<div><span class="wg-sw" style="background:'+TCOR[x[0]]+';border-radius:50%"></span>'+x[1]+'</div>';}).join('');
@@ -338,6 +378,8 @@ function fxCss(){var s=document.createElement('style');s.textContent=[
 '.wg-fx-av{font-size:11px;color:var(--text-secondary,#666);padding:0 14px 12px;margin:0}',
 '.wg-pin{width:18px;height:18px;border-radius:50% 50% 50% 0;background:#c2531b;border:2px solid #fff;transform:rotate(-45deg);box-shadow:0 1px 4px rgba(0,0,0,.5)}',
 '.wg-ext{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.wg-ext .wg-btn{text-decoration:none;font-size:11px;padding:4px 7px}',
+'.wg-alerta{background:#fff8d6;border:1px solid #e0c96a;color:#3d3200;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:13px}.wg-alerta ul{margin:6px 0;padding:0;list-style:none}.wg-alerta li{padding:4px 8px;margin:4px 0;background:rgba(255,255,255,.6);border-radius:6px}',
+'.wg-chut{background:rgba(255,255,255,.9);border:0;box-shadow:0 1px 3px rgba(0,0,0,.3);font-size:11px;font-weight:600;padding:1px 5px}',
 '.wg-fxbtn{display:block;width:100%;margin:0 0 6px;font:inherit;font-size:12px;font-weight:600;padding:5px 8px;border-radius:6px;border:0;background:#c2531b;color:#fff;cursor:pointer}',
 '.wg-swui{position:absolute;inset:0;z-index:640;pointer-events:none}',
 '.wg-swline{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 4px rgba(0,0,0,.6)}',
@@ -437,6 +479,11 @@ function fxLocal(la,lo,live){
  pend('s1',1);getGJ('bac','dados/mapa_subbacias.json').then(function(d){if(!live())return;var f=(d.features||[]).filter(function(f){if(!f._r)f._r=gjRings(f.geometry);return inRings(f._r,la,lo);})[0];if(f)add('s1','Bacia hidrográfica',esc(f.properties.nome)+' ('+esc(f.properties.ch)+')');pend('s1',-1);}).catch(function(){pend('s1',-1);});
  pend('s3',1);getGJ('cav','dados/mapa_cavidades.json').then(function(d){if(!live())return;var c=(d.features||[]).map(function(f){var p=ptOf(f);return p?{f:f,d:dm(la,lo,p[0],p[1])}:null;}).filter(Boolean).sort(function(a,b){return a.d-b.d;})[0];
   if(c)add('s3','Caverna mais próxima (CECAV)',esc(c.f.properties.nome||'Cavidade sem nome')+', '+fdist(c.d)+(c.d<250?'.<br>Dentro do raio de 250 m que a Resolução Conama nº 347/2004 adota como área de influência provisória de cavernas: obras podem exigir estudo espeleológico.':'.'),c.d<250?'al':'');pend('s3',-1);}).catch(function(){pend('s3',-1);});
+ pend('s4',1);riscoData().then(function(m){if(!live())return;var r=riscoClasse(m,la,lo,5);if(!r){pend('s4',-1);return;}var N=['','baixa','média','alta'];
+  var v=r.c?'Suscetibilidade <b>'+N[r.c]+'</b> no ponto':'Fora das áreas mapeadas como suscetíveis';if(r.max>r.c)v+='; há área de suscetibilidade '+N[r.max]+' a menos de 100 m';
+  if(r.c===3||r.max===3)v+='.<br>Em chuva forte, fique atento a trincas e rachaduras, árvores, muros ou postes inclinados e água brotando do terreno, e siga as orientações da Defesa Civil (199). Antes de construir ou cortar o terreno, procure a Prefeitura.';else v+='.';
+  v+='<br><span class="sub">Suscetibilidade é a propensão natural do terreno a deslizar (SGB/CPRM, 2024). Não é o mesmo que área de risco, que a Defesa Civil define considerando as moradias.</span>';
+  add('s4','Deslizamentos',v,(r.c===3||r.max===3)?'al':'');pend('s4',-1);}).catch(function(){if(live())pend('s4',-1);});
  pend('s4',1);getGJ('min','dados/mapa_minas_historicas.json').then(function(d){if(!live())return;var c=(d.features||[]).map(function(f){var p=ptOf(f);return p?{f:f,d:dm(la,lo,p[0],p[1])}:null;}).filter(Boolean).sort(function(a,b){return a.d-b.d;})[0];
   if(c&&c.d<1000)add('s4','Mina histórica mais próxima',esc(c.f.properties.tipo)+(c.f.properties.nome?' ('+esc(c.f.properties.nome)+')':'')+', '+fdist(c.d)+(c.d<300?'. Poços e galerias antigos podem causar afundamentos: informe-se antes de escavar ou construir.':'.'),c.d<300?'al':'');
   else add('s4','Minas históricas','Nenhuma levantada a até 1 km');pend('s4',-1);}).catch(function(){pend('s4',-1);});}
@@ -568,6 +615,7 @@ function fxInit(){fxCss();
  document.getElementById('wgSwipe').addEventListener('click',function(){swSet(!SW.on);});
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.wg-fxbtn');if(b)openFicha(+b.dataset.la,+b.dataset.lo,'');});
  MAP.on('moveend zoomend',function(){writeHash();});MAP.on('move zoom resize viewreset',swClip);
+ alertaInmet();
  readHash();
  window.addEventListener('hashchange',function(){if(location.hash.slice(1).split('?')[0]==='mapa'&&location.hash.indexOf('?')>0)setTimeout(readHash,80);});}
 function check(){var s=document.getElementById('v-mapa');if(s&&s.classList.contains('on'))init();}
