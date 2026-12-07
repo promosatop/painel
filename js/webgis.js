@@ -101,7 +101,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function item(L){var a=L.id;return document.getElementById('wg-'+a);}
 function buildSide(){
  var st=document.getElementById('wgStart');if(!st){st=document.createElement('div');st.id='wgStart';st.className='wg-start';var wg=document.querySelector('#v-mapa .wg');wg.insertBefore(st,wg.firstChild);}st.innerHTML=fxSideHtml();
- var h='<div class="wg-bases" id="wgBases"></div><div class="wg-bb" style="margin:0 0 8px"><button type="button" class="wg-btn" id="wgSwipe">Antes e depois: satélite de 2016 a 2025</button></div>';
+ var h='<div class="wg-bases" id="wgBases"></div><div class="wg-bb" style="margin:0 0 8px"><button type="button" class="wg-btn" id="wgSwipe">Antes e depois: imagens de satélite de 2014 a 2026</button></div>';
  GRUPOS.forEach(function(g){h+='<h4>'+g.t+'</h4>';g.c.forEach(function(L){
   h+='<div class="wg-it" id="wg-'+L.id+'"><label><input type="checkbox" data-l="'+L.id+'"'+(L.on?' checked':'')+'><span>'+L.n+'</span></label>';
   if(L.per){h+='<select data-per="'+L.id+'">';FPER.forEach(function(o){h+='<option value="'+o[0]+'"'+(o[0]===L.per?' selected':'')+'>'+o[1]+'</option>';});h+='</select>';}
@@ -376,7 +376,7 @@ function init(){
  }).catch(function(err){host.innerHTML='<p class="sub">Não foi possível carregar o mapa ('+esc(err&&err.message||err)+'). Recarregue a página.</p>';});
 }
 /* ================= Ficha do lugar, link compartilhável e antes/depois ================= */
-var WFS=IDE.replace(/\/wms$/,'/wfs'),FX={pmop:null,pt:null,mk:null,seq:0,label:'',lastHash:''},SW={on:false,a:'2018',b:'2025',la:null,lb:null,pos:.5};
+var WFS=IDE.replace(/\/wms$/,'/wfs'),FX={pmop:null,pt:null,mk:null,seq:0,label:'',lastHash:''},SW={on:false,src:'esri',a:'2014',b:'2026',la:null,lb:null,pos:.5};
 var SWY=['2016','2018','2019','2020','2021','2022','2023','2024','2025'];
 var DECL={1:'Plano (0–3%)',2:'Suave ondulado (3–8%)',3:'Ondulado (8–20%)',4:'Forte ondulado (20–45%)',5:'Montanhoso (45–75%)',6:'Escarpado (acima de 75%)'};
 function fxCss(){var s=document.createElement('style');s.textContent=[
@@ -412,7 +412,7 @@ function fxCss(){var s=document.createElement('style');s.textContent=[
 '.wg-swui input[type=range]::-moz-range-thumb{pointer-events:auto;width:30px;height:30px;border-radius:50%;background:#c2531b;border:3px solid #fff;cursor:ew-resize}',
 '.wg-swui input[type=range]::-webkit-slider-runnable-track{background:transparent}.wg-swui input[type=range]::-moz-range-track{background:transparent}',
 '.wg-swlab{position:absolute;top:10px;pointer-events:auto;background:rgba(28,27,25,.85);color:#fff;border-radius:8px;padding:4px 8px;font-size:12px}',
-'.wg-swlab select{font:inherit;font-size:12px;margin-left:4px}.wg-swlab.a{left:54px}.wg-swlab.b{right:10px}',
+'.wg-swlab select{font:inherit;font-size:12px;margin-left:4px}.wg-swlab.a{left:54px}.wg-swlab.b{right:10px}.wg-swlab.c{top:auto;bottom:28px;left:10px;max-width:290px}',
 '@media (max-width:820px){.wg-fx{position:static;width:auto;max-height:none;margin-top:10px;box-shadow:none}.wg-swlab.a{left:50px}}',
 '@media print{body.wg-print *{visibility:hidden!important}body.wg-print #wgFicha,body.wg-print #wgFicha *{visibility:visible!important}body.wg-print #wgFicha{position:absolute!important;left:0;top:0;width:100%!important;max-height:none!important;overflow:visible!important;border:0;box-shadow:none;background:#fff;color:#000}body.wg-print .wg-fx-f,body.wg-print .wg-x{display:none!important}}'
 ].join('');document.head.appendChild(s);}
@@ -616,21 +616,25 @@ function fxBusca(q){var res=document.getElementById('wgRes');if(!q.trim())return
 function fxGps(bt){if(!navigator.geolocation){bt.textContent='Localização indisponível';return;}var o=bt.textContent;bt.textContent='Localizando…';
  navigator.geolocation.getCurrentPosition(function(p){bt.textContent=o;openFicha(p.coords.latitude,p.coords.longitude,'Minha localização');},function(){bt.textContent=o;var r=document.getElementById('wgRes');if(r)r.innerHTML='<p class="sub">Não foi possível obter sua localização. Permita o acesso no navegador ou busque o endereço.</p>';},{enableHighAccuracy:true,timeout:15000});}
 /* --- antes e depois (Sentinel-2 cloudless, EOX) --- */
+var WB={'2014':[10,'fev/2014',17],'2016':[13770,'out/2016',17],'2018':[2168,'set/2018',17],'2019':[11351,'out/2019',17],'2020':[9181,'set/2020',17],'2021':[15423,'mai/2021',17],'2023':[57965,'fev/2023',18],'2024':[52930,'mai/2024',17],'2025':[25285,'mai/2025',17],'2026':[10842,'mai/2026',18]};
+function wbLayer(y){var r=WB[y];return window.L.tileLayer('https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/'+r[0]+'/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:r[2],attribution:'Imagens © Esri World Imagery Wayback (versão de '+r[1]+'), Maxar, Earthstar Geographics'});}
+function swLayer(y){return SW.src==='esri'?wbLayer(y):eox(y);}
+function swAnos(){return SW.src==='esri'?Object.keys(WB):SWY;}
 function eox(y){var l=y==='2016'?'s2cloudless_3857':'s2cloudless-'+y+'_3857';return window.L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/'+l+'/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg',{maxZoom:20,maxNativeZoom:15,attribution:'Sentinel-2 cloudless '+y+' – <a href="https://s2maps.eu" target="_blank" rel="noopener">s2maps.eu</a>, EOX IT Services (contém dados Copernicus Sentinel modificados)'});}
 function swClip(){if(!SW.on)return;var sz=MAP.getSize(),nw=MAP.containerPointToLayerPoint([0,0]),se=MAP.containerPointToLayerPoint(sz),x=nw.x+sz.x*SW.pos;
  MAP.getPane('swA').style.clip='rect('+nw.y+'px,'+x+'px,'+se.y+'px,'+nw.x+'px)';MAP.getPane('swB').style.clip='rect('+nw.y+'px,'+se.x+'px,'+se.y+'px,'+x+'px)';
  var ln=document.querySelector('.wg-swline');if(ln)ln.style.left=(SW.pos*100)+'%';}
 function swSet(on){SW.on=on;var bt=document.getElementById('wgSwipe');if(bt)bt.classList.toggle('on',on);var ui=document.querySelector('.wg-swui');
  if(SW.la){MAP.removeLayer(SW.la);MAP.removeLayer(SW.lb);SW.la=SW.lb=null;}if(ui)ui.remove();
- if(on){if(MAP.getZoom()>16)MAP.setZoom(16);if(!MAP.getPane('swA')){MAP.createPane('swA').style.zIndex=250;MAP.createPane('swB').style.zIndex=250;}
-  SW.la=eox(SW.a);SW.la.options.pane='swA';SW.la.addTo(MAP);SW.lb=eox(SW.b);SW.lb.options.pane='swB';SW.lb.addTo(MAP);
-  var opt=function(sel){return SWY.map(function(y){return '<option'+(y===sel?' selected':'')+'>'+y+'</option>';}).join('');};
-  ui=document.createElement('div');ui.className='wg-swui';ui.innerHTML='<div class="wg-swline"></div><input type="range" min="0" max="1" step="0.001" value="'+SW.pos+'" aria-label="Mover a cortina entre as duas imagens"><div class="wg-swlab a">Antes<select data-sw="a" aria-label="Ano da imagem da esquerda">'+opt(SW.a)+'</select></div><div class="wg-swlab b">Depois<select data-sw="b" aria-label="Ano da imagem da direita">'+opt(SW.b)+'</select></div>';
+ if(on){var anos=swAnos();if(anos.indexOf(SW.a)<0)SW.a=anos[0];if(anos.indexOf(SW.b)<0)SW.b=anos[anos.length-1];var zmax=SW.src==='esri'?18:16;if(MAP.getZoom()>zmax)MAP.setZoom(zmax);if(!MAP.getPane('swA')){MAP.createPane('swA').style.zIndex=250;MAP.createPane('swB').style.zIndex=250;}
+  SW.la=swLayer(SW.a);SW.la.options.pane='swA';SW.la.addTo(MAP);SW.lb=swLayer(SW.b);SW.lb.options.pane='swB';SW.lb.addTo(MAP);
+  var opt=function(sel){return anos.map(function(y){return '<option value="'+y+'"'+(y===sel?' selected':'')+'>'+(SW.src==='esri'?WB[y][1]:y)+'</option>';}).join('');};
+  ui=document.createElement('div');ui.className='wg-swui';ui.innerHTML='<div class="wg-swline"></div><input type="range" min="0" max="1" step="0.001" value="'+SW.pos+'" aria-label="Mover a cortina entre as duas imagens"><div class="wg-swlab a">Antes<select data-sw="a" aria-label="Ano da imagem da esquerda">'+opt(SW.a)+'</select></div><div class="wg-swlab b">Depois<select data-sw="b" aria-label="Ano da imagem da direita">'+opt(SW.b)+'</select></div><div class="wg-swlab c">Imagens<select data-sw="src" aria-label="Fonte das imagens"><option value="esri"'+(SW.src==='esri'?' selected':'')+'>Alta resolução (Esri, 2014–2026)</option><option value="s2"'+(SW.src==='s2'?' selected':'')+'>Sentinel-2 (10 m, 2016–2025)</option></select>'+(SW.src==='esri'?'<div style="font-size:10.5px;opacity:.85;margin-top:2px">Data de publicação da Esri; a foto pode ser mais antiga.</div>':'')+'</div>';
   document.querySelector('.wg-mapw').appendChild(ui);window.L.DomEvent.disableClickPropagation(ui);window.L.DomEvent.disableScrollPropagation(ui);
   var rg=ui.querySelector('input');rg.addEventListener('input',function(){SW.pos=+rg.value;swClip();});
   ['mousedown','touchstart','pointerdown'].forEach(function(ev){rg.addEventListener(ev,function(e){e.stopPropagation();MAP.dragging.disable();});});
   ['mouseup','touchend','pointerup','change'].forEach(function(ev){rg.addEventListener(ev,function(){MAP.dragging.enable();writeHash();});});
-  ui.addEventListener('change',function(e){var s=e.target.dataset.sw;if(!s)return;SW[s]=e.target.value;swSet(true);writeHash();});
+  ui.addEventListener('change',function(e){var s=e.target.dataset.sw;if(!s)return;SW[s]=e.target.value;if(s==='src'){SW.a='';SW.b='';}swSet(true);writeHash();});
   swClip();}
  writeHash();}
 /* --- estado do mapa no endereço (link compartilhável) --- */
@@ -638,7 +642,7 @@ var WH=null;
 function writeHash(now){if(!MAP)return;clearTimeout(WH);var go=function(){if(location.hash.slice(1).split('?')[0]!=='mapa')return;var c=MAP.getCenter(),p=['c='+c.lat.toFixed(5)+','+c.lng.toFixed(5)+','+(+MAP.getZoom().toFixed(2))];
   var ls=[];GRUPOS.forEach(function(g){g.c.forEach(function(L){if(ACTIVE[L.id])ls.push(L.id+(L.ano&&L.ano!==2025?'.'+L.ano:''));});});p.push('l='+ls.join(','));
   for(var n in BASES)if(BASES[n]===CURBASE&&n!=='Ruas')p.push('b='+encodeURIComponent(n));
-  if(SW.on)p.push('s='+SW.a+'-'+SW.b);if(FX.pt)p.push('f='+FX.pt[0].toFixed(5)+','+FX.pt[1].toFixed(5));
+  if(SW.on)p.push('s='+(SW.src==='esri'?'e':'')+SW.a+'-'+SW.b);if(FX.pt)p.push('f='+FX.pt[0].toFixed(5)+','+FX.pt[1].toFixed(5));
   var h='#mapa?'+p.join('&');FX.lastHash=h;try{history.replaceState(null,'',h);}catch(e){}};if(now)go();else WH=setTimeout(go,400);}
 function readHash(){var h=location.hash;if(h===FX.lastHash)return;var i=h.indexOf('?');if(i<0||h.slice(1,i)!=='mapa')return;var q={};h.slice(i+1).split('&').forEach(function(kv){var a=kv.split('=');q[a[0]]=decodeURIComponent(a[1]||'');});
  if(q.l!=null){var want={};q.l.split(',').filter(Boolean).forEach(function(x){var a=x.split('.');want[a[0]]=a[1]?+a[1]:true;});
@@ -646,7 +650,7 @@ function readHash(){var h=location.hash;if(h===FX.lastHash)return;var i=h.indexO
    var cb=document.querySelector('[data-l="'+L.id+'"]');if(cb)cb.checked=on;if(on!==!!ACTIVE[L.id]||(on&&L.ano))toggle(L,on);});});}
  if(q.b&&BASES[q.b])setBase(q.b);
  if(q.c){var c=q.c.split(',').map(Number);if(c.length>=3&&c.every(isFinite))MAP.setView([c[0],c[1]],c[2]);}
- if(q.s){var y=q.s.split('-');if(SWY.indexOf(y[0])>=0)SW.a=y[0];if(SWY.indexOf(y[1])>=0)SW.b=y[1];swSet(true);}else if(SW.on)swSet(false);
+ if(q.s){SW.src=q.s.charAt(0)==='e'?'esri':'s2';var y=q.s.replace(/^e/,'').split('-');SW.a=y[0];SW.b=y[1];swSet(true);}else if(SW.on)swSet(false);
  if(q.f){var f=q.f.split(',').map(Number);if(f.length===2&&f.every(isFinite))openFicha(f[0],f[1],'',!!q.c);}else if(FX.pt)fxClose();
  FX.lastHash=h;}
 function fxInit(){fxCss();
