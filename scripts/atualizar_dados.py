@@ -804,6 +804,128 @@ def cnefe():
     return True, f"{len(out['ruas'])} logradouros, {sum(len(r[2]) for r in out['ruas'])} números, {len(out['ceps'])} CEPs"
 
 
+# ------------------------------------------------ atrativos naturais (OpenStreetMap + balneabilidade UFOP/Prefeitura)
+OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
+            "https://overpass.private.coffee/api/interpreter"]
+
+
+def overpass(q):
+    erro = None
+    for u in OVERPASS:
+        try:
+            req = urllib.request.Request(u, data=urllib.parse.urlencode({"data": q}).encode(), headers=UA)
+            with urllib.request.urlopen(req, timeout=300) as r:
+                t = r.read().decode("utf-8")
+            if t.lstrip().startswith("{"):
+                return json.loads(t)["elements"]
+            erro = t[:200]
+        except Exception as e:
+            erro = e
+    raise RuntimeError(f"Overpass indisponível: {erro}")
+
+
+def atrativos():
+    """Cachoeiras, poços, mirantes, picos, grutas e trilhas do OpenStreetMap, mais os pontos de banho monitorados
+    pela UFOP (balneabilidade 2022, publicada no webGIS da Prefeitura). Só o que fica dentro do município."""
+    from shapely.geometry import shape, Point, LineString, mapping
+    import warnings; warnings.filterwarnings("ignore")
+    M = municipio(); G = M["geo"].buffer(0.002)
+    B = "(-20.66,-43.96,-20.14,-43.36)"
+    pts = overpass(f"""[out:json][timeout:240];(nwr["natural"="waterfall"]{B};nwr["waterway"="waterfall"]{B};
+      nwr["tourism"="viewpoint"]{B};node["natural"="peak"]["name"]{B};nwr["natural"="cave_entrance"]{B};
+      nwr["leisure"="swimming_area"]{B};nwr["natural"="spring"]["name"]{B};);out tags center;""")
+    lin = overpass(f"""[out:json][timeout:280];(way["highway"~"^(path|footway)$"]["name"]{B};
+      way["highway"~"^(path|footway|track)$"]["name"~"[Tt]rilha|[Cc]aminho"]{B};
+      relation["route"~"^(hiking|foot)$"]{B};);out tags geom;""")
+    feats, nomes = [], set()
+    def acesso(t):
+        a = (t.get("access") or t.get("foot") or "").lower()
+        if a in ("private", "no"):
+            return "restrito"
+        if t.get("tourism") in ("attraction", "viewpoint") and a not in ("private", "no"):
+            return "aberto" if t.get("tourism") == "attraction" else "sem_info"
+        return "sem_info"
+    TIPO = {"waterfall": "cachoeira", "viewpoint": "mirante", "peak": "pico", "cave_entrance": "gruta",
+            "swimming_area": "poco", "spring": "nascente"}
+    for e in pts:
+        t = e.get("tags", {}); la = e.get("lat") or (e.get("center") or {}).get("lat"); lo = e.get("lon") or (e.get("center") or {}).get("lon")
+        if la is None or not G.contains(Point(lo, la)):
+            continue
+        k = t.get("natural") or t.get("waterway") or t.get("tourism") or t.get("leisure")
+        tipo = TIPO.get(k if k != "waterfall" else "waterfall")
+        if t.get("tourism") == "viewpoint":
+            tipo = "mirante"
+        if not tipo:
+            continue
+        nome = (t.get("name") or "").strip()
+        if tipo == "nascente" and not re.search(r"bica|fonte|chafariz|mina d", nome, re.I):
+            continue
+        feats.append({"tipo": tipo, "nome": nome, "acesso": acesso(t), "lat": round(la, 5), "lon": round(lo, 5),
+                      "ele": t.get("ele", ""), "osm": f"{e['type']}/{e['id']}", "fonte": "OpenStreetMap"})
+    # balneabilidade (UFOP, 2022) no webGIS da Prefeitura
+    q = {"service": "WFS", "version": "1.0.0", "request": "GetFeature", "typeName": "pmop:ide_hidr_op_bal_cachoeiras_ufop_2022_pto",
+         "outputFormat": "application/json", "srsName": "EPSG:4326"}
+    bal = get_json(PMOP_WFS + "?" + urllib.parse.urlencode(q), timeout=200)["features"]
+    for f in bal:
+        lo, la = f["geometry"]["coordinates"][:2]; pr = f["properties"]
+        perto = [x for x in feats if x["tipo"] in ("cachoeira", "poco") and abs(x["lat"] - la) < .003 and abs(x["lon"] - lo) < .003]
+        alvo = min(perto, key=lambda x: (x["lat"] - la) ** 2 + (x["lon"] - lo) ** 2) if perto else None
+        if alvo is None:
+            alvo = {"tipo": "cachoeira" if re.search(r"cachoeira|cascata|pingos|moinhos|castelinho", pr["nome"], re.I) else "poco",
+                    "nome": "", "acesso": "aberto", "lat": round(la, 5), "lon": round(lo, 5), "ele": "", "osm": "", "fonte": "UFOP/Prefeitura"}
+            feats.append(alvo)
+        alvo["nome_bal"] = pr["nome"].strip(); alvo["balneab"] = pr.get("balneabili") or ""; alvo["condicao"] = pr.get("condicao") or ""
+        alvo["acesso"] = "aberto" if alvo["acesso"] != "restrito" else "restrito"
+        if not alvo["nome"]:
+            alvo["nome"] = alvo["nome_bal"]
+    # trilhas
+    trilhas = []
+    for e in lin:
+        t = e.get("tags", {})
+        if e["type"] == "way":
+            partes = [[(p["lon"], p["lat"]) for p in e.get("geometry", [])]]
+        else:
+            partes = [[(p["lon"], p["lat"]) for p in m.get("geometry", [])] for m in e.get("members", []) if m.get("type") == "way" and m.get("geometry")]
+        out = []
+        for c in partes:
+            if len(c) < 2:
+                continue
+            g = LineString(c)
+            if not g.intersects(G):
+                continue
+            g = g.intersection(G).simplify(0.00005)
+            for gg in (g.geoms if hasattr(g, "geoms") else [g]):
+                if gg.geom_type == "LineString" and len(gg.coords) > 1:
+                    out.append([[round(x, 5), round(y, 5)] for x, y in gg.coords])
+        if not out:
+            continue
+        nome = (t.get("name") or "").strip()
+        km = sum(LineString(c).length for c in out) * 104  # graus -> km, aproximado nesta latitude
+        if e["type"] == "way" and km < 0.15:
+            continue
+        trilhas.append({"tipo": "rota" if e["type"] == "relation" else "trilha", "nome": nome, "acesso": acesso(t),
+                        "sac": t.get("sac_scale", ""), "km": round(km, 1), "linhas": out, "osm": f"{e['type']}/{e['id']}"})
+    # junta trechos com o mesmo nome
+    jt = {}
+    for tr in trilhas:
+        k = (tr["tipo"], tr["nome"].lower()) if tr["nome"] else (tr["osm"],)
+        if k in jt:
+            jt[k]["linhas"] += tr["linhas"]; jt[k]["km"] = round(jt[k]["km"] + tr["km"], 1)
+            if tr["acesso"] == "restrito": jt[k]["acesso"] = "restrito"
+        else:
+            jt[k] = tr
+    out = {"fonte": "OpenStreetMap (© colaboradores, ODbL) e balneabilidade de cachoeiras UFOP 2022, via webGIS da Prefeitura de Ouro Preto",
+           "pontos": sorted(feats, key=lambda x: (x["tipo"], x["nome"])), "trilhas": list(jt.values())}
+    novo = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
+    p = os.path.join(DADOS, "mapa_atrativos.json")
+    velho = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
+    if novo == velho:
+        return False, "sem mudança"
+    open(p, "w", encoding="utf-8").write(novo)
+    from collections import Counter as C
+    return True, ", ".join(f"{k}: {v}" for k, v in C(x["tipo"] for x in feats).items()) + f", trilhas e rotas: {len(jt)}"
+
+
 FONTES = [
     ("Cadastro estadual de barragens (IDE-Sisema)", "mineracao_barragens.csv", barragens),
     ("Processos minerários da ANM (IDE-Sisema)", "mineracao_processos_anm_fase.csv", processos_anm),
@@ -817,6 +939,7 @@ FONTES = [
     ("Links externos do painel", "(sem arquivo)", links),
     ("Prefeitura de Ouro Preto, tombamentos e bairros (IDE-OP)", "mapa_pmop_ficha.json", pmop_ficha),
     ("IBGE, endereços do Censo 2022 (CNEFE)", "enderecos_cnefe.json", cnefe),
+    ("OpenStreetMap e UFOP, atrativos naturais", "mapa_atrativos.json", atrativos),
 ]
 # CFEM por substância: o servidor da ANM derruba o download a partir do GitHub Actions
 # (conexão reiniciada). A função cfem() fica disponível para rodar à mão:
