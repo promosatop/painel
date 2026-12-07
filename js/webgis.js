@@ -375,7 +375,7 @@ function fxLocal(la,lo,live){
  var dis=null;GEO.distritos.forEach(function(d){if(!d._r)d._r=d.p.map(dec);if(inRings(d._r,la,lo))dis=d.nome;});if(dis)add('s1','Distrito',esc(dis));
  // zoneamento
  var zz=null;ZON.forEach(function(z){if(!z._r)z._r=flat(z.p.map(function(p){return p.map(dec);}));if(inRings(z._r,la,lo))zz=z.zona;});
- if(zz)add('s2','Zoneamento urbano (Lei Complementar nº 93/2011)','<b>'+esc(zz)+'</b>'+(ZNOME[zz]?' – '+ZNOME[zz]:'')+(zz==='ZPAM'||zz==='ZPE'?'<br><span class="sub">Zona de proteção: em geral, novas construções são muito restritas ou proibidas. Confirme na Prefeitura.</span>':''),zz==='ZPAM'||zz==='ZPE'?'al':'');
+ if(zz)add('s2','Zoneamento urbano (Lei Complementar nº 93/2011)','<b>'+esc(zz)+'</b>'+(ZNOME[zz]?' – '+ZNOME[zz]:'')+(zz==='ZPAM'?'<br><span class="sub">Zona de proteção ambiental: a ocupação é muito restrita. Confirme na Prefeitura antes de comprar, parcelar ou construir.</span>':zz==='ZPE'?'<br><span class="sub">Zona de proteção especial: parâmetros de ocupação mais rígidos. Consulte a Prefeitura e, no conjunto tombado, o Iphan.</span>':''),zz==='ZPAM'||zz==='ZPE'?'al':'');
  else if(dentro)add('s2','Zoneamento urbano (Lei Complementar nº 93/2011)','Fora das zonas do zoneamento urbano de 2011 (área rural ou sem zona definida). Parcelamento e construção dependem de consulta à Prefeitura.');
  // UC municipal
  var ucm=[];(UCM||[]).forEach(function(u){if(!u._r)u._r=flat(u.p.map(function(p){return p.map(dec5);}));if(inRings(u._r,la,lo))ucm.push(u.nome);});
@@ -434,7 +434,7 @@ function fxRemote(la,lo,live){
  pend('s5',1);wfsBox('ide_2101_mg_empreendimentos_licenciados_pto',la,lo,1000,300).then(function(fs){if(!live())return;
   var L2=fs.map(function(f){var p=ptOf(f)||[+f.properties.latitude,+f.properties.longitude];return {p:f.properties,d:dm(la,lo,p[0],p[1])};}).filter(function(x){return x.d<=1000;}).sort(function(a,b){return a.d-b.d;});
   var h=L2.length?nfd(L2.length)+' licença(s) ambiental(is) estadual(is) registrada(s):<ul>'+L2.slice(0,5).map(function(x){var p=x.p,pj=String(p.cpf_cnpj||'').replace(/\D/g,'').length>11;
-   return '<li>'+esc(p.des_atvpri)+(pj&&p.nome_pf_pj?' · '+esc(p.nome_pf_pj):'')+' · '+esc(p.modl_licen||'')+(p.classe?' classe '+esc(p.classe):'')+' · '+esc((p.status_pro||'').toLowerCase())+(p.data_emiss?' em '+esc(p.data_emiss):'')+' · '+fdist(x.d)+(p.link&&/^https:\/\/ecosistemas\.meioambiente\.mg\.gov\.br\//.test(p.link)?' · <a href="'+esc(p.link)+'" target="_blank" rel="noopener">processo</a>':'')+'</li>';}).join('')+'</ul>'+(L2.length>5?'Ligue a camada "Licenças emitidas" para ver todas.':''):'Nenhuma licença estadual registrada a até 1 km';
+   var at=String(p.des_atvpri||'');if(at.length>70)at=at.split(/[,;]/)[0].slice(0,70)+'…';return '<li>'+esc(at)+(pj&&p.nome_pf_pj?' · '+esc(p.nome_pf_pj):'')+' · '+esc(p.modl_licen||'')+(p.classe?' classe '+esc(p.classe):'')+' · '+esc((p.status_pro||'').toLowerCase())+(p.data_emiss?' em '+esc(p.data_emiss):'')+' · '+fdist(x.d)+(p.link&&/^https:\/\/ecosistemas\.meioambiente\.mg\.gov\.br\//.test(p.link)?' · <a href="'+esc(p.link)+'" target="_blank" rel="noopener">processo</a>':'')+'</li>';}).join('')+'</ul>'+(L2.length>5?'Ligue a camada "Licenças emitidas" para ver todas.':''):'Nenhuma licença estadual registrada a até 1 km';
   add('s5','Licenças ambientais (1 km)',h);pend('s5',-1);}).catch(function(){if(live()){falha('s5','Licenças ambientais (1 km)');pend('s5',-1);}});
  pend('s5',1);wfsBox('ide_2301_mg_legado_sisfis_pto',la,lo,500,800).then(function(fs){if(!live())return;var fs2=fs.filter(function(f){var p=ptOf(f);return p&&dm(la,lo,p[0],p[1])<=500;}),c={};fs2.forEach(function(f){var t=f.properties.tipologia||'Outras';c[t]=(c[t]||0)+1;});
   var top=Object.keys(c).sort(function(a,b){return c[b]-c[a];}).slice(0,3).map(function(k){return esc(k.toLowerCase())+' ('+c[k]+')';}).join(', ');
@@ -487,7 +487,7 @@ function readHash(){var h=location.hash;if(h===FX.lastHash)return;var i=h.indexO
  if(q.b&&BASES[q.b])setBase(q.b);
  if(q.c){var c=q.c.split(',').map(Number);if(c.length>=3&&c.every(isFinite))MAP.setView([c[0],c[1]],c[2]);}
  if(q.s){var y=q.s.split('-');if(SWY.indexOf(y[0])>=0)SW.a=y[0];if(SWY.indexOf(y[1])>=0)SW.b=y[1];swSet(true);}else if(SW.on)swSet(false);
- if(q.f){var f=q.f.split(',').map(Number);if(f.length===2&&f.every(isFinite))openFicha(f[0],f[1],'',true);}else if(FX.pt)fxClose();
+ if(q.f){var f=q.f.split(',').map(Number);if(f.length===2&&f.every(isFinite))openFicha(f[0],f[1],'',!!q.c);}else if(FX.pt)fxClose();
  FX.lastHash=h;}
 function fxInit(){fxCss();
  document.getElementById('wgBusca').addEventListener('submit',function(e){e.preventDefault();fxBusca(document.getElementById('wgQ').value);});
