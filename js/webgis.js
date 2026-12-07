@@ -240,7 +240,7 @@ function chuCor(v){return v==null?'#9e9e9e':v<1?'#cfd8dc':v<10?'#90caf9':v<30?'#
 function chuLayer(L){var g=window.L.featureGroup();LIVE.chu='';
  cemaden().then(function(d){var est=((d&&d.estacao)||[]).filter(function(x){return x.latitude>-20.75&&x.latitude<-20.05&&x.longitude>-44.05&&x.longitude<-43.25;});
   est.forEach(function(x){var v=x.acumulado,m=window.L.circleMarker([x.latitude,x.longitude],{radius:9,color:'#fff',weight:2,fillColor:chuCor(v),fillOpacity:1,bubblingMouseEvents:false});
-   m.bindTooltip(v==null?'s/d':nfd(v,1)+' mm',{permanent:true,direction:'right',offset:[8,0],className:'wg-chut'});
+   m.bindTooltip(v==null?esc(x.nomeestacao)+': sem dado':(v>=1?'':esc(x.nomeestacao)+': ')+nfd(v,1)+' mm',{permanent:v!=null&&v>=1,direction:'right',offset:[8,0],className:'wg-chut'});
    m.bindPopup('<div class="wg-pop"><h5>'+esc(x.nomeestacao)+'</h5><table><tr><td>Chuva nas últimas 24 h</td><td>'+(v==null?'sem dado no momento':nfd(v,1)+' mm')+'</td></tr><tr><td>Município</td><td>'+esc(capw(x.cidade))+'</td></tr><tr><td>Rede</td><td>'+esc(x.sigla||'')+'</td></tr></table><div class="sub" style="font-size:11px;margin-top:4px">Atualizado em '+esc(fmtUTC(d.atualizado))+'. Fonte: Cemaden, ao vivo.</div></div>');m.addTo(g);});
   var ok=est.filter(function(x){return x.acumulado!=null;}),mx=ok.reduce(function(a,x){return Math.max(a,x.acumulado);},0);
   LIVE.chu=nfd(est.length)+' pluviômetros na região ('+nfd(ok.length)+' transmitindo)'+(ok.length?'; maior acumulado em 24 h: '+nfd(mx,1)+' mm':'')+'. Atualizado em '+fmtUTC(d.atualizado)+'. Fonte: Cemaden.';legend();
