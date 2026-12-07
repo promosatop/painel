@@ -1,0 +1,27 @@
+/* Tema Atrativos naturais: números e lista de cachoeiras a partir de dados/mapa_atrativos.json */
+(function(){
+var D=null,AN={aberto:'Visitação conhecida',sem_info:'Sem informação',restrito:'Restrito ou particular'},AC={aberto:'#2e9d4f',sem_info:'#b08900',restrito:'#c62828'},TN={cachoeira:'Cachoeira',poco:'Poço ou área de banho'};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function cap(t){t=String(t||'');return t===t.toUpperCase()?t.toLowerCase().replace(/(^|\s)(\S)/g,function(m,a,b){return a+b.toUpperCase();}).replace(/\b(Das|Dos|Da|Do|De)\b/g,function(w){return w.toLowerCase();}):t;}
+function nrm(t){return String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();}
+function lista(){var tb=document.querySelector('#atTable tbody');if(!tb||!D)return;var q=nrm(document.getElementById('atQ').value),f=document.getElementById('atF').value;
+ var ps=D.pontos.filter(function(p){return (p.tipo==='cachoeira'||p.tipo==='poco')&&p.nome&&(!f||p.acesso===f)&&(!q||nrm(p.nome+' '+(p.nome_bal||'')).indexOf(q)>=0);})
+  .sort(function(a,b){var o={aberto:0,sem_info:1,restrito:2};return o[a.acesso]-o[b.acesso]||a.nome.localeCompare(b.nome,'pt');});
+ tb.innerHTML=ps.length?ps.map(function(p){var bal=p.balneab?'<span style="color:'+(p.balneab==='Imprópria'?'#c62828':'#2e7d32')+';font-weight:600">'+esc(p.balneab)+'</span>'+(p.condicao&&p.condicao!==p.balneab?' ('+esc(p.condicao.toLowerCase())+')':''):'<span class="sub">não avaliada</span>';
+  return '<tr><td><b>'+esc(p.nome)+'</b>'+(p.uc?'<br><span class="sub" style="font-size:11px">'+esc(cap(p.uc))+'</span>':'')+'</td><td>'+TN[p.tipo]+'</td><td style="color:'+AC[p.acesso]+';font-weight:600">'+AN[p.acesso]+'</td><td>'+bal+'</td><td><a href="#mapa?c='+p.lat+','+p.lon+',15&l=lim,dis,mask,cac,tri,mir&b=Sat%C3%A9lite">Ver no mapa</a></td></tr>';}).join(''):'<tr><td colspan="5" class="sub">Nada encontrado com esse filtro.</td></tr>';}
+function fill(){if(D)return;fetch('dados/mapa_atrativos.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){D=d;
+ var ag=d.pontos.filter(function(p){return p.tipo==='cachoeira'||p.tipo==='poco';}),bal=ag.filter(function(p){return p.balneab;}),pr=bal.filter(function(p){return p.balneab==='Própria';});
+ document.getElementById('atN').textContent=ag.length;document.getElementById('atB').textContent=bal.length;
+ document.getElementById('atBp').textContent=pr.length+' próprios e '+(bal.length-pr.length)+' impróprios para banho';
+ document.getElementById('atT').textContent=(d.trilhas||[]).length;
+ var imp=bal.filter(function(p){return p.balneab!=='Própria';}).map(function(p){return p.nome_bal||p.nome;});
+ if(imp.length)document.getElementById('atImp').textContent='No estudo de 2022, '+(imp.length===1?'um ponto foi classificado como impróprio: ':imp.length+' pontos foram classificados como impróprios: ')+imp.join('; ')+'.';
+ lista();}).catch(function(){var tb=document.querySelector('#atTable tbody');if(tb)tb.innerHTML='<tr><td colspan="5" class="sub">Dados ainda não disponíveis.</td></tr>';});}
+function check(){var s=document.getElementById('v-atrativos');if(s&&s.classList.contains('on'))fill();}
+document.addEventListener('input',function(e){if(e.target.id==='atQ')lista();});
+document.addEventListener('change',function(e){if(e.target.id==='atF')lista();});
+document.addEventListener('click',function(e){if(e.target.closest('nav.tabs button, .tm-menu button'))setTimeout(check,40);});
+window.addEventListener('hashchange',function(){setTimeout(check,80);});
+window.addEventListener('load',function(){setTimeout(check,400);});
+setInterval(check,1500);
+})();

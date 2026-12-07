@@ -38,6 +38,7 @@
         <button role="menuitem" data-v="vegetacao" aria-selected="false">Vegetação</button>
         <button role="menuitem" data-v="urbanizacao" aria-selected="false">Urbanização</button>
         <button role="menuitem" data-v="patrimonio" aria-selected="false">Patrimônio</button>
+        <button role="menuitem" data-v="atrativos" aria-selected="false">Atrativos naturais</button>
         <button role="menuitem" data-v="mineracao" aria-selected="false">Mineração</button>
         <button role="menuitem" data-v="saneamento" aria-selected="false">Água e saneamento</button>
         <button role="menuitem" data-v="riscos" aria-selected="false">Riscos e desastres</button>
@@ -337,6 +338,68 @@
   </div>
 </section>
 
+<section class="view" id="v-atrativos">
+  <h2>Atrativos naturais</h2>
+  <p class="lead">Ouro Preto não é só o centro histórico. O município tem dois parques abertos à visitação, a nascente do Rio das Velhas, dezenas de cachoeiras, poços, mirantes e trilhas, muitos deles nos distritos, como Lavras Novas, São Bartolomeu e Santo Antônio do Salto. Aqui você encontra todos eles num só lugar, com o tipo de acesso, a qualidade da água para banho e dicas para visitar com segurança.</p>
+  <div class="tiles">
+    <div class="tile"><div class="v" id="atN">–</div><div class="l">cachoeiras e poços de banho mapeados no município</div><div class="r"><a class="linkbtn lk" href="#mapa?l=lim,dis,mask,cac,tri,mir">Ver no mapa →</a></div></div>
+    <div class="tile"><div class="v" id="atB">–</div><div class="l">pontos de banho avaliados no estudo de balneabilidade da UFOP com a Prefeitura (2022)</div><div class="r" id="atBp">UFOP e Prefeitura</div></div>
+    <div class="tile"><div class="v" id="atT">–</div><div class="l">trilhas, caminhos e rotas de caminhada com traçado no mapa</div><div class="r">OpenStreetMap</div></div>
+    <div class="tile"><div class="v">2</div><div class="l">parques abertos à visitação: Estadual do Itacolomi e Natural Municipal das Andorinhas</div><div class="r">IEF e Prefeitura</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Parques abertos à visitação</h3>
+      <ul class="pt-list" style="margin-bottom:0">
+        <li><b>Parque Natural Municipal das Andorinhas</b> (Prefeitura): a 10 minutos do centro, guarda a nascente do Rio das Velhas e as cachoeiras das Andorinhas e do Véu da Noiva, com poços para banho e mirantes. Funciona todos os dias, das 8h às 18h. O parque fecha temporariamente quando há alerta de chuva forte, por risco de queda de árvores, deslizamentos e cheia súbita dos rios: confira os canais oficiais antes de ir. Fogueiras são proibidas e todo o lixo volta com o visitante.</li>
+        <li><b>Parque Estadual do Itacolomi</b> (IEF): reaberto em fevereiro de 2026, com a visitação operada pela concessionária Parquetur e ingresso pago, comprado no site oficial do parque ou na portaria. Tem trilhas, lagoas, a Casa Bandeirista, o Museu do Chá e a trilha do Pico do Itacolomi. O pico, com 1.772 m, fica na parte de Mariana do parque.</li>
+        <li><b>Floresta Estadual do Uaimii</b> (IEF), perto de São Bartolomeu: área de Mata Atlântica com trilhas, usada em passeios guiados.</li>
+      </ul>
+      <div class="src"><span>IEF e Agência Minas (2026); Prefeitura de Ouro Preto e administração do Parque das Andorinhas (2026)</span></div>
+    </div>
+    <div class="card">
+      <h3>Antes de sair: segurança</h3>
+      <ul class="pt-list" style="margin-bottom:0">
+        <li><b>Cabeça d'água:</b> entre outubro e março, uma chuva forte na cabeceira pode fazer o rio subir em minutos, mesmo com sol no local. Se a água ficar barrenta, o nível subir ou aparecerem folhas e galhos na correnteza, saia do rio imediatamente e vá para um lugar alto.</li>
+        <li><b>Receba os alertas da Defesa Civil:</b> mande um SMS com o seu CEP para o número 40199. Em emergência, ligue 193 (Bombeiros) ou 199 (Defesa Civil).</li>
+        <li><b>Não pule em poços</b> sem conhecer a profundidade, não atravesse rios cheios e cuidado com pedras lisas perto das quedas.</li>
+        <li><b>Não vá sozinho</b>, avise alguém do roteiro e da hora de volta, leve água, lanterna e celular carregado, e volte antes de escurecer. Em picos e campos abertos, desça ao primeiro sinal de trovoada.</li>
+        <li><b>Minas antigas:</b> bocas de mina e poços abertos são perigosos. Não entre sem guia.</li>
+        <li><b>Contrate guias e condutores locais</b> para trilhas longas ou pouco conhecidas: além de mais seguro, gera renda para as comunidades.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <h3>Cachoeiras e poços de banho</h3>
+    <p class="sub" style="margin-top:0">"Visitação conhecida" indica ponto dentro de parque aberto ao público, monitorado no estudo de balneabilidade ou marcado como atrativo turístico. "Sem informação" não quer dizer proibido nem liberado: muitas cachoeiras ficam em terras particulares, e algumas cobram entrada. Peça autorização ao dono antes de entrar.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px"><input type="search" id="atQ" placeholder="Filtrar pelo nome" aria-label="Filtrar cachoeiras pelo nome" style="font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface-1);color:var(--text-primary)"><select id="atF" aria-label="Filtrar por tipo de acesso" style="font:inherit;font-size:13px;padding:6px;border:1px solid var(--border);border-radius:6px;background:var(--surface-1);color:var(--text-primary)"><option value="">Todos os acessos</option><option value="aberto">Visitação conhecida</option><option value="sem_info">Sem informação de acesso</option><option value="restrito">Acesso restrito</option></select></div>
+    <div class="tablewrap" style="display:block;max-height:none"><table class="data" id="atTable"><thead><tr><th>Nome</th><th>Tipo</th><th>Acesso</th><th>Balneabilidade (2022)</th><th></th></tr></thead><tbody><tr><td colspan="5" class="sub">Carregando…</td></tr></tbody></table></div>
+    <div class="src"><span>OpenStreetMap (© colaboradores, ODbL); balneabilidade: estudo da UFOP com a Prefeitura de Ouro Preto (2022), via webGIS municipal. Atualizado toda semana.</span></div>
+  </div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card">
+      <h3>Conduta consciente</h3>
+      <ul class="pt-list" style="margin-bottom:0">
+        <li>Traga de volta todo o lixo, inclusive cascas de frutas e bitucas.</li>
+        <li>Não faça fogueira: o fogo em campo rupestre se alastra rápido e destrói o que levou décadas para crescer.</li>
+        <li>Fique na trilha. Atalhos abrem erosões e matam a vegetação.</li>
+        <li>Evite sabonete, xampu e protetor solar dentro dos poços, e não use som alto.</li>
+        <li>Não alimente animais nem leve plantas, pedras ou cristais.</li>
+        <li>Respeite as comunidades e as propriedades por onde passa, e prefira o comércio local.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Qualidade da água para banho</h3>
+      <p style="margin:0 0 8px;line-height:1.55">A balneabilidade mede se a água é própria para o contato direto, como banho e mergulho, pela presença de bactérias fecais. O Programa Municipal de Balneabilidade da Prefeitura existe desde 2022 e monitora 17 cachoeiras. Em março de 2026, os três pontos avaliados no Parque das Andorinhas foram considerados próprios: o Poço da Folhinha e o Poço das Crianças como "muito bons", e a área da Ponte como "excelente".</p>
+      <p style="margin:0;line-height:1.55"><span id="atImp">No estudo de 2022, alguns pontos foram classificados como impróprios.</span> A qualidade muda com a chuva: depois de temporais, evite o banho por 24 a 48 horas.</p>
+      <div class="src"><span>Prefeitura de Ouro Preto, Programa Municipal de Balneabilidade (2026); UFOP e Prefeitura (2022)</span></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <h3>Ajude a completar este mapa</h3>
+    <p style="margin:0;line-height:1.55">O traçado das trilhas e a localização das cachoeiras vêm do OpenStreetMap, um mapa colaborativo feito por voluntários. Se faltar uma cachoeira ou trilha, ou se o acesso mudou, corrija no <a href="https://www.openstreetmap.org/#map=12/-20.40/-43.55" target="_blank" rel="noopener">OpenStreetMap</a> (o painel se atualiza toda semana) ou envie um relato em <a href="#participe">Participe!</a>. As informações desta página são orientativas: condições de acesso, horários e preços mudam, então confirme com os parques, os guias locais e a Prefeitura antes de ir.</p>
+  </div>
+</section>
 <section class="view" id="v-mineracao">
   <h2>Mineração</h2>
   <p class="lead">A área minerada cresceu 25% em três anos, de 4.463 ha em 2022 para 5.587 ha em 2025. As áreas diretamente afetadas (ADAs) declaradas no licenciamento estadual mostram onde a mineração avança: nove em cada dez hectares das ADAs de mineração estão em Miguel Burnier e Antônio Pereira. Processos minerários da ANM, em alguma fase, cobrem 86% do município.</p>
@@ -769,9 +832,10 @@
 
 <script src="js/painel.js?v=12"></script>
 <script src="js/mineracao.js"></script>
-<script src="js/webgis.js?v=26"></script>
+<script src="js/webgis.js?v=27"></script>
 <script src="js/participe.js?v=2"></script>
 <script src="js/sobre.js?v=4"></script>
+<script src="js/atrativos.js?v=1"></script>
 <script src="js/contador.js?v=3"></script>
 <script src="js/glossario.js?v=4"></script>
 <script src="js/temas2.js?v=1"></script>
