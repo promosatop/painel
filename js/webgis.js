@@ -288,7 +288,7 @@ function fxCss(){var s=document.createElement('style');s.textContent=[
 '.wg-btn{font:inherit;font-size:12px;padding:5px 9px;border-radius:6px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);cursor:pointer}',
 '.wg-btn.pri,.wg-btn.on{background:var(--brand);border-color:var(--brand);color:#fff}',
 '.wg-bb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}',
-'#wgRes button{display:block;width:100%;text-align:left;margin-top:4px;font-size:12px}',
+'#wgRes button{display:block;width:100%;text-align:left;margin-top:4px;font-size:12px;line-height:1.3}',
 '.wg-fx{position:absolute;left:54px;top:10px;z-index:650;width:370px;max-height:calc(100% - 20px);overflow:auto;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.2);font-size:13px}',
 '.wg-fx-h{display:flex;justify-content:space-between;gap:8px;padding:12px 14px 8px;border-bottom:3px solid var(--brand);position:sticky;top:0;background:var(--surface-1);z-index:2}',
 '.wg-fx-h small{text-transform:uppercase;letter-spacing:.06em;font-size:11px;color:var(--brand-ink)}.wg-fx-h h4{margin:2px 0;font-size:16px;line-height:1.25}',
@@ -315,7 +315,7 @@ function fxCss(){var s=document.createElement('style');s.textContent=[
 '@media (max-width:820px){.wg-fx{position:static;width:auto;max-height:none;margin-top:10px;box-shadow:none}.wg-swlab.a{left:50px}}',
 '@media print{body.wg-print *{visibility:hidden!important}body.wg-print #wgFicha,body.wg-print #wgFicha *{visibility:visible!important}body.wg-print #wgFicha{position:absolute!important;left:0;top:0;width:100%!important;max-height:none!important;overflow:visible!important;border:0;box-shadow:none;background:#fff;color:#000}body.wg-print .wg-fx-f,body.wg-print .wg-x{display:none!important}}'
 ].join('');document.head.appendChild(s);}
-function fxSideHtml(){return '<div class="wg-busca"><b>O que vale para este lugar?</b><form id="wgBusca"><input id="wgQ" type="search" placeholder="Rua e número, bairro ou distrito" aria-label="Buscar endereço em Ouro Preto"><button class="wg-btn pri">Buscar</button></form>'+
+function fxSideHtml(){return '<div class="wg-busca"><b>O que vale para este lugar?</b><form id="wgBusca"><input id="wgQ" type="search" placeholder="Rua e número, CEP ou bairro" aria-label="Buscar endereço em Ouro Preto"><button class="wg-btn pri">Buscar</button></form>'+
  '<div class="wg-bb"><button type="button" class="wg-btn" id="wgGps">Onde estou</button><button type="button" class="wg-btn" id="wgLink">Copiar link do mapa</button></div><div id="wgRes"></div>'+
  '<p class="sub" style="margin:6px 0 0;font-size:12px">Ou clique em qualquer ponto do mapa e escolha "Ficha deste lugar": zoneamento, patrimônio, natureza, mineração, risco e licenças por perto.</p><p class="sub" style="margin:6px 0 0;font-size:11px"><b>Não é levantamento oficial:</b> para fins legais, consulte a Prefeitura.</p></div>';}
 function fetchT(u,ms){var c=window.AbortController?new AbortController():null;var t=setTimeout(function(){if(c)c.abort();},ms||30000);return fetch(u,c?{signal:c.signal}:{}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);return r;});}
@@ -447,14 +447,33 @@ function fxRemote(la,lo,live){
    add('s5','Áreas contaminadas ou reabilitadas (1 km)',cs.length?'<ul>'+cs.map(function(x){return '<li>'+esc(x.p.dnm_area||x.p.resp)+': '+esc(x.p.classif||x.p.etpa_grt||'')+' · '+fdist(x.d)+'</li>';}).join('')+'</ul>':'Nenhuma no cadastro da Feam',cs.some(function(x){return !/Reabilitada/i.test(x.p.classif||'');})?'al':'');}
   pend('s5',-1);});}
 /* --- busca e geolocalização --- */
+var CNE=null;
+function nrm(t){return String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();}
+function bonito(t){return String(t||'').replace(/\b(De|Do|Da|Dos|Das|E|A|O|Em|No|Na)\b(?= )/g,function(w,x,o){return o?w.toLowerCase():w;});}
+function cnefeData(){if(CNE)return Promise.resolve(CNE);return fetch('dados/enderecos_cnefe.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){var L={};d.ruas.forEach(function(r){r.k=nrm(r[0]);r.kl=nrm(r[1]);var o=L[r.kl]||(L[r.kl]={n:r[1],x:0,y:0,c:0});r[2].forEach(function(p){o.x+=p[1];o.y+=p[2];o.c++;});});d.locs=Object.keys(L).map(function(k){var o=L[k];return {k:k,n:o.n,x:o.x/o.c,y:o.y/o.c};});CNE=d;return d;});}
+function cxy(x,y){return [y/1e5-20.64,x/1e5-43.94];}
+var TIPOS={rua:1,r:1,av:1,avenida:1,travessa:1,tv:1,trav:1,beco:1,praca:1,pca:1,largo:1,ladeira:1,estrada:1,rodovia:1,alameda:1,al:1,via:1,acesso:1,de:1,da:1,do:1,das:1,dos:1,e:1};
+function cnefeBusca(d,q){var c=q.replace(/\D/g,'');if(/^\s*\d{5}-?\d{3}\s*$/.test(q)){if(/000$/.test(c)||!d.ceps[c])return [];var p=cxy(d.ceps[c][0],d.ceps[c][1]);return [{la:p[0],lo:p[1],t:'CEP '+c.slice(0,5)+'-'+c.slice(5),s:'Centro aproximado do CEP (IBGE)'}];}
+ var tk=nrm(q).split(' ').filter(Boolean),num=null;if(tk.length>1&&/^\d+$/.test(tk[tk.length-1]))num=+tk.pop();
+ var need=tk.filter(function(w){return !TIPOS[w];});if(!need.length)need=tk;if(!need.length)return [];
+ var has=function(key,w){return (' '+key).indexOf(' '+w)>=0;};
+ var qn=need.join(' '),locs=num==null?d.locs.filter(function(l){return need.every(function(w){return has(l.k,w);});}).sort(function(a,b){return (a.k===qn?-1:0)-(b.k===qn?-1:0)||a.k.length-b.k.length;}).slice(0,2).map(function(l){var p=cxy(l.x,l.y);return {la:p[0],lo:p[1],t:bonito(l.n),s:'Bairro ou localidade (centro aproximado)'};}):[];
+ var res=[];d.ruas.forEach(function(r){var sc=0;for(var i=0;i<need.length;i++){if(has(r.k,need[i]))sc+=2;else if(has(r.kl,need[i]))sc+=1;else return;}
+  if(tk.some(function(w){return TIPOS[w]&&w.length>2&&r.k.indexOf(w)===0;}))sc+=1;var gap=0;if(num!=null){gap=Infinity;r[2].forEach(function(p){if(p[0]>0)gap=Math.min(gap,Math.abs(p[0]-num));});}res.push({r:r,sc:sc,g:gap});});
+ res.sort(function(a,b){return b.sc-a.sc||a.g-b.g||a.r.k.length-b.r.k.length;});
+ return locs.concat(res.slice(0,8-locs.length).map(function(x){var pts=x.r[2],pt;if(num!=null){var com=pts.filter(function(p){return p[0]>0;});pt=(com.length?com:pts).reduce(function(a,b){return Math.abs(b[0]-num)<Math.abs(a[0]-num)?b:a;});}else pt=pts[Math.floor(pts.length/2)];
+  var ll2=cxy(pt[1],pt[2]),nome=bonito(x.r[0]);return {la:ll2[0],lo:ll2[1],t:nome+(num!=null?', '+num:''),s:bonito(x.r[1])+(num!=null&&pt[0]!==num?' · posição do nº '+(pt[0]||'s/n')+', o mais próximo no cadastro':'')};}));}
+function fxMostra(ok,res,fonte){if(ok.length===1){res.innerHTML='';openFicha(ok[0].la,ok[0].lo,ok[0].t);return;}
+ res.innerHTML=ok.map(function(x,i){return '<button class="wg-btn" data-i="'+i+'"><b>'+esc(x.t)+'</b>'+(x.s?'<br><span class="sub">'+esc(x.s)+'</span>':'')+'</button>';}).join('')+'<p class="sub" style="font-size:11px;margin:4px 0 0">Endereços: '+fonte+'</p>';
+ res.onclick=function(e){var b=e.target.closest('button[data-i]');if(!b)return;var x=ok[+b.dataset.i];openFicha(x.la,x.lo,x.t+(x.s?' · '+x.s.split(' · ')[0]:''));};}
 function fxBusca(q){var res=document.getElementById('wgRes');if(!q.trim())return;res.innerHTML='<p class="sub">Buscando…</p>';
- fetchT('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&countrycodes=br&accept-language=pt-BR&viewbox=-43.94,-20.16,-43.40,-20.64&bounded=1&q='+encodeURIComponent(q),15000).then(function(r){return r.json();}).then(function(j){
-  if(!GEO._mr)GEO._mr=GEO.municipio.map(dec);var seen={},ok=j.filter(function(x){var k=x.display_name.split(',').slice(0,3).join(',');if(seen[k])return false;seen[k]=1;return inRings(GEO._mr,+x.lat,+x.lon);});
-  if(!ok.length){res.innerHTML='<p class="sub">Nada encontrado no município. Tente outro nome ou clique no mapa.</p>';return;}
-  if(ok.length===1){res.innerHTML='';openFicha(+ok[0].lat,+ok[0].lon,ok[0].display_name.split(',').slice(0,2).join(','));return;}
-  res.innerHTML=ok.map(function(x,i){return '<button class="wg-btn" data-i="'+i+'">'+esc(x.display_name.split(',').slice(0,3).join(','))+'</button>';}).join('');
-  res.onclick=function(e){var b=e.target.closest('button[data-i]');if(!b)return;var x=ok[+b.dataset.i];openFicha(+x.lat,+x.lon,x.display_name.split(',').slice(0,2).join(','));};
- }).catch(function(){res.innerHTML='<p class="sub">A busca de endereços não respondeu. Tente de novo ou clique no mapa.</p>';});}
+ cnefeData().then(function(d){return cnefeBusca(d,q);}).catch(function(){return [];}).then(function(ok){
+  if(ok.length){fxMostra(ok,res,'IBGE, Censo 2022 (CNEFE)');return;}
+  return fetchT('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&countrycodes=br&accept-language=pt-BR&viewbox=-43.94,-20.16,-43.40,-20.64&bounded=1&q='+encodeURIComponent(q),15000).then(function(r){return r.json();}).then(function(j){
+   if(!GEO._mr)GEO._mr=GEO.municipio.map(dec);var seen={},o=j.filter(function(x){var k=x.display_name.split(',').slice(0,3).join(',');if(seen[k])return false;seen[k]=1;return inRings(GEO._mr,+x.lat,+x.lon);}).map(function(x){var a=x.display_name.split(',');return {la:+x.lat,lo:+x.lon,t:a[0],s:a.slice(1,3).join(',')};});
+   if(!o.length){res.innerHTML='<p class="sub">Nada encontrado no município. Tente só o nome da rua (sem "rua"), o bairro ou o CEP, ou clique no mapa.</p>';return;}
+   fxMostra(o,res,'OpenStreetMap');});
+ }).catch(function(){res.innerHTML='<p class="sub">A busca não respondeu. Tente de novo ou clique no mapa.</p>';});}
 function fxGps(bt){if(!navigator.geolocation){bt.textContent='Localização indisponível';return;}var o=bt.textContent;bt.textContent='Localizando…';
  navigator.geolocation.getCurrentPosition(function(p){bt.textContent=o;openFicha(p.coords.latitude,p.coords.longitude,'Minha localização');},function(){bt.textContent=o;var r=document.getElementById('wgRes');if(r)r.innerHTML='<p class="sub">Não foi possível obter sua localização. Permita o acesso no navegador ou busque o endereço.</p>';},{enableHighAccuracy:true,timeout:15000});}
 /* --- antes e depois (Sentinel-2 cloudless, EOX) --- */
