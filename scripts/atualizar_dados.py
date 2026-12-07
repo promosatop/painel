@@ -11,7 +11,7 @@ substituídos automaticamente; se a fonte revisar um ano antigo, isso fica regis
 O resultado de cada fonte vai para dados/atualizacoes.csv, que a aba Sobre mostra.
 Dependências: shapely e pyproj (pip install shapely pyproj).
 """
-import csv, io, json, os, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request, zipfile
+import csv, io, json, re, os, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request, zipfile
 from collections import Counter, defaultdict
 from datetime import datetime, timezone, timedelta
 
@@ -701,6 +701,48 @@ def contaminacao_toxicos():
 
 
 # ------------------------------------------------------------------- execução
+
+# ------------------------------------------- camadas da Prefeitura para a ficha do lugar
+PMOP_WFS = "https://webgis.ouropreto.mg.gov.br/geoserver/wfs"
+PMOP_FICHA = {
+    "tfe": "pmop:ide_rvpd_lim_tombamento_fed_iphan_2026_pol",
+    "tes": "pmop:ide_rvpd_lim_tombamento_est_iepha_2026_pol",
+    "tmu": "pmop:ide_rvpd_lim_tombamento_mun_pmop_2026_pol",
+    "bai": "pmop:ide_limt_op_limite_bairros_smduh_2021_pol",
+}
+
+
+def pmop_ficha():
+    """Tombamentos e bairros do webGIS da Prefeitura, simplificados, para a ficha do lugar.
+    O servidor da Prefeitura não libera consultas do navegador (CORS), então o mapa usa esta cópia."""
+    from shapely.geometry import shape, mapping
+    import warnings; warnings.filterwarnings("ignore")
+    out = {"fonte": "Prefeitura de Ouro Preto (IDE-OP), via WFS", "camadas": {}}
+    for k, lyr in PMOP_FICHA.items():
+        q = {"service": "WFS", "version": "1.0.0", "request": "GetFeature", "typeName": lyr,
+             "outputFormat": "application/json", "srsName": "EPSG:4326"}
+        feats = get_json(PMOP_WFS + "?" + urllib.parse.urlencode(q), timeout=300)["features"]
+        itens = []
+        for f in feats:
+            if not f.get("geometry"):
+                continue
+            g = shape(f["geometry"]).buffer(0).simplify(0.00004, preserve_topology=True)
+            pr = f.get("properties") or {}
+            nome = next((str(v) for kk, v in pr.items() if v and re.search(r"nome|bairro|denomina|descri|bem", kk, re.I)), "")
+            gj = mapping(g)
+            def rnd(c):
+                return [rnd(x) for x in c] if isinstance(c[0], (list, tuple)) else [round(c[0], 5), round(c[1], 5)]
+            itens.append({"nome": nome.strip()[:120], "g": {"type": gj["type"], "coordinates": rnd(gj["coordinates"])}})
+        out["camadas"][k] = itens
+    novo = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
+    p = os.path.join(DADOS, "mapa_pmop_ficha.json")
+    velho = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
+    if novo == velho:
+        return False, "sem mudança"
+    open(p, "w", encoding="utf-8").write(novo)
+    return True, ", ".join(f"{k}: {len(v)}" for k, v in out["camadas"].items())
+
+
 FONTES = [
     ("Cadastro estadual de barragens (IDE-Sisema)", "mineracao_barragens.csv", barragens),
     ("Processos minerários da ANM (IDE-Sisema)", "mineracao_processos_anm_fase.csv", processos_anm),
@@ -712,6 +754,7 @@ FONTES = [
     ("Igam, Índice de Qualidade das Águas (via IDE-Sisema)", "qualidade_agua_iqa.csv", iqa),
     ("Fontes consultadas ao vivo pelo mapa", "(sem arquivo)", fontes_ao_vivo),
     ("Links externos do painel", "(sem arquivo)", links),
+    ("Prefeitura de Ouro Preto, tombamentos e bairros (IDE-OP)", "mapa_pmop_ficha.json", pmop_ficha),
 ]
 # CFEM por substância: o servidor da ANM derruba o download a partir do GitHub Actions
 # (conexão reiniciada). A função cfem() fica disponível para rodar à mão:
