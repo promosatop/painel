@@ -1,18 +1,15 @@
 fonte,arquivo,status,detalhe,verificado_em
-Cadastro estadual de barragens (IDE-Sisema),mineracao_barragens.csv,sem novidade,20 barragens dentro do município (antes: 20),2026-12-07 12:23
-Processos minerários da ANM (IDE-Sisema),mineracao_processos_anm_fase.csv,sem novidade,573 processos ativos em Ouro Preto (antes: 573),2026-12-07 12:23
-SICONFI/DCA (Tesouro) e estimativas de população (IBGE),financas_municipais.csv,sem novidade,nenhum ano novo depois de 2025,2026-12-07 12:23
-"IBGE, Cadastro Central de Empresas",emprego_industria_extrativa.csv,sem novidade,tabela 9418 do IBGE vai até 2024; nada novo depois de 2024,2026-12-07 12:23
-"SICONFI (receitas e despesas), IBGE (PIB por setor e IPCA)",financas_publicas.csv,sem novidade,33 anos-município (2015–2025); conferência com 2024 ok; VAB até 2021,2026-12-07 12:23
-"CECAV/ICMBio, cavidades naturais (via IDE-Sisema)",mapa_cavidades.json,sem novidade,474 cavidades do CANIE dentro do município (antes: 474); 329 em áreas com fase de lavra (69.4%),2026-12-07 12:23
-"Igam, contaminação por tóxicos (via IDE-Sisema)",contaminacao_toxicos_igam.csv,sem novidade,"7 estações; em 2024, 0 com contaminação média ou alta",2026-12-07 12:23
-"Igam, Índice de Qualidade das Águas (via IDE-Sisema)",qualidade_agua_iqa.csv,sem novidade,7 estações do Igam no município; último ano com IQA: 2024,2026-12-07 12:23
-Fontes consultadas ao vivo pelo mapa,(sem arquivo),ok,"todas respondendo: INPE, focos de calor, MapBiomas Alerta, IDE-Sisema (camadas do mapa), Prefeitura, bairros oficiais",2026-12-07 12:23
-Links externos do painel,(sem arquivo),falhou,ValueError: 2 de 15 links sem resposta: https://meioambiente.mg.gov.br/web/semad/formulario-denuncia (URLError); https://www.gov.br/pt-br/servicos/denunciar-irregularidades-na-area-ou-na-atividade-de-mineracao (TimeoutError),2026-12-07 12:23
-"Prefeitura de Ouro Preto, tombamentos e bairros (IDE-OP)",mapa_pmop_ficha.json,sem novidade,sem mudança,2026-12-07 12:23
-"IBGE, endereços do Censo 2022 (CNEFE)",enderecos_cnefe.json,sem novidade,sem mudança,2026-12-07 12:23
-"OpenStreetMap e UFOP, atrativos naturais",mapa_atrativos.json,falhou,"RuntimeError: Overpass indisponível: <?xml version=""1.0"" encoding=""UTF-8""?>
-<!DOCTYPE html PUBLIC ""-//W3C//DTD XHTML 1.0 Strict//EN""
-    ""http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"">
-<html xmlns=""http://www.w3.org/1999/xhtml"" xml:",2026-12-07 12:23
-Tendência dos indicadores (Mann-Kendall),tendencias_indicadores.csv,sem novidade,18 indicadores com série testados,2026-12-07 12:23
+Cadastro estadual de barragens (IDE-Sisema),mineracao_barragens.csv,sem novidade,20 barragens dentro do município (antes: 20),2026-12-07 12:26
+Processos minerários da ANM (IDE-Sisema),mineracao_processos_anm_fase.csv,sem novidade,573 processos ativos em Ouro Preto (antes: 573),2026-12-07 12:26
+SICONFI/DCA (Tesouro) e estimativas de população (IBGE),financas_municipais.csv,sem novidade,nenhum ano novo depois de 2025,2026-12-07 12:26
+"IBGE, Cadastro Central de Empresas",emprego_industria_extrativa.csv,sem novidade,tabela 9418 do IBGE vai até 2024; nada novo depois de 2024,2026-12-07 12:26
+"SICONFI (receitas e despesas), IBGE (PIB por setor e IPCA)",financas_publicas.csv,sem novidade,33 anos-município (2015–2025); conferência com 2024 ok; VAB até 2021,2026-12-07 12:26
+"CECAV/ICMBio, cavidades naturais (via IDE-Sisema)",mapa_cavidades.json,sem novidade,474 cavidades do CANIE dentro do município (antes: 474); 329 em áreas com fase de lavra (69.4%),2026-12-07 12:26
+"Igam, contaminação por tóxicos (via IDE-Sisema)",contaminacao_toxicos_igam.csv,sem novidade,"7 estações; em 2024, 0 com contaminação média ou alta",2026-12-07 12:26
+"Igam, Índice de Qualidade das Águas (via IDE-Sisema)",qualidade_agua_iqa.csv,sem novidade,7 estações do Igam no município; último ano com IQA: 2024,2026-12-07 12:26
+Fontes consultadas ao vivo pelo mapa,(sem arquivo),ok,"todas respondendo: INPE, focos de calor, MapBiomas Alerta, IDE-Sisema (camadas do mapa), Prefeitura, bairros oficiais",2026-12-07 12:26
+Links externos do painel,(sem arquivo),ok,15 links externos respondendo,2026-12-07 12:26
+"Prefeitura de Ouro Preto, tombamentos e bairros (IDE-OP)",mapa_pmop_ficha.json,sem novidade,sem mudança,2026-12-07 12:26
+"IBGE, endereços do Censo 2022 (CNEFE)",enderecos_cnefe.json,sem novidade,sem mudança,2026-12-07 12:26
+"OpenStreetMap e UFOP, atrativos naturais",mapa_atrativos.json,atualizado,"mirante: 24, cachoeira: 21, pico: 7, gruta: 1, poco: 5, trilhas e rotas: 21",2026-12-07 12:26
+Tendência dos indicadores (Mann-Kendall),tendencias_indicadores.csv,sem novidade,18 indicadores com série testados,2026-12-07 12:26
