@@ -12,7 +12,7 @@ var GRUPOS=[
  {t:'Limites e base',c:[
   {id:'lim',n:'Limite municipal',k:'geo',on:true,src:'IDE-Sisema'},
   {id:'dis',n:'Distritos',k:'geo',on:true,src:'FJP/IDE-OP (2023)'},
-  {id:'zon',n:'Zoneamento urbano de 2011 (vigente)',k:'zon',on:true,src:'LC nº 93/2011, Prefeitura de Ouro Preto (IDE-OP)'},
+  {id:'zon',n:'Zoneamento urbano de 2011 (vigente)',k:'zon',src:'LC nº 93/2011, Prefeitura de Ouro Preto (IDE-OP)'},
   {id:'bac',n:'Sub-bacias hidrográficas',k:'gj',url:'dados/mapa_subbacias.json',src:'Ottobacias da ANA (BHO 2017), via IDE-Sisema; agrupamento PromoSAT'},
   {id:'bai',n:'Bairros oficiais (PMOP 2021)',k:'pmop',src:'Prefeitura de Ouro Preto, SMDUH (2021), ao vivo do webGIS municipal'},
   {id:'set',n:'Setores censitários (Censo 2022)',k:'gj',url:'dados/mapa_setores_censitarios.json',src:'IBGE, Censo 2022, via IDE-Sisema'},
@@ -64,8 +64,10 @@ var GRUPOS=[
   {id:'inu',n:'Manchas de inundação (PAE de barragens)',w:'ide_1903_mg_mancha_inundacao_pae_pol',o:.5,src:'Feam, via IDE-Sisema'}]}
 ];
 function css(){var s=document.createElement('style');s.textContent=[
-'.wg{display:grid;grid-template-columns:300px 1fr;gap:12px}',
-'.wg-side{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:12px 14px;max-height:660px;overflow:auto;font-size:13px}',
+'.wg{display:grid;grid-template-columns:300px 1fr;grid-template-rows:auto 1fr;grid-template-areas:"start map" "side map";gap:12px}',
+'.wg-start{grid-area:start}.wg-side{grid-area:side}.wg-mapw{grid-area:map}',
+'.wg-side{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:12px 14px;min-height:0;overflow:auto;font-size:13px}',
+'.wg-start .wg-busca{margin:0;background:var(--surface-1)}.wg-pre{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.wg-pre .wg-btn{text-align:left;padding:7px 8px;line-height:1.25}',
 '.wg-side h4{margin:12px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink)}',
 '.wg-side h4:first-child{margin-top:0}',
 '.wg-it{margin:3px 0}.wg-it label{display:flex;gap:7px;align-items:flex-start;cursor:pointer;line-height:1.3}',
@@ -80,7 +82,7 @@ function css(){var s=document.createElement('style');s.textContent=[
 '.wg-pop table{border-collapse:collapse;font-size:12px}.wg-pop td{padding:2px 6px;border-bottom:1px solid #eee;vertical-align:top}.wg-pop td:first-child{color:#666}',
 '.wg-mapw .leaflet-interactive:focus{outline:none}',
 '.wg-pop h5{margin:6px 0 3px;font-size:12px}.wg-pop{max-height:260px;overflow:auto}',
-'@media (max-width:820px){.wg{grid-template-columns:1fr}.wg-side{max-height:none}#wgMap{height:480px}}'
+'@media (max-width:820px){.wg{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"start" "map" "side"}.wg-side{max-height:none}#wgMap{height:480px}}'
 ].join('');document.head.appendChild(s);}
 function load(tag,attrs){return new Promise(function(ok,ko){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);e.onload=ok;e.onerror=ko;document.head.appendChild(e);});}
 function ll(gx,gy){var p=proj4('EPSG:31983','EPSG:4326',[X0+gx*25,Y1-gy*25]);return [p[1],p[0]];}
@@ -91,7 +93,8 @@ function dec(a){var pts=[[a[0],a[1]]];for(var i=2;i<a.length;i+=2){var p=pts[pts
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function item(L){var a=L.id;return document.getElementById('wg-'+a);}
 function buildSide(){
- var h=fxSideHtml()+'<div class="wg-bases" id="wgBases"></div><div class="wg-bb" style="margin:0 0 8px"><button type="button" class="wg-btn" id="wgSwipe">Antes e depois: satélite de 2016 a 2025</button></div>';
+ var st=document.getElementById('wgStart');if(!st){st=document.createElement('div');st.id='wgStart';st.className='wg-start';var wg=document.querySelector('#v-mapa .wg');wg.insertBefore(st,wg.firstChild);}st.innerHTML=fxSideHtml();
+ var h='<div class="wg-bases" id="wgBases"></div><div class="wg-bb" style="margin:0 0 8px"><button type="button" class="wg-btn" id="wgSwipe">Antes e depois: satélite de 2016 a 2025</button></div>';
  GRUPOS.forEach(function(g){h+='<h4>'+g.t+'</h4>';g.c.forEach(function(L){
   h+='<div class="wg-it" id="wg-'+L.id+'"><label><input type="checkbox" data-l="'+L.id+'"'+(L.on?' checked':'')+'><span>'+L.n+'</span></label>';
   if(L.per){h+='<select data-per="'+L.id+'">';FPER.forEach(function(o){h+='<option value="'+o[0]+'"'+(o[0]===L.per?' selected':'')+'>'+o[1]+'</option>';});h+='</select>';}
@@ -323,7 +326,7 @@ function bases(){
   ['Relevo','https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png','© OpenStreetMap, SRTM, © OpenTopoMap (CC-BY-SA)']];
  var box=document.getElementById('wgBases');
  defs.forEach(function(d,i){BASES[d[0]]=window.L.tileLayer(d[1],{attribution:d[2],maxZoom:i===3?17:(i===0?16:19)});var bt=document.createElement('button');bt.textContent=d[0];bt.onclick=function(){setBase(d[0]);};box.appendChild(bt);});
- setBase('Mapa claro');
+ setBase('Ruas');
 }
 function setBase(n){if(CURBASE)MAP.removeLayer(CURBASE);CURBASE=BASES[n].addTo(MAP);CURBASE.bringToBack();document.querySelectorAll('#wgBases button').forEach(function(b){b.classList.toggle('on',b.textContent===n);});writeHash();}
 function init(){
@@ -392,9 +395,18 @@ function fxCss(){var s=document.createElement('style');s.textContent=[
 '@media (max-width:820px){.wg-fx{position:static;width:auto;max-height:none;margin-top:10px;box-shadow:none}.wg-swlab.a{left:50px}}',
 '@media print{body.wg-print *{visibility:hidden!important}body.wg-print #wgFicha,body.wg-print #wgFicha *{visibility:visible!important}body.wg-print #wgFicha{position:absolute!important;left:0;top:0;width:100%!important;max-height:none!important;overflow:visible!important;border:0;box-shadow:none;background:#fff;color:#000}body.wg-print .wg-fx-f,body.wg-print .wg-x{display:none!important}}'
 ].join('');document.head.appendChild(s);}
-function fxSideHtml(){return '<div class="wg-busca"><b>O que vale para este lugar?</b><form id="wgBusca"><input id="wgQ" type="search" placeholder="Rua e número, CEP ou bairro" aria-label="Buscar endereço em Ouro Preto"><button class="wg-btn pri">Buscar</button></form>'+
+var PRESETS={
+ chuva:{t:'🌧️ Chuva e alertas agora',l:'lim,dis,mask,chu,des',b:'Mapa claro',d:'Pluviômetros do Cemaden (últimas 24 h) sobre a suscetibilidade a deslizamentos.'},
+ cachoeiras:{t:'💧 Cachoeiras e trilhas',l:'lim,dis,mask,cac,tri,mir',b:'Satélite',d:'Cachoeiras com o tipo de acesso e a balneabilidade, trilhas e mirantes.'},
+ mineracao:{t:'⛏️ Mineração e barragens',l:'lim,dis,mask,anm,bar,zas,inu,ada',b:'Mapa claro',d:'Processos da ANM, barragens, zonas de autossalvamento e manchas de inundação.'},
+ natureza:{t:'🌳 Natureza protegida',l:'lim,dis,mask,uce,ucf,ucm,rppn,apd',b:'Satélite',d:'Unidades de conservação e áreas de preservação permanente (APPs) sem vegetação nativa.'}};
+function preset(k){var P=PRESETS[k];if(!P)return;var d=document.getElementById('wgPd');if(d)d.textContent=P.d;
+ location.hash='#mapa?c=-20.39673,-43.66753,10.75&l='+P.l+'&b='+encodeURIComponent(P.b);
+ if(window.innerWidth<=820)setTimeout(function(){document.getElementById('wgMap').scrollIntoView({behavior:'smooth',block:'start'});},150);}
+function fxSideHtml(){return '<div class="wg-busca"><b>Comece por aqui</b><div style="font-weight:600;font-size:13px;margin:2px 0 6px">📍 O que vale no meu endereço?</div><form id="wgBusca"><input id="wgQ" type="search" placeholder="Rua e número, CEP ou bairro" aria-label="Buscar endereço em Ouro Preto"><button class="wg-btn pri">Buscar</button></form>'+
  '<div class="wg-bb"><button type="button" class="wg-btn" id="wgGps">Onde estou</button><button type="button" class="wg-btn" id="wgLink">Copiar link do mapa</button></div><div id="wgRes"></div>'+
- '<p class="sub" style="margin:6px 0 0;font-size:12px">Ou clique em qualquer ponto do mapa e escolha "Ficha deste lugar": zoneamento, patrimônio, natureza, mineração, risco e licenças por perto.</p><p class="sub" style="margin:6px 0 0;font-size:11px"><b>Não é levantamento oficial:</b> para fins legais, consulte a Prefeitura.</p></div>';}
+ '<p class="sub" style="margin:6px 0 0;font-size:11.5px">Ou clique num ponto do mapa e escolha "Ficha deste lugar". <b>Não é levantamento oficial:</b> para fins legais, consulte a Prefeitura.</p>'+
+ '<div class="wg-pre">'+Object.keys(PRESETS).map(function(k){return '<button type="button" class="wg-btn" data-pre="'+k+'">'+PRESETS[k].t+'</button>';}).join('')+'</div><p class="sub" id="wgPd" style="margin:4px 0 0;font-size:11.5px"></p></div>';}
 function fetchT(u,ms){var c=window.AbortController?new AbortController():null;var t=setTimeout(function(){if(c)c.abort();},ms||30000);return fetch(u,c?{signal:c.signal}:{}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);return r;});}
 function retry(fn){return fn().catch(function(){return new Promise(function(ok){setTimeout(ok,1500);}).then(fn);});}
 function getGJ(id,url){if(GJ[id])return Promise.resolve(GJ[id]);return fetch(url).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){GJ[id]=d;return d;});}
@@ -596,7 +608,7 @@ function swSet(on){SW.on=on;var bt=document.getElementById('wgSwipe');if(bt)bt.c
 var WH=null;
 function writeHash(now){if(!MAP)return;clearTimeout(WH);var go=function(){if(location.hash.slice(1).split('?')[0]!=='mapa')return;var c=MAP.getCenter(),p=['c='+c.lat.toFixed(5)+','+c.lng.toFixed(5)+','+(+MAP.getZoom().toFixed(2))];
   var ls=[];GRUPOS.forEach(function(g){g.c.forEach(function(L){if(ACTIVE[L.id])ls.push(L.id+(L.ano&&L.ano!==2025?'.'+L.ano:''));});});p.push('l='+ls.join(','));
-  for(var n in BASES)if(BASES[n]===CURBASE&&n!=='Mapa claro')p.push('b='+encodeURIComponent(n));
+  for(var n in BASES)if(BASES[n]===CURBASE&&n!=='Ruas')p.push('b='+encodeURIComponent(n));
   if(SW.on)p.push('s='+SW.a+'-'+SW.b);if(FX.pt)p.push('f='+FX.pt[0].toFixed(5)+','+FX.pt[1].toFixed(5));
   var h='#mapa?'+p.join('&');FX.lastHash=h;try{history.replaceState(null,'',h);}catch(e){}};if(now)go();else WH=setTimeout(go,400);}
 function readHash(){var h=location.hash;if(h===FX.lastHash)return;var i=h.indexOf('?');if(i<0||h.slice(1,i)!=='mapa')return;var q={};h.slice(i+1).split('&').forEach(function(kv){var a=kv.split('=');q[a[0]]=decodeURIComponent(a[1]||'');});
@@ -613,6 +625,7 @@ function fxInit(){fxCss();
  document.getElementById('wgGps').addEventListener('click',function(e){fxGps(e.target);});
  document.getElementById('wgLink').addEventListener('click',function(e){copyLink(e.target);});
  document.getElementById('wgSwipe').addEventListener('click',function(){swSet(!SW.on);});
+ document.getElementById('wgStart').addEventListener('click',function(e){var b=e.target.closest('[data-pre]');if(b)preset(b.dataset.pre);});
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.wg-fxbtn');if(b)openFicha(+b.dataset.la,+b.dataset.lo,'');});
  MAP.on('moveend zoomend',function(){writeHash();});MAP.on('move zoom resize viewreset',swClip);
  alertaInmet();
