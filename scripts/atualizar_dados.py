@@ -1291,7 +1291,7 @@ def indicacoes():
     sem_local = []
     for ano, txt in linhas:
         t = norm(txt)
-        tema = next((nm for nm, rx in temas if rx.search(txt)), "Outros")
+        tema = next((nm for nm, rx in temas if rx.search(t)), "Outros")
         local, tipo = None, None
         ds = [d for d, rx in pad_d if rx.search(t)]
         if ds:
@@ -1339,12 +1339,12 @@ FONTES = [
     ("ANM, eventos minerários recentes", "tramitacao.json", tramitacao),
     ("SICONFI/DCA (Tesouro), custos do Legislativo e da Administração", "custos_gestao.csv", custos_gestao),
     ("IBGE, Censo 2022: renda por cor ou raça e agregados por setor", "desigualdade_renda.csv", desigualdade),
-    ("Câmara Municipal (SIGLA), indicações por bairro e tema", "indicacoes_bairros.csv", indicacoes),
 ]
 # CFEM por substância: o servidor da ANM derruba o download a partir do GitHub Actions
 # (conexão reiniciada). A função cfem() fica disponível para rodar à mão:
 #   python scripts/atualizar_dados.py cfem
 FONTES_MANUAIS = [("ANM, arrecadação da CFEM", "mineracao_cfem_substancia.csv", cfem),
+                  ("Câmara Municipal (SIGLA), indicações por bairro e tema; o servidor recusa o GitHub Actions", "indicacoes_bairros.csv", indicacoes),
                   ("Minas históricas (Google My Maps; só à mão, pois o painel usa os shapefiles do PromoSAT)", "mapa_minas_historicas_kml.json", minas_historicas)]
 
 
