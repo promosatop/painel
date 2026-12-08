@@ -409,3 +409,11 @@ nav.tabs button.cta[aria-selected="true"]{box-shadow:0 0 0 2px #fff inset}
 .dq-big{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:150px;border-radius:10px;background:color-mix(in srgb,var(--dq) 10%,transparent)}
 .dq-big b{font-size:64px;line-height:1;color:var(--dq)}.dq-big span{font-size:14px;color:var(--text-secondary);margin-top:6px}
 @media(max-width:720px){.dq-body{grid-template-columns:1fr}.dq-txt h4{font-size:19px}}
+
+/* Agora em Ouro Preto: chuva e desmatamento ao lado do convite para participar */
+.pn-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.pn-row .pn-live{grid-template-columns:1fr 1fr}
+.pn-row .pn-part{margin-top:0;flex-wrap:wrap}
+.pn-row .pn-part>div{min-width:220px}
+.pn-row+.pn-inmet{margin-top:10px}
+@media(max-width:900px){.pn-row{grid-template-columns:1fr}}

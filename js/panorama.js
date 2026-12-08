@@ -23,14 +23,6 @@ function vivo(){if(feito)return;feito=true;
  tmo(fetch('https://geoserver.alerta.mapbiomas.org/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=mapbiomas-alertas:dashboard-alert-shapefile&outputFormat=application/json&propertyName=area_ha,detected_at&CQL_FILTER='+encodeURIComponent(cql)).then(function(r){return r.json();}),30000)
  .then(function(j){var lim=new Date();lim.setFullYear(lim.getFullYear()-1);var n=0,ha=0;(j.features||[]).forEach(function(f){var p=f.properties;if(new Date(p.detected_at)>=lim){n++;ha+=+p.area_ha||0;}});
   set('pnAlt',n?nf(n)+(n===1?' alerta':' alertas'):'Nenhum alerta',n?nf(ha,1)+' ha desmatados nos últimos 12 meses (MapBiomas Alerta)':'Nenhum alerta publicado nos últimos 12 meses');}).catch(function(){falha('pnAlt');});
- // INPE focos, ano atual
- tmo(fetch('https://terrabrasilis.dpi.inpe.br/queimadas/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=dados_abertos:focos_ano_atual_br_satref&outputFormat=application/json&CQL_FILTER=id_2=3146107&propertyName=data_hora_gmt').then(function(r){return r.json();}),30000)
- .then(function(j){var fs=j.features||[],d48=Date.now()-48*36e5,r=fs.filter(function(f){return new Date(f.properties.data_hora_gmt)>=d48;}).length;
-  set('pnFog',nf(fs.length)+(fs.length===1?' foco':' focos')+' em '+new Date().getFullYear(),(r?r+' nas últimas 48 horas':'Nenhum nas últimas 48 horas')+' · satélite de referência do INPE');}).catch(function(){falha('pnFog');});
- // ANM (arquivo semanal)
- fetch('dados/tramitacao.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){var d90=new Date(Date.now()-90*864e5).toISOString().slice(0,10);
-  var rel=d.mineracao.filter(function(x){return x.relevante;}),n=rel.filter(function(x){return x.data>=d90;}).length,u=rel[0];
-  set('pnAnm',nf(n)+(n===1?' movimento':' movimentos')+' em 90 dias',u?'Último: '+esc(u.evento.replace(/ (publ|protoc|em) .*$/i,'').toLowerCase())+' ('+esc(u.subs.toLowerCase())+')':'');}).catch(function(){falha('pnAnm');});
 }
 function buscar(q){q=(q||'').trim();if(!q){document.getElementById('pnQ').focus();return;}location.hash='#mapa?q='+encodeURIComponent(q);}
 document.addEventListener('submit',function(e){if(e.target.id==='pnBusca'){e.preventDefault();buscar(document.getElementById('pnQ').value);}});
