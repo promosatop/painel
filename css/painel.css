@@ -352,3 +352,7 @@ nav.tabs button.cta[aria-selected="true"]{box-shadow:0 0 0 2px #fff inset}
 .pv-more{flex:1;display:flex;align-items:center;padding-left:8px;font-size:12px;font-weight:650;color:var(--critical-ink);background:repeating-linear-gradient(90deg,transparent 0 6px,color-mix(in srgb,var(--critical) 18%,transparent) 6px 12px)}
 .pv-lev{color:var(--text-secondary);font-weight:500!important;font-style:italic}
 .pv-ppa{font-size:15px;line-height:1.55;margin:0 0 10px;padding:10px 14px;border-left:3px solid var(--critical);background:var(--page);border-radius:0 8px 8px 0}
+.gc-t td,.gc-t th{white-space:nowrap}.gc-t td.n b{font-weight:700;font-size:11.5px;margin-left:2px}
+.gc-op td{background:color-mix(in srgb,var(--brand) 9%,transparent);font-weight:650}
+.gc-med td{color:var(--text-secondary);font-style:italic;border-top:2px solid var(--border)}
+.gc-A b,.gc-Bp b{color:var(--good-ink)}.gc-B b{color:var(--good-ink);opacity:.85}.gc-Cp b{color:var(--text-secondary)}.gc-C b{color:var(--critical-ink)}
