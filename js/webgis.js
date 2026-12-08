@@ -164,14 +164,14 @@ function buildSide(){
  var side=document.getElementById('wgSide');side.innerHTML='<div class="wg-dh"><b>Camadas e mapa de fundo</b><button type="button" class="wg-btn" id="wgSideX" aria-label="Fechar o painel de camadas">Fechar</button></div>'+h;
  side.setAttribute('aria-label','Camadas do mapa');
  var q=document.getElementById('wgLq');q.addEventListener('input',function(){var t=nrmL(q.value),any=false;
-  side.querySelectorAll('details.wg-g').forEach(function(d){var g=GRUPOS[+d.dataset.g],vis=0;g.c.forEach(function(L){var el=item(L),ok=!t||nrmL(L.n+' '+g.t+' '+(L.src||'')).indexOf(t)>=0;if(el)el.style.display=ok?'':'none';if(ok)vis++;});
+  side.querySelectorAll('details.wg-g').forEach(function(d){var g=GRUPOS[+d.dataset.g],vis=0;g.c.forEach(function(L){var el=item(L),ok=!t||(function(){var tx=nrmL(L.n+' '+g.t+' '+(L.src||''));return t.split(' ').every(function(w){return tx.indexOf(w)>=0;});})();if(el)el.style.display=ok?'':'none';if(ok)vis++;});
    d.style.display=vis?'':'none';if(t&&vis)d.open=true;if(vis)any=true;});
   document.getElementById('wgNq').style.display=any?'none':'';});
  side.addEventListener('click',function(e){var b=e.target.closest('[data-off]');if(b){var id=b.dataset.off;if(id==='*'){GRUPOS.forEach(function(g){g.c.forEach(function(L){if(ACTIVE[L.id]&&['lim','dis','mask'].indexOf(L.id)<0){toggle(L,false);var cb=side.querySelector('[data-l="'+L.id+'"]');if(cb)cb.checked=false;}});});}
    else{var L=findL(id);toggle(L,false);var cb=side.querySelector('[data-l="'+id+'"]');if(cb)cb.checked=false;}var n=document.getElementById('wgOn');if(n){var f=n.querySelector('button');if(f)f.focus();}}
   if(e.target.id==='wgSideX')drawer(false);});
 }
-function nrmL(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
+function nrmL(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean).map(function(w){return w.length>3?w.replace(/ns$/,'m').replace(/(oes|aes)$/,'ao').replace(/s$/,''):w;}).join(' ');}
 function sideSync(){var on=document.getElementById('wgOn');if(!on)return;var ls=[];GRUPOS.forEach(function(g,gi){var n=0;g.c.forEach(function(L){if(ACTIVE[L.id]){n++;if(['lim','dis','mask'].indexOf(L.id)<0)ls.push(L);}});var d=document.querySelector('details.wg-g[data-g="'+gi+'"] .wg-gn');if(d)d.textContent=n?n+' ligada'+(n>1?'s':''):'';});
  on.innerHTML=ls.length?'<div class="wg-onh"><b>Ligadas agora</b>'+(ls.length>1?'<button type="button" class="wg-lk" data-off="*">Desligar todas</button>':'')+'</div>'+ls.map(function(L){return '<span class="wg-chip">'+esc(L.n)+'<button type="button" data-off="'+L.id+'" aria-label="Desligar '+esc(L.n)+'">×</button></span>';}).join(''):'';
  var fb=document.getElementById('wgFab');if(fb)fb.innerHTML='☰ Camadas'+(ls.length?' <span class="wg-fabn">'+ls.length+'</span>':'');}
