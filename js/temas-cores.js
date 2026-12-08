@@ -1,0 +1,39 @@
+/* Identidade visual por tema (site e Instagram): cor + ícone. A cor marca a moldura (menu, títulos, grupos do mapa), nunca os dados. */
+(function(){
+var I={
+ agua:'<path d="M12 3c0 0-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z"/>',
+ vegetacao:'<path d="M5 19c0-8 5.5-14 15-14 0 9.5-6 15-15 15z"/><path d="M5 20l8-8"/>',
+ atrativos:'<path d="M3 20l6-11 4 6 2.5-3.5L21 20z"/><path d="M9 9V4"/>',
+ mineracao:'<path d="M14 10L4 20"/><path d="M6 6c4-3 10-3 14 2-4-1-8 0-11 2z"/>',
+ riscos:'<path d="M12 4l9.5 16h-19z"/><path d="M12 10v4.5"/><path d="M12 17.2v.3"/>',
+ urbanizacao:'<path d="M3 21h18"/><path d="M5 21V10l5-3v14"/><path d="M10 21V4h7v17"/><path d="M17 21v-9h3v9"/>',
+ patrimonio:'<path d="M3 10l9-6 9 6z"/><path d="M5 21h14"/><path d="M7 10v11M12 10v11M17 10v11"/>',
+ populacao:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M16 5.5a2.5 2.5 0 0 1 0 5"/><path d="M17 14c2.5.5 4 2.5 4 6"/>',
+ economia:'<path d="M4 20V13M10 20V9M16 20V5"/><path d="M2 20h20"/>',
+ participacao:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
+ marca:'<circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/>'};
+var T={
+ agua:{c:'#1F6FB2',n:'Água e saneamento'},vegetacao:{c:'#2E7D32',n:'Vegetação e conservação'},atrativos:{c:'#0F8B8D',n:'Atrativos naturais'},
+ mineracao:{c:'#9A5B1E',n:'Mineração'},riscos:{c:'#B83A1E',n:'Riscos e desastres'},urbanizacao:{c:'#6A4C9C',n:'Urbanização e território'},
+ patrimonio:{c:'#8E2B4A',n:'Patrimônio cultural'},populacao:{c:'#A8326E',n:'População e desigualdade'},economia:{c:'#A86B00',n:'Economia e finanças'},
+ participacao:{c:'#D9622B',n:'Participação'}};
+/* aba do site -> tema visual */
+var VIEW={saneamento:'agua',vegetacao:'vegetacao',atrativos:'atrativos',mineracao:'mineracao',riscos:'riscos',urbanizacao:'urbanizacao',patrimonio:'patrimonio',
+ populacao:'populacao',desigualdade:'populacao',qualidade:'populacao',economia:'economia',participe:'participacao'};
+function svg(k,cls){return '<svg class="'+(cls||'tc-ic')+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(I[k]||I.marca)+'</svg>';}
+window.PSAT_TEMAS={T:T,svg:svg,VIEW:VIEW};
+var css='.tc-ic{width:1.05em;height:1.05em;vertical-align:-.15em;flex:none}'
+ +'.tm button .tc-ic{margin-right:6px}'
+ +'section.view h2.tc-h{display:flex;align-items:center;gap:10px;border-left:6px solid var(--tc);padding-left:10px}section.view h2.tc-h .tc-ic{color:var(--tc);width:.95em;height:.95em}'
+ +'details.wg-g{border-left:4px solid var(--tc,transparent);padding-left:8px;margin-left:-2px}details.wg-g>summary{color:var(--tc,var(--brand-ink))!important}details.wg-g>summary .tc-ic{margin-right:6px}'
+ +'details.wg-g>summary>span{display:flex;align-items:center}';
+Object.keys(T).forEach(function(k){css+='.tc-'+k+'{--tc:'+T[k].c+'}';});
+/* no tema escuro, clareia as cores para manter contraste */
+css+='[data-theme="dark"] .tc-agua{--tc:#6aa9e0}[data-theme="dark"] .tc-vegetacao{--tc:#6cc070}[data-theme="dark"] .tc-atrativos{--tc:#4fc3c4}[data-theme="dark"] .tc-mineracao{--tc:#d79a5a}[data-theme="dark"] .tc-riscos{--tc:#ef7a5c}[data-theme="dark"] .tc-urbanizacao{--tc:#a98fd8}[data-theme="dark"] .tc-patrimonio{--tc:#d77897}[data-theme="dark"] .tc-populacao{--tc:#e077ac}[data-theme="dark"] .tc-economia{--tc:#e0a63a}[data-theme="dark"] .tc-participacao{--tc:#f08a55}';
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+function aplicar(){
+ Object.keys(VIEW).forEach(function(v){var k=VIEW[v];
+  document.querySelectorAll('.tm [data-v="'+v+'"]').forEach(function(b){if(b.querySelector('.tc-ic'))return;b.classList.add('tc-'+k);b.insertAdjacentHTML('afterbegin',svg(k));b.querySelector('.tc-ic').style.color='var(--tc)';});
+  var h=document.querySelector('#v-'+v+' > h2');if(h&&!h.classList.contains('tc-h')){h.classList.add('tc-h','tc-'+k);h.insertAdjacentHTML('afterbegin',svg(k));}});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',aplicar);else aplicar();
+})();
