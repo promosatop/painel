@@ -467,7 +467,7 @@ var PRESETS={
  renda:{t:'👥 Renda e cor ou raça, lado a lado',l:'lim,dis,ren',b:'Mapa claro',cmp:1,d:'Renda mediana do responsável pelo domicílio e porcentagem de pessoas pretas e pardas, setor por setor (Censo 2022).'},
  natureza:{t:'🌳 Natureza protegida',l:'lim,dis,mask,uce,ucf,ucm,rppn,apd',b:'Satélite',d:'Unidades de conservação e áreas de preservação permanente (APPs) sem vegetação nativa.'}};
 function preset(k){var P=PRESETS[k];if(!P)return;var d=document.getElementById('wgPd');if(d)d.textContent=P.d;
- location.hash='#mapa?c='+(P.cmp?'-20.38500,-43.51000,12.5':'-20.39673,-43.66753,10.75')+'&l='+P.l+'&b='+encodeURIComponent(P.b)+(P.cmp?'&cmp=1':'');if(!P.cmp&&CMP.on)cmpSet(false);
+ location.hash='#mapa?c='+(P.cmp?'-20.39300,-43.51500,13':'-20.39673,-43.66753,10.75')+'&l='+P.l+'&b='+encodeURIComponent(P.b)+(P.cmp?'&cmp=1':'');if(!P.cmp&&CMP.on)cmpSet(false);
  if(window.innerWidth<=820)setTimeout(function(){document.getElementById('wgMap').scrollIntoView({behavior:'smooth',block:'start'});},150);}
 function fxSideHtml(){return '<div class="wg-busca"><b>Comece por aqui</b><div style="font-weight:600;font-size:13px;margin:2px 0 6px">📍 O que vale no meu endereço?</div><form id="wgBusca"><input id="wgQ" type="search" placeholder="Rua e número, CEP ou bairro" aria-label="Buscar endereço em Ouro Preto"><button class="wg-btn pri">Buscar</button></form>'+
  '<div class="wg-bb"><button type="button" class="wg-btn" id="wgGps">Onde estou</button><button type="button" class="wg-btn" id="wgLink">Copiar link do mapa</button></div><div id="wgRes"></div>'+
