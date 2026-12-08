@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://promosatop.ufop.br/assets/timelapse_poster.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=33">
+<link rel="stylesheet" href="css/painel.css?v=34">
 <link rel="icon" href="assets/logo_promosat_branco.png">
 
 </head>
@@ -703,6 +703,16 @@
     <p class="sub">IEGM 2025 (exercício de referência informado pelo portal IEGM Brasil, do Instituto Rui Barbosa), 792 municípios mineiros avaliados. Faixas: A (90% ou mais da nota máxima), B+ (75% a 90%), B (60% a 75%), C+ (50% a 60%) e C (menos de 50%). O IEGM é calculado a partir de questionários respondidos pelas prefeituras e conferidos pelo Tribunal de Contas: mede estrutura e processos de gestão, não diretamente a qualidade dos serviços. Capag: Tesouro Nacional, ano-base 2025, posição de setembro de 2026; em Minas, 348 dos 853 municípios têm nota C.</p>
     <div class="src"><span>Fontes: IRB/TCE-MG, IEGM Brasil (dados abertos); Secretaria do Tesouro Nacional, Capacidade de Pagamento de Municípios (Tesouro Transparente).</span></div>
   </div>
+  <div class="card gc" id="custos" style="margin:16px 0">
+    <h3>Quanto custam a Câmara e a administração</h3>
+    <p class="sub" id="cuLead" style="color:var(--text-primary);font-size:14.5px;line-height:1.55;margin-top:0">Carregando…</p>
+    <div id="cuStrips" class="cu-strips"></div>
+    <p class="sub cu-leg"><i class="cu-op"></i> Ouro Preto <i class="cu-viz"></i> Mariana, Itabirito, Congonhas, Itabira e João Monlevade <i></i> demais municípios mineiros de 50 a 150 mil habitantes <b class="cu-md"></b> mediana</p>
+    <div class="tablewrap" id="cuTab" style="display:block;overflow-x:auto"></div>
+    <p class="sub" id="cuSerie"></p>
+    <p class="sub">Despesa liquidada em <span id="cuAno"></span>, em valores correntes, nas funções 01 (Legislativa, quase toda ela o custo da Câmara Municipal) e 04 (Administração: gabinete, planejamento, finanças, compras, pessoal e demais atividades-meio da Prefeitura), dividida pela população estimada pelo IBGE. A despesa total exclui as operações intraorçamentárias. Leia com cuidado: a Constituição (art. 29-A) limita o gasto das câmaras a uma fração das receitas do município (7% até 100 mil habitantes), então municípios com orçamentos maiores, como os mineradores, tendem a ter câmaras mais caras por habitante; a coluna “% da despesa” compensa parte desse efeito. A classificação na função Administração também varia de prefeitura para prefeitura, o que pede cautela nas comparações individuais. Os dados são atualizados toda semana.</p>
+    <div class="src"><span>Fontes: Secretaria do Tesouro Nacional, SICONFI, Declaração de Contas Anuais (Anexo I-E); IBGE, estimativas de população.</span></div>
+  </div>
   <div id="financas">
   <h3 style="margin-top:28px;font-size:19px">Finanças municipais e emprego, comparadas com Mariana e Itabirito</h3>
   <p class="sub" style="font-size:15px;color:var(--text-primary)">A receita da mineração (CFEM) cresce, mas o gasto com gestão ambiental de Ouro Preto ainda é uma fração do de Itabirito. A dependência do emprego na indústria extrativa também aumenta.</p>
@@ -970,5 +980,6 @@
 <script src="js/economia.js?v=1"></script>
 <script src="js/qualidade.js?v=3"></script>
 <script src="js/iqa.js?v=1"></script>
+<script src="js/custos.js?v=1"></script>
 </body>
 </html>

@@ -356,3 +356,17 @@ nav.tabs button.cta[aria-selected="true"]{box-shadow:0 0 0 2px #fff inset}
 .gc-op td{background:color-mix(in srgb,var(--brand) 9%,transparent);font-weight:650}
 .gc-med td{color:var(--text-secondary);font-style:italic;border-top:2px solid var(--border)}
 .gc-A b,.gc-Bp b{color:var(--good-ink)}.gc-B b{color:var(--good-ink);opacity:.85}.gc-Cp b{color:var(--text-secondary)}.gc-C b{color:var(--critical-ink)}
+
+/* custos da gestão */
+.cu-strips{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:10px 0 4px}
+@media(max-width:700px){.cu-strips{grid-template-columns:1fr}}
+.cu-st{font-size:13px;font-weight:600;margin-bottom:6px}
+.cu-tr{position:relative;height:26px;border-bottom:1px solid var(--border,#ccc)}
+.cu-tr i,.cu-leg i{position:absolute;top:8px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#b8b8b8;opacity:.75}
+.cu-tr i.cu-viz,.cu-leg i.cu-viz{background:#5b8db8;opacity:1;z-index:2}
+.cu-tr i.cu-op,.cu-leg i.cu-op{background:#d9622b;opacity:1;width:13px;height:13px;margin-left:-6.5px;top:6px;z-index:3}
+.cu-md{position:absolute;top:2px;width:2px;height:22px;background:var(--text-primary,#222);margin-left:-1px;z-index:1}
+.cu-lb{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-secondary,#666);margin-top:2px}
+.cu-leg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.cu-leg i,.cu-leg .cu-md{position:relative;top:0;margin:0;display:inline-block}
+.cu-leg .cu-md{height:12px}
