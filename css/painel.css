@@ -463,3 +463,4 @@ nav.tabs button.cta[aria-selected="true"]{box-shadow:0 0 0 2px #fff inset}
 .sb-grp>.card,.sb-grp>.grid{margin-top:16px!important;margin-bottom:0!important}
 .sb-grp>.card:first-of-type{margin-top:8px!important}
 @media(max-width:640px){.sb-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.sb-nav button{white-space:nowrap}}
+#v-sobre [id]{scroll-margin-top:72px}
