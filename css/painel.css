@@ -138,7 +138,7 @@ footer .linkbtn.lk{font-size:inherit;color:inherit;text-decoration:underline}
  nav.tabs .tm-btn{display:none}
  .tm-menu,.tm-menu[hidden]{position:static!important;display:flex!important;background:transparent;border:0;box-shadow:none;padding:0;min-width:0}
  .tm-menu button{padding-left:26px;color:#d9d3c9}
- .tm-menu button::before{content:"Temas · ";color:#8a847b;font-weight:450}
+ .tm-g{padding:8px 12px 2px 26px!important}
 }
 .hero{padding:18px 18px 12px}
 .hero-head h2{margin:0 0 4px;font-size:22px}
@@ -321,3 +321,11 @@ main:focus{outline:none}
 .pn-ponte{margin:10px 0 0;font-size:14px;color:var(--text-secondary)}
 @media(max-width:900px){.pn-live{grid-template-columns:1fr 1fr}.pn-tools{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.pn-tools{grid-template-columns:1fr}.pn-hero h2{font-size:21px}}
+
+/* navegação: grupos nos menus e Participe! em destaque */
+.tm-g{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8a847b;padding:10px 12px 3px;font-weight:650}
+nav.tabs{align-items:center}
+nav.tabs button.cta{margin-left:auto;background:var(--brand);color:#fff;border-radius:999px;padding:7px 16px;border-bottom:0}
+nav.tabs button.cta:hover{filter:brightness(1.1)}
+nav.tabs button.cta[aria-selected="true"]{box-shadow:0 0 0 2px #fff inset}
+@media (max-width:640px){nav.tabs{align-items:stretch}nav.tabs button.cta{margin:8px 0 0;border-radius:8px;text-align:center}}

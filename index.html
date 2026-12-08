@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://promosatop.ufop.br/assets/timelapse_poster.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=26">
+<link rel="stylesheet" href="css/painel.css?v=27">
 <link rel="icon" href="assets/logo_promosat_branco.png">
 
 </head>
@@ -31,30 +31,38 @@
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav"><span class="nt-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="nt-lab">Seções:</span> <b id="ntCur">Início</b><span class="nt-car" aria-hidden="true">▾</span></button>
   <nav class="tabs" id="mainNav" role="tablist" aria-label="Seções do painel">
     <button role="tab" data-v="resumo" aria-selected="true">Início</button>
-    <button role="tab" data-v="mapa" aria-selected="false">Mapa interativo</button>
+    <button role="tab" data-v="mapa" aria-selected="false">Mapa</button>
     <div class="tm" role="none">
-      <button class="tm-btn" type="button" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" aria-controls="tmMenu">Temas <span aria-hidden="true">▾</span></button>
+      <button class="tm-btn" type="button" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" aria-controls="tmMenu" data-base="Temas">Temas <span aria-hidden="true">▾</span></button>
       <div class="tm-menu" id="tmMenu" role="menu" hidden>
+        <button role="menuitem" data-v="indicadores" aria-selected="false">Indicadores PER</button>
+        <div class="tm-g" role="presentation">Natureza</div>
         <button role="menuitem" data-v="vegetacao" aria-selected="false">Vegetação</button>
-        <button role="menuitem" data-v="urbanizacao" aria-selected="false">Urbanização</button>
-        <button role="menuitem" data-v="patrimonio" aria-selected="false">Patrimônio</button>
         <button role="menuitem" data-v="atrativos" aria-selected="false">Atrativos naturais</button>
-        <button role="menuitem" data-v="mineracao" aria-selected="false">Mineração</button>
         <button role="menuitem" data-v="saneamento" aria-selected="false">Água e saneamento</button>
         <button role="menuitem" data-v="riscos" aria-selected="false">Riscos e desastres</button>
-        <button role="menuitem" data-v="financas" aria-selected="false">Finanças e emprego</button>
-        <button role="menuitem" data-v="economia" aria-selected="false">Diversificação econômica</button>
-        <button role="menuitem" data-v="qualidade" aria-selected="false">Qualidade de vida</button>
+        <div class="tm-g" role="presentation">Território</div>
+        <button role="menuitem" data-v="urbanizacao" aria-selected="false">Urbanização</button>
+        <button role="menuitem" data-v="patrimonio" aria-selected="false">Patrimônio</button>
+        <button role="menuitem" data-v="mineracao" aria-selected="false">Mineração</button>
+        <div class="tm-g" role="presentation">Sociedade e economia</div>
         <button role="menuitem" data-v="populacao" aria-selected="false">População</button>
-        <button role="menuitem" data-v="condicoes" aria-selected="false">Renda, educação e saúde</button>
-        <button role="menuitem" data-v="vizinhos" aria-selected="false">Comparação regional</button>
+        <button role="menuitem" data-v="qualidade" aria-selected="false">Qualidade de vida</button>
+        <button role="menuitem" data-v="economia" aria-selected="false">Economia e finanças</button>
       </div>
     </div>
-    <button role="tab" data-v="indicadores" aria-selected="false">Indicadores PER</button>
     <button role="tab" data-v="solucoes" aria-selected="false">Soluções</button>
-    <button role="tab" data-v="relatorios" aria-selected="false">Relatórios Oficiais</button>
-    <button role="tab" data-v="participe" aria-selected="false">Participe!</button>
-    <button role="tab" data-v="sobre" aria-selected="false">Sobre</button>
+    <div class="tm" role="none">
+      <button class="tm-btn" type="button" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" aria-controls="soMenu" data-base="Sobre">Sobre <span aria-hidden="true">▾</span></button>
+      <div class="tm-menu" id="soMenu" role="menu" hidden>
+        <button role="menuitem" data-v="sobre" aria-selected="false">Sobre o projeto</button>
+        <button role="menuitem" data-v="relatorios" aria-selected="false">Relatórios</button>
+        <button role="menuitem" data-v="citar" aria-selected="false">Como citar</button>
+        <button role="menuitem" data-v="correcoes" aria-selected="false">Correções</button>
+        <button role="menuitem" data-v="glossario" aria-selected="false">Glossário</button>
+      </div>
+    </div>
+    <button role="tab" data-v="participe" aria-selected="false" class="cta">Participe!</button>
   </nav>
 </header>
 
@@ -87,7 +95,7 @@
     <button class="pn-tool" type="button" data-goto="participe"><span class="pn-i">📣</span><b>Participe!</b><span>Relate o que você vê no território e acompanhe pelo protocolo</span></button>
     <button class="pn-tool" type="button" data-goto="atrativos"><span class="pn-i">💧</span><b>Atrativos naturais</b><span>Cachoeiras e trilhas, com acesso e balneabilidade</span></button>
     <button class="pn-tool" type="button" id="pnFicha"><span class="pn-i">📍</span><b>Ficha do lugar</b><span>O que vale para um endereço: zoneamento, patrimônio, APP, risco</span></button>
-    <button class="pn-tool" type="button" data-goto="relatorios"><span class="pn-i">📄</span><b>Relatórios oficiais</b><span>Os relatórios do PromoSAT-OP, com análises completas, métodos e referências</span></button>
+    <button class="pn-tool" type="button" data-goto="relatorios"><span class="pn-i">📄</span><b>Relatórios</b><span>Os relatórios do PromoSAT-OP, com análises completas, métodos e referências</span></button>
   </div>
   <div class="card hero pn-tl" style="margin-top:16px">
     <div class="hero-head">
@@ -191,6 +199,11 @@
     <p class="sub" style="margin:0">Quando qualquer um deles publicar metas com prazo, pode entrar como indicador de resposta.</p>
     <div class="src"><span>Fontes: Prefeitura de Ouro Preto; <a href="https://pade.com.br/">pade.com.br</a>; Itatiaia Ouro Preto; Agência Minas.</span></div>
   </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Indicadores comparados com Mariana e Itabirito</h3>
+      <div style="overflow-x:auto"><table class="data" id="vizTable"></table></div>
+      <div class="src"><span>Fonte: PromoSAT-OP 2026, com MapBiomas e IBGE</span></div>
   </div>
 </section>
 
@@ -299,6 +312,12 @@
     <h4 style="margin:12px 0 6px">APPs sem vegetação nativa, 1985–2025 (ha)</h4><div id="appSerie"></div>
     <p class="sub" style="font-size:12px">Como ler: são indícios para priorizar a recuperação, não prova de irregularidade. O Código Florestal admite usos consolidados em APP até 22/7/2008, com regras de recomposição, e a classificação por satélite (30 m) tem erros, sobretudo em faixas estreitas. A verificação caso a caso é do IEF/Semad.</p>
     <div class="src"><span>APPs: Semad (ZAP de Ouro Preto) e MapCAR, via IDE-Sisema; cobertura: MapBiomas Coleção 11; cruzamento: PromoSAT-OP</span><a class="linkbtn lk" href="#mapa?c=-20.39673,-43.66753,10.75&l=lim,dis,mask,apd,ap8&b=Sat%C3%A9lite">Ver no mapa →</a></div>
+  </div>
+  <h3 style="margin-top:24px">Em comparação com Mariana e Itabirito</h3>
+  <p class="sub">Os três municípios minerários vizinhos usam a mesma base de dados, o que ajuda a separar o que é próprio de Ouro Preto do que é regional.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Vegetação nativa (% do município), 1985–2025</h3><div class="legend lg3"></div><div class="chart" id="cVizVeg"></div><div class="src"><span>MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cVizVeg">Ver dados</button></div><div class="tablewrap" id="t-cVizVeg"></div></div>
+    <div class="card"><h3>Área queimada (% do município por ano), 1985–2025</h3><div class="legend lg3"></div><div class="chart" id="cVizFogo"></div><div class="src"><span>MapBiomas Fogo, Coleção 5.1</span><button class="linkbtn" data-table="cVizFogo">Ver dados</button></div><div class="tablewrap" id="t-cVizFogo"></div></div>
   </div>
 </section>
 
@@ -465,6 +484,7 @@
     <div class="card"><h3>Área de ADAs por tipologia</h3><p class="sub">Hectares, sem sobreposição dentro de cada tipologia.</p><div class="chart" id="mTip"></div><div class="src"><span>Fonte: SLA/Semad; cálculos do PromoSAT</span><button class="linkbtn" data-table="mTip">Ver dados</button></div><div class="tablewrap" id="t-mTip"></div></div>
     <div class="card"><h3>ADAs de mineração por distrito</h3><p class="sub">% da área de cada distrito.</p><div class="chart" id="mDis"></div><div class="src"><span>Fonte: SLA/Semad; FJP/IDE-OP (2023)</span><button class="linkbtn" data-table="mDis">Ver dados</button></div><div class="tablewrap" id="t-mDis"></div></div>
     <div class="card"><h3>Área minerada, 1985–2025</h3><p class="sub">Hectares</p><div class="chart" id="cMin"></div><div class="src"><span>Fonte: MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cMin">Ver dados</button></div><div class="tablewrap" id="t-cMin"></div></div>
+    <div class="card"><h3>Área minerada: Ouro Preto, Mariana e Itabirito (ha), 1985–2025</h3><div class="legend lg3"></div><div class="chart" id="cVizMin"></div><div class="src"><span>MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cVizMin">Ver dados</button></div><div class="tablewrap" id="t-cVizMin"></div></div>
     <div class="card"><h3>Processos minerários da ANM por fase</h3><p class="sub">% do município coberto por processos ativos em cada fase (sem sobreposição dentro da fase). Em vermelho, as fases de lavra. Todas as fases juntas cobrem 85,6% do município.</p><div class="chart" id="mFase"></div><div class="src"><span>Fonte: ANM, processos minerários ativos (via IDE-Sisema)</span><button class="linkbtn" data-table="mFase">Ver dados</button></div><div class="tablewrap" id="t-mFase"></div></div>
     <div class="card"><h3>CFEM recolhida em Ouro Preto, 2015–2025</h3><p class="sub">Milhões de reais correntes. O minério de ferro responde por 94% a 99% do total.</p><div class="chart" id="mCfem"></div><div class="src"><span>Fonte: ANM, Maiores Arrecadadores (por substância agrupadora)</span><button class="linkbtn" data-table="mCfem">Ver dados</button></div><div class="tablewrap" id="t-mCfem"></div></div>
     <div class="card"><h3>Fiscalizações em atividades minerárias, 2016–2025</h3><p class="sub">Fiscalizações estaduais registradas em empreendimentos minerários (códigos da listagem A). 2025 está incompleto.</p><div class="chart" id="mFis"></div><div class="src"><span>Fonte: Semad, histórico de fiscalizações 2015–2025 (IDE-Sisema)</span><button class="linkbtn" data-table="mFis">Ver dados</button></div><div class="tablewrap" id="t-mFis"></div></div>
@@ -578,8 +598,33 @@
         <li>Saúde e escola melhoraram. Renda do trabalho e saneamento quase não saíram do lugar, e o risco geológico ainda atinge cerca de 3.000 pessoas. São justamente os pontos que mais dependem de investimento local.</li>
         <li>Vários indicadores só existem a cada Censo; a série do IPS municipal começou em 2024.</li>
       </ul>
-      <div class="src"><span>Mais detalhes: <button class="linkbtn lk" data-goto="condicoes">Renda, educação e saúde</button> · <button class="linkbtn lk" data-goto="saneamento">Água e saneamento</button> · <button class="linkbtn lk" data-goto="riscos">Riscos</button></span></div>
+      <div class="src"><span>Mais detalhes: <button class="linkbtn lk" data-goto="condicoes">Renda, educação e saúde (abaixo)</button> · <button class="linkbtn lk" data-goto="saneamento">Água e saneamento</button> · <button class="linkbtn lk" data-goto="riscos">Riscos</button></span></div>
     </div>
+  </div>
+  <div id="condicoes">
+  <h3 style="margin-top:28px;font-size:19px">Renda, educação e saúde</h3>
+  <p class="sub" style="font-size:15px;color:var(--text-primary)">Saúde e escola melhoraram na última década; a renda do trabalho, não. O PIB por habitante cresceu, mas o salário médio formal caiu, e há 7 famílias no Bolsa Família para cada 100 habitantes.</p>
+  <div class="tiles">
+    <div class="tile"><div class="v">0,741</div><div class="l">IDHM, faixa de desenvolvimento alto; o índice é de 2010 e ainda não foi recalculado com o Censo 2022</div><div class="r">PNUD, Ipea e FJP</div></div>
+    <div class="tile"><div class="v">96,4%</div><div class="l">das pessoas de 15 anos ou mais sabem ler e escrever; em Minas, 94,2%</div><div class="r">IBGE, Censo 2022</div></div>
+    <div class="tile"><div class="v">10,2</div><div class="l">mortes de bebês por mil nascidos vivos (média 2023–2025), abaixo da meta estadual de 11,1; eram 15,0</div><div class="r">DATASUS, via IBGE Cidades</div></div>
+    <div class="tile"><div class="v">5.436</div><div class="l">famílias recebem o Bolsa Família (7 por 100 habitantes), R$ 34,2 milhões em 2025</div><div class="r">MDS, 2025</div></div>
+  </div>
+  <div class="card" style="margin-bottom:16px"><h3>Saúde e escola melhoram; a renda do trabalho, não</h3><div id="cvTable" style="overflow-x:auto" tabindex="0" role="region" aria-label="Tabela: saúde, escola e renda"></div><p class="sub" style="margin-top:8px">O PIB por habitante saltou de R$ 42 mil (2019) para R$ 127 mil (2021) com o preço do minério e depois recuou: mede a riqueza que passa pelo município, não a renda de quem mora nele. Em termos reais, o PIB caiu 15% entre 2010–12 e 2021–23. O salário médio formal oscila entre 3,0 e 3,7 salários mínimos desde 2006.</p><div class="src"><span>IBGE Cidades@, Censo 2022, Cadastro Central de Empresas; PromoSAT-OP 2026, tabela 3.3</span></div></div>
+  <div class="grid g2">
+    <div class="card"><h3>Taxa de alfabetização, 15 anos ou mais (%), 2022</h3><div class="chart" id="cCvAlfa"></div><div class="src"><span>IBGE, Censo 2022 (SIDRA, tabela 9543)</span></div></div>
+    <div class="card"><h3>Famílias no Bolsa Família por 100 habitantes, 2025</h3><div class="chart" id="cCvBolsa"></div><p class="sub">Pago por habitante: Ouro Preto R$ 439, Mariana R$ 699, Itabirito R$ 299. Em 2020, 22.817 ouro-pretanos, quase um terço da população, receberam o Auxílio Emergencial.</p><div class="src"><span>MDS; PromoSAT-OP 2026</span></div></div>
+    <div class="card"><h3>IDHM, 2010</h3><div class="chart" id="cCvIdhm"></div><p class="sub">Os três municípios estão na faixa de desenvolvimento humano alto (0,700 a 0,799). O índice combina longevidade, educação e renda e só será atualizado quando os resultados do Censo 2022 forem incorporados.</p><div class="src"><span>PNUD, Ipea e FJP, Atlas do Desenvolvimento Humano</span></div></div>
+    <div class="card">
+      <h3>O que ainda não dá para medir</h3>
+      <ul class="pt-list" style="margin-bottom:0">
+        <li><b>Pobreza e desigualdade:</b> o IDHM, a renda domiciliar por habitante e o índice de Gini municipais disponíveis são de 2010. Os números do Cadastro Único estavam fora do ar quando esta edição foi preparada.</li>
+        <li><b>Diferenças dentro do município:</b> sede, distritos e bairros têm realidades distintas. Os setores censitários do <button class="linkbtn lk" data-goto="mapa">Mapa interativo</button> já mostram onde mora a população; as variáveis de renda e escolaridade por setor entram quando o IBGE as publicar.</li>
+        <li><b>Qualidade do ensino:</b> o Ideb das escolas de Ouro Preto será incluído na próxima atualização.</li>
+      </ul>
+      <div class="src"><span>Sugestões de dados? <button class="linkbtn lk" data-goto="participe">Participe!</button></span></div>
+    </div>
+  </div>
   </div>
 </section>
 
@@ -608,34 +653,9 @@
   </div>
 </section>
 
-<section class="view" id="v-condicoes">
-  <h2>Renda, educação e saúde</h2>
-  <p class="lead">Saúde e escola melhoraram na última década; a renda do trabalho, não. O PIB por habitante cresceu, mas o salário médio formal caiu, e há 7 famílias no Bolsa Família para cada 100 habitantes.</p>
-  <div class="tiles">
-    <div class="tile"><div class="v">0,741</div><div class="l">IDHM, faixa de desenvolvimento alto; o índice é de 2010 e ainda não foi recalculado com o Censo 2022</div><div class="r">PNUD, Ipea e FJP</div></div>
-    <div class="tile"><div class="v">96,4%</div><div class="l">das pessoas de 15 anos ou mais sabem ler e escrever; em Minas, 94,2%</div><div class="r">IBGE, Censo 2022</div></div>
-    <div class="tile"><div class="v">10,2</div><div class="l">mortes de bebês por mil nascidos vivos (média 2023–2025), abaixo da meta estadual de 11,1; eram 15,0</div><div class="r">DATASUS, via IBGE Cidades</div></div>
-    <div class="tile"><div class="v">5.436</div><div class="l">famílias recebem o Bolsa Família (7 por 100 habitantes), R$ 34,2 milhões em 2025</div><div class="r">MDS, 2025</div></div>
-  </div>
-  <div class="card" style="margin-bottom:16px"><h3>Saúde e escola melhoram; a renda do trabalho, não</h3><div id="cvTable" style="overflow-x:auto" tabindex="0" role="region" aria-label="Tabela: saúde, escola e renda"></div><p class="sub" style="margin-top:8px">O PIB por habitante saltou de R$ 42 mil (2019) para R$ 127 mil (2021) com o preço do minério e depois recuou: mede a riqueza que passa pelo município, não a renda de quem mora nele. Em termos reais, o PIB caiu 15% entre 2010–12 e 2021–23. O salário médio formal oscila entre 3,0 e 3,7 salários mínimos desde 2006.</p><div class="src"><span>IBGE Cidades@, Censo 2022, Cadastro Central de Empresas; PromoSAT-OP 2026, tabela 3.3</span></div></div>
-  <div class="grid g2">
-    <div class="card"><h3>Taxa de alfabetização, 15 anos ou mais (%), 2022</h3><div class="chart" id="cCvAlfa"></div><div class="src"><span>IBGE, Censo 2022 (SIDRA, tabela 9543)</span></div></div>
-    <div class="card"><h3>Famílias no Bolsa Família por 100 habitantes, 2025</h3><div class="chart" id="cCvBolsa"></div><p class="sub">Pago por habitante: Ouro Preto R$ 439, Mariana R$ 699, Itabirito R$ 299. Em 2020, 22.817 ouro-pretanos, quase um terço da população, receberam o Auxílio Emergencial.</p><div class="src"><span>MDS; PromoSAT-OP 2026</span></div></div>
-    <div class="card"><h3>IDHM, 2010</h3><div class="chart" id="cCvIdhm"></div><p class="sub">Os três municípios estão na faixa de desenvolvimento humano alto (0,700 a 0,799). O índice combina longevidade, educação e renda e só será atualizado quando os resultados do Censo 2022 forem incorporados.</p><div class="src"><span>PNUD, Ipea e FJP, Atlas do Desenvolvimento Humano</span></div></div>
-    <div class="card">
-      <h3>O que ainda não dá para medir</h3>
-      <ul class="pt-list" style="margin-bottom:0">
-        <li><b>Pobreza e desigualdade:</b> o IDHM, a renda domiciliar por habitante e o índice de Gini municipais disponíveis são de 2010. Os números do Cadastro Único estavam fora do ar quando esta edição foi preparada.</li>
-        <li><b>Diferenças dentro do município:</b> sede, distritos e bairros têm realidades distintas. Os setores censitários do <button class="linkbtn lk" data-goto="mapa">Mapa interativo</button> já mostram onde mora a população; as variáveis de renda e escolaridade por setor entram quando o IBGE as publicar.</li>
-        <li><b>Qualidade do ensino:</b> o Ideb das escolas de Ouro Preto será incluído na próxima atualização.</li>
-      </ul>
-      <div class="src"><span>Sugestões de dados? <button class="linkbtn lk" data-goto="participe">Participe!</button></span></div>
-    </div>
-  </div>
-</section>
 
 <section class="view" id="v-economia">
-  <h2>Diversificação econômica</h2>
+  <h2>Economia e finanças</h2>
   <p class="lead">A economia e o orçamento de Ouro Preto dependem da mineração. Esta página mostra de onde vem o dinheiro da Prefeitura, quanto dele é livre para investir e o peso de cada setor na economia, comparando com Mariana e Itabirito.</p>
   <div class="tiles" id="ecoTiles"></div>
   <div class="grid g2">
@@ -668,32 +688,9 @@
       <div class="src"><span><a href="dados/financas_publicas.csv">baixar dados (CSV)</a> · <a href="dados/vab_setores.csv">PIB por setor (CSV)</a></span></div>
     </div>
   </div>
-</section>
-
-<!-- VIZINHOS -->
-<section class="view" id="v-mapa">
-  <div class="card" style="margin-bottom:12px"><h3>Mapa interativo do território (webGIS)</h3><p class="sub"><b>Novo:</b> busque um endereço, use "Onde estou" ou clique num ponto para ver a <b>ficha do lugar</b>, com o que vale ali (zoneamento, tombamento, unidades de conservação, áreas de preservação, mineração, barragens e licenças por perto), pronta para imprimir ou compartilhar. Compare imagens de satélite de 2014 a 2026 com a cortina "Antes e depois". <b>A ficha é informativa e não é um levantamento oficial:</b> o que vale legalmente para um imóvel ou terreno só a Prefeitura de Ouro Preto pode informar, por consulta prévia ou certidão. Ligue e desligue camadas de limites, mineração, conservação, água e risco, troque o mapa de fundo e clique nas feições para ver seus atributos. Algumas camadas são geradas pelo projeto PromoSAT utilizando bases públicas, outras vêm ao vivo da IDE-Sisema.</p></div>
-  <div class="wg"><aside class="wg-side" id="wgSide"></aside><div class="wg-mapw"><div id="wgMap" role="region" aria-label="Mapa interativo de Ouro Preto"></div><div class="wg-leg" id="wgLeg"></div></div></div>
-</section>
-<section class="view" id="v-vizinhos">
-  <h2>Comparação com Mariana e Itabirito</h2>
-  <p class="lead">Os três municípios minerários vizinhos usam a mesma base de dados, o que ajuda a separar o que é próprio de Ouro Preto do que é regional.</p>
-  <div class="grid g2">
-    <div class="card"><h3>Vegetação nativa (% do município), 1985–2025</h3><div class="legend lg3"></div><div class="chart" id="cVizVeg"></div><div class="src"><span>MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cVizVeg">Ver dados</button></div><div class="tablewrap" id="t-cVizVeg"></div></div>
-    <div class="card"><h3>Área minerada (ha), 1985–2025</h3><div class="legend lg3"></div><div class="chart" id="cVizMin"></div><div class="src"><span>MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cVizMin">Ver dados</button></div><div class="tablewrap" id="t-cVizMin"></div></div>
-    <div class="card"><h3>Área queimada (% do município por ano), 1985–2025</h3><div class="legend lg3"></div><div class="chart" id="cVizFogo"></div><div class="src"><span>MapBiomas Fogo, Coleção 5.1</span><button class="linkbtn" data-table="cVizFogo">Ver dados</button></div><div class="tablewrap" id="t-cVizFogo"></div></div>
-    <div class="card">
-      <h3>Indicadores comparados</h3>
-      <div style="overflow-x:auto"><table class="data" id="vizTable"></table></div>
-      <div class="src"><span>Fonte: PromoSAT-OP 2026, com MapBiomas e IBGE</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- FINANCAS -->
-<section class="view" id="v-financas">
-  <h2>Finanças municipais e emprego</h2>
-  <p class="lead">A receita da mineração (CFEM) cresce, mas o gasto com gestão ambiental de Ouro Preto ainda é uma fração do de Itabirito. A dependência do emprego na indústria extrativa também aumenta.</p>
+  <div id="financas">
+  <h3 style="margin-top:28px;font-size:19px">Finanças municipais e emprego, comparadas com Mariana e Itabirito</h3>
+  <p class="sub" style="font-size:15px;color:var(--text-primary)">A receita da mineração (CFEM) cresce, mas o gasto com gestão ambiental de Ouro Preto ainda é uma fração do de Itabirito. A dependência do emprego na indústria extrativa também aumenta.</p>
   <div class="grid g2">
     <div class="card"><h3>Gasto com gestão ambiental por habitante (R$), 2015–2025</h3><div class="legend lg3"></div><div class="chart" id="cAmb"></div><div class="src"><span>Fonte: SICONFI/DCA e IBGE (população)</span><button class="linkbtn" data-table="cAmb">Ver dados</button></div><div class="tablewrap" id="t-cAmb"></div></div>
     <div class="card"><h3>CFEM por habitante (R$), 2015–2025</h3><div class="legend lg3"></div><div class="chart" id="cCfem"></div><div class="src"><span>Fonte: SICONFI/DCA e IBGE (população)</span><button class="linkbtn" data-table="cCfem">Ver dados</button></div><div class="tablewrap" id="t-cCfem"></div></div>
@@ -704,7 +701,16 @@
       <div class="src"><span>Ver o capítulo 5 do relatório</span></div>
     </div>
   </div>
+  </div>
 </section>
+
+<!-- VIZINHOS -->
+<section class="view" id="v-mapa">
+  <div class="card" style="margin-bottom:12px"><h3>Mapa interativo do território (webGIS)</h3><p class="sub"><b>Novo:</b> busque um endereço, use "Onde estou" ou clique num ponto para ver a <b>ficha do lugar</b>, com o que vale ali (zoneamento, tombamento, unidades de conservação, áreas de preservação, mineração, barragens e licenças por perto), pronta para imprimir ou compartilhar. Compare imagens de satélite de 2014 a 2026 com a cortina "Antes e depois". <b>A ficha é informativa e não é um levantamento oficial:</b> o que vale legalmente para um imóvel ou terreno só a Prefeitura de Ouro Preto pode informar, por consulta prévia ou certidão. Ligue e desligue camadas de limites, mineração, conservação, água e risco, troque o mapa de fundo e clique nas feições para ver seus atributos. Algumas camadas são geradas pelo projeto PromoSAT utilizando bases públicas, outras vêm ao vivo da IDE-Sisema.</p></div>
+  <div class="wg"><aside class="wg-side" id="wgSide"></aside><div class="wg-mapw"><div id="wgMap" role="region" aria-label="Mapa interativo de Ouro Preto"></div><div class="wg-leg" id="wgLeg"></div></div></div>
+</section>
+
+<!-- FINANCAS -->
 
 <!-- RELATORIOS -->
 <section class="view" id="v-solucoes">
@@ -893,7 +899,7 @@
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/painel.js?v=13"></script>
+<script src="js/painel.js?v=14"></script>
 <script src="js/mineracao.js"></script>
 <script src="js/webgis.js?v=38"></script>
 <script src="js/participe.js?v=2"></script>
