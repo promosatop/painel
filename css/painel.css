@@ -444,3 +444,6 @@ nav.tabs button.cta[aria-selected="true"]{box-shadow:0 0 0 2px #fff inset}
 .lim-g .pt-list{margin:0}.lim-g li{font-size:14px;line-height:1.5}
 .lim-fz{display:block;margin-top:3px;font-size:13px;color:var(--good-ink)}
 :root[data-theme="dark"] .lim-fz{color:#7fd08c}
+
+.pv-more{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media(max-width:560px){.pv-more{font-size:0}.pv-more::after{content:'+ obras';font-size:11px}}
