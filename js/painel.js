@@ -123,6 +123,7 @@ function drawSummary(){drawMosaic();
   const nuc=IND.filter(r=>r.camada==='nucleo');
   const cs={},ct={};nuc.forEach(r=>{cs[r.situacao]=(cs[r.situacao]||0)+1;ct[r.tendencia]=(ct[r.tendencia]||0)+1;});
   const so=['distante','proximo','na_referencia'],to=['piorando','estavel','melhorando','sem_serie'];
+  {const tp=document.getElementById('toPonte');if(tp)tp.innerHTML=`Pelos indicadores do PromoSAT-OP, <b>${ct.piorando||0} dos ${nuc.length}</b> do núcleo estão piorando e <b>${cs.distante||0}</b> estão distantes da referência. <button class="linkbtn lk" data-goto="indicadores">Ver todos os indicadores →</button>`;}
   document.getElementById('sumSub').textContent=`${nuc.length} indicadores no núcleo: ${cs.distante||0} distantes da referência, ${ct.piorando||0} piorando.`;
   const tcol={piorando:'var(--critical)',estavel:'var(--text-secondary)',melhorando:'var(--good)',sem_serie:'var(--neutral)'};
   const bar=(lab,ord,c,col,lbl)=>`<div class="sumdim"><div class="sumdim-l">${lab}</div><div class="summarybar" role="img" aria-label="${lab}: ${ord.filter(k=>c[k]).map(k=>c[k]+' '+lbl(k).toLowerCase()).join(', ')}">`+ord.filter(k=>c[k]).map(k=>`<div style="flex:${c[k]};background:${col(k)}" data-k="${k}" data-d="${lab}"></div>`).join('')+'</div><div class="summarylegend">'+ord.filter(k=>c[k]).map(k=>`<span><span class="dot" style="background:${col(k)}" aria-hidden="true"></span><b style="font-size:16px;margin:0 3px">${c[k]}</b>${lbl(k).toLowerCase()}</span>`).join('')+'</div></div>';

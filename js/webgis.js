@@ -651,6 +651,7 @@ function readHash(){var h=location.hash;if(h===FX.lastHash)return;var i=h.indexO
  if(q.b&&BASES[q.b])setBase(q.b);
  if(q.c){var c=q.c.split(',').map(Number);if(c.length>=3&&c.every(isFinite))MAP.setView([c[0],c[1]],c[2]);}
  if(q.s){SW.src=q.s.charAt(0)==='e'?'esri':'s2';var y=q.s.replace(/^e/,'').split('-');SW.a=y[0];SW.b=y[1];swSet(true);}else if(SW.on)swSet(false);
+ if(q.q){var qi=document.getElementById('wgQ');if(qi){qi.value=q.q;fxBusca(q.q);if(window.innerWidth<=820)setTimeout(function(){var r=document.getElementById('wgRes');if(r)r.scrollIntoView({behavior:'smooth',block:'start'});},300);}}
  if(q.f){var f=q.f.split(',').map(Number);if(f.length===2&&f.every(isFinite))openFicha(f[0],f[1],'',!!q.c);}else if(FX.pt)fxClose();
  FX.lastHash=h;}
 function fxInit(){fxCss();
