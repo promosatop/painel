@@ -13,6 +13,10 @@ Os dados derivam de bases públicas (MapBiomas, IBGE, SINISA/SNIS, SICONFI, IDE-
 que mantêm suas próprias licenças e condições de citação. O MapBiomas, por exemplo, pede a citação
 "Projeto MapBiomas – Coleção 11 da Série Anual de Mapas de Cobertura e Uso da Terra do Brasil".
 
+**Exceção: dados do OpenStreetMap.** O arquivo `dados/mapa_atrativos.json` (trilhas, cachoeiras e outros atrativos)
+deriva do OpenStreetMap e, por isso, está sob a **Open Database License (ODbL 1.0)**: https://opendatacommons.org/licenses/odbl/
+Crédito obrigatório: "© colaboradores do OpenStreetMap". Quem redistribuir ou adaptar esse arquivo deve manter a mesma licença.
+
 ## 2. Textos, metodologia, relatório, ilustrações e desenho do painel: CC BY-NC-SA 4.0
 
 Os textos do painel, a descrição da metodologia (escolha, referências e avaliação dos indicadores), o relatório,
