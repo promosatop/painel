@@ -381,7 +381,7 @@ nav.tabs button.cta[aria-selected="true"]{box-shadow:0 0 0 2px #fff inset}
 .ds-tr i{display:block;height:100%;background:#9aa3ad}
 .ds-hl .ds-tr i{background:#d9622b}.ds-hl{font-weight:600}
 .ds-v{text-align:right;font-variant-numeric:tabular-nums}
-.ds-sc{width:100%;height:auto;font-size:11px;fill:var(--text-secondary,#666)}
+.ds-sc{width:100%;max-width:760px;display:block;height:auto;font-size:11px;fill:var(--text-secondary,#666)}
 .ds-sc circle{fill:#5b8db8;fill-opacity:.55;stroke:#fff;stroke-width:.6}
 .ds-sc circle.ds-risk{fill:#c62828;fill-opacity:.65}
 .ds-sc .ds-grid{stroke:var(--border,#ddd);stroke-width:1}
