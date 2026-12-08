@@ -797,4 +797,5 @@ function check(){var s=document.getElementById('v-mapa');if(s&&s.classList.conta
 document.addEventListener('click',function(e){if(e.target.closest('nav.tabs button'))setTimeout(check,30);});
 window.addEventListener('hashchange',function(){setTimeout(check,60);});
 window.addEventListener('load',function(){setTimeout(check,300);});
+(function(){var v=document.getElementById('v-mapa');if(v&&window.MutationObserver)new MutationObserver(function(){check();}).observe(v,{attributes:true,attributeFilter:['class']});})();
 })();
