@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://promosatop.ufop.br/assets/timelapse_poster.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=36">
+<link rel="stylesheet" href="css/painel.css?v=37">
 <link rel="icon" href="assets/logo_promosat_branco.png">
 
 </head>
@@ -654,10 +654,23 @@
       <ul class="pt-list" style="margin-bottom:0">
         <li>O crescimento lento contrasta com a área urbanizada, que cresce mais rápido que a população (veja <button class="linkbtn lk" data-goto="urbanizacao">Urbanização</button>): a cidade se espalha mais do que se adensa.</li>
         <li>Uma população mais velha pede atenção a calçadas, ladeiras e encostas: idosos têm mais dificuldade para deixar áreas de risco (veja <button class="linkbtn lk" data-goto="riscos">Riscos e desastres</button>).</li>
-        <li>Quem sente os efeitos ambientais não se distribui ao acaso no território. Cruzar idade e cor ou raça com as áreas de risco e o entorno das minas, setor por setor, é um próximo passo do projeto.</li>
+        <li>Quem sente os efeitos ambientais não se distribui ao acaso no território: veja abaixo quem mora nas áreas de risco, nas zonas de autossalvamento e perto das minas.</li>
       </ul>
       <div class="src"><span>Leitura PromoSAT-OP</span></div>
     </div>
+  </div>
+  <h3 class="ds-sec" id="desigualdade">Desigualdade de renda e de cor ou raça</h3>
+  <div class="card gc" id="desA" style="margin:12px 0">
+    <h3>Quão desigual é a renda</h3>
+    <p class="sub" id="desLeadA" style="color:var(--text-primary);font-size:14.5px;line-height:1.55;margin-top:0">Carregando…</p>
+    <div id="desCorpoA"></div>
+    <div class="src"><span>Fonte: IBGE, Censo Demográfico 2022, resultados da amostra (SIDRA, tabelas 10289, 10295, 10296 e 10301); cálculos do PromoSAT-OP. Valores em reais de 2022; salário mínimo de R$ 1.212. “Negros” soma pretos e pardos, como faz o IBGE.</span></div>
+  </div>
+  <div class="card gc" id="desB" style="margin:12px 0">
+    <h3>Onde a desigualdade aparece no território</h3>
+    <p class="sub" id="desLeadB" style="color:var(--text-primary);font-size:14.5px;line-height:1.55;margin-top:0">Carregando…</p>
+    <div id="desCorpoB"></div>
+    <div class="src"><span>Fontes: IBGE, Censo Demográfico 2022, agregados por setores censitários (cor ou raça; rendimento do responsável); SGB/CPRM, suscetibilidade a movimentos de massa (2024); Feam/IDE-Sisema, zonas de autossalvamento dos planos de emergência de barragens; Semad/IDE-Sisema, áreas diretamente afetadas por empreendimentos minerários; cálculos do PromoSAT-OP. <a href="dados/desigualdade_setores.csv">baixar dados por setor (CSV)</a></span></div>
   </div>
 </section>
 
@@ -1000,5 +1013,6 @@
 <script src="js/qualidade.js?v=3"></script>
 <script src="js/iqa.js?v=1"></script>
 <script src="js/custos.js?v=3"></script>
+<script src="js/desigualdade.js?v=1"></script>
 </body>
 </html>
