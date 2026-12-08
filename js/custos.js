@@ -19,8 +19,8 @@ function go(){
   var N=L.length,K=['leg_h','leg_p','adm_h','adm_p'],M={},P={};
   K.forEach(function(k){var a=L.map(function(r){return r[k];});M[k]=med(a);P[k]=pos(a,op[k]);});
   // texto
-  function rel(k){var r=op[k]/M[k];return r>=1.1?brl((r-1)*100)+'% acima da mediana':r<=0.9?brl((1-r)*100)+'% abaixo da mediana':'perto da mediana';}
-  document.getElementById('cuLead').innerHTML='Em '+ano+', a Câmara Municipal de Ouro Preto custou <b>R$ '+brl(op.leg_h)+' por habitante</b> ('+pct(op.leg_p)+' da despesa do município), '+rel('leg_h')+' dos '+N+' municípios mineiros de 50 a 150 mil habitantes; Ouro Preto é o '+P.leg_h+'.º mais caro do grupo nesse quesito. A função Administração custou <b>R$ '+brl(op.adm_h)+' por habitante</b> ('+pct(op.adm_p)+' da despesa), '+rel('adm_h')+' ('+P.adm_h+'.º de '+N+').';
+  function rel(k){var r=op[k]/M[k];return r>=2?brl(r,1)+' vezes a mediana':r>=1.1?brl((r-1)*100)+'% acima da mediana':r<=0.9?brl((1-r)*100)+'% abaixo da mediana':'perto da mediana';}
+  document.getElementById('cuLead').innerHTML='Em '+ano+', a Câmara Municipal de Ouro Preto custou <b>R$ '+brl(op.leg_h)+' por habitante</b> ('+pct(op.leg_p)+' da despesa do município), '+rel('leg_h')+' dos '+N+' municípios mineiros de 50 a 150 mil habitantes (R$ '+brl(M.leg_h)+'); é o '+P.leg_h+'.º maior valor do grupo. A função Administração custou <b>R$ '+brl(op.adm_h)+' por habitante</b> ('+pct(op.adm_p)+' da despesa), '+rel('adm_h')+' (R$ '+brl(M.adm_h)+'; '+P.adm_h+'.º de '+N+'). Como parcela da despesa total, que desconta o tamanho do orçamento, Ouro Preto fica em '+P.leg_p+'.º no Legislativo e em '+P.adm_p+'.º na Administração.';
   // faixas de pontos
   function strip(k,tit,fmt){var a=L.map(function(r){return r[k];}),mx=Math.max.apply(null,a)*1.04;
    var s='<div class="cu-s"><div class="cu-st">'+tit+'</div><div class="cu-tr">';
