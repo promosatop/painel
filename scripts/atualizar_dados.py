@@ -1149,10 +1149,13 @@ def desigualdade():
     # agregados por setor (universo)
     base = "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/Agregados_por_Setor_csv/"
     idx = get(base).decode("latin-1")
-    arqs = sorted(set(re.findall(r'href="(Agregados_por_setores_(?:basico|cor_ou_raca)_BR[^"]*\.zip)"', idx)))
+    arqs = [base + a for a in sorted(set(re.findall(r'href="(Agregados_por_setores_(?:basico|cor_ou_raca)_BR[^"]*\.zip)"', idx)))]
+    base_r = "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios_Rendimento_do_Responsavel/"
+    idx_r = get(base_r).decode("latin-1")
+    arqs += [base_r + a for a in sorted(set(re.findall(r'href="(Agregados_por_setores_renda_responsavel_BR[^"]*_csv\.zip)"', idx_r)))][-1:]
     setores = defaultdict(dict)
     for a in arqs:
-        z = zipfile.ZipFile(io.BytesIO(get(base + a, timeout=900)))
+        z = zipfile.ZipFile(io.BytesIO(get(a, timeout=900)))
         for nome in z.namelist():
             if not nome.lower().endswith(".csv"):
                 continue
@@ -1166,7 +1169,7 @@ def desigualdade():
                         continue
                     if row and row[0].startswith(COD["Ouro Preto"]):
                         for k, v in zip(cab, row):
-                            if "basico" in a or k == "CD_SETOR" or k in ("V01317", "V01318", "V01319", "V01320", "V01321"):
+                            if "basico" in a or "renda" in a or k == "CD_SETOR" or k in ("V01317", "V01318", "V01319", "V01320", "V01321"):
                                 setores[row[0]][k] = v
     if len(setores) < 150:
         raise ValueError(f"poucos setores de Ouro Preto ({len(setores)})")
@@ -1176,12 +1179,14 @@ def desigualdade():
         import openpyxl
         dic_idx = get("https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/").decode("latin-1")
         dic = re.findall(r'href="(dicionario_de_dados[^"]+\.xlsx)"', dic_idx)
-        if dic:
-            wb = openpyxl.load_workbook(io.BytesIO(get("https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/" + dic[-1])), read_only=True)
+        dic = [("https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/" + d) for d in dic[-1:]]
+        dic += [base_r + d for d in re.findall(r'href="(dicionario_de_dados_renda[^"]+\.xlsx)"', idx_r)[-1:]]
+        for durl in dic:
+            wb = openpyxl.load_workbook(io.BytesIO(get(durl)), read_only=True)
             for ws in wb.worksheets:
                 for r in ws.iter_rows(values_only=True):
                     t = " | ".join(str(x) for x in r if x is not None)
-                    if re.search(r"V06\d|V0131[7-9]|V0132[01]|rendimento", t, re.I):
+                    if re.search(r"\bv000\d\b|V06\d|rendimento|renda", t, re.I):
                         print("DIC:", t[:300], flush=True)
     except Exception as e:
         print("dicionário não lido:", e, flush=True)
