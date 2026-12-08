@@ -8,7 +8,7 @@ function tmo(p,ms){return Promise.race([p,new Promise(function(_,ko){setTimeout(
 var feito=false;
 function vivo(){if(feito)return;feito=true;
  // Cemaden (JSONP)
- tmo(new Promise(function(ok,ko){var cb='pnEst'+Date.now();window[cb]=function(d){ok(d&&d[0]);try{delete window[cb];}catch(e){}};var sc=document.createElement('script');
+ tmo(new Promise(function(ok,ko){var cb='estacoes',prev=window.estacoes;window.estacoes=function(d){ok(d&&d[0]);if(prev)try{prev(d);}catch(e){}};var sc=document.createElement('script');
   sc.src='https://resources.cemaden.gov.br/dados/311_24.json?callback='+cb+'&_='+Date.now();sc.onerror=ko;document.head.appendChild(sc);}),20000)
  .then(function(d){var est=((d&&d.estacao)||[]).filter(function(x){return /OURO PRETO/i.test(x.cidade||'');}),ok=est.filter(function(x){return x.acumulado!=null;});
   if(!ok.length){set('pnChu','sem dado','Nenhum pluviômetro do município transmitindo agora');return;}
