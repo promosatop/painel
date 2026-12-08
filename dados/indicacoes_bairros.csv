@@ -1,0 +1,568 @@
+periodo,tipo_local,local,tema,indicacoes
+2021-2024,bairro,ALTO DA CRUZ,Drenagem e enchentes,3
+2021-2024,bairro,ALTO DA CRUZ,"Esporte, lazer e cultura",1
+2021-2024,bairro,ALTO DA CRUZ,Iluminação,3
+2021-2024,bairro,ALTO DA CRUZ,"Limpeza, capina e lixo",7
+2021-2024,bairro,ALTO DA CRUZ,Meio ambiente e animais,1
+2021-2024,bairro,ALTO DA CRUZ,Outros,2
+2021-2024,bairro,ALTO DA CRUZ,"Ruas, calçadas e estradas",15
+2021-2024,bairro,ALTO DA CRUZ,Trânsito e transporte,5
+2021-2024,bairro,ANTONIO DIAS,Drenagem e enchentes,2
+2021-2024,bairro,ANTONIO DIAS,Iluminação,2
+2021-2024,bairro,ANTONIO DIAS,"Limpeza, capina e lixo",4
+2021-2024,bairro,ANTONIO DIAS,Outros,1
+2021-2024,bairro,ANTONIO DIAS,"Ruas, calçadas e estradas",7
+2021-2024,bairro,ANTONIO DIAS,Saúde,2
+2021-2024,bairro,ANTONIO DIAS,Trânsito e transporte,1
+2021-2024,bairro,BARRA,"Ruas, calçadas e estradas",4
+2021-2024,bairro,BARRA,Trânsito e transporte,1
+2021-2024,bairro,BAUXITA,Drenagem e enchentes,1
+2021-2024,bairro,BAUXITA,Educação,1
+2021-2024,bairro,BAUXITA,"Esporte, lazer e cultura",1
+2021-2024,bairro,BAUXITA,"Limpeza, capina e lixo",1
+2021-2024,bairro,BAUXITA,Outros,2
+2021-2024,bairro,BAUXITA,"Ruas, calçadas e estradas",13
+2021-2024,bairro,BAUXITA,Trânsito e transporte,8
+2021-2024,bairro,BAUXITA,Água e esgoto,1
+2021-2024,bairro,CABEÇAS,"Esporte, lazer e cultura",2
+2021-2024,bairro,CABEÇAS,"Limpeza, capina e lixo",1
+2021-2024,bairro,CABEÇAS,Outros,3
+2021-2024,bairro,CABEÇAS,"Ruas, calçadas e estradas",7
+2021-2024,bairro,CAMINHO DA FÁBRICA,Drenagem e enchentes,1
+2021-2024,bairro,CAMINHO DA FÁBRICA,Educação,1
+2021-2024,bairro,CAMINHO DA FÁBRICA,"Esporte, lazer e cultura",5
+2021-2024,bairro,CAMINHO DA FÁBRICA,Iluminação,3
+2021-2024,bairro,CAMINHO DA FÁBRICA,"Limpeza, capina e lixo",8
+2021-2024,bairro,CAMINHO DA FÁBRICA,Meio ambiente e animais,1
+2021-2024,bairro,CAMINHO DA FÁBRICA,Outros,4
+2021-2024,bairro,CAMINHO DA FÁBRICA,"Risco, encostas e Defesa Civil",1
+2021-2024,bairro,CAMINHO DA FÁBRICA,"Ruas, calçadas e estradas",12
+2021-2024,bairro,CAMINHO DA FÁBRICA,Trânsito e transporte,1
+2021-2024,bairro,CAMINHO DA FÁBRICA,Água e esgoto,1
+2021-2024,bairro,CAMPO GRANDE DE VILA RICA,"Ruas, calçadas e estradas",2
+2021-2024,bairro,CENTRO,Drenagem e enchentes,1
+2021-2024,bairro,CENTRO,Iluminação,2
+2021-2024,bairro,CENTRO,"Limpeza, capina e lixo",4
+2021-2024,bairro,CENTRO,"Risco, encostas e Defesa Civil",1
+2021-2024,bairro,CENTRO,"Ruas, calçadas e estradas",13
+2021-2024,bairro,DORES,"Risco, encostas e Defesa Civil",1
+2021-2024,bairro,DORES,"Ruas, calçadas e estradas",3
+2021-2024,bairro,JARDIM ALVORADA,"Esporte, lazer e cultura",1
+2021-2024,bairro,JARDIM ALVORADA,Iluminação,2
+2021-2024,bairro,JARDIM ALVORADA,"Limpeza, capina e lixo",3
+2021-2024,bairro,JARDIM ALVORADA,Outros,3
+2021-2024,bairro,JARDIM ALVORADA,"Ruas, calçadas e estradas",2
+2021-2024,bairro,JARDIM ITACOLOMI,Iluminação,1
+2021-2024,bairro,LAGOA,"Limpeza, capina e lixo",1
+2021-2024,bairro,LAGOA,Meio ambiente e animais,1
+2021-2024,bairro,LAGOA,"Risco, encostas e Defesa Civil",1
+2021-2024,bairro,LAGOA,"Ruas, calçadas e estradas",10
+2021-2024,bairro,LAGOA,Água e esgoto,1
+2021-2024,bairro,MARIA SOARES,Drenagem e enchentes,1
+2021-2024,bairro,MARIA SOARES,Iluminação,1
+2021-2024,bairro,MARIA SOARES,"Ruas, calçadas e estradas",1
+2021-2024,bairro,MORRO DA QUEIMADA,Drenagem e enchentes,1
+2021-2024,bairro,MORRO DA QUEIMADA,Iluminação,1
+2021-2024,bairro,MORRO DA QUEIMADA,"Limpeza, capina e lixo",1
+2021-2024,bairro,MORRO DA QUEIMADA,Outros,7
+2021-2024,bairro,MORRO DA QUEIMADA,"Risco, encostas e Defesa Civil",1
+2021-2024,bairro,MORRO DA QUEIMADA,"Ruas, calçadas e estradas",7
+2021-2024,bairro,MORRO DA QUEIMADA,Trânsito e transporte,2
+2021-2024,bairro,MORRO DO CRUZEIRO,Iluminação,1
+2021-2024,bairro,MORRO SANTANA,Drenagem e enchentes,1
+2021-2024,bairro,MORRO SANTANA,"Esporte, lazer e cultura",2
+2021-2024,bairro,MORRO SANTANA,Iluminação,4
+2021-2024,bairro,MORRO SANTANA,"Limpeza, capina e lixo",3
+2021-2024,bairro,MORRO SANTANA,"Ruas, calçadas e estradas",23
+2021-2024,bairro,MORRO SANTANA,Saúde,1
+2021-2024,bairro,MORRO SANTANA,Trânsito e transporte,3
+2021-2024,bairro,MORRO SANTANA,Água e esgoto,2
+2021-2024,bairro,MORRO SAO SEBASTIAO,"Esporte, lazer e cultura",4
+2021-2024,bairro,MORRO SAO SEBASTIAO,Meio ambiente e animais,2
+2021-2024,bairro,MORRO SAO SEBASTIAO,Outros,3
+2021-2024,bairro,MORRO SAO SEBASTIAO,"Ruas, calçadas e estradas",23
+2021-2024,bairro,MORRO SAO SEBASTIAO,Trânsito e transporte,4
+2021-2024,bairro,MORRO SÃO JOÃO,Outros,2
+2021-2024,bairro,MORRO SÃO JOÃO,"Ruas, calçadas e estradas",4
+2021-2024,bairro,NOSSA SENHORA DE LOURDES,Outros,3
+2021-2024,bairro,NOSSA SENHORA DE LOURDES,"Ruas, calçadas e estradas",2
+2021-2024,bairro,NOSSA SENHORA DE LOURDES,Trânsito e transporte,1
+2021-2024,bairro,NOSSA SENHORA DE LOURDES,Água e esgoto,1
+2021-2024,bairro,NOSSA SENHORA DO CARMO,Drenagem e enchentes,2
+2021-2024,bairro,NOSSA SENHORA DO CARMO,Iluminação,1
+2021-2024,bairro,NOSSA SENHORA DO CARMO,"Limpeza, capina e lixo",3
+2021-2024,bairro,NOSSA SENHORA DO CARMO,Outros,4
+2021-2024,bairro,NOSSA SENHORA DO CARMO,"Risco, encostas e Defesa Civil",1
+2021-2024,bairro,NOSSA SENHORA DO CARMO,"Ruas, calçadas e estradas",17
+2021-2024,bairro,NOSSA SENHORA DO CARMO,Trânsito e transporte,3
+2021-2024,bairro,NOSSA SENHORA DO CARMO,Água e esgoto,1
+2021-2024,bairro,NOVO HORIZONTE,"Esporte, lazer e cultura",1
+2021-2024,bairro,NOVO HORIZONTE,Iluminação,3
+2021-2024,bairro,NOVO HORIZONTE,"Limpeza, capina e lixo",4
+2021-2024,bairro,NOVO HORIZONTE,Meio ambiente e animais,2
+2021-2024,bairro,NOVO HORIZONTE,Outros,1
+2021-2024,bairro,NOVO HORIZONTE,"Risco, encostas e Defesa Civil",1
+2021-2024,bairro,NOVO HORIZONTE,"Ruas, calçadas e estradas",2
+2021-2024,bairro,NOVO HORIZONTE,Trânsito e transporte,1
+2021-2024,bairro,PADRE FARIA,"Esporte, lazer e cultura",1
+2021-2024,bairro,PADRE FARIA,Iluminação,1
+2021-2024,bairro,PADRE FARIA,"Limpeza, capina e lixo",1
+2021-2024,bairro,PADRE FARIA,Outros,1
+2021-2024,bairro,PADRE FARIA,"Ruas, calçadas e estradas",4
+2021-2024,bairro,PADRE FARIA,Saúde,1
+2021-2024,bairro,PADRE FARIA,Trânsito e transporte,1
+2021-2024,bairro,PASSA DEZ,Outros,1
+2021-2024,bairro,PASSA DEZ,"Ruas, calçadas e estradas",1
+2021-2024,bairro,PASSA DEZ DE BAIXO,"Ruas, calçadas e estradas",1
+2021-2024,bairro,PIEDADE,Drenagem e enchentes,4
+2021-2024,bairro,PIEDADE,Educação,1
+2021-2024,bairro,PIEDADE,"Esporte, lazer e cultura",2
+2021-2024,bairro,PIEDADE,Iluminação,4
+2021-2024,bairro,PIEDADE,"Limpeza, capina e lixo",3
+2021-2024,bairro,PIEDADE,"Risco, encostas e Defesa Civil",1
+2021-2024,bairro,PIEDADE,"Ruas, calçadas e estradas",12
+2021-2024,bairro,PIEDADE,Saúde,3
+2021-2024,bairro,PILAR,"Esporte, lazer e cultura",1
+2021-2024,bairro,PILAR,"Limpeza, capina e lixo",2
+2021-2024,bairro,PILAR,"Ruas, calçadas e estradas",2
+2021-2024,bairro,PILAR,Trânsito e transporte,1
+2021-2024,bairro,ROSÁRIO,"Limpeza, capina e lixo",2
+2021-2024,bairro,ROSÁRIO,Meio ambiente e animais,1
+2021-2024,bairro,ROSÁRIO,"Ruas, calçadas e estradas",1
+2021-2024,bairro,SANTA CRUZ,Drenagem e enchentes,2
+2021-2024,bairro,SANTA CRUZ,Educação,1
+2021-2024,bairro,SANTA CRUZ,Iluminação,4
+2021-2024,bairro,SANTA CRUZ,Outros,1
+2021-2024,bairro,SANTA CRUZ,"Risco, encostas e Defesa Civil",3
+2021-2024,bairro,SANTA CRUZ,"Ruas, calçadas e estradas",6
+2021-2024,bairro,SANTA CRUZ,Trânsito e transporte,4
+2021-2024,bairro,SARAMENHA,Educação,1
+2021-2024,bairro,SARAMENHA,Iluminação,1
+2021-2024,bairro,SARAMENHA,Outros,2
+2021-2024,bairro,SARAMENHA,"Ruas, calçadas e estradas",5
+2021-2024,bairro,SARAMENHA,Trânsito e transporte,1
+2021-2024,bairro,SÃO CRISTÓVÃO,"Esporte, lazer e cultura",1
+2021-2024,bairro,SÃO CRISTÓVÃO,Iluminação,2
+2021-2024,bairro,SÃO CRISTÓVÃO,"Limpeza, capina e lixo",5
+2021-2024,bairro,SÃO CRISTÓVÃO,Outros,5
+2021-2024,bairro,SÃO CRISTÓVÃO,"Ruas, calçadas e estradas",6
+2021-2024,bairro,SÃO CRISTÓVÃO,Saúde,1
+2021-2024,bairro,SÃO CRISTÓVÃO,Trânsito e transporte,4
+2021-2024,bairro,SÃO FRANCISCO,Drenagem e enchentes,1
+2021-2024,bairro,SÃO FRANCISCO,Iluminação,1
+2021-2024,bairro,SÃO FRANCISCO,Outros,1
+2021-2024,bairro,SÃO FRANCISCO,"Risco, encostas e Defesa Civil",1
+2021-2024,bairro,SÃO FRANCISCO,"Ruas, calçadas e estradas",7
+2021-2024,bairro,SÃO FRANCISCO,Água e esgoto,1
+2021-2024,bairro,TAQUARAL,Drenagem e enchentes,1
+2021-2024,bairro,TAQUARAL,Educação,1
+2021-2024,bairro,TAQUARAL,Meio ambiente e animais,1
+2021-2024,bairro,TAQUARAL,Outros,2
+2021-2024,bairro,TAQUARAL,"Risco, encostas e Defesa Civil",1
+2021-2024,bairro,TAQUARAL,"Ruas, calçadas e estradas",5
+2021-2024,bairro,TAVARES,Drenagem e enchentes,1
+2021-2024,bairro,TAVARES,"Ruas, calçadas e estradas",1
+2021-2024,bairro,VILA APARECIDA,Educação,1
+2021-2024,bairro,VILA APARECIDA,"Limpeza, capina e lixo",2
+2021-2024,bairro,VILA APARECIDA,Outros,1
+2021-2024,bairro,VILA APARECIDA,"Ruas, calçadas e estradas",2
+2021-2024,bairro,VILA APARECIDA,Saúde,1
+2021-2024,bairro,VILA APARECIDA,Trânsito e transporte,1
+2021-2024,bairro,VILA OPERARIA,Educação,1
+2021-2024,bairro,VILA OPERARIA,Outros,2
+2021-2024,bairro,VILA SANTA IZABEL,"Ruas, calçadas e estradas",1
+2021-2024,bairro,VILA SÃO JOSÉ,Iluminação,1
+2021-2024,bairro,VILA SÃO JOSÉ,"Limpeza, capina e lixo",3
+2021-2024,bairro,VILA SÃO JOSÉ,Outros,2
+2021-2024,bairro,XIII DE MAIO,Outros,1
+2021-2024,bairro,XIII DE MAIO,"Ruas, calçadas e estradas",4
+2021-2024,bairro,ÁGUA LIMPA,Drenagem e enchentes,1
+2021-2024,bairro,ÁGUA LIMPA,Água e esgoto,13
+2021-2024,distrito,Amarantina,Drenagem e enchentes,5
+2021-2024,distrito,Amarantina,Educação,2
+2021-2024,distrito,Amarantina,"Esporte, lazer e cultura",2
+2021-2024,distrito,Amarantina,Iluminação,8
+2021-2024,distrito,Amarantina,"Limpeza, capina e lixo",10
+2021-2024,distrito,Amarantina,Meio ambiente e animais,3
+2021-2024,distrito,Amarantina,Outros,13
+2021-2024,distrito,Amarantina,"Risco, encostas e Defesa Civil",6
+2021-2024,distrito,Amarantina,"Ruas, calçadas e estradas",19
+2021-2024,distrito,Amarantina,Saúde,3
+2021-2024,distrito,Amarantina,Trânsito e transporte,7
+2021-2024,distrito,Amarantina,Água e esgoto,3
+2021-2024,distrito,Antônio Pereira,Drenagem e enchentes,10
+2021-2024,distrito,Antônio Pereira,Educação,2
+2021-2024,distrito,Antônio Pereira,"Esporte, lazer e cultura",5
+2021-2024,distrito,Antônio Pereira,Iluminação,7
+2021-2024,distrito,Antônio Pereira,"Limpeza, capina e lixo",2
+2021-2024,distrito,Antônio Pereira,Meio ambiente e animais,3
+2021-2024,distrito,Antônio Pereira,Outros,5
+2021-2024,distrito,Antônio Pereira,"Risco, encostas e Defesa Civil",2
+2021-2024,distrito,Antônio Pereira,"Ruas, calçadas e estradas",18
+2021-2024,distrito,Antônio Pereira,Saúde,6
+2021-2024,distrito,Antônio Pereira,Trânsito e transporte,7
+2021-2024,distrito,Antônio Pereira,Água e esgoto,8
+2021-2024,distrito,Cachoeira do Campo,Drenagem e enchentes,4
+2021-2024,distrito,Cachoeira do Campo,Educação,1
+2021-2024,distrito,Cachoeira do Campo,"Esporte, lazer e cultura",35
+2021-2024,distrito,Cachoeira do Campo,Iluminação,14
+2021-2024,distrito,Cachoeira do Campo,"Limpeza, capina e lixo",15
+2021-2024,distrito,Cachoeira do Campo,"Risco, encostas e Defesa Civil",10
+2021-2024,distrito,Cachoeira do Campo,"Ruas, calçadas e estradas",39
+2021-2024,distrito,Cachoeira do Campo,Saúde,8
+2021-2024,distrito,Cachoeira do Campo,Trânsito e transporte,21
+2021-2024,distrito,Cachoeira do Campo,Água e esgoto,4
+2021-2024,distrito,Engenheiro Correia,Iluminação,1
+2021-2024,distrito,Engenheiro Correia,"Limpeza, capina e lixo",2
+2021-2024,distrito,Engenheiro Correia,Outros,1
+2021-2024,distrito,Glaura,Drenagem e enchentes,1
+2021-2024,distrito,Glaura,Educação,1
+2021-2024,distrito,Glaura,"Esporte, lazer e cultura",1
+2021-2024,distrito,Glaura,"Limpeza, capina e lixo",1
+2021-2024,distrito,Glaura,Outros,4
+2021-2024,distrito,Glaura,"Risco, encostas e Defesa Civil",1
+2021-2024,distrito,Glaura,"Ruas, calçadas e estradas",12
+2021-2024,distrito,Glaura,Saúde,2
+2021-2024,distrito,Glaura,Trânsito e transporte,1
+2021-2024,distrito,Glaura,Água e esgoto,5
+2021-2024,distrito,Lavras Novas,Drenagem e enchentes,4
+2021-2024,distrito,Lavras Novas,Educação,2
+2021-2024,distrito,Lavras Novas,"Esporte, lazer e cultura",5
+2021-2024,distrito,Lavras Novas,Iluminação,2
+2021-2024,distrito,Lavras Novas,"Limpeza, capina e lixo",3
+2021-2024,distrito,Lavras Novas,Meio ambiente e animais,2
+2021-2024,distrito,Lavras Novas,Outros,11
+2021-2024,distrito,Lavras Novas,"Ruas, calçadas e estradas",12
+2021-2024,distrito,Lavras Novas,Trânsito e transporte,8
+2021-2024,distrito,Miguel Burnier,Outros,2
+2021-2024,distrito,Miguel Burnier,"Ruas, calçadas e estradas",3
+2021-2024,distrito,Miguel Burnier,Trânsito e transporte,1
+2021-2024,distrito,Rodrigo Silva,Educação,3
+2021-2024,distrito,Rodrigo Silva,"Esporte, lazer e cultura",1
+2021-2024,distrito,Rodrigo Silva,Iluminação,1
+2021-2024,distrito,Rodrigo Silva,"Limpeza, capina e lixo",1
+2021-2024,distrito,Rodrigo Silva,Meio ambiente e animais,1
+2021-2024,distrito,Rodrigo Silva,Outros,10
+2021-2024,distrito,Rodrigo Silva,"Risco, encostas e Defesa Civil",1
+2021-2024,distrito,Rodrigo Silva,"Ruas, calçadas e estradas",16
+2021-2024,distrito,Rodrigo Silva,Trânsito e transporte,2
+2021-2024,distrito,Santa Rita de Ouro Preto,Drenagem e enchentes,10
+2021-2024,distrito,Santa Rita de Ouro Preto,Educação,6
+2021-2024,distrito,Santa Rita de Ouro Preto,"Esporte, lazer e cultura",5
+2021-2024,distrito,Santa Rita de Ouro Preto,Iluminação,2
+2021-2024,distrito,Santa Rita de Ouro Preto,"Limpeza, capina e lixo",8
+2021-2024,distrito,Santa Rita de Ouro Preto,Meio ambiente e animais,4
+2021-2024,distrito,Santa Rita de Ouro Preto,Outros,10
+2021-2024,distrito,Santa Rita de Ouro Preto,"Risco, encostas e Defesa Civil",4
+2021-2024,distrito,Santa Rita de Ouro Preto,"Ruas, calçadas e estradas",51
+2021-2024,distrito,Santa Rita de Ouro Preto,Saúde,6
+2021-2024,distrito,Santa Rita de Ouro Preto,Trânsito e transporte,5
+2021-2024,distrito,Santo Antônio do Leite,Drenagem e enchentes,2
+2021-2024,distrito,Santo Antônio do Leite,Educação,1
+2021-2024,distrito,Santo Antônio do Leite,"Esporte, lazer e cultura",2
+2021-2024,distrito,Santo Antônio do Leite,Iluminação,3
+2021-2024,distrito,Santo Antônio do Leite,"Limpeza, capina e lixo",4
+2021-2024,distrito,Santo Antônio do Leite,Meio ambiente e animais,2
+2021-2024,distrito,Santo Antônio do Leite,Outros,7
+2021-2024,distrito,Santo Antônio do Leite,"Ruas, calçadas e estradas",18
+2021-2024,distrito,Santo Antônio do Leite,Saúde,3
+2021-2024,distrito,Santo Antônio do Leite,Trânsito e transporte,6
+2021-2024,distrito,Santo Antônio do Salto,Drenagem e enchentes,3
+2021-2024,distrito,Santo Antônio do Salto,Educação,2
+2021-2024,distrito,Santo Antônio do Salto,"Esporte, lazer e cultura",2
+2021-2024,distrito,Santo Antônio do Salto,Iluminação,2
+2021-2024,distrito,Santo Antônio do Salto,"Limpeza, capina e lixo",1
+2021-2024,distrito,Santo Antônio do Salto,Outros,4
+2021-2024,distrito,Santo Antônio do Salto,"Risco, encostas e Defesa Civil",1
+2021-2024,distrito,Santo Antônio do Salto,"Ruas, calçadas e estradas",15
+2021-2024,distrito,Santo Antônio do Salto,Saúde,2
+2021-2024,distrito,São Bartolomeu,Drenagem e enchentes,5
+2021-2024,distrito,São Bartolomeu,"Esporte, lazer e cultura",2
+2021-2024,distrito,São Bartolomeu,Iluminação,4
+2021-2024,distrito,São Bartolomeu,"Limpeza, capina e lixo",1
+2021-2024,distrito,São Bartolomeu,Meio ambiente e animais,1
+2021-2024,distrito,São Bartolomeu,Outros,17
+2021-2024,distrito,São Bartolomeu,"Risco, encostas e Defesa Civil",1
+2021-2024,distrito,São Bartolomeu,"Ruas, calçadas e estradas",13
+2021-2024,distrito,São Bartolomeu,Saúde,3
+2021-2024,distrito,São Bartolomeu,Trânsito e transporte,6
+2021-2024,distrito,São Bartolomeu,Água e esgoto,2
+2021-2024,geral,Município (geral),Drenagem e enchentes,2
+2021-2024,geral,Município (geral),Educação,16
+2021-2024,geral,Município (geral),"Esporte, lazer e cultura",14
+2021-2024,geral,Município (geral),Iluminação,3
+2021-2024,geral,Município (geral),"Limpeza, capina e lixo",10
+2021-2024,geral,Município (geral),Meio ambiente e animais,7
+2021-2024,geral,Município (geral),Outros,51
+2021-2024,geral,Município (geral),"Risco, encostas e Defesa Civil",3
+2021-2024,geral,Município (geral),"Ruas, calçadas e estradas",10
+2021-2024,geral,Município (geral),Saúde,37
+2021-2024,geral,Município (geral),Trânsito e transporte,25
+2021-2024,geral,Município (geral),Água e esgoto,4
+2021-2024,nd,Local não identificado,Drenagem e enchentes,14
+2021-2024,nd,Local não identificado,Educação,52
+2021-2024,nd,Local não identificado,"Esporte, lazer e cultura",48
+2021-2024,nd,Local não identificado,Iluminação,19
+2021-2024,nd,Local não identificado,"Limpeza, capina e lixo",26
+2021-2024,nd,Local não identificado,Meio ambiente e animais,36
+2021-2024,nd,Local não identificado,Outros,157
+2021-2024,nd,Local não identificado,"Risco, encostas e Defesa Civil",10
+2021-2024,nd,Local não identificado,"Ruas, calçadas e estradas",78
+2021-2024,nd,Local não identificado,Saúde,60
+2021-2024,nd,Local não identificado,Trânsito e transporte,42
+2021-2024,nd,Local não identificado,Água e esgoto,16
+2025-2026,bairro,ALTO DA CRUZ,Drenagem e enchentes,1
+2025-2026,bairro,ALTO DA CRUZ,Iluminação,1
+2025-2026,bairro,ALTO DA CRUZ,"Limpeza, capina e lixo",1
+2025-2026,bairro,ALTO DA CRUZ,Outros,4
+2025-2026,bairro,ALTO DA CRUZ,"Risco, encostas e Defesa Civil",1
+2025-2026,bairro,ALTO DA CRUZ,"Ruas, calçadas e estradas",8
+2025-2026,bairro,ALTO DA CRUZ,Trânsito e transporte,4
+2025-2026,bairro,ANTONIO DIAS,Drenagem e enchentes,2
+2025-2026,bairro,ANTONIO DIAS,Iluminação,1
+2025-2026,bairro,ANTONIO DIAS,"Limpeza, capina e lixo",2
+2025-2026,bairro,ANTONIO DIAS,Outros,3
+2025-2026,bairro,ANTONIO DIAS,"Ruas, calçadas e estradas",4
+2025-2026,bairro,ANTONIO DIAS,Trânsito e transporte,3
+2025-2026,bairro,BARRA,Drenagem e enchentes,1
+2025-2026,bairro,BARRA,Iluminação,1
+2025-2026,bairro,BARRA,"Limpeza, capina e lixo",1
+2025-2026,bairro,BAUXITA,Drenagem e enchentes,1
+2025-2026,bairro,BAUXITA,Iluminação,1
+2025-2026,bairro,BAUXITA,"Limpeza, capina e lixo",4
+2025-2026,bairro,BAUXITA,"Ruas, calçadas e estradas",5
+2025-2026,bairro,BAUXITA,Trânsito e transporte,10
+2025-2026,bairro,CABEÇAS,"Esporte, lazer e cultura",1
+2025-2026,bairro,CABEÇAS,Outros,1
+2025-2026,bairro,CABEÇAS,"Ruas, calçadas e estradas",5
+2025-2026,bairro,CABEÇAS,Trânsito e transporte,1
+2025-2026,bairro,CAMINHO DA FÁBRICA,"Esporte, lazer e cultura",3
+2025-2026,bairro,CAMINHO DA FÁBRICA,Iluminação,1
+2025-2026,bairro,CAMINHO DA FÁBRICA,"Limpeza, capina e lixo",2
+2025-2026,bairro,CAMINHO DA FÁBRICA,"Ruas, calçadas e estradas",4
+2025-2026,bairro,CAMINHO DA FÁBRICA,Trânsito e transporte,3
+2025-2026,bairro,CENTRO,Educação,1
+2025-2026,bairro,CENTRO,"Esporte, lazer e cultura",1
+2025-2026,bairro,CENTRO,Outros,1
+2025-2026,bairro,CENTRO,"Ruas, calçadas e estradas",4
+2025-2026,bairro,CENTRO,Trânsito e transporte,4
+2025-2026,bairro,DORES,Outros,1
+2025-2026,bairro,DORES,"Ruas, calçadas e estradas",1
+2025-2026,bairro,DORES,Trânsito e transporte,1
+2025-2026,bairro,JARDIM ALVORADA,Iluminação,1
+2025-2026,bairro,JARDIM ALVORADA,"Risco, encostas e Defesa Civil",1
+2025-2026,bairro,JARDIM ITACOLOMI,"Limpeza, capina e lixo",3
+2025-2026,bairro,JARDIM ITACOLOMI,Trânsito e transporte,2
+2025-2026,bairro,LAGOA,"Esporte, lazer e cultura",2
+2025-2026,bairro,LAGOA,"Limpeza, capina e lixo",1
+2025-2026,bairro,LAGOA,Outros,3
+2025-2026,bairro,LAGOA,"Ruas, calçadas e estradas",3
+2025-2026,bairro,LAGOA,Trânsito e transporte,1
+2025-2026,bairro,MARIA SOARES,"Ruas, calçadas e estradas",2
+2025-2026,bairro,MARIA SOARES,Trânsito e transporte,2
+2025-2026,bairro,MORRO DA QUEIMADA,Educação,1
+2025-2026,bairro,MORRO DA QUEIMADA,Iluminação,2
+2025-2026,bairro,MORRO DA QUEIMADA,"Limpeza, capina e lixo",3
+2025-2026,bairro,MORRO DA QUEIMADA,Outros,2
+2025-2026,bairro,MORRO DA QUEIMADA,"Risco, encostas e Defesa Civil",1
+2025-2026,bairro,MORRO DA QUEIMADA,"Ruas, calçadas e estradas",4
+2025-2026,bairro,MORRO DA QUEIMADA,Trânsito e transporte,1
+2025-2026,bairro,MORRO DO CRUZEIRO,Outros,1
+2025-2026,bairro,MORRO SANTANA,Drenagem e enchentes,2
+2025-2026,bairro,MORRO SANTANA,Educação,1
+2025-2026,bairro,MORRO SANTANA,"Esporte, lazer e cultura",2
+2025-2026,bairro,MORRO SANTANA,Iluminação,1
+2025-2026,bairro,MORRO SANTANA,"Limpeza, capina e lixo",2
+2025-2026,bairro,MORRO SANTANA,Outros,2
+2025-2026,bairro,MORRO SANTANA,"Ruas, calçadas e estradas",6
+2025-2026,bairro,MORRO SANTANA,Trânsito e transporte,1
+2025-2026,bairro,MORRO SAO SEBASTIAO,Educação,1
+2025-2026,bairro,MORRO SAO SEBASTIAO,"Esporte, lazer e cultura",1
+2025-2026,bairro,MORRO SAO SEBASTIAO,"Limpeza, capina e lixo",2
+2025-2026,bairro,MORRO SAO SEBASTIAO,"Risco, encostas e Defesa Civil",1
+2025-2026,bairro,MORRO SAO SEBASTIAO,"Ruas, calçadas e estradas",4
+2025-2026,bairro,MORRO SAO SEBASTIAO,Trânsito e transporte,3
+2025-2026,bairro,MORRO SÃO JOÃO,Iluminação,1
+2025-2026,bairro,NOSSA SENHORA DE LOURDES,"Limpeza, capina e lixo",1
+2025-2026,bairro,NOSSA SENHORA DO CARMO,Drenagem e enchentes,1
+2025-2026,bairro,NOSSA SENHORA DO CARMO,"Esporte, lazer e cultura",1
+2025-2026,bairro,NOSSA SENHORA DO CARMO,Iluminação,1
+2025-2026,bairro,NOSSA SENHORA DO CARMO,"Limpeza, capina e lixo",2
+2025-2026,bairro,NOSSA SENHORA DO CARMO,"Risco, encostas e Defesa Civil",1
+2025-2026,bairro,NOSSA SENHORA DO CARMO,"Ruas, calçadas e estradas",5
+2025-2026,bairro,NOVO HORIZONTE,Drenagem e enchentes,1
+2025-2026,bairro,NOVO HORIZONTE,Iluminação,1
+2025-2026,bairro,NOVO HORIZONTE,Outros,1
+2025-2026,bairro,NOVO HORIZONTE,"Risco, encostas e Defesa Civil",1
+2025-2026,bairro,NOVO HORIZONTE,"Ruas, calçadas e estradas",4
+2025-2026,bairro,NOVO HORIZONTE,Água e esgoto,1
+2025-2026,bairro,PADRE FARIA,Educação,2
+2025-2026,bairro,PADRE FARIA,"Limpeza, capina e lixo",1
+2025-2026,bairro,PADRE FARIA,"Ruas, calçadas e estradas",3
+2025-2026,bairro,PADRE FARIA,Trânsito e transporte,1
+2025-2026,bairro,PASSA DEZ,"Ruas, calçadas e estradas",2
+2025-2026,bairro,PIEDADE,Drenagem e enchentes,1
+2025-2026,bairro,PIEDADE,Educação,1
+2025-2026,bairro,PIEDADE,"Esporte, lazer e cultura",1
+2025-2026,bairro,PIEDADE,"Limpeza, capina e lixo",1
+2025-2026,bairro,PIEDADE,Outros,1
+2025-2026,bairro,PIEDADE,"Ruas, calçadas e estradas",7
+2025-2026,bairro,PIEDADE,Saúde,1
+2025-2026,bairro,PILAR,Drenagem e enchentes,1
+2025-2026,bairro,PILAR,Trânsito e transporte,1
+2025-2026,bairro,ROSÁRIO,"Ruas, calçadas e estradas",1
+2025-2026,bairro,SANTA CRUZ,"Limpeza, capina e lixo",3
+2025-2026,bairro,SANTA CRUZ,"Risco, encostas e Defesa Civil",3
+2025-2026,bairro,SANTA CRUZ,Trânsito e transporte,1
+2025-2026,bairro,SARAMENHA,Drenagem e enchentes,2
+2025-2026,bairro,SARAMENHA,Educação,1
+2025-2026,bairro,SARAMENHA,"Esporte, lazer e cultura",3
+2025-2026,bairro,SARAMENHA,Iluminação,1
+2025-2026,bairro,SARAMENHA,"Limpeza, capina e lixo",1
+2025-2026,bairro,SARAMENHA,Outros,2
+2025-2026,bairro,SARAMENHA,"Risco, encostas e Defesa Civil",1
+2025-2026,bairro,SARAMENHA,"Ruas, calçadas e estradas",2
+2025-2026,bairro,SARAMENHA,Trânsito e transporte,1
+2025-2026,bairro,SÃO CRISTÓVÃO,Drenagem e enchentes,1
+2025-2026,bairro,SÃO CRISTÓVÃO,Iluminação,1
+2025-2026,bairro,SÃO CRISTÓVÃO,"Limpeza, capina e lixo",3
+2025-2026,bairro,SÃO CRISTÓVÃO,Outros,3
+2025-2026,bairro,SÃO CRISTÓVÃO,"Ruas, calçadas e estradas",8
+2025-2026,bairro,SÃO CRISTÓVÃO,Água e esgoto,3
+2025-2026,bairro,SÃO FRANCISCO,Drenagem e enchentes,2
+2025-2026,bairro,SÃO FRANCISCO,"Limpeza, capina e lixo",1
+2025-2026,bairro,SÃO FRANCISCO,Outros,1
+2025-2026,bairro,SÃO FRANCISCO,Trânsito e transporte,2
+2025-2026,bairro,TAQUARAL,"Esporte, lazer e cultura",1
+2025-2026,bairro,TAQUARAL,"Limpeza, capina e lixo",1
+2025-2026,bairro,TAQUARAL,Outros,1
+2025-2026,bairro,TAQUARAL,"Ruas, calçadas e estradas",1
+2025-2026,bairro,TAVARES,Drenagem e enchentes,1
+2025-2026,bairro,VILA APARECIDA,"Esporte, lazer e cultura",1
+2025-2026,bairro,VILA APARECIDA,Iluminação,1
+2025-2026,bairro,VILA APARECIDA,"Limpeza, capina e lixo",1
+2025-2026,bairro,VILA APARECIDA,Outros,1
+2025-2026,bairro,VILA APARECIDA,"Ruas, calçadas e estradas",3
+2025-2026,bairro,VILA APARECIDA,Trânsito e transporte,1
+2025-2026,bairro,VILA DOS ENGENHEIROS,Outros,1
+2025-2026,bairro,VILA DOS ENGENHEIROS,Trânsito e transporte,1
+2025-2026,bairro,VILA OPERARIA,Drenagem e enchentes,1
+2025-2026,bairro,VILA OPERARIA,"Esporte, lazer e cultura",1
+2025-2026,bairro,VILA OPERARIA,Iluminação,1
+2025-2026,bairro,VILA OPERARIA,"Risco, encostas e Defesa Civil",1
+2025-2026,bairro,VILA OPERARIA,"Ruas, calçadas e estradas",2
+2025-2026,bairro,VILA OPERARIA,Trânsito e transporte,1
+2025-2026,bairro,VILA SÃO JOSÉ,Drenagem e enchentes,1
+2025-2026,bairro,VILA SÃO JOSÉ,"Risco, encostas e Defesa Civil",1
+2025-2026,bairro,XIII DE MAIO,Iluminação,1
+2025-2026,bairro,XIII DE MAIO,Outros,1
+2025-2026,bairro,XIII DE MAIO,"Ruas, calçadas e estradas",1
+2025-2026,bairro,XIII DE MAIO,Trânsito e transporte,1
+2025-2026,bairro,XIII DE MAIO,Água e esgoto,1
+2025-2026,bairro,ÁGUA LIMPA,Iluminação,1
+2025-2026,bairro,ÁGUA LIMPA,"Limpeza, capina e lixo",1
+2025-2026,bairro,ÁGUA LIMPA,"Risco, encostas e Defesa Civil",1
+2025-2026,bairro,ÁGUA LIMPA,Água e esgoto,3
+2025-2026,distrito,Amarantina,Drenagem e enchentes,2
+2025-2026,distrito,Amarantina,Educação,1
+2025-2026,distrito,Amarantina,Iluminação,2
+2025-2026,distrito,Amarantina,"Limpeza, capina e lixo",7
+2025-2026,distrito,Amarantina,Outros,1
+2025-2026,distrito,Amarantina,"Risco, encostas e Defesa Civil",1
+2025-2026,distrito,Amarantina,"Ruas, calçadas e estradas",9
+2025-2026,distrito,Amarantina,Saúde,1
+2025-2026,distrito,Amarantina,Trânsito e transporte,1
+2025-2026,distrito,Antônio Pereira,Drenagem e enchentes,6
+2025-2026,distrito,Antônio Pereira,Educação,2
+2025-2026,distrito,Antônio Pereira,"Esporte, lazer e cultura",6
+2025-2026,distrito,Antônio Pereira,Iluminação,3
+2025-2026,distrito,Antônio Pereira,"Limpeza, capina e lixo",2
+2025-2026,distrito,Antônio Pereira,Meio ambiente e animais,2
+2025-2026,distrito,Antônio Pereira,Outros,6
+2025-2026,distrito,Antônio Pereira,"Risco, encostas e Defesa Civil",1
+2025-2026,distrito,Antônio Pereira,"Ruas, calçadas e estradas",5
+2025-2026,distrito,Antônio Pereira,Saúde,6
+2025-2026,distrito,Antônio Pereira,Trânsito e transporte,12
+2025-2026,distrito,Antônio Pereira,Água e esgoto,1
+2025-2026,distrito,Cachoeira do Campo,Drenagem e enchentes,3
+2025-2026,distrito,Cachoeira do Campo,Educação,2
+2025-2026,distrito,Cachoeira do Campo,"Esporte, lazer e cultura",9
+2025-2026,distrito,Cachoeira do Campo,Iluminação,2
+2025-2026,distrito,Cachoeira do Campo,"Limpeza, capina e lixo",5
+2025-2026,distrito,Cachoeira do Campo,"Risco, encostas e Defesa Civil",2
+2025-2026,distrito,Cachoeira do Campo,"Ruas, calçadas e estradas",8
+2025-2026,distrito,Cachoeira do Campo,Saúde,5
+2025-2026,distrito,Cachoeira do Campo,Trânsito e transporte,7
+2025-2026,distrito,Glaura,Drenagem e enchentes,2
+2025-2026,distrito,Glaura,Educação,1
+2025-2026,distrito,Glaura,Iluminação,3
+2025-2026,distrito,Glaura,"Limpeza, capina e lixo",1
+2025-2026,distrito,Glaura,Meio ambiente e animais,2
+2025-2026,distrito,Glaura,"Ruas, calçadas e estradas",5
+2025-2026,distrito,Glaura,Trânsito e transporte,3
+2025-2026,distrito,Lavras Novas,Drenagem e enchentes,2
+2025-2026,distrito,Lavras Novas,Educação,1
+2025-2026,distrito,Lavras Novas,"Esporte, lazer e cultura",3
+2025-2026,distrito,Lavras Novas,"Limpeza, capina e lixo",1
+2025-2026,distrito,Lavras Novas,Meio ambiente e animais,1
+2025-2026,distrito,Lavras Novas,Outros,2
+2025-2026,distrito,Lavras Novas,"Ruas, calçadas e estradas",12
+2025-2026,distrito,Lavras Novas,Trânsito e transporte,5
+2025-2026,distrito,Miguel Burnier,Iluminação,1
+2025-2026,distrito,Miguel Burnier,"Limpeza, capina e lixo",1
+2025-2026,distrito,Miguel Burnier,Outros,1
+2025-2026,distrito,Miguel Burnier,"Ruas, calçadas e estradas",2
+2025-2026,distrito,Miguel Burnier,Trânsito e transporte,1
+2025-2026,distrito,Rodrigo Silva,Drenagem e enchentes,1
+2025-2026,distrito,Rodrigo Silva,"Esporte, lazer e cultura",1
+2025-2026,distrito,Rodrigo Silva,Iluminação,3
+2025-2026,distrito,Rodrigo Silva,"Limpeza, capina e lixo",1
+2025-2026,distrito,Rodrigo Silva,Outros,4
+2025-2026,distrito,Rodrigo Silva,"Ruas, calçadas e estradas",8
+2025-2026,distrito,Rodrigo Silva,Trânsito e transporte,1
+2025-2026,distrito,Santa Rita de Ouro Preto,Drenagem e enchentes,1
+2025-2026,distrito,Santa Rita de Ouro Preto,"Esporte, lazer e cultura",1
+2025-2026,distrito,Santa Rita de Ouro Preto,"Ruas, calçadas e estradas",13
+2025-2026,distrito,Santa Rita de Ouro Preto,Saúde,3
+2025-2026,distrito,Santa Rita de Ouro Preto,Trânsito e transporte,2
+2025-2026,distrito,Santo Antônio do Leite,Educação,1
+2025-2026,distrito,Santo Antônio do Leite,"Limpeza, capina e lixo",3
+2025-2026,distrito,Santo Antônio do Leite,"Risco, encostas e Defesa Civil",3
+2025-2026,distrito,Santo Antônio do Leite,"Ruas, calçadas e estradas",5
+2025-2026,distrito,Santo Antônio do Leite,Trânsito e transporte,3
+2025-2026,distrito,Santo Antônio do Salto,Educação,1
+2025-2026,distrito,Santo Antônio do Salto,Iluminação,1
+2025-2026,distrito,Santo Antônio do Salto,"Limpeza, capina e lixo",2
+2025-2026,distrito,Santo Antônio do Salto,Meio ambiente e animais,1
+2025-2026,distrito,Santo Antônio do Salto,Outros,1
+2025-2026,distrito,Santo Antônio do Salto,"Ruas, calçadas e estradas",3
+2025-2026,distrito,Santo Antônio do Salto,Trânsito e transporte,1
+2025-2026,distrito,São Bartolomeu,"Limpeza, capina e lixo",1
+2025-2026,distrito,São Bartolomeu,Outros,2
+2025-2026,distrito,São Bartolomeu,"Ruas, calçadas e estradas",3
+2025-2026,distrito,São Bartolomeu,Trânsito e transporte,2
+2025-2026,distrito,São Bartolomeu,Água e esgoto,1
+2025-2026,geral,Município (geral),Drenagem e enchentes,1
+2025-2026,geral,Município (geral),Educação,1
+2025-2026,geral,Município (geral),"Esporte, lazer e cultura",9
+2025-2026,geral,Município (geral),Iluminação,2
+2025-2026,geral,Município (geral),"Limpeza, capina e lixo",6
+2025-2026,geral,Município (geral),Meio ambiente e animais,4
+2025-2026,geral,Município (geral),Outros,24
+2025-2026,geral,Município (geral),"Risco, encostas e Defesa Civil",2
+2025-2026,geral,Município (geral),"Ruas, calçadas e estradas",1
+2025-2026,geral,Município (geral),Saúde,4
+2025-2026,geral,Município (geral),Trânsito e transporte,13
+2025-2026,geral,Município (geral),Água e esgoto,2
+2025-2026,nd,Local não identificado,Drenagem e enchentes,5
+2025-2026,nd,Local não identificado,Educação,17
+2025-2026,nd,Local não identificado,"Esporte, lazer e cultura",9
+2025-2026,nd,Local não identificado,Iluminação,9
+2025-2026,nd,Local não identificado,"Limpeza, capina e lixo",12
+2025-2026,nd,Local não identificado,Meio ambiente e animais,7
+2025-2026,nd,Local não identificado,Outros,43
+2025-2026,nd,Local não identificado,"Risco, encostas e Defesa Civil",4
+2025-2026,nd,Local não identificado,"Ruas, calçadas e estradas",25
+2025-2026,nd,Local não identificado,Saúde,13
+2025-2026,nd,Local não identificado,Trânsito e transporte,22
+2025-2026,nd,Local não identificado,Água e esgoto,2

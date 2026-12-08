@@ -29,7 +29,8 @@ var GRUPOS=[
   {id:'mask',n:'Esmaecer fora do município',k:'geo',on:true}]},
  {t:'População e renda (Censo 2022)',c:[
   {id:'ren',n:'Renda mediana do responsável pelo domicílio',k:'cen',src:'IBGE, Censo 2022, agregados por setores (rendimento do responsável)'},
-  {id:'neg',n:'Pessoas pretas e pardas (% dos moradores)',k:'cen',src:'IBGE, Censo 2022, agregados por setores (cor ou raça)'}]},
+  {id:'neg',n:'Pessoas pretas e pardas (% dos moradores)',k:'cen',src:'IBGE, Censo 2022, agregados por setores (cor ou raça)'},
+  {id:'ind',n:'O que os bairros pedem (indicações da Câmara)',k:'ind',src:'Câmara Municipal de Ouro Preto (SIGLA), indicações de 2021 a 2026; classificação PromoSAT-OP'}]},
  {t:'Relevo',c:[
   {id:'mde',n:'Altitude e relevo sombreado (Topodata 30 m)',k:'img',o:.8,src:'Topodata/INPE (30 m), via IDE-Sisema; relevo sombreado PromoSAT'},
   {id:'dec',n:'Declividade (classes Embrapa)',w:'ide_0201_mg_decliv_topodata',o:.6,src:'Topodata/INPE, via IDE-Sisema'}]},
@@ -300,6 +301,7 @@ function toggle(L,on){
   else if(L.k==='rel'){lay=relLayer(L);}
   else if(L.k==='gj'){lay=gjLayer(L);}
   else if(L.k==='cen'){lay=cenLayer(L.id);}
+  else if(L.k==='ind'){lay=indLayer();}
   else if(L.k==='pmop'){lay=pmopLayer(L);}
   else if(L.k==='alt'){lay=altLayer(L);}
   else if(L.k==='fog'){lay=fogLayer(L);}
@@ -323,6 +325,7 @@ function legend(){
  if(ACTIVE.cav)h+='<b>Cavidades naturais</b><div><span class="wg-sw" style="background:#5b3a8c;border-radius:50%"></span>'+(typeof LIVE.cav==='number'?nfd(LIVE.cav)+' cavidades registradas no CANIE':esc(LIVE.cav||''))+'; clique para ver o registro</div><div class="sub" style="font-size:11px">Fonte: CECAV/ICMBio, via IDE-Sisema</div>';
  if(ACTIVE.min)h+='<b>Minas e estruturas históricas</b>'+Object.keys(MINC).map(function(k){return '<div><span class="wg-sw" style="background:'+MINC[k]+';border-radius:50%"></span>'+k+'</div>';}).join('')+'<div class="sub" style="font-size:11px">'+(typeof LIVE.min==='number'?nfd(LIVE.min)+' pontos levantados pelo PromoSAT e por trabalhos acadêmicos (2011–2020). ':esc(LIVE.min||''))+'Poços e bocas de mina abertos são perigosos: não se aproxime sem orientação.</div>';
  ['ren','neg'].forEach(function(k){if(ACTIVE[k])h+=cenLeg(k);});
+ if(ACTIVE.ind)h+='<b>O que os bairros pedem</b><div>'+(LIVE.ind||'')+'</div><div><span class="wg-sw" style="background:#e07b39;border-radius:50%"></span>círculo maior = mais indicações; clique para ver os temas</div><div class="sub" style="font-size:11px">Indicações da Câmara Municipal, 2021 a 2026, localizadas pelo bairro, distrito ou rua citados no texto. Fonte: SIGLA/CMOP; classificação PromoSAT-OP</div>';
  if(ACTIVE.set)h+='<b>Setores censitários (2022)</b><div>'+(LIVE.set||'')+' setores; clique para ver população e domicílios</div><div class="sub" style="font-size:11px">Fonte: IBGE, Censo 2022, via IDE-Sisema</div>';
  if(ACTIVE.alt){h+='<b>Alertas de desmatamento (MapBiomas Alerta)</b>'+(LIVE.alt?'<div>'+LIVE.alt+'</div>':'<div>Carregando…</div>')+'<div><span class="wg-sw" style="background:#ffd23f;border:1px solid #7a1d0c"></span>Detectado nos últimos 12 meses</div><div><span class="wg-sw" style="background:#d81b1b;border:1px solid #7a1d0c"></span>Mais antigo</div><div class="sub" style="font-size:11px">Clique num alerta para ver o laudo. Fonte: MapBiomas Alerta, ao vivo.</div>';}
  if(ACTIVE.fog){h+='<b>Focos de calor (INPE)</b>'+(LIVE.fog?'<div>'+LIVE.fog+'</div>':'<div>Carregando…</div>')+'<div class="sub" style="font-size:11px">Satélite de referência do INPE, que permite comparar anos. Um foco indica fogo ativo no momento da passagem do satélite, não a área queimada. Fonte: Programa Queimadas/INPE, ao vivo.</div>';}
@@ -460,11 +463,25 @@ function cmpSet(on){if(on===CMP.on)return;CMP.on=on;var w=document.querySelector
  else{if(CMP.m2){CMP.m2.remove();CMP.m2=null;}['wgMap2'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove();});document.querySelectorAll('.wg-cmpt,.wg-leg2').forEach(function(e){e.remove();});w.classList.remove('cmp');MAP.invalidateSize();}
  legend();writeHash();}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cmp]');if(b&&MAP)cmpSet(b.dataset.cmp==='1');});
+/* --- o que os bairros pedem: indicações da Câmara por bairro (sede) ou distrito --- */
+function indLayer(){var g=window.L.featureGroup();
+ Promise.all([fetch('dados/indicacoes_bairros.csv',{cache:'no-cache'}).then(function(r){return r.text();}),pmopData()]).then(function(d){
+  var R=window.parseCSV?window.parseCSV(d[0]):[],T={},tot=0,loc=0;R.forEach(function(r){if(!r.local)return;var n=+r.indicacoes;tot+=n;if(r.tipo_local!=='bairro'&&r.tipo_local!=='distrito')return;loc+=n;var k=r.local;T[k]=T[k]||{n:0,t:{}};T[k].n+=n;T[k].t[r.tema]=(T[k].t[r.tema]||0)+n;});
+  var cent={};(d[1].camadas.bai||[]).forEach(function(b){if(!b._r)b._r=gjRings(b.g);var c=window.L.polygon(b._r).getBounds().getCenter();cent[b.nome]=[c,b._r,'bairro'];});
+  GEO.distritos.forEach(function(x){if(x.nome==='Sede')return;if(!x._r)x._r=x.p.map(dec);cent[x.nome]=[window.L.polygon(x._r).getBounds().getCenter(),x._r,'distrito'];});
+  var mx=0;for(var k in T)mx=Math.max(mx,T[k].n);
+  Object.keys(T).sort(function(a,b){return T[b].n-T[a].n;}).forEach(function(k){var c=cent[k];if(!c)return;var v=T[k],nome=c[2]==='bairro'?k.toLowerCase().replace(/(^|\s)\S/g,function(m){return m.toUpperCase();}).replace(/\b(Da|De|Do|Das|Dos)\b/g,function(m){return m.toLowerCase();}):k;
+   var tem=Object.keys(v.t).sort(function(a,b){return v.t[b]-v.t[a];}),pop='<div class="wg-pop"><h5>'+esc(nome)+'</h5><div class="sub">'+(c[2]==='bairro'?'Bairro da sede':'Distrito')+' · '+nfd(v.n)+' indicações (2021–2026)</div><table>'+tem.slice(0,6).map(function(t){return '<tr><td>'+esc(t)+'</td><td style="text-align:right">'+v.t[t]+'</td></tr>';}).join('')+'</table><div class="sub" style="font-size:11px;margin-top:4px">Pedidos dos vereadores à Prefeitura que citam este '+(c[2]==='bairro'?'bairro ou uma de suas ruas':'distrito')+'. Uma indicação não é uma obra feita nem prometida.</div></div>';
+   if(c[2]==='bairro')window.L.polygon(c[1],{color:'#e07b39',weight:1,fillColor:'#e07b39',fillOpacity:.06,interactive:false}).addTo(g);
+   window.L.circleMarker(c[0],{radius:4+18*Math.sqrt(v.n/mx),color:'#fff',weight:1.5,fillColor:'#e07b39',fillOpacity:.8,bubblingMouseEvents:false}).bindPopup(pop).bindTooltip(nome+': '+v.n,{direction:'top'}).addTo(g);});
+  LIVE.ind=nfd(tot)+' indicações; '+nfd(loc)+' com bairro ou distrito identificado';legend();});
+ return g;}
 var PRESETS={
  chuva:{t:'🌧️ Chuva e alertas agora',l:'lim,dis,mask,chu,des',b:'Mapa claro',d:'Pluviômetros do Cemaden (últimas 24 h) sobre a suscetibilidade a deslizamentos.'},
  cachoeiras:{t:'💧 Cachoeiras e trilhas',l:'lim,dis,mask,cac,tri,mir',b:'Satélite',d:'Cachoeiras com o tipo de acesso e a balneabilidade, trilhas e mirantes.'},
  mineracao:{t:'⛏️ Mineração e barragens',l:'lim,dis,mask,anm,bar,zas,inu,ada',b:'Mapa claro',d:'Processos da ANM, barragens, zonas de autossalvamento e manchas de inundação.'},
  renda:{t:'👥 Renda e cor ou raça, lado a lado',l:'lim,dis,ren',b:'Mapa claro',cmp:1,d:'Renda mediana do responsável pelo domicílio e porcentagem de pessoas pretas e pardas, setor por setor (Censo 2022).'},
+ bairros:{t:'🗣️ O que os bairros pedem',l:'lim,dis,mask,ind',b:'Mapa claro',d:'Indicações da Câmara Municipal à Prefeitura desde 2021, por bairro da sede e por distrito, com os temas mais pedidos.'},
  natureza:{t:'🌳 Natureza protegida',l:'lim,dis,mask,uce,ucf,ucm,rppn,apd',b:'Satélite',d:'Unidades de conservação e áreas de preservação permanente (APPs) sem vegetação nativa.'}};
 function preset(k){var P=PRESETS[k];if(!P)return;var d=document.getElementById('wgPd');if(d)d.textContent=P.d;
  location.hash='#mapa?c='+(P.cmp?'-20.39300,-43.51500,13':'-20.39673,-43.66753,10.75')+'&l='+P.l+'&b='+encodeURIComponent(P.b)+(P.cmp?'&cmp=1':'');if(!P.cmp&&CMP.on)cmpSet(false);
