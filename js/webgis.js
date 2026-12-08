@@ -44,13 +44,7 @@ var GRUPOS=[
   {id:'bai',n:'Bairros oficiais (PMOP 2021)',k:'pmop',src:'Prefeitura de Ouro Preto, SMDUH (2021), ao vivo do webGIS municipal'},
   {id:'set',n:'Setores censitários (Censo 2022)',k:'gj',url:'dados/mapa_setores_censitarios.json',src:'IBGE, Censo 2022, via IDE-Sisema'},
   {id:'mask',n:'Esmaecer fora do município',k:'geo',on:true}]},
- {t:'Água',tm:'agua',c:[
-  {id:'iqa',n:'Qualidade da água (IQA, Igam)',k:'gj',url:'dados/mapa_estacoes_iqa.json',src:'Igam, via IDE-Sisema; atualizado toda semana'},
-  {id:'hid',n:'Hidrografia detalhada',w:'ide_210603_mg_hid_trecho_drenagem_mapcar_os12_lin',o:.8,src:'FIP-CAR, via IDE-Sisema'},
-  {id:'nas',n:'Nascentes',w:'ide_210604_mg_analise_car_nasc_pto',src:'CAR, via IDE-Sisema'},
-  {id:'out',n:'Outorgas de uso da água',w:'ide_2103_mg_outorgas_uso_recursos_hidricos_pto',src:'Igam, via IDE-Sisema'},
-  {id:'con',n:'Áreas contaminadas e reabilitadas',w:'ide_1902_mg_areas_contaminadas_reabilitadas_pto',src:'Feam, via IDE-Sisema'}]},
- {t:'Conservação e vegetação',tm:'vegetacao',c:[
+ {t:'Conservação e vegetação',sec:'Natureza',tm:'vegetacao',c:[
   {id:'uce',n:'Unidades de conservação estaduais',w:'ide_2010_mg_unidades_conservacao_estaduais_pol',o:.6,src:'IEF, via IDE-Sisema'},
   {id:'ucf',n:'Unidades de conservação federais',w:'ide_2010_mg_unidades_conservacao_federais_pol',o:.6,src:'ICMBio, via IDE-Sisema'},
   {id:'cav',n:'Cavidades naturais (CECAV)',k:'gj',url:'dados/mapa_cavidades.json',src:'CECAV/ICMBio, Cadastro Nacional de Informações Espeleológicas (CANIE), via IDE-Sisema; atualizado toda semana'},
@@ -58,18 +52,42 @@ var GRUPOS=[
   {id:'rppn',n:'RPPNs',w:'ide_2010_mg_reservas_particulares_patrimonio_natural_pol',src:'IDE-Sisema'},
   {id:'mb',n:'Uso e cobertura da terra (MapBiomas)',w:'ide_1402_mg_uso_terra_mapbiomas_',ano:2025,o:.7,src:'MapBiomas, via IDE-Sisema'},
   {id:'apc',n:'Áreas prioritárias para conservação (ZEE)',w:'ide_2401_mg_areas_prioritarias_conservacao_pol',o:.5,src:'ZEE-MG, via IDE-Sisema'}]},
- {t:'Código Florestal e CAR',tm:'vegetacao',c:[
+ {t:'Código Florestal e CAR',sec:'Natureza',tm:'vegetacao',c:[
   {id:'apz',n:'APPs mapeadas: rios, nascentes, represas e declividade (Semad)',w:'ide_240222_op_apps_pol',o:.7,src:'Semad, Zoneamento Ambiental Produtivo (ZAP) de Ouro Preto, via IDE-Sisema'},
   {id:'atm',n:'APPs de topo de morro (MapCAR)',w:'ide_210603_mg_rel_app_topo_morro_mapcar_os11_pol',o:.7,src:'MapCAR/Semad, via IDE-Sisema'},
   {id:'apd',n:'APPs sem vegetação nativa em 2025, por uso',k:'apg',png:'dados/app_sem_vegetacao_2025.png',o:.9,src:'Cruzamento PromoSAT-OP: APPs (Semad e MapCAR) e MapBiomas 2025'},
   {id:'ap8',n:'APPs que tinham vegetação nativa em 2008 e não têm mais',k:'apg',png:'dados/app_convertida_pos2008.png',o:.9,src:'Cruzamento PromoSAT-OP: APPs e MapBiomas 2008 e 2025'},
   {id:'rl',n:'Reservas legais declaradas no CAR (2023)',k:'pmop',pl:'pmop:ide_ramb_op_reserva_legal_sicar_2023_pol',cor:'#2e7d32',src:'SiCAR, via webGIS da Prefeitura (2023); autodeclaratório'},
   {id:'crc',n:'Imóveis rurais com APP a recompor declarada no CAR',w:'ide_210602_mg_imoveis_recomp_apps_declarado_car_pol',o:.6,src:'SiCAR/Semad, via IDE-Sisema; autodeclaratório'}]},
- {t:'Atrativos naturais',tm:'atrativos',c:[
+ {t:'Atrativos naturais',sec:'Natureza',tm:'atrativos',c:[
   {id:'cac',n:'Cachoeiras e poços de banho',k:'atr',src:'OpenStreetMap; balneabilidade: UFOP e Prefeitura (2022)'},
   {id:'tri',n:'Trilhas e caminhos',k:'atr',src:'OpenStreetMap (colaborativo)'},
   {id:'mir',n:'Mirantes, picos e grutas',k:'atr',src:'OpenStreetMap (colaborativo)'}]},
- {t:'Mineração e licenças',tm:'mineracao',c:[
+ {t:'Água',sec:'Natureza',tm:'agua',c:[
+  {id:'iqa',n:'Qualidade da água (IQA, Igam)',k:'gj',url:'dados/mapa_estacoes_iqa.json',src:'Igam, via IDE-Sisema; atualizado toda semana'},
+  {id:'hid',n:'Hidrografia detalhada',w:'ide_210603_mg_hid_trecho_drenagem_mapcar_os12_lin',o:.8,src:'FIP-CAR, via IDE-Sisema'},
+  {id:'nas',n:'Nascentes',w:'ide_210604_mg_analise_car_nasc_pto',src:'CAR, via IDE-Sisema'},
+  {id:'out',n:'Outorgas de uso da água',w:'ide_2103_mg_outorgas_uso_recursos_hidricos_pto',src:'Igam, via IDE-Sisema'},
+  {id:'con',n:'Áreas contaminadas e reabilitadas',w:'ide_1902_mg_areas_contaminadas_reabilitadas_pto',src:'Feam, via IDE-Sisema'}]},
+ {t:'Riscos e desastres',sec:'Natureza',tm:'riscos',c:[
+  {id:'des',n:'Suscetibilidade a deslizamentos (SGB/CPRM, 2024)',k:'des',o:.6,src:'Serviço Geológico do Brasil (SGB/CPRM), 2024, via webGIS da Prefeitura'},
+  {id:'zas',n:'Zonas de autossalvamento (PAE de barragens)',w:'ide_1903_mg_zas_pae_pol',o:.5,src:'Feam, via IDE-Sisema'},
+  {id:'inu',n:'Manchas de inundação (PAE de barragens)',w:'ide_1903_mg_mancha_inundacao_pae_pol',o:.5,src:'Feam, via IDE-Sisema'}]},
+ {t:'Monitoramento ao vivo',sec:'Natureza',tm:'riscos',c:[
+  {id:'alt',n:'Alertas de desmatamento validados (MapBiomas Alerta, 2019 em diante)',k:'alt',src:'MapBiomas Alerta, ao vivo'},
+  {id:'fog',n:'Focos de calor (INPE)',k:'fog',per:'ano',src:'Programa Queimadas/INPE, ao vivo'},
+  {id:'chu',n:'Chuva nas últimas 24 h e alertas (Cemaden e Inmet)',k:'chu',src:'Cemaden e Inmet, ao vivo'}]},
+ {t:'Relevo',sec:'Território',tm:'urbanizacao',c:[
+  {id:'mde',n:'Altitude e relevo sombreado (Topodata 30 m)',k:'img',o:.8,src:'Topodata/INPE (30 m), via IDE-Sisema; relevo sombreado PromoSAT'},
+  {id:'dec',n:'Declividade (classes Embrapa)',w:'ide_0201_mg_decliv_topodata',o:.6,src:'Topodata/INPE, via IDE-Sisema'}]},
+ {t:'Patrimônio cultural',sec:'Território',tm:'patrimonio',c:[
+  {id:'tfe',n:'Perímetro tombado pelo Iphan (federal)',k:'pmop',pl:'pmop:ide_rvpd_lim_tombamento_fed_iphan_2026_pol',cor:'#9a2f8a',src:'Iphan, via IDE Ouro Preto (2026), ao vivo'},
+  {id:'tes',n:'Perímetro tombado pelo Iepha (estadual)',k:'pmop',pl:'pmop:ide_rvpd_lim_tombamento_est_iepha_2026_pol',cor:'#1f6fb2',dash:true,src:'Iepha-MG, via IDE Ouro Preto (2026), ao vivo'},
+  {id:'tmu',n:'Perímetros tombados pelo município',k:'pmop',pl:'pmop:ide_rvpd_lim_tombamento_mun_pmop_2026_pol',cor:'#c2531b',dash:true,src:'Prefeitura de Ouro Preto (2026), ao vivo'},
+  {id:'btr',n:'Bens tombados e registrados',k:'pmop',pl:'pmop:ide_pclt_op_reg_tomb_fg_2023_pto',src:'Fundação Gorceix para a Prefeitura (2023), via IDE Ouro Preto, ao vivo'},
+  {id:'min',n:'Minas e estruturas históricas da mineração',k:'gj',url:'dados/mapa_minas_historicas.json',src:'Levantamento do PromoSAT (2013–2020), com base em Takano (2016), Ferreira (2017), Barbosa (2018–2020), Cota (2014) e outros'},
+  {id:'bin',n:'Bens inventariados',k:'pmop',pl:'pmop:ide_pclt_op_bens_inventariados_fg_2024_pto',src:'Fundação Gorceix para a Prefeitura (2024), via IDE Ouro Preto, ao vivo'}]},
+ {t:'Mineração e licenças',sec:'Território',tm:'mineracao',c:[
   {id:'ada',n:'ADAs do licenciamento, por tipologia',k:'geo',src:'SLA/Semad; PromoSAT'},
   {id:'bar',n:'Barragens (cadastro 2024)',k:'geo',src:'Feam, via IDE-Sisema'},
   {id:'anm',n:'Processos minerários (ANM)',w:'ide_1706_mg_processos_minerarios_pol',o:.55,src:'ANM, via IDE-Sisema'},
@@ -77,25 +95,7 @@ var GRUPOS=[
   {id:'sup',n:'Supressão de vegetação autorizada (IEF)',w:'ide_2105_mg_area_autorizada_intervencao_ambiental_ief_pol',src:'IEF, via IDE-Sisema'},
   {id:'emb',n:'Áreas embargadas',w:'ide_2304_mg_areas_embargadas_sisema_pol',src:'Sisema, via IDE-Sisema'},
   {id:'fis',n:'Fiscalizações (2015–2025)',w:'ide_2301_mg_legado_sisfis_pto',src:'Semad, via IDE-Sisema'}]},
- {t:'Riscos e desastres',tm:'riscos',c:[
-  {id:'des',n:'Suscetibilidade a deslizamentos (SGB/CPRM, 2024)',k:'des',o:.6,src:'Serviço Geológico do Brasil (SGB/CPRM), 2024, via webGIS da Prefeitura'},
-  {id:'zas',n:'Zonas de autossalvamento (PAE de barragens)',w:'ide_1903_mg_zas_pae_pol',o:.5,src:'Feam, via IDE-Sisema'},
-  {id:'inu',n:'Manchas de inundação (PAE de barragens)',w:'ide_1903_mg_mancha_inundacao_pae_pol',o:.5,src:'Feam, via IDE-Sisema'}]},
- {t:'Monitoramento ao vivo',tm:'riscos',c:[
-  {id:'alt',n:'Alertas de desmatamento validados (MapBiomas Alerta, 2019 em diante)',k:'alt',src:'MapBiomas Alerta, ao vivo'},
-  {id:'fog',n:'Focos de calor (INPE)',k:'fog',per:'ano',src:'Programa Queimadas/INPE, ao vivo'},
-  {id:'chu',n:'Chuva nas últimas 24 h e alertas (Cemaden e Inmet)',k:'chu',src:'Cemaden e Inmet, ao vivo'}]},
- {t:'Relevo',tm:'urbanizacao',c:[
-  {id:'mde',n:'Altitude e relevo sombreado (Topodata 30 m)',k:'img',o:.8,src:'Topodata/INPE (30 m), via IDE-Sisema; relevo sombreado PromoSAT'},
-  {id:'dec',n:'Declividade (classes Embrapa)',w:'ide_0201_mg_decliv_topodata',o:.6,src:'Topodata/INPE, via IDE-Sisema'}]},
- {t:'Patrimônio cultural',tm:'patrimonio',c:[
-  {id:'tfe',n:'Perímetro tombado pelo Iphan (federal)',k:'pmop',pl:'pmop:ide_rvpd_lim_tombamento_fed_iphan_2026_pol',cor:'#9a2f8a',src:'Iphan, via IDE Ouro Preto (2026), ao vivo'},
-  {id:'tes',n:'Perímetro tombado pelo Iepha (estadual)',k:'pmop',pl:'pmop:ide_rvpd_lim_tombamento_est_iepha_2026_pol',cor:'#1f6fb2',dash:true,src:'Iepha-MG, via IDE Ouro Preto (2026), ao vivo'},
-  {id:'tmu',n:'Perímetros tombados pelo município',k:'pmop',pl:'pmop:ide_rvpd_lim_tombamento_mun_pmop_2026_pol',cor:'#c2531b',dash:true,src:'Prefeitura de Ouro Preto (2026), ao vivo'},
-  {id:'btr',n:'Bens tombados e registrados',k:'pmop',pl:'pmop:ide_pclt_op_reg_tomb_fg_2023_pto',src:'Fundação Gorceix para a Prefeitura (2023), via IDE Ouro Preto, ao vivo'},
-  {id:'min',n:'Minas e estruturas históricas da mineração',k:'gj',url:'dados/mapa_minas_historicas.json',src:'Levantamento do PromoSAT (2013–2020), com base em Takano (2016), Ferreira (2017), Barbosa (2018–2020), Cota (2014) e outros'},
-  {id:'bin',n:'Bens inventariados',k:'pmop',pl:'pmop:ide_pclt_op_bens_inventariados_fg_2024_pto',src:'Fundação Gorceix para a Prefeitura (2024), via IDE Ouro Preto, ao vivo'}]},
- {t:'População e renda (Censo 2022)',tm:'populacao',c:[
+ {t:'População e renda (Censo 2022)',sec:'Sociedade e economia',tm:'populacao',c:[
   {id:'ren',n:'Renda mediana do responsável pelo domicílio',k:'cen',src:'IBGE, Censo 2022, agregados por setores (rendimento do responsável)'},
   {id:'neg',n:'Pessoas pretas e pardas (% dos moradores)',k:'cen',src:'IBGE, Censo 2022, agregados por setores (cor ou raça)'},
   {id:'ind',n:'O que os bairros pedem (indicações da Câmara)',k:'ind',src:'Câmara Municipal de Ouro Preto (SIGLA), indicações de 2021 a 2026; classificação PromoSAT-OP'}]},
@@ -119,6 +119,7 @@ function css(){var s=document.createElement('style');s.textContent=[
 '.wg-lk{background:none;border:0;padding:0;color:var(--brand-ink);text-decoration:underline;cursor:pointer;font:inherit;font-size:12px}',
 '.wg-chip{display:inline-flex;align-items:center;gap:3px;margin:2px 4px 2px 0;padding:2px 2px 2px 8px;border-radius:999px;background:var(--surface-1);border:1px solid var(--border);font-size:11.5px;line-height:1.3}.wg-chip button{border:0;background:none;cursor:pointer;font-size:15px;line-height:1;padding:2px 6px;color:var(--text-primary);border-radius:999px}',
 '.wg-dh{display:none}#wgFab{display:none}',
+'.wg-sec{margin:12px 0 2px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary);font-weight:700}',
 '#v-mapa .wg button:focus-visible,#v-mapa .wg input:focus-visible,#v-mapa .wg select:focus-visible,#v-mapa .wg summary:focus-visible,#v-mapa .wg a:focus-visible,.wg-fx button:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}',
 '#wgMap:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}',
 '.wg-legh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-2px 0 4px}.wg-legh button{border:0;background:none;cursor:pointer;font:inherit;font-size:12px;color:var(--brand-ink);padding:2px 0}.wg-leg.min .wg-legb{display:none}',
@@ -154,7 +155,7 @@ function buildSide(){
  var st=document.getElementById('wgStart');if(!st){st=document.createElement('div');st.id='wgStart';st.className='wg-start';var wg=document.querySelector('#v-mapa .wg');wg.insertBefore(st,wg.firstChild);}st.innerHTML=fxSideHtml();
  var h='<div class="wg-bases" id="wgBases"></div><div class="wg-bb" style="margin:0 0 8px"><button type="button" class="wg-btn" id="wgSwipe">Antes e depois: imagens de satélite de 2014 a 2026</button></div>';
  h+='<div class="wg-on" id="wgOn" aria-live="polite"></div><label class="wg-q"><span class="wg-vh">Buscar camada</span><input type="search" id="wgLq" placeholder="Buscar camada (ex.: cachoeira, barragem, renda)" autocomplete="off"></label>';
- GRUPOS.forEach(function(g,gi){var aberto=gi===0||g.c.some(function(L){return L.on;});var TC=window.PSAT_TEMAS;h+='<details class="wg-g'+(g.tm?' tc-'+g.tm:'')+'" data-g="'+gi+'"'+(aberto?' open':'')+'><summary><span>'+(TC&&g.tm?TC.svg(g.tm):'')+g.t+'</span><small class="wg-gn"></small></summary>';g.c.forEach(function(L){
+ var SECA='';GRUPOS.forEach(function(g,gi){if(g.sec&&g.sec!==SECA){SECA=g.sec;h+='<div class="wg-sec" role="presentation">'+g.sec+'</div>';}else if(!g.sec&&SECA){SECA='';h+='<div class="wg-sec" role="presentation">Participação</div>';}var aberto=gi===0||g.c.some(function(L){return L.on;});var TC=window.PSAT_TEMAS;h+='<details class="wg-g'+(g.tm?' tc-'+g.tm:'')+'" data-g="'+gi+'"'+(aberto?' open':'')+'><summary><span>'+(TC&&g.tm?TC.svg(g.tm):'')+g.t+'</span><small class="wg-gn"></small></summary>';g.c.forEach(function(L){
   h+='<div class="wg-it" id="wg-'+L.id+'"><label><input type="checkbox" data-l="'+L.id+'"'+(L.on?' checked':'')+'><span>'+L.n+'</span></label>';
   if(L.per){h+='<select data-per="'+L.id+'">';FPER.forEach(function(o){h+='<option value="'+o[0]+'"'+(o[0]===L.per?' selected':'')+'>'+o[1]+'</option>';});h+='</select>';}
   if(L.ano){h+='<select data-ano="'+L.id+'">';for(var y=2025;y>=1985;y--)h+='<option'+(y===L.ano?' selected':'')+'>'+y+'</option>';h+='</select>';}

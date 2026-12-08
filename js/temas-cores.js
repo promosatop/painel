@@ -13,9 +13,9 @@ var I={
  participacao:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
  marca:'<circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/>'};
 var T={
- agua:{c:'#1F6FB2',n:'Água e saneamento'},vegetacao:{c:'#2E7D32',n:'Vegetação e conservação'},atrativos:{c:'#0F8B8D',n:'Atrativos naturais'},
+ agua:{c:'#1F6FB2',n:'Água e saneamento'},vegetacao:{c:'#2E7D32',n:'Vegetação e conservação'},atrativos:{c:'#0A787A',n:'Atrativos naturais'},
  mineracao:{c:'#9A5B1E',n:'Mineração'},riscos:{c:'#B83A1E',n:'Riscos e desastres'},urbanizacao:{c:'#6A4C9C',n:'Urbanização e território'},
- patrimonio:{c:'#8E2B4A',n:'Patrimônio cultural'},populacao:{c:'#A8326E',n:'População e desigualdade'},economia:{c:'#A86B00',n:'Economia e finanças'},
+ patrimonio:{c:'#8E2B4A',n:'Patrimônio cultural'},populacao:{c:'#A8326E',n:'População e desigualdade'},economia:{c:'#946000',n:'Economia e finanças'},
  participacao:{c:'#C2531B',n:'Participação'}};
 /* aba do site -> tema visual */
 var VIEW={saneamento:'agua',vegetacao:'vegetacao',atrativos:'atrativos',mineracao:'mineracao',riscos:'riscos',urbanizacao:'urbanizacao',patrimonio:'patrimonio',
