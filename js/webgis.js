@@ -549,6 +549,11 @@ function fxLocal(la,lo,live){
  var nr=REL.filter(function(r){var a=parseFloat(r.lat),o=parseFloat(r.lon);return isFinite(a)&&isFinite(o)&&dm(la,lo,a,o)<=1000;}).length;
  add('s5','Relatos verificados da população (1 km)',nr?nfd(nr)+' relato(s) publicado(s); ligue a camada "Relatos verificados" para ver':'Nenhum relato publicado por perto. <a href="#participe">Envie um relato</a>');
  // arquivos locais assíncronos
+ pend('s1',1);cenData().then(function(D){if(!live())return;var hit=null;D.g.features.some(function(f){if(!f._r)f._r=gjRings(f.geometry);if(inRings(f._r,la,lo)){hit=f;return true;}return false;});
+  var r=hit?D.t[String(hit.properties.setor).replace(/P$/,'')]:null;
+  if(r){if(!D.ref){var P=0,PN=0,W=[];for(var k in D.t){var x=D.t[k];if(isFinite(x.pn)){P+=x.p;PN+=x.p*x.pn;}if(isFinite(x.rm))W.push([x.rm,x.p]);}W.sort(function(a,b){return a[0]-b[0];});var tw=W.reduce(function(a,b){return a+b[1];},0),acc=0,med=NaN;for(var i=0;i<W.length;i++){acc+=W[i][1];if(acc>=tw/2){med=W[i][0];break;}}D.ref={pn:PN/P,rm:med};}
+   add('s1','Perfil do setor censitário (Censo 2022)',nfd(r.p)+' moradores<br>'+(isFinite(r.pn)?'<b>'+nfd(r.pn*100,0)+'%</b> pretos e pardos (município: '+nfd(D.ref.pn*100,0)+'%)':'cor ou raça: sem dado')+'<br>'+(isFinite(r.rm)?'Renda mediana do responsável: <b>R$ '+nfd(r.rm)+'</b> (município: R$ '+nfd(D.ref.rm)+')':'renda: sem dado')+'<br><span class="sub">Médias do setor, não de um domicílio. <a href="#desigualdade">Desigualdade em Ouro Preto</a></span>');}
+  pend('s1',-1);}).catch(function(){if(live())pend('s1',-1);});
  pend('s1',1);pend('s2',1);pmopData().then(function(d){if(!live())return;var C=d.camadas,hit=function(k){return (C[k]||[]).filter(function(f){if(!f._r)f._r=gjRings(f.g);return inRings(f._r,la,lo);}).map(function(f){return f.nome;});};
   var bai=hit('bai');if(bai.length)add('s1','Bairro oficial (Prefeitura, 2021)',esc(bai[0]));
   [['tfe','Tombamento federal (Iphan)','Dentro do perímetro tombado do conjunto de Ouro Preto. Obras, reformas e anúncios dependem de autorização do Iphan.'],['tes','Tombamento estadual (Iepha)',''],['tmu','Tombamento municipal','']].forEach(function(x){var h=hit(x[0]);

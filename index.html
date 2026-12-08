@@ -47,6 +47,7 @@
         <button role="menuitem" data-v="mineracao" aria-selected="false">Mineração</button>
         <div class="tm-g" role="presentation">Sociedade e economia</div>
         <button role="menuitem" data-v="populacao" aria-selected="false">População</button>
+        <button role="menuitem" data-v="desigualdade" aria-selected="false">Desigualdade</button>
         <button role="menuitem" data-v="qualidade" aria-selected="false">Qualidade de vida</button>
         <button role="menuitem" data-v="economia" aria-selected="false">Economia e finanças</button>
       </div>
@@ -654,12 +655,17 @@
       <ul class="pt-list" style="margin-bottom:0">
         <li>O crescimento lento contrasta com a área urbanizada, que cresce mais rápido que a população (veja <button class="linkbtn lk" data-goto="urbanizacao">Urbanização</button>): a cidade se espalha mais do que se adensa.</li>
         <li>Uma população mais velha pede atenção a calçadas, ladeiras e encostas: idosos têm mais dificuldade para deixar áreas de risco (veja <button class="linkbtn lk" data-goto="riscos">Riscos e desastres</button>).</li>
-        <li>Quem sente os efeitos ambientais não se distribui ao acaso no território: veja abaixo quem mora nas áreas de risco, nas zonas de autossalvamento e perto das minas.</li>
+        <li>Quem sente os efeitos ambientais não se distribui ao acaso no território: veja em <button class="linkbtn lk" data-goto="desigualdade">Desigualdade</button> quem mora nas áreas de risco, nas zonas de autossalvamento e perto das minas.</li>
       </ul>
       <div class="src"><span>Leitura PromoSAT-OP</span></div>
     </div>
   </div>
-  <h3 class="ds-sec" id="desigualdade">Desigualdade de renda e de cor ou raça</h3>
+</section>
+
+
+<section class="view" id="v-desigualdade">
+  <h2>Desigualdade</h2>
+  <p class="lead">Renda, cor ou raça e sexo dizem muito sobre quem ganha e quem perde com as mudanças do território. Esta página mostra quão desigual é a renda em Ouro Preto, como ela se distribui pela cidade e quem mora nas áreas mais expostas a deslizamentos, barragens e mineração.</p>
   <div class="card gc" id="desA" style="margin:12px 0">
     <h3>Quão desigual é a renda</h3>
     <p class="sub" id="desLeadA" style="color:var(--text-primary);font-size:14.5px;line-height:1.55;margin-top:0">Carregando…</p>
@@ -672,6 +678,7 @@
     <div id="desCorpoB"></div>
     <div class="src"><span>Fontes: IBGE, Censo Demográfico 2022, agregados por setores censitários (cor ou raça; rendimento do responsável); SGB/CPRM, suscetibilidade a movimentos de massa (2024); Feam/IDE-Sisema, zonas de autossalvamento dos planos de emergência de barragens; Semad/IDE-Sisema, áreas diretamente afetadas por empreendimentos minerários; cálculos do PromoSAT-OP. <a href="dados/desigualdade_setores.csv">baixar dados por setor (CSV)</a></span></div>
   </div>
+  <div class="card" style="margin:12px 0"><h3>No mapa</h3><p class="sub" style="margin:0">Veja a renda e a população negra setor por setor, lado a lado: <a href="#mapa?c=-20.39300,-43.51500,13&l=lim,dis,ren&b=Mapa%20claro&cmp=1">abrir o mapa</a>. Ao clicar num endereço, a ficha do lugar também mostra o perfil do setor.</p></div>
 </section>
 
 
@@ -997,7 +1004,7 @@
 
 <script src="js/painel.js?v=14"></script>
 <script src="js/mineracao.js"></script>
-<script src="js/webgis.js?v=42"></script>
+<script src="js/webgis.js?v=43"></script>
 <script src="js/participe.js?v=2"></script>
 <script src="js/sobre.js?v=4"></script>
 <script src="js/atrativos.js?v=3"></script>
