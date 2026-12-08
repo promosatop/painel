@@ -358,7 +358,7 @@ nav.tabs button.cta[aria-selected="true"]{box-shadow:0 0 0 2px #fff inset}
 .gc-A b,.gc-Bp b{color:var(--good-ink)}.gc-B b{color:var(--good-ink);opacity:.85}.gc-Cp b{color:var(--text-secondary)}.gc-C b{color:var(--critical-ink)}
 
 /* custos da gestão */
-.cu-strips{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:10px 0 4px}
+.cu-strips{display:grid;grid-template-columns:1fr;gap:14px;margin:10px 0 4px}
 @media(max-width:700px){.cu-strips{grid-template-columns:1fr}}
 .cu-st{font-size:13px;font-weight:600;margin-bottom:6px}
 .cu-tr{position:relative;height:26px;border-bottom:1px solid var(--border,#ccc)}
