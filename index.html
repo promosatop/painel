@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="PromoSAT-OP">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=42">
+<link rel="stylesheet" href="css/painel.css?v=43">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=2">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icones-site/favicon-16x16.png?v=2">
@@ -984,21 +984,22 @@
     </div>
   </div>
   <div class="grid g2" style="margin-top:16px">
-    <div class="card" id="limitacoes">
+    <div class="card" id="limitacoes" style="grid-column:1/-1">
       <h3>Limitações conhecidas</h3>
-      <ul class="pt-list" style="margin-bottom:0">
-        <li><b>Mapas de satélite:</b> o MapBiomas revisa toda a série a cada coleção; números deste painel (Coleção 11) não devem ser comparados diretamente com os da edição de 2022.</li>
-        <li><b>Áreas do licenciamento (ADAs):</b> são polígonos declarados no SLA, ainda sem validação pública; sobreposições foram contadas uma vez.</li>
-        <li><b>Indicadores sociais:</b> o IDHM, a renda e o Gini municipais disponíveis são de 2010; o Cadastro Único estava fora do ar nesta edição.</li>
-        <li><b>Saneamento:</b> os dados do SINISA são declarados pelo prestador e cobrem um único ano de referência (2024).</li>
-        <li><b>Relatos da população:</b> só aparecem depois da triagem mensal e indicam um problema relatado, não uma infração comprovada.</li>
-        <li><b>Indicadores:</b> as notas do protocolo são um juízo da equipe, ainda sem validação externa; 7 dos 15 indicadores do núcleo não têm série anual no painel; vários indicadores novos são cálculos do PromoSAT sobre o MapBiomas, ainda não validados em campo; e a cadeia do patrimônio cultural ainda não tem indicador no núcleo.</li>
-      </ul>
+      <p class="sub">O que cada parte do painel ainda não consegue mostrar, e por quê. Revisado em 8 de dezembro de 2026. Viu outra limitação? <button class="linkbtn lk" data-goto="correcoes">Avise a equipe</button>.</p>
+      <div class="lim-grid">
+        <div class="lim-g"><h4>Satélite e mapa interativo</h4><ul class="pt-list"><li><b>Mapas de satélite:</b> o MapBiomas revisa toda a série histórica a cada nova coleção. Os números deste painel (Coleção 11) não devem ser comparados diretamente com os da edição de 2022. <button class="linkbtn" data-goto="vegetacao">ver →</button></li><li><b>Imagens antigas:</b> no modo "antes e depois", as datas das imagens históricas são aproximadas: cada mosaico junta cenas de datas próximas. <button class="linkbtn" data-goto="mapa">ver →</button></li><li><b>Camadas de terceiros:</b> vêm ao vivo dos servidores de cada instituição e podem sair do ar ou mudar sem aviso. O CAR é autodeclaratório, e a balneabilidade é do estudo de 2022. <span class="lim-fz">O que estamos fazendo: A conferência automática de toda segunda-feira testa essas fontes e avisa quando alguma para de responder.</span> <button class="linkbtn" data-goto="mapa">ver →</button></li><li><b>Ficha do lugar:</b> é informativa, não substitui a consulta oficial à Prefeitura e usa o zoneamento de 2011, o oficial em vigor. A busca de endereços pode errar a posição em ruas sem numeração. <button class="linkbtn" data-goto="mapa">ver →</button></li></ul></div>
+        <div class="lim-g"><h4>Licenciamento e mineração</h4><ul class="pt-list"><li><b>Áreas do licenciamento (ADAs):</b> são polígonos declarados no SLA, ainda sem validação pública; sobreposições foram contadas uma vez. <button class="linkbtn" data-goto="mineracao">ver →</button></li><li><b>Processos minerários:</b> ter um processo na ANM não significa ter mina em operação: a lavra depende também do licenciamento ambiental. <button class="linkbtn" data-goto="mineracao">ver →</button></li></ul></div>
+        <div class="lim-g"><h4>Sociedade e desigualdade</h4><ul class="pt-list"><li><b>Renda e cor ou raça:</b> vêm da amostra do Censo 2022, e a renda publicada por setor é a do responsável pelo domicílio, não a renda per capita. Em setores com poucos moradores, os valores oscilam mais. <button class="linkbtn" data-goto="desigualdade">ver →</button></li><li><b>Outros indicadores sociais:</b> o Gini e a renda já são de 2022, calculados pelo PromoSAT-OP, mas o IDHM municipal mais recente ainda é de 2010. O Cadastro Único estava fora do ar nesta edição. <button class="linkbtn" data-goto="populacao">ver →</button></li><li><b>Saneamento:</b> os dados do SINISA são declarados pelo prestador e cobrem um único ano de referência (2024). <button class="linkbtn" data-goto="saneamento">ver →</button></li></ul></div>
+        <div class="lim-g"><h4>Finanças públicas e participação</h4><ul class="pt-list"><li><b>Custos da Câmara e da administração:</b> a comparação depende de como cada município classifica as despesas na contabilidade, e os 55 municípios de comparação foram escolhidos só pelo porte (50 a 150 mil habitantes). <button class="linkbtn" data-goto="custos">ver →</button></li><li><b>O que os bairros pedem:</b> os temas são classificados por palavras-chave, e 726 das 2.706 indicações não puderam ser localizadas num bairro ou distrito. O número de pedidos reflete também a atuação dos vereadores, não só a necessidade de cada lugar. A coleta é manual, porque o sistema da Câmara não aceita consultas automáticas. <button class="linkbtn" data-goto="indCard">ver →</button></li><li><b>Relatos da população:</b> só aparecem depois da triagem mensal e indicam um problema relatado, não uma infração comprovada. <button class="linkbtn" data-goto="participe">ver →</button></li></ul></div>
+        <div class="lim-g"><h4>Dados ao vivo</h4><ul class="pt-list"><li><b>Chuva:</b> pluviômetros do Cemaden às vezes param de transmitir; o painel mostra quantos estavam ativos. <button class="linkbtn" data-goto="riscos">ver →</button></li><li><b>Desmatamento e fogo:</b> os alertas do MapBiomas só aparecem depois de validados, com semanas de atraso. Os focos de calor vêm de um único satélite de referência e não captam fogo pequeno ou sob nuvens. <button class="linkbtn" data-goto="riscos">ver →</button></li></ul></div>
+        <div class="lim-g"><h4>Indicadores e métodos</h4><ul class="pt-list"><li><b>Indicadores:</b> as notas do protocolo são um juízo da equipe, ainda sem validação externa; 7 dos 15 indicadores do núcleo não têm série anual no painel; vários indicadores novos são cálculos do PromoSAT-OP sobre o MapBiomas, ainda não validados em campo; e a cadeia do patrimônio cultural ainda não tem indicador no núcleo. <span class="lim-fz">O que estamos fazendo: A validação externa do protocolo está prevista para depois do lançamento, com participação mais ampla de quem usa e produz esses dados.</span> <button class="linkbtn" data-goto="indicadores">ver →</button></li><li><b>Destaque do dia:</b> resume cada achado numa frase. Os detalhes, as ressalvas e os métodos ficam na aba indicada no cartão.</li></ul></div>
+      </div>
     </div>
     <div class="card" id="glossario" style="grid-column:1/-1">
       <h3>Glossário</h3>
       <p class="sub">Siglas e termos técnicos usados no painel. Nas outras abas, os termos sublinhados com pontos mostram esta explicação ao passar o mouse ou tocar.</p>
-      <dl class="gl-lista" id="glLista"></dl>
+      <div class="gl-lista" id="glLista"></div>
     </div>
     <div class="card" id="citar">
       <h3>Como citar</h3>
@@ -1046,7 +1047,7 @@
 <script src="js/panorama.js?v=5"></script>
 <script src="js/destaque.js?v=1"></script>
 <script src="js/contador.js?v=3"></script>
-<script src="js/glossario.js?v=4"></script>
+<script src="js/glossario.js?v=5"></script>
 <script src="js/temas2.js?v=1"></script>
 <script src="js/temas3.js?v=3"></script>
 <script src="js/solucoes.js?v=3"></script>
