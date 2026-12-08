@@ -451,3 +451,15 @@ nav.tabs button.cta[aria-selected="true"]{box-shadow:0 0 0 2px #fff inset}
 .so-conv{margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--brand);background:color-mix(in srgb,var(--brand) 6%,transparent);color:var(--text-primary)}
 
 :root[data-theme="dark"] .pn-btn{background:#b4501b}
+
+/* Aba Sobre em seções */
+.sb-nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px;padding:10px 0;background:var(--page)}
+.sb-nav button{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);cursor:pointer}
+.sb-nav button:hover{border-color:var(--brand)}
+.sb-nav button[aria-selected="true"]{background:var(--brand-ink);border-color:var(--brand-ink);color:#fff}
+:root[data-theme="dark"] .sb-nav button[aria-selected="true"]{background:#b4501b;border-color:#b4501b}
+.sb-nav button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.sb-sub{margin:0 0 4px;font-size:15px;color:var(--text-secondary)}
+.sb-grp>.card,.sb-grp>.grid{margin-top:16px!important;margin-bottom:0!important}
+.sb-grp>.card:first-of-type{margin-top:8px!important}
+@media(max-width:640px){.sb-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.sb-nav button{white-space:nowrap}}
