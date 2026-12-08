@@ -27,6 +27,9 @@ var GRUPOS=[
   {id:'bai',n:'Bairros oficiais (PMOP 2021)',k:'pmop',src:'Prefeitura de Ouro Preto, SMDUH (2021), ao vivo do webGIS municipal'},
   {id:'set',n:'Setores censitários (Censo 2022)',k:'gj',url:'dados/mapa_setores_censitarios.json',src:'IBGE, Censo 2022, via IDE-Sisema'},
   {id:'mask',n:'Esmaecer fora do município',k:'geo',on:true}]},
+ {t:'População e renda (Censo 2022)',c:[
+  {id:'ren',n:'Renda mediana do responsável pelo domicílio',k:'cen',src:'IBGE, Censo 2022, agregados por setores (rendimento do responsável)'},
+  {id:'neg',n:'Pessoas pretas e pardas (% dos moradores)',k:'cen',src:'IBGE, Censo 2022, agregados por setores (cor ou raça)'}]},
  {t:'Relevo',c:[
   {id:'mde',n:'Altitude e relevo sombreado (Topodata 30 m)',k:'img',o:.8,src:'Topodata/INPE (30 m), via IDE-Sisema; relevo sombreado PromoSAT'},
   {id:'dec',n:'Declividade (classes Embrapa)',w:'ide_0201_mg_decliv_topodata',o:.6,src:'Topodata/INPE, via IDE-Sisema'}]},
@@ -91,6 +94,7 @@ function css(){var s=document.createElement('style');s.textContent=[
 '.wg-it input[type=range]{width:120px;margin:2px 0 4px 24px;display:none}.wg-it.on input[type=range]{display:block}',
 '.wg-it select{margin:2px 0 4px 24px;display:none}.wg-it.on select{display:block}',
 '.wg-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}',
+'.wg-mapw.cmp #wgMap{width:calc(50% - 3px)}#wgMap2{position:absolute;top:0;right:0;width:calc(50% - 3px);height:660px;border-radius:12px;border:1px solid var(--border);background:#e9e6e0}.wg-mapw.cmp #wgLeg{right:calc(50% + 13px)}.wg-cmpt{position:absolute;top:8px;z-index:800;background:rgba(255,255,255,.93);padding:3px 8px;border-radius:6px;font-size:12.5px;font-weight:600;color:#222;box-shadow:0 1px 4px rgba(0,0,0,.15)}.wg-cmpt.a{left:56px}.wg-cmpt.b{left:calc(50% + 10px)}.wg-cmpt .wg-btn{padding:0 6px;margin-left:4px;font-size:12px}@media (max-width:820px){.wg-mapw.cmp #wgMap{width:100%;height:320px}#wgMap2{position:relative;width:100%;height:320px;margin-top:6px}.wg-mapw.cmp #wgLeg{right:10px;bottom:auto;top:250px;max-height:60px}.wg-cmpt.b{left:10px;top:334px}.wg-leg2{bottom:10px}}',
 '.wg-mapw{position:relative}#wgMap{height:660px;border-radius:12px;border:1px solid var(--border);background:#e9e6e0}',
 '.wg-leg{position:absolute;right:10px;bottom:22px;z-index:500;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);border-radius:10px;padding:8px 10px;max-height:300px;max-width:260px;overflow:auto;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}',
 '.wg-leg b{display:block;margin:6px 0 3px}.wg-leg b:first-child{margin-top:0}.wg-leg img{display:block;max-width:230px}',
@@ -295,6 +299,7 @@ function toggle(L,on){
   else if(L.k==='ucm'){lay=ucmLayer(L);}
   else if(L.k==='rel'){lay=relLayer(L);}
   else if(L.k==='gj'){lay=gjLayer(L);}
+  else if(L.k==='cen'){lay=cenLayer(L.id);}
   else if(L.k==='pmop'){lay=pmopLayer(L);}
   else if(L.k==='alt'){lay=altLayer(L);}
   else if(L.k==='fog'){lay=fogLayer(L);}
@@ -317,6 +322,7 @@ function legend(){
  if(ACTIVE.iqa)h+='<b>Qualidade da água (IQA)</b>'+[['Bom','#0e8a6f'],['Médio','#e0a21b'],['Ruim','#d9622b']].map(function(x){return '<div><span class="wg-sw" style="background:'+x[1]+';border-radius:50%"></span>'+x[0]+'</div>';}).join('')+'<div class="sub" style="font-size:11px">Classe no último ano medido. Fonte: Igam</div>';
  if(ACTIVE.cav)h+='<b>Cavidades naturais</b><div><span class="wg-sw" style="background:#5b3a8c;border-radius:50%"></span>'+(typeof LIVE.cav==='number'?nfd(LIVE.cav)+' cavidades registradas no CANIE':esc(LIVE.cav||''))+'; clique para ver o registro</div><div class="sub" style="font-size:11px">Fonte: CECAV/ICMBio, via IDE-Sisema</div>';
  if(ACTIVE.min)h+='<b>Minas e estruturas históricas</b>'+Object.keys(MINC).map(function(k){return '<div><span class="wg-sw" style="background:'+MINC[k]+';border-radius:50%"></span>'+k+'</div>';}).join('')+'<div class="sub" style="font-size:11px">'+(typeof LIVE.min==='number'?nfd(LIVE.min)+' pontos levantados pelo PromoSAT e por trabalhos acadêmicos (2011–2020). ':esc(LIVE.min||''))+'Poços e bocas de mina abertos são perigosos: não se aproxime sem orientação.</div>';
+ ['ren','neg'].forEach(function(k){if(ACTIVE[k])h+=cenLeg(k);});
  if(ACTIVE.set)h+='<b>Setores censitários (2022)</b><div>'+(LIVE.set||'')+' setores; clique para ver população e domicílios</div><div class="sub" style="font-size:11px">Fonte: IBGE, Censo 2022, via IDE-Sisema</div>';
  if(ACTIVE.alt){h+='<b>Alertas de desmatamento (MapBiomas Alerta)</b>'+(LIVE.alt?'<div>'+LIVE.alt+'</div>':'<div>Carregando…</div>')+'<div><span class="wg-sw" style="background:#ffd23f;border:1px solid #7a1d0c"></span>Detectado nos últimos 12 meses</div><div><span class="wg-sw" style="background:#d81b1b;border:1px solid #7a1d0c"></span>Mais antigo</div><div class="sub" style="font-size:11px">Clique num alerta para ver o laudo. Fonte: MapBiomas Alerta, ao vivo.</div>';}
  if(ACTIVE.fog){h+='<b>Focos de calor (INPE)</b>'+(LIVE.fog?'<div>'+LIVE.fog+'</div>':'<div>Carregando…</div>')+'<div class="sub" style="font-size:11px">Satélite de referência do INPE, que permite comparar anos. Um foco indica fogo ativo no momento da passagem do satélite, não a área queimada. Fonte: Programa Queimadas/INPE, ao vivo.</div>';}
@@ -426,13 +432,42 @@ function fxCss(){var s=document.createElement('style');s.textContent=[
 '@media (max-width:820px){.wg-fx{position:static;width:auto;max-height:none;margin-top:10px;box-shadow:none}.wg-swlab.a{left:50px}}',
 '@media print{body.wg-print *{visibility:hidden!important}body.wg-print #wgFicha,body.wg-print #wgFicha *{visibility:visible!important}body.wg-print #wgFicha{position:absolute!important;left:0;top:0;width:100%!important;max-height:none!important;overflow:visible!important;border:0;box-shadow:none;background:#fff;color:#000}body.wg-print .wg-fx-f,body.wg-print .wg-x{display:none!important}}'
 ].join('');document.head.appendChild(s);}
+/* --- renda e cor ou raça por setor censitário (Censo 2022), e o modo lado a lado --- */
+var CEN=null,CMP={on:false,m2:null};
+var CENC={ren:{t:'Renda mediana do responsável (R$/mês, 2022)',br:[1212,1500,2000,3000],lab:['até 1.212 (1 salário mínimo)','1.213 a 1.500','1.501 a 2.000','2.001 a 3.000','mais de 3.000'],cor:['#ffffcc','#c2e699','#78c679','#31a354','#006837'],v:function(r){return r.rm;}},
+ neg:{t:'Pessoas pretas e pardas (% dos moradores, 2022)',br:[.5,.6,.7,.8],lab:['menos de 50%','50% a 60%','60% a 70%','70% a 80%','80% ou mais'],cor:['#fde0dd','#fa9fb5','#dd3497','#ae017e','#7a0177'],v:function(r){return r.pn;}}};
+function cenData(){if(CEN)return CEN;CEN=Promise.all([fetch('dados/mapa_setores_censitarios.json').then(function(r){return r.json();}),fetch('dados/desigualdade_setores.csv',{cache:'no-cache'}).then(function(r){return r.text();})]).then(function(d){
+ var T={};(window.parseCSV?window.parseCSV(d[1]):[]).forEach(function(r){if(r.setor)T[r.setor]={p:+r.pessoas,pn:r.pct_negros===''?NaN:+r.pct_negros,rm:r.renda_mediana_resp===''?NaN:+r.renda_mediana_resp,rmed:r.renda_media_resp===''?NaN:+r.renda_media_resp,d:r.distrito};});
+ return {g:d[0],t:T};});return CEN;}
+function cenCor(k,v){var c=CENC[k];if(!isFinite(v))return null;for(var i=0;i<c.br.length;i++)if(v<=c.br[i]-(k==='neg'?1e-9:0))return c.cor[i];return c.cor[c.br.length];}
+function cenLayer(k,map){var g=window.L.featureGroup();cenData().then(function(D){
+ window.L.geoJSON(D.g,{style:function(f){var r=D.t[String(f.properties.setor).replace(/P$/,'')],c=r?cenCor(k,CENC[k].v(r)):null;return {color:'#555',weight:.5,fillColor:c||'#cfcfcf',fillOpacity:c?.78:.35};},
+  onEachFeature:function(f,l){var cd=String(f.properties.setor).replace(/P$/,''),r=D.t[cd];
+   l.bindPopup('<div class="wg-pop"><h5>Setor censitário '+esc(cd)+'</h5><table><tr><td>Distrito</td><td>'+esc(r?r.d:f.properties.distrito)+'</td></tr><tr><td>Moradores (2022)</td><td>'+nfd(r?r.p:f.properties.pessoas)+'</td></tr>'+(r?'<tr><td>Pessoas pretas e pardas</td><td>'+(isFinite(r.pn)?nfd(r.pn*100,1)+'%':'sem dado')+'</td></tr><tr><td>Renda mediana do responsável</td><td>'+(isFinite(r.rm)?'R$ '+nfd(r.rm):'sem dado')+'</td></tr><tr><td>Renda média do responsável</td><td>'+(isFinite(r.rmed)?'R$ '+nfd(r.rmed):'sem dado')+'</td></tr>':'<tr><td colspan="2">Sem dados de renda e cor ou raça para este setor</td></tr>')+'</table><div class="sub" style="font-size:11px;margin-top:4px">Renda do responsável pelo domicílio, em reais de 2022. Fonte: IBGE, Censo 2022.</div></div>');l.options.bubblingMouseEvents=false;}}).addTo(g);
+ LIVE[k]=Object.keys(D.t).length;legend();});
+ return g;}
+function cenLeg(k){var c=CENC[k];return '<b>'+c.t+'</b>'+c.lab.map(function(t,i){return '<div><span class="wg-sw" style="background:'+c.cor[i]+'"></span>'+t+'</div>';}).join('')+'<div><span class="wg-sw" style="background:#cfcfcf"></span>sem dado</div><div class="sub" style="font-size:11px">Por setor censitário. Fonte: IBGE, Censo 2022</div>'+(CMP.on?'':'<button type="button" class="wg-btn" data-cmp="1" style="margin-top:4px">Ver renda e cor ou raça lado a lado</button>');}
+function cmpSet(on){if(on===CMP.on)return;CMP.on=on;var w=document.querySelector('.wg-mapw');
+ if(on){['neg'].forEach(function(id){if(ACTIVE[id])toggle(findL(id),false);var cb=document.querySelector('[data-l="'+id+'"]');if(cb)cb.checked=false;});
+  if(!ACTIVE.ren){toggle(findL('ren'),true);var cb=document.querySelector('[data-l="ren"]');if(cb)cb.checked=true;}
+  w.classList.add('cmp');var d=document.createElement('div');d.id='wgMap2';d.setAttribute('role','region');d.setAttribute('aria-label','Mapa da população negra, ao lado do mapa da renda');w.appendChild(d);
+  var t1=document.createElement('div');t1.className='wg-cmpt a';t1.textContent='Renda mediana do responsável';var t2=document.createElement('div');t2.className='wg-cmpt b';t2.innerHTML='Pessoas pretas e pardas <button type="button" class="wg-btn" data-cmp="0" title="Voltar ao mapa único">✕</button>';w.appendChild(t1);w.appendChild(t2);
+  MAP.invalidateSize();var m2=window.L.map(d,{zoomControl:false,attributionControl:true,zoomSnap:0.25}).setView(MAP.getCenter(),MAP.getZoom());CMP.m2=m2;
+  window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Mapa base © Esri, HERE, Garmin, © OpenStreetMap',maxZoom:20,maxNativeZoom:16}).addTo(m2);
+  cenLayer('neg').addTo(m2);window.L.polygon(GEO.municipio.map(dec),{color:'#222',weight:2,fill:false,interactive:false}).addTo(m2);
+  var lk=false;function sync(a,b){a.on('move',function(){if(lk)return;lk=true;b.setView(a.getCenter(),a.getZoom(),{animate:false});lk=false;});}sync(MAP,m2);sync(m2,MAP);
+  var lg=document.createElement('div');lg.className='wg-leg wg-leg2';lg.innerHTML=cenLeg('neg');w.appendChild(lg);}
+ else{if(CMP.m2){CMP.m2.remove();CMP.m2=null;}['wgMap2'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove();});document.querySelectorAll('.wg-cmpt,.wg-leg2').forEach(function(e){e.remove();});w.classList.remove('cmp');MAP.invalidateSize();}
+ legend();writeHash();}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cmp]');if(b&&MAP)cmpSet(b.dataset.cmp==='1');});
 var PRESETS={
  chuva:{t:'🌧️ Chuva e alertas agora',l:'lim,dis,mask,chu,des',b:'Mapa claro',d:'Pluviômetros do Cemaden (últimas 24 h) sobre a suscetibilidade a deslizamentos.'},
  cachoeiras:{t:'💧 Cachoeiras e trilhas',l:'lim,dis,mask,cac,tri,mir',b:'Satélite',d:'Cachoeiras com o tipo de acesso e a balneabilidade, trilhas e mirantes.'},
  mineracao:{t:'⛏️ Mineração e barragens',l:'lim,dis,mask,anm,bar,zas,inu,ada',b:'Mapa claro',d:'Processos da ANM, barragens, zonas de autossalvamento e manchas de inundação.'},
+ renda:{t:'👥 Renda e cor ou raça, lado a lado',l:'lim,dis,ren',b:'Mapa claro',cmp:1,d:'Renda mediana do responsável pelo domicílio e porcentagem de pessoas pretas e pardas, setor por setor (Censo 2022).'},
  natureza:{t:'🌳 Natureza protegida',l:'lim,dis,mask,uce,ucf,ucm,rppn,apd',b:'Satélite',d:'Unidades de conservação e áreas de preservação permanente (APPs) sem vegetação nativa.'}};
 function preset(k){var P=PRESETS[k];if(!P)return;var d=document.getElementById('wgPd');if(d)d.textContent=P.d;
- location.hash='#mapa?c=-20.39673,-43.66753,10.75&l='+P.l+'&b='+encodeURIComponent(P.b);
+ location.hash='#mapa?c='+(P.cmp?'-20.38500,-43.51000,12.5':'-20.39673,-43.66753,10.75')+'&l='+P.l+'&b='+encodeURIComponent(P.b)+(P.cmp?'&cmp=1':'');if(!P.cmp&&CMP.on)cmpSet(false);
  if(window.innerWidth<=820)setTimeout(function(){document.getElementById('wgMap').scrollIntoView({behavior:'smooth',block:'start'});},150);}
 function fxSideHtml(){return '<div class="wg-busca"><b>Comece por aqui</b><div style="font-weight:600;font-size:13px;margin:2px 0 6px">📍 O que vale no meu endereço?</div><form id="wgBusca"><input id="wgQ" type="search" placeholder="Rua e número, CEP ou bairro" aria-label="Buscar endereço em Ouro Preto"><button class="wg-btn pri">Buscar</button></form>'+
  '<div class="wg-bb"><button type="button" class="wg-btn" id="wgGps">Onde estou</button><button type="button" class="wg-btn" id="wgLink">Copiar link do mapa</button></div><div id="wgRes"></div>'+
@@ -652,7 +687,7 @@ var WH=null;
 function writeHash(now){if(!MAP)return;clearTimeout(WH);var go=function(){if(location.hash.slice(1).split('?')[0]!=='mapa')return;var c=MAP.getCenter(),p=['c='+c.lat.toFixed(5)+','+c.lng.toFixed(5)+','+(+MAP.getZoom().toFixed(2))];
   var ls=[];GRUPOS.forEach(function(g){g.c.forEach(function(L){if(ACTIVE[L.id])ls.push(L.id+(L.ano&&L.ano!==2025?'.'+L.ano:''));});});p.push('l='+ls.join(','));
   for(var n in BASES)if(BASES[n]===CURBASE&&n!=='Ruas')p.push('b='+encodeURIComponent(n));
-  if(SW.on)p.push('s='+(SW.src==='esri'?'e':'')+SW.a+'-'+SW.b);if(FX.pt)p.push('f='+FX.pt[0].toFixed(5)+','+FX.pt[1].toFixed(5));
+  if(SW.on)p.push('s='+(SW.src==='esri'?'e':'')+SW.a+'-'+SW.b);if(FX.pt)p.push('f='+FX.pt[0].toFixed(5)+','+FX.pt[1].toFixed(5));if(CMP.on)p.push('cmp=1');
   var h='#mapa?'+p.join('&');FX.lastHash=h;try{history.replaceState(null,'',h);}catch(e){}};if(now)go();else WH=setTimeout(go,400);}
 function readHash(){var h=location.hash;if(h===FX.lastHash)return;var i=h.indexOf('?');if(i<0||h.slice(1,i)!=='mapa')return;var q={};h.slice(i+1).split('&').forEach(function(kv){var a=kv.split('=');q[a[0]]=decodeURIComponent(a[1]||'');});
  if(q.l!=null){var want={};q.l.split(',').filter(Boolean).forEach(function(x){var a=x.split('.');want[a[0]]=a[1]?+a[1]:true;});
@@ -662,6 +697,7 @@ function readHash(){var h=location.hash;if(h===FX.lastHash)return;var i=h.indexO
  if(q.c){var c=q.c.split(',').map(Number);if(c.length>=3&&c.every(isFinite))MAP.setView([c[0],c[1]],c[2]);}
  if(q.s){SW.src=q.s.charAt(0)==='e'?'esri':'s2';var y=q.s.replace(/^e/,'').split('-');SW.a=y[0];SW.b=y[1];swSet(true);}else if(SW.on)swSet(false);
  if(q.q){var qi=document.getElementById('wgQ');if(qi){qi.value=q.q;fxBusca(q.q);if(window.innerWidth<=820)setTimeout(function(){var r=document.getElementById('wgRes');if(r)r.scrollIntoView({behavior:'smooth',block:'start'});},300);}}
+ if(q.cmp)setTimeout(function(){cmpSet(true);},300);else if(CMP.on)cmpSet(false);
  if(q.f){var f=q.f.split(',').map(Number);if(f.length===2&&f.every(isFinite))openFicha(f[0],f[1],'',!!q.c);}else if(FX.pt)fxClose();
  FX.lastHash=h;}
 function fxInit(){fxCss();
