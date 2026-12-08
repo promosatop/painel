@@ -12,12 +12,12 @@ function vivo(){if(feito)return;feito=true;
   sc.src='https://resources.cemaden.gov.br/dados/311_24.json?callback='+cb+'&_='+Date.now();sc.onerror=ko;document.head.appendChild(sc);}),20000)
  .then(function(d){var est=((d&&d.estacao)||[]).filter(function(x){return /OURO PRETO/i.test(x.cidade||'');}),ok=est.filter(function(x){return x.acumulado!=null;});
   if(!ok.length){set('pnChu','sem dado','Nenhum pluviômetro do município transmitindo agora');return;}
-  var mx=ok.reduce(function(a,x){return x.acumulado>a.acumulado?x:a;});
+  var mx=ok.reduce(function(a,x){return x.acumulado>a.acumulado?x:a;});try{window.dispatchEvent(new CustomEvent('psat-vivo',{detail:{chuva:+mx.acumulado,est:mx.nomeestacao}}));}catch(e){}
   set('pnChu',nf(mx.acumulado,1)+' mm',mx.acumulado<1?'Sem chuva relevante nos '+ok.length+' pluviômetros do município':'Maior acumulado, em '+esc(mx.nomeestacao)+' ('+ok.length+' pluviômetros)');}).catch(function(){falha('pnChu');});
  // Inmet
  tmo(fetch('https://apiprevmet3.inmet.gov.br/avisos/ativos').then(function(r){return r.json();}),25000).then(function(j){
   var as=[].concat(j.hoje||[],j.futuro||[]).filter(function(a){return (','+a.geocodes+',').indexOf(',3146107,')>=0;});if(!as.length)return;
-  var h=document.getElementById('pnInmet');h.innerHTML='<b>⚠️ Alerta do Inmet para Ouro Preto:</b> '+as.map(function(a){return esc(a.descricao)+' ('+esc(a.severidade)+')';}).filter(function(t,i,l){return l.indexOf(t)===i;}).slice(0,3).join('; ')+'. <a href="https://alertas2.inmet.gov.br" target="_blank" rel="noopener">Detalhes no Inmet</a>';h.hidden=false;}).catch(function(){});
+  var h=document.getElementById('pnInmet');h.innerHTML='<b>⚠️ Alerta do Inmet para Ouro Preto:</b> '+as.map(function(a){return esc(a.descricao)+' ('+esc(a.severidade)+')';}).filter(function(t,i,l){return l.indexOf(t)===i;}).slice(0,3).join('; ')+'. <a href="https://alertas2.inmet.gov.br" target="_blank" rel="noopener">Detalhes no Inmet</a>';h.hidden=false;var sv=as.filter(function(a){return /^(perigo|grande perigo)$/i.test((a.severidade||'').trim());});if(sv.length)try{window.dispatchEvent(new CustomEvent('psat-vivo',{detail:{inmet:sv.map(function(a){return a.descricao+' ('+a.severidade+')';}).filter(function(t,i,l){return l.indexOf(t)===i;}).slice(0,2).join('; ')+'. Acompanhe a chuva e as áreas suscetíveis a deslizamentos no mapa.'}}));}catch(e){}}).catch(function(){});
  // MapBiomas Alerta
  var cql="BBOX(geom,-43.94,-20.64,-43.40,-20.15,'CRS:84') AND (cities='Ouro Preto' OR cities LIKE 'Ouro Preto,%' OR cities LIKE '%,Ouro Preto' OR cities LIKE '%,Ouro Preto,%')";
  tmo(fetch('https://geoserver.alerta.mapbiomas.org/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=mapbiomas-alertas:dashboard-alert-shapefile&outputFormat=application/json&propertyName=area_ha,detected_at&CQL_FILTER='+encodeURIComponent(cql)).then(function(r){return r.json();}),30000)
