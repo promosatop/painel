@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: "17 9 * * 1"
   workflow_dispatch:
+    inputs:
+      fontes:
+        description: "Funções a rodar (separadas por espaço); vazio = todas"
+        required: false
+        default: ""
   push:
     branches: [main]
     paths: ["scripts/atualizar_dados.py", "scripts/avaliar_tendencias.py", ".github/workflows/atualizar-dados.yml"]
@@ -27,10 +32,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Instalar dependências
-        run: pip install shapely pyproj pillow numpy
+        run: pip install shapely pyproj pillow numpy openpyxl
       - name: Consultar as fontes e atualizar dados/
         id: atu
-        run: python scripts/atualizar_dados.py
+        run: python scripts/atualizar_dados.py ${{ github.event.inputs.fontes }}
       - name: Conferir os arquivos
         run: python scripts/validar_dados.py
       - name: Publicar o que mudou

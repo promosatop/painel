@@ -1119,6 +1119,75 @@ def custos_gestao():
     return mudou, f"{len(pares)} municípios de 50 a 150 mil hab.; anos {', '.join(map(str, anos_ok))}"
 
 
+def _agregado(tab, variaveis, classif, locs="N6[3146107,3140001,3131901]|N3[31]|N1[all]"):
+    url = (f"https://servicodados.ibge.gov.br/api/v3/agregados/{tab}/periodos/2022/variaveis/{variaveis}?"
+           + urllib.parse.urlencode({"localidades": locs, **({"classificacao": classif} if classif else {})}, safe="[]|,"))
+    out = []
+    for v in get_json(url):
+        for r in v["resultados"]:
+            cats = {c["id"]: list(c["categoria"].values())[0] for c in r["classificacoes"]}
+            for sr in r["series"]:
+                val = sr["serie"].get("2022")
+                out.append({"tabela": tab, "variavel": v["variavel"][:120], "unidade": v["unidade"], "local": sr["localidade"]["nome"],
+                            "cod": sr["localidade"]["id"], "cor_raca": cats.get("86", "Total"), "sexo": cats.get("2", "Total"),
+                            "classe": cats.get("386", ""), "valor": "" if val in (None, "-", "...", "X") else val})
+    return out
+
+
+def desigualdade():
+    """Censo 2022: distribuição da renda domiciliar per capita por classes de salário mínimo e por cor ou raça,
+    renda média e mediana, renda do trabalho por sexo e cor ou raça (Ouro Preto, Mariana, Itabirito, MG, Brasil),
+    e agregados por setor censitário de Ouro Preto (cor ou raça e rendimento do responsável)."""
+    linhas = []
+    linhas += _agregado(10296, "13604", "386[all]|86[95251,2776,2777,2779]|2[6794]")
+    linhas += _agregado(10295, "13431|13534|13604", "86[95251,2776,2777,2779]|2[6794]|58[95253]")
+    linhas += _agregado(10289, "13536|13537", "86[95251,2776,2777,2779]|2[6794,4,5]")
+    linhas += _agregado(10301, "13418", "", "N3[31]|N1[all]")
+    if len(linhas) < 300:
+        raise ValueError(f"poucas linhas do SIDRA ({len(linhas)})")
+    m1 = escrever("desigualdade_renda.csv", ["tabela", "variavel", "unidade", "local", "cod", "cor_raca", "sexo", "classe", "valor"], linhas)
+    # agregados por setor (universo)
+    base = "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/Agregados_por_Setor_csv/"
+    idx = get(base).decode("latin-1")
+    arqs = sorted(set(re.findall(r'href="(Agregados_por_setores_(?:basico|cor_ou_raca)_BR[^"]*\.zip)"', idx)))
+    setores = defaultdict(dict)
+    for a in arqs:
+        z = zipfile.ZipFile(io.BytesIO(get(base + a, timeout=900)))
+        for nome in z.namelist():
+            if not nome.lower().endswith(".csv"):
+                continue
+            with z.open(nome) as f:
+                txt = io.TextIOWrapper(f, encoding="latin-1", newline="")
+                cab = None
+                for row in csv.reader(txt, delimiter=";"):
+                    if cab is None:
+                        cab = row
+                        print(a, "colunas:", ", ".join(cab[:80]), flush=True)
+                        continue
+                    if row and row[0].startswith(COD["Ouro Preto"]):
+                        for k, v in zip(cab, row):
+                            if "basico" in a or k == "CD_SETOR" or k in ("V01317", "V01318", "V01319", "V01320", "V01321"):
+                                setores[row[0]][k] = v
+    if len(setores) < 150:
+        raise ValueError(f"poucos setores de Ouro Preto ({len(setores)})")
+    campos = sorted({k for d in setores.values() for k in d}, key=lambda k: (k != "CD_SETOR", k))
+    m2 = escrever("setores_censo2022_op.csv", campos, [setores[c] for c in sorted(setores)])
+    try:  # registra no log o significado das variáveis de rendimento
+        import openpyxl
+        dic_idx = get("https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/").decode("latin-1")
+        dic = re.findall(r'href="(dicionario_de_dados[^"]+\.xlsx)"', dic_idx)
+        if dic:
+            wb = openpyxl.load_workbook(io.BytesIO(get("https://ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/" + dic[-1])), read_only=True)
+            for ws in wb.worksheets:
+                for r in ws.iter_rows(values_only=True):
+                    t = " | ".join(str(x) for x in r if x is not None)
+                    if re.search(r"V06\d|V0131[7-9]|V0132[01]|rendimento", t, re.I):
+                        print("DIC:", t[:300], flush=True)
+    except Exception as e:
+        print("dicionário não lido:", e, flush=True)
+    return (m1 or m2), f"{len(linhas)} valores municipais; {len(setores)} setores, {len(campos)} variáveis"
+
+
 FONTES = [
     ("Cadastro estadual de barragens (IDE-Sisema)", "mineracao_barragens.csv", barragens),
     ("Processos minerários da ANM (IDE-Sisema)", "mineracao_processos_anm_fase.csv", processos_anm),
@@ -1136,6 +1205,7 @@ FONTES = [
     ("SGB/CPRM, suscetibilidade a deslizamentos (via Prefeitura)", "risco_deslizamento_cprm.png", risco_deslizamento),
     ("ANM, eventos minerários recentes", "tramitacao.json", tramitacao),
     ("SICONFI/DCA (Tesouro), custos do Legislativo e da Administração", "custos_gestao.csv", custos_gestao),
+    ("IBGE, Censo 2022: renda por cor ou raça e agregados por setor", "desigualdade_renda.csv", desigualdade),
 ]
 # CFEM por substância: o servidor da ANM derruba o download a partir do GitHub Actions
 # (conexão reiniciada). A função cfem() fica disponível para rodar à mão:
