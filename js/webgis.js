@@ -106,7 +106,7 @@ function css(){var s=document.createElement('style');s.textContent=[
 '.wg{display:grid;grid-template-columns:300px 1fr;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"start map" "side map";gap:12px}',
 '.wg-start{grid-area:start}.wg-side{grid-area:side}.wg-mapw{grid-area:map}@media (min-width:821px){#v-mapa .wg{height:660px}}',
 '.wg-side{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:12px 14px;min-height:0;overflow:auto;font-size:13px}',
-'.wg-start .wg-busca{margin:0;background:var(--surface-1)}.wg-pre{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.wg-pre .wg-btn{text-align:left;padding:7px 8px;line-height:1.25}',
+'.wg-start .wg-busca{margin:0;background:var(--surface-1)}.wg-pre{display:block;margin-top:10px}.wg-pre select{width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:8px 9px;min-height:40px;border:1px solid var(--brand);border-radius:8px;background:var(--page);color:var(--text-primary);cursor:pointer}',
 '.wg-side h4{margin:12px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink)}',
 '.wg-side h4:first-child{margin-top:0}',
 '.wg-it{margin:3px 0}.wg-it label{display:flex;gap:7px;align-items:flex-start;cursor:pointer;line-height:1.3}',
@@ -545,7 +545,7 @@ function preset(k){var P=PRESETS[k];if(!P)return;var d=document.getElementById('
 function fxSideHtml(){return '<div class="wg-busca"><b>Comece por aqui</b><div style="font-weight:600;font-size:13px;margin:2px 0 6px">📍 O que vale no meu endereço?</div><form id="wgBusca"><input id="wgQ" type="search" placeholder="Rua e número, CEP ou bairro" aria-label="Buscar endereço em Ouro Preto"><button class="wg-btn pri">Buscar</button></form>'+
  '<div class="wg-bb"><button type="button" class="wg-btn" id="wgGps">Onde estou</button><button type="button" class="wg-btn" id="wgLink">Copiar link do mapa</button></div><div id="wgRes"></div>'+
  '<p class="sub" style="margin:6px 0 0;font-size:11.5px">Ou clique num ponto do mapa e escolha "Ficha deste lugar". <b>Não é levantamento oficial:</b> para fins legais, consulte a Prefeitura.</p>'+
- '<div class="wg-pre">'+Object.keys(PRESETS).map(function(k){return '<button type="button" class="wg-btn" data-pre="'+k+'">'+PRESETS[k].t+'</button>';}).join('')+'</div><p class="sub" id="wgPd" style="margin:4px 0 0;font-size:11.5px"></p></div>';}
+ '<label class="wg-pre"><span class="wg-vh">Atalhos de temas do mapa</span><select id="wgPre"><option value="">Ver um tema pronto no mapa…</option>'+Object.keys(PRESETS).map(function(k){return '<option value="'+k+'">'+PRESETS[k].t+'</option>';}).join('')+'</select></label><p class="sub" id="wgPd" style="margin:4px 0 0;font-size:11.5px"></p></div>';}
 function fetchT(u,ms){var c=window.AbortController?new AbortController():null;var t=setTimeout(function(){if(c)c.abort();},ms||30000);return fetch(u,c?{signal:c.signal}:{}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);return r;});}
 function retry(fn){return fn().catch(function(){return new Promise(function(ok){setTimeout(ok,1500);}).then(fn);});}
 function getGJ(id,url){if(GJ[id])return Promise.resolve(GJ[id]);return fetch(url).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){GJ[id]=d;return d;});}
@@ -783,7 +783,7 @@ function fxInit(){fxCss();
  document.getElementById('wgGps').addEventListener('click',function(e){fxGps(e.target);});
  document.getElementById('wgLink').addEventListener('click',function(e){copyLink(e.target);});
  document.getElementById('wgSwipe').addEventListener('click',function(){swSet(!SW.on);});
- document.getElementById('wgStart').addEventListener('click',function(e){var b=e.target.closest('[data-pre]');if(b)preset(b.dataset.pre);});
+ document.getElementById('wgStart').addEventListener('change',function(e){if(e.target.id==='wgPre'&&e.target.value)preset(e.target.value);});
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.wg-fxbtn');if(b)openFicha(+b.dataset.la,+b.dataset.lo,'');});
  MAP.on('moveend zoomend',function(){writeHash();});MAP.on('move zoom resize viewreset',swClip);
  var fab=document.createElement('button');fab.type='button';fab.id='wgFab';fab.setAttribute('aria-controls','wgSide');fab.setAttribute('aria-expanded','false');document.querySelector('.wg-mapw').appendChild(fab);fab.addEventListener('click',function(){drawer(true);});
