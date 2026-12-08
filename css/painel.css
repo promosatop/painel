@@ -447,3 +447,5 @@ nav.tabs button.cta[aria-selected="true"]{box-shadow:0 0 0 2px #fff inset}
 
 .pv-more{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 @media(max-width:560px){.pv-more{font-size:0}.pv-more::after{content:'+ obras';font-size:11px}}
+
+.so-conv{margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--brand);background:color-mix(in srgb,var(--brand) 6%,transparent);color:var(--text-primary)}

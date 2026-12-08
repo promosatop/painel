@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="PromoSAT-OP">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=44">
+<link rel="stylesheet" href="css/painel.css?v=45">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=2">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icones-site/favicon-16x16.png?v=2">
@@ -148,7 +148,7 @@
   </div>
   <div class="go-grid">
     <button class="go" data-goto="mapa"><b>Mapa interativo</b><span>Mais de 40 camadas, com chuva, alertas e focos de queimada ao vivo</span></button>
-    <a class="go" href="promosat-op_2026_estado_socioambiental_ouro_preto.pdf" target="_blank" rel="noopener"><b>Relatório 2026</b><span>A análise completa, com métodos e referências, em PDF</span></a>
+    <button class="go" data-goto="relatorios"><b>Relatório 2026</b><span>Em revisão: a versão corrigida sai em breve</span></button>
     <button class="go" data-goto="sobre"><b>Sobre o PromoSAT-OP</b><span>Quem faz, de onde vêm os dados e como citar</span></button>
   </div>
 </section>
@@ -212,9 +212,9 @@
     <ul class="small" style="margin:0 0 8px 18px;line-height:1.5">
       <li><b>Revisão do Plano Diretor:</b> o plano é de 2006 e a revisão, iniciada em 2023, ainda não foi concluída. O cumprimento do prazo legal já é um indicador do núcleo.</li>
       <li><b>Planos de mobilidade e de habitação:</b> em elaboração, dentro do pacote de leis urbanísticas em revisão.</li>
-      <li><b>Plano Municipal de Saneamento Básico:</b> revisão prevista na readequação do contrato com a Saneouro.</li>
+      <li><b>Plano Municipal de Saneamento Básico:</b> a revisão (PLAMSAB) foi apresentada em audiência pública na Câmara em 15/12/2025 e aprovada pelo Comusa em 18/9/2026.</li>
       <li><b>Plano de Apoio à Diversificação Econômica (PADE):</b> política pública desde 2023, com eixos de agropecuária, rejeitos, empreendedorismo, turismo e tecnologia. Já define um indicador por eixo, mas ainda sem valores de partida nem metas publicados.</li>
-      <li><b>Plano Municipal da Mata Atlântica:</b> lançado com apoio do IEF.</li>
+      <li><b>Plano Municipal da Mata Atlântica:</b> aprovado pelo Codema em 28/3/2025 e instituído pela Lei Municipal nº 1.609, de 18/12/2025.</li>
     </ul>
     <p class="sub" style="margin:0">Quando qualquer um deles publicar metas com prazo, pode entrar como indicador de resposta.</p>
     <div class="src"><span>Fontes: Prefeitura de Ouro Preto; <a href="https://pade.com.br/">pade.com.br</a>; Itatiaia Ouro Preto; Agência Minas.</span></div>
@@ -555,7 +555,7 @@
     <h3>O que está em jogo</h3>
     <ul class="pt-list" style="margin-bottom:0">
       <li><b>Meta legal distante.</b> O marco do saneamento (Lei nº 14.026/2020) exige 90% da população com coleta e tratamento de esgoto até 2033. Pelo Censo, o esgotamento adequado passou de 75,6% em 2010 para 77,4% em 2022: faltam 12,6 pontos em 11 anos, depois de um avanço de 1,8 ponto em 12.</li>
-      <li><b>Concessão e plano.</b> Os serviços da sede estão concedidos à Saneouro desde 2020, por 35 anos. A revisão do Plano Municipal de Saneamento, publicada em 2025 para consulta, prevê cerca de R$ 383 milhões em 20 anos, R$ 183 milhões para esgoto, mas a maior parte das metas ainda não tem percentuais nem prazos.</li>
+      <li><b>Concessão e plano.</b> Os serviços da sede estão concedidos à Saneouro desde 2020, por 35 anos. A revisão do Plano Municipal de Saneamento (PLAMSAB), apresentada em audiência pública na Câmara em dezembro de 2025 e aprovada pelo Comusa em setembro de 2026, prevê cerca de R$ 383 milhões em 20 anos, R$ 183 milhões para esgoto. Na versão de consulta analisada pelo PromoSAT-OP, a maior parte das metas ainda não tinha percentuais nem prazos; a versão aprovada será conferida na próxima atualização.</li>
       <li><b>Zona rural sem rede.</b> Os cerca de 7.300 moradores rurais dependem de poços e nascentes. As nascentes, os rios e as outorgas de uso da água podem ser vistos no <button class="linkbtn lk" data-goto="mapa">Mapa interativo</button>, no grupo "Água e risco".</li>
       <li><b>Receita perdida.</b> O ICMS Ecológico exige tratamento de esgoto para pelo menos 50% da população urbana. O relatório recomenda pactuar com a concessionária metas anuais de tratamento e de redução de perdas.</li>
     </ul>
@@ -742,6 +742,7 @@
     <div class="tablewrap" id="cuTab" style="display:block;overflow-x:auto"></div>
     <p class="sub" id="cuSerie"></p>
     <p class="sub">Despesa liquidada em <span id="cuAno"></span>, em valores correntes, nas funções 01 (Legislativa, quase toda ela o custo da Câmara Municipal) e 04 (Administração: gabinete, planejamento, finanças, compras, pessoal e demais atividades-meio da Prefeitura), dividida pela população estimada pelo IBGE. A despesa total exclui as operações intraorçamentárias. Leia com cuidado: a Constituição (art. 29-A) limita o gasto das câmaras a uma fração das receitas do município (7% até 100 mil habitantes), então municípios com orçamentos maiores, como os mineradores, tendem a ter câmaras mais caras por habitante; a coluna “% da despesa” compensa parte desse efeito. A classificação na função Administração também varia de prefeitura para prefeitura, o que pede cautela nas comparações individuais. Os dados são atualizados toda semana.</p>
+    <p class="sub so-conv">A Câmara e a Prefeitura estão convidadas a comentar estes números. Respostas e correções serão publicadas aqui e no <button class="linkbtn lk" data-goto="correcoes">registro de correções</button>.</p>
     <div class="src"><span>Fontes: Secretaria do Tesouro Nacional, SICONFI, Declaração de Contas Anuais (Anexo I-E); IBGE, estimativas de população.</span></div>
   </div>
   <div id="financas">
@@ -806,7 +807,7 @@
     </tbody></table></div>
     <p class="sub">Orçamento da Prefeitura Municipal de Ouro Preto, exercício de 2025, valores acumulados até dezembro. “Orçado na LOA” é a despesa autorizada na lei orçamentária; “dotação final” é o crédito disponível depois dos remanejamentos e suplementações do ano. Remanejar créditos é normal na execução do orçamento; o que chama atenção é o sentido: as ações ligadas ao passivo encolheram, e a pavimentação mais que triplicou. Para comparação, a Prefeitura empenhou R$ 929 milhões em 2025. Fonte: Portal da Transparência da Prefeitura (GRP), Balancete de Despesas Completo, consultado em 8/12/2026.</p>
     <h4 class="pv-h">Nível 2. As grandes obras: o que os problemas exigem</h4>
-    <p class="sub" style="margin-top:0">É aqui que está a maior parte do passivo. O Plano Municipal de Saneamento de 2013 dá uma primeira conta para a drenagem e o esgoto; para os demais itens, o PromoSAT-OP segue levantando estimativas em fontes públicas. A revisão desse plano (PLAMSAB 2024–2044, elaborada pelo consórcio Consane) lista programas e ações para os quatro eixos, mas a versão em consulta ainda não traz valores: o capítulo de investimentos informa que eles seriam definidos com a Secretaria de Meio Ambiente em 2025 e inseridos depois.</p>
+    <p class="sub" style="margin-top:0">É aqui que está a maior parte do passivo. O Plano Municipal de Saneamento de 2013 dá uma primeira conta para a drenagem e o esgoto; para os demais itens, o PromoSAT-OP segue levantando estimativas em fontes públicas. A revisão desse plano (PLAMSAB 2024–2044, elaborada pelo consórcio Consane) lista programas e ações para os quatro eixos, mas a versão de consulta analisada pelo PromoSAT-OP não trazia valores: o capítulo de investimentos informava que eles seriam definidos com a Secretaria de Meio Ambiente e inseridos depois. O plano foi aprovado pelo Comusa em setembro de 2026, e a versão aprovada será conferida na próxima atualização.</p>
     <div class="tablewrap" style="display:block;overflow-x:auto"><table class="data pv-t"><thead><tr><th>Grande obra</th><th style="text-align:right">Estimativa</th><th>Situação</th></tr></thead><tbody>
       <tr><td><b>Drenagem urbana</b><br><span class="sub">microdrenagem e canais na sede e nos distritos</span></td><td class="n">R$ 23 mi<br><span class="sub" style="font-weight:400">no mínimo</span></td><td>O programa de drenagem do Plano Municipal de Saneamento de 2013 somava R$ 11,7 milhões (cerca de R$ 23 milhões em 2025), quase todo em manutenção, limpeza e controle da água da chuva nos lotes: não inclui obras de macrodrenagem, que nunca foram orçadas. A drenagem é da Prefeitura: não está na concessão da Saneouro. A revisão do Plano de Saneamento prevê, como ação imediata, contratar um Plano Municipal de Drenagem, que ainda não existe. A revisão do Plano Diretor prioriza obras de macrodrenagem na <b>bacia do Rio Maracujá</b>, por causa das inundações em Amarantina, e a separação das redes mistas de esgoto e chuva.</td></tr>
       <tr><td><b>Mobilidade e transporte</b><br><span class="sub">calçadas, acessibilidade, ligações com os distritos, transporte coletivo</span></td><td class="n pv-lev">em levantamento</td><td>O novo Plano Diretor de Mobilidade Urbana está sendo elaborado na revisão do Plano Diretor. O caderno de proposições (consulta pública, 2026) já aponta obras, ainda sem custo: <b>requalificação das vias arteriais</b> Rua Tombadouro (Cachoeira do Campo), ruas Francisco Coelho e Padre Pedrosa (Amarantina) e Rua Padre Rolim (sede), com calçadas, travessias seguras e moderação de tráfego; <b>tratamento das travessias urbanas da BR-356</b>; <b>bolsões de estacionamento</b> e pontos de integração para ônibus de turismo; <b>ciclovias</b>; e <b>novas conexões viárias</b> para desafogar a rede. O plano anterior (2014–2016) foi arquivado sem ser executado.</td></tr>
@@ -857,6 +858,7 @@
     <p class="sub" id="indLead" style="color:var(--text-primary);font-size:14.5px;line-height:1.55;margin-top:0">Carregando…</p>
     <div id="indCorpo"></div>
     <p class="sub">Indicação é o pedido formal de um vereador ao Executivo: uma obra, um reparo, um serviço. Não é uma obra feita nem prometida, e o número de pedidos não mede sozinho a necessidade de um lugar. O PromoSAT-OP leu as ementas das indicações publicadas desde 2021, localizou cada uma pelo distrito, bairro ou rua citado e classificou o tema por palavras-chave: uma classificação automática, que pode errar em casos isolados. Não são publicados o texto das indicações nem os nomes dos autores. Atualização manual, porque o sistema da Câmara não aceita consultas automáticas.</p>
+    <p class="sub so-conv">A Câmara, os vereadores e a Prefeitura estão convidados a comentar esta leitura. Respostas e correções serão publicadas aqui e no <button class="linkbtn lk" data-goto="correcoes">registro de correções</button>.</p>
     <div class="src"><span>Fonte: Câmara Municipal de Ouro Preto, sistema SIGLA (matérias legislativas, tipo Indicação), consultado em 8/12/2026; classificação PromoSAT-OP. <a href="dados/indicacoes_bairros.csv">baixar dados (CSV)</a></span></div>
   </div>
   <div class="card so-principio" style="margin-top:16px">
@@ -916,7 +918,7 @@
     <div class="card">
       <h3>O Estado Socioambiental do Território Ouro-pretano (2026)</h3>
       <p class="sub">Edição atual, revista em dezembro de 2026: 38 indicadores em seis cadeias, escolhidos pelo protocolo de indicadores 2.0, com dados até 2025.</p>
-      <div class="src"><a class="linkbtn" href="promosat-op_2026_estado_socioambiental_ouro_preto.pdf" target="_blank" rel="noopener">Baixar o relatório de 2026 (PDF, 15 MB)</a> · <a href="https://doi.org/10.5281/zenodo.24848451" target="_blank" rel="noopener">DOI 10.5281/zenodo.24848451</a></div>
+      <p class="sub" style="color:var(--text-primary);margin-top:8px"><b>Em revisão.</b> O PDF do relatório de 2026 saiu temporariamente do ar para atualização e correções, e volta em breve numa nova versão. Os números do painel já estão atualizados.</p>
     </div>
     <div class="card">
       <h3>Relatório de 2022</h3>
@@ -957,7 +959,7 @@
       <h3 style="margin-top:12px">Créditos</h3>
       <p class="sub" style="color:var(--text-primary)">Coordenação: Alberto Fonseca, Laboratório Interdisciplinar de Gestão Ambiental (LiGA), Departamento de Engenharia Ambiental, Universidade Federal de Ouro Preto. O PromoSAT teve apoio financeiro do CNPq (processo 311990/2021-5).</p>
       <p class="sub" style="color:var(--text-primary)">Uso de inteligência artificial: o painel foi desenvolvido com apoio de IA (Claude, da Anthropic) na programação, no processamento dos dados e na redação de textos. O conteúdo é de responsabilidade da coordenação do PromoSAT-OP, e os dados e scripts estão abertos para conferência.</p>
-      <p class="sub" style="color:var(--text-primary)">Relatório completo: <a href="promosat-op_2026_estado_socioambiental_ouro_preto.pdf" target="_blank" rel="noopener">O Estado Socioambiental do Território Ouro-pretano (PDF)</a></p>
+      <p class="sub" style="color:var(--text-primary)">Relatório completo: <i>O Estado Socioambiental do Território Ouro-pretano</i> (2026), em revisão; a versão corrigida volta em breve na aba <button class="linkbtn lk" data-goto="relatorios">Relatórios</button>.</p>
       <h3 style="margin-top:12px" id="privacidade">Privacidade e dados pessoais (LGPD)</h3>
       <div class="sub" style="color:var(--text-primary);line-height:1.55">
       <p style="margin:0 0 8px"><b>Quem é responsável.</b> O painel é um projeto de extensão da Universidade Federal de Ouro Preto (UFOP), coordenado pelo Laboratório Interdisciplinar de Gestão Ambiental (LiGA). Dúvidas, correções e pedidos sobre dados pessoais: <a href="mailto:alberto.fonseca@ufop.edu.br">alberto.fonseca@ufop.edu.br</a>. Você também pode procurar o encarregado de proteção de dados da UFOP.</p>
@@ -980,7 +982,7 @@
       <div class="fo-g"><h4>Mineração</h4><ul><li><b><a href="https://app.anm.gov.br/dadosabertos/" target="_blank" rel="noopener">ANM, Cadastro Mineiro e SIGMINE</a></b>: processos minerários, fases, substâncias e movimentações</li><li><b><a href="https://feam.br" target="_blank" rel="noopener">Feam, cadastro de barragens</a></b>: barragens, classes e dano potencial</li><li><b><a href="https://idesisema.meioambiente.mg.gov.br" target="_blank" rel="noopener">Planos de emergência de barragens (PAE)</a></b>: zonas de autossalvamento e manchas de inundação</li></ul></div>
       <div class="fo-g"><h4>Riscos e clima</h4><ul><li><b><a href="https://www.gov.br/cemaden" target="_blank" rel="noopener">Cemaden</a></b>: pluviômetros, chuva das últimas 24 horas, ao vivo</li><li><b><a href="https://alertas2.inmet.gov.br" target="_blank" rel="noopener">Inmet</a></b>: alertas meteorológicos, ao vivo</li><li><b><a href="https://www.sgb.gov.br" target="_blank" rel="noopener">Serviço Geológico do Brasil (SGB/CPRM)</a></b>: suscetibilidade a deslizamentos (2024) e áreas de risco (2021)</li><li><b><a href="https://www.ouropreto.mg.gov.br" target="_blank" rel="noopener">Plano Municipal de Redução de Riscos (PMRR, 2023)</a></b>: áreas e intervenções de risco</li></ul></div>
       <div class="fo-g"><h4>Território, patrimônio e participação</h4><ul><li><b><a href="https://webgis.ouropreto.mg.gov.br" target="_blank" rel="noopener">Prefeitura de Ouro Preto, IDE-OP e webGIS municipal</a></b>: zoneamento de 2011 (LC nº 93/2011), bairros, tombamentos, bens inventariados, UCs municipais, balneabilidade</li><li><b><a href="https://fjp.mg.gov.br" target="_blank" rel="noopener">Fundação João Pinheiro (FJP)</a></b>: limites dos distritos</li><li><b><a href="https://www.gov.br/iphan" target="_blank" rel="noopener">Iphan</a></b>: perímetro tombado federal e bens tombados</li><li><b><a href="https://www.iepha.mg.gov.br" target="_blank" rel="noopener">Iepha-MG</a></b>: perímetro tombado estadual</li><li><b><a href="https://sistemasigla.com.br" target="_blank" rel="noopener">Câmara Municipal de Ouro Preto, sistema SIGLA</a></b>: indicações dos vereadores à Prefeitura</li><li><b><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap e Nominatim</a></b>: mapa de fundo, cachoeiras, trilhas e mirantes, busca de endereços (© colaboradores, ODbL)</li><li><b><a href="https://viacep.com.br" target="_blank" rel="noopener">ViaCEP</a></b>: busca por CEP</li><li><b><a href="https://www.kobotoolbox.org" target="_blank" rel="noopener">KoboToolbox</a></b>: formulário de relatos da aba Participe!</li></ul></div>
-      <div class="fo-g"><h4>Planos, estudos e imprensa</h4><ul><li><b>Plano Municipal de Saneamento Básico (2013) e revisão PLAMSAB (Consane, 2025)</b>: custos e ações de saneamento</li><li><b>Revisão do Plano Diretor, Caderno de Proposições (2026) e PPA 2026–2029 (Lei nº 1.612/2025)</b>: planejamento municipal</li><li><b>Levantamentos de minas históricas</b>: Cota (2014), Takano (2016), Ferreira (2017), Barbosa (2018–2020), Giannecchini e Guia</li><li><b>Imprensa local e regional</b>: Itatiaia, Agência Minas, Estado de Minas, O Espeto, Lampião, Mais Minas, pade.com.br</li><li><b><a href="https://doi.org/10.5281/zenodo.24848451" target="_blank" rel="noopener">Relatório PromoSAT-OP 2026</a></b>: métodos, referências completas e o protocolo de indicadores</li></ul></div>
+      <div class="fo-g"><h4>Planos, estudos e imprensa</h4><ul><li><b>Plano Municipal de Saneamento Básico (2013) e revisão PLAMSAB (Consane, 2025)</b>: custos e ações de saneamento</li><li><b>Revisão do Plano Diretor, Caderno de Proposições (2026) e PPA 2026–2029 (Lei nº 1.612/2025)</b>: planejamento municipal</li><li><b>Levantamentos de minas históricas</b>: Cota (2014), Takano (2016), Ferreira (2017), Barbosa (2018–2020), Giannecchini e Guia</li><li><b>Imprensa local e regional</b>: Itatiaia, Agência Minas, Estado de Minas, O Espeto, Lampião, Mais Minas, pade.com.br</li><li><b>Relatório PromoSAT-OP 2026</b> (em revisão): métodos, referências completas e o protocolo de indicadores</li></ul></div>
     </div>
   </div>
   <div class="grid g2" style="margin-top:16px">
