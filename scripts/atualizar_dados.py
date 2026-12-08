@@ -1070,6 +1070,55 @@ def tramitacao():
     return True, f"mineração: {len(minera)} eventos em 12 meses ({sum(x['relevante'] for x in minera)} relevantes)"
 
 
+def custos_gestao():
+    """Despesa liquidada com Legislativo (função 01) e Administração (função 04) por habitante,
+    Ouro Preto e os municípios mineiros de 50 a 150 mil habitantes (SICONFI/DCA, Anexo I-E)."""
+    d = get_json("https://apisidra.ibge.gov.br/values/t/6579/n6/in%20n3%2031/v/9324/p/all")
+    pop = defaultdict(dict)
+    nomes = {}
+    for r in d[1:]:
+        if r.get("V") in (None, "", "...", "-"):
+            continue
+        pop[r["D1C"]][int(r["D3C"])] = float(r["V"])
+        nomes[r["D1C"]] = re.sub(r"\s*-\s*MG$", "", r["D1N"])
+    ult = max(max(v) for v in pop.values())
+    pares = sorted(c for c, v in pop.items() if 50000 <= v.get(ult, 0) <= 150000)
+    if COD["Ouro Preto"] not in pares or len(pares) < 30:
+        raise ValueError(f"grupo de comparação estranho ({len(pares)} municípios)")
+    anos = list(range(HOJE.year - 3, HOJE.year))  # a DCA do ano anterior sai até abril
+    linhas = []
+    for a in anos:
+        for c in pares:
+            try:
+                itens = dca(a, c, "DCA-Anexo I-E")
+            except Exception:
+                continue
+            v = {}
+            for x in itens:
+                if x.get("coluna") != "Despesas Liquidadas":
+                    continue
+                conta = str(x.get("conta") or "")
+                chave = {"Despesas Exceto Intraorçamentárias": "despesa_total", "01 - Legislativa": "legislativo",
+                         "04 - Administração": "administracao", "04.122 - Administração Geral": "adm_geral"}.get(conta)
+                if chave:
+                    v[chave] = float(x["valor"] or 0)
+            if not v.get("despesa_total"):
+                continue
+            hab = pop[c].get(a) or pop[c].get(ult)
+            linhas.append({"ano": a, "cod_ibge": c, "municipio": nomes[c], "populacao": int(hab),
+                           **{k: round(v.get(k, 0), 2) for k in ("legislativo", "administracao", "adm_geral", "despesa_total")}})
+            time.sleep(0.3)
+    op = [l for l in linhas if l["cod_ibge"] == COD["Ouro Preto"]]
+    if not op:
+        raise ValueError("sem dados de Ouro Preto")
+    por_ano = Counter(l["ano"] for l in linhas)
+    anos_ok = sorted(a for a, n in por_ano.items() if n >= 30)
+    linhas = [l for l in linhas if l["ano"] in anos_ok]
+    mudou = escrever("custos_gestao.csv", ["ano", "cod_ibge", "municipio", "populacao", "legislativo",
+                                           "administracao", "adm_geral", "despesa_total"], linhas)
+    return mudou, f"{len(pares)} municípios de 50 a 150 mil hab.; anos {', '.join(map(str, anos_ok))}"
+
+
 FONTES = [
     ("Cadastro estadual de barragens (IDE-Sisema)", "mineracao_barragens.csv", barragens),
     ("Processos minerários da ANM (IDE-Sisema)", "mineracao_processos_anm_fase.csv", processos_anm),
@@ -1086,6 +1135,7 @@ FONTES = [
     ("OpenStreetMap e UFOP, atrativos naturais", "mapa_atrativos.json", atrativos),
     ("SGB/CPRM, suscetibilidade a deslizamentos (via Prefeitura)", "risco_deslizamento_cprm.png", risco_deslizamento),
     ("ANM, eventos minerários recentes", "tramitacao.json", tramitacao),
+    ("SICONFI/DCA (Tesouro), custos do Legislativo e da Administração", "custos_gestao.csv", custos_gestao),
 ]
 # CFEM por substância: o servidor da ANM derruba o download a partir do GitHub Actions
 # (conexão reiniciada). A função cfem() fica disponível para rodar à mão:
