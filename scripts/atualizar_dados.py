@@ -1193,6 +1193,134 @@ def desigualdade():
     return (m1 or m2), f"{len(linhas)} valores municipais; {len(setores)} setores, {len(campos)} variáveis"
 
 
+IND_TEMAS = [
+    ("Risco, encostas e Defesa Civil", r"conten[cç]|encosta|desliz|arrimo|defesa civil|\brisco|desabament|desmoron|vistoria"),
+    ("Drenagem e enchentes", r"boca[s]? de lobo|bueiro|drenag|pluvia|enchente|alagament|galeria|inunda"),
+    ("Água e esgoto", r"\b[aá]gua\b|abastecimento|esgoto|saneouro|fossa|hidr[oô]metro|caixa d"),
+    ("Iluminação", r"ilumina|l[aâ]mpada|\bposte|lumin[aá]ria|cemig"),
+    ("Limpeza, capina e lixo", r"capina|ro[cç]ad|limpeza|\blixo|lixeira|coleta|entulho|varri[cç]|ca[cç]amba"),
+    ("Trânsito e transporte", r"[oô]nibus|transporte|sinaliza|faixa[s]? de pedestre|quebra.mola|redutor|tr[aâ]nsito|estacionament|placa|sem[aá]foro|mobilidade"),
+    ("Ruas, calçadas e estradas", r"pavimenta|cal[cç]ament|asfalt|buraco|recape|via[s]? p[uú]blica|estrada|passeio|cal[cç]ada|escadari|guarda.corpo|corrim[aã]o|ponte|\brua\b|travessa|beco|meio.fio"),
+    ("Saúde", r"sa[uú]de|\bposto\b|\bubs\b|psf|m[eé]dic|hospital|ambul[aâ]ncia|vacina|farm[aá]cia"),
+    ("Educação", r"escola|creche|educa[cç]|ensino|alun"),
+    ("Esporte, lazer e cultura", r"quadra|\bcampo\b|pra[cç]a|academia|esport|lazer|cultur|festa|evento|parque|playground"),
+    ("Meio ambiente e animais", r"[aá]rvore|poda|animal|animais|c[aã]es|gatos|ambiental|nascente|c[oó]rrego|rio\b|zoonose|castra"),
+]
+IND_BAIRROS_AMBIG = {"CENTRO", "BARRA", "LAGOA", "DORES", "PILAR", "ROSÁRIO", "PIEDADE", "SÃO FRANCISCO", "SANTA CRUZ", "TAVARES", "CABEÇAS", "TAQUARAL", "SARAMENHA", "BAUXITA"}
+IND_ALIAS = {"NOSSA SENHORA DA PIEDADE": "PIEDADE", "TREZE DE MAIO": "XIII DE MAIO", "13 DE MAIO": "XIII DE MAIO", "NOSSA SENHORA DAS DORES": "DORES",
+             "MORRO SAO SEBASTIAO": "MORRO SAO SEBASTIAO", "SAO JOAO": "MORRO SÃO JOÃO", "MORRO DA QUEIMADA": "MORRO DA QUEIMADA", "VILA ITACOLOMY": "JARDIM ITACOLOMI",
+             "VILA ITACOLOMI": "JARDIM ITACOLOMI", "ITACOLOMY": "JARDIM ITACOLOMI", "NOSSA SENHORA DO PILAR": "PILAR", "NOSSA SENHORA DO ROSARIO": "ROSÁRIO", "ANTONIO DIAS": "ANTONIO DIAS"}
+
+
+def indicacoes():
+    """Indicações da Câmara Municipal (SIGLA), desde 2021, agregadas por bairro (sede) ou distrito e por tema.
+    Não publica o texto das indicações nem os autores: só contagens."""
+    pm = json.load(open(os.path.join(DADOS, "mapa_pmop_ficha.json"), encoding="utf-8"))
+    bairros = sorted({b["nome"] for b in pm["camadas"]["bai"]})
+    mm = json.load(open(os.path.join(DADOS, "mapa_mineracao.json"), encoding="utf-8"))
+    distritos = sorted({d["nome"] for d in mm["distritos"]} - {"Ouro Preto", "Sede"})
+    # ruas da sede (CNEFE) -> bairro oficial, pelo ponto mediano dos endereços da rua
+    def _aneis(g):
+        cs = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+        return [r for p in cs for r in p]
+    def _dentro(an, x, y):
+        c = False
+        for r in an:
+            for i in range(len(r)):
+                x1, y1 = r[i][0], r[i][1]; x2, y2 = r[i - 1][0], r[i - 1][1]
+                if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+                    c = not c
+        return c
+    bpol = [(b["nome"], _aneis(b["g"])) for b in pm["camadas"]["bai"]]
+    cn = json.load(open(os.path.join(DADOS, "enderecos_cnefe.json"), encoding="utf-8"))
+    rua_bairro = {}
+    for nome, loc, pts in cn["ruas"]:
+        if not pts:
+            continue
+        cont = Counter()
+        for _, x, y in pts:
+            lo, la = x / 1e5 - 43.94, y / 1e5 - 20.64
+            hit = next((b for b, an in bpol if _dentro(an, lo, la)), None)
+            if hit:
+                cont[hit] += 1
+        if cont:
+            b, n = cont.most_common(1)[0]
+            if n >= 0.6 * sum(cont.values()):
+                rua_bairro[norm(nome)] = b
+    ruas_ord = sorted(rua_bairro, key=len, reverse=True)
+    print("ruas da sede com bairro:", len(rua_bairro), flush=True)
+    pad_b = []
+    for b in bairros:
+        nb = norm(b)
+        rx = (r"\bbairro\s+(d[aeo]s?\s+)?" if b in IND_BAIRROS_AMBIG else r"\b") + re.escape(nb) + r"\b"
+        pad_b.append((b, re.compile(rx)))
+    for a, b in IND_ALIAS.items():
+        pad_b.append((b, re.compile(r"\b" + re.escape(norm(a)) + r"\b")))
+    pad_d = [(d, re.compile(r"\b" + re.escape(norm(d)) + r"\b")) for d in distritos]
+    pad_d.append(("Santa Rita de Ouro Preto", re.compile(r"\bsanta rita\b")))
+    pad_d.append(("Lavras Novas", re.compile(r"\bchapada\b")))
+    temas = [(t, re.compile(r, re.I)) for t, r in IND_TEMAS]
+    base = "https://sistemasigla.com.br/site/projetos_lei/materias_legislativas.php?tipo=8&numero=&ano=&data_inicial=&data_final=&assunto=&autor=&ordenar=&pag="
+    ano0 = 2021
+    vistos, linhas = set(), []
+    for pag in range(1, 2000):
+        html = get(base + str(pag), timeout=60).decode("utf-8", "replace")
+        rows = re.findall(r"<tr[^>]*>(.*?)</tr>", html, re.S)
+        achou, fim = 0, False
+        for r in rows:
+            tds = [re.sub(r"<[^>]+>", " ", t) for t in re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)]
+            tds = [" ".join(__import__("html").unescape(t).split()) for t in tds]
+            if len(tds) < 3 or not re.match(r"\d\d/\d\d/\d{4}$", tds[0]):
+                continue
+            achou += 1
+            ano = int(tds[0][6:])
+            if ano < ano0:
+                fim = True
+                continue
+            k = (ano, tds[1])
+            if k in vistos:
+                continue
+            vistos.add(k)
+            linhas.append((ano, tds[2]))
+        if fim or not achou:
+            break
+        time.sleep(0.2)
+    if len(linhas) < 500:
+        raise ValueError(f"poucas indicações ({len(linhas)})")
+    agg = Counter()
+    sem_local = []
+    for ano, txt in linhas:
+        t = norm(txt)
+        tema = next((nm for nm, rx in temas if rx.search(txt)), "Outros")
+        local, tipo = None, None
+        ds = [d for d, rx in pad_d if rx.search(t)]
+        if ds:
+            local, tipo = ds[0], "distrito"
+        else:
+            bs = [b for b, rx in pad_b if rx.search(t)]
+            rua = None if bs else next((r for r in ruas_ord if len(r) > 8 and re.search(r"\b" + re.escape(r) + r"\b", t)), None)
+            if bs:
+                local, tipo = bs[0], "bairro"
+            elif rua:
+                local, tipo = rua_bairro[rua], "bairro"
+            elif re.search(r"\bsede\b|\bdistritos\b|munic[ií]pio|cidade|todos os bairros", t):
+                local, tipo = "Município (geral)", "geral"
+            else:
+                local, tipo = "Local não identificado", "nd"
+                sem_local.append(txt)
+        agg[(ano, tipo, local, tema)] += 1
+    out = [{"ano": a, "tipo_local": tp, "local": l, "tema": tm, "indicacoes": n} for (a, tp, l, tm), n in sorted(agg.items())]
+    tot = len(linhas)
+    por_tipo = Counter()
+    for (a, tp, l, tm), n in agg.items():
+        por_tipo[tp] += n
+    print("indicações:", tot, dict(por_tipo), flush=True)
+    for x in sem_local[:25]:
+        print("SEM LOCAL:", x[:160], flush=True)
+    mudou = escrever("indicacoes_bairros.csv", ["ano", "tipo_local", "local", "tema", "indicacoes"], out)
+    return mudou, f"{tot} indicações desde {ano0}; {por_tipo['bairro'] + por_tipo['distrito']} com bairro ou distrito"
+
+
 FONTES = [
     ("Cadastro estadual de barragens (IDE-Sisema)", "mineracao_barragens.csv", barragens),
     ("Processos minerários da ANM (IDE-Sisema)", "mineracao_processos_anm_fase.csv", processos_anm),
@@ -1211,6 +1339,7 @@ FONTES = [
     ("ANM, eventos minerários recentes", "tramitacao.json", tramitacao),
     ("SICONFI/DCA (Tesouro), custos do Legislativo e da Administração", "custos_gestao.csv", custos_gestao),
     ("IBGE, Censo 2022: renda por cor ou raça e agregados por setor", "desigualdade_renda.csv", desigualdade),
+    ("Câmara Municipal (SIGLA), indicações por bairro e tema", "indicacoes_bairros.csv", indicacoes),
 ]
 # CFEM por substância: o servidor da ANM derruba o download a partir do GitHub Actions
 # (conexão reiniciada). A função cfem() fica disponível para rodar à mão:
