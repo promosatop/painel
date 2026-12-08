@@ -31,7 +31,7 @@ var G=[
  ['Mann-Kendall',/Mann-Kendall/,'Teste estatístico que indica se uma série de anos tem tendência de alta ou de queda que não se explica pelo acaso.'],
  ['Inclinação de Sen',/inclinação de Sen/i,'Variação média por ano numa série, calculada de forma pouco sensível a valores extremos.'],
  ['Gini',/\b(índice de )?Gini\b/i,'Medida de desigualdade de renda que vai de 0 (todos ganham igual) a 1 (uma só pessoa concentra toda a renda). O PromoSAT-OP calcula o Gini a partir das faixas de rendimento do Censo 2022.'],
- ['Setor censitário',/setor(es)? censitários?/i,'Menor unidade territorial do Censo do IBGE, com algumas centenas de domicílios, desenhada para ser percorrida por um recenseador. O painel usa os 201 setores de Ouro Preto com dados de 2022.'],
+ ['Setor censitário',/setor(es)? censitários?/i,'Menor unidade territorial do Censo do IBGE, com algumas centenas de domicílios, desenhada para ser percorrida por um recenseador. O painel usa os setores de Ouro Preto do Censo 2022.'],
  ['Renda do responsável',/renda (mediana |média )?do responsável/i,'Rendimento mensal da pessoa responsável pelo domicílio, como o IBGE publica por setor censitário. Não é a renda per capita da família.'],
  ['Negros (pretos e pardos)',/\bnegr[oa]s\b/i,'Soma das pessoas que se declaram pretas e pardas no Censo, como fazem o IBGE e o Estatuto da Igualdade Racial.'],
  ['Índice de dissimilaridade',/índice de dissimilaridade/i,'Medida de segregação: a porcentagem de um grupo que precisaria mudar de setor para que dois grupos ficassem distribuídos igualmente pelo território. Vai de 0 (nenhuma segregação) a 100.'],
