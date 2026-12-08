@@ -6,6 +6,16 @@ var REL=[],UCM=null,MAP=null,LOADED=false,ACTIVE={},GEO=null,ZON=null,LEG=null,B
 var ZCOR={ZPAM:'#2e7d32',ZPE:'#7b1fa2',ZA1:'#c62828',ZA2:'#ef6c00',ZAR1:'#f9a825',ZAR2:'#fdd835',ZAR3:'#fff59d',ZDE:'#5d4037',ZIE:'#1565c0',ZIM:'#6d4c41'};
 var ZNOME={ZPAM:'Zona de Proteção Ambiental',ZPE:'Zona de Proteção Especial',ZA1:'Zona de Adensamento 1',ZA2:'Zona de Adensamento 2',ZAR1:'Zona de Adensamento Restrito 1',ZAR2:'Zona de Adensamento Restrito 2',ZAR3:'Zona de Adensamento Restrito 3',ZDE:'Zona de Desenvolvimento Educacional',ZIE:'Zona de Intervenção Especial',ZIM:'Zona de Interesse Mineral'};
 var MBC={3:'Formação florestal',4:'Formação savânica',5:'Mangue',6:'Floresta alagável',9:'Silvicultura',11:'Campo alagado e área pantanosa',12:'Formação campestre',15:'Pastagem',19:'Lavoura temporária',20:'Cana',21:'Mosaico de usos',23:'Praia, duna e areal',24:'Área urbanizada',25:'Outras áreas não vegetadas',29:'Afloramento rochoso',30:'Mineração',31:'Aquicultura',33:'Rio, lago e oceano',35:'Dendê',36:'Lavoura perene',39:'Soja',40:'Arroz',41:'Outras lavouras temporárias',46:'Café',47:'Citrus',48:'Outras lavouras perenes',49:'Restinga arbórea',50:'Restinga herbácea',62:'Algodão',75:'Usina fotovoltaica'};
+/* LGPD: nas consultas às camadas da IDE-Sisema, nunca exibir CPF/CNPJ nem nome de pessoa física */
+var PRIV_DOC=/^(cpf_?cnpj|cpfcnpj|cpf|cnpj|doc_fiscal|documento|num_doc)$/i,
+ PRIV_NOME=/^(nome_pf_pj|requerente|fiscalizad|nome_fisc|autorizado|demandante|resp|resp_grt|titular|interessad|proprietar|usuario|empreended|portanter)$/i,
+ PJ_RX=/\b(ltda|s\.?\s?\/?a\.?|eireli|me|epp|cia|companhia|minera[çc][ãa]o|mineradora|minera[çc][õo]es|empresa|ind[úu]stria|com[ée]rcio|cooperativa|associa[çc][ãa]o|funda[çc][ãa]o|instituto|universidade|munic[íi]pio|prefeitura|estado|uni[ãa]o|cons[óo]rcio|servi[çc]os|engenharia|construtora|holding|participa[çc][õo]es|saneamento|energia|cemig|copasa|vale|gerdau|samarco|usiminas|anglo|igreja|condom[íi]nio|sociedade|grupo)\b/i;
+function privProps(P,id){var o={},doc='',pj=null;for(var k in P)if(PRIV_DOC.test(k)&&P[k])doc=String(P[k]).replace(/\D/g,'');
+ if(doc)pj=doc.length>11;
+ for(var k in P){var v=P[k];if(PRIV_DOC.test(k))continue;
+  if(PRIV_NOME.test(k)||(id==='anm'&&k==='nome')){if(v===null||v==='')continue;var ehPJ=pj!==null?pj:PJ_RX.test(String(v));o[k]=ehPJ?v:'pessoa física (nome não exibido)';continue;}
+  o[k]=v;}
+ return o;}
 var SKIP=['fid','gid','objectid','id','the_geom','geom'];
 var GCOR=['#dc3c3d','#f18a59','#4E6BDB','#0aac23','#fbb315','#a8a39b'];
 var GRUPOS=[
@@ -337,7 +347,7 @@ function featureInfo(e){
  Promise.all(act.map(function(L){var n=wmsName(L);
   var u=IDE+'?service=WMS&version=1.1.1&request=GetFeatureInfo&layers='+n+'&query_layers='+n+'&styles=&srs=EPSG:4326&bbox='+bbox+'&width='+sz.x+'&height='+sz.y+'&x='+Math.round(pt.x)+'&y='+Math.round(pt.y)+'&info_format=application/json&feature_count=3&buffer=6';
   return fetch(u).then(function(r){return r.json();}).then(function(j){return {L:L,f:(j.features||[])};}).catch(function(){return {L:L,f:[],err:true};});}))
- .then(function(rs){var h='';rs.forEach(function(r){if(!r.f.length)return;r.f.forEach(function(f){h+='<h5>'+esc(r.L.n)+'</h5><table>';var k=0;for(var p in f.properties){var v=f.properties[p];if(v===null||v===''||SKIP.indexOf(p.toLowerCase())>=0||p.toLowerCase().indexOf('shape_')===0)continue;if(++k>14)break;if(p==='elev'){p='Altitude';v=nfd(v)+' m';}if(p==='class_dec'){p='Declividade';v=({1:'Plano (0–3%)',2:'Suave ondulado (3–8%)',3:'Ondulado (8–20%)',4:'Forte ondulado (20–45%)',5:'Montanhoso (45–75%)',6:'Escarpado (acima de 75%)'})[v]||v;}if(r.L.id==='mb'&&p==='GRAY_INDEX'){p='Classe';v=(MBC[v]||'Código')+' ('+v+')';}h+='<tr><td>'+esc(p)+'</td><td>'+esc(v)+'</td></tr>';}h+='</table>';});});
+ .then(function(rs){var h='';rs.forEach(function(r){if(!r.f.length)return;r.f.forEach(function(f){h+='<h5>'+esc(r.L.n)+'</h5><table>';var k=0,PR=privProps(f.properties,r.L.id);for(var p in PR){var v=PR[p];if(v===null||v===''||SKIP.indexOf(p.toLowerCase())>=0||p.toLowerCase().indexOf('shape_')===0)continue;if(++k>14)break;if(p==='elev'){p='Altitude';v=nfd(v)+' m';}if(p==='class_dec'){p='Declividade';v=({1:'Plano (0–3%)',2:'Suave ondulado (3–8%)',3:'Ondulado (8–20%)',4:'Forte ondulado (20–45%)',5:'Montanhoso (45–75%)',6:'Escarpado (acima de 75%)'})[v]||v;}if(r.L.id==='mb'&&p==='GRAY_INDEX'){p='Classe';v=(MBC[v]||'Código')+' ('+v+')';}h+='<tr><td>'+esc(p)+'</td><td>'+esc(v)+'</td></tr>';}h+='</table>';});});
   pop.setContent('<div class="wg-pop">'+fb+(h||'Nenhum dado das camadas ligadas neste ponto.')+'</div>');});
 }
 function bases(){
@@ -568,7 +578,7 @@ function fxRemote(la,lo,live){
  pend('s5',1);Promise.all([wfsBox('ide_2103_mg_outorgas_uso_recursos_hidricos_pto',la,lo,500,300).catch(function(){return null;}),wfsBox('ide_1902_mg_areas_contaminadas_reabilitadas_pto',la,lo,1000,100).catch(function(){return null;})]).then(function(r){if(!live())return;
   if(r[0]){var n=r[0].filter(function(f){var p=ptOf(f);return p&&dm(la,lo,p[0],p[1])<=500;}).length;add('s5','Outorgas de uso da água (500 m)',n?nfd(n)+' captação(ões) ou lançamento(s) registrados no Igam':'Nenhuma registrada');}
   if(r[1]){var cs=r[1].map(function(f){var p=ptOf(f);return p?{p:f.properties,d:dm(la,lo,p[0],p[1])}:null;}).filter(function(x){return x&&x.d<=1000;}).sort(function(a,b){return a.d-b.d;});
-   add('s5','Áreas contaminadas ou reabilitadas (1 km)',cs.length?'<ul>'+cs.map(function(x){return '<li>'+esc(x.p.dnm_area||x.p.resp)+': '+esc(x.p.classif||x.p.etpa_grt||'')+' · '+fdist(x.d)+'</li>';}).join('')+'</ul>':'Nenhuma no cadastro da Feam',cs.some(function(x){return !/Reabilitada/i.test(x.p.classif||'');})?'al':'');}
+   add('s5','Áreas contaminadas ou reabilitadas (1 km)',cs.length?'<ul>'+cs.map(function(x){return '<li>'+esc(x.p.dnm_area||privProps({resp:x.p.resp,cnpj:x.p.cnpj}).resp||'Área cadastrada')+': '+esc(x.p.classif||x.p.etpa_grt||'')+' · '+fdist(x.d)+'</li>';}).join('')+'</ul>':'Nenhuma no cadastro da Feam',cs.some(function(x){return !/Reabilitada/i.test(x.p.classif||'');})?'al':'');}
   pend('s5',-1);});}
 /* --- busca e geolocalização --- */
 var CNE=null;
