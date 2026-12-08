@@ -417,3 +417,10 @@ nav.tabs button.cta[aria-selected="true"]{box-shadow:0 0 0 2px #fff inset}
 .pn-row .pn-part>div{min-width:220px}
 .pn-row+.pn-inmet{margin-top:10px}
 @media(max-width:900px){.pn-row{grid-template-columns:1fr}}
+
+/* Sobre: lista completa de fontes */
+.fo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 28px;margin-top:8px}
+.fo-g h4{margin:12px 0 6px;font-size:14px;letter-spacing:.03em;text-transform:uppercase;color:var(--brand-ink)}
+.fo-g ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.5;color:var(--text-primary)}.fo-g li{margin-bottom:5px}
+.fo-g a{color:var(--brand-ink)}
+:root[data-theme="dark"] .fo-g h4,:root[data-theme="dark"] .fo-g a{color:#f0a070}
