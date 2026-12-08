@@ -22,14 +22,15 @@ function go(){
   function rel(k){var r=op[k]/M[k];return r>=2?brl(r,1)+' vezes a mediana':r>=1.1?brl((r-1)*100)+'% acima da mediana':r<=0.9?brl((1-r)*100)+'% abaixo da mediana':'perto da mediana';}
   document.getElementById('cuLead').innerHTML='Em '+ano+', a Câmara Municipal de Ouro Preto custou <b>R$ '+brl(op.leg_h)+' por habitante</b> ('+pct(op.leg_p)+' da despesa do município), '+rel('leg_h')+' dos '+N+' municípios mineiros de 50 a 150 mil habitantes (R$ '+brl(M.leg_h)+'); é o '+P.leg_h+'.º maior valor do grupo. A função Administração custou <b>R$ '+brl(op.adm_h)+' por habitante</b> ('+pct(op.adm_p)+' da despesa), '+rel('adm_h')+' (R$ '+brl(M.adm_h)+'; '+P.adm_h+'.º de '+N+'). Como parcela da despesa total, que desconta o tamanho do orçamento, Ouro Preto fica em '+P.leg_p+'.º no Legislativo e em '+P.adm_p+'.º na Administração.';
   // faixas de pontos
-  function strip(k,tit,fmt){var a=L.map(function(r){return r[k];}),mx=Math.max.apply(null,a)*1.04;
+  var MXG=Math.max.apply(null,L.map(function(r){return Math.max(r.leg_h,r.adm_h);}))*1.04;
+  function strip(k,tit,fmt){var mx=MXG;
    var s='<div class="cu-s"><div class="cu-st">'+tit+'</div><div class="cu-tr">';
    L.slice().sort(function(x,y){return VIZ.indexOf(x.m)-VIZ.indexOf(y.m);}).forEach(function(r){var v=VIZ.indexOf(r.m)>=0,o=r.m==='Ouro Preto';
     s+='<i class="'+(o?'cu-op':v?'cu-viz':'')+'" style="left:'+(r[k]/mx*100).toFixed(2)+'%" title="'+r.m+': '+fmt(r[k])+'"></i>';});
    s+='<b class="cu-md" style="left:'+(M[k]/mx*100).toFixed(2)+'%" title="Mediana: '+fmt(M[k])+'"></b></div>';
    s+='<div class="cu-lb"><span>0</span><span>'+fmt(mx)+'</span></div></div>';return s;}
   var hab=function(v){return 'R$ '+brl(v);};
-  document.getElementById('cuStrips').innerHTML=strip('leg_h','Legislativo, R$ por habitante',hab)+strip('adm_h','Administração, R$ por habitante',hab);
+  document.getElementById('cuStrips').innerHTML=strip('leg_h','Legislativo, R$ por habitante',hab)+strip('adm_h','Administração, R$ por habitante',hab)+'<div class="cu-lb" style="margin-top:-6px"><span></span><span>Mesma escala nos dois gráficos</span></div>';
   // tabela
   var rows=VIZ.map(function(m){return L.filter(function(r){return r.m===m;})[0];}).filter(Boolean);
   var h='<table class="data gc-t"><thead><tr><th>Município</th><th>Legislativo<br>R$/hab</th><th>Legislativo<br>% da despesa</th><th>Administração<br>R$/hab</th><th>Administração<br>% da despesa</th></tr></thead><tbody>';
