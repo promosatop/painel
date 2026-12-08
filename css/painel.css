@@ -370,3 +370,4 @@ nav.tabs button.cta[aria-selected="true"]{box-shadow:0 0 0 2px #fff inset}
 .cu-leg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
 .cu-leg i,.cu-leg .cu-md{position:relative;top:0;margin:0;display:inline-block}
 .cu-leg .cu-md{height:12px}
+.cu-leg i.cu-op,.cu-leg i.cu-viz{top:0;margin:0}
