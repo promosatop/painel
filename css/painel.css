@@ -333,3 +333,18 @@ nav.tabs button.cta[aria-selected="true"]{box-shadow:0 0 0 2px #fff inset}
 .pn-part>div{flex:1;display:flex;flex-direction:column;gap:3px}.pn-part b{font-size:16px}.pn-part span{font-size:13.5px;color:var(--text-secondary);line-height:1.4}
 .pn-part .pn-btn{white-space:nowrap;font-size:16px;padding:12px 22px}
 @media(max-width:640px){.pn-part{flex-direction:column;align-items:stretch}.pn-part .pn-btn{width:100%}}
+
+/* Soluções: passivo de investimentos */
+.pv{border-left:4px solid var(--critical-ink)}
+.pv-lead{font-size:16px;line-height:1.55;margin:4px 0 14px;max-width:880px}
+.pv-chart{display:grid;gap:9px;margin:6px 0}
+.pv-row{display:grid;grid-template-columns:minmax(180px,330px) 1fr 120px;gap:10px;align-items:center;font-size:13.5px}
+.pv-track{display:flex;height:22px;background:var(--page);border-radius:5px;overflow:hidden}
+.pv-bar{height:100%}.pv-pass{background:var(--critical)}.pv-pass2{background:var(--critical);opacity:.35}
+.pv-cap{background:var(--brand)}.pv-cap2{background:var(--brand);opacity:.7}.pv-cap3{background:var(--brand);opacity:.45}
+.pv-v{font-weight:650;text-align:right;white-space:nowrap}
+.pv-h{margin:18px 0 8px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-secondary)}
+.pv-t td.n{text-align:right;white-space:nowrap;font-weight:650}.pv-t td{vertical-align:top}.pv-tot td{font-weight:700;border-top:2px solid var(--border)}
+.pv-ul{margin:0;padding-left:18px;display:grid;gap:8px;line-height:1.5;font-size:14.5px}
+.pv-conv{margin-top:14px;padding:10px 14px;border-radius:10px;background:var(--page);font-size:14px;line-height:1.5}
+@media(max-width:640px){.pv-row{grid-template-columns:1fr;gap:3px}.pv-v{text-align:left}}
