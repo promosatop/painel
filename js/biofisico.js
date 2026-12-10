@@ -82,6 +82,23 @@ function bio(){Promise.all([get('dados/biodiversidade_resumo.csv'),get('dados/bi
  document.getElementById('bioTiles').innerHTML=tiles;document.getElementById('bioLer').innerHTML=ler;
 });}
 
+function flora(){Promise.all([get('dados/flora_levantamento_lista.csv'),get('dados/flora_levantamento_ameacadas.csv'),get('dados/flora_levantamento_endemicas_op.csv'),get('dados/flora_levantamento_familias.csv'),get('dados/flora_levantamento_exoticas.csv')]).then(function(R){
+ var L=R[0],A=R[1],E=R[2],F=R[3],X=R[4];if(!L.length){var c=document.getElementById('floraLev');if(c)c.hidden=true;return;}
+ var cat={CR:0,EN:0,VU:0};A.forEach(function(r){cat[r.categoria_mma2022]++;});
+ var mg=L.filter(function(r){return r.endemica_mg==='sim';}).length;
+ document.getElementById('flTiles').innerHTML=tile(nf(L.length,0),'táxons de plantas vasculares nativas na lista preliminar (cerca de 31% das espécies de Minas Gerais)','Echternacht e Ramos (2024)')+
+  tile(nf(A.length,0),'espécies ameaçadas pela lista nacional: '+cat.CR+' criticamente em perigo, '+cat.EN+' em perigo e '+cat.VU+' vulneráveis','Portaria MMA nº 148/2022')+
+  tile(nf(E.length,0),'espécies endêmicas do município, só conhecidas em Ouro Preto; outras '+nf(mg,0)+' só existem em Minas Gerais','Echternacht e Ramos (2024)')+
+  tile(nf(X.length,0),'espécies exóticas registradas (cultivadas e naturalizadas), que não são nativas do Brasil','Echternacht e Ramos (2024)');
+ var top=F.slice(0,10);
+ hbar('cFlFam',{items:top.map(function(r){return {label:r.familia,v:+r.taxons};}),fmt:function(d){return nf(d.v,0);},tip:function(d){return '<b>'+esc(d.label)+'</b><br>'+nf(d.v,0)+' espécies nativas';}});
+ TABLES['cFlFam']=function(){return tableHTML(['Família','Espécies nativas'],F.map(function(r){return [r.familia,nf(+r.taxons,0)];}));};
+ hbar('cFlCat',{items:[{label:'Criticamente em perigo (CR)',v:cat.CR,color:'--critical'},{label:'Em perigo (EN)',v:cat.EN,color:'--serious'},{label:'Vulnerável (VU)',v:cat.VU,color:'--warning'}],fmt:function(d){return nf(d.v,0);},tip:function(d){return '<b>'+esc(d.label)+'</b><br>'+nf(d.v,0)+' espécies';}});
+ var CN={CR:'Criticamente em perigo',EN:'Em perigo',VU:'Vulnerável'};
+ document.getElementById('flAm').innerHTML='<table class="data"><thead><tr><th>Espécie</th><th>Família</th><th>Categoria (lista nacional)</th><th>Endêmica de Ouro Preto</th></tr></thead><tbody>'+A.map(function(r){return '<tr><td><i>'+esc(r.especie)+'</i> <span class="sub">'+esc(r.autor)+'</span></td><td>'+esc(r.familia)+'</td><td>'+CN[r.categoria_mma2022]+' ('+r.categoria_mma2022+')</td><td>'+(r.endemica_ouro_preto?'sim':'')+'</td></tr>';}).join('')+'</tbody></table>';
+ document.getElementById('flEn').innerHTML='<table class="data"><thead><tr><th>Espécie</th><th>Família</th><th>Categoria (lista nacional)</th></tr></thead><tbody>'+E.map(function(r){return '<tr><td><i>'+esc(r.especie)+'</i> <span class="sub">'+esc(r.autor)+'</span></td><td>'+esc(r.familia)+'</td><td>'+(r.categoria_mma2022?CN[r.categoria_mma2022]+' ('+r.categoria_mma2022+')':'não avaliada')+'</td></tr>';}).join('')+'</tbody></table>';
+});}
+
 var CATN={CR:'Criticamente em perigo',EN:'Em perigo',VU:'Vulnerável'};
 function vitrine(){get('dados/especies_vitrine.csv').then(function(V){var t=document.getElementById('vitTrilho');if(!t)return;
  if(!V.length){var c=document.getElementById('vitrine');if(c)c.hidden=true;return;}
@@ -96,7 +113,7 @@ function vitrine(){get('dados/especies_vitrine.csv').then(function(V){var t=docu
 }
 
 var feito={};
-function check(){[['v-energia',energia],['v-biodiversidade',function(){bio();vitrine();}]].forEach(function(x){var s=document.getElementById(x[0]);if(s&&s.classList.contains('on')&&!feito[x[0]]){feito[x[0]]=1;x[1]();}});}
+function check(){[['v-energia',energia],['v-biodiversidade',function(){bio();vitrine();flora();}]].forEach(function(x){var s=document.getElementById(x[0]);if(s&&s.classList.contains('on')&&!feito[x[0]]){feito[x[0]]=1;x[1]();}});}
 document.addEventListener('click',function(){setTimeout(check,40);});
 window.addEventListener('hashchange',function(){setTimeout(check,60);});
 window.addEventListener('load',function(){setTimeout(check,200);});
