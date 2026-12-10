@@ -453,8 +453,8 @@ function init(){
    if(t.dataset.op)setOp(findL(t.dataset.op),t.value);
    if(t.dataset.per){var Lp=findL(t.dataset.per);Lp.per=t.value;if(ACTIVE[Lp.id])toggle(Lp,true);}
    if(t.dataset.ano){var L=findL(t.dataset.ano);L.ano=+t.value;if(ACTIVE[L.id])toggle(L,true);}});
- var PLAY=null;
- side.addEventListener('click',function(e){var b=e.target.closest('[data-play]');if(!b)return;var L=findL(b.dataset.play),sel=side.querySelector('[data-ano="'+L.id+'"]');
+ var PLAY=null,side=document.getElementById('wgSide');
+ if(side)side.addEventListener('click',function(e){var b=e.target.closest('[data-play]');if(!b)return;var L=findL(b.dataset.play),sel=side.querySelector('[data-ano="'+L.id+'"]');
   if(PLAY){clearInterval(PLAY);PLAY=null;b.textContent='▶';b.setAttribute('aria-label','Animar os anos de 1985 a 2025');return;}
   if(!ACTIVE[L.id]){var cb=side.querySelector('[data-l="'+L.id+'"]');if(cb)cb.checked=true;}
   var y=(L.ano>=2025||!ACTIVE[L.id])?1985:L.ano;b.textContent='❚❚';b.setAttribute('aria-label','Pausar a animação');
