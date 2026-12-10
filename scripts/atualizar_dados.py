@@ -1805,6 +1805,156 @@ def biodiversidade():
 
 
 
+# ------------------------------------------------- diversificação econômica: índice de dependência da mineração
+MUN_DIV = {"Ouro Preto": "3146107", "Mariana": "3140001", "Itabirito": "3131901", "Congonhas": "3118007",
+           "Ouro Branco": "3145901", "Nova Lima": "3144805", "Itabira": "3131703"}
+COMEX = "https://api-comexstat.mdic.gov.br/cities"
+CAP_MINERAIS = {"25", "26", "71", "72", "76", "81"}  # minerais, minérios, pedras e metais preciosos, ferro e aço, alumínio, outros metais
+SH4_MINERAIS = {"2818"}  # alumina
+
+
+def _cempre_tabelas():
+    """Tabelas do Cadastro Central de Empresas por seção da CNAE com dados municipais (série antiga e nova)."""
+    lista = get_json("https://servicodados.ibge.gov.br/api/v3/agregados?pesquisa=CL")
+    out = []
+    for g in lista:
+        for t in g.get("agregados", []):
+            n = norm(t["nome"])
+            if n.startswith("unidades locais, pessoal ocupado total e assalariado, salarios") and "cnae 2.0" in n:
+                meta = get_json(f"https://servicodados.ibge.gov.br/api/v3/agregados/{t['id']}/metadados")
+                if "N6" in meta.get("nivelTerritorial", {}).get("Administrativo", []):
+                    out.append(meta)
+    if not out:
+        raise ValueError("tabelas do CEMPRE por seção não encontradas")
+    return sorted(out, key=lambda m: int(m["periodicidade"]["inicio"]))
+
+
+def _cempre_secoes():
+    """{(municipio, ano): {'po': {secao: v}, 'sal': {secao: v}, 'ul': {secao: v}}} com 'Total' entre as seções."""
+    dados = defaultdict(lambda: {"po": {}, "sal": {}, "ul": {}})
+    for meta in _cempre_tabelas():
+        tid = meta["id"]
+        var = {}
+        for v in meta["variaveis"]:
+            n = norm(v["nome"])
+            if n == "pessoal ocupado total":
+                var["po"] = v["id"]
+            elif n.startswith("salarios e outras remuneracoes") and "percentual" not in n:
+                var["sal"] = v["id"]
+            elif n == "numero de unidades locais":
+                var["ul"] = v["id"]
+        cl = next(c for c in meta["classificacoes"] if "cnae" in norm(c["nome"]))
+        cats = {c["id"]: c["nome"] for c in cl["categorias"] if norm(c["nome"]) == "total" or re.match(r"^[A-U] ", c["nome"])}
+        ini, fim = meta["periodicidade"]["inicio"], meta["periodicidade"]["fim"]
+        for k, vid in var.items():
+            url = (f"https://servicodados.ibge.gov.br/api/v3/agregados/{tid}/periodos/{ini}-{fim}/variaveis/{vid}"
+                   f"?localidades=N6[{','.join(MUN_DIV.values())}]&classificacao={cl['id']}[{','.join(str(c) for c in cats)}]")
+            res = get_json(url, timeout=300)
+            for r in res[0]["resultados"]:
+                cid = int(list(r["classificacoes"][0]["categoria"].keys())[0])
+                sec = "Total" if norm(cats[cid]) == "total" else cats[cid][0]
+                for s in r["series"]:
+                    m = next(n for n, c in MUN_DIV.items() if c == s["localidade"]["id"])
+                    for ano, v in s["serie"].items():
+                        try:
+                            dados[(m, int(ano))][k][sec] = float(v)
+                        except ValueError:
+                            pass
+    return dados
+
+
+def _comex_minerais():
+    """{(municipio, ano): (total_usd, minerais_usd)} das exportações por município do exportador."""
+    out = {}
+    ini, fim = 2006, HOJE.year - 1
+    for nome, cod in MUN_DIV.items():
+        body = {"flow": "export", "monthDetail": False, "period": {"from": f"{ini}-01", "to": f"{fim}-12"},
+                "filters": [{"filter": "city", "values": [int(cod)]}], "details": ["heading"], "metrics": ["metricFOB"]}
+        req = urllib.request.Request(COMEX, data=json.dumps(body).encode(), headers={**UA, "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=300) as r:
+            lst = json.loads(r.read())["data"]["list"]
+        tot, mi = defaultdict(float), defaultdict(float)
+        for x in lst:
+            a, v = int(x["year"]), float(x["metricFOB"])
+            h = str(x.get("headingCode") or "").zfill(4)
+            tot[a] += v
+            if h[:2] in CAP_MINERAIS or h in SH4_MINERAIS:
+                mi[a] += v
+        for a in tot:
+            out[(nome, a)] = (tot[a], mi[a])
+        time.sleep(2)
+    return out
+
+
+def diversificacao():
+    """Índice de dependência da mineração: quatro componentes, cada um normalizado de 0 a 100 entre os
+    municípios de comparação no período (min–máx), e o índice como média simples dos quatro."""
+    comp = defaultdict(dict)
+    # 1. fiscal: CFEM na receita corrente (SICONFI, DCA Anexo I-C, receitas brutas realizadas)
+    for ano in range(2013, HOJE.year):
+        for m, c in MUN_DIV.items():
+            try:
+                ic = dca(ano, c, "DCA-Anexo I-C")
+            except Exception:
+                continue
+            br = [x for x in ic if x["coluna"] == "Receitas Brutas Realizadas"]
+            rc = [x["valor"] for x in br if str(x["cod_conta"]).startswith("RO1.0.0.0.00")]
+            cf = [x["valor"] for x in br if str(x["cod_conta"]).startswith("RO1.7.1.2.51")]
+            if rc and rc[0] > 0:
+                comp[(m, ano)]["fiscal_cfem_pct"] = round((cf[0] if cf else 0) / rc[0] * 100, 2)
+        time.sleep(0.5)
+    # 2 e 4. renda do trabalho e concentração (CEMPRE)
+    for (m, ano), d in _cempre_secoes().items():
+        po, sal, ul = d["po"], d["sal"], d["ul"]
+        if sal.get("Total") and "B" in sal:
+            comp[(m, ano)]["massa_salarial_extrativa_pct"] = round(sal["B"] / sal["Total"] * 100, 2)
+        if po.get("Total"):
+            if "B" in po:
+                comp[(m, ano)]["emprego_extrativo_pct"] = round(po["B"] / po["Total"] * 100, 2)
+            secs = [v for k, v in po.items() if k != "Total"]
+            cobertura = sum(secs) / po["Total"]
+            if cobertura >= 0.9:  # seções sigilosas (X) ficam de fora; exige 90% do emprego identificado
+                comp[(m, ano)]["hhi_emprego"] = round(sum((v / po["Total"]) ** 2 for v in secs) * 100, 2)
+            comp[(m, ano)]["po_total"] = po["Total"]
+            for k, sec in (("po_turismo", "I"), ("po_informacao", "J")):
+                if sec in po:
+                    comp[(m, ano)][k] = po[sec]
+            if ul.get("Total"):
+                comp[(m, ano)]["unidades_locais"] = ul["Total"]
+            if "J" in ul:
+                comp[(m, ano)]["ul_informacao"] = ul["J"]
+    # 3. exportações (Comex Stat)
+    for (m, ano), (tot, mi) in _comex_minerais().items():
+        comp[(m, ano)]["exportacoes_usd"] = round(tot)
+        if tot > 0:
+            comp[(m, ano)]["exportacoes_minerais_pct"] = round(mi / tot * 100, 2)
+    C = ["fiscal_cfem_pct", "massa_salarial_extrativa_pct", "exportacoes_minerais_pct", "hhi_emprego"]
+    linhas = []
+    for (m, ano), d in sorted(comp.items(), key=lambda x: (list(MUN_DIV).index(x[0][0]), x[0][1])):
+        linhas.append({"municipio": m, "ano": ano, **{k: d.get(k, "") for k in C + ["emprego_extrativo_pct", "exportacoes_usd", "po_total",
+                       "po_turismo", "po_informacao", "unidades_locais", "ul_informacao"]}})
+    escrever("diversificacao_componentes.csv", ["municipio", "ano"] + C + ["emprego_extrativo_pct", "exportacoes_usd", "po_total", "po_turismo",
+             "po_informacao", "unidades_locais", "ul_informacao"], linhas)
+    # normalização min–máx no painel de comparação, só anos com os quatro componentes para todos os municípios
+    anos = sorted({r["ano"] for r in linhas if all(r[k] != "" for k in C)})
+    anos = [a for a in anos if sum(1 for r in linhas if r["ano"] == a and all(r[k] != "" for k in C)) == len(MUN_DIV)]
+    pan = [r for r in linhas if r["ano"] in anos]
+    if not pan:
+        raise ValueError("nenhum ano com os quatro componentes para todos os municípios")
+    lim = {k: (min(float(r[k]) for r in pan), max(float(r[k]) for r in pan)) for k in C}
+    idx = []
+    for r in pan:
+        nz = {k: (float(r[k]) - lim[k][0]) / (lim[k][1] - lim[k][0]) * 100 if lim[k][1] > lim[k][0] else 0 for k in C}
+        idx.append({"municipio": r["municipio"], "ano": r["ano"], "indice": round(sum(nz.values()) / len(C), 1),
+                    **{"n_" + k: round(v, 1) for k, v in nz.items()}})
+    escrever("diversificacao_indice.csv", ["municipio", "ano", "indice"] + ["n_" + k for k in C], idx)
+    op = [r for r in idx if r["municipio"] == "Ouro Preto"]
+    rank = sorted([r for r in idx if r["ano"] == anos[-1]], key=lambda r: -r["indice"])
+    pos = next(i for i, r in enumerate(rank) if r["municipio"] == "Ouro Preto") + 1
+    return True, f"índice {anos[0]}–{anos[-1]}; Ouro Preto {op[-1]['indice']} em {anos[-1]} ({pos}º de {len(rank)} mais dependente)"
+
+
+
 FONTES = [
     ("Cadastro estadual de barragens (IDE-Sisema)", "mineracao_barragens.csv", barragens),
     ("Processos minerários da ANM (IDE-Sisema)", "mineracao_processos_anm_fase.csv", processos_anm),
@@ -1827,6 +1977,7 @@ FONTES = [
     ("Sejusp-MG e PCMG (dados abertos) e DATASUS/SIM: segurança pública", "seguranca.csv", seguranca),
     ("ANEEL (dados abertos): geração distribuída e usinas", "energia_gd.csv", energia),
     ("GBIF: registros de ocorrência e espécies ameaçadas (IUCN)", "biodiversidade_resumo.csv", biodiversidade),
+    ("SICONFI, IBGE (CEMPRE) e Comex Stat: dependência da mineração", "diversificacao_indice.csv", diversificacao),
 ]
 # CFEM por substância: o servidor da ANM derruba o download a partir do GitHub Actions
 # (conexão reiniciada). A função cfem() fica disponível para rodar à mão:
