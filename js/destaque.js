@@ -102,7 +102,7 @@ function idx(){var a=hoje(),o=new Date(2026,0,1);return ((Math.round((a-o)/864e5
 var VIVO=null;
 function html(it,vivo){var dt=hoje().toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
  var link=it.href?'<a class="pn-btn dq-go" href="'+it.href+'">'+(it.href.indexOf('#mapa')===0?'Abrir no mapa →':'Ver no painel →')+'</a>':'<button type="button" class="pn-btn dq-go" data-goto="'+it.go+'">Ver no painel →</button>';
- return '<div class="dq-top"><span class="dq-tag">'+(vivo?'⚠️ Agora em Ouro Preto':'✨ Destaque do dia · '+dt)+'</span><span class="dq-tema">'+esc(NOMES[it.t]||'')+'</span></div>'+
+ return '<div class="dq-top"><span class="dq-tag">'+(vivo?'⚠️ Agora em Ouro Preto':'Destaque do dia · '+dt)+'</span><span class="dq-tema">'+esc(NOMES[it.t]||'')+'</span></div>'+
   '<div class="dq-body"><div class="dq-vis'+(it.v.k==='img'?' img':'')+'">'+visual(it.v)+'</div><div class="dq-txt"><h4>'+esc(it.h)+'</h4><p>'+esc(it.p)+'</p><div class="dq-src">Fonte: '+esc(it.f)+'</div>'+
   '<div class="dq-acts">'+link+'<button type="button" class="dq-sh" id="dqSh">Compartilhar</button></div></div></div>';}
 function render(){var el=document.getElementById('destaque');if(!el)return;var it=VIVO||D[idx()];el.style.setProperty('--dq',cor(it.t));el.innerHTML=html(it,!!VIVO);}
