@@ -1365,6 +1365,11 @@ def _tabnet(defi, sels, linha, coluna, incremento, arquivos, filtros):
                 raise
             time.sleep(30 * (i + 1))
     pre = re.search(r"<PRE>(.*?)</PRE>", t, re.S | re.I)
+    if pre:  # registro no log da Action (diagnóstico do TabNet)
+        ls = pre.group(1).strip().splitlines()
+        print("TABNET", defi, linha, coluna, len(arquivos), "arquivos")
+        for l in ls[:2] + [x for x in ls if "OURO PRETO" in x or x.startswith('"Total')]:
+            print("   ", l[:400])
     if not pre:
         if "Nenhum registro" in t or "nenhum registro" in t:
             return {}, []
