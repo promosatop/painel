@@ -548,12 +548,12 @@ function indLayer(){var g=window.L.featureGroup();
   LIVE.ind=nfd(tot)+' indicações; '+nfd(loc)+' com bairro ou distrito identificado';legend();});
  return g;}
 var PRESETS={
- chuva:{t:'🌧️ Chuva e alertas agora',l:'lim,dis,mask,chu,des',b:'Mapa claro',d:'Pluviômetros do Cemaden (últimas 24 h) sobre a suscetibilidade a deslizamentos.'},
- cachoeiras:{t:'💧 Cachoeiras e trilhas',l:'lim,dis,mask,cac,tri,mir',b:'Satélite',d:'Cachoeiras com o tipo de acesso e a balneabilidade, trilhas e mirantes.'},
- mineracao:{t:'⛏️ Mineração e barragens',l:'lim,dis,mask,anm,bar,zas,inu,ada',b:'Mapa claro',d:'Processos da ANM, barragens, zonas de autossalvamento e manchas de inundação.'},
- renda:{t:'👥 Renda e cor ou raça, lado a lado',l:'lim,dis,ren',b:'Mapa claro',cmp:1,d:'Renda mediana do responsável pelo domicílio e porcentagem de pessoas pretas e pardas, setor por setor (Censo 2022).'},
- bairros:{t:'🗣️ O que os bairros pedem',l:'lim,dis,mask,ind',b:'Mapa claro',d:'Indicações da Câmara Municipal à Prefeitura desde 2021, por bairro da sede e por distrito, com os temas mais pedidos.'},
- natureza:{t:'🌳 Natureza protegida',l:'lim,dis,mask,uce,ucf,ucm,rppn,apd',b:'Satélite',d:'Unidades de conservação e áreas de preservação permanente (APPs) sem vegetação nativa.'}};
+ chuva:{t:'Chuva e alertas agora',l:'lim,dis,mask,chu,des',b:'Mapa claro',d:'Pluviômetros do Cemaden (últimas 24 h) sobre a suscetibilidade a deslizamentos.'},
+ cachoeiras:{t:'Cachoeiras e trilhas',l:'lim,dis,mask,cac,tri,mir',b:'Satélite',d:'Cachoeiras com o tipo de acesso e a balneabilidade, trilhas e mirantes.'},
+ mineracao:{t:'Mineração e barragens',l:'lim,dis,mask,anm,bar,zas,inu,ada',b:'Mapa claro',d:'Processos da ANM, barragens, zonas de autossalvamento e manchas de inundação.'},
+ renda:{t:'Renda e cor ou raça, lado a lado',l:'lim,dis,ren',b:'Mapa claro',cmp:1,d:'Renda mediana do responsável pelo domicílio e porcentagem de pessoas pretas e pardas, setor por setor (Censo 2022).'},
+ bairros:{t:'O que os bairros pedem',l:'lim,dis,mask,ind',b:'Mapa claro',d:'Indicações da Câmara Municipal à Prefeitura desde 2021, por bairro da sede e por distrito, com os temas mais pedidos.'},
+ natureza:{t:'Natureza protegida',l:'lim,dis,mask,uce,ucf,ucm,rppn,apd',b:'Satélite',d:'Unidades de conservação e áreas de preservação permanente (APPs) sem vegetação nativa.'}};
 function preset(k){var P=PRESETS[k];if(!P)return;var d=document.getElementById('wgPd');if(d)d.textContent=P.d;
  location.hash='#mapa?c='+(P.cmp?'-20.39300,-43.51500,13':'-20.39673,-43.66753,10.75')+'&l='+P.l+'&b='+encodeURIComponent(P.b)+(P.cmp?'&cmp=1':'');if(!P.cmp&&CMP.on)cmpSet(false);
  if(window.innerWidth<=820)setTimeout(function(){document.getElementById('wgMap').scrollIntoView({behavior:'smooth',block:'start'});},150);}

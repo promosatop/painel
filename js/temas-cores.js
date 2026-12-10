@@ -26,8 +26,8 @@ function svg(k,cls){return '<svg class="'+(cls||'tc-ic')+'" viewBox="0 0 24 24" 
 window.PSAT_TEMAS={T:T,svg:svg,VIEW:VIEW};
 var css='.tc-ic{width:1.05em;height:1.05em;vertical-align:-.15em;flex:none}'
  +'.tm button .tc-ic{margin-right:6px}'
- +'section.view h2.tc-h{display:flex;align-items:center;gap:10px;border-left:6px solid var(--tc);padding-left:10px}section.view h2.tc-h .tc-ic{color:var(--tc);width:.95em;height:.95em}'
- +'details.wg-g{border-left:4px solid var(--tc,transparent);padding-left:8px;margin-left:-2px}details.wg-g>summary{color:var(--tc,var(--brand-ink))!important}details.wg-g>summary .tc-ic{margin-right:6px}'
+ +'section.view h2.tc-h{display:flex;align-items:center;gap:12px}section.view h2.tc-h .tc-ic{color:var(--tc);width:1.5em;height:1.5em;padding:.32em;box-sizing:border-box;border-radius:10px;background:color-mix(in srgb,var(--tc) 14%,transparent)}'
+ +'details.wg-g{padding-left:0}details.wg-g>summary{color:var(--tc,var(--brand-ink))!important}details.wg-g>summary .tc-ic{margin-right:6px}'
  +'details.wg-g>summary>span{display:flex;align-items:center}';
 Object.keys(T).forEach(function(k){css+='.tc-'+k+'{--tc:'+T[k].c+'}';});
 /* no tema escuro, clareia as cores para manter contraste */

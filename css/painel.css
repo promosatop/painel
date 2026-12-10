@@ -618,3 +618,35 @@ nav.tabs button.cta[aria-selected="true"]{box-shadow:0 0 0 2px #fff inset}
  #v-mapa .leaflet-top.leaflet-left{top:62px}
  .wg-top h2{font-size:18px}
 }
+/* ===== Linguagem visual única: menos bordas, mais respiro (dez. 2026) ===== */
+.card{border:0;border-radius:16px;padding:20px 22px;box-shadow:0 1px 2px rgba(40,30,20,.05)}
+:root[data-theme="dark"] .card{box-shadow:none}
+.card h3{font-size:17px;margin:0 0 6px}
+.card + .card,.card + div > .card:first-child{margin-top:20px}
+section.view > .card,section.view > div.card{margin-top:20px}
+section.view > h2 + .card,section.view > h2 + p + .card,section.view > p.lead + .card{margin-top:16px}
+/* acentos laterais e superiores removidos */
+.card.ps,.so-principio,.so-cap,.pv,.so-clima{border-left:0}
+.so-clima{padding-left:0}
+.so-pri-c{border:0;background:var(--page)}
+.dq{border:0}
+.pn-agora .dq{border:0}
+.pv-ppa,.so-conv{border-left:0;border-radius:10px}
+.note{border:0;background:color-mix(in srgb,var(--warning) 12%,var(--surface-1));border-radius:10px}
+.pt-warn{border-left:0;padding:0}
+.gl-grp{border-top:1px solid var(--border)}
+/* caixas internas: fundo em vez de borda */
+.to-col,.so-item,.go,.pn-card,.pn-tool{border:0}
+.card .so-item{background:var(--page)}
+.pn-card,.pn-tool,.go{box-shadow:0 1px 2px rgba(40,30,20,.05);transition:box-shadow .15s,transform .15s}
+.pn-card:hover,.pn-tool:hover,.go:hover{box-shadow:0 4px 14px rgba(40,30,20,.10);transform:translateY(-1px)}
+:root[data-theme="dark"] .pn-card,:root[data-theme="dark"] .pn-tool,:root[data-theme="dark"] .go{box-shadow:none}
+@media (prefers-reduced-motion:reduce){.pn-card,.pn-tool,.go{transition:none}.pn-card:hover,.pn-tool:hover,.go:hover{transform:none}}
+.tile{border:0;box-shadow:0 1px 2px rgba(40,30,20,.05);border-radius:14px}
+.card .tile{background:var(--page);box-shadow:none}
+:root[data-theme="dark"] .tile{box-shadow:none}
+.so-duo>div,.so-cap-grid>div,.so-cam{border:0;border-radius:12px}
+.mz{border-top:0;border-right:0;border-bottom:0}
+.grid>.card,.grid>.card+.card,.tiles>.card,.so-pri-g>*{margin-top:0}
+.grid{gap:20px}
+section.view>.grid{margin-top:20px}
