@@ -107,7 +107,7 @@ var GRUPOS=[
 ];
 function css(){var s=document.createElement('style');s.textContent=[
 '.wg{display:grid;grid-template-columns:300px 1fr;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"start map" "side map";gap:12px}',
-'.wg-start{grid-area:start}.wg-side{grid-area:side}.wg-mapw{grid-area:map}@media (min-width:821px){#v-mapa .wg{height:660px}}',
+'.wg-start{grid-area:start}.wg-side{grid-area:side}.wg-mapw{grid-area:map}@media (min-width:821px){#v-mapa .wg{height:max(540px,calc(100vh - 205px))}}',
 '.wg-side{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:12px 14px;min-height:0;overflow:auto;font-size:13px}',
 '.wg-start .wg-busca{margin:0;background:var(--surface-1)}.wg-pre{display:block;margin-top:10px}.wg-pre select{width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:8px 9px;min-height:40px;border:1px solid var(--brand);border-radius:8px;background:var(--page);color:var(--text-primary);cursor:pointer}',
 '.wg-side h4{margin:12px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink)}',
@@ -135,8 +135,8 @@ function css(){var s=document.createElement('style');s.textContent=[
 '.wg-it input[type=range]{width:120px;margin:2px 0 4px 24px;display:none}.wg-it.on input[type=range]{display:block}',
 '.wg-it select{margin:2px 0 4px 24px;display:none}.wg-it.on select{display:block}',
 '.wg-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}',
-'.wg-mapw.cmp #wgMap{width:calc(50% - 3px)}#wgMap2{position:absolute;top:0;right:0;width:calc(50% - 3px);height:660px;border-radius:12px;border:1px solid var(--border);background:#e9e6e0}.wg-mapw.cmp #wgLeg{right:calc(50% + 13px)}.wg-cmpt{position:absolute;top:8px;z-index:800;background:rgba(255,255,255,.93);padding:3px 8px;border-radius:6px;font-size:12.5px;font-weight:600;color:#222;box-shadow:0 1px 4px rgba(0,0,0,.15)}.wg-cmpt.a{left:56px}.wg-cmpt.b{left:calc(50% + 10px)}.wg-cmpt .wg-btn{padding:0 6px;margin-left:4px;font-size:12px}@media (max-width:820px){.wg-mapw.cmp #wgMap{width:100%;height:44vh!important;min-height:260px}#wgMap2{position:relative;width:100%;height:44vh;min-height:260px;margin-top:6px}.wg-mapw.cmp #wgLeg{display:none}.wg-cmpt.b{left:10px;top:auto;bottom:calc(44vh - 40px)}.wg-leg2{display:none}.wg-mapw.cmp #wgFab{bottom:auto;top:calc(44vh - 60px)}}',
-'.wg-mapw{position:relative}#wgMap{height:660px;border-radius:12px;border:1px solid var(--border);background:#e9e6e0}',
+'.wg-mapw.cmp #wgMap{width:calc(50% - 3px)}#wgMap2{position:absolute;top:0;right:0;width:calc(50% - 3px);height:100%;border-radius:12px;border:1px solid var(--border);background:#e9e6e0}.wg-mapw.cmp #wgLeg{right:calc(50% + 13px)}.wg-cmpt{position:absolute;top:8px;z-index:800;background:rgba(255,255,255,.93);padding:3px 8px;border-radius:6px;font-size:12.5px;font-weight:600;color:#222;box-shadow:0 1px 4px rgba(0,0,0,.15)}.wg-cmpt.a{left:56px}.wg-cmpt.b{left:calc(50% + 10px)}.wg-cmpt .wg-btn{padding:0 6px;margin-left:4px;font-size:12px}@media (max-width:820px){.wg-mapw.cmp #wgMap{width:100%;height:44vh!important;min-height:260px}#wgMap2{position:relative;width:100%;height:44vh;min-height:260px;margin-top:6px}.wg-mapw.cmp #wgLeg{display:none}.wg-cmpt.b{left:10px;top:auto;bottom:calc(44vh - 40px)}.wg-leg2{display:none}.wg-mapw.cmp #wgFab{bottom:auto;top:calc(44vh - 60px)}}',
+'.wg-mapw{position:relative}#wgMap{height:660px;border-radius:12px;border:1px solid var(--border);background:#e9e6e0}@media (min-width:821px){.wg-mapw,#wgMap{height:100%}}',
 '.wg-leg{position:absolute;right:10px;bottom:22px;z-index:500;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);border-radius:10px;padding:8px 10px;max-height:300px;max-width:260px;overflow:auto;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)}',
 '.wg-leg b{display:block;margin:6px 0 3px}.wg-leg b:first-child{margin-top:0}.wg-leg img{display:block;max-width:230px}',
 '.wg-bases{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.wg-bases button{font:inherit;font-size:12px;padding:4px 8px;border-radius:6px;border:1px solid var(--border);background:var(--page);color:var(--text-primary);cursor:pointer}',
@@ -332,11 +332,12 @@ function chuLayer(L){var g=window.L.featureGroup();LIVE.chu='';
  inmet().then(function(as){LIVE.inm=as;as.forEach(function(a){try{var gj=typeof a.poligono==='string'?JSON.parse(a.poligono):a.poligono;window.L.geoJSON(gj,{style:{color:a.aviso_cor||'#e0b000',weight:2,fill:false,dashArray:'6 4'},interactive:false}).addTo(g);}catch(e){}});legend();}).catch(function(){});
  return g;}
 function alertaInmet(){var host=document.getElementById('v-mapa');if(!host||document.getElementById('wgAlerta'))return;
- inmet().then(function(as){if(!as.length)return;var d=document.createElement('div');d.id='wgAlerta';d.className='wg-alerta';d.setAttribute('role','status');
-  d.innerHTML='<b>Alerta do Inmet para Ouro Preto</b><ul>'+as.map(function(a){return '<li style="border-left:5px solid '+esc(a.aviso_cor||'#e0b000')+'"><b>'+esc(a.descricao)+'</b> · '+esc(a.severidade)+' · de '+dia(a.data_inicio,a.hora_inicio)+' até '+dia(a.data_fim,a.hora_fim)+(a.riscos&&a.riscos.length?'<br><span class="sub">'+esc([].concat(a.riscos).join(' '))+'</span>':'')+'</li>';}).join('')+'</ul>'+
-   '<div class="wg-bb"><button type="button" class="wg-btn pri" id="wgAlChu">Ver a chuva agora no mapa</button><a class="wg-btn" href="https://portal.inmet.gov.br" target="_blank" rel="noopener">Orientações do Inmet</a></div><div class="sub" style="font-size:11px;margin-top:4px">Receba alertas da Defesa Civil por SMS: envie seu CEP para 40199. Emergência: 199 (Defesa Civil) ou 193 (Bombeiros).</div>';
+ inmet().then(function(as){if(!as.length)return;var d=document.createElement('details');d.id='wgAlerta';d.className='wg-alerta';d.setAttribute('role','status');
+  var a0=as[0];
+  d.innerHTML='<summary><span class="wg-al-i" aria-hidden="true">⚠</span><span><b>Alerta do Inmet:</b> '+esc(a0.descricao)+' ('+esc(String(a0.severidade||'').toLowerCase())+'), até '+dia(a0.data_fim,a0.hora_fim)+(as.length>1?' · e mais '+(as.length-1):'')+'</span><span class="wg-al-v">ver detalhes</span></summary><div class="wg-al-b"><ul>'+as.map(function(a){return '<li style="border-left:5px solid '+esc(a.aviso_cor||'#e0b000')+'"><b>'+esc(a.descricao)+'</b> · '+esc(a.severidade)+' · de '+dia(a.data_inicio,a.hora_inicio)+' até '+dia(a.data_fim,a.hora_fim)+(a.riscos&&a.riscos.length?'<br><span class="sub">'+esc([].concat(a.riscos).join(' '))+'</span>':'')+'</li>';}).join('')+'</ul>'+
+   '<div class="wg-bb"><button type="button" class="wg-btn pri" id="wgAlChu">Ver a chuva agora no mapa</button><a class="wg-btn" href="https://portal.inmet.gov.br" target="_blank" rel="noopener">Orientações do Inmet</a></div><div class="sub" style="font-size:11px;margin-top:4px">Receba alertas da Defesa Civil por SMS: envie seu CEP para 40199. Emergência: 199 (Defesa Civil) ou 193 (Bombeiros).</div></div>';
   var wg=host.querySelector('.wg');host.insertBefore(d,wg);
-  d.querySelector('#wgAlChu').onclick=function(){var L=findL('chu'),cb=document.querySelector('[data-l="chu"]');if(cb)cb.checked=true;if(!ACTIVE.chu)toggle(L,true);MAP.setView([-20.40,-43.55],10.5);document.getElementById('wgMap').scrollIntoView({behavior:'smooth',block:'center'});};
+  d.querySelector('#wgAlChu').onclick=function(){var L=findL('chu'),cb=document.querySelector('[data-l="chu"]');if(cb)cb.checked=true;if(!ACTIVE.chu)toggle(L,true);MAP.setView([-20.40,-43.55],10.5);d.open=false;document.getElementById('wgMap').scrollIntoView({behavior:'smooth',block:'center'});};
  }).catch(function(){});}
 var APPM=null;
 function appMeta(){if(APPM)return APPM;APPM=fetch('dados/app_vegetacao.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();});APPM.catch(function(){APPM=null;});return APPM;}
@@ -556,10 +557,10 @@ var PRESETS={
 function preset(k){var P=PRESETS[k];if(!P)return;var d=document.getElementById('wgPd');if(d)d.textContent=P.d;
  location.hash='#mapa?c='+(P.cmp?'-20.39300,-43.51500,13':'-20.39673,-43.66753,10.75')+'&l='+P.l+'&b='+encodeURIComponent(P.b)+(P.cmp?'&cmp=1':'');if(!P.cmp&&CMP.on)cmpSet(false);
  if(window.innerWidth<=820)setTimeout(function(){document.getElementById('wgMap').scrollIntoView({behavior:'smooth',block:'start'});},150);}
-function fxSideHtml(){return '<div class="wg-busca"><b>Comece por aqui</b><div style="font-weight:600;font-size:13px;margin:2px 0 6px">📍 O que vale no meu endereço?</div><form id="wgBusca"><input id="wgQ" type="search" placeholder="Rua e número, CEP ou bairro" aria-label="Buscar endereço em Ouro Preto"><button class="wg-btn pri">Buscar</button></form>'+
+function fxSideHtml(){return '<div class="wg-busca"><form id="wgBusca"><input id="wgQ" type="search" placeholder="Endereço, CEP ou bairro" aria-label="Buscar endereço em Ouro Preto"><button class="wg-btn pri">Buscar</button></form><button type="button" class="wg-sx" id="wgSx" aria-label="Recolher a busca">×</button><div class="wg-more">'+
  '<div class="wg-bb"><button type="button" class="wg-btn" id="wgGps">Onde estou</button><button type="button" class="wg-btn" id="wgLink">Copiar link do mapa</button></div><div id="wgRes"></div>'+
- '<p class="sub" style="margin:6px 0 0;font-size:11.5px">Ou clique num ponto do mapa e escolha "Ficha deste lugar". <b>Não é levantamento oficial:</b> para fins legais, consulte a Prefeitura.</p>'+
- '<label class="wg-pre"><span class="wg-vh">Atalhos de temas do mapa</span><select id="wgPre"><option value="">Ver um tema pronto no mapa…</option>'+Object.keys(PRESETS).map(function(k){return '<option value="'+k+'">'+PRESETS[k].t+'</option>';}).join('')+'</select></label><p class="sub" id="wgPd" style="margin:4px 0 0;font-size:11.5px"></p></div>';}
+ '<p class="sub" style="margin:6px 0 0;font-size:11.5px">Ou clique num ponto do mapa e escolha "Ficha deste lugar". Informativa: para fins legais, consulte a Prefeitura.</p>'+
+ '<label class="wg-pre"><span class="wg-vh">Atalhos de temas do mapa</span><select id="wgPre"><option value="">Ver um tema pronto no mapa…</option>'+Object.keys(PRESETS).map(function(k){return '<option value="'+k+'">'+PRESETS[k].t+'</option>';}).join('')+'</select></label><p class="sub" id="wgPd" style="margin:4px 0 0;font-size:11.5px"></p></div></div>';}
 function fetchT(u,ms){var c=window.AbortController?new AbortController():null;var t=setTimeout(function(){if(c)c.abort();},ms||30000);return fetch(u,c?{signal:c.signal}:{}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);return r;});}
 function retry(fn){return fn().catch(function(){return new Promise(function(ok){setTimeout(ok,1500);}).then(fn);});}
 function getGJ(id,url){if(GJ[id])return Promise.resolve(GJ[id]);return fetch(url).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){GJ[id]=d;return d;});}
@@ -800,6 +801,9 @@ function readHash(){var h=location.hash;if(h===FX.lastHash)return;var i=h.indexO
  FX.lastHash=h;}
 function fxInit(){fxCss();
  document.getElementById('wgBusca').addEventListener('submit',function(e){e.preventDefault();fxBusca(document.getElementById('wgQ').value);});
+ (function(){var st=document.getElementById('wgStart'),q=document.getElementById('wgQ');if(!st||!q)return;q.addEventListener('focus',function(){st.classList.add('exp');});
+  document.getElementById('wgSx').addEventListener('click',function(){st.classList.remove('exp');q.blur();});
+  document.getElementById('wgMap').addEventListener('pointerdown',function(){if(window.innerWidth<=820&&!q.value)st.classList.remove('exp');});})();
  document.getElementById('wgGps').addEventListener('click',function(e){fxGps(e.target);});
  document.getElementById('wgLink').addEventListener('click',function(e){copyLink(e.target);});
  document.getElementById('wgSwipe').addEventListener('click',function(){swSet(!SW.on);});
@@ -975,3 +979,4 @@ window.addEventListener('hashchange',function(){setTimeout(check,60);});
 window.addEventListener('load',function(){setTimeout(check,300);});
 (function(){var v=document.getElementById('v-mapa');if(v&&window.MutationObserver)new MutationObserver(function(){check();}).observe(v,{attributes:true,attributeFilter:['class']});})();
 })();
+document.addEventListener('click',function(e){var b=e.target.closest('#wgHelpBtn,#wgHelpX');if(!b)return;var h=document.getElementById('wgHelp'),bt=document.getElementById('wgHelpBtn');if(!h)return;var o=b.id==='wgHelpBtn'?h.hidden:false;h.hidden=!o;bt.setAttribute('aria-expanded',String(o));});

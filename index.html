@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="PromoSAT-OP">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=64">
+<link rel="stylesheet" href="css/painel.css?v=65">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=2">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icones-site/favicon-16x16.png?v=2">
@@ -1064,7 +1064,17 @@
 
 <!-- VIZINHOS -->
 <section class="view" id="v-mapa">
-  <div class="card" style="margin-bottom:12px"><h3>Mapa interativo do território (webGIS)</h3><p class="sub"><b>Novo:</b> busque um endereço, use "Onde estou" ou clique num ponto para ver a <b>ficha do lugar</b>, com o que vale ali (zoneamento, tombamento, unidades de conservação, áreas de preservação, mineração, barragens e licenças por perto), pronta para imprimir ou compartilhar. Compare imagens de satélite de 2014 a 2026 com a cortina "Antes e depois". <b>A ficha é informativa e não é um levantamento oficial:</b> o que vale legalmente para um imóvel ou terreno só a Prefeitura de Ouro Preto pode informar, por consulta prévia ou certidão. Ligue e desligue camadas de limites, mineração, conservação, água e risco, troque o mapa de fundo e clique nas feições para ver seus atributos. Algumas camadas são geradas pelo projeto PromoSAT utilizando bases públicas, outras vêm ao vivo da IDE-Sisema.</p></div>
+  <div class="wg-top"><h2>Mapa interativo do território</h2><button type="button" class="linkbtn lk" id="wgHelpBtn" aria-expanded="false" aria-controls="wgHelp">Como usar</button></div>
+  <div class="wg-help" id="wgHelp" hidden>
+    <button type="button" class="wg-help-x" id="wgHelpX" aria-label="Fechar instruções">×</button>
+    <ul>
+      <li><b>O que vale num lugar:</b> busque um endereço, use "Onde estou" ou clique num ponto e escolha "Ficha deste lugar". A ficha mostra zoneamento, tombamento, unidades de conservação, áreas de preservação, mineração, barragens e licenças por perto, pronta para imprimir ou compartilhar. É informativa: o que vale legalmente para um imóvel só a Prefeitura pode informar, por consulta prévia ou certidão.</li>
+      <li><b>Camadas:</b> ligue e desligue limites, mineração, conservação, água, risco e população, ou escolha um tema pronto. Clique nas feições para ver seus atributos.</li>
+      <li><b>Antes e depois:</b> compare imagens de satélite de 2014 a 2026 com a cortina.</li>
+      <li><b>Medir:</b> use a régua para medir distâncias e áreas e ver o que há dentro de uma área.</li>
+      <li><b>Fontes:</b> algumas camadas são geradas pelo PromoSAT-OP a partir de bases públicas; as marcadas "via IDE-Sisema" vêm ao vivo do Sistema Estadual de Meio Ambiente e podem demorar a aparecer.</li>
+    </ul>
+  </div>
   <div class="wg"><aside class="wg-side" id="wgSide"></aside><div class="wg-mapw"><div id="wgMap" role="region" aria-label="Mapa interativo de Ouro Preto"></div><div class="wg-leg" id="wgLeg"></div></div></div>
 </section>
 
@@ -1422,7 +1432,7 @@
 <script src="js/temas-cores.js?v=8"></script>
 <script src="js/painel.js?v=15"></script>
 <script src="js/mineracao.js"></script>
-<script src="js/webgis.js?v=66"></script>
+<script src="js/webgis.js?v=67"></script>
 <script src="js/participe.js?v=2"></script>
 <script src="js/sobre.js?v=20"></script>
 <script src="js/atrativos.js?v=4"></script>

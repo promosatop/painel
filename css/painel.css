@@ -587,3 +587,34 @@ nav.tabs button.cta[aria-selected="true"]{box-shadow:0 0 0 2px #fff inset}
 @media(max-width:640px){.pn-big3{grid-template-columns:1fr}.pn-big b{font-size:26px}#v-resumo .pn-hero h2{font-size:24px}#v-resumo .pn-h{margin-top:26px}.pn-res,#v-resumo .pn-tl{margin-top:26px}}
 #v-resumo .pn-hero>p.pn-nota{font-size:12.5px;margin:8px 0 0;max-width:860px}
 #v-resumo .pn-tl .hero-head h3{font-size:20px}
+/* Aba Mapa: o mapa primeiro (dez. 2026) */
+.wg-top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:2px 0 10px}
+.wg-top h2{margin:0;font-size:20px}
+.wg-help{position:relative;background:var(--surface-1);border-radius:12px;padding:12px 40px 4px 16px;margin:0 0 10px;font-size:14px;line-height:1.5}
+.wg-help ul{margin:0;padding-left:18px}.wg-help li{margin:0 0 8px}
+.wg-help-x{position:absolute;top:6px;right:8px;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--text-secondary);padding:4px 8px}
+#v-mapa details.wg-alerta{margin:0 0 10px;padding:0;background:#fff8d6;border:0;border-radius:10px;color:#3d3200;font-size:13.5px}
+#v-mapa .wg-alerta>summary{display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer;list-style:none}
+#v-mapa .wg-alerta>summary::-webkit-details-marker{display:none}
+.wg-al-i{font-size:16px}.wg-al-v{margin-left:auto;white-space:nowrap;text-decoration:underline;font-size:12.5px}
+#v-mapa .wg-alerta[open] .wg-al-v{visibility:hidden}
+.wg-al-b{padding:0 12px 10px}
+:root[data-theme="dark"] #v-mapa details.wg-alerta{background:#3d3200;color:#fff3c4}
+#v-mapa .wg-start .wg-busca{border:0;padding:12px;border-radius:12px}
+#v-mapa .wg-side{border:0}
+#v-mapa #wgMap{border:0}
+.wg-sx{display:none}
+@media (max-width:820px){
+ #v-mapa .wg{position:relative;grid-template-areas:"map" "side"}
+ #v-mapa .wg-start{position:absolute;top:10px;left:10px;right:10px;z-index:1100}
+ #v-mapa .wg-start .wg-busca{padding:6px;box-shadow:0 2px 10px rgba(0,0,0,.22);max-height:70vh;overflow:auto}
+ #v-mapa .wg-start .wg-busca input{font-size:16px;padding:9px 10px}
+ #v-mapa .wg-start .wg-more{display:none}
+ #v-mapa .wg-start.exp .wg-more{display:block;padding:4px 2px 2px}
+ #v-mapa .wg-start.exp .wg-busca{position:relative;padding-right:6px}
+ #v-mapa .wg-start.exp .wg-sx{display:block;margin:4px 0 0 auto;border:0;background:none;font-size:13px;color:var(--brand-ink);text-decoration:underline;cursor:pointer;padding:4px}
+ #v-mapa .wg-start.exp .wg-sx::before{content:"Recolher "}
+ #v-mapa #wgMap{height:calc(100svh - 260px)!important;min-height:420px}
+ #v-mapa .leaflet-top.leaflet-left{top:62px}
+ .wg-top h2{font-size:18px}
+}
