@@ -32,7 +32,7 @@ function saude(){get('dados/saude.csv').then(function(T){var D=idx(T);if(!T.leng
   tile('98,1%','do esgoto coletado vai sem tratamento para os rios, um risco permanente para a saúde','SINISA · <button class="linkbtn lk" data-goto="saneamento">Saneamento</button>');
  var meta=ini?ini*2/3:null;
  document.getElementById('saLer').innerHTML=
-  '<li>As mortes prematuras por doenças crônicas estão em '+nf(u.t,0)+' por 100 mil em '+lab(u.a,3)+(ini?', contra '+nf(ini,0)+' em 2013–2015. Para cumprir a meta dos ODS (um terço a menos que em 2015), a taxa teria de chegar a cerca de '+nf(meta,0)+' até 2030':'')+'. O pico de 2020–2021 coincide com a pandemia, que atrasou diagnósticos e tratamentos.</li>'+
+  '<li>As mortes prematuras por doenças crônicas estão em '+nf(u.t,0)+' por 100 mil em '+lab(u.a,3)+(ini?', '+(u.t>ini*1.05?'mais que as ':(u.t<ini*.95?'menos que as ':'perto das '))+nf(ini,0)+' de 2013–2015. Para cumprir a meta dos ODS (um terço a menos que em 2015), a taxa teria de chegar a cerca de '+nf(meta,0)+' até 2030':'')+'. O pico de 2020–2021 coincide com a pandemia, que atrasou diagnósticos e tratamentos.</li>'+
   '<li>As internações por doenças do saneamento são poucas em Ouro Preto e abaixo da média de Minas, mas sobem nos anos de epidemia de dengue. Esgoto sem tratamento e água parada pesam mais nos bairros e distritos sem infraestrutura.</li>'+
   '<li>Os números são dos moradores de Ouro Preto, onde quer que tenham sido atendidos ou tenham morrido. Internações contam só o SUS.</li>';
 });}
