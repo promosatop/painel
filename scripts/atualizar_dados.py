@@ -1596,6 +1596,135 @@ def seguranca():
 
 
 
+# ------------------------------------------------- energia (ANEEL) e biodiversidade (GBIF)
+ANEEL_DS = "https://dadosabertos.aneel.gov.br/dataset/"
+GD_PARQUET = ANEEL_DS + "5e0fafd2-21b9-4d5b-b622-40438d40aba2/resource/cd29f6eb-e08d-4db7-b6fb-ed6e3b682d27/download/empreendimento-geracao-distribuida.parquet"
+GD_FV_PARQUET = ANEEL_DS + "5e0fafd2-21b9-4d5b-b622-40438d40aba2/resource/703c4cb8-b7e2-4f27-a9bb-7e55324a88a4/download/empreendimento-gd-informacoes-tecnicas-fotovoltaica.parquet"
+SIGA_CSV = ANEEL_DS + "6d90b77c-c5f5-4d81-bdec-7bc619494bb9/resource/11ec447d-698d-4ab8-977f-b424d5deee6a/download/siga-empreendimentos-geracao.csv"
+MUN_GD = {3146107: "Ouro Preto", 3140001: "Mariana", 3131901: "Itabirito"}
+
+
+def _num_br(x):
+    try:
+        return float(str(x).replace(".", "").replace(",", ".")) if isinstance(x, str) else float(x)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def energia():
+    """Micro e minigeração distribuída (ANEEL) por ano de conexão, e usinas do SIGA no município.
+    Só agregados: o cadastro da ANEEL traz nome e CPF/CNPJ dos titulares, que não são guardados."""
+    import pyarrow.parquet as pq
+    cols = ["CodEmpreendimento", "CodMunicipioIbge", "DscClasseConsumo", "SigTipoGeracao", "MdaPotenciaInstaladaKW"]
+    gd = pq.read_table(io.BytesIO(get(GD_PARQUET, timeout=900)), columns=cols).to_pandas()
+    gd["CodMunicipioIbge"] = gd["CodMunicipioIbge"].astype(str).str[:7]
+    gd = gd[gd["CodMunicipioIbge"].isin([str(c) for c in MUN_GD])].copy()
+    gd["kw"] = gd["MdaPotenciaInstaladaKW"].map(_num_br)
+    fv = pq.read_table(io.BytesIO(get(GD_FV_PARQUET, timeout=900)), columns=["CodGeracaoDistribuida", "DatConexao"]).to_pandas()
+    fv = fv[fv["CodGeracaoDistribuida"].isin(set(gd["CodEmpreendimento"]))]
+    con = dict(zip(fv["CodGeracaoDistribuida"], fv["DatConexao"].astype(str).str[:4]))
+    gd["ano"] = gd["CodEmpreendimento"].map(con)
+    P = _populacoes(range(2010, HOJE.year + 1))
+    out = []
+    for cod, nome in MUN_GD.items():
+        g = gd[gd["CodMunicipioIbge"] == str(cod)]
+        sem = int(g["ano"].isna().sum())
+        anos = sorted(int(a) for a in g["ano"].dropna().unique() if str(a).isdigit())
+        ac_n = ac_kw = 0
+        for a in range(min(anos) if anos else HOJE.year, HOJE.year + 1):
+            s = g[g["ano"] == str(a)]
+            ac_n += len(s); ac_kw += s["kw"].sum()
+            p = P.get(nome, {}).get(a)
+            out.append({"local": nome, "ano": a, "novas": len(s), "kw_novos": round(s["kw"].sum(), 1), "instalacoes": ac_n,
+                        "kw_total": round(ac_kw, 1), "w_por_hab": round(ac_kw * 1000 / p, 1) if p else "",
+                        "situacao": "parcial" if a == HOJE.year else "final"})
+        if sem:
+            print(f"  aviso: {nome}: {sem} instalações sem data de conexão (não solares ou sem ficha técnica)")
+    escrever("energia_gd.csv", ["local", "ano", "novas", "kw_novos", "instalacoes", "kw_total", "w_por_hab", "situacao"], out)
+    op = gd[gd["CodMunicipioIbge"] == "3146107"]
+    cl = []
+    for c, s in op.groupby("DscClasseConsumo"):
+        cl.append({"classe": c, "instalacoes": len(s), "kw": round(s["kw"].sum(), 1)})
+    for f, s in op.groupby("SigTipoGeracao"):
+        cl.append({"classe": "fonte:" + str(f), "instalacoes": len(s), "kw": round(s["kw"].sum(), 1)})
+    escrever("energia_gd_classes.csv", ["classe", "instalacoes", "kw"], sorted(cl, key=lambda r: -r["kw"]))
+    # usinas do SIGA cujo município inclui Ouro Preto
+    t = get(SIGA_CSV, timeout=300).decode("utf-8", "ignore")
+    us = []
+    for r in csv.DictReader(io.StringIO(t), delimiter=";"):
+        if "ouro preto" in (r.get("DscMuninicpios") or "").lower():
+            us.append({"usina": r["NomEmpreendimento"], "tipo": r["SigTipoGeracao"], "fase": r["DscFaseUsina"], "fonte": r["DscOrigemCombustivel"],
+                       "kw": _num_br(r["MdaPotenciaOutorgadaKw"]), "inicio": r["DatEntradaOperacao"], "municipios": r["DscMuninicpios"],
+                       "lat": r["NumCoordNEmpreendimento"].replace(",", "."), "lon": r["NumCoordEEmpreendimento"].replace(",", ".")})
+    escrever("energia_usinas.csv", ["usina", "tipo", "fase", "fonte", "kw", "inicio", "municipios", "lat", "lon"], us)
+    ult = [r for r in out if r["local"] == "Ouro Preto"][-1]
+    return True, f"Ouro Preto: {ult['instalacoes']} instalações de geração distribuída ({ult['kw_total']:.0f} kW); {len(us)} usinas no SIGA"
+
+
+GBIF = "https://api.gbif.org/v1/"
+
+
+def _wkt_municipio():
+    g = get_json("https://servicodados.ibge.gov.br/api/v3/malhas/municipios/3146107?formato=application/vnd.geo%2Bjson&qualidade=intermediaria")
+    geom = g["features"][0]["geometry"]; c = geom["coordinates"]
+    ring = max(c, key=lambda p: len(p[0]))[0] if geom["type"] == "MultiPolygon" else c[0]
+    step = max(1, len(ring) // 250); r = ring[::step]
+    if r[0] != r[-1]:
+        r.append(r[0])
+    area = sum(r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1] for i in range(len(r) - 1))
+    if area < 0:
+        r = r[::-1]  # o GBIF exige o anel no sentido anti-horário
+    return "POLYGON((" + ",".join(f"{x:.4f} {y:.4f}" for x, y in r) + "))"
+
+
+def biodiversidade():
+    """Registros de ocorrência no GBIF dentro do limite municipal; espécies ameaçadas segundo a Lista Vermelha da IUCN."""
+    wkt = urllib.parse.quote(_wkt_municipio())
+    base = GBIF + "occurrence/search?limit=0&hasGeospatialIssue=false&occurrenceStatus=PRESENT&geometry=" + wkt
+    tot = get_json(base)["count"]
+    # registros por ano e por reino
+    anos = {int(x["name"]): x["count"] for x in get_json(base + "&facet=year&facetLimit=300")["facets"][0]["counts"]}
+    reg = []
+    for a in range(1980, HOJE.year + 1):
+        reg.append({"ano": a, "registros": anos.get(a, 0), "situacao": "parcial" if a == HOJE.year else "final"})
+    escrever("biodiversidade_registros_ano.csv", ["ano", "registros", "situacao"], reg)
+
+    def n_especies(extra=""):
+        n, off = 0, 0
+        while True:
+            f = get_json(base + extra + "&facet=speciesKey&facetLimit=1000&facetOffset=%d" % off)["facets"]
+            k = len(f[0]["counts"]) if f else 0
+            n += k; off += 1000
+            if k < 1000:
+                return n
+    grupos = [("Total", ""), ("Plantas", "&kingdomKey=6"), ("Fungos", "&kingdomKey=5"), ("Animais", "&kingdomKey=1"),
+              ("Aves", "&classKey=212"), ("Mamíferos", "&classKey=359"), ("Anfíbios", "&classKey=131"),
+              ("Répteis", "&classKey=358"), ("Insetos", "&classKey=216"), ("Peixes ósseos", "&classKey=204")]
+    res = [{"grupo": g, "especies": n_especies(x), "registros": get_json(base + x)["count"]} for g, x in grupos]
+    # espécies ameaçadas (IUCN: CR, EN, VU)
+    am = []
+    for cat in ["CR", "EN", "VU"]:
+        f = get_json(base + "&iucnRedListCategory=" + cat + "&facet=speciesKey&facetLimit=500")["facets"]
+        for x in (f[0]["counts"] if f else []):
+            sp = get_json(GBIF + "species/" + x["name"])
+            ult = get_json(base + "&speciesKey=" + x["name"] + "&facet=year&facetLimit=200")["facets"]
+            ua = max((int(y["name"]) for y in ult[0]["counts"]), default="") if ult else ""
+            vn = ""
+            try:
+                v = get_json(GBIF + "species/" + x["name"] + "/vernacularNames?limit=50")["results"]
+                vn = next((y["vernacularName"] for y in v if y.get("language") in ("por", "pt")), "")
+            except Exception:
+                pass
+            am.append({"especie": sp.get("species") or sp.get("canonicalName"), "nome_popular": vn.lower(), "reino": sp.get("kingdom", ""),
+                       "classe": sp.get("class", ""), "familia": sp.get("family", ""), "categoria": cat, "registros": x["count"], "ultimo_registro": ua})
+            time.sleep(0.2)
+    escrever("biodiversidade_ameacadas_iucn.csv", ["especie", "nome_popular", "reino", "classe", "familia", "categoria", "registros", "ultimo_registro"], am)
+    res.append({"grupo": "Ameaçadas (IUCN)", "especies": len(am), "registros": sum(r["registros"] for r in am)})
+    escrever("biodiversidade_resumo.csv", ["grupo", "especies", "registros"], res)
+    return True, f"{tot} registros, {res[0]['especies']} espécies, {len(am)} ameaçadas (IUCN)"
+
+
+
 FONTES = [
     ("Cadastro estadual de barragens (IDE-Sisema)", "mineracao_barragens.csv", barragens),
     ("Processos minerários da ANM (IDE-Sisema)", "mineracao_processos_anm_fase.csv", processos_anm),
@@ -1616,6 +1745,8 @@ FONTES = [
     ("IBGE, Censo 2022: renda por cor ou raça e agregados por setor", "desigualdade_renda.csv", desigualdade),
     ("DATASUS (SIH, SIM e SINAN, via TabNet): saúde", "saude.csv", saude),
     ("Sejusp-MG e PCMG (dados abertos) e DATASUS/SIM: segurança pública", "seguranca.csv", seguranca),
+    ("ANEEL (dados abertos): geração distribuída e usinas", "energia_gd.csv", energia),
+    ("GBIF: registros de ocorrência e espécies ameaçadas (IUCN)", "biodiversidade_resumo.csv", biodiversidade),
 ]
 # CFEM por substância: o servidor da ANM derruba o download a partir do GitHub Actions
 # (conexão reiniciada). A função cfem() fica disponível para rodar à mão:
