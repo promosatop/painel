@@ -2044,10 +2044,14 @@ def _uso_ano(ano):
     if not b.startswith((b"II*", b"MM\x00*")):
         raise ValueError(f"MapBiomas {ano}: o servidor não devolveu um GeoTIFF")
     im = Image.open(io.BytesIO(b))
-    tie, esc = im.tag_v2.get(33922), im.tag_v2.get(33550)
     w, h = im.size
-    x0, y1 = tie[3], tie[4]
-    bounds = [[round(y1 - h * esc[1], 7), round(x0, 7)], [round(y1, 7), round(x0 + w * esc[0], 7)]]
+    tie = im.tag_v2.get(33922) or getattr(im, "tag", {}).get(33922)
+    esc = im.tag_v2.get(33550) or getattr(im, "tag", {}).get(33550)
+    if tie and esc:
+        x0, y1 = tie[3], tie[4]
+        bounds = [[round(y1 - h * esc[1], 7), round(x0, 7)], [round(y1, 7), round(x0 + w * esc[0], 7)]]
+    else:  # sem georreferência no arquivo: usa o recorte pedido (erro de até meia célula, cerca de 15 m)
+        bounds = [[USO_BBOX[1], USO_BBOX[0]], [USO_BBOX[3], USO_BBOX[2]]]
     return im, bounds
 
 
