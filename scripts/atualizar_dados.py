@@ -1958,6 +1958,53 @@ def diversificacao():
 
 
 
+# ------------------------------------------------- serviços de saúde no mapa (CNES)
+CNES_ZIP = "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/CNES/cnes_estabelecimentos.zip"
+CNES_TIPO = {"1": "Posto de saúde", "2": "Unidade Básica de Saúde (UBS)", "4": "Policlínica", "5": "Hospital", "7": "Hospital especializado",
+             "15": "Unidade mista", "20": "Pronto-socorro", "21": "Pronto-socorro especializado", "36": "Centro de especialidades",
+             "70": "Centro de Atenção Psicossocial (CAPS)", "73": "Pronto atendimento (UPA)", "32": "Unidade móvel fluvial", "40": "Unidade móvel terrestre",
+             "71": "Centro de apoio à saúde da família", "74": "Polo Academia da Saúde"}
+CNES_GRUPO = {"1": "basica", "2": "basica", "71": "basica", "74": "basica", "5": "urgencia", "7": "urgencia", "15": "urgencia", "20": "urgencia",
+              "21": "urgencia", "73": "urgencia", "4": "especializada", "36": "especializada", "70": "especializada"}
+
+
+def servicos_saude():
+    """Estabelecimentos de saúde que atendem pelo SUS em Ouro Preto, com coordenadas do CNES."""
+    z = zipfile.ZipFile(io.BytesIO(get(CNES_ZIP, timeout=900)))
+    t = z.read(z.namelist()[0]).decode("latin-1")
+    feats = []
+    for r in csv.DictReader(io.StringIO(t), delimiter=";"):
+        if r.get("CO_IBGE") != "314610" or (r.get("CO_MOTIVO_DESAB") or "").strip():
+            continue
+        tp = (r.get("TP_UNIDADE") or "").strip()
+        if tp not in CNES_GRUPO:
+            continue
+        if (r.get("CO_AMBULATORIAL_SUS") or "").upper() != "SIM" and CNES_GRUPO[tp] != "urgencia":
+            continue
+        try:
+            la, lo = float(r["NU_LATITUDE"]), float(r["NU_LONGITUDE"])
+        except (TypeError, ValueError):
+            continue
+        if not (-20.75 < la < -20.05 and -43.95 < lo < -43.3):  # coordenada fora do município
+            continue
+        nome = " ".join(w.capitalize() if len(w) > 2 else w.lower() for w in (r.get("NO_FANTASIA") or "").split())
+        end = ", ".join(x for x in [(r.get("NO_LOGRADOURO") or "").title(), (r.get("NU_ENDERECO") or "").strip(), (r.get("NO_BAIRRO") or "").title()] if x and x != "S/N")
+        feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(lo, 6), round(la, 6)]},
+                      "properties": {"nome": nome, "tipo": CNES_TIPO.get(tp, tp), "grupo": CNES_GRUPO[tp], "endereco": end,
+                                     "turno": (r.get("DS_TURNO_ATENDIMENTO") or "").capitalize(), "cnes": r.get("CO_CNES")}})
+    if len(feats) < 10:
+        raise ValueError(f"só {len(feats)} estabelecimentos de saúde com coordenadas; arquivo do CNES mudou?")
+    feats.sort(key=lambda f: (f["properties"]["grupo"], f["properties"]["nome"]))
+    novo = json.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False, separators=(",", ":"))
+    caminho = os.path.join(DADOS, "mapa_saude.json")
+    antigo = open(caminho, encoding="utf-8").read() if os.path.exists(caminho) else ""
+    if novo != antigo:
+        open(caminho, "w", encoding="utf-8").write(novo)
+    n = Counter(f["properties"]["grupo"] for f in feats)
+    return novo != antigo, f"{len(feats)} estabelecimentos (atenção básica {n['basica']}, urgência e hospitais {n['urgencia']}, especializados {n['especializada']})"
+
+
+
 FONTES = [
     ("Cadastro estadual de barragens (IDE-Sisema)", "mineracao_barragens.csv", barragens),
     ("Processos minerários da ANM (IDE-Sisema)", "mineracao_processos_anm_fase.csv", processos_anm),
@@ -1981,6 +2028,7 @@ FONTES = [
     ("ANEEL (dados abertos): geração distribuída e usinas", "energia_gd.csv", energia),
     ("GBIF: registros de ocorrência e espécies ameaçadas (IUCN)", "biodiversidade_resumo.csv", biodiversidade),
     ("SICONFI, IBGE (CEMPRE) e Comex Stat: dependência da mineração", "diversificacao_indice.csv", diversificacao),
+    ("CNES (Ministério da Saúde): estabelecimentos de saúde no mapa", "mapa_saude.json", servicos_saude),
 ]
 # CFEM por substância: o servidor da ANM derruba o download a partir do GitHub Actions
 # (conexão reiniciada). A função cfem() fica disponível para rodar à mão:
