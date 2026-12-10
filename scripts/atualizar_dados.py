@@ -1321,6 +1321,250 @@ def indicacoes():
     return mudou, f"{tot} indicações desde {ano0}; {por_tipo['bairro'] + por_tipo['distrito']} com bairro ou distrito"
 
 
+# ------------------------------------------------- saúde (DATASUS) e segurança pública (Sejusp)
+TABNET = "http://tabnet.datasus.gov.br/cgi/"
+LOCAIS_TN = {"314610": "Ouro Preto", "314000": "Mariana", "313190": "Itabirito"}
+
+
+def _tn_form(defi):
+    t = get(TABNET + "deftohtm.exe?" + defi).decode("latin-1")
+    sels = {}
+    for m in re.finditer(r'<select[^>]*name="([^"]+)"[^>]*>(.*?)</select>', t, re.S | re.I):
+        ops = re.findall(r'<option[^>]*value="([^"]*)"[^>]*>([^<]*)', m.group(2), re.I)
+        sels[m.group(1)] = [(v, " ".join(l.split())) for v, l in ops]
+    return sels
+
+
+def _tn_ops(sels, nome, teste):
+    """Valores de um filtro cujos rótulos passam no teste (função ou lista de prefixos)."""
+    f = teste if callable(teste) else (lambda l: any(l.startswith(p) for p in teste))
+    v = [val for val, lab in sels[nome] if val != "TODAS_AS_CATEGORIAS__" and f(lab)]
+    if not v:
+        raise ValueError(f"TabNet: nenhum valor de {nome} corresponde ao filtro")
+    return v
+
+
+def _tabnet(defi, sels, linha, coluna, incremento, arquivos, filtros):
+    """Consulta o TabNet e devolve {codigo_municipio_6: {coluna: valor}} e o Total."""
+    campos = [("Linha", linha), ("Coluna", coluna), ("Incremento", incremento)]
+    campos += [("Arquivos", a) for a in arquivos]
+    for nome in sels:
+        if nome.startswith("S"):
+            for v in filtros.get(nome, ["TODAS_AS_CATEGORIAS__"]):
+                campos.append((nome, v))
+    campos += [("formato", "prn"), ("mostre", "Mostra")]
+    corpo = urllib.parse.urlencode(campos, encoding="latin-1").encode("ascii")
+    for i in range(3):
+        try:
+            req = urllib.request.Request(TABNET + "tabcgi.exe?" + defi, data=corpo, headers=UA)
+            with urllib.request.urlopen(req, timeout=300) as r:
+                t = r.read().decode("latin-1")
+            break
+        except Exception:
+            if i == 2:
+                raise
+            time.sleep(30 * (i + 1))
+    pre = re.search(r"<PRE>(.*?)</PRE>", t, re.S | re.I)
+    if not pre:
+        if "Nenhum registro" in t or "nenhum registro" in t:
+            return {}, []
+        raise ValueError("TabNet sem tabela: " + re.sub(r"<[^>]+>|\s+", " ", t)[:200])
+    linhas = [l for l in pre.group(1).strip().splitlines() if l.strip()]
+    cab = [c.strip().strip('"') for c in linhas[0].split(";")]
+    out = {}
+    for l in linhas[1:]:
+        c = [x.strip().strip('"') for x in l.split(";")]
+        chave = c[0].split(" ")[0] if c[0][:6].isdigit() else c[0]
+        out[chave] = {cab[j]: (int(c[j].replace(".", "")) if c[j].replace(".", "").isdigit() else 0) for j in range(1, len(c))}
+    return out, cab[1:]
+
+
+def _tn_series(res):
+    """De um resultado com colunas = anos, devolve {local: {ano: valor}} para os 3 municípios e MG."""
+    s = defaultdict(dict)
+    for cod, nome in list(LOCAIS_TN.items()) + [("Total", "Minas Gerais")]:
+        for col, v in res.get(cod, {}).items():
+            if col.isdigit():
+                s[nome][int(col)] = v
+    return s
+
+
+def _pop_mg(anos):
+    pop = {}
+    try:
+        d = get_json("https://apisidra.ibge.gov.br/values/t/6579/n3/31/v/9324/p/all")
+        for r in d[1:]:
+            if r.get("V") not in (None, "", "...", "-"):
+                pop[int(r["D3C"])] = float(r["V"])
+    except Exception:
+        pass
+    pop[2022] = 20539989
+    for a in anos:
+        if a not in pop:
+            ant = [k for k in pop if k < a]; dep = [k for k in pop if k > a]
+            if ant and dep:
+                a0, a1 = max(ant), min(dep); pop[a] = pop[a0] + (pop[a1] - pop[a0]) * (a - a0) / (a1 - a0)
+            elif ant:
+                pop[a] = pop[max(ant)]
+    return pop
+
+
+def _linhas_taxa(tema, ind, serie, pops, por, fonte, situacao=lambda a: "final"):
+    out = []
+    for local, anos in serie.items():
+        for a, v in sorted(anos.items()):
+            p = pops.get(local, {}).get(a)
+            out.append({"tema": tema, "indicador": ind, "local": local, "ano": a, "valor": v,
+                        "populacao": round(p) if p else "", "taxa": round(v / p * por, 2) if p else "",
+                        "por": por, "situacao": situacao(a), "fonte": fonte})
+    return out
+
+
+def _pops(anos):
+    p = _populacoes(anos)
+    p = {k: dict(v) for k, v in p.items()}
+    p["Minas Gerais"] = _pop_mg(anos)
+    return p
+
+
+def saude():
+    ano_atual = HOJE.year
+    out = []
+    # 1. Internações por doenças relacionadas ao saneamento ambiental inadequado (DRSAI), SIH por residência
+    defi = "sih/cnv/nrmg.def"; sels = _tn_form(defi)
+    arqs = [v for v, l in sels["Arquivos"] if int(v[4:6]) >= 15]
+    ult = max(int(v[4:6]) for v in arqs) + 2000
+    drsai = ["Cólera", "Febres tifóide", "Shiguelose", "Amebíase", "Diarréia e gastroenterite", "Outras doenças infecciosas intestinais",
+             "Leptospirose", "Outras formas de leptospirose", "Tracoma", "Febre amarela", "Dengue", "Febre hemorrágica devida ao vírus da dengue",
+             "Malária", "Leishmaniose", "Tripanossomíase", "Esquistossomose", "Filariose", "Ancilostomíase", "Outras helmintíases"]
+    f = {"SLista_Morb__CID-10": _tn_ops(sels, "SLista_Morb__CID-10", drsai)}
+    res, _ = _tabnet(defi, sels, "Município", "Ano_atendimento", "Internações", arqs, f)
+    s = _tn_series(res)
+    anos = list(range(2015, ult))  # o ano corrente ainda recebe internações processadas depois
+    s = {k: {a: v for a, v in d.items() if a in anos} for k, d in s.items()}
+    P = _pops(range(2010, ano_atual + 1))
+    out += _linhas_taxa("saude", "internacoes_drsai", s, P, 10000, "DATASUS/SIH, internações por local de residência")
+    # 2. Mortalidade prematura (30 a 69 anos) por doenças crônicas não transmissíveis, SIM
+    defi = "sim/cnv/obt10mg.def"; sels = _tn_form(defi)
+    arqs_sim = [v for v, l in sels["Arquivos"] if l.isdigit() and 2012 <= int(l) < ano_atual]
+    ult_sim = max(int(l) for v, l in sels["Arquivos"] if l.isdigit() and int(l) < ano_atual)
+    prelim = lambda a: "preliminar" if a >= ult_sim - 0 else "final"
+    idades = _tn_ops(sels, "SFaixa_Etária", ["30 a 39", "40 a 49", "50 a 59", "60 a 69"])
+    circ = _tn_ops(sels, "SCapítulo_CID-10", ["IX."])
+    grupos = _tn_ops(sels, "SGrupo_CID-10", lambda l: l.startswith("Neoplasias malig") or l.startswith("Neopl malig") or l.startswith("Melanoma")
+                     or l == "Diabetes mellitus" or l in ("Outras doenças das vias aéreas superiores", "Doenças crônicas das vias aéreas inferiores",
+                     "Doenças pulmonares devidas a agentes externos", "Afecções necróticas e supurat vias aéreas infer", "Outras doenças da pleura",
+                     "Outras doenças do aparelho respiratório") or l.startswith("Outras doenças respirat q afetam"))
+    r1, _ = _tabnet(defi, sels, "Município", "Ano_do_Óbito", "Óbitos_p/Residênc", arqs_sim, {"SFaixa_Etária": idades, "SCapítulo_CID-10": circ})
+    r2, _ = _tabnet(defi, sels, "Município", "Ano_do_Óbito", "Óbitos_p/Residênc", arqs_sim, {"SFaixa_Etária": idades, "SGrupo_CID-10": grupos})
+    s1, s2 = _tn_series(r1), _tn_series(r2)
+    dcnt = {k: {a: s1.get(k, {}).get(a, 0) + s2.get(k, {}).get(a, 0) for a in set(s1.get(k, {})) | set(s2.get(k, {}))} for k in set(s1) | set(s2)}
+    pi = {r["grupo_idade"]: r for r in ler("populacao_idade_2022.csv")}
+    g3069 = [g for g in pi if g.split(" ")[0].isdigit() and 30 <= int(g.split(" ")[0]) <= 65]
+    p3069 = {k: sum(float(pi[g][k]) for g in g3069) for k in ["Ouro Preto", "Mariana", "Itabirito", "Minas Gerais"]}
+    # denominador: população de 30 a 69 anos do Censo 2022, ajustada pela variação da população total em cada ano
+    Pd = {k: {a: p3069[k] * P[k][a] / P[k][2022] for a in P[k] if P[k].get(2022)} for k in p3069}
+    out += _linhas_taxa("saude", "mortalidade_prematura_dcnt", dcnt, Pd, 100000,
+                        "DATASUS/SIM, óbitos por residência (CID-10 C00-C97, E10-E14, I00-I99, J30-J98, 30 a 69 anos)", prelim)
+    # 3. Dengue: casos prováveis por residência, SINAN
+    defi = "sinannet/cnv/denguebmg.def"; sels = _tn_form(defi)
+    arqs_d = [v for v, l in sels["Arquivos"] if l.isdigit() and int(l) < ano_atual]
+    rd, _ = _tabnet(defi, sels, "Município_de_residência", "Ano_1º_Sintoma(s)", "Casos_Prováveis", arqs_d, {})
+    sd = _tn_series(rd)
+    sd = {k: {a: v for a, v in d.items() if 2014 <= a < ano_atual} for k, d in sd.items()}
+    out += _linhas_taxa("saude", "dengue_casos_provaveis", sd, P, 100000, "DATASUS/SINAN, casos prováveis de dengue por residência",
+                        lambda a: "preliminar" if a >= ano_atual - 1 else "final")
+    if not any(r["local"] == "Ouro Preto" and r["indicador"] == "internacoes_drsai" for r in out):
+        raise ValueError("sem dados de Ouro Preto no SIH")
+    mudou = escrever("saude.csv", ["tema", "indicador", "local", "ano", "valor", "populacao", "taxa", "por", "situacao", "fonte"], out)
+    n = Counter(r["indicador"] for r in out if r["local"] == "Ouro Preto")
+    return mudou, "; ".join(f"{k}: {v} anos" for k, v in n.items())
+
+
+SEJUSP = "https://dados.mg.gov.br/api/3/action/package_show?id="
+
+
+def _sejusp_csv(url):
+    b = get(url, timeout=300)
+    for enc in ("utf-8-sig", "latin-1"):
+        try:
+            t = b.decode(enc); break
+        except UnicodeDecodeError:
+            continue
+    return list(csv.DictReader(io.StringIO(t), delimiter=";"))
+
+
+def _sejusp_recursos(pkg):
+    d = get_json(SEJUSP + pkg)
+    return [r for r in d["result"]["resources"] if (r.get("format") or "").upper() == "CSV"]
+
+
+def seguranca():
+    ano_atual = HOJE.year
+    out = []
+    P = _pops(range(2010, ano_atual + 1))
+    cods = {"314610": "Ouro Preto", "314000": "Mariana", "313190": "Itabirito"}
+    # 1. Crimes violentos registrados (Sejusp), por ano
+    cv, meses = defaultdict(lambda: defaultdict(int)), defaultdict(set)
+    for r in _sejusp_recursos("crimes-violentos"):
+        for l in _sejusp_csv(r["url"]):
+            try:
+                a, v = int(l["ano"]), int(l["registros"] or 0)
+            except (ValueError, KeyError):
+                continue
+            meses[a].add(l.get("mes"))
+            cv["Minas Gerais"][a] += v
+            if l.get("cod_municipio") in cods:
+                cv[cods[l["cod_municipio"]]][a] += v
+    sit = lambda a: "parcial" if len(meses.get(a, ())) < 12 else "final"
+    out += _linhas_taxa("seguranca", "crimes_violentos", cv, P, 100000, "Sejusp-MG, registros de crimes violentos (13 naturezas)", sit)
+    # 2. Vítimas de homicídio consumado (Sejusp)
+    hv, mh = defaultdict(lambda: defaultdict(int)), defaultdict(set)
+    for r in _sejusp_recursos("sejusp_homicidio_consumado"):
+        for l in _sejusp_csv(r["url"]):
+            try:
+                a, v = int(l["ano_fato"]), int(l["registros"] or 0)
+            except (ValueError, KeyError):
+                continue
+            mh[a].add(l.get("mes"))
+            hv["Minas Gerais"][a] += v
+            if l.get("cod_ibge") in cods:
+                hv[cods[l["cod_ibge"]]][a] += v
+    out += _linhas_taxa("seguranca", "homicidios_sejusp", hv, P, 100000, "Sejusp-MG, vítimas de homicídio consumado (local do fato)",
+                        lambda a: "parcial" if len(mh.get(a, ())) < 12 else "final")
+    # 3. Violência doméstica e familiar contra a mulher: vítimas registradas (PCMG/Sejusp)
+    vd, mv = defaultdict(lambda: defaultdict(int)), defaultdict(set)
+    for r in _sejusp_recursos("violencia-contra-mulher"):
+        if "feminic" in (r.get("name") or "").lower():
+            continue  # números muito pequenos e datados: ficam fora para não identificar vítimas
+        for l in _sejusp_csv(r["url"]):
+            try:
+                a, v = int(l["ano"]), int(l.get("qtde_vitimas") or 1)
+            except (ValueError, KeyError):
+                continue
+            mv[a].add(l.get("mes"))
+            vd["Minas Gerais"][a] += v
+            if l.get("municipio_cod") in cods:
+                vd[cods[l["municipio_cod"]]][a] += v
+    out += _linhas_taxa("seguranca", "violencia_domestica_vitimas", vd, P, 100000, "PCMG/Sejusp-MG, vítimas de violência doméstica e familiar contra a mulher (registros)",
+                        lambda a: "parcial" if len(mv.get(a, ())) < 12 else "final")
+    # 4 e 5. Homicídios (agressões e intervenções legais) e mortes no trânsito, SIM por residência
+    defi = "sim/cnv/obt10mg.def"; sels = _tn_form(defi)
+    arqs = [v for v, l in sels["Arquivos"] if l.isdigit() and 2012 <= int(l) < ano_atual]
+    ult = max(int(l) for v, l in sels["Arquivos"] if l.isdigit() and int(l) < ano_atual)
+    prelim = lambda a: "preliminar" if a >= ult else "final"
+    for ind, labs, fonte in [("homicidios_sim", lambda l: l.startswith(". 110 ") or l.startswith(". 112 "), "DATASUS/SIM, óbitos por agressão e intervenção legal (X85-Y09, Y35-Y36), por residência"),
+                             ("mortes_transito", lambda l: l.startswith(". 104 "), "DATASUS/SIM, óbitos por acidentes de transporte (V01-V99), por residência")]:
+        rs, _ = _tabnet(defi, sels, "Município", "Ano_do_Óbito", "Óbitos_p/Residênc", arqs, {"SCausa_-_CID-BR-10": _tn_ops(sels, "SCausa_-_CID-BR-10", labs)})
+        out += _linhas_taxa("seguranca", ind, _tn_series(rs), P, 100000, fonte, prelim)
+    if not any(r["local"] == "Ouro Preto" and r["indicador"] == "crimes_violentos" for r in out):
+        raise ValueError("sem crimes violentos de Ouro Preto")
+    mudou = escrever("seguranca.csv", ["tema", "indicador", "local", "ano", "valor", "populacao", "taxa", "por", "situacao", "fonte"], out)
+    n = Counter(r["indicador"] for r in out if r["local"] == "Ouro Preto")
+    return mudou, "; ".join(f"{k}: {v} anos" for k, v in n.items())
+
+
+
 FONTES = [
     ("Cadastro estadual de barragens (IDE-Sisema)", "mineracao_barragens.csv", barragens),
     ("Processos minerários da ANM (IDE-Sisema)", "mineracao_processos_anm_fase.csv", processos_anm),
@@ -1339,6 +1583,8 @@ FONTES = [
     ("ANM, eventos minerários recentes", "tramitacao.json", tramitacao),
     ("SICONFI/DCA (Tesouro), custos do Legislativo e da Administração", "custos_gestao.csv", custos_gestao),
     ("IBGE, Censo 2022: renda por cor ou raça e agregados por setor", "desigualdade_renda.csv", desigualdade),
+    ("DATASUS (SIH, SIM e SINAN, via TabNet): saúde", "saude.csv", saude),
+    ("Sejusp-MG e PCMG (dados abertos) e DATASUS/SIM: segurança pública", "seguranca.csv", seguranca),
 ]
 # CFEM por substância: o servidor da ANM derruba o download a partir do GitHub Actions
 # (conexão reiniciada). A função cfem() fica disponível para rodar à mão:
