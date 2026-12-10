@@ -82,21 +82,21 @@ function capitais(){return Promise.all([get('dados/financas_publicas.csv'),get('
 });}
 
 var TEMAS=[
- {t:'Água e saneamento',ods:['6'],ind:['15','16','17','37'],cap:null,go:'saneamento'},
- {t:'Vegetação e capital natural',ods:['15'],ind:['1','2','29','3','4','30','5','6'],cap:'nat',go:'vegetacao'},
- {t:'Mineração e passivos',ods:[],ind:['7','32','8','33','34'],cap:'nat',go:'mineracao'},
- {t:'Economia e diversificação',ods:['8'],ind:['19','38','22'],cap:'div',go:'diversificacao'},
+ {t:'Água e saneamento',dn:['Água','Esgotamento','Esgoto nos rios','Rios (IQA)','Perdas de água','Contaminação tóxica'],ods:['6'],ind:['15','16','17','37'],cap:null,go:'saneamento'},
+ {t:'Vegetação e capital natural',dn:['Desmatamento','Campos rupestres','Queimadas'],ods:['15'],ind:['1','2','29','3','4','30','5','6'],cap:'nat',go:'vegetacao'},
+ {t:'Mineração e passivos',dn:['Mineração'],ods:[],ind:['7','32','8','33','34'],cap:'nat',go:'mineracao'},
+ {t:'Economia e diversificação',dn:['Trabalho'],ods:['8'],ind:['19','38','22'],cap:'div',go:'diversificacao'},
  {t:'Finanças públicas e investimento',ods:['17'],ind:['23','24','25'],cap:'reinv',go:'economia'},
- {t:'Educação',ods:['4'],ind:[],cap:'hum',go:'qualidade'},
- {t:'Saúde',ods:['3'],ind:['21'],cap:null,go:'saude'},
- {t:'Pobreza e desigualdade',ods:['1','10'],ind:['20'],cap:null,go:'desigualdade'},
- {t:'Cidade, moradia e riscos',ods:['11'],ind:['10','11','35','12','13','36'],cap:null,go:'urbanizacao'},
- {t:'Resíduos e consumo',ods:['12'],ind:[],cap:null,go:null},
- {t:'Clima e emissões',ods:['13'],ind:[],cap:null,go:'energia'},
+ {t:'Educação',dn:['Educação'],ods:['4'],ind:[],cap:'hum',go:'qualidade'},
+ {t:'Saúde',dn:['Saúde','Alimentação'],ods:['3'],ind:['21'],cap:null,go:'saude'},
+ {t:'Pobreza e desigualdade',dn:['Renda','Igualdade de gênero','Equidade racial'],ods:['1','10'],ind:['20'],cap:null,go:'desigualdade'},
+ {t:'Cidade, moradia e riscos',dn:['Moradia segura','Solo urbano','Energia'],ods:['11'],ind:['10','11','35','12','13','36'],cap:null,go:'urbanizacao'},
+ {t:'Resíduos e consumo',dn:['Resíduos'],ods:['12'],ind:[],cap:null,go:null},
+ {t:'Clima e emissões',dn:['Clima'],ods:['13'],ind:[],cap:null,go:'energia'},
  {t:'Patrimônio cultural',ods:[],ind:['26'],cap:null,go:'patrimonio'}];
 var VCLS={1:['good','Bom'],0:['warn','Atenção'],'-1':['critical','Ruim']};
 function vcell(v,txt){if(v===null||v===undefined)return '<td class="mx-n">–</td>';var c=VCLS[v];return '<td><span class="pt-sit '+c[0]+'">'+c[1]+'</span><small>'+txt+'</small></td>';}
-function matriz(capP){Promise.all([get('dados/idsc_ods.csv'),get('dados/indicadores.csv'),capP]).then(function(R){
+function matriz(capP,dnP){Promise.all([get('dados/idsc_ods.csv'),get('dados/indicadores.csv'),capP,dnP]).then(function(R){
  var O=R[0],IND=R[1];var box=document.getElementById('mxBox');if(!box||!O.length)return;
  var ed=Math.max.apply(null,O.map(function(r){return +r.edicao;}));
  var sc=function(m,o){var r=O.find(function(x){return x.municipio===m&&x.ods===o&&+x.edicao===ed;});return r?+r.pontuacao:NaN;};
@@ -114,23 +114,27 @@ function matriz(capP){Promise.all([get('dados/idsc_ods.csv'),get('dados/indicado
   // lente 4: posição entre os sete municípios mineradores
   if(T.ods.length){var pos=T.ods.map(function(o){var arr=peers.map(function(m){return sc(m,o);}).filter(isFinite).sort(function(a,b){return b-a;});return arr.indexOf(sc('Ouro Preto',o))+1;}),pm=pos.reduce(function(a,b){return a+b;},0)/pos.length;
    L.push([pm<=2?1:pm>=6?-1:0,T.ods.map(function(o,k){return 'ODS '+o+': '+pos[k]+'º de 7';}).join('; ')]);}else L.push(null);
+  // lente 5: donut
+  var dd=(T.dn||[]).map(function(n){return DNS[n];}).filter(Boolean);
+  if(dd.length){var md=dd.reduce(function(a,b){return a+b.v;},0)/dd.length;L.push([md>0.33?1:md<-0.33?-1:0,dd.map(function(x){return x.t;}).join('; ')]);}else L.push(null);
   var vv=L.filter(Boolean).map(function(x){return x[0];}),has=function(x){return vv.indexOf(x)>=0;};
   var conv;if(vv.length<2)conv=['neutral','Uma lente só','Pouca evidência para concluir'];
-  else if(has(1)&&has(-1))conv=['serious','Divergem','Pergunta para o debate público'];
+  else if(has(1)&&has(-1)){var nb=vv.filter(function(x){return x===1;}).length,nr=vv.filter(function(x){return x===-1;}).length;conv=['serious','Divergem',nr>=nb+2?'Maioria aponta problema; pergunta para o debate':nb>=nr+2?'Maioria aponta avanço; pergunta para o debate':'Pergunta para o debate público'];}
   else if(vv.every(function(x){return x===vv[0];}))conv=[VCLS[vv[0]][0],vv.length>=3?'Convergem (robusto)':'Convergem',vv[0]===-1?'Prioridade':vv[0]===1?'Ponto forte':'Acompanhar'];
   else conv=['warn','Convergem em parte',has(-1)?'Tendência negativa':'Tendência positiva'];
   return {T:T,L:L,conv:conv,vv:vv};});
- var h='<table class="data mx"><thead><tr><th>Tema</th><th>1 · Metas dos ODS<br><span class="sub">IDSC-BR, Ouro Preto e mediana de MG</span></th><th>2 · Indicadores e tendências<br><span class="sub">referência e Mann-Kendall</span></th><th>3 · Capitais<br><span class="sub">riqueza mineral</span></th><th>4 · Municípios parecidos<br><span class="sub">posição entre os 7</span></th><th>Convergência</th></tr></thead><tbody>'+
+ var h='<table class="data mx"><thead><tr><th>Tema</th><th>1 · Metas dos ODS<br><span class="sub">IDSC-BR, Ouro Preto e mediana de MG</span></th><th>2 · Indicadores e tendências<br><span class="sub">referência e Mann-Kendall</span></th><th>3 · Capitais<br><span class="sub">riqueza mineral</span></th><th>4 · Municípios parecidos<br><span class="sub">posição entre os 7</span></th><th>5 · Donut<br><span class="sub">pisos e tetos</span></th><th>Convergência</th></tr></thead><tbody>'+
   rows.map(function(r){return '<tr><td><b>'+(r.T.go?'<button class="linkbtn lk" data-goto="'+r.T.go+'">'+r.T.t+'</button>':r.T.t)+'</b></td>'+r.L.map(function(x){return x?vcell(x[0],x[1]):'<td class="mx-n">–</td>';}).join('')+'<td><span class="pt-sit '+r.conv[0]+'">'+r.conv[1]+'</span><small>'+r.conv[2]+'</small></td></tr>';}).join('')+'</tbody></table>';
  box.innerHTML=h;
- var pri=rows.filter(function(r){return r.conv[2]==='Prioridade';}).map(function(r){return r.T.t.toLowerCase();}),div=rows.filter(function(r){return r.conv[1]==='Divergem';}).map(function(r){return r.T.t.toLowerCase();}),forte=rows.filter(function(r){return r.conv[2]==='Ponto forte';}).map(function(r){return r.T.t.toLowerCase();});
+ var pri=rows.filter(function(r){return r.conv[2]==='Prioridade';}).map(function(r){return r.T.t.toLowerCase();}),mai=rows.filter(function(r){return /Maioria aponta problema/.test(r.conv[2]);}).map(function(r){return r.T.t.toLowerCase();}),div=rows.filter(function(r){return r.conv[1]==='Divergem';}).map(function(r){return r.T.t.toLowerCase();}),forte=rows.filter(function(r){return r.conv[2]==='Ponto forte';}).map(function(r){return r.T.t.toLowerCase();});
  var lista=function(a){return a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:(a[0]||'nenhum');};
  document.getElementById('mxSint').innerHTML='<li><b>Onde as lentes concordam que há problema:</b> '+lista(pri)+'. São conclusões que não dependem da metodologia escolhida.</li>'+
-  '<li><b>Onde as lentes divergem:</b> '+lista(div)+'. Uma lente mostra avanço e outra mostra problema, quase sempre porque uma olha a posição de Ouro Preto em relação a outros municípios e a outra olha a evolução ou as perdas no próprio território. Essas são as perguntas que a avaliação técnica não resolve sozinha e que devem ir para o debate público: o que pesa mais?</li>'+
+  '<li><b>Onde as lentes divergem:</b> '+lista(div)+'.'+(mai.length?' Em '+lista(mai)+', a maioria das lentes aponta problema e só uma aponta avanço.':'')+' Uma lente mostra avanço e outra mostra problema, quase sempre porque uma olha a posição de Ouro Preto em relação a outros municípios e a outra olha a evolução ou as perdas no próprio território. Essas são as perguntas que a avaliação técnica não resolve sozinha e que devem ir para o debate público: o que pesa mais?</li>'+
   '<li><b>Pontos fortes confirmados por mais de uma lente:</b> '+lista(forte)+'.</li>';
 });}
 
-function donut(){Promise.all([get('dados/idsc_indicadores_ouro_preto.csv'),get('dados/indicadores.csv'),get('dados/emissoes_seeg.csv'),get('dados/financas_publicas.csv')]).then(function(R){
+var DNS={};
+function donut(){return Promise.all([get('dados/idsc_indicadores_ouro_preto.csv'),get('dados/indicadores.csv'),get('dados/emissoes_seeg.csv'),get('dados/financas_publicas.csv')]).then(function(R){
  var I=R[0],P=R[1],E=R[2],F=R[3];var box=document.getElementById('dnBox');if(!box||!I.length||!P.length)return;
  var iv=function(c){var r=I.find(function(x){return x.codigo===c;});return r&&r.valor!==''?{v:+r.valor,ano:r.ano}:null;};
  var pv=function(id){return P.find(function(x){return x.id===id;})||{};};
@@ -159,6 +163,8 @@ function donut(){Promise.all([get('dados/idsc_indicadores_ouro_preto.csv'),get('
  var e17=pv('17');ECO.push({n:'Perdas de água',o:39.3/25-1,txt:e17.situacao_atual,ref:e17.referencia});
  var rr=iv('SDG12_3_RSUREC');if(rr)ECO.push({n:'Resíduos',o:(100-rr.v)/40-1,txt:'Só '+pc(rr.v)+' do lixo coletado seletivamente é recuperado ('+rr.ano+')',ref:'Recuperar 60% dos resíduos (meta do IDSC-BR), ou seja, no máximo 40% sem recuperação'});
  eco('Contaminação tóxica','37');eco('Queimadas','2');
+ SOC.forEach(function(e){DNS[e.n]={v:e.s<0.02?1:e.s<0.15?0:-1,t:e.n+' '+(e.s<0.02?'acima do piso':'abaixo do piso')};});
+ ECO.forEach(function(e){DNS[e.n]={v:e.o<=0?1:e.o<0.5?0:-1,t:e.n+' '+(e.o<=0?'dentro do teto':'acima do teto')};});
  // desenho
  var cx=330,cy=330,R1=150,R2=205,SMAX=90,OMAX=95,PI=Math.PI;
  var pt=function(r,a){return [cx+r*Math.cos(a),cy+r*Math.sin(a)];};
@@ -184,7 +190,7 @@ function donut(){Promise.all([get('dados/idsc_indicadores_ouro_preto.csv'),get('
   '<li>O território, portanto, está fora do espaço seguro e justo pelos dois lados: ultrapassa limites ecológicos sem ter garantido o mínimo social para todos. Isso reforça a leitura da lente de capitais: a riqueza mineral ainda não se converteu nem em proteção da natureza nem em pisos sociais completos.</li>';
 });}
 var feito=false;
-function check(){var s=document.getElementById('v-avaliacao');if(s&&s.classList.contains('on')&&!feito){feito=true;idsc();matriz(capitais());donut();}}
+function check(){var s=document.getElementById('v-avaliacao');if(s&&s.classList.contains('on')&&!feito){feito=true;idsc();matriz(capitais(),donut());}}
 var v=document.getElementById('v-avaliacao');if(v&&window.MutationObserver)new MutationObserver(check).observe(v,{attributes:true,attributeFilter:['class']});
 check();
 })();
