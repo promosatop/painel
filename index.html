@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="PromoSAT-OP">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=56">
+<link rel="stylesheet" href="css/painel.css?v=57">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=2">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icones-site/favicon-16x16.png?v=2">
@@ -256,7 +256,23 @@
       <li><b>4. Comparação com municípios parecidos</b>: estamos melhor ou pior que os vizinhos mineradores? Já aparece em vários temas, como <button class="linkbtn lk" data-goto="diversificacao">Diversificação econômica</button>. <span class="pt-sit warn">a sintetizar</span></li>
       <li><b>5. Pisos sociais e tetos ecológicos</b> (a "economia donut" adaptada à cidade): estamos num espaço seguro e justo? <span class="pt-sit warn">próxima etapa</span></li>
     </ul>
-    <p class="sub" style="margin:10px 0 0">Quando as lentes estiverem prontas, elas serão reunidas numa matriz de convergência: temas nas linhas, lentes nas colunas. Onde as lentes divergirem, a divergência vira pergunta para a participação pública.</p>
+    <p class="sub" style="margin:10px 0 0">As lentes prontas já estão reunidas na matriz de convergência abaixo. A lente 5 entra numa próxima etapa.</p>
+  </div>
+  <div class="card" style="margin:0 0 16px">
+    <h3>Matriz de convergência</h3>
+    <p class="sub">Cada tema é avaliado por até quatro lentes. Uma conclusão vale mais quando lentes com fundamentos diferentes chegam a ela. Quando uma lente aponta avanço e outra aponta perda, a divergência é registrada como pergunta para o debate público, em vez de ser resolvida por uma média.</p>
+    <div id="mxBox" style="overflow:auto" tabindex="0" role="region" aria-label="Matriz de convergência"><p class="sub">Carregando…</p></div>
+    <h4 style="margin:14px 0 6px">O que a matriz mostra</h4>
+    <ul class="pt-list" id="mxSint" style="margin-bottom:8px"></ul>
+    <details class="mx-reg"><summary>Como cada célula é classificada</summary>
+      <ul class="pt-list" style="margin:8px 0 0">
+        <li><b>Lente 1 (metas dos ODS):</b> nota do IDSC-BR de Ouro Preto no ODS do tema, comparada à mediana de Minas Gerais. Bom: 5 pontos ou mais acima; ruim: 5 pontos ou mais abaixo; atenção: entre os dois.</li>
+        <li><b>Lente 2 (indicadores do painel):</b> média da situação diante da referência (distante, próximo, na referência) e da tendência (piorando, estável, melhorando) dos indicadores PER do tema.</li>
+        <li><b>Lente 3 (capitais):</b> o veredito da lente de capitais e riqueza mineral para o capital ligado ao tema.</li>
+        <li><b>Lente 4 (municípios parecidos):</b> posição de Ouro Preto entre os sete municípios mineradores na nota do ODS do tema. Bom: 1º ou 2º; ruim: 6º ou 7º. Esta lente usa a mesma fonte da lente 1, então as duas não são totalmente independentes.</li>
+        <li><b>Convergência:</b> "convergem (robusto)" quando três ou mais lentes dão o mesmo veredito; "divergem" quando uma diz bom e outra diz ruim; "convergem em parte" nos demais casos com duas lentes ou mais.</li>
+      </ul>
+    </details>
   </div>
   <h3 style="margin:18px 0 8px">Lente 1 · Distância às metas dos ODS (IDSC-BR)</h3>
   <p class="sub" style="margin:0 0 10px">O Índice de Desenvolvimento Sustentável das Cidades, do Instituto Cidades Sustentáveis, mede os 5.570 municípios com 100 indicadores, agrupados nos 17 Objetivos de Desenvolvimento Sustentável, com notas de 0 a 100. Segue a metodologia da Rede de Soluções para o Desenvolvimento Sustentável (SDSN) da ONU. As metas são, em geral, o desempenho dos melhores municípios ou os compromissos da Agenda 2030.</p>
@@ -1357,7 +1373,7 @@
 <script src="js/qualidade.js?v=4"></script>
 <script src="js/saude.js?v=5"></script>
 <script src="js/biofisico.js?v=7"></script>
-<script src="js/avaliacao.js?v=7"></script>
+<script src="js/avaliacao.js?v=8"></script>
 <script src="js/diversificacao.js?v=2"></script>
 <script src="js/iqa.js?v=1"></script>
 <script src="js/custos.js?v=3"></script>

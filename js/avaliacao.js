@@ -42,7 +42,8 @@ function idsc(){Promise.all([get('dados/idsc_geral.csv'),get('dados/idsc_ods.csv
   '<li>A posição oscila bastante entre edições (de '+nf(+op0.posicao,0)+'º em '+op0.edicao+' para '+nf(+opU.posicao,0)+'º em '+ult+'), em parte porque o índice muda indicadores e metas a cada edição. Por isso, a tendência do próprio painel, em Indicadores, é uma lente complementar.</li>';
 });}
 
-function capitais(){Promise.all([get('dados/financas_publicas.csv'),get('dados/ipca_dezembro.csv'),get('dados/uso_solo_ouro_preto.csv'),get('dados/diversificacao_indice.csv'),get('dados/idsc_ods.csv'),get('dados/flora_levantamento_ameacadas.csv'),get('dados/flora_levantamento_endemicas_op.csv')]).then(function(R){
+var CAP={};
+function capitais(){return Promise.all([get('dados/financas_publicas.csv'),get('dados/ipca_dezembro.csv'),get('dados/uso_solo_ouro_preto.csv'),get('dados/diversificacao_indice.csv'),get('dados/idsc_ods.csv'),get('dados/flora_levantamento_ameacadas.csv'),get('dados/flora_levantamento_endemicas_op.csv')]).then(function(R){
  var F=R[0],P=R[1],U=R[2],D=R[3],O=R[4],FA=R[5],FE=R[6];if(!F.length||!U.length)return;
  var ip={};P.forEach(function(r){ip[r.ano]=+r.indice_dezembro;});var ipU=ip[Math.max.apply(null,Object.keys(ip).map(Number))];
  var real=function(v,a){return ip[a]?v*ipU/ip[a]:v;};
@@ -64,6 +65,7 @@ function capitais(){Promise.all([get('dados/financas_publicas.csv'),get('dados/i
  var d0=dop[0],dU=dop[dop.length-1];
  var e4=O.filter(function(r){return r.municipio==='Ouro Preto'&&r.ods==='4';}),e40=e4[0],e4U=e4[e4.length-1],m4=O.find(function(r){return r.municipio==='Mediana de Minas Gerais'&&r.ods==='4';});
  var rOP=razao['Ouro Preto']*100,aO=acc['Ouro Preto'];
+ CAP={reinv:rOP,reinvTxt:nf(rOP,0)+'% da CFEM voltou como investimento',div:+dU.indice>+d0.indice?-1:1,divTxt:'dependência de '+nf(+d0.indice,1)+' para '+nf(+dU.indice,1),hum:+e4U.pontuacao>+e40.pontuacao?1:-1,humTxt:'ODS 4 de '+nf(+e40.pontuacao,0)+' para '+nf(+e4U.pontuacao,0),nat:nU<n15?-1:1,natTxt:nf(n15-nU,0)+' ha de vegetação nativa perdidos desde 2015'};
  document.getElementById('capTiles').innerHTML=
   tile(nf(rOP,0)+'%','da CFEM recebida de '+aO.a0+' a '+aO.a1+' voltou como investimento da Prefeitura, em valores corrigidos','SICONFI; cálculo PromoSAT-OP')+
   tile(nf(n0-nU,0)+' ha','de vegetação nativa perdidos de '+y0+' a '+yU+' ('+nf((n0-nU)/n0*100,1)+'%); '+nf(n15-nU,0)+' ha só desde 2015','MapBiomas')+
@@ -78,8 +80,57 @@ function capitais(){Promise.all([get('dados/financas_publicas.csv'),get('dados/i
  document.getElementById('capVer').innerHTML='<table class="data"><thead><tr><th>Capital</th><th>Pergunta</th><th>O que os dados mostram</th><th>Leitura</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>';}).join('')+'</tbody></table>'+
   '<p class="sub" style="margin:10px 0 0"><b>Síntese:</b> pela sustentabilidade fraca, Ouro Preto está '+(rOP>=100?'reinvestindo a renda mineral':'perto de repor em investimento o que recebe pela mineração')+', melhor que Mariana e Itabirito, mas a economia não está se diversificando. Pela sustentabilidade forte, o território não atende: o capital natural crítico continua diminuindo, e nenhum investimento financeiro compensa a perda de campos rupestres, cangas e espécies endêmicas.</p>';
 });}
+
+var TEMAS=[
+ {t:'Água e saneamento',ods:['6'],ind:['15','16','17','37'],cap:null,go:'saneamento'},
+ {t:'Vegetação e capital natural',ods:['15'],ind:['1','2','29','3','4','30','5','6'],cap:'nat',go:'vegetacao'},
+ {t:'Mineração e passivos',ods:[],ind:['7','32','8','33','34'],cap:'nat',go:'mineracao'},
+ {t:'Economia e diversificação',ods:['8'],ind:['19','38','22'],cap:'div',go:'diversificacao'},
+ {t:'Finanças públicas e investimento',ods:['17'],ind:['23','24','25'],cap:'reinv',go:'economia'},
+ {t:'Educação',ods:['4'],ind:[],cap:'hum',go:'qualidade'},
+ {t:'Saúde',ods:['3'],ind:['21'],cap:null,go:'saude'},
+ {t:'Pobreza e desigualdade',ods:['1','10'],ind:['20'],cap:null,go:'desigualdade'},
+ {t:'Cidade, moradia e riscos',ods:['11'],ind:['10','11','35','12','13','36'],cap:null,go:'urbanizacao'},
+ {t:'Resíduos e consumo',ods:['12'],ind:[],cap:null,go:null},
+ {t:'Clima e emissões',ods:['13'],ind:[],cap:null,go:'energia'},
+ {t:'Patrimônio cultural',ods:[],ind:['26'],cap:null,go:'patrimonio'}];
+var VCLS={1:['good','Bom'],0:['warn','Atenção'],'-1':['critical','Ruim']};
+function vcell(v,txt){if(v===null||v===undefined)return '<td class="mx-n">–</td>';var c=VCLS[v];return '<td><span class="pt-sit '+c[0]+'">'+c[1]+'</span><small>'+txt+'</small></td>';}
+function matriz(capP){Promise.all([get('dados/idsc_ods.csv'),get('dados/indicadores.csv'),capP]).then(function(R){
+ var O=R[0],IND=R[1];var box=document.getElementById('mxBox');if(!box||!O.length)return;
+ var ed=Math.max.apply(null,O.map(function(r){return +r.edicao;}));
+ var sc=function(m,o){var r=O.find(function(x){return x.municipio===m&&x.ods===o&&+x.edicao===ed;});return r?+r.pontuacao:NaN;};
+ var peers=['Ouro Preto','Mariana','Itabirito','Congonhas','Ouro Branco','Nova Lima','Itabira'];
+ var SITV={distante:-1,proximo:0,na_referencia:1},TENV={piorando:-1,estavel:0,melhorando:1};
+ var rows=TEMAS.map(function(T){var L=[];
+  // lente 1
+  if(T.ods.length){var d=T.ods.map(function(o){return sc('Ouro Preto',o)-sc('Mediana de Minas Gerais',o);}),dm=d.reduce(function(a,b){return a+b;},0)/d.length;
+   L.push([dm>=5?1:dm<=-5?-1:0,T.ods.map(function(o){return 'ODS '+o+': '+nf(sc('Ouro Preto',o),0)+' (MG '+nf(sc('Mediana de Minas Gerais',o),0)+')';}).join('; ')]);}else L.push(null);
+  // lente 2
+  var vs=[],n=0,pi=0,di=0;T.ind.forEach(function(id){var r=IND.find(function(x){return x.id===id;});if(!r||r.situacao==='sem_dados')return;n++;if(SITV[r.situacao]!==undefined){vs.push(SITV[r.situacao]);if(r.situacao==='distante')di++;}if(TENV[r.tendencia]!==undefined){vs.push(TENV[r.tendencia]);if(r.tendencia==='piorando')pi++;}});
+  if(vs.length){var m=vs.reduce(function(a,b){return a+b;},0)/vs.length;L.push([m>0.33?1:m<-0.33?-1:0,n+' indicadores: '+di+' distantes da referência, '+pi+' piorando']);}else L.push(null);
+  // lente 3
+  if(T.cap&&CAP[T.cap]!==undefined){var v=T.cap==='reinv'?(CAP.reinv>=100?1:CAP.reinv>=70?0:-1):CAP[T.cap];L.push([v,CAP[T.cap+'Txt']]);}else L.push(null);
+  // lente 4: posição entre os sete municípios mineradores
+  if(T.ods.length){var pos=T.ods.map(function(o){var arr=peers.map(function(m){return sc(m,o);}).filter(isFinite).sort(function(a,b){return b-a;});return arr.indexOf(sc('Ouro Preto',o))+1;}),pm=pos.reduce(function(a,b){return a+b;},0)/pos.length;
+   L.push([pm<=2?1:pm>=6?-1:0,T.ods.map(function(o,k){return 'ODS '+o+': '+pos[k]+'º de 7';}).join('; ')]);}else L.push(null);
+  var vv=L.filter(Boolean).map(function(x){return x[0];}),has=function(x){return vv.indexOf(x)>=0;};
+  var conv;if(vv.length<2)conv=['neutral','Uma lente só','Pouca evidência para concluir'];
+  else if(has(1)&&has(-1))conv=['serious','Divergem','Pergunta para o debate público'];
+  else if(vv.every(function(x){return x===vv[0];}))conv=[VCLS[vv[0]][0],vv.length>=3?'Convergem (robusto)':'Convergem',vv[0]===-1?'Prioridade':vv[0]===1?'Ponto forte':'Acompanhar'];
+  else conv=['warn','Convergem em parte',has(-1)?'Tendência negativa':'Tendência positiva'];
+  return {T:T,L:L,conv:conv,vv:vv};});
+ var h='<table class="data mx"><thead><tr><th>Tema</th><th>1 · Metas dos ODS<br><span class="sub">IDSC-BR, Ouro Preto e mediana de MG</span></th><th>2 · Indicadores e tendências<br><span class="sub">referência e Mann-Kendall</span></th><th>3 · Capitais<br><span class="sub">riqueza mineral</span></th><th>4 · Municípios parecidos<br><span class="sub">posição entre os 7</span></th><th>Convergência</th></tr></thead><tbody>'+
+  rows.map(function(r){return '<tr><td><b>'+(r.T.go?'<button class="linkbtn lk" data-goto="'+r.T.go+'">'+r.T.t+'</button>':r.T.t)+'</b></td>'+r.L.map(function(x){return x?vcell(x[0],x[1]):'<td class="mx-n">–</td>';}).join('')+'<td><span class="pt-sit '+r.conv[0]+'">'+r.conv[1]+'</span><small>'+r.conv[2]+'</small></td></tr>';}).join('')+'</tbody></table>';
+ box.innerHTML=h;
+ var pri=rows.filter(function(r){return r.conv[2]==='Prioridade';}).map(function(r){return r.T.t.toLowerCase();}),div=rows.filter(function(r){return r.conv[1]==='Divergem';}).map(function(r){return r.T.t.toLowerCase();}),forte=rows.filter(function(r){return r.conv[2]==='Ponto forte';}).map(function(r){return r.T.t.toLowerCase();});
+ var lista=function(a){return a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:(a[0]||'nenhum');};
+ document.getElementById('mxSint').innerHTML='<li><b>Onde as lentes concordam que há problema:</b> '+lista(pri)+'. São conclusões que não dependem da metodologia escolhida.</li>'+
+  '<li><b>Onde as lentes divergem:</b> '+lista(div)+'. Uma lente mostra avanço e outra mostra perda. Essas são as perguntas que a avaliação técnica não resolve sozinha e que devem ir para o debate público: o que pesa mais, a comparação com outros municípios ou a perda absoluta no território?</li>'+
+  '<li><b>Pontos fortes confirmados por mais de uma lente:</b> '+lista(forte)+'.</li>';
+});}
 var feito=false;
-function check(){var s=document.getElementById('v-avaliacao');if(s&&s.classList.contains('on')&&!feito){feito=true;idsc();capitais();}}
+function check(){var s=document.getElementById('v-avaliacao');if(s&&s.classList.contains('on')&&!feito){feito=true;idsc();matriz(capitais());}}
 var v=document.getElementById('v-avaliacao');if(v&&window.MutationObserver)new MutationObserver(check).observe(v,{attributes:true,attributeFilter:['class']});
 check();
 })();
