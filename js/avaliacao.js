@@ -29,11 +29,14 @@ function idsc(){Promise.all([get('dados/idsc_geral.csv'),get('dados/idsc_ods.csv
  hbar('cAvOds',{items:oe.map(function(r){var m=mm[r.ods];return {label:'ODS '+r.ods+' · '+r.ods_nome,v:+r.pontuacao,m:m,color:(+r.pontuacao>=m?'--good':'--serious')};}),fmt:function(d){return nf(d.v,0);},tip:function(d){return '<b>'+esc(d.label)+'</b><br>Ouro Preto: '+nf(d.v,1)+'<br>Mediana de Minas Gerais: '+nf(d.m,1);}});
  TABLES['cAvOds']=function(){return tableHTML(['ODS','Ouro Preto','Mediana de MG'],oe.map(function(r){return ['ODS '+r.ods+' · '+r.ods_nome,nf(+r.pontuacao,1),nf(mm[r.ods],1)];}));};
  var acima=oe.filter(function(r){return +r.pontuacao>=mm[r.ods];}).length;
+ var nm=function(r){return 'no ODS '+r.ods+' ('+r.ods_nome.toLowerCase()+', '+nf(+r.pontuacao,0)+' pontos)';};
+ var baixos=oe.slice().sort(function(a,b){return a.pontuacao-b.pontuacao;}).slice(0,3).map(nm).join(', ').replace(/no ODS/g,'a do ODS');
+ var gaps=oe.filter(function(r){return +r.pontuacao<mm[r.ods];}).sort(function(a,b){return (a.pontuacao-mm[a.ods])-(b.pontuacao-mm[b.ods]);}).slice(0,3).map(function(r){return 'no ODS '+r.ods+' ('+r.ods_nome.toLowerCase()+': '+nf(+r.pontuacao,0)+' contra '+nf(mm[r.ods],0)+')';}).join(', ');
  var ord={'grandes desafios':0,'desafios significativos':1,'desafios permanecem':2,'meta atingida':3,'':4};
  var II=I.slice().sort(function(a,b){return ord[a.situacao]-ord[b.situacao]||(+a.ods)-(+b.ods);});
  document.getElementById('avInd').innerHTML='<table class="data"><thead><tr><th>ODS</th><th>Indicador</th><th class="n">Ouro Preto</th><th class="n">Meta</th><th>Ano</th><th>Situação</th></tr></thead><tbody>'+II.map(function(r){var s=SIT[r.situacao];return '<tr><td>'+esc(r.ods)+'</td><td>'+esc(r.indicador)+'</td><td class="n">'+(r.valor===''?'–':nf(+r.valor,+r.valor>=100?0:1))+'</td><td class="n">'+(r.meta===''?'–':nf(+r.meta,+r.meta>=100?0:1))+'</td><td>'+esc(r.ano)+'</td><td>'+(s?'<span class="pt-sit '+s[0]+'">'+s[1]+'</span>':'sem dado')+'</td></tr>';}).join('')+'</tbody></table>';
  document.getElementById('avLer').innerHTML='<li>Ouro Preto está no nível <b>'+nivel(+opU.pontuacao)+'</b> ('+nf(+opU.pontuacao,1)+' pontos), um pouco acima da mediana de Minas Gerais. Entre os sete municípios mineradores de comparação, está em '+(rk.findIndex(function(r){return r.municipio==='Ouro Preto';})+1)+'º lugar.</li>'+
-  '<li>Em '+acima+' dos '+oe.length+' ODS avaliados, Ouro Preto fica na mediana estadual ou acima dela. Os pontos mais fracos são os ODS de consumo e resíduos (12) e de vida terrestre (15), além do saneamento dentro do ODS 6.</li>'+
+  '<li>Em '+acima+' dos '+oe.length+' ODS avaliados, Ouro Preto fica na mediana estadual ou acima dela. As notas mais baixas são '+baixos+'. As maiores distâncias abaixo da mediana de Minas Gerais estão '+gaps+'.</li>'+
   '<li>A posição oscila bastante entre edições (de '+nf(+op0.posicao,0)+'º em '+op0.edicao+' para '+nf(+opU.posicao,0)+'º em '+ult+'), em parte porque o índice muda indicadores e metas a cada edição. Por isso, a tendência do próprio painel, em Indicadores, é uma lente complementar.</li>';
 });}
 var feito=false;
