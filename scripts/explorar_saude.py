@@ -1,36 +1,30 @@
-"""Exploração temporária: testa o acesso às fontes de saúde e segurança (será apagado)."""
-import re, json, urllib.request, urllib.parse, html
+"""Exploração temporária (será apagado)."""
+import re, json, urllib.request, urllib.parse, html, csv, io
 UA = {"User-Agent": "PromoSAT-OP painel (UFOP; github.com/promosatop/painel)"}
-def get(url, data=None, timeout=90):
+def get(url, data=None, timeout=120):
     with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=UA), timeout=timeout) as r:
         return r.read()
-TN = "http://tabnet.datasus.gov.br/cgi/deftohtm.exe?"
-def forms(t, full=("Arquivos",)):
-    for m in re.finditer(r'<select[^>]*name="([^"]+)"[^>]*>(.*?)</select>', t, re.S | re.I):
-        nm = m.group(1); ops = re.findall(r'<option[^>]*value="([^"]*)"[^>]*>([^<]*)', m.group(2), re.I)
-        lim = 400 if any(nm.startswith(f) for f in full) else 6
-        print(f"  SELECT {nm} ({len(ops)}): " + " | ".join(f"{v}={html.unescape(l).strip()}" for v, l in ops[:lim]))
-    for m in re.finditer(r'<input[^>]*name="([^"]+)"[^>]*value="([^"]*)"', t, re.I):
-        print("  INPUT", m.group(1), m.group(2)[:60])
-    a = re.search(r'<form[^>]*action="([^"]+)"', t, re.I); print("  ACTION", a and a.group(1))
-for d in ["sim/cnv/obt10mg.def", "sih/cnv/nrmg.def", "sinannet/cnv/denguebmg.def", "sinasc/cnv/nvmg.def", "pni/cnv/cpnimg.def", "sinannet/cnv/violemg.def"]:
+TN = "http://tabnet.datasus.gov.br/cgi/"
+def sel(t, nome):
+    m = re.search(r'<select[^>]*name="' + re.escape(nome) + r'"[^>]*>(.*?)</select>', t, re.S | re.I)
+    return [(v, html.unescape(l).strip()) for v, l in re.findall(r'<option[^>]*value="([^"]*)"[^>]*>([^<]*)', m.group(1), re.I)] if m else []
+for d, nomes in [("sim/cnv/obt10mg.def", ["Coluna", "SCausa_-_CID-BR-10", "SGrupo_CID-10"]), ("sih/cnv/nrmg.def", ["Coluna", "SLista_Morb__CID-10"]), ("sinannet/cnv/denguebmg.def", ["Linha", "Coluna"])]:
+    t = get(TN + "deftohtm.exe?" + d).decode("latin-1")
     print("=====", d)
+    for n in nomes:
+        print(" ##", n); print("  " + " | ".join(f"{v}={l}" for v, l in sel(t, n)))
+    for n in ["SMunicípio", "SMunicípio_de_residência"]:
+        print(" OP em", n, [x for x in sel(t, n) if "OURO PRETO" in x[1]])
+for nome, url in [("cv2025", "https://dados.mg.gov.br/dataset/29d89d80-8aaf-438b-a80f-70bb64d10f6f/resource/d23fed6e-c59a-488e-a1da-72c5091edb30/download/crimes_violentos_2025.csv"),
+                  ("hom", "https://dados.mg.gov.br/dataset/7f3c4268-2392-4768-b09b-c009e07527e1/resource/f4926b7e-2125-4905-a140-a3f8b6260485/download/homicidio_consumado.csv"),
+                  ("vd2025", "https://dados.mg.gov.br/dataset/1575edab-b294-41fc-bdbc-bcd16891e0cf/resource/b339e530-586f-4128-81d0-7a327ff20b7e/download/violencia_domestica_2025.csv"),
+                  ("fem2025", "https://dados.mg.gov.br/dataset/1575edab-b294-41fc-bdbc-bcd16891e0cf/resource/1afc4e40-3e53-49ce-96a1-f0df6a625459/download/feminicidio_2025.csv")]:
+    print("=====", nome)
     try:
-        t = get(TN + d).decode("latin-1"); forms(t, ("Arquivos", "SGrande", "SCap", "SLista", "SGrupo", "SCausa", "SFaixa", "SCateg", "SDoses", "SImuno"))
-        if len(t) < 2000: print(t)
+        b = get(url, timeout=300)
+        for enc in ("utf-8-sig", "latin-1"):
+            try: t = b.decode(enc); break
+            except Exception: pass
+        ls = t.splitlines(); print(" linhas", len(ls)); print("\n".join("  " + l for l in ls[:4]))
+        op = [l for l in ls if "OURO PRETO" in l.upper()]; print(" OP:", len(op)); print("\n".join("  " + l for l in op[:6]))
     except Exception as e: print("ERRO", e)
-CK = "https://dados.mg.gov.br/api/3/action/"
-for q in ["crimes violentos", "homicidio", "violencia domestica"]:
-    print("===== CKAN", q)
-    try:
-        d = json.loads(get(CK + "package_search?rows=20&q=" + urllib.parse.quote(q)))
-        for p in d["result"]["results"]:
-            print(" PKG", p["name"], "|", p["title"], "|", p.get("organization", {}).get("name"))
-            for r in p["resources"][:40]:
-                print("   RES", r.get("name"), "|", r.get("format"), "|", r.get("url"))
-    except Exception as e: print("ERRO", e)
-print("===== egestor")
-try:
-    t = get("https://egestorab.saude.gov.br/paginas/acessoPublico/relatorios/relHistoricoCoberturaAB.xhtml").decode("utf-8", "ignore")
-    print(re.sub(r"\s+", " ", re.sub(r"<script.*?</script>", "", t, flags=re.S))[:3000])
-except Exception as e: print("ERRO", e)
