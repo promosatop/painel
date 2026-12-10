@@ -1,0 +1,13 @@
+name: explorar-mb
+on: workflow_dispatch
+jobs:
+  x:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for p in "initiatives/brasil/collection_11/" "initiatives/brasil/collection_10/" "initiatives/brasil/"; do
+            echo "== $p"; curl -s -m 30 "https://storage.googleapis.com/storage/v1/b/mapbiomas-public/o?prefix=$p&delimiter=/" | python3 -c "import sys,json;d=json.load(sys.stdin);print(d.get('prefixes'));[print(i['name'],i['size']) for i in d.get('items',[])[:40]]" || true
+          done
+          for p in initiatives/brasil/collection_11/lulc/coverage/ initiatives/brasil/collection_11/lclu/coverage/ initiatives/brasil/collection_10/lulc/coverage/ initiatives/brasil/collection_10/lclu/coverage/; do
+            echo "== $p"; curl -s -m 30 "https://storage.googleapis.com/storage/v1/b/mapbiomas-public/o?prefix=$p" | python3 -c "import sys,json;d=json.load(sys.stdin);[print(i['name'],i['size']) for i in d.get('items',[])[-8:]]" || true
+          done
