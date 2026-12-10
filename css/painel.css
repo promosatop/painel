@@ -717,3 +717,4 @@ section.view>.grid{margin-top:20px}
 /* tema escuro: caixas internas */
 :root[data-theme="dark"] .pn-big,:root[data-theme="dark"] .card .tile,:root[data-theme="dark"] .card .so-item,:root[data-theme="dark"] .so-pri-c,:root[data-theme="dark"] .to-col,:root[data-theme="dark"] .so-duo>div,:root[data-theme="dark"] .so-cap-grid>div,:root[data-theme="dark"] .so-cam{background:#252321}
 .lt-f svg{color:var(--brand);flex:none}
+:root[data-theme="dark"] .lt-ic{filter:invert(1)}
