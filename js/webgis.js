@@ -811,7 +811,7 @@ function msCss(){var s=document.createElement('style');s.textContent=[
 '.wg-ms-t{display:flex;gap:4px;margin-bottom:8px}.wg-ms-t .wg-btn{flex:1}',
 '.wg-ms-r{font-size:20px;font-weight:700;line-height:1.25;margin:4px 0}.wg-ms-r small{display:block;font-size:12.5px;font-weight:400;color:var(--text-secondary,inherit)}',
 '.wg-ms-a{font-size:12.5px;color:var(--text-secondary,inherit);margin:4px 0 8px}',
-'.wg-ms-b{display:flex;gap:4px;flex-wrap:wrap}.wg-ms-b .wg-btn{flex:1;min-height:34px}',
+'.wg-ms-b{display:flex;gap:4px;flex-wrap:wrap}.wg-ms-b .wg-btn{flex:1;min-height:34px}.wg-ms-b .wg-btn:disabled{opacity:.4;cursor:default}',
 '.wg-ms-n{font-size:11.5px;color:var(--text-secondary,inherit);margin:8px 0 0;line-height:1.35}',
 '#wgMap.wg-meason,#wgMap.wg-meason .leaflet-interactive{cursor:crosshair!important}',
 '#wgMap.wg-meason .leaflet-overlay-pane .leaflet-interactive:not(.wg-msl),#wgMap.wg-meason .leaflet-marker-pane>*{pointer-events:none!important}',
