@@ -1746,7 +1746,7 @@ def _vitrine(am, base):
                     "ocorrencia_foto": (f or {}).get("ocorrencia", ""), "pagina": "https://www.gbif.org/species/" + str(r["_key"])})
         time.sleep(0.3)
     escrever("especies_vitrine.csv", ["especie", "nome_popular", "reino", "classe", "categoria", "registros", "ultimo_registro", "motivo", "foto", "autor",
-                                      "licenca", "foto_no_municipio", "pagina"], out)
+                                      "licenca", "foto_no_municipio", "foto_tipo", "ocorrencia_foto", "pagina"], out)
 
 
 def biodiversidade():
