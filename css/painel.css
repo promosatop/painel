@@ -718,3 +718,12 @@ section.view>.grid{margin-top:20px}
 :root[data-theme="dark"] .pn-big,:root[data-theme="dark"] .card .tile,:root[data-theme="dark"] .card .so-item,:root[data-theme="dark"] .so-pri-c,:root[data-theme="dark"] .to-col,:root[data-theme="dark"] .so-duo>div,:root[data-theme="dark"] .so-cap-grid>div,:root[data-theme="dark"] .so-cam{background:#252321}
 .lt-f svg{color:var(--brand);flex:none}
 :root[data-theme="dark"] .lt-ic{filter:invert(1)}
+/* Sobre (e barras de seções): sem bordas */
+.sb-nav button{border:0;background:color-mix(in srgb,var(--text-primary) 6%,transparent)}
+.sb-nav button:not([aria-selected="true"]):hover{background:color-mix(in srgb,var(--text-primary) 11%,transparent)}
+@media (min-width:641px){.sb-nav{top:56px}}
+.cite{border:0;background:var(--page);border-radius:12px;padding:12px 14px}
+.gl-ix a{border:0;background:color-mix(in srgb,var(--gc) 11%,transparent)}
+.gl-grp{border-top:0;padding-top:0;margin-top:22px}
+.gl-busca input{background:var(--page);border-color:transparent}
+.gl-busca input:focus{background:var(--surface-1)}
