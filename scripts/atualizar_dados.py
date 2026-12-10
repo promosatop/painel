@@ -2050,8 +2050,14 @@ def _uso_ano(ano):
     if tie and esc:
         x0, y1 = tie[3], tie[4]
         bounds = [[round(y1 - h * esc[1], 7), round(x0, 7)], [round(y1, 7), round(x0 + w * esc[0], 7)]]
-    else:  # sem georreferência no arquivo: usa o recorte pedido (erro de até meia célula, cerca de 15 m)
+    else:  # sem georreferência no arquivo: usa a grade das APPs (mesmo recorte do MapBiomas) ou o recorte pedido
         bounds = [[USO_BBOX[1], USO_BBOX[0]], [USO_BBOX[3], USO_BBOX[2]]]
+        try:
+            ap = json.load(open(os.path.join(DADOS, "app_vegetacao.json"), encoding="utf-8"))
+            if (ap["w"], ap["h"]) == (w, h):
+                bounds = ap["bounds"]
+        except Exception:
+            pass
     return im, bounds
 
 
