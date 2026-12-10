@@ -40,7 +40,7 @@ function cor(T){var box=document.getElementById('popCor');if(!box)return;
  fixInk(box);
  TABLES['popCor']=function(){return tableHTML(['Local e ano','Branca','Preta','Parda','Amarela','Indígena','Total'],T.map(function(r){return [r.local+', '+r.ano,nf(+r.branca,0),nf(+r.preta,0),nf(+r.parda,0),nf(+r.amarela,0),nf(+r.indigena,0),nf(+r.total,0)];}));};
 }
-function cvTable(T){var t=document.getElementById('cvTable');if(!t)return;
+function cvTable(T){var t=document.getElementById('cvTable');if(!t)return;T=T.filter(function(r){return /Salário|Empregos|PIB/.test(r.indicador);});
  function f(v){v=+v;return v>=1000?nf(v,0):nf(v,1);}
  var ic={melhora:'<span style="color:var(--good-ink)">↗ melhora</span>',piora:'<span style="color:var(--critical-ink)">↘ piora</span>','ver nota':'<span style="color:var(--text-secondary)">ver nota</span>'};
  t.innerHTML='<table class="data"><thead><tr><th>Indicador</th><th style="text-align:right">Antes</th><th style="text-align:right">Agora</th><th style="text-align:right">Leitura</th></tr></thead><tbody>'+T.map(function(r){return '<tr><td>'+r.indicador+'</td><td class="n">'+f(r.antes)+' <small style="color:var(--text-secondary)">('+r.ano_antes+')</small></td><td class="n"><b>'+f(r.agora)+'</b> <small style="color:var(--text-secondary)">('+r.ano_agora+')</small></td><td class="n">'+(ic[r.leitura]||r.leitura)+'</td></tr>';}).join('')+'</tbody></table>';}

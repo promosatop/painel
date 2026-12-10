@@ -68,7 +68,7 @@ var D=[
  {t:'agua',h:'5 de 7 estações de qualidade da água estão em nível Médio',p:'Só o Rio Mainart e um trecho do Rio das Velhas têm qualidade Boa. O Rio Maracujá tem o pior índice (53,5).',
   v:{k:'bars',u:'IQA',d:[['Rio Mainart',79.3,AZ],['Rio das Velhas (BV001)',78.4,AZ],['Córrego Tripuí',70,'#6f9fcf'],['Ribeirão Funil',58.6,'#6f9fcf'],['Rio Maracujá',53.5,'#6f9fcf']]},f:'Igam, último ano disponível',href:M+'iqa,hid'},
  {t:'populacao',h:'A mortalidade infantil caiu um terço',p:'De 15,0 por mil nascidos vivos (2018–2020) para 10,2 (2023–2025). É uma das melhoras mais claras nas condições de vida.',
-  v:{k:'bars',u:'por mil',dec:1,d:[['2018–2020',15.0,'#8a8378'],['2023–2025',10.2,VE]]},f:'DataSUS',go:'populacao'},
+  v:{k:'bars',u:'por mil',dec:1,d:[['2018–2020',15.0,'#8a8378'],['2023–2025',10.2,VE]]},f:'DataSUS',go:'saude'},
  {t:'urbanizacao',h:'A ocupação urbana na zona de proteção cresceu 20% em três anos',p:'A área urbanizada dentro da ZPAM, zona de proteção do zoneamento de 2011, passou de 123 para 148 hectares entre 2022 e 2025.',
   v:{k:'bars',u:'ha',d:[['ZPAM, 2022',123.4,'#a99ac4'],['ZPAM, 2025',148.1,UR]]},f:'MapBiomas e zoneamento de 2011 (cálculo do PromoSAT-OP)',href:M.replace('10.75','12')+'zon'}
 ];

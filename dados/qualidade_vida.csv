@@ -1,18 +1,18 @@
-dimensao,indicador,antes,ano_antes,agora,ano_agora,leitura,fonte
-Saúde,Mortalidade infantil (por mil nascidos vivos; média de 3 anos),15.0,2018–2020,10.2,2023–2025,melhora,DATASUS via IBGE Cidades
-Saúde,Mortes prematuras por doenças crônicas (por 100 mil pessoas de 30 a 69 anos; média de 3 anos),249.1,2013–2015,277.2,2022–2024,piora,DATASUS/SIM
-Educação,Escolarização de 6 a 14 anos (%),98.8,2010,99.4,2022,melhora,IBGE Censo
-Educação,Alfabetização de 15 anos ou mais (%),,,96.35,2022,boa,IBGE Censo 2022
-Renda e trabalho,Salário médio dos empregos formais (salários mínimos),3.4,2006,3.2,2023,piora,IBGE Cadastro Central de Empresas
-Renda e trabalho,Empregos formais,17841,2010,25781,2023,melhora,IBGE Cadastro Central de Empresas
-Renda e trabalho,Famílias no Bolsa Família por 100 habitantes,,,7.0,2025,estavel,MDS
-Moradia e saneamento,Domicílios com esgotamento sanitário adequado (%),75.6,2010,77.4,2022,parado,IBGE Censo
-Moradia e saneamento,Esgoto coletado que é tratado (%),,,1.9,2024,distante,SINISA
-Ambiente urbano,Domicílios em vias arborizadas (%),18.9,2010,33.7,2022,melhora,IBGE Censo
-Segurança e riscos,Pessoas em áreas de risco geológico alto ou muito alto,,,3000,2021,distante,Serviço Geológico do Brasil
-Segurança e riscos,Crimes violentos registrados (por 100 mil habitantes),203.3,2019,87.3,2025,melhora,Sejusp-MG
-Segurança e riscos,Vítimas de homicídio (por 100 mil habitantes; média de 3 anos),14.7,2012–2014,11.7,2023–2025,melhora,Sejusp-MG
-Segurança e riscos,Mortes no trânsito (por 100 mil habitantes; média de 3 anos),11.9,2012–2014,17.5,2022–2024,piora,DATASUS/SIM
-Segurança e riscos,Vítimas de violência doméstica contra a mulher registradas (por 100 mil habitantes; média de 3 anos),851.0,2014–2016,913.1,2023–2025,estavel,PCMG e Sejusp-MG
-Energia e clima,Geração distribuída de energia (watts por habitante),1.0,2017,129.5,2025,melhora,ANEEL
-Síntese,Índice de Progresso Social (0 a 100),,,66.80,2026,boa,IPS Brasil 2026 (Imazon e parceiros)
+dimensao,indicador,antes,ano_antes,agora,ano_agora,leitura,fonte,tema
+Saúde,Mortalidade infantil (por mil nascidos vivos; média de 3 anos),15.0,2018–2020,10.2,2023–2025,melhora,DATASUS via IBGE Cidades,saude
+Saúde,Mortes prematuras por doenças crônicas (por 100 mil pessoas de 30 a 69 anos; média de 3 anos),249.1,2013–2015,277.2,2022–2024,piora,DATASUS/SIM,saude
+Educação,Escolarização de 6 a 14 anos (%),98.8,2010,99.4,2022,melhora,IBGE Censo,condicoes
+Educação,Alfabetização de 15 anos ou mais (%),,,96.35,2022,boa,IBGE Censo 2022,condicoes
+Renda e trabalho,Salário médio dos empregos formais (salários mínimos),3.4,2006,3.2,2023,piora,IBGE Cadastro Central de Empresas,trabalho-renda
+Renda e trabalho,Empregos formais,17841,2010,25781,2023,melhora,IBGE Cadastro Central de Empresas,trabalho-renda
+Renda e trabalho,Famílias no Bolsa Família por 100 habitantes,,,7.0,2025,estavel,MDS,trabalho-renda
+Moradia e saneamento,Domicílios com esgotamento sanitário adequado (%),75.6,2010,77.4,2022,parado,IBGE Censo,saneamento
+Moradia e saneamento,Esgoto coletado que é tratado (%),,,1.9,2024,distante,SINISA,saneamento
+Ambiente urbano,Domicílios em vias arborizadas (%),18.9,2010,33.7,2022,melhora,IBGE Censo,
+Segurança e riscos,Pessoas em áreas de risco geológico alto ou muito alto,,,3000,2021,distante,Serviço Geológico do Brasil,riscos
+Segurança e riscos,Crimes violentos registrados (por 100 mil habitantes),203.3,2019,87.3,2025,melhora,Sejusp-MG,seguranca
+Segurança e riscos,Vítimas de homicídio (por 100 mil habitantes; média de 3 anos),14.7,2012–2014,11.7,2023–2025,melhora,Sejusp-MG,seguranca
+Segurança e riscos,Mortes no trânsito (por 100 mil habitantes; média de 3 anos),11.9,2012–2014,17.5,2022–2024,piora,DATASUS/SIM,seguranca
+Segurança e riscos,Vítimas de violência doméstica contra a mulher registradas (por 100 mil habitantes; média de 3 anos),851.0,2014–2016,913.1,2023–2025,estavel,PCMG e Sejusp-MG,seguranca
+Energia e clima,Geração distribuída de energia (watts por habitante),1.0,2017,129.5,2025,melhora,ANEEL,energia
+Síntese,Índice de Progresso Social (0 a 100),,,66.80,2026,boa,IPS Brasil 2026 (Imazon e parceiros),

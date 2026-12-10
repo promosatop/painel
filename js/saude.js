@@ -20,6 +20,7 @@ function comp(a,b){var d=(a-b)/b*100;return Math.abs(d)<5?'parecida com a de':(d
 function ultimo(D,ind,loc,por,k){var A=anosDe(D,ind);for(var i=A.length-1;i>=0;i--){var t=taxa(D,ind,loc,A[i],por,k);if(t!=null)return {a:A[i],t:t};}return null;}
 
 function saude(){get('dados/saude.csv').then(function(T){var D=idx(T);if(!T.length)return;
+ hbar('cSaMi',{items:[{label:'2018–2020',v:15.0,color:'--axis'},{label:'2023–2025',v:10.2,color:'--s1'},{label:'Meta estadual (até)',v:11.1,color:'--text-secondary'}],fmt:function(d){return nf(d.v,1);}});
  graf('cSaDcnt',D,'mortalidade_prematura_dcnt',1e5,3,0);
  graf('cSaDrsai',D,'internacoes_drsai',1e4,1,1);
  var gA=graf('cSaAlcI',D,'internacoes_alcool',1e4,3,1),gB=graf('cSaAlcO',D,'obitos_alcool',1e5,3,1);
@@ -30,7 +31,7 @@ function saude(){get('dados/saude.csv').then(function(T){var D=idx(T);if(!T.leng
  document.getElementById('saTiles').innerHTML=
   tile(nf(u.t,0),'mortes prematuras por doenças crônicas por 100 mil pessoas de 30 a 69 anos ('+lab(u.a,3)+'; '+nf(c/3,0)+' por ano), '+comp(u.t,mg)+' Minas ('+nf(mg,0)+')','DATASUS/SIM')+
   tile(nf(drc,0),'internações de moradores por doenças ligadas ao saneamento inadequado em '+lab(dr.a,3)+': '+nf(dr.t,1)+' por 10 mil habitantes ao ano; em Minas, '+nf(drmg,1),'DATASUS/SIH')+
-  tile('10,2','mortes de bebês por mil nascidos vivos (2023–2025), abaixo da meta estadual de 11,1; eram 15,0 em 2018–2020','DATASUS, via IBGE · <button class="linkbtn lk" data-goto="qualidade">Qualidade de vida</button>')+
+  tile('10,2','mortes de bebês por mil nascidos vivos (2023–2025), abaixo da meta estadual de 11,1; eram 15,0 em 2018–2020','DATASUS, via IBGE')+
   tile('98,1%','do esgoto coletado vai sem tratamento para os rios, um risco permanente para a saúde','SINISA · <button class="linkbtn lk" data-goto="saneamento">Saneamento</button>');
  var meta=ini?ini*2/3:null;
  document.getElementById('saLer').innerHTML=

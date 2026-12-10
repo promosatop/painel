@@ -681,8 +681,8 @@
   <p class="lead">Qualidade de vida não é só renda: é viver com saúde, estudar, ter casa segura com saneamento, trabalho digno e um ambiente saudável. Esta página reúne os melhores indicadores disponíveis para Ouro Preto e pergunta se a transformação do território tem se convertido em vida melhor para quem mora nele.</p>
   <div class="tiles">
     <div class="tile"><div class="v">66,8</div><div class="l">pontos no Índice de Progresso Social (0 a 100): 378º lugar entre 5.570 municípios, atrás de Ouro Branco e Congonhas</div><div class="r">IPS Brasil 2026</div></div>
-    <div class="tile"><div class="v">10,2</div><div class="l">mortes de bebês por mil nascidos vivos (2023–2025); eram 15,0 em 2018–2020</div><div class="r">DATASUS, via IBGE</div></div>
-    <div class="tile"><div class="v">3,2 SM</div><div class="l">de salário médio no emprego formal em 2023, menos que os 3,4 de 2006</div><div class="r">IBGE, Cadastro Central de Empresas</div></div>
+    <div class="tile"><div class="v">10,2</div><div class="l">mortes de bebês por mil nascidos vivos (2023–2025); eram 15,0 em 2018–2020</div><div class="r">DATASUS, via IBGE · <button class="linkbtn lk" data-goto="saude">ver em Saúde</button></div></div>
+    <div class="tile"><div class="v">3,2 SM</div><div class="l">de salário médio no emprego formal em 2023, menos que os 3,4 de 2006</div><div class="r">IBGE, Cadastro Central de Empresas · <button class="linkbtn lk" data-goto="trabalho-renda">ver em Economia</button></div></div>
     <div class="tile"><div class="v">≈ 3.000</div><div class="l">pessoas vivem em áreas de risco geológico alto ou muito alto</div><div class="r">Serviço Geológico do Brasil, 2021</div></div>
   </div>
   <div class="card" style="margin-bottom:16px"><h3>O placar: o que melhorou, o que não</h3><div id="qvTable" style="overflow-x:auto" tabindex="0" role="region" aria-label="Placar da qualidade de vida"></div><div class="src"><span>Fontes indicadas em cada linha · <a href="dados/qualidade_vida.csv">baixar dados (CSV)</a> · detalhes em <button class="linkbtn lk" data-goto="saude">Saúde</button>, <button class="linkbtn lk" data-goto="seguranca">Segurança pública</button> e <button class="linkbtn lk" data-goto="energia">Energia e emissões</button></span></div></div>
@@ -692,26 +692,22 @@
     <div class="card">
       <h3>Como ler</h3>
       <ul class="pt-list" style="margin-bottom:0">
-        <li>Ouro Preto não está mal no país: o IPS o coloca entre os 7% mais bem pontuados. A questão é outra: o quanto a riqueza extraída do território se converte em melhora para quem vive nele.</li>
+        <li>Ouro Preto não está mal no país: o IPS o coloca entre os 7% mais bem pontuados. A questão é outra: o quanto a riqueza extraída do território se converte em melhora para quem vive nele. Cada linha do placar leva à página onde o indicador é detalhado.</li>
         <li>Saúde e escola melhoraram. Renda do trabalho e saneamento quase não saíram do lugar, e o risco geológico ainda atinge cerca de 3.000 pessoas. São justamente os pontos que mais dependem de investimento local.</li>
         <li>Vários indicadores só existem a cada Censo; a série do IPS municipal começou em 2024.</li>
       </ul>
-      <div class="src"><span>Mais detalhes: <button class="linkbtn lk" data-goto="condicoes">Renda, educação e saúde (abaixo)</button> · <button class="linkbtn lk" data-goto="saneamento">Água e saneamento</button> · <button class="linkbtn lk" data-goto="riscos">Riscos</button></span></div>
+      <div class="src"><span>Mais detalhes: <button class="linkbtn lk" data-goto="saude">Saúde</button> · <button class="linkbtn lk" data-goto="trabalho-renda">Trabalho e renda</button> · <button class="linkbtn lk" data-goto="condicoes">Educação (abaixo)</button> · <button class="linkbtn lk" data-goto="seguranca">Segurança</button> · <button class="linkbtn lk" data-goto="saneamento">Saneamento</button> · <button class="linkbtn lk" data-goto="riscos">Riscos</button></span></div>
     </div>
   </div>
   <div id="condicoes">
-  <h3 style="margin-top:28px;font-size:19px">Renda, educação e saúde</h3>
-  <p class="sub" style="font-size:15px;color:var(--text-primary)">Saúde e escola melhoraram na última década; a renda do trabalho, não. O PIB por habitante cresceu, mas o salário médio formal caiu, e há 7 famílias no Bolsa Família para cada 100 habitantes.</p>
+  <h3 style="margin-top:28px;font-size:19px">Educação e desenvolvimento humano</h3>
+  <p class="sub" style="font-size:15px;color:var(--text-primary)">A escola está praticamente universalizada e a alfabetização é maior que a média de Minas. A saúde e a renda têm agora páginas próprias: <button class="linkbtn lk" data-goto="saude">Saúde</button> e <button class="linkbtn lk" data-goto="trabalho-renda">Economia: trabalho e renda</button>.</p>
   <div class="tiles">
     <div class="tile"><div class="v">0,741</div><div class="l">IDHM, faixa de desenvolvimento alto; o índice é de 2010 e ainda não foi recalculado com o Censo 2022</div><div class="r">PNUD, Ipea e FJP</div></div>
     <div class="tile"><div class="v">96,4%</div><div class="l">das pessoas de 15 anos ou mais sabem ler e escrever; em Minas, 94,2%</div><div class="r">IBGE, Censo 2022</div></div>
-    <div class="tile"><div class="v">10,2</div><div class="l">mortes de bebês por mil nascidos vivos (média 2023–2025), abaixo da meta estadual de 11,1; eram 15,0</div><div class="r">DATASUS, via IBGE Cidades</div></div>
-    <div class="tile"><div class="v">5.436</div><div class="l">famílias recebem o Bolsa Família (7 por 100 habitantes), R$ 34,2 milhões em 2025</div><div class="r">MDS, 2025</div></div>
   </div>
-  <div class="card" style="margin-bottom:16px"><h3>Saúde e escola melhoram; a renda do trabalho, não</h3><div id="cvTable" style="overflow-x:auto" tabindex="0" role="region" aria-label="Tabela: saúde, escola e renda"></div><p class="sub" style="margin-top:8px">O PIB por habitante saltou de R$ 42 mil (2019) para R$ 127 mil (2021) com o preço do minério e depois recuou: mede a riqueza que passa pelo município, não a renda de quem mora nele. Em termos reais, o PIB caiu 15% entre 2010–12 e 2021–23. O salário médio formal oscila entre 3,0 e 3,7 salários mínimos desde 2006.</p><div class="src"><span>IBGE Cidades@, Censo 2022, Cadastro Central de Empresas; PromoSAT-OP 2026, tabela 3.3</span></div></div>
   <div class="grid g2">
     <div class="card"><h3>Taxa de alfabetização, 15 anos ou mais (%), 2022</h3><div class="chart" id="cCvAlfa"></div><div class="src"><span>IBGE, Censo 2022 (SIDRA, tabela 9543)</span></div></div>
-    <div class="card"><h3>Famílias no Bolsa Família por 100 habitantes, 2025</h3><div class="chart" id="cCvBolsa"></div><p class="sub">Pago por habitante: Ouro Preto R$ 439, Mariana R$ 699, Itabirito R$ 299. Em 2020, 22.817 ouro-pretanos, quase um terço da população, receberam o Auxílio Emergencial.</p><div class="src"><span>MDS; PromoSAT-OP 2026</span></div></div>
     <div class="card"><h3>IDHM, 2010</h3><div class="chart" id="cCvIdhm"></div><p class="sub">Os três municípios estão na faixa de desenvolvimento humano alto (0,700 a 0,799). O índice combina longevidade, educação e renda e só será atualizado quando os resultados do Censo 2022 forem incorporados.</p><div class="src"><span>PNUD, Ipea e FJP, Atlas do Desenvolvimento Humano</span></div></div>
     <div class="card">
       <h3>O que ainda não dá para medir</h3>
@@ -731,6 +727,7 @@
   <p class="lead">Saúde também é questão territorial: depende de saneamento, de moradia segura, de ar e água limpos e do acesso a serviços. Esta página reúne indicadores de saúde com dados públicos do SUS (DATASUS), comparando Ouro Preto com Mariana, Itabirito e Minas Gerais. Como o município é pequeno, alguns casos a mais ou a menos mudam muito as taxas de um ano; por isso usamos médias de 3 anos.</p>
   <div class="tiles" id="saTiles"></div>
   <div class="grid g2">
+    <div class="card" id="mortalidade-infantil"><h3>Mortalidade infantil (óbitos de menores de 1 ano por mil nascidos vivos)</h3><p class="sub">Média de três anos, para reduzir o efeito de poucos casos. Em 2023–2025, Ouro Preto ficou abaixo da meta estadual de até 11,1 por mil. Um ou dois óbitos a mais ou a menos mudam bastante a taxa.</p><div class="chart" id="cSaMi"></div><div class="src"><span>DATASUS (SIM e Sinasc), via IBGE Cidades · <button class="linkbtn lk" data-goto="indicadores">ficha do indicador</button></span></div></div>
     <div class="card"><h3>Mortes prematuras por doenças crônicas (por 100 mil pessoas de 30 a 69 anos, média de 3 anos)</h3><p class="sub">Cada ponto é a média dos 3 anos que terminam no ano indicado. Doenças do coração e da circulação, cânceres, diabetes e doenças respiratórias crônicas, antes dos 70 anos. A meta dos ODS é reduzir essa taxa em um terço até 2030 (em relação a 2015).</p><div class="chart" id="cSaDcnt"></div><div class="src"><span>DATASUS/SIM (TabNet), óbitos por local de residência; denominador: Censo 2022 ajustado pela estimativa anual do IBGE · <a href="dados/saude.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSaDcnt">Ver dados</button></div><div class="tablewrap" id="t-cSaDcnt"></div></div>
     <div class="card"><h3>Internações por doenças ligadas ao saneamento inadequado (por 10 mil habitantes)</h3><p class="sub">Diarreias e outras infecções intestinais, leptospirose, esquistossomose, dengue, febre amarela, leishmanioses, helmintíases e outras do grupo DRSAI. Picos coincidem com epidemias de dengue, como a de 2024.</p><div class="chart" id="cSaDrsai"></div><div class="src"><span>DATASUS/SIH (TabNet), internações no SUS por local de residência e ano de atendimento · <a href="dados/saude.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSaDrsai">Ver dados</button></div><div class="tablewrap" id="t-cSaDrsai"></div></div>
     <div class="card" id="k-cSaAlcI"><h3>Internações por transtornos devidos ao uso de álcool (por 10 mil habitantes, média de 3 anos)</h3><p class="sub">Cada ponto é a média dos 3 anos que terminam no ano indicado. Internações no SUS de moradores de cada município (CID-10 F10). Dependem também da oferta de leitos de saúde mental.</p><div class="chart" id="cSaAlcI"></div><div class="src"><span>DATASUS/SIH (TabNet), por local de residência e ano de processamento · <a href="dados/saude.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSaAlcI">Ver dados</button></div><div class="tablewrap" id="t-cSaAlcI"></div></div>
@@ -738,7 +735,7 @@
     <div class="card">
       <h3>Como ler</h3>
       <ul class="pt-list" style="margin-bottom:0" id="saLer"></ul>
-      <div class="src"><span>Leitura PromoSAT-OP · veja também <button class="linkbtn lk" data-goto="qualidade">Qualidade de vida</button> (mortalidade infantil) e <button class="linkbtn lk" data-goto="saneamento">Água e saneamento</button></span></div>
+      <div class="src"><span>Leitura PromoSAT-OP · veja também <button class="linkbtn lk" data-goto="qualidade">Qualidade de vida</button> (resumo de todas as dimensões) e <button class="linkbtn lk" data-goto="saneamento">Água e saneamento</button></span></div>
     </div>
     <div class="card">
       <h3>O que ainda não dá para medir</h3>
@@ -877,6 +874,27 @@
     <div class="src"><span>Fontes: Secretaria do Tesouro Nacional, SICONFI, Declaração de Contas Anuais (Anexo I-E); IBGE, estimativas de população.</span></div>
   </div>
   <div id="financas">
+  <div id="trabalho-renda">
+  <h3 style="margin-top:28px;font-size:19px">Trabalho e renda</h3>
+  <p class="sub" style="font-size:15px;color:var(--text-primary)">O emprego formal cresceu, mas o salário médio não: está praticamente parado há quase duas décadas. O PIB por habitante mede a riqueza que passa pelo município, não a renda de quem mora nele.</p>
+  <div class="tiles">
+    <div class="tile"><div class="v">3,2 SM</div><div class="l">de salário médio no emprego formal em 2023, menos que os 3,4 de 2006</div><div class="r">IBGE, Cadastro Central de Empresas</div></div>
+    <div class="tile"><div class="v">25,8 mil</div><div class="l">empregos formais em 2023; eram 17,8 mil em 2010</div><div class="r">IBGE, Cadastro Central de Empresas</div></div>
+    <div class="tile"><div class="v">5.436</div><div class="l">famílias recebem o Bolsa Família (7 por 100 habitantes), R$ 34,2 milhões em 2025</div><div class="r">MDS, 2025</div></div>
+  </div>
+  <div class="card" style="margin-bottom:16px"><h3>Trabalho e renda: antes e agora</h3><div id="cvTable" style="overflow-x:auto" tabindex="0" role="region" aria-label="Tabela: saúde, escola e renda"></div><p class="sub" style="margin-top:8px">O PIB por habitante saltou de R$ 42 mil (2019) para R$ 127 mil (2021) com o preço do minério e depois recuou: mede a riqueza que passa pelo município, não a renda de quem mora nele. Em termos reais, o PIB caiu 15% entre 2010–12 e 2021–23. O salário médio formal oscila entre 3,0 e 3,7 salários mínimos desde 2006.</p><div class="src"><span>IBGE Cidades@, Censo 2022, Cadastro Central de Empresas; PromoSAT-OP 2026, tabela 3.3</span></div></div>
+  <div class="grid g2">
+    <div class="card"><h3>Famílias no Bolsa Família por 100 habitantes, 2025</h3><div class="chart" id="cCvBolsa"></div><p class="sub">Pago por habitante: Ouro Preto R$ 439, Mariana R$ 699, Itabirito R$ 299. Em 2020, 22.817 ouro-pretanos, quase um terço da população, receberam o Auxílio Emergencial.</p><div class="src"><span>MDS; PromoSAT-OP 2026</span></div></div>
+    <div class="card">
+      <h3>Veja também</h3>
+      <ul class="pt-list" style="margin-bottom:0">
+        <li>Renda por cor ou raça e por sexo, e o índice de Gini, na aba <button class="linkbtn lk" data-goto="desigualdade">Desigualdade</button>.</li>
+        <li>O peso da mineração no emprego, mais abaixo nesta página.</li>
+        <li>O resumo de todas as dimensões em <button class="linkbtn lk" data-goto="qualidade">Qualidade de vida</button>.</li>
+      </ul>
+    </div>
+  </div>
+  </div>
   <h3 style="margin-top:28px;font-size:19px">Finanças municipais e emprego, comparadas com Mariana e Itabirito</h3>
   <p class="sub" style="font-size:15px;color:var(--text-primary)">A receita da mineração (CFEM) cresce, mas o gasto com gestão ambiental de Ouro Preto ainda é uma fração do de Itabirito. A dependência do emprego na indústria extrativa também aumenta.</p>
   <div class="grid g2">
@@ -1214,16 +1232,16 @@
 <script src="js/app.js?v=1"></script>
 <script src="js/tramitacao.js?v=2"></script>
 <script src="js/panorama.js?v=6"></script>
-<script src="js/destaque.js?v=3"></script>
+<script src="js/destaque.js?v=4"></script>
 <script src="js/sobre-secoes.js?v=1"></script>
 <script src="js/contador.js?v=3"></script>
 <script src="js/glossario.js?v=8"></script>
 <script src="js/temas2.js?v=1"></script>
-<script src="js/temas3.js?v=3"></script>
+<script src="js/temas3.js?v=4"></script>
 <script src="js/solucoes.js?v=3"></script>
 <script src="js/economia.js?v=1"></script>
-<script src="js/qualidade.js?v=3"></script>
-<script src="js/saude.js?v=4"></script>
+<script src="js/qualidade.js?v=4"></script>
+<script src="js/saude.js?v=5"></script>
 <script src="js/biofisico.js?v=3"></script>
 <script src="js/iqa.js?v=1"></script>
 <script src="js/custos.js?v=3"></script>
