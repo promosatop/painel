@@ -23,7 +23,7 @@ for r in csv.DictReader(open("dados/especies_vitrine.csv", encoding="utf-8")):
             for m in oc.get("media", [])[:2]:
                 url = m.get("identifier") or ""
                 lic = m.get("license") or oc.get("license") or ""
-                if not url or url in vistos or not any(x in lic for x in ("publicdomain/zero", "licenses/by/4", "licenses/by/", "CC0", "CC_BY_4")) or "by-nc/" not in lic: continue
+                if not url or url in vistos or "by-nc/" not in lic: continue
                 vistos.add(url)
                 big = url.replace("/original.", "/large.").replace("/medium.", "/large.")
                 try:
