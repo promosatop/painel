@@ -401,7 +401,7 @@ function legend(){
  if(ACTIVE.bai)h+='<b>Bairros oficiais (PMOP 2021)</b><div><span class="wg-sw" style="background:transparent;border:2px solid #a03bb8"></span>Limites dos bairros da sede'+(LIVE.bai?' · '+esc(LIVE.bai):'')+'</div>';
  if(LEGMIN===null)LEGMIN=window.innerWidth<=820;LEG.classList.toggle('min',LEGMIN);LEG.innerHTML='<div class="wg-legh"><b style="margin:0">Legenda</b><button type="button" data-legt="1" aria-expanded="'+(!LEGMIN)+'">'+(LEGMIN?'Mostrar':'Recolher')+'</button></div><div class="wg-legb">'+(h||'<span class="sub">Ligue uma camada para ver a legenda.</span>')+'</div>';
 }
-function featureInfo(e){
+function featureInfo(e){if(MS.on)return;
  var act=[];GRUPOS.forEach(function(g){g.c.forEach(function(L){if(L.w&&ACTIVE[L.id])act.push(L);});});
  if(ACTIVE.mde)act.push({id:'elev',n:'Altitude (Topodata 30 m)',w:'ide_0201_mg_mapa_altimetrico_topodata_30m'});
  var fb='<button class="wg-fxbtn" data-la="'+e.latlng.lat+'" data-lo="'+e.latlng.lng+'">Ficha deste lugar: o que vale aqui</button>';
@@ -787,13 +787,85 @@ function fxInit(){fxCss();
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.wg-fxbtn');if(b)openFicha(+b.dataset.la,+b.dataset.lo,'');});
  MAP.on('moveend zoomend',function(){writeHash();});MAP.on('move zoom resize viewreset',swClip);
  var fab=document.createElement('button');fab.type='button';fab.id='wgFab';fab.setAttribute('aria-controls','wgSide');fab.setAttribute('aria-expanded','false');document.querySelector('.wg-mapw').appendChild(fab);fab.addEventListener('click',function(){drawer(true);});
- sideSync();LOADED_UI=true;
+ sideSync();LOADED_UI=true;msInit();
  var rs=document.getElementById('wgRes');if(rs)rs.setAttribute('aria-live','polite');
  document.addEventListener('keydown',function(e){if(e.key!=='Escape'||!document.getElementById('v-mapa').classList.contains('on'))return;var sd=document.getElementById('wgSide');
   if(sd&&sd.classList.contains('open')){drawer(false);return;}if(document.querySelector('.leaflet-popup')){MAP.closePopup();return;}if(FX.pt){fxClose();anunciar('Ficha do lugar fechada');document.getElementById('wgMap').focus();}});
  alertaInmet();
  readHash();
  window.addEventListener('hashchange',function(){if(location.hash.slice(1).split('?')[0]==='mapa'&&location.hash.indexOf('?')>0)setTimeout(readHash,80);});}
+/* ================= Medir distância e área (geodésico) ================= */
+var MS={on:false,modo:'dist',pts:[],fim:false,g:null,tmp:null,btn:null,box:null};
+var RT=6378137;
+function msRad(x){return x*Math.PI/180;}
+function msDist(a,b){var p1=msRad(a.lat),p2=msRad(b.lat),dp=p2-p1,dl=msRad(b.lng-a.lng);var h=Math.sin(dp/2)*Math.sin(dp/2)+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)*Math.sin(dl/2);return 2*RT*Math.asin(Math.min(1,Math.sqrt(h)));}
+function msArea(p){var n=p.length,s=0;if(n<3)return 0;for(var i=0;i<n;i++){var a=p[i],b=p[(i+1)%n];s+=msRad(b.lng-a.lng)*(2+Math.sin(msRad(a.lat))+Math.sin(msRad(b.lat)));}return Math.abs(s*RT*RT/2);}
+function msLen(p,fechar){var t=0;for(var i=1;i<p.length;i++)t+=msDist(p[i-1],p[i]);if(fechar&&p.length>2)t+=msDist(p[p.length-1],p[0]);return t;}
+function msFmtL(m){if(m<1000)return Math.round(m).toLocaleString('pt-BR')+' m';return (m/1000).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' km';}
+function msFmtA(a){if(a<10000)return Math.round(a).toLocaleString('pt-BR')+' m²';var ha=a/10000;var s=ha.toLocaleString('pt-BR',{minimumFractionDigits:ha<100?2:0,maximumFractionDigits:ha<100?2:0})+' ha';if(ha>=100)s+=' ('+(a/1e6).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' km²)';return s;}
+function msCss(){var s=document.createElement('style');s.textContent=[
+'.wg-msbtn a{display:flex!important;align-items:center;justify-content:center;cursor:pointer}.wg-msbtn a.on{background:var(--brand,#b4501b)!important;color:#fff!important}.wg-msbtn svg{width:18px;height:18px}',
+'.wg-ms{position:absolute;left:54px;top:10px;z-index:660;width:270px;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.2);font-size:13px;padding:10px 12px}',
+'.wg-ms-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.wg-ms-h b{color:var(--brand-ink)}',
+'.wg-ms-x{border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:var(--text-secondary,inherit);padding:0 4px}',
+'.wg-ms-t{display:flex;gap:4px;margin-bottom:8px}.wg-ms-t .wg-btn{flex:1}',
+'.wg-ms-r{font-size:20px;font-weight:700;line-height:1.25;margin:4px 0}.wg-ms-r small{display:block;font-size:12.5px;font-weight:400;color:var(--text-secondary,inherit)}',
+'.wg-ms-a{font-size:12.5px;color:var(--text-secondary,inherit);margin:4px 0 8px}',
+'.wg-ms-b{display:flex;gap:4px;flex-wrap:wrap}.wg-ms-b .wg-btn{flex:1;min-height:34px}',
+'.wg-ms-n{font-size:11.5px;color:var(--text-secondary,inherit);margin:8px 0 0;line-height:1.35}',
+'#wgMap.wg-meason,#wgMap.wg-meason .leaflet-interactive{cursor:crosshair!important}',
+'#wgMap.wg-meason .leaflet-overlay-pane .leaflet-interactive:not(.wg-msl),#wgMap.wg-meason .leaflet-marker-pane>*{pointer-events:none!important}',
+'.wg-mstip{background:rgba(28,27,25,.85);color:#fff;border:0;border-radius:6px;padding:1px 6px;font-size:11.5px;font-weight:600;box-shadow:none}.wg-mstip:before{display:none}',
+'@media (max-width:820px){.wg-ms{left:10px;right:56px;width:auto;top:10px;padding:8px 10px}.wg-ms-r{font-size:17px}}'
+].join('');document.head.appendChild(s);}
+function msInit(){msCss();
+ var C=window.L.Control.extend({options:{position:'topleft'},onAdd:function(){var d=window.L.DomUtil.create('div','leaflet-bar wg-msbtn');
+  d.innerHTML='<a href="#" role="button" title="Medir distância e área" aria-label="Medir distância e área" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></svg></a>';
+  window.L.DomEvent.disableClickPropagation(d);MS.btn=d.firstChild;
+  window.L.DomEvent.on(MS.btn,'click',function(e){window.L.DomEvent.preventDefault(e);msSet(!MS.on);});return d;}});
+ new C().addTo(MAP);
+ MAP.on('click',function(e){if(!MS.on)return;if(MS.fim){msLimpar();}MS.pts.push(e.latlng);msDraw();});
+ MAP.on('mousemove',function(e){if(!MS.on||MS.fim||!MS.pts.length){if(MS.tmp){MS.g.removeLayer(MS.tmp);MS.tmp=null;}return;}
+  var a=[MS.pts[MS.pts.length-1],e.latlng];if(MS.modo==='area'&&MS.pts.length>1)a.push(MS.pts[0]);
+  if(MS.tmp)MS.tmp.setLatLngs(a);else MS.tmp=window.L.polyline(a,{color:'#b4501b',weight:2,dashArray:'4 6',interactive:false}).addTo(MS.g);});
+ MAP.on('dblclick',function(){if(MS.on&&MS.pts.length>=(MS.modo==='area'?3:2))msFim();});
+ MAP.on('popupopen',function(){if(MS.on)MAP.closePopup();});
+ document.addEventListener('keydown',function(e){if(!MS.on)return;if(e.key==='Escape'){e.stopImmediatePropagation();if(!MS.fim&&MS.pts.length)msFim();else msSet(false);}
+  else if((e.key==='Backspace'||(e.key==='z'&&(e.ctrlKey||e.metaKey)))&&!/input|textarea|select/i.test((e.target.tagName||''))){e.preventDefault();msDesfazer();}},true);}
+function msSet(on){MS.on=on;var m=document.getElementById('wgMap');m.classList.toggle('wg-meason',on);
+ if(MS.btn){MS.btn.classList.toggle('on',on);MS.btn.setAttribute('aria-pressed',on?'true':'false');}
+ if(on){if(FX.pt)fxClose();MAP.closePopup();if(!MS.g)MS.g=window.L.featureGroup().addTo(MAP);MAP.doubleClickZoom.disable();msBox();msDraw();anunciar('Medição ligada. Clique no mapa para marcar os pontos.');}
+ else{msLimpar();if(MS.box){MS.box.remove();MS.box=null;}MAP.doubleClickZoom.enable();anunciar('Medição desligada');}}
+function msBox(){if(MS.box)return;var b=document.createElement('div');b.className='wg-ms';b.setAttribute('role','region');b.setAttribute('aria-label','Medição');
+ b.innerHTML='<div class="wg-ms-h"><b>Medir no mapa</b><button type="button" class="wg-ms-x" data-ms="x" aria-label="Fechar medição">×</button></div>'+
+ '<div class="wg-ms-t" role="group" aria-label="O que medir"><button type="button" class="wg-btn" data-ms="dist">Distância</button><button type="button" class="wg-btn" data-ms="area">Área</button></div>'+
+ '<div class="wg-ms-r" aria-live="polite"></div><div class="wg-ms-a"></div>'+
+ '<div class="wg-ms-b"><button type="button" class="wg-btn" data-ms="undo">Desfazer ponto</button><button type="button" class="wg-btn" data-ms="clear">Limpar</button><button type="button" class="wg-btn pri" data-ms="fim">Concluir</button></div>'+
+ '<p class="wg-ms-n">Medida aproximada, calculada sobre a curvatura da Terra, sem considerar o relevo. Não substitui levantamento topográfico.</p>';
+ window.L.DomEvent.disableClickPropagation(b);window.L.DomEvent.disableScrollPropagation(b);
+ b.addEventListener('click',function(e){var t=e.target.closest('[data-ms]');if(!t)return;var a=t.dataset.ms;
+  if(a==='x')msSet(false);else if(a==='dist'||a==='area'){if(MS.modo!==a){MS.modo=a;msLimpar();msDraw();}}
+  else if(a==='undo')msDesfazer();else if(a==='clear'){msLimpar();msDraw();}else if(a==='fim')msFim();});
+ document.querySelector('.wg-mapw').appendChild(b);MS.box=b;}
+function msDesfazer(){if(!MS.pts.length)return;MS.fim=false;MS.pts.pop();msDraw();}
+function msLimpar(){MS.pts=[];MS.fim=false;MS.tmp=null;if(MS.g)MS.g.clearLayers();}
+function msFim(){if(MS.pts.length<(MS.modo==='area'?3:2))return;MS.fim=true;if(MS.tmp){MS.g.removeLayer(MS.tmp);MS.tmp=null;}msDraw();var r=MS.box&&MS.box.querySelector('.wg-ms-r');if(r)anunciar('Medição concluída: '+r.textContent);}
+function msDraw(){if(!MS.g)return;var tmp=MS.tmp;MS.g.clearLayers();if(tmp&&!MS.fim)MS.g.addLayer(tmp);else MS.tmp=null;
+ var p=MS.pts,area=MS.modo==='area',st={color:'#b4501b',weight:3,className:'wg-msl',interactive:false};
+ if(area&&p.length>=3)window.L.polygon(p,Object.assign({fillColor:'#b4501b',fillOpacity:.15,dashArray:MS.fim?null:'6 5'},st)).addTo(MS.g);
+ else if(p.length>=2)window.L.polyline(p,st).addTo(MS.g);
+ if(!area&&p.length>=2)for(var i=1;i<p.length;i++){if(p.length===2&&MS.fim)break;var mid=window.L.latLng((p[i-1].lat+p[i].lat)/2,(p[i-1].lng+p[i].lng)/2);
+  window.L.tooltip({permanent:true,direction:'center',className:'wg-mstip',interactive:false}).setLatLng(mid).setContent(msFmtL(msDist(p[i-1],p[i]))).addTo(MS.g);}
+ p.forEach(function(q,i){window.L.circleMarker(q,{radius:i===0?5:4,color:'#fff',weight:2,fillColor:'#b4501b',fillOpacity:1,interactive:false}).addTo(MS.g);});
+ if(!MS.box)return;
+ MS.box.querySelectorAll('[data-ms=dist],[data-ms=area]').forEach(function(b){var on=b.dataset.ms===MS.modo;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+ var r=MS.box.querySelector('.wg-ms-r'),a=MS.box.querySelector('.wg-ms-a'),touch=window.matchMedia&&window.matchMedia('(pointer:coarse)').matches;
+ var dica=touch?'Toque no mapa para marcar cada ponto.':'Clique no mapa para marcar cada ponto; clique duas vezes para concluir.';
+ if(area){if(p.length>=3){r.innerHTML=msFmtA(msArea(p))+'<small>Perímetro: '+msFmtL(msLen(p,true))+'</small>';a.textContent=MS.fim?'Clique no mapa para começar outra medição.':p.length+' pontos. '+dica;}
+  else{r.textContent='';a.textContent=(p.length?'Marque pelo menos 3 pontos. ':'')+dica;}}
+ else{if(p.length>=2){r.innerHTML=msFmtL(msLen(p,false))+(p.length>2?'<small>'+(p.length-1)+' trechos</small>':'');a.textContent=MS.fim?'Clique no mapa para começar outra medição.':dica;}
+  else{r.textContent='';a.textContent=dica;}}
+ MS.box.querySelector('[data-ms=undo]').disabled=!p.length;MS.box.querySelector('[data-ms=clear]').disabled=!p.length;MS.box.querySelector('[data-ms=fim]').disabled=MS.fim||p.length<(area?3:2);}
 function check(){var s=document.getElementById('v-mapa');if(s&&s.classList.contains('on'))init();}
 document.addEventListener('click',function(e){if(e.target.closest('nav.tabs button'))setTimeout(check,30);});
 window.addEventListener('hashchange',function(){setTimeout(check,60);});
