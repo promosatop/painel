@@ -1682,21 +1682,37 @@ VITRINE_DESTAQUES = ["Alouatta guariba", "Myrmecophaga tridactyla", "Leopardus t
 LIC_ABERTAS = ["CC0_1_0", "CC_BY_4_0"]
 
 
+FOTO_EVITAR = set()  # chaves de ocorrência do GBIF cujas fotos não devem ir para a vitrine (ex.: animal morto)
+MORTO = re.compile(r"atropel|morto|morta|carca|roadkill|dead|road-kill|killed", re.I)
+
+
 def _foto_especie(key, base):
-    """Primeira foto com licença aberta: de preferência feita no município; depois de qualquer lugar.
-    Licenças CC0 e CC BY primeiro; CC BY-NC só se não houver outra (o painel não tem fins comerciais)."""
-    for geo, lics in [(True, LIC_ABERTAS), (True, ["CC_BY_NC_4_0"]), (False, LIC_ABERTAS), (False, ["CC_BY_NC_4_0"])]:
-        u = (base if geo else GBIF + "occurrence/search?limit=0&occurrenceStatus=PRESENT").replace("limit=0", "limit=20")
-        u += "&speciesKey=" + str(key) + "&mediaType=StillImage" + "".join("&license=" + l for l in lics)
+    """Primeira foto com licença aberta: de preferência de observação na natureza (não exsicata) e feita no município.
+    Licenças CC0 e CC BY primeiro; CC BY-NC só se não houver outra (o painel não tem fins comerciais).
+    Fotos de animais mortos ou atropelados ficam de fora."""
+    tent = []
+    for geo in (True, False):
+        for lics in (LIC_ABERTAS, ["CC_BY_NC_4_0"]):
+            tent.append((geo, lics, "&basisOfRecord=HUMAN_OBSERVATION"))
+    for geo in (True, False):
+        tent.append((geo, LIC_ABERTAS + ["CC_BY_NC_4_0"], ""))
+    for geo, lics, bor in tent:
+        u = (base if geo else GBIF + "occurrence/search?limit=0&occurrenceStatus=PRESENT").replace("limit=0", "limit=40")
+        u += "&speciesKey=" + str(key) + "&mediaType=StillImage" + bor + "".join("&license=" + l for l in lics)
         for oc in get_json(u).get("results", []):
+            if str(oc.get("key")) in FOTO_EVITAR:
+                continue
+            txt = " ".join(str(oc.get(k, "")) for k in ("occurrenceRemarks", "fieldNotes", "dynamicProperties", "behavior", "vitality", "lifeStage"))
+            if MORTO.search(txt) or str(oc.get("vitality", "")).lower() in ("dead", "morto"):
+                continue
             for m in oc.get("media", []):
                 if m.get("type") == "StillImage" and m.get("identifier"):
                     lic = (m.get("license") or oc.get("license") or "")
-                    ok = [l for l in ("publicdomain/zero", "licenses/by/", "licenses/by-sa/", "licenses/by-nc/", "CC0", "CC_BY_4", "CC_BY_NC") if l in lic]
-                    if not ok:
+                    if not any(l in lic for l in ("publicdomain/zero", "licenses/by/", "licenses/by-sa/", "licenses/by-nc/", "CC0", "CC_BY_4", "CC_BY_NC")):
                         continue
                     return {"url": m["identifier"], "autor": m.get("rightsHolder") or m.get("creator") or oc.get("recordedBy") or "",
-                            "licenca": lic, "local": "sim" if geo else "não", "fonte": m.get("references") or ""}
+                            "licenca": lic, "local": "sim" if geo else "não", "ocorrencia": oc.get("key"),
+                            "tipo": "exsicata" if oc.get("basisOfRecord") == "PRESERVED_SPECIMEN" else "natureza"}
     return None
 
 
@@ -1726,7 +1742,8 @@ def _vitrine(am, base):
         out.append({"especie": r["especie"], "nome_popular": r["nome_popular"], "reino": r["reino"], "classe": r["classe"], "categoria": r["categoria"],
                     "registros": r["registros"], "ultimo_registro": r["ultimo_registro"], "motivo": motivo, "foto": arq,
                     "autor": (f or {}).get("autor", ""), "licenca": _lic_curta((f or {}).get("licenca", "")) if f else "",
-                    "foto_no_municipio": (f or {}).get("local", ""), "pagina": "https://www.gbif.org/species/" + str(r["_key"])})
+                    "foto_no_municipio": (f or {}).get("local", ""), "foto_tipo": (f or {}).get("tipo", ""),
+                    "ocorrencia_foto": (f or {}).get("ocorrencia", ""), "pagina": "https://www.gbif.org/species/" + str(r["_key"])})
         time.sleep(0.3)
     escrever("especies_vitrine.csv", ["especie", "nome_popular", "reino", "classe", "categoria", "registros", "ultimo_registro", "motivo", "foto", "autor",
                                       "licenca", "foto_no_municipio", "pagina"], out)
