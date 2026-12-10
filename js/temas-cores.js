@@ -31,7 +31,7 @@ var css='.tc-ic{width:1.05em;height:1.05em;vertical-align:-.15em;flex:none}'
  +'details.wg-g>summary>span{display:flex;align-items:center}';
 Object.keys(T).forEach(function(k){css+='.tc-'+k+'{--tc:'+T[k].c+'}';});
 /* no tema escuro, clareia as cores para manter contraste */
-css+='.tm-menu .tc-agua{--tc:#6aa9e0}.tm-menu .tc-vegetacao{--tc:#6cc070}.tm-menu .tc-atrativos{--tc:#4fc3c4}.tm-menu .tc-mineracao{--tc:#d79a5a}.tm-menu .tc-riscos{--tc:#ef7a5c}.tm-menu .tc-urbanizacao{--tc:#a98fd8}.tm-menu .tc-patrimonio{--tc:#d77897}.tm-menu .tc-populacao{--tc:#e077ac}.tm-menu .tc-economia{--tc:#e0a63a}.tm-menu .tc-participacao{--tc:#f08a55}';
+css+='.tm-menu .tc-agua{--tc:#6aa9e0}.tm-menu .tc-vegetacao{--tc:#6cc070}.tm-menu .tc-atrativos{--tc:#4fc3c4}.tm-menu .tc-mineracao{--tc:#d79a5a}.tm-menu .tc-riscos{--tc:#ef7a5c}.tm-menu .tc-urbanizacao{--tc:#a98fd8}.tm-menu .tc-patrimonio{--tc:#d77897}.tm-menu .tc-populacao{--tc:#e077ac}.tm-menu .tc-economia{--tc:#e0a63a}.tm-menu .tc-energia{--tc:#e0b44a}.tm-menu .tc-biodiversidade{--tc:#7fcf7a}.tm-menu .tc-participacao{--tc:#f08a55}';
 css+='[data-theme="dark"] .tc-agua{--tc:#6aa9e0}[data-theme="dark"] .tc-vegetacao{--tc:#6cc070}[data-theme="dark"] .tc-atrativos{--tc:#4fc3c4}[data-theme="dark"] .tc-mineracao{--tc:#d79a5a}[data-theme="dark"] .tc-riscos{--tc:#ef7a5c}[data-theme="dark"] .tc-urbanizacao{--tc:#a98fd8}[data-theme="dark"] .tc-patrimonio{--tc:#d77897}[data-theme="dark"] .tc-populacao{--tc:#e077ac}[data-theme="dark"] .tc-economia{--tc:#e0a63a}[data-theme="dark"] .tc-participacao{--tc:#f08a55}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 function aplicar(){

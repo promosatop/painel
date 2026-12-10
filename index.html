@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="PromoSAT-OP">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=51">
+<link rel="stylesheet" href="css/painel.css?v=52">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=2">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icones-site/favicon-16x16.png?v=2">
@@ -44,27 +44,30 @@
     <button role="tab" data-v="mapa" aria-selected="false">Mapa</button>
     <div class="tm" role="none">
       <button class="tm-btn" type="button" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" aria-controls="tmMenu" data-base="Temas">Temas <span aria-hidden="true">▾</span></button>
-      <div class="tm-menu" id="tmMenu" role="menu" hidden>
-        <button role="menuitem" data-v="indicadores" aria-selected="false">Indicadores PER</button>
-        <div class="tm-g" role="presentation">Natureza</div>
-        <button role="menuitem" data-v="vegetacao" aria-selected="false">Vegetação</button>
-        <button role="menuitem" data-v="biodiversidade" aria-selected="false">Flora e fauna</button>
-        <button role="menuitem" data-v="atrativos" aria-selected="false">Atrativos naturais</button>
-        <button role="menuitem" data-v="saneamento" aria-selected="false">Água e saneamento</button>
-        <button role="menuitem" data-v="riscos" aria-selected="false">Riscos e desastres</button>
-        <button role="menuitem" data-v="energia" aria-selected="false">Energia e emissões</button>
-        <div class="tm-g" role="presentation">Território</div>
-        <button role="menuitem" data-v="urbanizacao" aria-selected="false">Urbanização</button>
-        <button role="menuitem" data-v="patrimonio" aria-selected="false">Patrimônio</button>
-        <button role="menuitem" data-v="mineracao" aria-selected="false">Mineração</button>
-        <div class="tm-g" role="presentation">Sociedade e economia</div>
-        <button role="menuitem" data-v="populacao" aria-selected="false">População</button>
-        <button role="menuitem" data-v="desigualdade" aria-selected="false">Desigualdade</button>
-        <button role="menuitem" data-v="qualidade" aria-selected="false">Qualidade de vida</button>
-        <button role="menuitem" data-v="diversificacao" aria-selected="false">Diversificação econômica</button>
-        <button role="menuitem" data-v="saude" aria-selected="false">Saúde</button>
-        <button role="menuitem" data-v="seguranca" aria-selected="false">Segurança pública</button>
-        <button role="menuitem" data-v="economia" aria-selected="false">Economia e finanças</button>
+      <div class="tm-menu tm-mega" id="tmMenu" role="menu" hidden>
+        <div class="tm-top" role="presentation"><button role="menuitem" data-v="indicadores" aria-selected="false">Indicadores PER</button><span class="tm-topd">Os indicadores-chave de todos os temas, com metas e tendências</span></div>
+        <div class="tm-col" role="presentation"><div class="tm-g" role="presentation">Natureza</div>
+          <button role="menuitem" data-v="vegetacao" aria-selected="false">Vegetação</button>
+          <button role="menuitem" data-v="biodiversidade" aria-selected="false">Flora e fauna</button>
+          <button role="menuitem" data-v="atrativos" aria-selected="false">Atrativos naturais</button>
+          <button role="menuitem" data-v="saneamento" aria-selected="false">Água e saneamento</button>
+          <button role="menuitem" data-v="riscos" aria-selected="false">Riscos e desastres</button>
+          <button role="menuitem" data-v="energia" aria-selected="false">Energia e emissões</button>
+        </div>
+        <div class="tm-col" role="presentation"><div class="tm-g" role="presentation">Território</div>
+          <button role="menuitem" data-v="urbanizacao" aria-selected="false">Urbanização</button>
+          <button role="menuitem" data-v="patrimonio" aria-selected="false">Patrimônio</button>
+          <button role="menuitem" data-v="mineracao" aria-selected="false">Mineração</button>
+        </div>
+        <div class="tm-col" role="presentation"><div class="tm-g" role="presentation">Sociedade e economia</div>
+          <button role="menuitem" data-v="populacao" aria-selected="false">População</button>
+          <button role="menuitem" data-v="desigualdade" aria-selected="false">Desigualdade</button>
+          <button role="menuitem" data-v="qualidade" aria-selected="false">Qualidade de vida</button>
+          <button role="menuitem" data-v="diversificacao" aria-selected="false">Diversificação econômica</button>
+          <button role="menuitem" data-v="saude" aria-selected="false">Saúde</button>
+          <button role="menuitem" data-v="seguranca" aria-selected="false">Segurança pública</button>
+          <button role="menuitem" data-v="economia" aria-selected="false">Economia e finanças</button>
+        </div>
       </div>
     </div>
     <button role="tab" data-v="solucoes" aria-selected="false">Soluções</button>
@@ -1256,8 +1259,8 @@
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/temas-cores.js?v=7"></script>
-<script src="js/painel.js?v=14"></script>
+<script src="js/temas-cores.js?v=8"></script>
+<script src="js/painel.js?v=15"></script>
 <script src="js/mineracao.js"></script>
 <script src="js/webgis.js?v=62"></script>
 <script src="js/participe.js?v=2"></script>

@@ -135,10 +135,14 @@ footer .linkbtn.lk{font-size:inherit;color:inherit;text-decoration:underline}
  nav.tabs button{text-align:left;padding:11px 12px;border-bottom:0;border-left:3px solid transparent;border-radius:0 6px 6px 0;font-size:15px}
  nav.tabs button[aria-selected="true"]{border-left-color:var(--brand);background:#2c2a27}
  .tm{flex-direction:column}
- nav.tabs .tm-btn{display:none}
- .tm-menu,.tm-menu[hidden]{position:static!important;display:flex!important;background:transparent;border:0;box-shadow:none;padding:0;min-width:0}
- .tm-menu button{padding-left:26px;color:#d9d3c9}
- .tm-g{padding:8px 12px 2px 26px!important}
+ nav.tabs .tm-btn{display:flex;align-items:center;justify-content:space-between}
+ .tm-menu{position:static!important;background:transparent;border:0;box-shadow:none;padding:0 0 6px;min-width:0}
+ .tm-menu[hidden]{display:none!important}
+ .tm-mega:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 6px;min-width:0;padding:2px 0 8px 10px}
+ .tm-mega .tm-top{grid-column:1/-1;border:0;padding:0;margin:0}.tm-mega .tm-topd{display:none}
+ .tm-mega .tm-col{display:contents}.tm-mega .tm-g{grid-column:1/-1}
+ .tm-menu button{padding:9px 10px;color:#d9d3c9;white-space:normal;font-size:14px}
+ .tm-g{padding:10px 10px 2px!important}
 }
 .hero{padding:18px 18px 12px}
 .hero-head h2{margin:0 0 4px;font-size:22px}
@@ -483,3 +487,11 @@ nav.tabs button.cta[aria-selected="true"]{box-shadow:0 0 0 2px #fff inset}
 @media (max-width:600px){.vit-c{flex-basis:78vw}.vit-h{flex-direction:column}.vit-nav{align-self:flex-end}}
 .wg-play{border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);border-radius:6px;cursor:pointer;padding:0 9px;min-height:28px;margin-left:4px;font-size:12px}
 .wg-play:hover{border-color:var(--brand)}
+
+/* menu Temas em três colunas (computador) */
+.tm-mega:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(190px,1fr));gap:2px 16px;min-width:660px;padding:12px 12px 10px}
+.tm-top{grid-column:1/-1;display:flex;align-items:center;gap:12px;border-bottom:1px solid #3a3733;padding:0 0 8px;margin:0 0 4px}
+.tm-topd{font-size:12.5px;color:#a29d95}
+.tm-col{display:flex;flex-direction:column}
+.tm-col .tm-g{border-bottom:1px solid #3a3733;margin-bottom:4px}
+@media (min-width:641px) and (max-width:760px){.tm-mega:not([hidden]){grid-template-columns:1fr 1fr;min-width:0;width:calc(100vw - 16px)}}
