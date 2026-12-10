@@ -1,21 +1,21 @@
 fonte,arquivo,status,detalhe,verificado_em
-Cadastro estadual de barragens (IDE-Sisema),mineracao_barragens.csv,sem novidade,20 barragens dentro do município (antes: 20),2026-12-09 21:34
-Processos minerários da ANM (IDE-Sisema),mineracao_processos_anm_fase.csv,sem novidade,573 processos ativos em Ouro Preto (antes: 573),2026-12-09 21:34
-SICONFI/DCA (Tesouro) e estimativas de população (IBGE),financas_municipais.csv,sem novidade,nenhum ano novo depois de 2025,2026-12-09 21:34
-"IBGE, Cadastro Central de Empresas",emprego_industria_extrativa.csv,sem novidade,tabela 9418 do IBGE vai até 2024; nada novo depois de 2024,2026-12-09 21:34
-"SICONFI (receitas e despesas), IBGE (PIB por setor e IPCA)",financas_publicas.csv,sem novidade,33 anos-município (2015–2025); conferência com 2024 ok; VAB até 2021,2026-12-09 21:34
-"CECAV/ICMBio, cavidades naturais (via IDE-Sisema)",mapa_cavidades.json,sem novidade,474 cavidades do CANIE dentro do município (antes: 474); 329 em áreas com fase de lavra (69.4%),2026-12-09 21:34
-"Igam, contaminação por tóxicos (via IDE-Sisema)",contaminacao_toxicos_igam.csv,sem novidade,"7 estações; em 2024, 0 com contaminação média ou alta",2026-12-09 21:34
-"Igam, Índice de Qualidade das Águas (via IDE-Sisema)",qualidade_agua_iqa.csv,sem novidade,7 estações do Igam no município; último ano com IQA: 2024,2026-12-09 21:34
-Fontes consultadas ao vivo pelo mapa,(sem arquivo),ok,"todas respondendo: INPE, focos de calor, MapBiomas Alerta, IDE-Sisema (camadas do mapa), Prefeitura, bairros oficiais",2026-12-09 21:34
-Links externos do painel,(sem arquivo),falhou,ValueError: 1 de 53 links sem resposta: http://www.dsr.inpe.br/topodata/ (URLError),2026-12-09 21:34
-"Prefeitura de Ouro Preto, tombamentos e bairros (IDE-OP)",mapa_pmop_ficha.json,sem novidade,sem mudança,2026-12-09 21:34
-"IBGE, endereços do Censo 2022 (CNEFE)",enderecos_cnefe.json,sem novidade,sem mudança,2026-12-09 21:34
-"OpenStreetMap e UFOP, atrativos naturais",mapa_atrativos.json,sem novidade,sem mudança,2026-12-09 21:34
-"SGB/CPRM, suscetibilidade a deslizamentos (via Prefeitura)",risco_deslizamento_cprm.png,sem novidade,sem mudança,2026-12-09 21:34
-"ANM, eventos minerários recentes",tramitacao.json,sem novidade,sem mudança,2026-12-09 21:34
-"SICONFI/DCA (Tesouro), custos do Legislativo e da Administração",custos_gestao.csv,sem novidade,"55 municípios de 50 a 150 mil hab.; anos 2023, 2024, 2025",2026-12-09 21:34
-"IBGE, Censo 2022: renda por cor ou raça e agregados por setor",desigualdade_renda.csv,sem novidade,"422 valores municipais; 201 setores, 49 variáveis",2026-12-09 21:34
-"DATASUS (SIH, SIM e SINAN, via TabNet): saúde",saude.csv,atualizado,internacoes_drsai: 11 anos; mortalidade_prematura_dcnt: 14 anos; dengue_casos_provaveis: 12 anos,2026-12-09 21:34
-Sejusp-MG e PCMG (dados abertos) e DATASUS/SIM: segurança pública,seguranca.csv,atualizado,crimes_violentos: 8 anos; homicidios_sejusp: 15 anos; violencia_domestica_vitimas: 13 anos; homicidios_sim: 14 anos; mortes_transito: 14 anos,2026-12-09 21:34
-Tendência dos indicadores (Mann-Kendall),tendencias_indicadores.csv,sem novidade,18 indicadores com série testados,2026-12-09 21:34
+Cadastro estadual de barragens (IDE-Sisema),mineracao_barragens.csv,sem novidade,20 barragens dentro do município (antes: 20),2026-12-09 21:52
+Processos minerários da ANM (IDE-Sisema),mineracao_processos_anm_fase.csv,sem novidade,573 processos ativos em Ouro Preto (antes: 573),2026-12-09 21:52
+SICONFI/DCA (Tesouro) e estimativas de população (IBGE),financas_municipais.csv,sem novidade,nenhum ano novo depois de 2025,2026-12-09 21:52
+"IBGE, Cadastro Central de Empresas",emprego_industria_extrativa.csv,sem novidade,tabela 9418 do IBGE vai até 2024; nada novo depois de 2024,2026-12-09 21:52
+"SICONFI (receitas e despesas), IBGE (PIB por setor e IPCA)",financas_publicas.csv,sem novidade,33 anos-município (2015–2025); conferência com 2024 ok; VAB até 2021,2026-12-09 21:52
+"CECAV/ICMBio, cavidades naturais (via IDE-Sisema)",mapa_cavidades.json,sem novidade,474 cavidades do CANIE dentro do município (antes: 474); 329 em áreas com fase de lavra (69.4%),2026-12-09 21:52
+"Igam, contaminação por tóxicos (via IDE-Sisema)",contaminacao_toxicos_igam.csv,sem novidade,"7 estações; em 2024, 0 com contaminação média ou alta",2026-12-09 21:52
+"Igam, Índice de Qualidade das Águas (via IDE-Sisema)",qualidade_agua_iqa.csv,sem novidade,7 estações do Igam no município; último ano com IQA: 2024,2026-12-09 21:52
+Fontes consultadas ao vivo pelo mapa,(sem arquivo),ok,"todas respondendo: INPE, focos de calor, MapBiomas Alerta, IDE-Sisema (camadas do mapa), Prefeitura, bairros oficiais",2026-12-09 21:52
+Links externos do painel,(sem arquivo),falhou,ValueError: 1 de 54 links sem resposta: http://www.dsr.inpe.br/topodata/ (URLError),2026-12-09 21:52
+"Prefeitura de Ouro Preto, tombamentos e bairros (IDE-OP)",mapa_pmop_ficha.json,sem novidade,sem mudança,2026-12-09 21:52
+"IBGE, endereços do Censo 2022 (CNEFE)",enderecos_cnefe.json,sem novidade,sem mudança,2026-12-09 21:52
+"OpenStreetMap e UFOP, atrativos naturais",mapa_atrativos.json,sem novidade,sem mudança,2026-12-09 21:52
+"SGB/CPRM, suscetibilidade a deslizamentos (via Prefeitura)",risco_deslizamento_cprm.png,sem novidade,sem mudança,2026-12-09 21:52
+"ANM, eventos minerários recentes",tramitacao.json,sem novidade,sem mudança,2026-12-09 21:52
+"SICONFI/DCA (Tesouro), custos do Legislativo e da Administração",custos_gestao.csv,sem novidade,"55 municípios de 50 a 150 mil hab.; anos 2023, 2024, 2025",2026-12-09 21:52
+"IBGE, Censo 2022: renda por cor ou raça e agregados por setor",desigualdade_renda.csv,sem novidade,"422 valores municipais; 201 setores, 49 variáveis",2026-12-09 21:52
+"DATASUS (SIH, SIM e SINAN, via TabNet): saúde",saude.csv,atualizado,internacoes_drsai: 11 anos; mortalidade_prematura_dcnt: 13 anos,2026-12-09 21:52
+Sejusp-MG e PCMG (dados abertos) e DATASUS/SIM: segurança pública,seguranca.csv,atualizado,crimes_violentos: 8 anos; homicidios_sejusp: 15 anos; violencia_domestica_vitimas: 13 anos; homicidios_sim: 13 anos; mortes_transito: 13 anos,2026-12-09 21:52
+Tendência dos indicadores (Mann-Kendall),tendencias_indicadores.csv,sem novidade,18 indicadores com série testados,2026-12-09 21:52
