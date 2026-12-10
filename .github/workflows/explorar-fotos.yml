@@ -1,0 +1,18 @@
+name: explorar-fotos
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        required: false
+        default: ""
+permissions:
+  contents: write
+jobs:
+  x:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p tmp_reels && curl -sfL -o tmp_reels/narr2.mp3 "${{ github.event.inputs.url }}"
+      - run: |
+          git config user.name "PromoSAT-OP"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tmp_reels && git commit -q -m "Temporário para Reels [skip ci]" && for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 10; done
