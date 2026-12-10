@@ -434,7 +434,7 @@
     <div class="card" id="k-cEnGd"><h3>Geração distribuída: potência instalada por habitante (watts por pessoa)</h3><p class="sub">Micro e minigeração conectada à rede, quase toda solar fotovoltaica, em telhados e pequenos terrenos. Acumulado ao fim de cada ano, pela data de conexão.</p><div class="chart" id="cEnGd"></div><div class="src"><span>ANEEL, dados abertos (empreendimentos de micro e minigeração distribuída) · <a href="dados/energia_gd.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cEnGd">Ver dados</button></div><div class="tablewrap" id="t-cEnGd"></div></div>
     <div class="card" id="k-cEnNovas"><h3>Novas instalações de geração distribuída por ano em Ouro Preto</h3><p class="sub">Número de sistemas conectados em cada ano.</p><div class="chart" id="cEnNovas"></div><div class="src"><span>ANEEL, dados abertos · <a href="dados/energia_gd.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cEnNovas">Ver dados</button></div><div class="tablewrap" id="t-cEnNovas"></div></div>
     <div class="card" id="k-cEnCls"><h3>Quem gera: potência instalada por classe de consumo em Ouro Preto (kW)</h3><p class="sub">Residências, comércio, área rural, indústria e poder público.</p><div class="chart" id="cEnCls"></div><div class="src"><span>ANEEL, dados abertos · <a href="dados/energia_gd_classes.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cEnCls">Ver dados</button></div><div class="tablewrap" id="t-cEnCls"></div></div>
-    <div class="card" id="k-cEnEm"><h3>Emissões brutas de gases de efeito estufa por setor (mil toneladas de CO₂ equivalente)</h3><p class="sub">Estimativas do SEEG para o território do município. O setor de energia inclui a queima de combustíveis na indústria e nos transportes; mudança de uso da terra inclui desmatamento e queimadas.</p><div class="chart" id="cEnEm"></div><div class="src"><span>SEEG/Observatório do Clima, coleção mais recente (consulta em 10/12/2026) · <a href="dados/emissoes_seeg.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cEnEm">Ver dados</button></div><div class="tablewrap" id="t-cEnEm"></div></div>
+    <div class="card" id="k-cEnEm" style="grid-column:1/-1"><h3>Emissões brutas de gases de efeito estufa por setor (mil toneladas de CO₂ equivalente)</h3><p class="sub">Estimativas do SEEG para o território do município. O setor de energia inclui a queima de combustíveis na indústria e nos transportes; mudança de uso da terra inclui desmatamento e queimadas.</p><div class="chart" id="cEnEm"></div><div class="src"><span>SEEG/Observatório do Clima, coleção mais recente (consulta em 10/12/2026) · <a href="dados/emissoes_seeg.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cEnEm">Ver dados</button></div><div class="tablewrap" id="t-cEnEm"></div></div>
     <div class="card">
       <h3>Usinas no município</h3>
       <div id="enUsinas"><p class="sub">Carregando…</p></div>
@@ -466,7 +466,7 @@
     <div class="card" style="grid-column:1/-1">
       <h3>Espécies ameaçadas com registro no município</h3>
       <p class="sub">Espécies classificadas como criticamente em perigo (CR), em perigo (EN) ou vulneráveis (VU) na Lista Vermelha da IUCN, com registro dentro de Ouro Preto. A localização exata dos registros não é mostrada, para não expor espécies sensíveis à coleta ou ao tráfico. Espécies cultivadas ou exóticas registradas em jardins e lavouras (como café, ginkgo e araucária plantada) foram retiradas.</p>
-      <div id="bioAm" style="overflow-x:auto" tabindex="0" role="region" aria-label="Espécies ameaçadas com registro no município"><p class="sub">Carregando…</p></div>
+      <div id="bioAm" style="overflow:auto;max-height:440px" tabindex="0" role="region" aria-label="Espécies ameaçadas com registro no município"><p class="sub">Carregando…</p></div>
       <div class="src"><span>GBIF.org (categorias da Lista Vermelha da IUCN associadas pelo GBIF) · <a href="dados/biodiversidade_ameacadas_iucn.csv">baixar dados (CSV)</a></span></div>
     </div>
     <div class="card">
@@ -1212,7 +1212,7 @@
 <script src="js/economia.js?v=1"></script>
 <script src="js/qualidade.js?v=3"></script>
 <script src="js/saude.js?v=4"></script>
-<script src="js/biofisico.js?v=1"></script>
+<script src="js/biofisico.js?v=2"></script>
 <script src="js/iqa.js?v=1"></script>
 <script src="js/custos.js?v=3"></script>
 <script src="js/desigualdade.js?v=2"></script>

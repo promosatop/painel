@@ -2,6 +2,8 @@
 (function(){
 function get(u){return fetch(u,{cache:'no-cache'}).then(function(r){return r.ok?r.text():'';}).then(function(t){return t?parseCSV(t):[];});}
 function tile(v,l,r){return '<div class="tile"><div class="v">'+v+'</div><div class="l">'+l+'</div><div class="r">'+r+'</div></div>';}
+var GRP={Aves:'Ave',Mammalia:'Mamífero',Amphibia:'Anfíbio',Squamata:'Réptil',Testudines:'Réptil',Insecta:'Inseto',Arachnida:'Aracnídeo'};
+function grupo(r){if(r.reino==='Plantae')return 'Planta';if(r.reino==='Fungi')return 'Fungo';return GRP[r.classe]||(r.reino==='Animalia'&&!r.classe?'Peixe':esc(r.classe||r.reino));}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 var LOC=[['Ouro Preto','--s1'],['Mariana','--s3'],['Itabirito','--s2']];
 
@@ -33,7 +35,8 @@ function energia(){Promise.all([get('dados/energia_gd.csv'),get('dados/energia_g
   var anosE=[];em.forEach(function(r){if(anosE.indexOf(+r.ano)<0)anosE.push(+r.ano);});anosE.sort();
   var cores={'Energia':'--s1','Mudança de uso da terra e florestas':'--s2','Processos industriais':'--s3','Agropecuária':'--text-secondary','Resíduos':'--axis'};
   var setores=[];em.forEach(function(r){if(setores.indexOf(r.setor)<0)setores.push(r.setor);});
-  var se=setores.map(function(s){return {name:s,color:cores[s]||'--s3',values:anosE.map(function(a){var r=em.find(function(x){return x.setor===s&&+x.ano===a;});return r?Math.round(+r.t_co2e/100)/10:null;})};});
+  var curto={'Mudança de uso da terra e florestas':'Uso da terra','Processos industriais':'Indústria (processos)'};
+  var se=setores.map(function(s){return {name:curto[s]||s,color:cores[s]||'--s3',values:anosE.map(function(a){var r=em.find(function(x){return x.setor===s&&+x.ano===a;});return r?Math.round(+r.t_co2e/100)/10:null;})};});
   lineChart('cEnEm',{x:anosE,series:se,directLabels:true,zero:true,yfmt:function(v){return nf(v,0);},tfmt:function(v){return nf(v,1)+' mil t';}});
   seriesTable('cEnEm',anosE,se,function(v){return v==null?'–':nf(v,1);});
   var ult=anosE[anosE.length-1],tot=function(a){return em.filter(function(r){return +r.ano===a;}).reduce(function(s,r){return s+(+r.t_co2e);},0);};
@@ -64,7 +67,7 @@ function bio(){Promise.all([get('dados/biodiversidade_resumo.csv'),get('dados/bi
   tiles+=tile(nf(am.length,0),'espécies ameaçadas pela Lista Vermelha da IUCN com registro no município ('+cat.CR+' criticamente em perigo, '+cat.EN+' em perigo, '+cat.VU+' vulneráveis)','GBIF e IUCN');
   var CN={CR:'Criticamente em perigo',EN:'Em perigo',VU:'Vulnerável'},ord={CR:0,EN:1,VU:2};
   am.sort(function(a,b){return ord[a.categoria]-ord[b.categoria]||a.especie.localeCompare(b.especie);});
-  document.getElementById('bioAm').innerHTML='<table class="data"><thead><tr><th>Espécie</th><th>Nome popular</th><th>Grupo</th><th>Categoria (IUCN)</th><th class="n">Registros</th><th class="n">Último registro</th></tr></thead><tbody>'+am.map(function(r){return '<tr><td><i>'+esc(r.especie)+'</i></td><td>'+esc(r.nome_popular||'–')+'</td><td>'+esc(r.classe||r.reino)+'</td><td>'+CN[r.categoria]+' ('+r.categoria+')</td><td class="n">'+nf(+r.registros,0)+'</td><td class="n">'+esc(r.ultimo_registro)+'</td></tr>';}).join('')+'</tbody></table>';
+  document.getElementById('bioAm').innerHTML='<table class="data"><thead><tr><th>Espécie</th><th>Nome popular</th><th>Grupo</th><th>Categoria (IUCN)</th><th class="n">Registros</th><th class="n">Último registro</th></tr></thead><tbody>'+am.map(function(r){return '<tr><td><i>'+esc(r.especie)+'</i></td><td>'+esc(r.nome_popular||'–')+'</td><td>'+grupo(r)+'</td><td>'+CN[r.categoria]+' ('+r.categoria+')</td><td class="n">'+nf(+r.registros,0)+'</td><td class="n">'+esc(r.ultimo_registro)+'</td></tr>';}).join('')+'</tbody></table>';
   var pl=am.filter(function(r){return r.reino==='Plantae';}).length;
   ler+='<li>Das '+am.length+' espécies ameaçadas com registro, '+pl+' são plantas e '+(am.length-pl)+' são animais ou fungos. Várias só ocorrem nos campos rupestres e cangas do Quadrilátero Ferrífero, ambientes disputados pela mineração e pela expansão urbana.</li>';
  } else {var b=document.getElementById('bioAm');if(b)b.innerHTML='<p class="sub">Sem dados.</p>';}
