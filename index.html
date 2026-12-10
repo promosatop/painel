@@ -61,6 +61,7 @@
         <button role="menuitem" data-v="populacao" aria-selected="false">População</button>
         <button role="menuitem" data-v="desigualdade" aria-selected="false">Desigualdade</button>
         <button role="menuitem" data-v="qualidade" aria-selected="false">Qualidade de vida</button>
+        <button role="menuitem" data-v="diversificacao" aria-selected="false">Diversificação econômica</button>
         <button role="menuitem" data-v="saude" aria-selected="false">Saúde</button>
         <button role="menuitem" data-v="seguranca" aria-selected="false">Segurança pública</button>
         <button role="menuitem" data-v="economia" aria-selected="false">Economia e finanças</button>
@@ -722,6 +723,39 @@
   </div>
 </section>
 
+<section class="view" id="v-diversificacao">
+  <h2>Diversificação econômica</h2>
+  <p class="lead">Quanto Ouro Preto depende da mineração? A pergunta é antiga na cidade, mas a resposta costuma se apoiar num número só, o emprego no setor. Este tema propõe um <b>índice de dependência da mineração</b> com quatro dimensões (as contas da Prefeitura, a renda do trabalho, as exportações e a concentração do emprego) e compara Ouro Preto com outros municípios mineradores do Quadrilátero Ferrífero. O objetivo é dar ao debate sobre diversificação, conduzido pelo <a href="https://www.ouropreto.mg.gov.br/transparencia/conselho/0471" target="_blank" rel="noopener">Conselho Municipal de Desenvolvimento Econômico e Sustentável (CONDES)</a> e pelo <a href="https://pade.com.br/" target="_blank" rel="noopener">Plano de Apoio à Diversificação Econômica (PADE)</a>, uma régua comum e atualizada.</p>
+  <div class="tiles" id="dvTiles"></div>
+  <div class="grid g2">
+    <div class="card" id="k-cDvIdx" style="grid-column:1/-1"><h3>Índice de dependência da mineração (0 a 100)</h3><p class="sub">100 corresponde ao valor mais alto observado entre os sete municípios no período; 0, ao mais baixo. Quanto maior, mais dependente.</p><div class="chart" id="cDvIdx"></div><div class="src"><span>PromoSAT-OP, a partir de SICONFI, IBGE (CEMPRE) e Comex Stat · <a href="dados/diversificacao_indice.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cDvIdx">Ver dados</button></div><div class="tablewrap" id="t-cDvIdx"></div></div>
+    <div class="card" id="k-cDvRank"><h3>Ranking no ano mais recente</h3><p class="sub">Índice de cada município no último ano com os quatro componentes.</p><div class="chart" id="cDvRank"></div><div class="src"><span>PromoSAT-OP · <a href="dados/diversificacao_indice.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cDvRank">Ver dados</button></div><div class="tablewrap" id="t-cDvRank"></div></div>
+    <div class="card" id="k-cDvComp"><h3>Os quatro componentes em Ouro Preto (%)</h3><p class="sub">Valores originais, antes da normalização: CFEM na receita corrente, massa salarial da indústria extrativa, minérios e metais nas exportações e concentração do emprego (índice de Herfindahl, 0 a 100).</p><div class="chart" id="cDvComp"></div><div class="src"><span>SICONFI, IBGE (CEMPRE) e Comex Stat · <a href="dados/diversificacao_componentes.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cDvComp">Ver dados</button></div><div class="tablewrap" id="t-cDvComp"></div></div>
+    <div class="card">
+      <h3>Sinais de diversificação</h3>
+      <p class="sub">Os eixos do PADE com números públicos: turismo, tecnologia e informação, agropecuária e empreendedorismo.</p>
+      <div id="dvSinais" style="overflow-x:auto"><p class="sub">Carregando…</p></div>
+      <div class="src"><span>IBGE (CEMPRE e PIB dos Municípios) · <a href="dados/diversificacao_componentes.csv">baixar dados (CSV)</a></span></div>
+    </div>
+    <div class="card">
+      <h3>Como ler</h3>
+      <ul class="pt-list" style="margin-bottom:0" id="dvLer"></ul>
+      <div class="src"><span>Leitura PromoSAT-OP · veja também <button class="linkbtn lk" data-goto="economia">Economia</button> e <button class="linkbtn lk" data-goto="mineracao">Mineração</button></span></div>
+    </div>
+    <div class="card" style="grid-column:1/-1" id="dv-metodo">
+      <h3>Como o índice é calculado</h3>
+      <ol class="pt-list" style="margin-bottom:10px">
+        <li><b>Dependência fiscal:</b> cota-parte da CFEM ÷ receita corrente da Prefeitura (receitas brutas realizadas, Declaração de Contas Anuais no SICONFI).</li>
+        <li><b>Dependência da renda do trabalho:</b> salários e outras remunerações pagos pela indústria extrativa (seção B da CNAE) ÷ total pago no município (Cadastro Central de Empresas, IBGE). A massa salarial pesa mais que o número de empregos porque os salários da mineração são mais altos.</li>
+        <li><b>Dependência das exportações:</b> minérios, pedras e metais preciosos, ferro e aço, alumínio, alumina e outros metais (capítulos 25, 26, 71, 72, 76 e 81 e posição 2818 do Sistema Harmonizado) ÷ total exportado pelo município (Comex Stat, Ministério do Desenvolvimento).</li>
+        <li><b>Concentração do emprego:</b> índice de Herfindahl do pessoal ocupado pelas 21 seções da CNAE (soma dos quadrados das participações, de 0 a 100). Quanto mais concentrado em poucos setores, maior.</li>
+      </ol>
+      <p class="sub" style="margin:0 0 6px">Cada componente é convertido para uma escala de 0 a 100 pelo mínimo e pelo máximo observados entre os sete municípios (Ouro Preto, Mariana, Itabirito, Congonhas, Ouro Branco, Nova Lima e Itabira) nos anos em que todos têm os quatro dados. O índice é a média simples dos quatro, com pesos iguais. A atualização é automática, toda semana.</p>
+      <p class="sub" style="margin:0"><b>Limitações:</b> (1) a parte do ICMS gerada pela mineração ainda não entra no componente fiscal, porque o valor adicionado fiscal por atividade não é publicado de forma aberta; a dependência fiscal real é maior. (2) As exportações são atribuídas ao município do estabelecimento exportador, o que pode deslocar valores entre municípios vizinhos. (3) O IBGE omite, por sigilo, setores com poucas empresas; a concentração só é calculada quando ao menos 90% do emprego está identificado. (4) O índice não capta a dependência indireta, como o comércio e os serviços que vivem da renda da mineração, por falta de uma matriz de insumo-produto municipal. Por isso, os números devem ser lidos como um piso da dependência. (5) O índice é uma proposta do PromoSAT-OP e ainda não passou por validação externa; críticas e sugestões são bem-vindas pelo <button class="linkbtn lk" data-goto="participe">Participe!</button>.</p>
+    </div>
+  </div>
+</section>
+
 <section class="view" id="v-saude">
   <h2>Saúde</h2>
   <p class="lead">Saúde também é questão territorial: depende de saneamento, de moradia segura, de ar e água limpos e do acesso a serviços. Esta página reúne indicadores de saúde com dados públicos do SUS (DATASUS), comparando Ouro Preto com Mariana, Itabirito e Minas Gerais. Como o município é pequeno, alguns casos a mais ou a menos mudam muito as taxas de um ano; por isso usamos médias de 3 anos.</p>
@@ -1243,6 +1277,7 @@
 <script src="js/qualidade.js?v=4"></script>
 <script src="js/saude.js?v=5"></script>
 <script src="js/biofisico.js?v=3"></script>
+<script src="js/diversificacao.js?v=1"></script>
 <script src="js/iqa.js?v=1"></script>
 <script src="js/custos.js?v=3"></script>
 <script src="js/desigualdade.js?v=2"></script>
