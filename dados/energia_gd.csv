@@ -1,0 +1,38 @@
+local,ano,novas,kw_novos,instalacoes,kw_total,w_por_hab,situacao
+Ouro Preto,2014,1,1.5,1,1.5,0.0,final
+Ouro Preto,2015,1,4.2,2,5.7,0.1,final
+Ouro Preto,2016,6,36.8,8,42.5,0.6,final
+Ouro Preto,2017,7,29.1,15,71.6,1.0,final
+Ouro Preto,2018,18,77.3,33,148.9,2.0,final
+Ouro Preto,2019,30,273.2,63,422.1,5.7,final
+Ouro Preto,2020,80,760.1,143,1182.2,15.9,final
+Ouro Preto,2021,129,1287.6,272,2469.9,33.0,final
+Ouro Preto,2022,239,2115.3,511,4585.2,61.3,final
+Ouro Preto,2023,175,2467.9,686,7053.1,92.5,final
+Ouro Preto,2024,117,1411.8,803,8464.9,109.1,final
+Ouro Preto,2025,104,1624.7,907,10089.6,129.5,final
+Ouro Preto,2026,95,930.2,1002,11019.8,140.9,parcial
+Mariana,2016,2,4.1,2,4.1,0.1,final
+Mariana,2017,2,4.6,4,8.7,0.1,final
+Mariana,2018,12,91.6,16,100.3,1.7,final
+Mariana,2019,16,91.7,32,192.0,3.2,final
+Mariana,2020,32,224.5,64,416.5,6.8,final
+Mariana,2021,105,789.3,169,1205.8,19.5,final
+Mariana,2022,160,1048.9,329,2254.7,36.7,final
+Mariana,2023,106,977.9,435,3232.6,51.5,final
+Mariana,2024,91,1036.1,526,4268.7,66.6,final
+Mariana,2025,75,723.6,601,4992.4,77.4,final
+Mariana,2026,73,611.8,674,5604.1,86.3,parcial
+Itabirito,2014,1,2.0,1,2.0,0.0,final
+Itabirito,2015,0,0.0,1,2.0,0.0,final
+Itabirito,2016,3,10.6,4,12.6,0.2,final
+Itabirito,2017,9,21.0,13,33.5,0.7,final
+Itabirito,2018,28,196.4,41,230.0,4.5,final
+Itabirito,2019,52,420.5,93,650.5,12.5,final
+Itabirito,2020,73,772.9,166,1423.4,27.1,final
+Itabirito,2021,124,870.6,290,2294.0,43.3,final
+Itabirito,2022,206,1417.2,496,3711.1,69.5,final
+Itabirito,2023,144,1463.1,640,5174.2,94.7,final
+Itabirito,2024,140,4561.6,780,9735.8,174.2,final
+Itabirito,2025,139,2011.0,919,11746.8,208.4,final
+Itabirito,2026,127,849.8,1046,12596.7,221.7,parcial
