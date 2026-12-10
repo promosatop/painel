@@ -52,24 +52,26 @@ function energia(){Promise.all([get('dados/energia_gd.csv'),get('dados/energia_g
  document.getElementById('enTiles').innerHTML=tiles;document.getElementById('enLer').innerHTML=ler;
 });}
 
-function bio(){Promise.all([get('dados/biodiversidade_resumo.csv'),get('dados/biodiversidade_registros_ano.csv'),get('dados/biodiversidade_ameacadas_iucn.csv')]).then(function(R){
- var rs=R[0],ra=R[1].filter(function(r){return r.situacao!=='parcial';}),am=R[2],g=function(n){var r=rs.find(function(x){return x.grupo===n;});return r?+r.especies:0;},tiles='',ler='';
+function bio(){Promise.all([get('dados/biodiversidade_resumo.csv'),get('dados/biodiversidade_registros_ano.csv'),get('dados/biodiversidade_ameacadas_iucn.csv'),get('dados/flora_levantamento_lista.csv'),get('dados/flora_levantamento_ameacadas.csv'),get('dados/flora_levantamento_endemicas_op.csv')]).then(function(R){
+ var rs=R[0],ra=R[1].filter(function(r){return r.situacao!=='parcial';}),am=R[2],FL=R[3],FA=R[4],FE=R[5],g=function(n){var r=rs.find(function(x){return x.grupo===n;});return r?+r.especies:0;},tiles='',ler='';
  if(rs.length){
   var grs=rs.filter(function(r){return ['Total','Animais','Ameaçadas (IUCN)'].indexOf(r.grupo)<0&&+r.especies>0;});
   hbar('cBioGr',{items:grs.map(function(r){return {label:r.grupo,v:+r.especies,n:+r.registros};}),fmt:function(d){return nf(d.v,0);},tip:function(d){return '<b>'+esc(d.label)+'</b><br>'+nf(d.v,0)+' espécies · '+nf(d.n,0)+' registros';}});
   TABLES['cBioGr']=function(){return tableHTML(['Grupo','Espécies','Registros'],rs.map(function(r){return [r.grupo,nf(+r.especies,0),nf(+r.registros,0)];}));};
   var tot=rs.find(function(x){return x.grupo==='Total';});
-  tiles+=tile(nf(g('Total'),0),'espécies diferentes já registradas em Ouro Preto, em '+nf(+tot.registros,0)+' registros','GBIF');
-  tiles+=tile(nf(g('Plantas'),0),'espécies de plantas registradas','GBIF');
-  tiles+=tile(nf(g('Aves'),0),'espécies de aves registradas; '+nf(g('Mamíferos'),0)+' de mamíferos e '+nf(g('Anfíbios'),0)+' de anfíbios','GBIF');
+  if(FL.length)tiles+=tile(nf(FL.length,0),'plantas vasculares nativas conhecidas no município pelos herbários; os registros reunidos no GBIF somam '+nf(g('Plantas'),0)+' espécies de plantas','Echternacht e Ramos (2024); GBIF');
+  else tiles+=tile(nf(g('Plantas'),0),'espécies de plantas registradas','GBIF');
+  tiles+=tile(nf(g('Aves'),0),'espécies de aves registradas; '+nf(g('Mamíferos'),0)+' de mamíferos e '+nf(g('Anfíbios'),0)+' de anfíbios ('+nf(g('Total'),0)+' espécies de todos os grupos no GBIF)','GBIF');
  }
  if(am.length){var cat={CR:0,EN:0,VU:0};am.forEach(function(r){cat[r.categoria]++;});
-  tiles+=tile(nf(am.length,0),'espécies ameaçadas pela Lista Vermelha da IUCN com registro no município ('+cat.CR+' criticamente em perigo, '+cat.EN+' em perigo, '+cat.VU+' vulneráveis)','GBIF e IUCN');
+  if(FA.length)tiles+=tile(nf(FA.length,0),'plantas ameaçadas de extinção pela lista nacional; somando animais e fungos, '+nf(am.length,0)+' espécies com registro estão ameaçadas pela Lista Vermelha da IUCN','Portaria MMA nº 148/2022; GBIF e IUCN');
+  else tiles+=tile(nf(am.length,0),'espécies ameaçadas pela Lista Vermelha da IUCN com registro no município ('+cat.CR+' criticamente em perigo, '+cat.EN+' em perigo, '+cat.VU+' vulneráveis)','GBIF e IUCN');
+  if(FE.length)tiles+=tile(nf(FE.length,0),'plantas endêmicas, só conhecidas em Ouro Preto e em nenhum outro lugar do mundo','Echternacht e Ramos (2024)');
   var CN={CR:'Criticamente em perigo',EN:'Em perigo',VU:'Vulnerável'},ord={CR:0,EN:1,VU:2};
   am.sort(function(a,b){return ord[a.categoria]-ord[b.categoria]||a.especie.localeCompare(b.especie);});
   document.getElementById('bioAm').innerHTML='<table class="data"><thead><tr><th>Espécie</th><th>Nome popular</th><th>Grupo</th><th>Categoria (IUCN)</th><th class="n">Registros</th><th class="n">Último registro</th></tr></thead><tbody>'+am.map(function(r){return '<tr><td><i>'+esc(r.especie)+'</i></td><td>'+esc(r.nome_popular||'–')+'</td><td>'+grupo(r)+'</td><td>'+CN[r.categoria]+' ('+r.categoria+')</td><td class="n">'+nf(+r.registros,0)+'</td><td class="n">'+esc(r.ultimo_registro)+'</td></tr>';}).join('')+'</tbody></table>';
   var pl=am.filter(function(r){return r.reino==='Plantae';}).length;
-  ler+='<li>Das '+am.length+' espécies ameaçadas com registro, '+pl+' são plantas e '+(am.length-pl)+' são animais ou fungos. Várias só ocorrem nos campos rupestres e cangas do Quadrilátero Ferrífero, ambientes disputados pela mineração e pela expansão urbana.</li>';
+  ler+='<li>Das '+am.length+' espécies ameaçadas pela IUCN com registro no GBIF, '+pl+' são plantas e '+(am.length-pl)+' são animais ou fungos. Pela lista nacional, só as plantas ameaçadas já são '+(FA.length||'mais de cem')+'. Várias só ocorrem nos campos rupestres e cangas do Quadrilátero Ferrífero, ambientes disputados pela mineração e pela expansão urbana.</li>';
  } else {var b=document.getElementById('bioAm');if(b)b.innerHTML='<p class="sub">Sem dados.</p>';}
  if(ra.length){var x=ra.filter(function(r){return +r.ano>=1990;});
   var s=[{name:'Registros',color:'--s2',values:x.map(function(r){return +r.registros;})}];
