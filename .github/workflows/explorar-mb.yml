@@ -5,9 +5,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for p in "initiatives/brasil/collection_11/" "initiatives/brasil/collection_10/" "initiatives/brasil/"; do
-            echo "== $p"; curl -s -m 30 "https://storage.googleapis.com/storage/v1/b/mapbiomas-public/o?prefix=$p&delimiter=/" | python3 -c "import sys,json;d=json.load(sys.stdin);print(d.get('prefixes'));[print(i['name'],i['size']) for i in d.get('items',[])[:40]]" || true
-          done
-          for p in initiatives/brasil/collection_11/lulc/coverage/ initiatives/brasil/collection_11/lclu/coverage/ initiatives/brasil/collection_10/lulc/coverage/ initiatives/brasil/collection_10/lclu/coverage/; do
-            echo "== $p"; curl -s -m 30 "https://storage.googleapis.com/storage/v1/b/mapbiomas-public/o?prefix=$p" | python3 -c "import sys,json;d=json.load(sys.stdin);[print(i['name'],i['size']) for i in d.get('items',[])[-8:]]" || true
-          done
+          B=https://storage.googleapis.com/mapbiomas-public/initiatives/brasil
+          for p in collection_8/lclu/coverage/brasil_coverage_2022.tif collection_9/lclu/coverage/brasil_coverage_2023.tif collection_10/lclu/coverage/brasil_coverage_2024.tif collection_10/lulc/coverage/brasil_coverage_2024.tif collection_10/lulc/coverage/brazil_coverage_2024.tif collection_10_1/lclu/coverage/brasil_coverage_2024.tif collection_10.1/lclu/coverage/brasil_coverage_2024.tif collection_11/lclu/coverage/brasil_coverage_2025.tif collection_11/lulc/coverage/brasil_coverage_2025.tif collection_11/lulc/coverage/brazil_coverage_2025.tif; do
+            printf "%s " $p; curl -s -o /dev/null -I -m 20 -w "%{http_code} %header{content-length}\n" "$B/$p"; done
+          pip install -q rasterio
+          python3 - <<'PY'
+          import rasterio
+          from rasterio.windows import from_bounds
+          u='/vsicurl/https://storage.googleapis.com/mapbiomas-public/initiatives/brasil/collection_8/lclu/coverage/brasil_coverage_2022.tif'
+          try:
+            with rasterio.open(u) as s:
+              print(s.crs,s.res,s.shape,s.dtypes)
+              w=from_bounds(-43.94,-20.64,-43.40,-20.15,s.transform);a=s.read(1,window=w);print(a.shape,a.max())
+          except Exception as e: print('ERR',e)
+          PY
