@@ -2040,7 +2040,7 @@ def _uso_ano(ano):
     cid = f"IDE__ide_1402_mg_uso_terra_mapbiomas_{ano}"
     u = (WFS.replace("/wfs", "/wcs") + f"?service=WCS&version=2.0.1&request=GetCoverage&coverageId={cid}"
          f"&subset=Long({USO_BBOX[0]},{USO_BBOX[2]})&subset=Lat({USO_BBOX[1]},{USO_BBOX[3]})&format=image/tiff")
-    b = get(u, timeout=300)
+    b = get(u, timeout=300, tentativas=1 if ano > 2025 else 3)
     if not b.startswith((b"II*", b"MM\x00*")):
         raise ValueError(f"MapBiomas {ano}: o servidor não devolveu um GeoTIFF")
     im = Image.open(io.BytesIO(b))
@@ -2055,16 +2055,16 @@ def uso_solo():
     """Cobertura e uso da terra do MapBiomas (via WCS da IDE-Sisema), em grade de 30 m, para o mapa calcular o que há numa área desenhada."""
     import numpy as np
     from PIL import Image
-    ultimo = None
+    ultimo, erros = None, []
     for a in range(HOJE.year, HOJE.year - 4, -1):
         try:
             im, bounds = _uso_ano(a)
             ultimo = a
             break
-        except Exception:
-            continue
+        except Exception as e:
+            erros.append(f"{a}: {type(e).__name__}: {e}"[:120])
     if not ultimo:
-        raise ValueError("nenhum ano recente do MapBiomas na IDE-Sisema")
+        raise ValueError("nenhum ano recente do MapBiomas na IDE-Sisema; " + " | ".join(erros))
     lut = np.zeros(256, dtype=np.uint8)
     for i, (_, _, cods) in enumerate(USO_GRUPOS, start=1):
         for c in cods:
