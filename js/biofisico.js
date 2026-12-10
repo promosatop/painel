@@ -64,7 +64,7 @@ function bio(){Promise.all([get('dados/biodiversidade_resumo.csv'),get('dados/bi
   tiles+=tile(nf(g('Aves'),0),'espécies de aves registradas; '+nf(g('Mamíferos'),0)+' de mamíferos e '+nf(g('Anfíbios'),0)+' de anfíbios ('+nf(g('Total'),0)+' espécies de todos os grupos no GBIF)','GBIF');
  }
  if(am.length){var cat={CR:0,EN:0,VU:0};am.forEach(function(r){cat[r.categoria]++;});
-  if(FA.length)tiles+=tile(nf(FA.length,0),'plantas ameaçadas de extinção pela lista nacional; somando animais e fungos, '+nf(am.length,0)+' espécies com registro estão ameaçadas pela Lista Vermelha da IUCN','Portaria MMA nº 148/2022; GBIF e IUCN');
+  if(FA.length)tiles+=tile(nf(FA.length,0),'plantas ameaçadas de extinção pela lista nacional. Pela Lista Vermelha da IUCN, que avaliou menos espécies, são '+nf(am.length,0)+' ameaçadas com registro no GBIF, entre plantas, animais e fungos','Portaria MMA nº 148/2022; GBIF e IUCN');
   else tiles+=tile(nf(am.length,0),'espécies ameaçadas pela Lista Vermelha da IUCN com registro no município ('+cat.CR+' criticamente em perigo, '+cat.EN+' em perigo, '+cat.VU+' vulneráveis)','GBIF e IUCN');
   if(FE.length)tiles+=tile(nf(FE.length,0),'plantas endêmicas, só conhecidas em Ouro Preto e em nenhum outro lugar do mundo','Echternacht e Ramos (2024)');
   var CN={CR:'Criticamente em perigo',EN:'Em perigo',VU:'Vulnerável'},ord={CR:0,EN:1,VU:2};
