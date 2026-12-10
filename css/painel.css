@@ -650,3 +650,22 @@ section.view > h2 + .card,section.view > h2 + p + .card,section.view > p.lead + 
 .grid>.card,.grid>.card+.card,.tiles>.card,.so-pri-g>*{margin-top:0}
 .grid{gap:20px}
 section.view>.grid{margin-top:20px}
+/* ===== Prévia (?novo) só na Início: cabeçalho compacto + branco quente ===== */
+html.vis-novo:not([data-theme="dark"]):has(#v-resumo.on) .viz-root{--page:#faf9f7;--grid:#ece9e4}
+html.vis-novo:not([data-theme="dark"]):has(#v-resumo.on) .card,
+html.vis-novo:not([data-theme="dark"]):has(#v-resumo.on) .pn-card,
+html.vis-novo:not([data-theme="dark"]):has(#v-resumo.on) .pn-tool{box-shadow:0 0 0 1px rgba(28,27,25,.07)}
+html.vis-novo:not([data-theme="dark"]):has(#v-resumo.on) .pn-big{background:#f4f2ee}
+@media (min-width:821px){
+ html.vis-novo:has(#v-resumo.on) header.top{display:flex;align-items:center;gap:22px;padding:0 24px;height:56px;position:sticky;top:0;z-index:1200}
+ html.vis-novo:has(#v-resumo.on) .top-row{display:contents}
+ html.vis-novo:has(#v-resumo.on) .top-row img.pm{height:34px;order:0}
+ html.vis-novo:has(#v-resumo.on) .top-row h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ html.vis-novo:has(#v-resumo.on) .top-row .liga{display:none}
+ html.vis-novo:has(#v-resumo.on) nav.tabs{order:1;flex:1;margin:0;height:56px;align-items:center}
+ html.vis-novo:has(#v-resumo.on) nav.tabs>button,html.vis-novo:has(#v-resumo.on) nav.tabs .tm-btn{padding:0 12px;height:56px;border-bottom-width:3px}
+ html.vis-novo:has(#v-resumo.on) nav.tabs button.cta{height:auto;padding:7px 14px;margin-left:8px}
+ html.vis-novo:has(#v-resumo.on) .ig-btn{order:2}
+ html.vis-novo:has(#v-resumo.on) .ig-btn .ig-h{display:none}
+ html.vis-novo:has(#v-resumo.on) .theme-btn{order:3;font-size:12.5px;padding:5px 10px}
+}
