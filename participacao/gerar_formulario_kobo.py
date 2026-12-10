@@ -53,7 +53,7 @@ survey = [
     dict(type="text", name="contato", label="E-mail ou WhatsApp para retorno", required="yes",
          relevant="${ident} = 'sim'"),
     dict(type="acknowledge", name="consentimento", required="yes",
-         label="**Privacidade (LGPD).** Seus dados serão usados apenas pela coordenação do PromoSAT-OP (LiGA/UFOP) para analisar o relato e, se você pediu, dar retorno. Nome e contato nunca serão publicados nem repassados a terceiros sem sua autorização. Você pode pedir a exclusão dos seus dados a qualquer momento pelo e-mail alberto.fonseca@ufop.edu.br, informando o protocolo. Marque para confirmar que leu e concorda."),
+         label="**Privacidade (LGPD).** Seus dados serão usados apenas pela coordenação do PromoSAT-OP (LiGA/UFOP) para analisar o relato e, se você pediu, dar retorno. Nome e contato nunca serão publicados nem repassados a terceiros sem sua autorização. Você pode pedir a exclusão dos seus dados a qualquer momento pelo e-mail liga.em@ufop.edu.br, informando o protocolo. Marque para confirmar que leu e concorda."),
     dict(type="note", name="n_fim",
          label="**Obrigado!** Seu número de protocolo é **${protocolo}**. Guarde-o para acompanhar o relato na aba Participe do painel ou para pedir a exclusão dos seus dados."),
 ]

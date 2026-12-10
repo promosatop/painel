@@ -14,7 +14,7 @@ function sitCor(s){s=(s||'').toLowerCase();
  if(/não confirmad|nao confirmad|arquivad/.test(s))return['#a8a29e','#1c1b19'];
  return['#d6d3cc','#1c1b19'];}
 function form(){var h=document.getElementById('ptForm');if(!h)return;
- if(!KOBO_URL){h.innerHTML='<p class="pt-pend"><b>O formulário entra no ar em breve.</b> Enquanto isso, relatos e sugestões podem ser enviados para <a href="mailto:alberto.fonseca@ufop.edu.br?subject=Relato%20ao%20PromoSAT-OP">alberto.fonseca@ufop.edu.br</a>.</p>';return;}
+ if(!KOBO_URL){h.innerHTML='<p class="pt-pend"><b>O formulário entra no ar em breve.</b> Enquanto isso, relatos e sugestões podem ser enviados para <a href="mailto:liga.em@ufop.edu.br?subject=Relato%20ao%20PromoSAT-OP">liga.em@ufop.edu.br</a>.</p>';return;}
  h.innerHTML='<a class="pt-cta" href="'+esc(KOBO_URL)+'" target="_blank" rel="noopener">Abrir o formulário de relato</a> <button class="linkbtn" id="ptEmb" style="margin-left:10px">ou preencher aqui mesmo</button><div id="ptFrameBox"></div>';
  document.getElementById('ptEmb').addEventListener('click',function(){var b=document.getElementById('ptFrameBox');
   if(b.firstChild){b.innerHTML='';this.textContent='ou preencher aqui mesmo';return;}

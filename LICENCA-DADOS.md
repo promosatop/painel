@@ -27,7 +27,7 @@ https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt_BR
 Você pode usar e adaptar esse conteúdo para fins não comerciais (ensino, pesquisa, imprensa, gestão pública,
 movimentos sociais), desde que cite a fonte e distribua o que criar sob a mesma licença.
 **Uso comercial**, inclusive a oferta do painel ou de sua metodologia como produto ou serviço a terceiros,
-exige autorização prévia: alberto.fonseca@ufop.edu.br.
+exige autorização prévia: liga.em@ufop.edu.br.
 
 ## 3. Código: AGPL-3.0
 
