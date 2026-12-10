@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="PromoSAT-OP">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=48">
+<link rel="stylesheet" href="css/painel.css?v=49">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=2">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icones-site/favicon-16x16.png?v=2">
@@ -463,6 +463,12 @@
   <div class="grid g2">
     <div class="card" id="k-cBioGr"><h3>Espécies registradas por grupo</h3><p class="sub">Número de espécies diferentes com pelo menos um registro dentro do limite municipal.</p><div class="chart" id="cBioGr"></div><div class="src"><span>GBIF.org, registros de ocorrência (consulta automática semanal) · <a href="dados/biodiversidade_resumo.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cBioGr">Ver dados</button></div><div class="tablewrap" id="t-cBioGr"></div></div>
     <div class="card" id="k-cBioAno"><h3>Registros por ano: o esforço de observação</h3><p class="sub">Quantos registros foram feitos em cada ano. Picos refletem expedições, inventários e aplicativos de observação (como iNaturalist e eBird), não mudanças na natureza.</p><div class="chart" id="cBioAno"></div><div class="src"><span>GBIF.org · <a href="dados/biodiversidade_registros_ano.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cBioAno">Ver dados</button></div><div class="tablewrap" id="t-cBioAno"></div></div>
+    <div class="card vit" id="vitrine" style="grid-column:1/-1">
+      <div class="vit-h"><div><h3>Conheça algumas espécies ameaçadas de Ouro Preto</h3><p class="sub" style="margin:0">As cinco ameaçadas com mais registros no município e cinco espécies-símbolo de grupos diferentes. Fotos públicas, com licença aberta.</p></div>
+      <div class="vit-nav"><button type="button" class="wg-btn" data-vit="-1" aria-label="Espécie anterior">‹</button><button type="button" class="wg-btn" data-vit="1" aria-label="Próxima espécie">›</button></div></div>
+      <div class="vit-trilho" id="vitTrilho" tabindex="0" role="region" aria-label="Carrossel de espécies ameaçadas"><p class="sub">Carregando…</p></div>
+      <div class="src"><span>Fotos e registros: GBIF.org e iNaturalist, com autoria e licença em cada foto · categorias: Lista Vermelha da IUCN · <a href="dados/especies_vitrine.csv">baixar dados (CSV)</a></span></div>
+    </div>
     <div class="card" style="grid-column:1/-1">
       <h3>Espécies ameaçadas com registro no município</h3>
       <p class="sub">Espécies classificadas como criticamente em perigo (CR), em perigo (EN) ou vulneráveis (VU) na Lista Vermelha da IUCN, com registro dentro de Ouro Preto. A localização exata dos registros não é mostrada, para não expor espécies sensíveis à coleta ou ao tráfico. Espécies cultivadas ou exóticas registradas em jardins e lavouras (como café, ginkgo e araucária plantada) foram retiradas.</p>
@@ -1212,7 +1218,7 @@
 <script src="js/economia.js?v=1"></script>
 <script src="js/qualidade.js?v=3"></script>
 <script src="js/saude.js?v=4"></script>
-<script src="js/biofisico.js?v=2"></script>
+<script src="js/biofisico.js?v=3"></script>
 <script src="js/iqa.js?v=1"></script>
 <script src="js/custos.js?v=3"></script>
 <script src="js/desigualdade.js?v=2"></script>

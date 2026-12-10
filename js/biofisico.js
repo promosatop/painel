@@ -82,8 +82,21 @@ function bio(){Promise.all([get('dados/biodiversidade_resumo.csv'),get('dados/bi
  document.getElementById('bioTiles').innerHTML=tiles;document.getElementById('bioLer').innerHTML=ler;
 });}
 
+var CATN={CR:'Criticamente em perigo',EN:'Em perigo',VU:'Vulnerável'};
+function vitrine(){get('dados/especies_vitrine.csv').then(function(V){var t=document.getElementById('vitTrilho');if(!t)return;
+ if(!V.length){var c=document.getElementById('vitrine');if(c)c.hidden=true;return;}
+ t.innerHTML=V.map(function(r){var nome=r.nome_popular?r.nome_popular.charAt(0).toUpperCase()+r.nome_popular.slice(1):'';
+  return '<article class="vit-c"><div class="vit-f">'+(r.foto?'<img src="'+esc(r.foto)+'" alt="Foto de '+esc(nome||r.especie)+' ('+esc(r.especie)+')" loading="lazy">':'<div class="vit-sem">Sem foto pública com licença aberta</div>')+
+   '<span class="vit-cat '+esc(r.categoria)+'">'+CATN[r.categoria]+'</span><span class="vit-mot">'+esc(r.motivo)+'</span></div>'+
+   '<div class="vit-b"><b>'+esc(nome||r.especie)+'</b>'+(nome?'<i>'+esc(r.especie)+'</i>':'')+
+   '<span class="vit-d">'+grupo(r)+' · '+nf(+r.registros,0)+(+r.registros===1?' registro':' registros')+' no município · último em '+esc(r.ultimo_registro)+'</span>'+
+   '<span class="vit-cr">'+(r.foto?'Foto: '+esc(r.autor||'autor não informado')+' ('+esc(r.licenca)+')'+(r.foto_tipo==='exsicata'?', planta de herbário (exsicata)':'')+(r.foto_no_municipio==='sim'?', registro de Ouro Preto':', registro de fora do município')+' · ':'')+'<a href="'+esc(r.pagina)+'" target="_blank" rel="noopener">ver a espécie no GBIF</a></span></div></article>';}).join('');
+});
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-vit]');if(!b)return;var t=document.getElementById('vitTrilho');var c=t.querySelector('.vit-c');t.scrollBy({left:(+b.dataset.vit)*((c?c.offsetWidth:260)+14),behavior:'smooth'});});
+}
+
 var feito={};
-function check(){[['v-energia',energia],['v-biodiversidade',bio]].forEach(function(x){var s=document.getElementById(x[0]);if(s&&s.classList.contains('on')&&!feito[x[0]]){feito[x[0]]=1;x[1]();}});}
+function check(){[['v-energia',energia],['v-biodiversidade',function(){bio();vitrine();}]].forEach(function(x){var s=document.getElementById(x[0]);if(s&&s.classList.contains('on')&&!feito[x[0]]){feito[x[0]]=1;x[1]();}});}
 document.addEventListener('click',function(){setTimeout(check,40);});
 window.addEventListener('hashchange',function(){setTimeout(check,60);});
 window.addEventListener('load',function(){setTimeout(check,200);});
