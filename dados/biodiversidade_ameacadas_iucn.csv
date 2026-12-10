@@ -1,5 +1,4 @@
 especie,nome_popular,reino,classe,familia,categoria,registros,ultimo_registro
-Araucaria angustifolia,araucária,Plantae,Pinopsida,Araucariaceae,CR,14,2026
 Sylvilagus brasiliensis,coelho-do-mato,Animalia,Mammalia,Leporidae,EN,8,2016
 Ocotea calliscypha,,Plantae,Magnoliopsida,Lauraceae,EN,8,2023
 Colobodactylus dalcyanus,lagartinho-do-folhedo,Animalia,Squamata,Gymnophthalmidae,EN,6,1977
@@ -13,8 +12,6 @@ Cipocereus laniflorus,,Plantae,Magnoliopsida,Cactaceae,EN,3,2025
 Mimosa setistipula,,Plantae,Magnoliopsida,Fabaceae,EN,2,1951
 Vismia parviflora,,Plantae,Magnoliopsida,Hypericaceae,EN,2,2026
 Arthrocereus glaziovii,mandacarim-anão,Plantae,Magnoliopsida,Cactaceae,EN,2,2018
-Ginkgo biloba,gincgo,Plantae,Ginkgoopsida,Ginkgoaceae,EN,1,2026
-Coffea arabica,arabian-coffee,Plantae,Magnoliopsida,Rubiaceae,EN,1,2025
 Hirtella floribunda,,Plantae,Magnoliopsida,Chrysobalanaceae,EN,1,2023
 Chronopappus bifrons,,Plantae,Magnoliopsida,Asteraceae,EN,1,1970
 Myrcia hypoleuca,,Plantae,Magnoliopsida,Myrtaceae,EN,1,2017
@@ -31,8 +28,6 @@ Dalbergia villosa,canafístula-brava,Plantae,Magnoliopsida,Fabaceae,VU,7,1999
 Machaerium villosum,jacarandá do matto,Plantae,Magnoliopsida,Fabaceae,VU,6,2016
 Ficus laureola,cuaxinguba,Plantae,Magnoliopsida,Moraceae,VU,5,2024
 Scytalopus iraiensis,macuquinho-da-várzea,Animalia,Aves,Rhinocryptidae,VU,4,2025
-Gossypium hirsutum,algodoeiro,Plantae,Magnoliopsida,Malvaceae,VU,3,2024
-Jacaranda mimosifolia,caroba-guassú,Plantae,Magnoliopsida,Bignoniaceae,VU,3,2026
 Myrceugenia bracteosa,,Plantae,Magnoliopsida,Myrtaceae,VU,3,2003
 Eremanthus syncephalus,,Plantae,Magnoliopsida,Asteraceae,VU,2,2018
 Cedrela odorata,cedro,Plantae,Magnoliopsida,Meliaceae,VU,2,2007
