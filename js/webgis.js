@@ -918,6 +918,7 @@ function msDentro(){var box=MS.box&&MS.box.querySelector('.wg-ms-in');if(!box)re
  var N=pts.length||1,cel=A/N,dentro=function(la,lo){return la>=bb[0]&&la<=bb[2]&&lo>=bb[1]&&lo<=bb[3]&&inRings(P,la,lo);};
  var frac=function(list,key){var c={};pts.forEach(function(q){for(var k=0;k<list.length;k++){var it=list[k];if(it._bb&&!(q[0]>=it._bb[0]&&q[0]<=it._bb[2]&&q[1]>=it._bb[1]&&q[1]<=it._bb[3]))continue;if(inRings(it._r,q[0],q[1])){var n=key(it);c[n]=(c[n]||0)+1;break;}}});return c;};
  var R={};
+ if(!GEO._mr)GEO._mr=GEO.municipio.map(dec);R.fora=pts.filter(function(q){return !inRings(GEO._mr,q[0],q[1]);}).length;
  /* distritos, zoneamento, UCs municipais */
  GEO.distritos.forEach(function(d){if(!d._r)d._r=d.p.map(dec);if(!d._bb)d._bb=msBB(d._r);});R.dis=frac(GEO.distritos,function(d){return d.nome;});
  ZON.forEach(function(z){if(!z._r)z._r=flat(z.p.map(function(q){return q.map(dec);}));if(!z._bb)z._bb=msBB(z._r);});R.zon=frac(ZON,function(z){return z.zona;});
@@ -950,10 +951,11 @@ function msDentroHTML(R,A,N){var h='<h6>O que tem dentro</h6>';
     return '<tr><td><span class="wg-sw" style="background:'+m.classes[k].cor+'"></span>'+esc(m.classes[k].nome)+'</td><td>'+msPct(f)+'<small>'+msHa(f*A)+'</small></td><td>'+(isFinite(f0)?msPct(f0):'')+'</td></tr>';}).join('')+'</tbody></table>';}}
  else h+='<p class="sub">Uso do solo indisponível agora.</p>';
  var L=[];
+ if(R.fora/N>0.01)L.push(['Fora do município de Ouro Preto',msPct(R.fora/N)+' da área (moradores, zoneamento e outros dados abaixo valem só para a parte em Ouro Preto)']);
  if(R.pop&&R.pop.cob>0.3){var n=R.pop.n;L.push(['Moradores (estimativa)',n<20?'quase ninguém':'cerca de '+nfd(n<1000?Math.round(n/10)*10:Math.round(n/100)*100)+' pessoas']);}
  var lst=function(o,fmt){var k=Object.keys(o).sort(function(a,b){return o[b]-o[a];});return k.map(function(x){return fmt(x,o[x]/N);}).join(', ');};
  if(Object.keys(R.dis).length)L.push(['Distrito',lst(R.dis,function(x,f){return esc(x)+(Object.keys(R.dis).length>1?' ('+msPct(f)+')':'');})]);
- if(Object.keys(R.zon).length)L.push(['Zoneamento urbano (2011)',lst(R.zon,function(x,f){return '<b>'+esc(x)+'</b> '+msPct(f);})]);
+ if(Object.keys(R.zon).length){var zs=0;for(var zk in R.zon)zs+=R.zon[zk];L.push(['Zoneamento urbano (2011)',lst(R.zon,function(x,f){return '<b>'+esc(x)+'</b> '+msPct(f);})+(zs/N<0.98?'; o restante fica fora das zonas urbanas':'')]);}
  L.push(['Unidades de conservação municipais',Object.keys(R.ucm).length?lst(R.ucm,function(x,f){return esc(x)+' ('+msPct(f)+')';}):'nenhuma']);
  var ad=Object.keys(R.ada);if(ad.length){var g={};ad.forEach(function(k){g[R.ada[k]]=(g[R.ada[k]]||0)+1;});L.push(['Empreendimentos licenciados (ADAs)',nfd(ad.length)+': '+Object.keys(g).map(function(k){return esc(k)+(g[k]>1?' ('+g[k]+')':'');}).join(', ')]);}
  else L.push(['Empreendimentos licenciados (ADAs)','nenhum']);
