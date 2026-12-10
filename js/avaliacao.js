@@ -134,3 +134,4 @@ function check(){var s=document.getElementById('v-avaliacao');if(s&&s.classList.
 var v=document.getElementById('v-avaliacao');if(v&&window.MutationObserver)new MutationObserver(check).observe(v,{attributes:true,attributeFilter:['class']});
 check();
 })();
+document.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var g=e.target.closest&&e.target.closest('.sx-p[data-goto]');if(!g)return;e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}));});
