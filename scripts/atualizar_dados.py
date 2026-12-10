@@ -1365,11 +1365,6 @@ def _tabnet(defi, sels, linha, coluna, incremento, arquivos, filtros):
                 raise
             time.sleep(30 * (i + 1))
     pre = re.search(r"<PRE>(.*?)</PRE>", t, re.S | re.I)
-    if pre:  # registro no log da Action (diagnóstico do TabNet)
-        ls = pre.group(1).strip().splitlines()
-        print("TABNET", defi, linha, coluna, len(arquivos), "arquivos")
-        for l in ls[:2] + [x for x in ls if "OURO PRETO" in x or x.startswith('"Total')]:
-            print("   ", l[:400])
     if not pre:
         if "Nenhum registro" in t or "nenhum registro" in t:
             return {}, []
@@ -1392,6 +1387,28 @@ def _tn_series(res):
             if col.isdigit():
                 s[nome][int(col)] = v
     return s
+
+
+def _tn_anual(defi, sels, linha, incremento, arqs_ano, filtros):
+    """Uma consulta por ano, sem coluna, para não depender do alinhamento das colunas de ano no TabNet
+    (com vários arquivos de uma vez, a última coluna de ano chegou a trazer o total geral)."""
+    s = defaultdict(dict)
+    for ano, arqs in sorted(arqs_ano.items()):
+        res, _ = _tabnet(defi, sels, linha, "--Não-Ativa--", incremento, arqs, filtros)
+        for cod, nome in list(LOCAIS_TN.items()) + [("Total", "Minas Gerais")]:
+            if cod in res:
+                s[nome][ano] = sum(res[cod].values()) if len(res[cod]) == 1 else res[cod].get(next(iter(res[cod])), 0)
+            elif res:
+                s[nome][ano] = 0
+        time.sleep(1)
+    return s
+
+
+def _tn_arqs_sim(sels, ano_atual):
+    """Arquivos anuais fechados do SIM (o preliminar mais recente fica de fora)."""
+    anos = sorted(int(l) for v, l in sels["Arquivos"] if l.isdigit() and int(l) < ano_atual)
+    fech = [a for a in anos if a >= 2012][:-1]
+    return {int(l): [v] for v, l in sels["Arquivos"] if l.isdigit() and int(l) in fech}
 
 
 def _pop_mg(anos):
@@ -1443,17 +1460,23 @@ def saude():
              "Leptospirose", "Outras formas de leptospirose", "Tracoma", "Febre amarela", "Dengue", "Febre hemorrágica devida ao vírus da dengue",
              "Malária", "Leishmaniose", "Tripanossomíase", "Esquistossomose", "Filariose", "Ancilostomíase", "Outras helmintíases"]
     f = {"SLista_Morb__CID-10": _tn_ops(sels, "SLista_Morb__CID-10", drsai)}
-    res, _ = _tabnet(defi, sels, "Município", "Ano_atendimento", "Internações", arqs, f)
-    s = _tn_series(res)
-    anos = list(range(2015, ult))  # o ano corrente ainda recebe internações processadas depois
-    s = {k: {a: v for a, v in d.items() if a in anos} for k, d in s.items()}
+    por_ano = defaultdict(list)
+    for v in arqs:
+        por_ano[2000 + int(v[4:6])].append(v)
+    por_ano = {a: l for a, l in por_ano.items() if a < ult and len(l) == 12}  # só anos com os 12 meses processados
+    s = _tn_anual(defi, sels, "Município", "Internações", por_ano, f)
     P = _pops(range(2010, ano_atual + 1))
-    out += _linhas_taxa("saude", "internacoes_drsai", s, P, 10000, "DATASUS/SIH, internações por local de residência")
+    out += _linhas_taxa("saude", "internacoes_drsai", s, P, 10000, "DATASUS/SIH, internações no SUS por local de residência e ano de processamento")
+    try:
+        alc = _tn_ops(sels, "SLista_Morb__CID-10", lambda l: "lcool" in l and l.lower().startswith("transt"))
+        print("  álcool (SIH):", [l for v, l in sels["SLista_Morb__CID-10"] if v in alc])
+        s = _tn_anual(defi, sels, "Município", "Internações", por_ano, {"SLista_Morb__CID-10": alc})
+    except Exception as e:
+        print("  aviso: internações por álcool:", e); s = {}
+    out += _linhas_taxa("saude", "internacoes_alcool", s, P, 10000, "DATASUS/SIH, internações no SUS por transtornos mentais e comportamentais devidos ao uso de álcool (CID-10 F10), por residência e ano de processamento")
     # 2. Mortalidade prematura (30 a 69 anos) por doenças crônicas não transmissíveis, SIM
     defi = "sim/cnv/obt10mg.def"; sels = _tn_form(defi)
-    # o arquivo preliminar mais recente do SIM não respeita os filtros de causa no TabNet: só anos anteriores
-    ult_sim = max(int(l) for v, l in sels["Arquivos"] if l.isdigit() and int(l) < ano_atual)
-    arqs_sim = [v for v, l in sels["Arquivos"] if l.isdigit() and 2012 <= int(l) < ult_sim]
+    arqs_sim = _tn_arqs_sim(sels, ano_atual)
     prelim = lambda a: "final"
     idades = _tn_ops(sels, "SFaixa_Etária", ["30 a 39", "40 a 49", "50 a 59", "60 a 69"])
     circ = _tn_ops(sels, "SCapítulo_CID-10", ["IX."])
@@ -1461,9 +1484,8 @@ def saude():
                      or l == "Diabetes mellitus" or l in ("Outras doenças das vias aéreas superiores", "Doenças crônicas das vias aéreas inferiores",
                      "Doenças pulmonares devidas a agentes externos", "Afecções necróticas e supurat vias aéreas infer", "Outras doenças da pleura",
                      "Outras doenças do aparelho respiratório") or l.startswith("Outras doenças respirat q afetam"))
-    r1, _ = _tabnet(defi, sels, "Município", "Ano_do_Óbito", "Óbitos_p/Residênc", arqs_sim, {"SFaixa_Etária": idades, "SCapítulo_CID-10": circ})
-    r2, _ = _tabnet(defi, sels, "Município", "Ano_do_Óbito", "Óbitos_p/Residênc", arqs_sim, {"SFaixa_Etária": idades, "SGrupo_CID-10": grupos})
-    s1, s2 = _tn_series(r1), _tn_series(r2)
+    s1 = _tn_anual(defi, sels, "Município", "Óbitos_p/Residênc", arqs_sim, {"SFaixa_Etária": idades, "SCapítulo_CID-10": circ})
+    s2 = _tn_anual(defi, sels, "Município", "Óbitos_p/Residênc", arqs_sim, {"SFaixa_Etária": idades, "SGrupo_CID-10": grupos})
     dcnt = {k: {a: s1.get(k, {}).get(a, 0) + s2.get(k, {}).get(a, 0) for a in set(s1.get(k, {})) | set(s2.get(k, {}))} for k in set(s1) | set(s2)}
     pi = {r["grupo_idade"]: r for r in ler("populacao_idade_2022.csv")}
     g3069 = [g for g in pi if g.split(" ")[0].isdigit() and 30 <= int(g.split(" ")[0]) <= 65]
@@ -1472,6 +1494,16 @@ def saude():
     Pd = {k: {a: p3069[k] * P[k][a] / P[k][2022] for a in P[k] if P[k].get(2022)} for k in p3069}
     out += _linhas_taxa("saude", "mortalidade_prematura_dcnt", dcnt, Pd, 100000,
                         "DATASUS/SIM, óbitos por residência (CID-10 C00-C97, E10-E14, I00-I99, J30-J98, 30 a 69 anos)", prelim)
+    # 3. Óbitos atribuíveis ao álcool (todas as idades): F10, K70, X45, Y15
+    try:
+        catn = next(n for n in sels if n.startswith("SCategoria"))
+        alc = _tn_ops(sels, catn, lambda l: re.match(r"(F10|K70|X45|Y15)\b", l) is not None)
+        print("  álcool (SIM):", [l for v, l in sels[catn] if v in alc])
+        sa = _tn_anual(defi, sels, "Município", "Óbitos_p/Residênc", arqs_sim, {catn: alc})
+    except Exception as e:
+        print("  aviso: óbitos por álcool:", e); sa = {}
+    out += _linhas_taxa("saude", "obitos_alcool", sa, P, 100000,
+                        "DATASUS/SIM, óbitos por transtornos devidos ao álcool, doença alcoólica do fígado e intoxicação alcoólica (CID-10 F10, K70, X45, Y15), por residência", prelim)
     # Dengue (SINAN): os totais anuais do TabNet vieram inconsistentes entre arquivos (2024 quase zerado em MG);
     # o indicador fica fora até ser conferido com o painel de arboviroses do Ministério da Saúde.
     if not any(r["local"] == "Ouro Preto" and r["indicador"] == "internacoes_drsai" for r in out):
@@ -1550,13 +1582,12 @@ def seguranca():
                         lambda a: "parcial" if len(mv.get(a, ())) < 12 else "final")
     # 4 e 5. Homicídios (agressões e intervenções legais) e mortes no trânsito, SIM por residência
     defi = "sim/cnv/obt10mg.def"; sels = _tn_form(defi)
-    ult = max(int(l) for v, l in sels["Arquivos"] if l.isdigit() and int(l) < ano_atual)
-    arqs = [v for v, l in sels["Arquivos"] if l.isdigit() and 2012 <= int(l) < ult]  # ver nota em saude()
+    arqs = _tn_arqs_sim(sels, ano_atual)
     prelim = lambda a: "final"
     for ind, labs, fonte in [("homicidios_sim", lambda l: l.startswith(". 110 ") or l.startswith(". 112 "), "DATASUS/SIM, óbitos por agressão e intervenção legal (X85-Y09, Y35-Y36), por residência"),
                              ("mortes_transito", lambda l: l.startswith(". 104 "), "DATASUS/SIM, óbitos por acidentes de transporte (V01-V99), por residência")]:
-        rs, _ = _tabnet(defi, sels, "Município", "Ano_do_Óbito", "Óbitos_p/Residênc", arqs, {"SCausa_-_CID-BR-10": _tn_ops(sels, "SCausa_-_CID-BR-10", labs)})
-        out += _linhas_taxa("seguranca", ind, _tn_series(rs), P, 100000, fonte, prelim)
+        rs = _tn_anual(defi, sels, "Município", "Óbitos_p/Residênc", arqs, {"SCausa_-_CID-BR-10": _tn_ops(sels, "SCausa_-_CID-BR-10", labs)})
+        out += _linhas_taxa("seguranca", ind, rs, P, 100000, fonte, prelim)
     if not any(r["local"] == "Ouro Preto" and r["indicador"] == "crimes_violentos" for r in out):
         raise ValueError("sem crimes violentos de Ouro Preto")
     mudou = escrever("seguranca.csv", ["tema", "indicador", "local", "ano", "valor", "populacao", "taxa", "por", "situacao", "fonte"], out)
