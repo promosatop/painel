@@ -1699,14 +1699,17 @@ def biodiversidade():
                 return n
     grupos = [("Total", ""), ("Plantas", "&kingdomKey=6"), ("Fungos", "&kingdomKey=5"), ("Animais", "&kingdomKey=1"),
               ("Aves", "&classKey=212"), ("Mamíferos", "&classKey=359"), ("Anfíbios", "&classKey=131"),
-              ("Répteis", "&classKey=358"), ("Insetos", "&classKey=216"), ("Peixes ósseos", "&classKey=204")]
+              ("Répteis", "&classKey=11592253&classKey=11418114"), ("Insetos", "&classKey=216")]
     res = [{"grupo": g, "especies": n_especies(x), "registros": get_json(base + x)["count"]} for g, x in grupos]
-    # espécies ameaçadas (IUCN: CR, EN, VU)
+    # espécies ameaçadas (IUCN: CR, EN, VU), sem as cultivadas ou exóticas no município (registros de plantas de jardim ou lavoura)
+    cultivadas = {"Ginkgo biloba", "Coffea arabica", "Gossypium hirsutum", "Jacaranda mimosifolia", "Araucaria angustifolia"}
     am = []
     for cat in ["CR", "EN", "VU"]:
         f = get_json(base + "&iucnRedListCategory=" + cat + "&facet=speciesKey&facetLimit=500")["facets"]
         for x in (f[0]["counts"] if f else []):
             sp = get_json(GBIF + "species/" + x["name"])
+            if (sp.get("species") or sp.get("canonicalName")) in cultivadas:
+                continue
             ult = get_json(base + "&speciesKey=" + x["name"] + "&facet=year&facetLimit=200")["facets"]
             ua = max((int(y["name"]) for y in ult[0]["counts"]), default="") if ult else ""
             vn = ""
