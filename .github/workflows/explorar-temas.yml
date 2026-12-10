@@ -11,4 +11,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: sudo apt-get install -y -q poppler-utils >/dev/null
+      - run: pip install -q pyarrow pandas
       - run: python scripts/explorar_temas.py
