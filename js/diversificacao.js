@@ -2,7 +2,7 @@
 (function(){
 function get(u){return fetch(u,{cache:'no-cache'}).then(function(r){return r.ok?r.text():'';}).then(function(t){return t?parseCSV(t):[];});}
 function tile(v,l,r){return '<div class="tile"><div class="v">'+v+'</div><div class="l">'+l+'</div><div class="r">'+r+'</div></div>';}
-var COR={'Ouro Preto':'--s1','Mariana':'--s3','Itabirito':'--s2'};
+var COR={'Ouro Preto':'--s1','Mariana':'--s3','Itabirito':'--s2','Congonhas':'--critical','Itabira':'--cor-p','Nova Lima':'--neutral','Ouro Branco':'--text-secondary'};
 var COMP=[['n_fiscal_cfem_pct','fiscal_cfem_pct','CFEM na receita corrente'],['n_massa_salarial_extrativa_pct','massa_salarial_extrativa_pct','Massa salarial da indústria extrativa'],['n_exportacoes_minerais_pct','exportacoes_minerais_pct','Minérios e metais nas exportações'],['n_hhi_emprego','hhi_emprego','Concentração do emprego (Herfindahl)']];
 function init(){Promise.all([get('dados/diversificacao_indice.csv'),get('dados/diversificacao_componentes.csv'),get('dados/vab_setores.csv')]).then(function(R){
  var I=R[0],C=R[1],V=R[2];if(!I.length)return;
@@ -34,7 +34,10 @@ function init(){Promise.all([get('dados/diversificacao_indice.csv'),get('dados/d
   tile(nf(+cU.massa_salarial_extrativa_pct,0)+'%','da massa salarial formal vem da indústria extrativa ('+cU.ano+'), embora ela tenha '+nf(+cU.emprego_extrativo_pct,0)+'% dos empregos','IBGE, CEMPRE')+
   tile(nf(+fU.fiscal_cfem_pct,1)+'%','da receita corrente da Prefeitura veio da CFEM em '+fU.ano+', sem contar a parte do ICMS gerada pela mineração','SICONFI')+
   tile(nf(+eU.exportacoes_minerais_pct,1)+'%','das exportações do município em '+eU.ano+' foram de minérios e metais (US$ '+nf(+eU.exportacoes_usd/1e6,0)+' milhões no total)','Comex Stat');
- var ler='<li>Entre os sete municípios, Ouro Preto '+(pos>=5?'está entre os menos dependentes da mineração':'está entre os mais dependentes')+'. Congonhas é o mais dependente; Nova Lima e Ouro Branco, os mais diversificados.</li>';
+ var viz=rk.filter(function(d){return d.label!=='Ouro Preto'&&Math.abs(d.v-opU)<=7;}).map(function(d){return d.label;});
+ var topo=rk[0],base=rk.slice(-2),lista=function(a){return a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:a[0];};
+ var faixa=viz.length?[Math.min.apply(null,rk.filter(function(d){return viz.indexOf(d.label)>=0||d.label==='Ouro Preto';}).map(function(d){return d.v;})),Math.max.apply(null,rk.filter(function(d){return viz.indexOf(d.label)>=0||d.label==='Ouro Preto';}).map(function(d){return d.v;}))]:null;
+ var ler='<li>Em '+ua+', Ouro Preto ficou em '+pos+'º lugar entre os sete municípios, num grupo intermediário'+(viz.length?' com '+lista(viz)+' (todos entre '+nf(faixa[0],0)+' e '+nf(faixa[1],0)+' pontos)':'')+'. Acima desse grupo está '+topo.label+' ('+nf(topo.v,0)+'), o mais dependente; abaixo, '+base[0].label+' e '+base[1].label+' (cerca de '+nf((base[0].v+base[1].v)/2,0)+'), os mais diversificados. As diferenças dentro do grupo intermediário são pequenas e não devem ser lidas como um ranking firme.</li>';
  if(subiram.length===1&&subiram[0]==='Ouro Preto')ler+='<li>Mas Ouro Preto foi o <b>único</b> dos sete em que a dependência aumentou entre '+pa+' e '+ua+' (de '+nf(opP,1)+' para '+nf(opU,1)+'). Nos outros, o índice caiu.</li>';
  else if(subiram.indexOf('Ouro Preto')>=0)ler+='<li>Entre '+pa+' e '+ua+', a dependência de Ouro Preto aumentou (de '+nf(opP,1)+' para '+nf(opU,1)+'), como em '+(subiram.length-1)+' outro(s) município(s).</li>';
  else ler+='<li>Entre '+pa+' e '+ua+', o índice de Ouro Preto passou de '+nf(opP,1)+' para '+nf(opU,1)+'.</li>';
