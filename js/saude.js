@@ -22,6 +22,8 @@ function ultimo(D,ind,loc,por,k){var A=anosDe(D,ind);for(var i=A.length-1;i>=0;i
 function saude(){get('dados/saude.csv').then(function(T){var D=idx(T);if(!T.length)return;
  graf('cSaDcnt',D,'mortalidade_prematura_dcnt',1e5,3,0);
  graf('cSaDrsai',D,'internacoes_drsai',1e4,1,1);
+ var gA=graf('cSaAlcI',D,'internacoes_alcool',1e4,3,1),gB=graf('cSaAlcO',D,'obitos_alcool',1e5,3,1);
+ ['cSaAlcI','cSaAlcO'].forEach(function(id,i){if(!(i?gB:gA).x.length){var k=document.getElementById('k-'+id);if(k)k.hidden=true;}});
  var u=ultimo(D,'mortalidade_prematura_dcnt','Ouro Preto',1e5,3),mg=taxa(D,'mortalidade_prematura_dcnt','Minas Gerais',u.a,1e5,3),
      ini=taxa(D,'mortalidade_prematura_dcnt','Ouro Preto',2015,1e5,3),c=casos(D,'mortalidade_prematura_dcnt','Ouro Preto',u.a,3);
  var dr=ultimo(D,'internacoes_drsai','Ouro Preto',1e4,3),drmg=taxa(D,'internacoes_drsai','Minas Gerais',dr.a,1e4,3),drc=casos(D,'internacoes_drsai','Ouro Preto',dr.a,3);
@@ -32,8 +34,11 @@ function saude(){get('dados/saude.csv').then(function(T){var D=idx(T);if(!T.leng
   tile('98,1%','do esgoto coletado vai sem tratamento para os rios, um risco permanente para a saúde','SINISA · <button class="linkbtn lk" data-goto="saneamento">Saneamento</button>');
  var meta=ini?ini*2/3:null;
  document.getElementById('saLer').innerHTML=
-  '<li>As mortes prematuras por doenças crônicas estão em '+nf(u.t,0)+' por 100 mil em '+lab(u.a,3)+(ini?', '+(u.t>ini*1.05?'mais que as ':(u.t<ini*.95?'menos que as ':'perto das '))+nf(ini,0)+' de 2013–2015. Para cumprir a meta dos ODS (um terço a menos que em 2015), a taxa teria de chegar a cerca de '+nf(meta,0)+' até 2030':'')+'. O pico de 2020–2021 coincide com a pandemia, que atrasou diagnósticos e tratamentos.</li>'+
+  '<li>As mortes prematuras por doenças crônicas estão em '+nf(u.t,0)+' por 100 mil em '+lab(u.a,3)+(ini?', '+(u.t>ini*1.05?'mais que as ':(u.t<ini*.95?'menos que as ':'perto das '))+nf(ini,0)+' de 2013–2015. Para cumprir a meta dos ODS (um terço a menos que em 2015), a taxa teria de chegar a cerca de '+nf(meta,0)+' até 2030':'')+'. O pico de 2021 e 2022 coincide com a pandemia, que matou muitas pessoas com doenças crônicas e atrasou diagnósticos e tratamentos.</li>'+
   '<li>As internações por doenças do saneamento são poucas em Ouro Preto e abaixo da média de Minas, mas sobem nos anos de epidemia de dengue. Esgoto sem tratamento e água parada pesam mais nos bairros e distritos sem infraestrutura.</li>'+
+  (function(){var a=ultimo(D,'internacoes_alcool','Ouro Preto',1e4,3),o=ultimo(D,'obitos_alcool','Ouro Preto',1e5,3);if(!a||!o)return '';
+   var amg=taxa(D,'internacoes_alcool','Minas Gerais',a.a,1e4,3),omg=taxa(D,'obitos_alcool','Minas Gerais',o.a,1e5,3);
+   return '<li>Álcool: em '+lab(a.a,3)+', foram '+nf(casos(D,'internacoes_alcool','Ouro Preto',a.a,3)/3,0)+' internações por ano de moradores por transtornos devidos ao uso de álcool ('+nf(a.t,1)+' por 10 mil; Minas, '+nf(amg,1)+') e, em '+lab(o.a,3)+', '+nf(casos(D,'obitos_alcool','Ouro Preto',o.a,3)/3,0)+' mortes por ano ligadas ao álcool ('+nf(o.t,1)+' por 100 mil; Minas, '+nf(omg,1)+'). O tema pede cuidado e acolhimento, não estigma.</li>';})()+
   '<li>Os números são dos moradores de Ouro Preto, onde quer que tenham sido atendidos ou tenham morrido. Internações contam só o SUS.</li>';
 });}
 
@@ -57,7 +62,10 @@ function seguranca(){get('dados/seguranca.csv').then(function(T){var D=idx(T);if
  document.getElementById('sgLer').innerHTML=
   '<li>Os crimes violentos registrados caíram mais da metade desde '+cvA+' em Ouro Preto, acompanhando a queda em todo o estado. A taxa do município fica abaixo da média de Minas.</li>'+
   '<li>Os homicídios oscilam muito de um ano para o outro, porque são poucos casos. Na média de 3 anos, a taxa de Ouro Preto está '+comp(h.t,hmg)+' Minas.</li>'+
-  '<li>As mortes no trânsito ficaram estáveis em Ouro Preto ('+nf(taxa(D,'mortes_transito','Ouro Preto',2014,1e5,3),1)+' por 100 mil em 2012–2014 e '+nf(tr.t,1)+' em '+lab(tr.a,3)+'), enquanto caíram em Minas. Ainda assim, a taxa do município segue abaixo da média estadual.</li>'+
+  (function(){var t0=taxa(D,'mortes_transito','Ouro Preto',2014,1e5,3),m0=taxa(D,'mortes_transito','Minas Gerais',2014,1e5,3);
+   var dir=function(a,b){var d=(b-a)/a;return d>0.1?'subiram':(d<-0.1?'caíram':'ficaram estáveis');};
+   return '<li>As mortes no trânsito de moradores de Ouro Preto '+dir(t0,tr.t)+' ('+nf(t0,1)+' por 100 mil em 2012–2014 e '+nf(tr.t,1)+' em '+lab(tr.a,3)+'), enquanto em Minas '+dir(m0,trmg)+' ('+nf(m0,1)+' para '+nf(trmg,1)+'). Hoje a taxa do município está '+comp(tr.t,trmg)+' Minas.</li>';})()+
+
   '<li>A violência doméstica registrada é alta e não caiu: por habitante, Ouro Preto registra mais vítimas que a média de Minas. O dado pede atenção da rede de proteção às mulheres, lembrando que parte da diferença pode vir de mais denúncias.</li>';
 });}
 

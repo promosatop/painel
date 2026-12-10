@@ -658,7 +658,9 @@
   <div class="tiles" id="saTiles"></div>
   <div class="grid g2">
     <div class="card"><h3>Mortes prematuras por doenças crônicas (por 100 mil pessoas de 30 a 69 anos, média de 3 anos)</h3><p class="sub">Cada ponto é a média dos 3 anos que terminam no ano indicado. Doenças do coração e da circulação, cânceres, diabetes e doenças respiratórias crônicas, antes dos 70 anos. A meta dos ODS é reduzir essa taxa em um terço até 2030 (em relação a 2015).</p><div class="chart" id="cSaDcnt"></div><div class="src"><span>DATASUS/SIM (TabNet), óbitos por local de residência; denominador: Censo 2022 ajustado pela estimativa anual do IBGE · <a href="dados/saude.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSaDcnt">Ver dados</button></div><div class="tablewrap" id="t-cSaDcnt"></div></div>
-    <div class="card"><h3>Internações por doenças ligadas ao saneamento inadequado (por 10 mil habitantes)</h3><p class="sub">Diarreias e outras infecções intestinais, leptospirose, esquistossomose, dengue, febre amarela, leishmanioses, helmintíases e outras do grupo DRSAI. Picos coincidem com epidemias de dengue, como a de 2023.</p><div class="chart" id="cSaDrsai"></div><div class="src"><span>DATASUS/SIH (TabNet), internações no SUS por local de residência e ano de atendimento · <a href="dados/saude.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSaDrsai">Ver dados</button></div><div class="tablewrap" id="t-cSaDrsai"></div></div>
+    <div class="card"><h3>Internações por doenças ligadas ao saneamento inadequado (por 10 mil habitantes)</h3><p class="sub">Diarreias e outras infecções intestinais, leptospirose, esquistossomose, dengue, febre amarela, leishmanioses, helmintíases e outras do grupo DRSAI. Picos coincidem com epidemias de dengue, como a de 2024.</p><div class="chart" id="cSaDrsai"></div><div class="src"><span>DATASUS/SIH (TabNet), internações no SUS por local de residência e ano de atendimento · <a href="dados/saude.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSaDrsai">Ver dados</button></div><div class="tablewrap" id="t-cSaDrsai"></div></div>
+    <div class="card" id="k-cSaAlcI"><h3>Internações por transtornos devidos ao uso de álcool (por 10 mil habitantes, média de 3 anos)</h3><p class="sub">Cada ponto é a média dos 3 anos que terminam no ano indicado. Internações no SUS de moradores de cada município (CID-10 F10). Dependem também da oferta de leitos de saúde mental.</p><div class="chart" id="cSaAlcI"></div><div class="src"><span>DATASUS/SIH (TabNet), por local de residência e ano de processamento · <a href="dados/saude.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSaAlcI">Ver dados</button></div><div class="tablewrap" id="t-cSaAlcI"></div></div>
+    <div class="card" id="k-cSaAlcO"><h3>Mortes ligadas ao álcool (por 100 mil habitantes, média de 3 anos)</h3><p class="sub">Cada ponto é a média dos 3 anos que terminam no ano indicado. Transtornos devidos ao álcool, doença alcoólica do fígado e intoxicação alcoólica (CID-10 F10, K70, X45, Y15). Costumam ser subregistradas: muitas mortes ligadas ao álcool aparecem na declaração de óbito com outra causa.</p><div class="chart" id="cSaAlcO"></div><div class="src"><span>DATASUS/SIM (TabNet), óbitos por local de residência · <a href="dados/saude.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSaAlcO">Ver dados</button></div><div class="tablewrap" id="t-cSaAlcO"></div></div>
     <div class="card">
       <h3>Como ler</h3>
       <ul class="pt-list" style="margin-bottom:0" id="saLer"></ul>
@@ -668,7 +670,7 @@
       <h3>O que ainda não dá para medir</h3>
       <ul class="pt-list" style="margin-bottom:0">
         <li><b>Cobertura da Atenção Primária e cobertura vacinal:</b> os painéis públicos do Ministério da Saúde (e-Gestor APS e SI-PNI) não oferecem hoje uma forma estável de baixar os dados automaticamente. Entram assim que isso for resolvido.</li>
-        <li><b>Dengue e outras arboviroses:</b> os totais anuais do TabNet vieram inconsistentes entre os arquivos de anos diferentes. O indicador entra depois de conferido com o painel de arboviroses do Ministério da Saúde.</li>
+        <li><b>Dengue e outras arboviroses:</b> a consulta automática ao TabNet precisou ser corrigida, e o indicador entra depois de conferido com o painel de arboviroses do Ministério da Saúde.</li>
         <li><b>Diferenças entre bairros e distritos:</b> os dados do SUS publicados por município não permitem ver onde estão os casos dentro de Ouro Preto.</li>
       </ul>
       <div class="src"><span>Sugestões de dados? <button class="linkbtn lk" data-goto="participe">Participe!</button></span></div>
@@ -1147,7 +1149,7 @@
 <script src="js/solucoes.js?v=3"></script>
 <script src="js/economia.js?v=1"></script>
 <script src="js/qualidade.js?v=3"></script>
-<script src="js/saude.js?v=3"></script>
+<script src="js/saude.js?v=4"></script>
 <script src="js/iqa.js?v=1"></script>
 <script src="js/custos.js?v=3"></script>
 <script src="js/desigualdade.js?v=2"></script>
