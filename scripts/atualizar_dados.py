@@ -2108,6 +2108,89 @@ def uso_solo():
         mudou = True
     return mudou, f"MapBiomas {ultimo} e 1985, {im.size[0]}×{im.size[1]} células"
 
+# ---------------------------------------------------------------- IDSC-BR (Instituto Cidades Sustentáveis / SDSN)
+IDSC_URL = "https://idsc.cidadessustentaveis.org.br/"
+IDSC_MUN = {3146107: "Ouro Preto", 3140001: "Mariana", 3131901: "Itabirito", 3118007: "Congonhas",
+            3145901: "Ouro Branco", 3144805: "Nova Lima", 3131703: "Itabira"}
+IDSC_COR = {"g": "meta atingida", "y": "desafios permanecem", "o": "desafios significativos", "r": "grandes desafios"}
+
+
+def _mediana(v):
+    v = sorted(x for x in v if x is not None)
+    if not v:
+        return None
+    n = len(v)
+    return v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
+
+
+def idsc():
+    """Índice de Desenvolvimento Sustentável das Cidades (IDSC-BR): pontuação geral, por ODS e indicadores de Ouro Preto,
+    com os municípios de comparação e as medianas de Minas Gerais e do Brasil. Os dados vêm embutidos na página do índice."""
+    import base64, gzip
+    h = get(IDSC_URL, timeout=180).decode("utf-8")
+    m = re.search(r'PAYLOAD_B64 = "([^"]+)"', h)
+    if not m:
+        raise ValueError("a página do IDSC-BR mudou: dados embutidos não encontrados")
+    d = json.loads(gzip.decompress(base64.b64decode(m.group(1))))
+    b = d["base"]
+    ed, anos, cid = b["meta"]["edicao"], b["meta"]["anos"], b["cid"]
+    edicoes = b["edicoes"]
+    idx = {c[0]: i for i, c in enumerate(cid)}
+    faltam = [k for k in IDSC_MUN if k not in idx]
+    if faltam or len(cid) < 5000:
+        raise ValueError(f"IDSC-BR incompleto: {len(cid)} municípios; faltam {faltam}")
+    # pontuação geral por edição
+    lin = []
+    for code, nome in IDSC_MUN.items():
+        i = idx[code]
+        for r in d["hist"][i].split(";"):
+            if not r:
+                continue
+            a, v, pos = r.split(",")
+            lin.append({"municipio": nome, "edicao": a, "pontuacao": v, "posicao": pos, "total": len(cid)})
+    def ods_ed(i):
+        return [[(float(x) if x not in ("", None) else None) for x in o.split(",")] for o in d["serOds"][i].split(";")]
+    mg = [i for i, c in enumerate(cid) if c[2] == "MG"]
+    todas = list(range(len(cid)))
+    for nome, grupo in (("Mediana de Minas Gerais", mg), ("Mediana do Brasil", todas)):
+        for e in edicoes:
+            vals = []
+            for i in grupo:
+                for r in d["hist"][i].split(";"):
+                    if r.startswith(f"{e},"):
+                        vals.append(float(r.split(",")[1]))
+            md = _mediana(vals)
+            if md is not None:
+                lin.append({"municipio": nome, "edicao": e, "pontuacao": round(md, 2), "posicao": "", "total": len(vals)})
+    m1 = escrever("idsc_geral.csv", ["municipio", "edicao", "pontuacao", "posicao", "total"], lin)
+    # por ODS
+    lo = []
+    cache = {}
+    for code, nome in IDSC_MUN.items():
+        oe = ods_ed(idx[code])
+        for k, serie in enumerate(oe, start=1):
+            for j, v in enumerate(serie):
+                if v is not None and j < len(edicoes):
+                    lo.append({"municipio": nome, "ods": k, "ods_nome": b["ods"][k - 1]["label"], "edicao": edicoes[j], "pontuacao": v})
+    for nome, grupo in (("Mediana de Minas Gerais", mg), ("Mediana do Brasil", todas)):
+        for k in range(17):
+            vals = [cid[i][7][k] for i in grupo if isinstance(cid[i][7], list) and len(cid[i][7]) == 17]
+            lo.append({"municipio": nome, "ods": k + 1, "ods_nome": b["ods"][k]["label"], "edicao": ed, "pontuacao": round(_mediana(vals), 2)})
+    m2 = escrever("idsc_ods.csv", ["municipio", "ods", "ods_nome", "edicao", "pontuacao"], lo)
+    # indicadores de Ouro Preto
+    i = idx[3146107]
+    vals, norm = d["val"][i].split(";"), d["norm"][i].split(";")
+    li = []
+    for k, ind in enumerate(b["ind"]):
+        v, letra, cor = (vals[k].split("~") + ["", "", ""])[:3] if k < len(vals) else ("", "", "")
+        ano = anos[ord(letra) - 65] if letra and 0 <= ord(letra) - 65 < len(anos) else ""
+        li.append({"codigo": ind["a"], "ods": ind["ods"], "indicador": ind["n"], "unidade": ind.get("u", ""), "valor": v, "ano": ano,
+                   "situacao": IDSC_COR.get(cor, ""), "nota_0a100": norm[k] if k < len(norm) else "", "meta": ind.get("alvo", ""),
+                   "fonte": ind.get("f", "")})
+    m3 = escrever("idsc_indicadores_ouro_preto.csv", ["codigo", "ods", "indicador", "unidade", "valor", "ano", "situacao", "nota_0a100", "meta", "fonte"], li)
+    c = cid[i]
+    return (m1 or m2 or m3), f"IDSC-BR {ed}: Ouro Preto {c[4]} pontos, {c[5]}º de {len(cid)}"
+
 
 FONTES = [
     ("Cadastro estadual de barragens (IDE-Sisema)", "mineracao_barragens.csv", barragens),
@@ -2134,6 +2217,7 @@ FONTES = [
     ("SICONFI, IBGE (CEMPRE) e Comex Stat: dependência da mineração", "diversificacao_indice.csv", diversificacao),
     ("CNES (Ministério da Saúde): estabelecimentos de saúde no mapa", "mapa_saude.json", servicos_saude),
     ("MapBiomas (via IDE-Sisema): uso do solo em grade para o mapa", "uso_solo.json", uso_solo),
+    ("IDSC-BR (Instituto Cidades Sustentáveis): desenvolvimento sustentável por ODS", "idsc_geral.csv", idsc),
 ]
 # CFEM por substância: o servidor da ANM derruba o download a partir do GitHub Actions
 # (conexão reiniciada). A função cfem() fica disponível para rodar à mão:
