@@ -1,11 +1,11 @@
-especie,nome_popular,reino,classe,categoria,registros,ultimo_registro,motivo,foto,autor,licenca,foto_no_municipio,pagina
-Bokermannohyla martinsi,,Animalia,Amphibia,VU,9,2021,mais registrada,assets/especies/bokermannohyla-martinsi.jpg,Jeferson Ambrósio,CC BY-NC,sim,https://www.gbif.org/species/2428036
-Myrcia subavenia,,Plantae,Magnoliopsida,VU,9,2024,mais registrada,assets/especies/myrcia-subavenia.jpg,M.F. Santos; L.M. Borges; M.O. Bünger; M.T.C. Watanabe,CC BY,sim,https://www.gbif.org/species/3175201
-Sylvilagus brasiliensis,coelho-do-mato,Animalia,Mammalia,EN,8,2016,mais registrada,assets/especies/sylvilagus-brasiliensis.jpg,oscar_galli_merino,CC BY-NC,não,https://www.gbif.org/species/2436860
-Ocotea calliscypha,,Plantae,Magnoliopsida,EN,8,2023,mais registrada,assets/especies/ocotea-calliscypha.jpg,M.L. Brotto; R.R. Völtz,CC BY,não,https://www.gbif.org/species/7574731
-Dalbergia villosa,canafístula-brava,Plantae,Magnoliopsida,VU,7,1999,mais registrada,assets/especies/dalbergia-villosa.jpg,S. M. de Faria; Et al,CC BY,sim,https://www.gbif.org/species/2968559
-Alouatta guariba,barbado,Animalia,Mammalia,VU,1,2011,espécie-símbolo,assets/especies/alouatta-guariba.jpg,Cristina Sininho Sa,CC BY,não,https://www.gbif.org/species/7262055
-Myrmecophaga tridactyla,bandeira,Animalia,Mammalia,VU,1,2014,espécie-símbolo,assets/especies/myrmecophaga-tridactyla.jpg,Kristiina Hurme,CC BY,não,https://www.gbif.org/species/2436346
-Leopardus tigrinus,gato-maracajá-pequeno,Animalia,Mammalia,VU,1,2014,espécie-símbolo,assets/especies/leopardus-tigrinus.jpg,Romilson Silva Lopes Junior,CC BY,não,https://www.gbif.org/species/2434930
-Scytalopus iraiensis,macuquinho-da-várzea,Animalia,Aves,VU,4,2025,espécie-símbolo,assets/especies/scytalopus-iraiensis.jpg,Leandro Rezende,CC BY-NC,não,https://www.gbif.org/species/5789073
-Arthrocereus glaziovii,mandacarim-anão,Plantae,Magnoliopsida,EN,2,2018,espécie-símbolo,assets/especies/arthrocereus-glaziovii.jpg,agujaceratops,CC BY,não,https://www.gbif.org/species/3952892
+especie,nome_popular,reino,classe,categoria,registros,ultimo_registro,motivo,foto,autor,licenca,foto_no_municipio,foto_tipo,ocorrencia_foto,pagina
+Bokermannohyla martinsi,,Animalia,Amphibia,VU,9,2021,mais registrada,assets/especies/bokermannohyla-martinsi.jpg,Jeferson Ambrósio,CC BY-NC,sim,natureza,3994127073,https://www.gbif.org/species/2428036
+Myrcia subavenia,,Plantae,Magnoliopsida,VU,9,2024,mais registrada,assets/especies/myrcia-subavenia.jpg,M.F. Santos; L.M. Borges; M.O. Bünger; M.T.C. Watanabe,CC BY,sim,exsicata,1424512841,https://www.gbif.org/species/3175201
+Sylvilagus brasiliensis,coelho-do-mato,Animalia,Mammalia,EN,8,2016,mais registrada,assets/especies/sylvilagus-brasiliensis.jpg,oscar_galli_merino,CC BY-NC,não,natureza,6147385820,https://www.gbif.org/species/2436860
+Ocotea calliscypha,,Plantae,Magnoliopsida,EN,8,2023,mais registrada,assets/especies/ocotea-calliscypha.jpg,M.L. Brotto; R.R. Völtz,CC BY,não,exsicata,3912831028,https://www.gbif.org/species/7574731
+Dalbergia villosa,canafístula-brava,Plantae,Magnoliopsida,VU,7,1999,mais registrada,assets/especies/dalbergia-villosa.jpg,Livia Dias,CC BY-NC,não,natureza,6251768443,https://www.gbif.org/species/2968559
+Alouatta guariba,barbado,Animalia,Mammalia,VU,1,2011,espécie-símbolo,assets/especies/alouatta-guariba.jpg,Cristina Sininho Sa,CC BY,não,natureza,6129959953,https://www.gbif.org/species/7262055
+Myrmecophaga tridactyla,bandeira,Animalia,Mammalia,VU,1,2014,espécie-símbolo,assets/especies/myrmecophaga-tridactyla.jpg,Kristiina Hurme,CC BY,não,natureza,6129863087,https://www.gbif.org/species/2436346
+Leopardus tigrinus,gato-maracajá-pequeno,Animalia,Mammalia,VU,1,2014,espécie-símbolo,assets/especies/leopardus-tigrinus.jpg,Thomaz de Carvalho Callado,CC BY,não,natureza,4528412506,https://www.gbif.org/species/2434930
+Scytalopus iraiensis,macuquinho-da-várzea,Animalia,Aves,VU,4,2025,espécie-símbolo,assets/especies/scytalopus-iraiensis.jpg,Leandro Rezende,CC BY-NC,não,natureza,6518466010,https://www.gbif.org/species/5789073
+Arthrocereus glaziovii,mandacarim-anão,Plantae,Magnoliopsida,EN,2,2018,espécie-símbolo,assets/especies/arthrocereus-glaziovii.jpg,agujaceratops,CC BY,não,natureza,4525311697,https://www.gbif.org/species/3952892
