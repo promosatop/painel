@@ -1677,6 +1677,61 @@ def _wkt_municipio():
     return "POLYGON((" + ",".join(f"{x:.4f} {y:.4f}" for x, y in r) + "))"
 
 
+# espécies-símbolo da vitrine (escolha editorial, por grupo); as outras 5 são as ameaçadas com mais registros
+VITRINE_DESTAQUES = ["Alouatta guariba", "Myrmecophaga tridactyla", "Leopardus tigrinus", "Scytalopus iraiensis", "Arthrocereus glaziovii"]
+LIC_ABERTAS = ["CC0_1_0", "CC_BY_4_0"]
+
+
+def _foto_especie(key, base):
+    """Primeira foto com licença aberta: de preferência feita no município; depois de qualquer lugar.
+    Licenças CC0 e CC BY primeiro; CC BY-NC só se não houver outra (o painel não tem fins comerciais)."""
+    for geo, lics in [(True, LIC_ABERTAS), (True, ["CC_BY_NC_4_0"]), (False, LIC_ABERTAS), (False, ["CC_BY_NC_4_0"])]:
+        u = (base if geo else GBIF + "occurrence/search?limit=0&occurrenceStatus=PRESENT").replace("limit=0", "limit=20")
+        u += "&speciesKey=" + str(key) + "&mediaType=StillImage" + "".join("&license=" + l for l in lics)
+        for oc in get_json(u).get("results", []):
+            for m in oc.get("media", []):
+                if m.get("type") == "StillImage" and m.get("identifier"):
+                    lic = (m.get("license") or oc.get("license") or "")
+                    ok = [l for l in ("publicdomain/zero", "licenses/by/", "licenses/by-sa/", "licenses/by-nc/", "CC0", "CC_BY_4", "CC_BY_NC") if l in lic]
+                    if not ok:
+                        continue
+                    return {"url": m["identifier"], "autor": m.get("rightsHolder") or m.get("creator") or oc.get("recordedBy") or "",
+                            "licenca": lic, "local": "sim" if geo else "não", "fonte": m.get("references") or ""}
+    return None
+
+
+def _lic_curta(l):
+    l = l.lower()
+    return ("CC0" if "zero" in l or "cc0" in l else "CC BY-NC" if "by-nc" in l or "by_nc" in l else "CC BY-SA" if "by-sa" in l else "CC BY")
+
+
+def _vitrine(am, base):
+    from PIL import Image
+    pasta = os.path.join(RAIZ, "assets", "especies")
+    os.makedirs(pasta, exist_ok=True)
+    top = [r for r in sorted(am, key=lambda r: -r["registros"]) if r["especie"] not in VITRINE_DESTAQUES][:5]
+    sel = [(r, "mais registrada") for r in top] + [(r, "espécie-símbolo") for d in VITRINE_DESTAQUES for r in am if r["especie"] == d]
+    out = []
+    for r, motivo in sel:
+        f = _foto_especie(r["_key"], base)
+        arq = ""
+        if f:
+            try:
+                im = Image.open(io.BytesIO(get(f["url"], timeout=120))).convert("RGB")
+                im.thumbnail((900, 900))
+                arq = "assets/especies/" + re.sub(r"[^a-z0-9]+", "-", r["especie"].lower()).strip("-") + ".jpg"
+                im.save(os.path.join(RAIZ, arq), "JPEG", quality=82)
+            except Exception as e:
+                print("  aviso: foto de", r["especie"], e); f = None
+        out.append({"especie": r["especie"], "nome_popular": r["nome_popular"], "reino": r["reino"], "classe": r["classe"], "categoria": r["categoria"],
+                    "registros": r["registros"], "ultimo_registro": r["ultimo_registro"], "motivo": motivo, "foto": arq,
+                    "autor": (f or {}).get("autor", ""), "licenca": _lic_curta((f or {}).get("licenca", "")) if f else "",
+                    "foto_no_municipio": (f or {}).get("local", ""), "pagina": "https://www.gbif.org/species/" + str(r["_key"])})
+        time.sleep(0.3)
+    escrever("especies_vitrine.csv", ["especie", "nome_popular", "reino", "classe", "categoria", "registros", "ultimo_registro", "motivo", "foto", "autor",
+                                      "licenca", "foto_no_municipio", "pagina"], out)
+
+
 def biodiversidade():
     """Registros de ocorrência no GBIF dentro do limite municipal; espécies ameaçadas segundo a Lista Vermelha da IUCN."""
     wkt = urllib.parse.quote(_wkt_municipio())
@@ -1719,11 +1774,16 @@ def biodiversidade():
             except Exception:
                 pass
             am.append({"especie": sp.get("species") or sp.get("canonicalName"), "nome_popular": vn.lower(), "reino": sp.get("kingdom", ""),
-                       "classe": sp.get("class", ""), "familia": sp.get("family", ""), "categoria": cat, "registros": x["count"], "ultimo_registro": ua})
+                       "classe": sp.get("class", ""), "familia": sp.get("family", ""), "categoria": cat, "registros": x["count"], "ultimo_registro": ua, "_key": x["name"]})
             time.sleep(0.2)
-    escrever("biodiversidade_ameacadas_iucn.csv", ["especie", "nome_popular", "reino", "classe", "familia", "categoria", "registros", "ultimo_registro"], am)
+    escrever("biodiversidade_ameacadas_iucn.csv", ["especie", "nome_popular", "reino", "classe", "familia", "categoria", "registros", "ultimo_registro"],
+             [{k: v for k, v in r.items() if not k.startswith("_")} for r in am])
     res.append({"grupo": "Ameaçadas (IUCN)", "especies": len(am), "registros": sum(r["registros"] for r in am)})
     escrever("biodiversidade_resumo.csv", ["grupo", "especies", "registros"], res)
+    try:
+        _vitrine(am, base)
+    except Exception as e:
+        print("  aviso: vitrine de espécies:", e)
     return True, f"{tot} registros, {res[0]['especies']} espécies, {len(am)} ameaçadas (IUCN)"
 
 
