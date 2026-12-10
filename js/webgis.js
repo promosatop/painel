@@ -107,7 +107,7 @@ var GRUPOS=[
 ];
 function css(){var s=document.createElement('style');s.textContent=[
 '.wg{display:grid;grid-template-columns:300px 1fr;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"start map" "side map";gap:12px}',
-'.wg-start{grid-area:start}.wg-side{grid-area:side}.wg-mapw{grid-area:map}@media (min-width:821px){#v-mapa .wg{height:max(540px,calc(100vh - 205px))}}',
+'.wg-start{grid-area:start}.wg-side{grid-area:side}.wg-mapw{grid-area:map}@media (min-width:821px){#v-mapa .wg{height:max(540px,calc(100vh - 128px))}}',
 '.wg-side{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:12px 14px;min-height:0;overflow:auto;font-size:13px}',
 '.wg-start .wg-busca{margin:0;background:var(--surface-1)}.wg-pre{display:block;margin-top:10px}.wg-pre select{width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:8px 9px;min-height:40px;border:1px solid var(--brand);border-radius:8px;background:var(--page);color:var(--text-primary);cursor:pointer}',
 '.wg-side h4{margin:12px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink)}',
