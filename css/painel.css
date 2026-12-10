@@ -496,5 +496,5 @@ nav.tabs button.cta[aria-selected="true"]{box-shadow:0 0 0 2px #fff inset}
 .tm-col{display:flex;flex-direction:column}
 .tm-col .tm-g{border-bottom:1px solid #3a3733;margin-bottom:4px}
 }
-@media (max-width:640px){.tm-mega:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tm-mega button{min-width:0;overflow-wrap:anywhere}}
+@media (max-width:640px){.tm-mega:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tm-mega button{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.25}}
 @media (min-width:641px) and (max-width:760px){.tm-mega:not([hidden]){grid-template-columns:1fr 1fr;min-width:0;width:calc(100vw - 16px)}}
