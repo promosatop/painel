@@ -200,6 +200,7 @@ window.addEventListener('hashchange',()=>{let h=location.hash.slice(1).split('?'
 document.getElementById('themeBtn').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('promosat-theme',r.dataset.theme);}catch(e){}redrawVisible();drawSummary();setThemeLabel();};
 function setThemeLabel(){document.getElementById('themeBtn').textContent=document.documentElement.dataset.theme==='dark'?'Tema claro':'Tema escuro';}
 try{const t=localStorage.getItem('promosat-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+try{const mq=matchMedia('(prefers-color-scheme: dark)');mq.addEventListener('change',e=>{let t=null;try{t=localStorage.getItem('promosat-theme');}catch(x){}if(t)return;document.documentElement.dataset.theme=e.matches?'dark':'light';setThemeLabel();redrawVisible();if(typeof drawSummary==='function')drawSummary();});}catch(e){}
 setThemeLabel();
 // CSV
 document.getElementById('dlCsv').onclick=()=>{

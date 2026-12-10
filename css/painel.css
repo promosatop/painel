@@ -1,7 +1,7 @@
 .viz-root{
   color-scheme:light;
-  --page:#faf9f7; --surface-1:#ffffff; --ink:#1c1b19; --text-primary:#1c1b19; --text-secondary:#5f5b55;
-  --grid:#ece9e4; --axis:#c4beb5; --border:rgba(11,11,11,.10); --wash:rgba(194,83,27,.07);
+  --page:#f2f3f3; --surface-1:#ffffff; --ink:#1c1b19; --text-primary:#1c1b19; --text-secondary:#5f5b55;
+  --grid:#e4e6e6; --axis:#c4beb5; --border:rgba(11,11,11,.10); --wash:rgba(194,83,27,.07);
   --brand:#C2531B; --brand-ink:#a24414; --header:#1c1b19;
   --s1:#C2531B; --s2:#0E8A6F; --s3:#4E6BDB;
   --good:#0aac23; --warning:#fbb315; --serious:#f18a59; --critical:#dc3c3d; --neutral:#a8a39b;
@@ -682,8 +682,8 @@ section.view>.grid{margin-top:20px}
 .ft-top .ft-liga-d{display:none}
 :root[data-theme="dark"] .ft-top .ft-liga-l{display:none}:root[data-theme="dark"] .ft-top .ft-liga-d{display:block}
 /* ===== Prévia (?novo): fundo branco quente ===== */
-:root:not([data-theme="dark"]) .card,:root:not([data-theme="dark"]) .pn-card,:root:not([data-theme="dark"]) .pn-tool,:root:not([data-theme="dark"]) .tile{box-shadow:0 0 0 1px rgba(28,27,25,.07)}
-:root:not([data-theme="dark"]) .pn-big,:root:not([data-theme="dark"]) .card .tile,:root:not([data-theme="dark"]) .card .so-item,:root:not([data-theme="dark"]) .so-pri-c,:root:not([data-theme="dark"]) .to-col,:root:not([data-theme="dark"]) .so-duo>div,:root:not([data-theme="dark"]) .so-cap-grid>div{background:#f4f2ee}
+:root:not([data-theme="dark"]) .card,:root:not([data-theme="dark"]) .pn-card,:root:not([data-theme="dark"]) .pn-tool,:root:not([data-theme="dark"]) .tile{box-shadow:0 1px 2px rgba(20,24,28,.06)}
+:root:not([data-theme="dark"]) .pn-big,:root:not([data-theme="dark"]) .card .tile,:root:not([data-theme="dark"]) .card .so-item,:root:not([data-theme="dark"]) .so-pri-c,:root:not([data-theme="dark"]) .to-col,:root:not([data-theme="dark"]) .so-duo>div,:root:not([data-theme="dark"]) .so-cap-grid>div{background:#f2f3f3}
 @media (max-width:1060px) and (min-width:641px){
  header.top{gap:12px;padding:0 16px}
  nav.tabs>button,nav.tabs .tm-btn{padding:0 9px;font-size:13.5px}
@@ -713,3 +713,6 @@ section.view>.grid{margin-top:20px}
 @media (max-width:640px){
  .top-row h1{padding:2px 0 0}
 }
+
+/* tema escuro: caixas internas */
+:root[data-theme="dark"] .pn-big,:root[data-theme="dark"] .card .tile,:root[data-theme="dark"] .card .so-item,:root[data-theme="dark"] .so-pri-c,:root[data-theme="dark"] .to-col,:root[data-theme="dark"] .so-duo>div,:root[data-theme="dark"] .so-cap-grid>div,:root[data-theme="dark"] .so-cam{background:#252321}
