@@ -17,10 +17,11 @@ function idsc(){Promise.all([get('dados/idsc_geral.csv'),get('dados/idsc_ods.csv
   tile(nf(+opU.posicao,0)+'º','lugar entre os '+nf(+opU.total,0)+' municípios brasileiros (era '+nf(+op0.posicao,0)+'º em '+op0.edicao+')','IDSC-BR')+
   tile(nf(cont['meta atingida']||0,0),'dos '+I.length+' indicadores já atingem a meta; '+nf(cont['grandes desafios']||0,0)+' estão em "grandes desafios"','IDSC-BR, Ouro Preto')+
   tile(nf(+opU.pontuacao-(+op0.pontuacao),1),'pontos de ganho desde '+op0.edicao+', quando Ouro Preto tinha '+nf(+op0.pontuacao,1)+' pontos','IDSC-BR');
- var muns=Object.keys(COR);
+ var muns=['Ouro Preto','Mediana de Minas Gerais','Mediana do Brasil'];
  var ser=muns.map(function(m){return {name:m,color:COR[m],values:eds.map(function(e){var r=G.find(function(x){return x.municipio===m&&+x.edicao===e;});return r?+r.pontuacao:null;})};});
- lineChart('cAvGeral',{x:eds,series:ser,directLabels:false,yfmt:function(v){return nf(v,0);},tfmt:function(v){return nf(v,1);}});
- seriesTable('cAvGeral',eds,ser,function(v){return v==null?'–':nf(v,2);});
+ lineChart('cAvGeral',{x:eds,series:ser,directLabels:true,yfmt:function(v){return nf(v,0);},tfmt:function(v){return nf(v,1);}});
+ var serT=Object.keys(COR).map(function(m){return {name:m,values:eds.map(function(e){var r=G.find(function(x){return x.municipio===m&&+x.edicao===e;});return r?+r.pontuacao:null;})};});
+ seriesTable('cAvGeral',eds,serT,function(v){return v==null?'–':nf(v,2);});
  var rk=G.filter(function(r){return +r.edicao===ult&&r.posicao;}).sort(function(a,b){return b.pontuacao-a.pontuacao;});
  hbar('cAvRank',{items:rk.map(function(r){return {label:r.municipio,v:+r.pontuacao,pos:+r.posicao,color:r.municipio==='Ouro Preto'?'--s1':'--neutral'};}),fmt:function(d){return nf(d.v,1);},tip:function(d){return '<b>'+esc(d.label)+'</b><br>'+nf(d.v,2)+' pontos · '+nf(d.pos,0)+'º no Brasil';}});
  TABLES['cAvRank']=function(){return tableHTML(['Município','Pontuação '+ult,'Posição no Brasil'],rk.map(function(r){return [r.municipio,nf(+r.pontuacao,2),nf(+r.posicao,0)+'º'];}));};
