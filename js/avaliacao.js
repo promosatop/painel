@@ -30,8 +30,9 @@ function idsc(){Promise.all([get('dados/idsc_geral.csv'),get('dados/idsc_ods.csv
  TABLES['cAvOds']=function(){return tableHTML(['ODS','Ouro Preto','Mediana de MG'],oe.map(function(r){return ['ODS '+r.ods+' · '+r.ods_nome,nf(+r.pontuacao,1),nf(mm[r.ods],1)];}));};
  var acima=oe.filter(function(r){return +r.pontuacao>=mm[r.ods];}).length;
  var nm=function(r){return 'no ODS '+r.ods+' ('+r.ods_nome.toLowerCase()+', '+nf(+r.pontuacao,0)+' pontos)';};
- var baixos=oe.slice().sort(function(a,b){return a.pontuacao-b.pontuacao;}).slice(0,3).map(nm).join(', ').replace(/no ODS/g,'a do ODS');
- var gaps=oe.filter(function(r){return +r.pontuacao<mm[r.ods];}).sort(function(a,b){return (a.pontuacao-mm[a.ods])-(b.pontuacao-mm[b.ods]);}).slice(0,3).map(function(r){return 'no ODS '+r.ods+' ('+r.ods_nome.toLowerCase()+': '+nf(+r.pontuacao,0)+' contra '+nf(mm[r.ods],0)+')';}).join(', ');
+ var lista=function(a){return a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:a.join('');};
+ var baixos='as dos ODS '+lista(oe.slice().sort(function(a,b){return a.pontuacao-b.pontuacao;}).slice(0,3).map(function(r){return r.ods+' ('+r.ods_nome.toLowerCase()+', '+nf(+r.pontuacao,0)+' pontos)';}));
+ var gaps=oe.filter(function(r){return +r.pontuacao<mm[r.ods];}).sort(function(a,b){return (a.pontuacao-mm[a.ods])-(b.pontuacao-mm[b.ods]);}).slice(0,3).map(function(r){return r.ods+' ('+r.ods_nome.toLowerCase()+': '+nf(+r.pontuacao,0)+' contra '+nf(mm[r.ods],0)+')';});gaps='nos ODS '+lista(gaps);
  var ord={'grandes desafios':0,'desafios significativos':1,'desafios permanecem':2,'meta atingida':3,'':4};
  var II=I.slice().sort(function(a,b){return ord[a.situacao]-ord[b.situacao]||(+a.ods)-(+b.ods);});
  document.getElementById('avInd').innerHTML='<table class="data"><thead><tr><th>ODS</th><th>Indicador</th><th class="n">Ouro Preto</th><th class="n">Meta</th><th>Ano</th><th>Situação</th></tr></thead><tbody>'+II.map(function(r){var s=SIT[r.situacao];return '<tr><td>'+esc(r.ods)+'</td><td>'+esc(r.indicador)+'</td><td class="n">'+(r.valor===''?'–':nf(+r.valor,+r.valor>=100?0:1))+'</td><td class="n">'+(r.meta===''?'–':nf(+r.meta,+r.meta>=100?0:1))+'</td><td>'+esc(r.ano)+'</td><td>'+(s?'<span class="pt-sit '+s[0]+'">'+s[1]+'</span>':'sem dado')+'</td></tr>';}).join('')+'</tbody></table>';
