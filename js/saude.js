@@ -56,7 +56,7 @@ function seguranca(){get('dados/seguranca.csv').then(function(T){var D=idx(T);if
  if(s1!=null&&s2!=null)document.getElementById('sgSim').textContent=nf(s1,0)+' contra '+nf(s2,0)+' em '+lab(aS,3);
  document.getElementById('sgLer').innerHTML=
   '<li>Os crimes violentos registrados caíram mais da metade desde '+cvA+' em Ouro Preto, acompanhando a queda em todo o estado. A taxa do município fica abaixo da média de Minas.</li>'+
-  '<li>Os homicídios oscilam muito de um ano para o outro, porque são poucos casos. Na média de 3 anos, Ouro Preto está '+comp(h.t,hmg)+' Minas.</li>'+
+  '<li>Os homicídios oscilam muito de um ano para o outro, porque são poucos casos. Na média de 3 anos, a taxa de Ouro Preto está '+comp(h.t,hmg)+' Minas.</li>'+
   '<li>As mortes no trânsito ficaram estáveis em Ouro Preto ('+nf(taxa(D,'mortes_transito','Ouro Preto',2014,1e5,3),1)+' por 100 mil em 2012–2014 e '+nf(tr.t,1)+' em '+lab(tr.a,3)+'), enquanto caíram em Minas. Ainda assim, a taxa do município segue abaixo da média estadual.</li>'+
   '<li>A violência doméstica registrada é alta e não caiu: por habitante, Ouro Preto registra mais vítimas que a média de Minas. O dado pede atenção da rede de proteção às mulheres, lembrando que parte da diferença pode vir de mais denúncias.</li>';
 });}
