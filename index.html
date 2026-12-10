@@ -252,7 +252,7 @@
     <ul class="pt-list" style="margin-bottom:0">
       <li><b>1. Distância às metas dos ODS</b> (IDSC-BR): Ouro Preto cumpre o que o país se comprometeu a cumprir? <span class="pt-sit good">disponível abaixo</span></li>
       <li><b>2. Direção das tendências</b> (teste de Mann-Kendall nos indicadores do painel): o que está melhorando e o que está piorando? <span class="pt-sit good">disponível em <button class="linkbtn lk" data-goto="indicadores">Indicadores</button></span></li>
-      <li><b>3. Capitais e riqueza mineral</b>: a renda da mineração está virando outro tipo de riqueza, e o capital natural crítico (campos rupestres, cangas, espécies endêmicas, nascentes) está protegido? <span class="pt-sit warn">em construção</span></li>
+      <li><b>3. Capitais e riqueza mineral</b>: a renda da mineração está virando outro tipo de riqueza, e o capital natural crítico (campos rupestres, cangas, espécies endêmicas, nascentes) está protegido? <span class="pt-sit good">disponível abaixo</span></li>
       <li><b>4. Comparação com municípios parecidos</b>: estamos melhor ou pior que os vizinhos mineradores? Já aparece em vários temas, como <button class="linkbtn lk" data-goto="diversificacao">Diversificação econômica</button>. <span class="pt-sit warn">a sintetizar</span></li>
       <li><b>5. Pisos sociais e tetos ecológicos</b> (a "economia donut" adaptada à cidade): estamos num espaço seguro e justo? <span class="pt-sit warn">próxima etapa</span></li>
     </ul>
@@ -281,6 +281,26 @@
         <li><b>As escolhas são de quem fez o índice.</b> Os indicadores, as metas e o peso igual de cada ODS foram definidos pelo Instituto Cidades Sustentáveis, não por Ouro Preto. A vantagem é poder comparar com todos os municípios pelo mesmo método.</li>
         <li><b>Alguns dados são antigos.</b> Indicadores de renda e desigualdade ainda usam o Censo de 2010, e outros têm atrasos de alguns anos. A coluna "Ano" mostra a referência de cada um.</li>
         <li><b>A média esconde compensações.</b> Uma boa nota em energia pode compensar uma nota ruim em saneamento. Por isso, vale olhar os indicadores em "grandes desafios", e não só a pontuação geral.</li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="margin:22px 0 8px">Lente 3 · Capitais e riqueza mineral</h3>
+  <p class="sub" style="margin:0 0 10px">Um território que vive de um recurso que se esgota só é sustentável se transforma a renda desse recurso em outras formas de riqueza que durem depois da mina: infraestrutura, educação, uma economia mais diversa. É a chamada <b>regra de Hartwick</b> (sustentabilidade "fraca"). A versão "forte" acrescenta que parte do capital natural é crítica e não pode ser trocada por dinheiro: campos rupestres, cangas, nascentes e espécies que só existem aqui precisam ser mantidos.</p>
+  <div class="tiles" id="capTiles"></div>
+  <div class="grid g2">
+    <div class="card" id="k-cCapInv"><h3>Ouro Preto: CFEM recebida e investimento da Prefeitura</h3><p class="sub">Milhões de reais de 2025 (corrigidos pelo IPCA). O investimento inclui obras, equipamentos e outros gastos de capital pagos com todas as receitas, não só com a CFEM.</p><div class="chart" id="cCapInv"></div><div class="src"><span>SICONFI/Tesouro Nacional (receita de CFEM e despesas de investimento) · IBGE (IPCA) · <a href="dados/financas_publicas.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-tbl="cCapInv">Ver dados</button></div></div>
+    <div class="card" id="k-cCapRazao"><h3>Quanto da CFEM voltou como investimento</h3><p class="sub">Investimento acumulado dividido pela CFEM acumulada no período, em valores corrigidos. Acima de 100%, o município investe mais do que recebe de compensação pela mineração.</p><div class="chart" id="cCapRazao"></div><div class="src"><span>SICONFI/Tesouro Nacional · cálculo PromoSAT-OP</span><button class="linkbtn" data-tbl="cCapRazao">Ver dados</button></div></div>
+    <div class="card" id="k-cCapNat" style="grid-column:1/-1"><h3>Capital natural: vegetação nativa e mineração em Ouro Preto</h3><p class="sub">Hectares. A vegetação nativa inclui florestas, campos e afloramentos rochosos.</p><div class="chart" id="cCapNat"></div><div class="src"><span>MapBiomas, Coleção 11 · <a href="dados/uso_solo_ouro_preto.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-tbl="cCapNat">Ver dados</button></div></div>
+    <div class="card" style="grid-column:1/-1">
+      <h3>Veredito por capital</h3>
+      <div id="capVer" style="overflow:auto"><p class="sub">Carregando…</p></div>
+    </div>
+    <div class="card" style="grid-column:1/-1">
+      <h3>Limites desta lente</h3>
+      <ul class="pt-list" style="margin-bottom:0">
+        <li><b>A CFEM não é toda a renda mineral.</b> A mineração também gera ICMS, salários e compras locais, que não entram nesta conta. A CFEM é usada aqui porque a lei a define como compensação pelo esgotamento do recurso.</li>
+        <li><b>Dinheiro não tem carimbo.</b> O investimento da Prefeitura é pago com todas as receitas. A razão mostra se o município, no conjunto, repõe em capital o que extrai, não onde a CFEM foi gasta.</li>
+        <li><b>Área não é qualidade.</b> O MapBiomas mede a extensão da vegetação nativa, não o seu estado de conservação nem a sua importância para a água ou para as espécies ameaçadas.</li>
       </ul>
     </div>
   </div>
@@ -1337,7 +1357,7 @@
 <script src="js/qualidade.js?v=4"></script>
 <script src="js/saude.js?v=5"></script>
 <script src="js/biofisico.js?v=7"></script>
-<script src="js/avaliacao.js?v=4"></script>
+<script src="js/avaliacao.js?v=5"></script>
 <script src="js/diversificacao.js?v=2"></script>
 <script src="js/iqa.js?v=1"></script>
 <script src="js/custos.js?v=3"></script>

@@ -41,8 +41,45 @@ function idsc(){Promise.all([get('dados/idsc_geral.csv'),get('dados/idsc_ods.csv
   '<li>Em '+acima+' dos '+oe.length+' ODS avaliados, Ouro Preto fica na mediana estadual ou acima dela. As notas mais baixas são '+baixos+'. As maiores distâncias abaixo da mediana de Minas Gerais estão '+gaps+'.</li>'+
   '<li>A posição oscila bastante entre edições (de '+nf(+op0.posicao,0)+'º em '+op0.edicao+' para '+nf(+opU.posicao,0)+'º em '+ult+'), em parte porque o índice muda indicadores e metas a cada edição. Por isso, a tendência do próprio painel, em Indicadores, é uma lente complementar.</li>';
 });}
+
+function capitais(){Promise.all([get('dados/financas_publicas.csv'),get('dados/ipca_dezembro.csv'),get('dados/uso_solo_ouro_preto.csv'),get('dados/diversificacao_indice.csv'),get('dados/idsc_ods.csv'),get('dados/flora_levantamento_ameacadas.csv'),get('dados/flora_levantamento_endemicas_op.csv')]).then(function(R){
+ var F=R[0],P=R[1],U=R[2],D=R[3],O=R[4],FA=R[5],FE=R[6];if(!F.length||!U.length)return;
+ var ip={};P.forEach(function(r){ip[r.ano]=+r.indice_dezembro;});var ipU=ip[Math.max.apply(null,Object.keys(ip).map(Number))];
+ var real=function(v,a){return ip[a]?v*ipU/ip[a]:v;};
+ var muns=Array.from(new Set(F.map(function(r){return r.municipio;})));
+ var razao={},acc={};muns.forEach(function(m){var c=0,i=0,a0=null,a1=null;F.filter(function(r){return r.municipio===m&&r.cfem!==''&&r.investimentos!=='';}).forEach(function(r){c+=real(+r.cfem,r.ano);i+=real(+r.investimentos,r.ano);a0=a0||r.ano;a1=r.ano;});razao[m]=c?i/c:NaN;acc[m]={c:c,i:i,a0:a0,a1:a1};});
+ var op=F.filter(function(r){return r.municipio==='Ouro Preto';}),anos=op.map(function(r){return +r.ano;});
+ var sc=[{name:'CFEM recebida',color:'--s1',values:op.map(function(r){return real(+r.cfem,r.ano)/1e6;})},{name:'Investimento',color:'--s2',values:op.map(function(r){return real(+r.investimentos,r.ano)/1e6;})}];
+ lineChart('cCapInv',{x:anos,series:sc,directLabels:true,zero:true,yfmt:function(v){return nf(v,0);},tfmt:function(v){return 'R$ '+nf(v,1)+' mi';}});
+ seriesTable('cCapInv',anos,sc,function(v){return 'R$ '+nf(v,1)+' mi';});
+ var rz=muns.map(function(m){return {label:m,v:razao[m]*100,color:m==='Ouro Preto'?'--s1':'--neutral'};}).sort(function(a,b){return b.v-a.v;});
+ hbar('cCapRazao',{items:rz,fmt:function(d){return nf(d.v,0)+'%';},tip:function(d){var a=acc[d.label];return '<b>'+esc(d.label)+'</b><br>'+nf(d.v,0)+'% · CFEM R$ '+nf(a.c/1e6,0)+' mi, investimento R$ '+nf(a.i/1e6,0)+' mi ('+a.a0+'–'+a.a1+')';}});
+ TABLES['cCapRazao']=function(){return tableHTML(['Município','CFEM acumulada (R$ mi de 2025)','Investimento acumulado (R$ mi de 2025)','Razão'],muns.map(function(m){var a=acc[m];return [m,nf(a.c/1e6,0),nf(a.i/1e6,0),nf(razao[m]*100,0)+'%'];}));};
+ var ua=U.map(function(r){return +r.ano;}),nat=U.map(function(r){return +r.vegetacao_nativa_ha;}),mi=U.map(function(r){return +r.mineracao_ha;});
+ var sn=[{name:'Vegetação nativa',color:'--good',values:nat},{name:'Mineração',color:'--critical',values:mi}];
+ lineChart('cCapNat',{x:ua,series:sn,directLabels:true,zero:true,yfmt:function(v){return nf(v/1000,0)+' mil';},tfmt:function(v){return nf(v,0)+' ha';}});
+ seriesTable('cCapNat',ua,sn,function(v){return nf(v,0);});
+ var n0=nat[0],nU=nat[nat.length-1],y0=ua[0],yU=ua[ua.length-1],i15=ua.indexOf(2015),n15=i15>=0?nat[i15]:NaN,m0=mi[0],mU=mi[mi.length-1];
+ var dop=D.filter(function(r){return r.municipio==='Ouro Preto';}),seen={};dop=dop.filter(function(r){if(seen[r.ano])return false;seen[r.ano]=1;return true;});
+ var d0=dop[0],dU=dop[dop.length-1];
+ var e4=O.filter(function(r){return r.municipio==='Ouro Preto'&&r.ods==='4';}),e40=e4[0],e4U=e4[e4.length-1],m4=O.find(function(r){return r.municipio==='Mediana de Minas Gerais'&&r.ods==='4';});
+ var rOP=razao['Ouro Preto']*100,aO=acc['Ouro Preto'];
+ document.getElementById('capTiles').innerHTML=
+  tile(nf(rOP,0)+'%','da CFEM recebida de '+aO.a0+' a '+aO.a1+' voltou como investimento da Prefeitura, em valores corrigidos','SICONFI; cálculo PromoSAT-OP')+
+  tile(nf(n0-nU,0)+' ha','de vegetação nativa perdidos de '+y0+' a '+yU+' ('+nf((n0-nU)/n0*100,1)+'%); '+nf(n15-nU,0)+' ha só desde 2015','MapBiomas')+
+  tile(nf(mU/m0,1).replace(',0','')+' vezes','maior a área de mineração em '+yU+' que em '+y0+' ('+nf(m0,0)+' para '+nf(mU,0)+' ha)','MapBiomas')+
+  tile(nf(+dU.indice,1),'pontos no índice de dependência da mineração em '+dU.ano+'; eram '+nf(+d0.indice,1)+' em '+d0.ano,'PromoSAT-OP');
+ var pill=function(c,t){return '<span class="pt-sit '+c+'">'+t+'</span>';};
+ var rows=[
+  ['Capital produzido e financeiro','A renda mineral está virando investimento?','De '+aO.a0+' a '+aO.a1+', o investimento acumulado equivale a '+nf(rOP,0)+'% da CFEM recebida. '+muns.filter(function(m){return m!=='Ouro Preto';}).map(function(m){return m+': '+nf(razao[m]*100,0)+'%';}).join('; ')+'. O investimento cresceu muito a partir de 2022.',rOP>=100?pill('good','Atende'):rOP>=70?pill('warn','Perto do limite'):pill('serious','Não atende')],
+  ['Capital econômico (diversificação)','A economia está ficando menos dependente da mineração?','O índice de dependência foi de '+nf(+d0.indice,1)+' ('+d0.ano+') para '+nf(+dU.indice,1)+' ('+dU.ano+'). Ouro Preto foi o único dos sete municípios comparados em que ele subiu.',+dU.indice>+d0.indice?pill('serious','Piorando'):pill('good','Melhorando')],
+  ['Capital humano','A educação está melhorando?','A nota do ODS 4 (educação) no IDSC-BR foi de '+nf(+e40.pontuacao,1)+' ('+e40.edicao+') para '+nf(+e4U.pontuacao,1)+' ('+e4U.edicao+'), perto da mediana de Minas Gerais ('+nf(+m4.pontuacao,1)+').',+e4U.pontuacao>+e40.pontuacao?pill('good','Melhorando'):pill('serious','Piorando')],
+  ['Capital natural crítico','Os ambientes e as espécies que não podem ser substituídos estão sendo mantidos?','A vegetação nativa segue diminuindo ('+nf(n15-nU,0)+' ha a menos desde 2015) e a mineração ocupa '+nf(mU,0)+' ha. O município tem '+(FA.length||'–')+' plantas ameaçadas pela lista nacional e '+(FE.length||'–')+' que só existem aqui.',nU<n15?pill('critical','Em perda'):pill('good','Estável')]];
+ document.getElementById('capVer').innerHTML='<table class="data"><thead><tr><th>Capital</th><th>Pergunta</th><th>O que os dados mostram</th><th>Leitura</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>';}).join('')+'</tbody></table>'+
+  '<p class="sub" style="margin:10px 0 0"><b>Síntese:</b> pela sustentabilidade fraca, Ouro Preto está '+(rOP>=100?'reinvestindo a renda mineral':'perto de repor em investimento o que recebe pela mineração')+', melhor que Mariana e Itabirito, mas a economia não está se diversificando. Pela sustentabilidade forte, o território não atende: o capital natural crítico continua diminuindo, e nenhum investimento financeiro compensa a perda de campos rupestres, cangas e espécies endêmicas.</p>';
+});}
 var feito=false;
-function check(){var s=document.getElementById('v-avaliacao');if(s&&s.classList.contains('on')&&!feito){feito=true;idsc();}}
+function check(){var s=document.getElementById('v-avaliacao');if(s&&s.classList.contains('on')&&!feito){feito=true;idsc();capitais();}}
 var v=document.getElementById('v-avaliacao');if(v&&window.MutationObserver)new MutationObserver(check).observe(v,{attributes:true,attributeFilter:['class']});
 check();
 })();
