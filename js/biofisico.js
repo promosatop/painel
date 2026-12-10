@@ -88,8 +88,8 @@ function flora(){Promise.all([get('dados/flora_levantamento_lista.csv'),get('dad
  var mg=L.filter(function(r){return r.endemica_mg==='sim';}).length;
  document.getElementById('flTiles').innerHTML=tile(nf(L.length,0),'táxons de plantas vasculares nativas na lista preliminar (cerca de 31% das espécies de Minas Gerais)','Echternacht e Ramos (2024)')+
   tile(nf(A.length,0),'espécies ameaçadas pela lista nacional: '+cat.CR+' criticamente em perigo, '+cat.EN+' em perigo e '+cat.VU+' vulneráveis','Portaria MMA nº 148/2022')+
-  tile(nf(E.length,0),'espécies endêmicas do município, só conhecidas em Ouro Preto; outras '+nf(mg,0)+' só existem em Minas Gerais','Echternacht e Ramos (2024)')+
-  tile(nf(X.length,0),'espécies exóticas registradas (cultivadas e naturalizadas), que não são nativas do Brasil','Echternacht e Ramos (2024)');
+  tile(nf(E.length,0),'espécies endêmicas do município, só conhecidas em Ouro Preto; ao todo, 410 espécies daqui só existem em Minas Gerais','Echternacht e Ramos (2024)')+
+  tile('444','espécies exóticas registradas, que não são nativas do Brasil: plantas cultivadas e naturalizadas','Echternacht e Ramos (2024)');
  var top=F.slice(0,10);
  hbar('cFlFam',{items:top.map(function(r){return {label:r.familia,v:+r.taxons};}),fmt:function(d){return nf(d.v,0);},tip:function(d){return '<b>'+esc(d.label)+'</b><br>'+nf(d.v,0)+' espécies nativas';}});
  TABLES['cFlFam']=function(){return tableHTML(['Família','Espécies nativas'],F.map(function(r){return [r.familia,nf(+r.taxons,0)];}));};
