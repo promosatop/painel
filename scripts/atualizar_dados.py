@@ -1968,6 +1968,22 @@ CNES_GRUPO = {"1": "basica", "2": "basica", "71": "basica", "74": "basica", "5":
               "21": "urgencia", "73": "urgencia", "4": "especializada", "36": "especializada", "70": "especializada"}
 
 
+SIGLAS_SAUDE = {"CAPS", "AD", "UPA", "CEO", "UBS", "PSF", "ESF", "UBSF", "CAPSI", "SUS", "II", "III", "IJ"}
+
+
+def _nome_cnes(n):
+    n = re.sub(r"^OURO PRETO\s+", "", n.strip().upper())
+    out = []
+    for i, w in enumerate(n.split()):
+        if w in SIGLAS_SAUDE:
+            out.append(w)
+        elif i and w.lower() in ("de", "da", "do", "das", "dos", "e"):
+            out.append(w.lower())
+        else:
+            out.append(w.capitalize())
+    return " ".join(out)
+
+
 def servicos_saude():
     """Estabelecimentos de saúde que atendem pelo SUS em Ouro Preto, com coordenadas do CNES."""
     z = zipfile.ZipFile(io.BytesIO(get(CNES_ZIP, timeout=900)))
@@ -1987,7 +2003,7 @@ def servicos_saude():
             continue
         if not (-20.75 < la < -20.05 and -43.95 < lo < -43.3):  # coordenada fora do município
             continue
-        nome = " ".join(w.capitalize() if len(w) > 2 else w.lower() for w in (r.get("NO_FANTASIA") or "").split())
+        nome = _nome_cnes(r.get("NO_FANTASIA") or "")
         end = ", ".join(x for x in [(r.get("NO_LOGRADOURO") or "").title(), (r.get("NU_ENDERECO") or "").strip(), (r.get("NO_BAIRRO") or "").title()] if x and x != "S/N")
         feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(lo, 6), round(la, 6)]},
                       "properties": {"nome": nome, "tipo": CNES_TIPO.get(tp, tp), "grupo": CNES_GRUPO[tp], "endereco": end,

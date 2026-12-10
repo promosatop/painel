@@ -481,3 +481,5 @@ nav.tabs button.cta[aria-selected="true"]{box-shadow:0 0 0 2px #fff inset}
 .vit-b .vit-d{font-size:12.5px;color:var(--text-secondary);margin-top:4px}
 .vit-cr{font-size:11px;color:var(--text-secondary);margin-top:auto;padding-top:6px;line-height:1.35}
 @media (max-width:600px){.vit-c{flex-basis:78vw}.vit-h{flex-direction:column}.vit-nav{align-self:flex-end}}
+.wg-play{border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);border-radius:6px;cursor:pointer;padding:0 9px;min-height:28px;margin-left:4px;font-size:12px}
+.wg-play:hover{border-color:var(--brand)}
