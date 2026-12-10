@@ -936,7 +936,7 @@ function msDentro(){var box=MS.box&&MS.box.querySelector('.wg-ms-in');if(!box)re
   getGJ('cav','dados/mapa_cavidades.json').then(function(d){R.cav=cnt(d).length;}).catch(function(){}),
   getGJ('min','dados/mapa_minas_historicas.json').then(function(d){R.min=cnt(d).length;}).catch(function(){}),
   getGJ('sau','dados/mapa_saude.json').then(function(d){R.sau=cnt(d).map(function(f){return f.properties.nome;});}).catch(function(){}),
-  atrData().then(function(d){R.atr=(d.pontos||[]).filter(function(a){return dentro(a.lat,a.lon);}).map(function(a){return a.nome;}).filter(Boolean);}).catch(function(){}),
+  atrData().then(function(d){R.atr=(d.pontos||[]).filter(function(a){return dentro(a.lat,a.lon);}).map(function(a){return a.nome;}).filter(function(x,i,arr){return x&&arr.indexOf(x)===i;});}).catch(function(){}),
   riscoData().then(function(m){var c=[0,0,0,0],t=0;pts.forEach(function(q){var r=riscoClasse(m,q[0],q[1],0);if(r){t++;c[r.c]++;}});R.ris={c:c,t:t};}).catch(function(){})];
  Promise.all(jobs).then(function(){if(!live())return;box.innerHTML=msDentroHTML(R,A,N);});}
 function msPct(x){return x<0.005?'menos de 1%':Math.round(x*100)+'%';}
