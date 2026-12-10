@@ -56,9 +56,9 @@ function capitais(){Promise.all([get('dados/financas_publicas.csv'),get('dados/i
  hbar('cCapRazao',{items:rz,fmt:function(d){return nf(d.v,0)+'%';},tip:function(d){var a=acc[d.label];return '<b>'+esc(d.label)+'</b><br>'+nf(d.v,0)+'% · CFEM R$ '+nf(a.c/1e6,0)+' mi, investimento R$ '+nf(a.i/1e6,0)+' mi ('+a.a0+'–'+a.a1+')';}});
  TABLES['cCapRazao']=function(){return tableHTML(['Município','CFEM acumulada (R$ mi de 2025)','Investimento acumulado (R$ mi de 2025)','Razão'],muns.map(function(m){var a=acc[m];return [m,nf(a.c/1e6,0),nf(a.i/1e6,0),nf(razao[m]*100,0)+'%'];}));};
  var ua=U.map(function(r){return +r.ano;}),nat=U.map(function(r){return +r.vegetacao_nativa_ha;}),mi=U.map(function(r){return +r.mineracao_ha;});
- var sn=[{name:'Vegetação nativa',color:'--good',values:nat},{name:'Mineração',color:'--critical',values:mi}];
- lineChart('cCapNat',{x:ua,series:sn,directLabels:true,zero:true,yfmt:function(v){return nf(v/1000,0)+' mil';},tfmt:function(v){return nf(v,0)+' ha';}});
- seriesTable('cCapNat',ua,sn,function(v){return nf(v,0);});
+ var sn=[{name:'Vegetação nativa',color:'--good',values:nat.map(function(v){return v-nat[0];})},{name:'Mineração',color:'--critical',values:mi.map(function(v){return v-mi[0];})}];
+ lineChart('cCapNat',{x:ua,series:sn,directLabels:true,zero:true,yfmt:function(v){return (v>0?'+':'')+nf(v,0);},tfmt:function(v){return (v>0?'+':'')+nf(v,0)+' ha';}});
+ seriesTable('cCapNat',ua,[{name:'Vegetação nativa (ha)',values:nat},{name:'Mineração (ha)',values:mi}],function(v){return nf(v,0);});
  var n0=nat[0],nU=nat[nat.length-1],y0=ua[0],yU=ua[ua.length-1],i15=ua.indexOf(2015),n15=i15>=0?nat[i15]:NaN,m0=mi[0],mU=mi[mi.length-1];
  var dop=D.filter(function(r){return r.municipio==='Ouro Preto';}),seen={};dop=dop.filter(function(r){if(seen[r.ano])return false;seen[r.ano]=1;return true;});
  var d0=dop[0],dU=dop[dop.length-1];
