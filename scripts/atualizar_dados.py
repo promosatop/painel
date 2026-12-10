@@ -1899,7 +1899,10 @@ def diversificacao():
                 continue
             br = [x for x in ic if x["coluna"] == "Receitas Brutas Realizadas"]
             rc = [x["valor"] for x in br if str(x["cod_conta"]).startswith("RO1.0.0.0.00")]
-            cf = [x["valor"] for x in br if str(x["cod_conta"]).startswith("RO1.7.1.2.51")]
+            # o código da conta da CFEM mudou em 2022 (1.7.2.2.xx → 1.7.1.2.51); procura pelo nome e fica com o maior nível
+            cf = [x["valor"] for x in br if re.search(r"explora[cç][aã]o (de|dos) recursos minerais|\bCFEM\b", norm(x["conta"]).replace("ç", "c"), re.I)
+                  or str(x["cod_conta"]).startswith("RO1.7.1.2.51")]
+            cf = [max(cf)] if cf else []
             if rc and rc[0] > 0:
                 comp[(m, ano)]["fiscal_cfem_pct"] = round((cf[0] if cf else 0) / rc[0] * 100, 2)
         time.sleep(0.5)
