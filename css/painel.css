@@ -515,3 +515,11 @@ nav.tabs button.cta[aria-selected="true"]{box-shadow:0 0 0 2px #fff inset}
 .sx-r{font-size:13px;fill:var(--text-secondary)}
 .sx-mob{display:none;max-width:420px}
 @media (max-width:640px){.sx-desk{display:none}.sx-mob{display:block}}
+/* donut */
+.dn{width:100%;height:auto;display:block}
+.dn-ok{fill:color-mix(in srgb,var(--good) 55%,var(--surface-1));stroke:var(--good);stroke-width:1}
+.dn-eb,.dn-sb{fill:color-mix(in srgb,var(--text-secondary) 7%,transparent)}
+.dn-eo,.dn-so{fill:var(--critical);opacity:.85}
+.dn text{text-anchor:middle;dominant-baseline:central;font-family:inherit}
+.dn-n{font-size:20px;font-weight:700;fill:var(--text-primary)}.dn-ns{font-size:17px}
+.dn-c{font-size:17px;font-weight:700;fill:var(--good-ink,var(--text-primary))}.dn-c2{font-size:15px;fill:var(--text-secondary)}

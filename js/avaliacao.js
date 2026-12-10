@@ -129,8 +129,62 @@ function matriz(capP){Promise.all([get('dados/idsc_ods.csv'),get('dados/indicado
   '<li><b>Onde as lentes divergem:</b> '+lista(div)+'. Uma lente mostra avanço e outra mostra problema, quase sempre porque uma olha a posição de Ouro Preto em relação a outros municípios e a outra olha a evolução ou as perdas no próprio território. Essas são as perguntas que a avaliação técnica não resolve sozinha e que devem ir para o debate público: o que pesa mais?</li>'+
   '<li><b>Pontos fortes confirmados por mais de uma lente:</b> '+lista(forte)+'.</li>';
 });}
+
+function donut(){Promise.all([get('dados/idsc_indicadores_ouro_preto.csv'),get('dados/indicadores.csv'),get('dados/emissoes_seeg.csv'),get('dados/financas_publicas.csv')]).then(function(R){
+ var I=R[0],P=R[1],E=R[2],F=R[3];var box=document.getElementById('dnBox');if(!box||!I.length||!P.length)return;
+ var iv=function(c){var r=I.find(function(x){return x.codigo===c;});return r&&r.valor!==''?{v:+r.valor,ano:r.ano}:null;};
+ var pv=function(id){return P.find(function(x){return x.id===id;})||{};};
+ var pop=F.filter(function(r){return r.municipio==='Ouro Preto';}).pop();pop=pop?+pop.populacao:77914;
+ var pc=function(v){return nf(v,(v<10||(v>=99&&v<100))?1:0)+'%';};
+ var SOC=[], ECO=[];
+ var soc=function(n,cod,fn,piso,fmt){var x=iv(cod);if(!x)return;SOC.push({n:n,s:Math.max(0,fn(x.v)),txt:fmt(x.v)+' ('+x.ano+')',ref:piso});};
+ var p21=pv('21');SOC.push({n:'Saúde',s:p21.situacao==='na_referencia'?0:0.1,txt:'Mortalidade infantil: '+(p21.situacao_atual||''),ref:p21.referencia||''});
+ soc('Alimentação','SDG2_3_DSNT_INF',function(v){return v/100;},'Nenhuma criança desnutrida',function(v){return 'Desnutrição infantil: '+pc(v);});
+ soc('Água','SDG6_6_SERV_AG',function(v){return 1-v/100;},'Toda a população com água (Lei nº 14.026/2020: 99% até 2033)',function(v){return 'População com abastecimento de água: '+pc(v);});
+ soc('Esgotamento','SDG6_7_ESG_SAN',function(v){return 1-v/100;},'Toda a população com esgoto coletado (90% até 2033)',function(v){return 'População atendida com esgotamento: '+pc(v);});
+ soc('Educação','SDG4_17_JV_EM',function(v){return 1-v/100;},'Todos os jovens com ensino médio (PNE)',function(v){return 'Jovens de 18 e 19 anos com ensino médio completo: '+pc(v);});
+ soc('Renda','SDG1_4_PBF',function(v){return v/100;},'Ninguém abaixo da linha de pobreza (ODS 1)',function(v){return 'Pessoas no Cadastro Único abaixo da linha de pobreza, mesmo com o Bolsa Família: '+pc(v);});
+ soc('Trabalho','SDG8_3_T_DSC',function(v){return v/100;},'Pleno emprego (ODS 8)',function(v){return 'Desemprego: '+pc(v);});
+ var p12=pv('12');SOC.push({n:'Moradia segura',s:3000/pop,txt:'Cerca de 3.000 pessoas em risco alto ou muito alto ('+nf(3000/pop*100,1)+'% da população)',ref:p12.referencia||''});
+ soc('Energia','SDG7_2_ENRG',function(v){return 1-v/100;},'Todos os domicílios com energia elétrica',function(v){return 'Domicílios com energia elétrica: '+pc(v);});
+ soc('Igualdade de gênero','SDG5_4_P_VRDR',function(v){return 1-v/50;},'Paridade: metade da Câmara formada por mulheres',function(v){return 'Vereadoras na Câmara Municipal: '+pc(v);});
+ soc('Equidade racial','SDG10_6_RND_NGR',function(v){return 1-v;},'Mesma renda média entre pessoas negras e brancas',function(v){return 'Renda média de pessoas negras como fração da de pessoas brancas: '+nf(v,2);});
+ // tetos
+ var tot={};E.forEach(function(r){tot[r.ano]=(tot[r.ano]||0)+(+r.t_co2e);});var anos=Object.keys(tot).map(Number).sort(),aU=anos[anos.length-1],teto=tot[2005]*0.52;
+ if(tot[2005])ECO.push({n:'Clima',o:tot[aU]/teto-1,txt:'Emissões brutas de '+nf(tot[aU]/1000,0)+' mil t CO₂e em '+aU,ref:'Primeira NDC do Brasil: 48% abaixo de 2005 em 2025 ('+nf(teto/1000,0)+' mil t no município)'});
+ var LV={distante:1,proximo:0.25,na_referencia:0};
+ var eco=function(n,id,o){var r=pv(id);if(!r.id)return;ECO.push({n:n,o:o!==undefined?o:(LV[r.situacao]||0),txt:r.situacao_atual,ref:r.referencia});};
+ eco('Desmatamento','1');eco('Campos rupestres','29');eco('Mineração','32');eco('Solo urbano','10');eco('Rios (IQA)','16');
+ var e15=pv('15');ECO.push({n:'Esgoto nos rios',o:98.1/10-1,txt:e15.situacao_atual,ref:e15.referencia});
+ var e17=pv('17');ECO.push({n:'Perdas de água',o:39.3/25-1,txt:e17.situacao_atual,ref:e17.referencia});
+ var rr=iv('SDG12_3_RSUREC');if(rr)ECO.push({n:'Resíduos',o:(100-rr.v)/40-1,txt:'Só '+pc(rr.v)+' do lixo coletado seletivamente é recuperado ('+rr.ano+')',ref:'Recuperar 60% dos resíduos (meta do IDSC-BR), ou seja, no máximo 40% sem recuperação'});
+ eco('Contaminação tóxica','37');eco('Queimadas','2');
+ // desenho
+ var cx=330,cy=330,R1=150,R2=205,SMAX=90,OMAX=95,PI=Math.PI;
+ var pt=function(r,a){return [cx+r*Math.cos(a),cy+r*Math.sin(a)];};
+ var wedge=function(r0,r1,a0,a1){var p0=pt(r1,a0),p1=pt(r1,a1),p2=pt(r0,a1),p3=pt(r0,a0),lg=(a1-a0)>PI?1:0;return 'M'+p0+'A'+r1+','+r1+' 0 '+lg+' 1 '+p1+'L'+p2+'A'+r0+','+r0+' 0 '+lg+' 0 '+p3+'Z';};
+ var h='<svg viewBox="0 0 660 660" class="dn" role="img" aria-label="Donut de Ouro Preto: pisos sociais e tetos ecológicos">';
+ h+='<path class="dn-ok" d="'+wedge(R1,R2,-PI/2,1.5*PI-0.0001)+'"/>';
+ var gap=0.012;
+ ECO.forEach(function(e,k){var a0=-PI/2+k*2*PI/ECO.length+gap,a1=-PI/2+(k+1)*2*PI/ECO.length-gap,len=Math.min(1,Math.max(0,e.o))*OMAX,am=(a0+a1)/2;
+  h+='<path class="dn-eb" d="'+wedge(R2+4,R2+OMAX+4,a0,a1)+'"/>';if(len>0)h+='<path class="dn-eo" d="'+wedge(R2+4,R2+4+len,a0,a1)+'"><title>'+esc(e.n)+'</title></path>';
+  var lp=pt(R2+OMAX+22,am);h+='<text class="dn-n" x="'+lp[0]+'" y="'+lp[1]+'">'+(k+1)+'</text>';});
+ SOC.forEach(function(e,k){var a0=-PI/2+k*2*PI/SOC.length+gap,a1=-PI/2+(k+1)*2*PI/SOC.length-gap,len=Math.min(1,e.s/0.5)*SMAX,am=(a0+a1)/2;
+  h+='<path class="dn-sb" d="'+wedge(R1-4-SMAX,R1-4,a0,a1)+'"/>';if(len>0.5)h+='<path class="dn-so" d="'+wedge(R1-4-len,R1-4,a0,a1)+'"><title>'+esc(e.n)+'</title></path>';
+  var lp=pt(R1-SMAX-20,am);h+='<text class="dn-n dn-ns" x="'+lp[0]+'" y="'+lp[1]+'">'+String.fromCharCode(65+k)+'</text>';});
+ h+='</svg>';
+ box.innerHTML=h;
+ var ins=SOC.filter(function(e){return e.s>=0.02;}).length,ult=ECO.filter(function(e){return e.o>0;}).length;
+ var row=function(id,e,_v,cls){return '<tr><td><b>'+id+'</b></td><td>'+esc(e.n)+'</td><td>'+esc(e.txt)+'</td><td class="sub">'+esc(e.ref)+'</td><td>'+cls+'</td></tr>';};
+ var sit=function(x,lim){return x<=0?'<span class="pt-sit good">dentro</span>':x<lim?'<span class="pt-sit warn">perto</span>':'<span class="pt-sit critical">longe</span>';};
+ document.getElementById('dnTab').innerHTML='<h4 style="margin:0 0 6px">Tetos ecológicos (fora do anel)</h4><table class="data"><thead><tr><th></th><th>Dimensão</th><th>Ouro Preto</th><th>Teto usado</th><th>Situação</th></tr></thead><tbody>'+ECO.map(function(e,k){return row(k+1,e,'',e.o<=0?'<span class="pt-sit good">dentro do teto</span>':e.o<0.5?'<span class="pt-sit warn">ultrapassa pouco</span>':'<span class="pt-sit critical">ultrapassa</span>');}).join('')+'</tbody></table>'+
+  '<h4 style="margin:14px 0 6px">Pisos sociais (dentro do anel)</h4><table class="data"><thead><tr><th></th><th>Dimensão</th><th>Ouro Preto</th><th>Piso usado</th><th>Situação</th></tr></thead><tbody>'+SOC.map(function(e,k){return row(String.fromCharCode(65+k),e,'',e.s<0.02?'<span class="pt-sit good">acima do piso</span>':e.s<0.15?'<span class="pt-sit warn">um pouco abaixo</span>':'<span class="pt-sit critical">abaixo do piso</span>');}).join('')+'</tbody></table>';
+ document.getElementById('dnLer').innerHTML='<li><b>'+ult+' dos '+ECO.length+' tetos ecológicos</b> estão ultrapassados, quase todos ligados à conversão de vegetação nativa, à mineração, ao esgoto e às emissões. Os únicos dentro do teto são '+ECO.filter(function(e){return e.o<=0;}).map(function(e){return e.n.toLowerCase();}).join(' e ')+'.</li>'+
+  '<li><b>'+ins+' dos '+SOC.length+' pisos sociais</b> ainda não são alcançados por toda a população. Os maiores déficits estão em '+SOC.slice().sort(function(a,b){return b.s-a.s;}).slice(0,3).map(function(e){return e.n.toLowerCase();}).join(', ').replace(/, ([^,]*)$/,' e $1')+'.</li>'+
+  '<li>O território, portanto, está fora do espaço seguro e justo pelos dois lados: ultrapassa limites ecológicos sem ter garantido o mínimo social para todos. Isso reforça a leitura da lente de capitais: a riqueza mineral ainda não se converteu nem em proteção da natureza nem em pisos sociais completos.</li>';
+});}
 var feito=false;
-function check(){var s=document.getElementById('v-avaliacao');if(s&&s.classList.contains('on')&&!feito){feito=true;idsc();matriz(capitais());}}
+function check(){var s=document.getElementById('v-avaliacao');if(s&&s.classList.contains('on')&&!feito){feito=true;idsc();matriz(capitais());donut();}}
 var v=document.getElementById('v-avaliacao');if(v&&window.MutationObserver)new MutationObserver(check).observe(v,{attributes:true,attributeFilter:['class']});
 check();
 })();

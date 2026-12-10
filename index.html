@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="PromoSAT-OP">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=59">
+<link rel="stylesheet" href="css/painel.css?v=61">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=2">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icones-site/favicon-16x16.png?v=2">
@@ -254,9 +254,9 @@
       <li><b>2. Direção das tendências</b> (teste de Mann-Kendall nos indicadores do painel): o que está melhorando e o que está piorando? <span class="pt-sit good">disponível em <button class="linkbtn lk" data-goto="indicadores">Indicadores</button></span></li>
       <li><b>3. Capitais e riqueza mineral</b>: a renda da mineração está virando outro tipo de riqueza, e o capital natural crítico (campos rupestres, cangas, espécies endêmicas, nascentes) está protegido? <span class="pt-sit good">disponível abaixo</span></li>
       <li><b>4. Comparação com municípios parecidos</b>: estamos melhor ou pior que os vizinhos mineradores? Já aparece em vários temas, como <button class="linkbtn lk" data-goto="diversificacao">Diversificação econômica</button>. <span class="pt-sit warn">a sintetizar</span></li>
-      <li><b>5. Pisos sociais e tetos ecológicos</b> (a "economia donut" adaptada à cidade): estamos num espaço seguro e justo? <span class="pt-sit warn">próxima etapa</span></li>
+      <li><b>5. Pisos sociais e tetos ecológicos</b> (a "economia donut" adaptada à cidade): estamos num espaço seguro e justo? <span class="pt-sit good">disponível abaixo</span></li>
     </ul>
-    <p class="sub" style="margin:10px 0 0">As lentes prontas já estão reunidas na matriz de convergência abaixo. A lente 5 entra numa próxima etapa.</p>
+    <p class="sub" style="margin:10px 0 0">As lentes 1 a 4 estão reunidas na matriz de convergência abaixo. A lente 5 tem um formato próprio, o donut, mais adiante nesta página.</p>
   </div>
   <div class="card" style="margin:0 0 16px">
     <h3>Matriz de convergência</h3>
@@ -317,6 +317,23 @@
         <li><b>A CFEM não é toda a renda mineral.</b> A mineração também gera ICMS, salários e compras locais, que não entram nesta conta. A CFEM é usada aqui porque a lei a define como compensação pelo esgotamento do recurso.</li>
         <li><b>Dinheiro não tem carimbo.</b> O investimento da Prefeitura é pago com todas as receitas. A razão mostra se o município, no conjunto, repõe em capital o que extrai, não onde a CFEM foi gasta.</li>
         <li><b>Área não é qualidade.</b> O MapBiomas mede a extensão da vegetação nativa, não o seu estado de conservação nem a sua importância para a água ou para as espécies ameaçadas.</li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="margin:22px 0 8px">Lente 5 · Pisos sociais e tetos ecológicos (o donut)</h3>
+  <p class="sub" style="margin:0 0 10px">Inspirada na "economia donut", de Kate Raworth, adaptada a cidades pela metodologia <i>City Portrait</i> (Thriving Cities Initiative e Doughnut Economics Action Lab). O anel verde é o espaço seguro e justo: por dentro, ninguém deve ficar abaixo dos <b>pisos sociais</b>; por fora, o território não deve ultrapassar os <b>tetos ecológicos</b>. As cunhas vermelhas para dentro mostram quanto falta para o piso; as de fora, quanto o teto é ultrapassado. Os pisos e tetos vêm de leis, metas nacionais e compromissos já assumidos, para não depender de escolhas do PromoSAT-OP.</p>
+  <div class="grid g2">
+    <div class="card" style="grid-column:1/-1"><h3>O donut de Ouro Preto</h3><div id="dnBox" style="max-width:600px;margin:0 auto"><p class="sub">Carregando…</p></div><p class="sub" style="margin:6px 0 0">Anel verde: o espaço seguro e justo. Números (1 a 11): tetos ecológicos. Letras (A a K): pisos sociais. Veja a correspondência nas tabelas.</p></div>
+    <div class="card" style="grid-column:1/-1"><h3>Como ler</h3><ul class="pt-list" id="dnLer" style="margin-bottom:0"></ul></div>
+    <div class="card" style="grid-column:1/-1"><div id="dnTab" style="overflow:auto"></div>
+      <div class="src"><span>IDSC-BR (pisos sociais), indicadores do PromoSAT-OP (tetos), SEEG (emissões) e NDC do Brasil</span></div></div>
+    <div class="card" style="grid-column:1/-1">
+      <h3>Limites desta lente</h3>
+      <ul class="pt-list" style="margin-bottom:0">
+        <li><b>Tetos locais, não planetários.</b> O donut original usa limites do planeta. Aqui, os tetos são metas e leis que se aplicam ao município (desmatamento zero, Marco do Saneamento, meta de perdas de água), e o teto do clima reparte a meta nacional pelas emissões do município em 2005. A pegada de consumo dos moradores, que ocorre fora do território, ainda não entra.</li>
+        <li><b>Emissões brutas contra meta líquida.</b> As emissões do SEEG para o município são brutas, enquanto a meta brasileira é de emissões líquidas, o que torna o teto do clima mais exigente.</li>
+        <li><b>Tamanho das cunhas.</b> Nos pisos, a cunha cheia equivale a 50% ou mais da população ou da meta sem atendimento. Nos tetos com valor numérico, a cunha cheia equivale a ultrapassar o teto em 100% ou mais; nos demais, segue a situação do indicador (distante ou próximo da referência).</li>
+        <li><b>Dados de anos diferentes.</b> Cada linha das tabelas mostra o ano da informação.</li>
       </ul>
     </div>
   </div>
@@ -1374,7 +1391,7 @@
 <script src="js/qualidade.js?v=4"></script>
 <script src="js/saude.js?v=5"></script>
 <script src="js/biofisico.js?v=7"></script>
-<script src="js/avaliacao.js?v=10"></script>
+<script src="js/avaliacao.js?v=12"></script>
 <script src="js/diversificacao.js?v=2"></script>
 <script src="js/iqa.js?v=1"></script>
 <script src="js/custos.js?v=3"></script>
