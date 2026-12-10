@@ -1,5 +1,10 @@
 name: explorar-fotos
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        required: false
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -7,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q pillow && python scripts/tmp/fotos_reels.py
+      - run: mkdir -p tmp_reels && curl -sfL -o tmp_reels/narr.mp3 "${{ github.event.inputs.url }}"
       - run: |
           git config user.name "PromoSAT-OP"; git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add tmp_reels && git commit -q -m "Fotos temporárias para Reels [skip ci]" && for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 10; done
+          git add tmp_reels && git commit -q -m "Temporário para Reels [skip ci]" && for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 10; done
