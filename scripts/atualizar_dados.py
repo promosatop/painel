@@ -2020,6 +2020,84 @@ def servicos_saude():
     return novo != antigo, f"{len(feats)} estabelecimentos (atenção básica {n['basica']}, urgência e hospitais {n['urgencia']}, especializados {n['especializada']})"
 
 
+# ---------------------------------------------------------------- uso do solo (MapBiomas) para "o que tem dentro" no mapa
+USO_GRUPOS = [  # (nome, cor, códigos da legenda do MapBiomas)
+    ("Floresta e cerrado", (31, 141, 73), {3, 4, 5, 6, 49}),
+    ("Campos e afloramentos rochosos", (214, 188, 116), {11, 12, 13, 29, 32, 50}),
+    ("Silvicultura (eucalipto, pinus)", (122, 89, 0), {9}),
+    ("Pastagem", (237, 222, 142), {15}),
+    ("Agricultura e mosaico de usos", (233, 116, 237), {14, 18, 19, 20, 21, 35, 36, 39, 40, 41, 46, 47, 48, 62}),
+    ("Área urbanizada", (212, 39, 30), {24}),
+    ("Mineração", (156, 0, 39), {30}),
+    ("Água", (37, 50, 228), {26, 31, 33}),
+    ("Outras áreas sem vegetação", (150, 150, 150), {22, 23, 25, 75}),
+]
+USO_BBOX = (-43.94, -20.64, -43.40, -20.15)
+
+
+def _uso_ano(ano):
+    from PIL import Image
+    cid = f"IDE__ide_1402_mg_uso_terra_mapbiomas_{ano}"
+    u = (WFS.replace("/wfs", "/wcs") + f"?service=WCS&version=2.0.1&request=GetCoverage&coverageId={cid}"
+         f"&subset=Long({USO_BBOX[0]},{USO_BBOX[2]})&subset=Lat({USO_BBOX[1]},{USO_BBOX[3]})&format=image/tiff")
+    b = get(u, timeout=300)
+    if not b.startswith((b"II*", b"MM\x00*")):
+        raise ValueError(f"MapBiomas {ano}: o servidor não devolveu um GeoTIFF")
+    im = Image.open(io.BytesIO(b))
+    tie, esc = im.tag_v2.get(33922), im.tag_v2.get(33550)
+    w, h = im.size
+    x0, y1 = tie[3], tie[4]
+    bounds = [[round(y1 - h * esc[1], 7), round(x0, 7)], [round(y1, 7), round(x0 + w * esc[0], 7)]]
+    return im, bounds
+
+
+def uso_solo():
+    """Cobertura e uso da terra do MapBiomas (via WCS da IDE-Sisema), em grade de 30 m, para o mapa calcular o que há numa área desenhada."""
+    import numpy as np
+    from PIL import Image
+    ultimo = None
+    for a in range(HOJE.year, HOJE.year - 4, -1):
+        try:
+            im, bounds = _uso_ano(a)
+            ultimo = a
+            break
+        except Exception:
+            continue
+    if not ultimo:
+        raise ValueError("nenhum ano recente do MapBiomas na IDE-Sisema")
+    lut = np.zeros(256, dtype=np.uint8)
+    for i, (_, _, cods) in enumerate(USO_GRUPOS, start=1):
+        for c in cods:
+            lut[c] = i
+    pal = [0, 0, 0] + [v for _, cor, _ in USO_GRUPOS for v in cor]
+    pal += [0] * (768 - len(pal))
+    arquivos, mudou = {}, False
+    for ano, (img, bnd) in ((ultimo, (im, bounds)), (1985, _uso_ano(1985))):
+        a = np.array(img)
+        if a.ndim != 2 or a.max() == 0:
+            raise ValueError(f"MapBiomas {ano}: grade vazia")
+        g = Image.fromarray(lut[a.astype(np.uint8)], mode="P")
+        g.putpalette(pal)
+        buf = io.BytesIO()
+        g.save(buf, format="PNG", optimize=True, transparency=0)
+        nome = f"uso_solo_{ano}.png"
+        caminho = os.path.join(DADOS, nome)
+        antigo = open(caminho, "rb").read() if os.path.exists(caminho) else b""
+        if buf.getvalue() != antigo:
+            open(caminho, "wb").write(buf.getvalue())
+            mudou = True
+        arquivos[str(ano)] = {"png": "dados/" + nome, "bounds": bnd, "w": img.size[0], "h": img.size[1]}
+    meta = {"fonte": "MapBiomas, Coleção mais recente publicada na IDE-Sisema (WCS), 30 m. Classes agrupadas pelo PromoSAT-OP.",
+            "classes": [{"nome": n, "cor": "#%02x%02x%02x" % c} for n, c, _ in USO_GRUPOS],
+            "anos": arquivos, "recente": str(ultimo), "inicial": "1985"}
+    novo = json.dumps(meta, ensure_ascii=False, separators=(",", ":"))
+    caminho = os.path.join(DADOS, "uso_solo.json")
+    antigo = open(caminho, encoding="utf-8").read() if os.path.exists(caminho) else ""
+    if novo != antigo:
+        open(caminho, "w", encoding="utf-8").write(novo)
+        mudou = True
+    return mudou, f"MapBiomas {ultimo} e 1985, {im.size[0]}×{im.size[1]} células"
+
 
 FONTES = [
     ("Cadastro estadual de barragens (IDE-Sisema)", "mineracao_barragens.csv", barragens),
@@ -2045,6 +2123,7 @@ FONTES = [
     ("GBIF: registros de ocorrência e espécies ameaçadas (IUCN)", "biodiversidade_resumo.csv", biodiversidade),
     ("SICONFI, IBGE (CEMPRE) e Comex Stat: dependência da mineração", "diversificacao_indice.csv", diversificacao),
     ("CNES (Ministério da Saúde): estabelecimentos de saúde no mapa", "mapa_saude.json", servicos_saude),
+    ("MapBiomas (via IDE-Sisema): uso do solo em grade para o mapa", "uso_solo.json", uso_solo),
 ]
 # CFEM por substância: o servidor da ANM derruba o download a partir do GitHub Actions
 # (conexão reiniciada). A função cfem() fica disponível para rodar à mão:
