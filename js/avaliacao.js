@@ -108,7 +108,7 @@ function matriz(capP){Promise.all([get('dados/idsc_ods.csv'),get('dados/indicado
    L.push([dm>=5?1:dm<=-5?-1:0,T.ods.map(function(o){return 'ODS '+o+': '+nf(sc('Ouro Preto',o),0)+' (MG '+nf(sc('Mediana de Minas Gerais',o),0)+')';}).join('; ')]);}else L.push(null);
   // lente 2
   var vs=[],n=0,pi=0,di=0;T.ind.forEach(function(id){var r=IND.find(function(x){return x.id===id;});if(!r||r.situacao==='sem_dados')return;n++;if(SITV[r.situacao]!==undefined){vs.push(SITV[r.situacao]);if(r.situacao==='distante')di++;}if(TENV[r.tendencia]!==undefined){vs.push(TENV[r.tendencia]);if(r.tendencia==='piorando')pi++;}});
-  if(vs.length){var m=vs.reduce(function(a,b){return a+b;},0)/vs.length;L.push([m>0.33?1:m<-0.33?-1:0,n+' indicadores: '+di+' distantes da referência, '+pi+' piorando']);}else L.push(null);
+  if(vs.length){var m=vs.reduce(function(a,b){return a+b;},0)/vs.length;L.push([m>0.33?1:m<-0.33?-1:0,n+(n===1?' indicador: ':' indicadores: ')+di+(di===1?' distante':' distantes')+' da referência, '+pi+' piorando']);}else L.push(null);
   // lente 3
   if(T.cap&&CAP[T.cap]!==undefined){var v=T.cap==='reinv'?(CAP.reinv>=100?1:CAP.reinv>=70?0:-1):CAP[T.cap];L.push([v,CAP[T.cap+'Txt']]);}else L.push(null);
   // lente 4: posição entre os sete municípios mineradores
@@ -126,7 +126,7 @@ function matriz(capP){Promise.all([get('dados/idsc_ods.csv'),get('dados/indicado
  var pri=rows.filter(function(r){return r.conv[2]==='Prioridade';}).map(function(r){return r.T.t.toLowerCase();}),div=rows.filter(function(r){return r.conv[1]==='Divergem';}).map(function(r){return r.T.t.toLowerCase();}),forte=rows.filter(function(r){return r.conv[2]==='Ponto forte';}).map(function(r){return r.T.t.toLowerCase();});
  var lista=function(a){return a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:(a[0]||'nenhum');};
  document.getElementById('mxSint').innerHTML='<li><b>Onde as lentes concordam que há problema:</b> '+lista(pri)+'. São conclusões que não dependem da metodologia escolhida.</li>'+
-  '<li><b>Onde as lentes divergem:</b> '+lista(div)+'. Uma lente mostra avanço e outra mostra perda. Essas são as perguntas que a avaliação técnica não resolve sozinha e que devem ir para o debate público: o que pesa mais, a comparação com outros municípios ou a perda absoluta no território?</li>'+
+  '<li><b>Onde as lentes divergem:</b> '+lista(div)+'. Uma lente mostra avanço e outra mostra problema, quase sempre porque uma olha a posição de Ouro Preto em relação a outros municípios e a outra olha a evolução ou as perdas no próprio território. Essas são as perguntas que a avaliação técnica não resolve sozinha e que devem ir para o debate público: o que pesa mais?</li>'+
   '<li><b>Pontos fortes confirmados por mais de uma lente:</b> '+lista(forte)+'.</li>';
 });}
 var feito=false;
