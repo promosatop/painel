@@ -1,0 +1,125 @@
+codigo,ods,indicador,unidade,valor,ano,situacao,nota_0a100,meta,fonte
+SDG1_1_P_F_CU,1,Famílias inscritas no Cadastro Único para programas sociais (%),%,57.868,2025,grandes desafios,20.6,96,"MDS/Ministério do Desenvolvimento e Assistência Social, Família e Combate a Fome/VIS Data 3 beta"
+SDG1_3_COBBF,1,Percentual de pessoas inscritas no Cadastro Único que recebem Bolsa Família,%,39.599,2025,grandes desafios,22.6,96.6,"MDS/Ministério do Desenvolvimento e Assistência Social, Família e Combate a Fome/VIS Data 3 beta"
+SDG1_4_PBF,1,Percentual de pessoas abaixo da linha da pobreza no Cadastro Único pós Bolsa Família,%,3.232,2025,desafios significativos,67.7,0,"MDS/Ministério do Desenvolvimento e Assistência Social, Família e Combate a Fome/VIS Data 3 beta"
+SDG1_4_R_1_4_SM,1,Pessoas com renda de até 1/4 do salário mínimo (%),%,1.323,2022,meta atingida,92.5,0.18,IBGE/Censo Demográfico 2010; 2022
+SDG2_1_OBS_INF,2,Obesidade infantil (%),%,3.29,2025,meta atingida,83.6,0,DataSUS/Relatórios públicos consolidados do SISVAN
+SDG2_2_P_NV_BPN,2,Baixo peso ao nascer (%),%,10.198,2024,desafios significativos,21.6,0,DataSUS/SINASC
+SDG2_3_DSNT_INF,2,Desnutrição infantil (%),%,0.56,2025,meta atingida,88.8,0,SISVAN
+SDG2_8_AGR_FAM,2,Produtores de agricultura familiar com apoio do PRONAF (%),%,60.989,2017,desafios significativos,58.5,100,IBGE/Censo Agropecuário 2017
+SDG2_9_AGR_ORG,2,Estabelecimentos que praticam agricultura orgânica (%),%,10.302,2017,meta atingida,51.5,20,IBGE/Censo Agropecuário 2017
+SDG3_1_C_VCN,3,Cobertura vacinal (%),%,96.208,2025,meta atingida,93.7,100,"DataSUS/CGPNI - Coordenação Geral do Programa Nacional de Imunizações (2015-2022); Ministério da Saúde, RNDS-Rede Nacional de Dados em Saúde (2023-2025)"
+SDG3_13_SCD,3,Mortalidade por suicídio (100 mil habitantes),100 mil habitantes,1.289,2024,meta atingida,97.1,0,DataSUS/SIM/Óbitos por causas externas
+SDG3_15_T_M_INF,3,Mortalidade infantil (crianças menores de 1 ano) (mil nascidas vivas),mil nascidas vivas,11.331,2024,meta atingida,74.8,0,DataSUS/SINASC
+SDG3_16_M_MAT,3,Mortalidade materna (mil nascidos vivos),mil nascidos vivos,0,2024,meta atingida,100,0,DataSUS/SINASC
+SDG3_17_T_M_5A,3,"Mortalidade na infância (número de óbitos infantis com 0 a 4 anos de idade, por mil nascidos vivos)",mil nascidas vivas,11.331,2024,meta atingida,77.3,0,DataSUS/SIM; DataSUS/SINASC
+SDG3_18_T_M_NT,3,Mortalidade neonatal (crianças de 0 a 27 dias) (mil nascidas vivas),mil nascidas vivas,8.499,2024,meta atingida,76.4,0,DataSUS/SINASC
+SDG3_19_T_M_AIDS,3,Mortalidade por Aids (100 mil habitantes),100 mil habitantes,1.289,2024,meta atingida,93.2,0,DataSUS/SIM; IBGE/Censo 2022
+SDG3_2_INC_DNG,3,Incidência de dengue (100 mil habitantes),100 mil habitantes,84.709,2025,meta atingida,98.4,0,DataSUS/SINAN; IBGE/Censo 2022
+SDG3_22_T_M_DC,3,Mortalidade prematura por doenças crônicas não-transmissíveis (100 mil habitantes de 30 a 69 anos),100 mil habitantes,280.586,2024,desafios permanecem,61.8,21.7,DataSUS/SIM; IBGE/Censo 2022
+SDG3_27_DSP_SAU,3,"Orçamento municipal para a saúde (em reais, per capita)",Reais per capita,2743.639,2024,meta atingida,54.8,4680,SICONFI-FINBRA/Despesas por Função; IBGE/Censo 2022
+SDG3_29_SF,3,População atendida por agentes comunitários de saúde (de saúde da família) (%),%,97.07,2025,meta atingida,97.1,100,DataSUS/E-Gestor
+SDG3_3_HPT,3,Detecção de hepatite (100 mil habitantes),100 mil habitantes,6.468,2023,meta atingida,90.8,0,DataSUS/SINAN; DataSUS/Estimativas populacionais
+SDG3_3_P_NV_7PN,3,Pré-natal insuficiente (%),%,13.598,2024,desafios permanecem,77,0,DataSUS/SINASC
+SDG3_32_UBS,3,Unidades Básicas de Saúde (mil habitantes),mil habitantes,0.552,2025,meta atingida,100,0.55,DataSUS/Cadastro Nacional de Estabelecimentos de Saúde; IBGE/Censo 2022
+SDG3_6_ID_MD_M,3,Idade média ao morrer,Anos,70.057,2023,meta atingida,75.3,75,DataSUS/SIM
+SDG3_8_GRV,3,Gravidez na adolescência (%),%,10.198,2024,desafios permanecem,66.9,0,DataSUS/SINASC
+SDG3_9_INC_TRB,3,Incidência de tuberculose (100 mil habitantes),100 mil habitantes,10.309,2024,desafios permanecem,93.1,0,DataSUS/SINAN; DataSUS/Estimativas populacionais
+SDG4_1_P_EF_INT,4,"Acesso à internet nas escolas do ensino fundamental e médio, na rede pública (%)",%,97.5,2025,meta atingida,96.9,100,INEP/Censo Escolar
+SDG4_4_PCT_CRECHE,4,Percentual de crianças de 0 a 3 anos matrículadas em creches,%,44.713,2025,desafios significativos,30.9,100,INEP/Censo Escolar; DataSUS/Estimativas Populacionais; IBGE/Censo 2022
+SDG4_13_P_E_ACS,4,Escolas com dependências adequadas a pessoas com deficiência (%),%,42.105,2025,desafios permanecem,42.1,100,INEP/Censo Escolar
+SDG4_14B_P_E_AEE,4,Escolas com recursos para Atendimento Educacional Especializado (taxa),mil matrículas,0.612,2025,desafios significativos,16.6,3.685,INEP/Censo Escolar
+SDG4_15_IDEB_AF,4,Índice de Desenvolvimento da Educação Básica (IDEB) - anos finais (IN),IN,4.6,2023,desafios permanecem,37.9,7.38,MEC/IDEB
+SDG4_16_IDEB_AI,4,Índice de Desenvolvimento da Educação Básica (IDEB) - anos iniciais (IN),IN,5.5,2023,desafios significativos,32.8,8.98,MEC/IDEB
+SDG4_17_JV_EM,4,Jovens entre 18 e 19 anos de idade com ensino médio concluído (%),%,58.838,2022,desafios permanecem,56.7,100,IBGE/Censo Demográfico 2022
+SDG4_18_D_SUP_EI,4,Professores com formação em nível superior - Educação Infantil - rede pública (%),%,92,2025,meta atingida,86.7,100,INEP/Censo Escolar
+SDG4_19_D_SUP_EF,4,Professores com formação em nível superior - Ensino Fundamental - rede pública (%),%,95.9,2025,desafios permanecem,88.3,100,INEP/Censo Escolar
+SDG4_26_R_M_D_PE,4,Razão entre o número de matrículas e professores na pré-escola (taxa),Taxa,10.039,2025,meta atingida,99.8,10,INEP/Censo Escolar; Base Única (No. de matrículas)
+SDG4_27_R_M_D_EF,4,Razão entre o número de matrículas e professores no ensino fundamental (taxa),Taxa,11.504,2025,meta atingida,100,12,INEP/Censo Escolar; Base Única (No. de matrículas)
+SDG4_3_TDI_EF_RP,4,Taxa de distorção idade-série no Ensino Fundamental - rede pública,Taxa,7.2,2025,meta atingida,85,0,INEP/Censo Escolar
+SDG4_5_T_AN_15A,4,Analfabetismo na população com 15 anos ou mais (%),%,3.65,2022,desafios permanecem,87.8,0,IBGE/Censo Demográfico 2022
+SDG4_6_EQP_CUL,4,"Centros culturais, casas e espaços de cultura (100 mil habitantes)",100 mil habitantes,29.404,2021,desafios permanecem,8.2,358.83,IBGE/MUNIC - Pesquisa de Informações Básicas Municipais 2021
+SDG4_7_FR_E_4A17_AJ,4,Crianças e jovens de 4 a 17 anos na escola (%),%,96.406,2022,meta atingida,80,100,IBGE/Censo Demográfico
+SDG5_3_M_JV_NENT,5,Mulheres jovens de 15 a 24 anos de idade que não estudam nem trabalham (%),%,23.405,2010,desafios permanecem,51.2,0.83,IBGE/Censo Demográfico 2010
+SDG5_4_P_VRDR,5,Presença de vereadoras na Câmara Municipal (%),%,6.667,2024,grandes desafios,0,50,TSE
+SDG5_6_RND_GEN,5,Desigualdade de salário por sexo (salário de mulheres / salário de homens),Razão,0.882,2024,desafios permanecem,76.4,1,RAIS/MTE
+SDG5_7_JV_NENT,5,Diferença percentual entre jovens mulheres e homens que não estudam e nem trabalham (p.p.),Pontos percentuais,9.286,2010,desafios significativos,62.9,0,IBGE/Censo Demográfico 2010
+SDG5_8_TX_FMNC,5,Taxa de feminicídio (100 mil mulheres),100 mil mulheres,0,2024,meta atingida,100,0,DataSUS/SIM; DataSUS/Estimativas Populacionais; IBGE/Censo 2022
+SDG6_1_IN_DRSAI,6,Doenças relacionadas ao saneamento ambiental inadequado (100 mil habitantes),100 mil habitantes,26.953,2025,meta atingida,97.2,0,DataSUS/SIH
+SDG6_4_PRD_AG,6,Perda de água tratada na distribuição,IN,39.33,2024,desafios significativos,46.1,0,SINISA/Ministério das Cidades
+SDG6_7_ESG_SAN,6,População atendida com esgotamento sanitário (%),%,70.19,2023,meta atingida,70.2,100,SINISA/Ministério das Cidades
+SDG6_8_CLT_DML,6,Índice de tratamento de esgoto (%),%,1.85,2024,grandes desafios,1.9,100,SINISA/Ministério das Cidades
+SDG6_6_SERV_AG,6,População total atendida com abastecimento de água (%),%,85.15,2024,meta atingida,85.2,100,SINISA/Ministério das Cidades
+SDG7_2_ENRG,7,Domicílios com acesso à energia elétrica (%),%,99.587,2010,meta atingida,97.9,100,IBGE/Censo Demográfico 2010
+SDG7_3_VNLENER,7,Vulnerabilidade Energética,IN,0.27,2019,meta atingida,92.6,0.23,AdaptaBrasil
+SDG8_2_OCP_INF,8,População ocupada entre 10 e 17 anos (%),%,5.129,2022,meta atingida,87.6,0,IBGE/Censo Demográfico 2010
+SDG8_2_PIB_CPT,8,PIB per capita (R$ per capita),R$ per capita,90426.62,2023,meta atingida,100,56000,IBGE/PIB dos municipios
+SDG8_3_T_DSC,8,Desemprego (taxa),Taxa,3.794,2022,desafios permanecem,75.6,0,IBGE/Censo Demográfico 2010 e 2022
+SDG8_4_T_DSC_JV,8,Desemprego de jovens (taxa),Taxa,7.301,2022,desafios permanecem,71,0,IBGE/Censo Demográfico 2010 e 2022
+SDG8_7_P_JV_NENT,8,Jovens de 15 a 24 anos de idade que não estudam nem trabalham (%),%,18.629,2010,desafios permanecem,53.3,1.61,IBGE/Censo Demográfico 2010
+SDG8_9_T_OCUP_FORM,8,Ocupação formal das pessoas com 16 anos ou mais de idade (taxa),%,34.717,2024,grandes desafios,0,91.81,RAIS/MTE; Censo 2022
+SDG9_1_INFRA,9,Investimento público em infraestrutura urbana por habitante (R$ per capita),R$ per capita,48.71,2024,grandes desafios,0,4091.13,SICONFI-FINBRA/IBGE CENSO 2022
+SDG9_2_EMP_INT,9,Participação dos empregos formais em atividades intensivas em conhecimento e tecnologia (%),%,5.164,2024,desafios significativos,11.9,43.28,RAIS/MTE
+SDG10_1_PREN20,10,Renda municipal apropriada pelos 20% mais pobres (%),%,3.86,2010,grandes desafios,12.8,20,Atlas do Desenvolvimento Humano no Brasil
+SDG10_2_GINI,10,Coeficiente de Gini (IN),IN,0.5,2010,grandes desafios,36.6,0.275,Atlas do Desenvolvimento Humano no Brasil
+SDG10_20_MINF,10,Diferença na taxa de mortalidade infantil entre crianças nascidas de mães PP e BA,Diferença (entre taxas) (por 1.000 nascidos vivos),-23.216,2024,meta atingida,100,0,DataSUS/SINASC
+SDG10_21_GRV,10,Diferença na taxa de gravidez na adolescência entre mães PP e BA,Diferença (entre taxas) (%),59.356,2024,grandes desafios,0,0,DataSUS/SINASC
+SDG10_22_ADER,10,Diferença na taxa de distorção idade-série nos anos iniciais do Ensino Fundamental entre PP e B,Diferença (em anos),1.1,2025,desafios permanecem,45,0,INEP/ Censo Escolar 2024
+SDG10_23_ADER,10,Diferença na taxa de distorção idade-série nos anos finais do Ensino Fundamental entre PP e B,Diferença (em anos),5.1,2025,grandes desafios,0,0,INEP/Censo Escolar 2024
+SDG10_3_RZHOM,10,Diferença na taxa de homicídios entre PP e BA,Diferença (entre taxas) (por 100 mil indivíduos),3.786,2024,grandes desafios,24.3,0,DataSUS/SIM; IBGE/Censo Demográfico IBGE
+SDG10_DIF_FEM_NNN,10,Diferença na taxa de feminicídio de mulheres PPI e BA,Diferença (entre taxas) (por 100 mil indivíduos),0,2024,meta atingida,100,0,DataSUS/SIM
+SDG10_HM_JUV_NNN,10,Diferença na taxa de homicídio juvenil masculino entre jovens PPI e BA,Diferença (entre taxas) (por 100 mil indivíduos),0,2024,meta atingida,100,0,DataSUS/SIM
+SDG10_6_RND_NGR,10,Razão do rendimento médio real (PP/BA),Razão (R$),0.744,2022,desafios permanecem,63.4,1,IBGE/Censo Demográfico 2010
+SDG10_4_ACEQP,10,Acesso a equipamentos da atenção básica à saúde,%,0,2019,meta atingida,100,0,IBGE/Censo Demográfico 2010
+SDG10_35_VLC_LGBT,10,Violência contra a população LGBTQIA+ (100 mil habitantes),100 mil habitantes,0.027,2025,meta atingida,99.9,0,Disque Direitos Humanos (Disque 100)/Ministério dos Direitos Humanos e Cidadania; IBGE/Censo Demográfico 2022
+SDG10_PVCM_NNN,10,Percentual de vereadores eleitos PPI,%,66.667,2024,meta atingida,100,50,TSE
+SDG11_3_VN1H,11,Percentual da população de baixa renda com tempo de deslocamento ao trabalho superior a uma hora (%),%,9.838,2022,desafios permanecem,71.9,0,Atlas do Desenvolvimento Humano no Brasil
+SDG11_33_M_TRNS,11,Mortes no trânsito (100 mil habitantes),100 mil habitantes,13.365,2024,desafios permanecem,81.7,0,DataSUS/SIM/Óbitos por causas externas
+SDG11_4_P_P_SUBN,11,População residente em favelas e comunidades urbanas (%),%,0,2022,meta atingida,100,0,IBGE/Aglomerados Subnormais (2019); IBGE/Censo Demográfico 2022
+SDG11_5_DMC_FVL,11,Domicílios em favelas e comunidades urbanas (%),%,0,2022,meta atingida,100,0,IBGE/Aglomerados Subnormais (2019); IBGE/Censo Demográfico 2022
+SDG11_5_EQP_ESP,11,Equipamentos esportivos municipais (100 mil habitantes),100 mil habitantes,5.346,2021,grandes desafios,3.8,142.51,IBGE/MUNIC - Pesquisa de Informações Básicas Municipais - versão 2021
+SDG11_6_NGR_SUBN,11,Percentual da população PP em favelas e comunidades urbanas (%),%,,,,,0,IBGE/Censo Demográfico 2010
+SDG12_2_RSD_SLD,12,Resíduos sólidos domiciliares coletados per capita (kg/ dia/ hab),kg/dia/habitante,0.68,2024,meta atingida,100,1,SINISA/Ministério das Cidades
+SDG12_3_RSUREC,12,Recuperação de resíduos sólidos urbanos coletados seletivamente,%,1.85,2024,grandes desafios,3.1,60.01,SINISA/Ministério das Cidades
+SDG12_9_CLT_SEL,12,População atendida com coleta seletiva (%),%,15.79,2024,grandes desafios,15.8,100,SINISA/Ministério das Cidades
+SDG13_2_CO2,13,Emissões de CO²e per capita,ton de CO²e per capita,6.464,2024,grandes desafios,67.7,0,Sistema de Estimativas de Emissões e Remoções de Gases de Efeito Estufa (SEEG); IBGE/Censo Demográfico 2022
+SDG13_3_FCCLR,13,Concentração de focos de queimadas,mil focos,0.132,2025,meta atingida,91.9,0,INPE-Programa Queimadas-Dados Abertos-Focos de Queimadas e Incêndios
+SDG13_4_PREV,13,Estratégias para gestão de riscos e prevenção a desastres ambientais,%,72,2020,desafios permanecem,72,100,IBGE/MUNIC - Pesquisa de Informações Básicas Municipais
+SDG13_PDAR,13,Proporção de domicílios em áreas de risco,,1,2018,grandes desafios,0,0,"Sistema de Informações e Análises sobre Impactos das Mudanças Climáticas - AdaptaBrasil MCTI.
+
+
+
+
+
+
+
+IBGE, Instituto Brasileiro de Geografia e Estatística. População em áreas de risco no Brasil. Rio de Janeiro, RJ: IBGE, 2018.IBGE, Instituto Brasileiro de Geografia e Estatística. População em áreas de risco no Brasil. Rio de Janeiro, RJ: IBGE, 2018.
+
+
+
+
+
+
+
+PBMC, 2016: Mudanças Climáticas e Cidades. Relatório Especial do Painel Brasileiro de Mudanças Climáticas [Ribeiro, S.K., Santos, A.S. (Eds.)]. PBMC, COPPE – UFRJ. Rio de Janeiro, Brasil. 98p.
+
+
+
+
+
+
+
+INTERGOVERNMENTAL PANEL ON CLIMATE CHANGE - IPCC. Climate Change 2014: Synthesis Report. Working Groups I, II and III to the Fifth Assessment Report of the Intergovernmental Panel on Climate Change [Core Writing Team, R.K. Pachauri and L.A. Meyer (eds.)]. IPCC, Geneva, Switzerland, 151 pp."
+SDG13_6_TRNS_SL,13,Percentual do município desflorestado (%),%,0.199,2023,desafios permanecem,86.7,0,MapBiomas
+SDG14_1_ESGT,14,"Esgoto tratado antes de chegar ao mar, rios e córregos (%)",%,0,2013,grandes desafios,0,100,Atlas Esgotos/SNIRH/ANA
+SDG15_2_FLOR,15,Hectare de áreas florestadas e naturais por habitante,Ha/hab,1.104,2024,grandes desafios,0.7,146.6,MapBiomas; IBGE/Censo Demográfico 2022
+SDG15_8_UNI_CNS,15,Unidades de conservação de proteção integral e uso sustentável (%),%,21.644,2025,desafios permanecem,21.6,100,Ministério do Meio Ambiente
+SDG15_PRTAMB,15,Grau de maturidade dos instrumentos de financiamento da proteção ambiental,%,80,2020,meta atingida,80,100,IBGE/MUNIC - Pesquisa de Informações Básicas Municipais
+SDG16_1_OB_HM,16,Homicídio juvenil masculino (100 mil habitantes),100 mil habitantes,0,2024,meta atingida,100,0,DataSUS/SIM
+SDG16_4_TX_HMC,16,Taxa de homicídio (100 mil habitantes),100 mil habitantes,2.673,2024,desafios significativos,93,0,DataSUS/SIM/Óbitos por causas externas
+SDG16_3_M_ARM_FG,16,Mortes por armas de fogo (100 mil habitantes),100 mil habitantes,2.673,2024,grandes desafios,0,0,DataSUS/SIM/Óbitos por causas externas
+SDG16_CRP,16,Grau de estruturação da política de controle interno e combate à corrupção,%,85.714,2019,meta atingida,85.7,100,IBGE/MUNIC - Pesquisa de Informações Básicas Municipais
+SDG16_DRTHMN,16,Grau de estruturação das políticas de participação e promoção de direitos humanos,%,57.143,2019,desafios permanecem,57.1,100,IBGE/MUNIC - Pesquisa de Informações Básicas Municipais
+SDG16_TRANSP,16,Grau de estruturação das políticas de transparência,%,66.667,2019,desafios permanecem,66.7,100,IBGE/MUNIC - Pesquisa de Informações Básicas Municipais
+SDG17_1_INVST_PB,17,Investimento público (R$ per capita),R$ per capita,2117.25,2024,meta atingida,93.8,2253.88,SICONFI
+SDG17_3_P_RC_TRB,17,Total de receitas municipais arrecadadas (%),%,13.656,2024,desafios permanecem,24.9,51.35,SICONFI
