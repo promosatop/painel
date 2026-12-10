@@ -1446,9 +1446,10 @@ def saude():
     out += _linhas_taxa("saude", "internacoes_drsai", s, P, 10000, "DATASUS/SIH, internações por local de residência")
     # 2. Mortalidade prematura (30 a 69 anos) por doenças crônicas não transmissíveis, SIM
     defi = "sim/cnv/obt10mg.def"; sels = _tn_form(defi)
-    arqs_sim = [v for v, l in sels["Arquivos"] if l.isdigit() and 2012 <= int(l) < ano_atual]
+    # o arquivo preliminar mais recente do SIM não respeita os filtros de causa no TabNet: só anos anteriores
     ult_sim = max(int(l) for v, l in sels["Arquivos"] if l.isdigit() and int(l) < ano_atual)
-    prelim = lambda a: "preliminar" if a >= ult_sim - 0 else "final"
+    arqs_sim = [v for v, l in sels["Arquivos"] if l.isdigit() and 2012 <= int(l) < ult_sim]
+    prelim = lambda a: "final"
     idades = _tn_ops(sels, "SFaixa_Etária", ["30 a 39", "40 a 49", "50 a 59", "60 a 69"])
     circ = _tn_ops(sels, "SCapítulo_CID-10", ["IX."])
     grupos = _tn_ops(sels, "SGrupo_CID-10", lambda l: l.startswith("Neoplasias malig") or l.startswith("Neopl malig") or l.startswith("Melanoma")
@@ -1466,14 +1467,8 @@ def saude():
     Pd = {k: {a: p3069[k] * P[k][a] / P[k][2022] for a in P[k] if P[k].get(2022)} for k in p3069}
     out += _linhas_taxa("saude", "mortalidade_prematura_dcnt", dcnt, Pd, 100000,
                         "DATASUS/SIM, óbitos por residência (CID-10 C00-C97, E10-E14, I00-I99, J30-J98, 30 a 69 anos)", prelim)
-    # 3. Dengue: casos prováveis por residência, SINAN
-    defi = "sinannet/cnv/denguebmg.def"; sels = _tn_form(defi)
-    arqs_d = [v for v, l in sels["Arquivos"] if l.isdigit() and int(l) < ano_atual]
-    rd, _ = _tabnet(defi, sels, "Município_de_residência", "Ano_1º_Sintoma(s)", "Casos_Prováveis", arqs_d, {})
-    sd = _tn_series(rd)
-    sd = {k: {a: v for a, v in d.items() if 2014 <= a < ano_atual} for k, d in sd.items()}
-    out += _linhas_taxa("saude", "dengue_casos_provaveis", sd, P, 100000, "DATASUS/SINAN, casos prováveis de dengue por residência",
-                        lambda a: "preliminar" if a >= ano_atual - 1 else "final")
+    # Dengue (SINAN): os totais anuais do TabNet vieram inconsistentes entre arquivos (2024 quase zerado em MG);
+    # o indicador fica fora até ser conferido com o painel de arboviroses do Ministério da Saúde.
     if not any(r["local"] == "Ouro Preto" and r["indicador"] == "internacoes_drsai" for r in out):
         raise ValueError("sem dados de Ouro Preto no SIH")
     mudou = escrever("saude.csv", ["tema", "indicador", "local", "ano", "valor", "populacao", "taxa", "por", "situacao", "fonte"], out)
@@ -1550,9 +1545,9 @@ def seguranca():
                         lambda a: "parcial" if len(mv.get(a, ())) < 12 else "final")
     # 4 e 5. Homicídios (agressões e intervenções legais) e mortes no trânsito, SIM por residência
     defi = "sim/cnv/obt10mg.def"; sels = _tn_form(defi)
-    arqs = [v for v, l in sels["Arquivos"] if l.isdigit() and 2012 <= int(l) < ano_atual]
     ult = max(int(l) for v, l in sels["Arquivos"] if l.isdigit() and int(l) < ano_atual)
-    prelim = lambda a: "preliminar" if a >= ult else "final"
+    arqs = [v for v, l in sels["Arquivos"] if l.isdigit() and 2012 <= int(l) < ult]  # ver nota em saude()
+    prelim = lambda a: "final"
     for ind, labs, fonte in [("homicidios_sim", lambda l: l.startswith(". 110 ") or l.startswith(". 112 "), "DATASUS/SIM, óbitos por agressão e intervenção legal (X85-Y09, Y35-Y36), por residência"),
                              ("mortes_transito", lambda l: l.startswith(". 104 "), "DATASUS/SIM, óbitos por acidentes de transporte (V01-V99), por residência")]:
         rs, _ = _tabnet(defi, sels, "Município", "Ano_do_Óbito", "Óbitos_p/Residênc", arqs, {"SCausa_-_CID-BR-10": _tn_ops(sels, "SCausa_-_CID-BR-10", labs)})

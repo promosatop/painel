@@ -19,7 +19,7 @@ var T={
  participacao:{c:'#C2531B',n:'Participação'}};
 /* aba do site -> tema visual */
 var VIEW={saneamento:'agua',vegetacao:'vegetacao',atrativos:'atrativos',mineracao:'mineracao',riscos:'riscos',urbanizacao:'urbanizacao',patrimonio:'patrimonio',
- populacao:'populacao',desigualdade:'populacao',qualidade:'populacao',economia:'economia',participe:'participacao'};
+ populacao:'populacao',desigualdade:'populacao',qualidade:'populacao',saude:'populacao',seguranca:'populacao',economia:'economia',participe:'participacao'};
 function svg(k,cls){return '<svg class="'+(cls||'tc-ic')+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(I[k]||I.marca)+'</svg>';}
 window.PSAT_TEMAS={T:T,svg:svg,VIEW:VIEW};
 var css='.tc-ic{width:1.05em;height:1.05em;vertical-align:-.15em;flex:none}'

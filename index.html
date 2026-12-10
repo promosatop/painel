@@ -59,6 +59,8 @@
         <button role="menuitem" data-v="populacao" aria-selected="false">População</button>
         <button role="menuitem" data-v="desigualdade" aria-selected="false">Desigualdade</button>
         <button role="menuitem" data-v="qualidade" aria-selected="false">Qualidade de vida</button>
+        <button role="menuitem" data-v="saude" aria-selected="false">Saúde</button>
+        <button role="menuitem" data-v="seguranca" aria-selected="false">Segurança pública</button>
         <button role="menuitem" data-v="economia" aria-selected="false">Economia e finanças</button>
       </div>
     </div>
@@ -650,6 +652,57 @@
   </div>
 </section>
 
+<section class="view" id="v-saude">
+  <h2>Saúde</h2>
+  <p class="lead">Saúde também é questão territorial: depende de saneamento, de moradia segura, de ar e água limpos e do acesso a serviços. Esta página reúne indicadores de saúde com dados públicos do SUS (DATASUS), comparando Ouro Preto com Mariana, Itabirito e Minas Gerais. Como o município é pequeno, alguns casos a mais ou a menos mudam muito as taxas de um ano; por isso usamos médias de 3 anos.</p>
+  <div class="tiles" id="saTiles"></div>
+  <div class="grid g2">
+    <div class="card"><h3>Mortes prematuras por doenças crônicas (por 100 mil pessoas de 30 a 69 anos, média de 3 anos)</h3><p class="sub">Cada ponto é a média dos 3 anos que terminam no ano indicado. Doenças do coração e da circulação, cânceres, diabetes e doenças respiratórias crônicas, antes dos 70 anos. A meta dos ODS é reduzir essa taxa em um terço até 2030 (em relação a 2015).</p><div class="chart" id="cSaDcnt"></div><div class="src"><span>DATASUS/SIM (TabNet), óbitos por local de residência; denominador: Censo 2022 ajustado pela estimativa anual do IBGE · <a href="dados/saude.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSaDcnt">Ver dados</button></div><div class="tablewrap" id="t-cSaDcnt"></div></div>
+    <div class="card"><h3>Internações por doenças ligadas ao saneamento inadequado (por 10 mil habitantes)</h3><p class="sub">Diarreias e outras infecções intestinais, leptospirose, esquistossomose, dengue, febre amarela, leishmanioses, helmintíases e outras do grupo DRSAI. Picos coincidem com epidemias de dengue, como a de 2023.</p><div class="chart" id="cSaDrsai"></div><div class="src"><span>DATASUS/SIH (TabNet), internações no SUS por local de residência e ano de atendimento · <a href="dados/saude.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSaDrsai">Ver dados</button></div><div class="tablewrap" id="t-cSaDrsai"></div></div>
+    <div class="card">
+      <h3>Como ler</h3>
+      <ul class="pt-list" style="margin-bottom:0" id="saLer"></ul>
+      <div class="src"><span>Leitura PromoSAT-OP · veja também <button class="linkbtn lk" data-goto="qualidade">Qualidade de vida</button> (mortalidade infantil) e <button class="linkbtn lk" data-goto="saneamento">Água e saneamento</button></span></div>
+    </div>
+    <div class="card">
+      <h3>O que ainda não dá para medir</h3>
+      <ul class="pt-list" style="margin-bottom:0">
+        <li><b>Cobertura da Atenção Primária e cobertura vacinal:</b> os painéis públicos do Ministério da Saúde (e-Gestor APS e SI-PNI) não oferecem hoje uma forma estável de baixar os dados automaticamente. Entram assim que isso for resolvido.</li>
+        <li><b>Dengue e outras arboviroses:</b> os totais anuais do TabNet vieram inconsistentes entre os arquivos de anos diferentes. O indicador entra depois de conferido com o painel de arboviroses do Ministério da Saúde.</li>
+        <li><b>Diferenças entre bairros e distritos:</b> os dados do SUS publicados por município não permitem ver onde estão os casos dentro de Ouro Preto.</li>
+      </ul>
+      <div class="src"><span>Sugestões de dados? <button class="linkbtn lk" data-goto="participe">Participe!</button></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-seguranca">
+  <h2>Segurança pública</h2>
+  <p class="lead">A violência também se distribui de forma desigual no território e afeta a qualidade de vida, o turismo e o uso dos espaços públicos. Esta página reúne os registros oficiais da Secretaria de Justiça e Segurança Pública de Minas (Sejusp) e da Polícia Civil, e os óbitos registrados no SUS, comparando Ouro Preto com Mariana, Itabirito e Minas Gerais. Os números são do município como um todo: o painel não mostra crimes por bairro, para não estigmatizar lugares e pessoas.</p>
+  <div class="tiles" id="sgTiles"></div>
+  <div class="grid g2">
+    <div class="card"><h3>Crimes violentos registrados (por 100 mil habitantes)</h3><p class="sub">Indicador oficial de Minas: soma de 13 naturezas, como homicídios tentados e consumados, roubos, extorsões e estupros.</p><div class="chart" id="cSgCv"></div><div class="src"><span>Sejusp-MG, dados abertos (registros de ocorrência por município) · <a href="dados/seguranca.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSgCv">Ver dados</button></div><div class="tablewrap" id="t-cSgCv"></div></div>
+    <div class="card"><h3>Vítimas de homicídio (por 100 mil habitantes, média de 3 anos)</h3><p class="sub">Cada ponto é a média dos 3 anos que terminam no ano indicado. Homicídios consumados registrados pela polícia, pelo município onde o fato ocorreu. A meta dos ODS (16.1) é reduzir significativamente todas as formas de violência e as mortes relacionadas.</p><div class="chart" id="cSgHom"></div><div class="src"><span>Sejusp-MG, dados abertos (vítimas de homicídio consumado) · <a href="dados/seguranca.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSgHom">Ver dados</button></div><div class="tablewrap" id="t-cSgHom"></div></div>
+    <div class="card"><h3>Mortes no trânsito (por 100 mil habitantes, média de 3 anos)</h3><p class="sub">Cada ponto é a média dos 3 anos que terminam no ano indicado. Óbitos por acidentes de transporte de moradores de cada município. A meta dos ODS (3.6) é reduzir pela metade as mortes no trânsito.</p><div class="chart" id="cSgTran"></div><div class="src"><span>DATASUS/SIM (TabNet), óbitos por acidentes de transporte (V01–V99), por local de residência · <a href="dados/seguranca.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSgTran">Ver dados</button></div><div class="tablewrap" id="t-cSgTran"></div></div>
+    <div class="card"><h3>Vítimas de violência doméstica e familiar contra a mulher registradas (por 100 mil habitantes)</h3><p class="sub">Inclui ameaças, agressões, descumprimento de medida protetiva e outras naturezas. Mais registros podem significar mais violência, mas também mais confiança para denunciar.</p><div class="chart" id="cSgVd"></div><div class="src"><span>Polícia Civil de Minas Gerais e Sejusp-MG, dados abertos (violência contra a mulher) · <a href="dados/seguranca.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSgVd">Ver dados</button></div><div class="tablewrap" id="t-cSgVd"></div></div>
+    <div class="card">
+      <h3>Como ler</h3>
+      <ul class="pt-list" style="margin-bottom:0" id="sgLer"></ul>
+      <div class="src"><span>Leitura PromoSAT-OP</span></div>
+    </div>
+    <div class="card">
+      <h3>Cuidados com estes números</h3>
+      <ul class="pt-list" style="margin-bottom:0">
+        <li><b>Registro não é o mesmo que ocorrência.</b> Os registros policiais dependem de a vítima procurar a polícia e da atuação policial. Crimes como violência doméstica e estupro são muito subnotificados.</li>
+        <li><b>Duas fontes para homicídios.</b> A Sejusp conta as vítimas pelo local do fato; o SUS (SIM) conta os óbitos pela residência e pela causa básica, e deixa de fora as mortes de intenção indeterminada. Em Ouro Preto, o SIM registra menos homicídios que a Sejusp (<span id="sgSim">–</span>).</li>
+        <li><b>Números pequenos.</b> Com cerca de 75 mil habitantes, poucos casos mudam bastante a taxa de um ano. Por isso usamos médias de 3 anos onde a série permite.</li>
+        <li><b>Ano em curso.</b> Os dados de <span id="sgAnoParc">2026</span> ainda são parciais e não entram nos gráficos.</li>
+      </ul>
+      <div class="src"><span>Feminicídios não são mostrados: os números são pequenos e os registros públicos trazem datas, o que poderia identificar vítimas.</span></div>
+    </div>
+  </div>
+</section>
+
 <section class="view" id="v-populacao">
   <h2>População</h2>
   <p class="lead">Ouro Preto cresce devagar, envelhece mais rápido que os vizinhos e é majoritariamente negra. Saber quem mora no território, e onde, ajuda a ler quem sente os efeitos da mineração, da expansão urbana e dos riscos.</p>
@@ -775,6 +828,17 @@
 <section class="view" id="v-solucoes">
   <h2>Soluções: o que fazer, e quem pode fazer</h2>
   <p class="lead">O desenvolvimento de Ouro Preto não depende de frear a economia, mas de orientar a ocupação do território pela capacidade de suporte do ambiente e pelo bem-estar da população. As recomendações abaixo saem dos indicadores do relatório e estão organizadas por quem pode agir.</p>
+  <div class="card so-clima" id="plano-clima" style="margin-bottom:16px;border-left:5px solid var(--good,#2e7d32)">
+    <h3>Novidade: Ouro Preto ganha um Plano de Ação Climática</h3>
+    <p style="margin:0 0 10px;line-height:1.55">A Prefeitura, por meio da Secretaria Municipal de Meio Ambiente e Desenvolvimento Sustentável, entrega em <b>14 de dezembro de 2026</b> os produtos do projeto <b>Conformidade Climática de Ouro Preto</b>, desenvolvido com o ICLEI – Governos Locais pela Sustentabilidade. É uma resposta importante a vários problemas que este painel mostra, sobretudo os riscos de deslizamentos, inundações e chuvas extremas.</p>
+    <ul class="pt-list" style="margin-bottom:10px">
+      <li><b>Plano de Ação Climática</b>, com as ações para enfrentar os desafios do clima no município, e normativas climáticas para orientar as ações locais.</li>
+      <li><b>Análise de Risco e Vulnerabilidade Climática</b>, que ajuda a decidir onde agir primeiro, e <b>Inventário de Gases de Efeito Estufa</b>, que mostra de onde vêm as emissões do município.</li>
+      <li><b>Governança climática</b>, com o Fórum Permanente de Mudanças Climáticas de Ouro Preto (Decreto Municipal nº 9.256/2026), espaço de diálogo permanente com a sociedade, cujos membros tomam posse na mesma solenidade.</li>
+    </ul>
+    <p class="sub" style="margin:0">O trabalho foi construído com as secretarias municipais e em oficinas participativas. Quando os documentos forem publicados, o PromoSAT-OP vai incorporar as metas do plano aos indicadores e acompanhar sua execução, como já faz com o Plano de Redução de Riscos e o orçamento. Veja também: <button class="linkbtn lk" data-goto="riscos">Riscos e desastres</button> · <button class="linkbtn lk" data-goto="passivo">o passivo de investimentos</button>.</p>
+    <div class="src"><span>Fonte: Prefeitura de Ouro Preto, Secretaria Municipal de Meio Ambiente e Desenvolvimento Sustentável, Ofício Circular nº 2826/2026 (convite para a entrega do projeto Conformidade Climática, 4 dez. 2026).</span></div>
+  </div>
   <div class="card pv" id="passivo">
     <h3>O passivo de investimentos de Ouro Preto</h3>
     <p class="pv-lead">Só as pendências mais urgentes e administrativas, as obras de risco já mapeadas, um destino adequado para o lixo e os planos e projetos atrasados, já custariam <b>mais de um ano de todo o investimento da Prefeitura</b>. E esse é apenas o piso: as grandes obras que os problemas do território exigem ainda não têm conta pública, e custariam várias vezes isso.</p>
@@ -964,7 +1028,7 @@
     <p class="sub">Todas as instituições e bases usadas no painel, agrupadas por assunto. Os links levam aos portais oficiais, onde os dados podem ser consultados ou baixados. As fontes de cada número estão também no rodapé de cada gráfico e na janela de cada camada do mapa.</p>
     <div class="fo-grid">
       <div class="fo-g"><h4>Satélite, uso da terra e relevo</h4><ul><li><b><a href="https://brasil.mapbiomas.org" target="_blank" rel="noopener">MapBiomas</a></b>: uso e cobertura da terra (Coleção 11), mapas de 10 m e análise de paisagem</li><li><b><a href="https://plataforma.brasil.mapbiomas.org" target="_blank" rel="noopener">MapBiomas Fogo</a></b>: área queimada (Coleção 5.1)</li><li><b><a href="https://plataforma.alerta.mapbiomas.org" target="_blank" rel="noopener">MapBiomas Alerta</a></b>: alertas de desmatamento validados, ao vivo</li><li><b><a href="https://terrabrasilis.dpi.inpe.br/queimadas/portal/" target="_blank" rel="noopener">INPE, Programa Queimadas</a></b>: focos de calor, ao vivo</li><li><b><a href="http://www.dsr.inpe.br/topodata/" target="_blank" rel="noopener">INPE, Topodata</a></b>: altitude e relevo (30 m)</li><li><b><a href="https://livingatlas.arcgis.com/wayback/" target="_blank" rel="noopener">Esri World Imagery e Wayback</a></b>: imagens de satélite atuais e históricas (Maxar, Earthstar)</li><li><b><a href="https://s2maps.eu" target="_blank" rel="noopener">EOX, Sentinel-2 cloudless</a></b>: mosaico de imagens Sentinel-2</li></ul></div>
-      <div class="fo-g"><h4>População, renda e condições de vida</h4><ul><li><b><a href="https://sidra.ibge.gov.br" target="_blank" rel="noopener">IBGE, Censos 2010 e 2022 (SIDRA)</a></b>: população, cor ou raça, idade, renda e domicílios, inclusive por setor censitário</li><li><b><a href="https://www.ibge.gov.br" target="_blank" rel="noopener">IBGE, Cadastro Nacional de Endereços (CNEFE)</a></b>: endereços para a busca e para a localização dos pedidos por bairro</li><li><b><a href="https://cidades.ibge.gov.br/brasil/mg/ouro-preto/panorama" target="_blank" rel="noopener">IBGE Cidades</a></b>: PIB dos Municípios, Cadastro Central de Empresas, IPCA</li><li><b><a href="https://datasus.saude.gov.br" target="_blank" rel="noopener">DataSUS (SIM e Sinasc)</a></b>: mortalidade infantil</li><li><b>Atlas do Desenvolvimento Humano (PNUD, Ipea, FJP)</b>: IDHM, renda e Gini de 2010</li><li><b><a href="https://ipsbrasil.org.br" target="_blank" rel="noopener">Índice de Progresso Social Brasil</a></b>: IPS 2026</li><li><b><a href="https://www.gov.br/mds" target="_blank" rel="noopener">Ministério do Desenvolvimento e Assistência Social (MDS)</a></b>: programas sociais</li></ul></div>
+      <div class="fo-g"><h4>População, renda e condições de vida</h4><ul><li><b><a href="https://sidra.ibge.gov.br" target="_blank" rel="noopener">IBGE, Censos 2010 e 2022 (SIDRA)</a></b>: população, cor ou raça, idade, renda e domicílios, inclusive por setor censitário</li><li><b><a href="https://www.ibge.gov.br" target="_blank" rel="noopener">IBGE, Cadastro Nacional de Endereços (CNEFE)</a></b>: endereços para a busca e para a localização dos pedidos por bairro</li><li><b><a href="https://cidades.ibge.gov.br/brasil/mg/ouro-preto/panorama" target="_blank" rel="noopener">IBGE Cidades</a></b>: PIB dos Municípios, Cadastro Central de Empresas, IPCA</li><li><b><a href="https://datasus.saude.gov.br" target="_blank" rel="noopener">DataSUS (SIM, SIH e Sinasc, via TabNet)</a></b>: mortalidade infantil, mortes prematuras por doenças crônicas, internações por doenças ligadas ao saneamento, mortes no trânsito e homicídios</li><li><b><a href="https://dados.mg.gov.br/organization/secretaria-de-estado-de-justica-e-seguranca-publica-sejusp" target="_blank" rel="noopener">Sejusp-MG e Polícia Civil de Minas Gerais, dados abertos</a></b>: crimes violentos, vítimas de homicídio e violência doméstica contra a mulher, por município</li><li><b>Atlas do Desenvolvimento Humano (PNUD, Ipea, FJP)</b>: IDHM, renda e Gini de 2010</li><li><b><a href="https://ipsbrasil.org.br" target="_blank" rel="noopener">Índice de Progresso Social Brasil</a></b>: IPS 2026</li><li><b><a href="https://www.gov.br/mds" target="_blank" rel="noopener">Ministério do Desenvolvimento e Assistência Social (MDS)</a></b>: programas sociais</li></ul></div>
       <div class="fo-g"><h4>Finanças públicas</h4><ul><li><b><a href="https://siconfi.tesouro.gov.br" target="_blank" rel="noopener">Tesouro Nacional, SICONFI</a></b>: receitas, despesas e Declaração de Contas Anuais dos municípios</li><li><b><a href="https://www.tesourotransparente.gov.br" target="_blank" rel="noopener">Tesouro Transparente, CAPAG</a></b>: capacidade de pagamento dos municípios</li><li><b><a href="https://www.tce.mg.gov.br" target="_blank" rel="noopener">IRB e TCE-MG, IEGM</a></b>: índice de efetividade da gestão municipal</li><li><b><a href="https://www.ouropreto.mg.gov.br" target="_blank" rel="noopener">Prefeitura de Ouro Preto, portal da transparência</a></b>: execução orçamentária de 2025</li><li><b><a href="https://www.gov.br/anm" target="_blank" rel="noopener">ANM, arrecadação da CFEM</a></b>: compensação financeira pela exploração mineral</li></ul></div>
       <div class="fo-g"><h4>Meio ambiente, licenciamento e água</h4><ul><li><b><a href="https://idesisema.meioambiente.mg.gov.br" target="_blank" rel="noopener">IDE-Sisema (Semad, Feam, IEF, Igam)</a></b>: infraestrutura de dados espaciais do Sistema Estadual de Meio Ambiente: camadas do mapa, licenças, fiscalizações, supressões, embargos, outorgas, áreas contaminadas</li><li><b><a href="https://www.meioambiente.mg.gov.br" target="_blank" rel="noopener">Semad, Sistema de Licenciamento Ambiental (SLA)</a></b>: áreas diretamente afetadas (ADAs) de empreendimentos</li><li><b><a href="https://igam.mg.gov.br" target="_blank" rel="noopener">Igam, Índice de Qualidade das Águas</a></b>: qualidade da água por estação de monitoramento</li><li><b><a href="https://www.gov.br/car/pt-br" target="_blank" rel="noopener">SiCAR e MapCAR</a></b>: Cadastro Ambiental Rural, APPs e reservas legais (autodeclaratório)</li><li><b><a href="https://idesisema.meioambiente.mg.gov.br" target="_blank" rel="noopener">ZEE-MG e ZAP de Ouro Preto</a></b>: zoneamento ecológico-econômico, áreas prioritárias e APPs</li><li><b><a href="https://www.gov.br/icmbio" target="_blank" rel="noopener">ICMBio e CECAV (CANIE)</a></b>: unidades de conservação federais e cavidades naturais</li><li><b><a href="https://www.gov.br/ana" target="_blank" rel="noopener">ANA, ottobacias</a></b>: sub-bacias hidrográficas</li><li><b><a href="https://www.gov.br/cidades" target="_blank" rel="noopener">Ministério das Cidades, SINISA</a></b>: água, esgoto e resíduos (2024)</li></ul></div>
       <div class="fo-g"><h4>Mineração</h4><ul><li><b><a href="https://www.gov.br/anm/pt-br" target="_blank" rel="noopener">ANM, Cadastro Mineiro e SIGMINE</a></b>: processos minerários, fases, substâncias e movimentações</li><li><b><a href="https://feam.br" target="_blank" rel="noopener">Feam, cadastro de barragens</a></b>: barragens, classes e dano potencial</li><li><b><a href="https://idesisema.meioambiente.mg.gov.br" target="_blank" rel="noopener">Planos de emergência de barragens (PAE)</a></b>: zonas de autossalvamento e manchas de inundação</li></ul></div>
@@ -1064,7 +1128,7 @@
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/temas-cores.js?v=4"></script>
+<script src="js/temas-cores.js?v=5"></script>
 <script src="js/painel.js?v=14"></script>
 <script src="js/mineracao.js"></script>
 <script src="js/webgis.js?v=59"></script>
@@ -1077,12 +1141,13 @@
 <script src="js/destaque.js?v=3"></script>
 <script src="js/sobre-secoes.js?v=1"></script>
 <script src="js/contador.js?v=3"></script>
-<script src="js/glossario.js?v=6"></script>
+<script src="js/glossario.js?v=7"></script>
 <script src="js/temas2.js?v=1"></script>
 <script src="js/temas3.js?v=3"></script>
 <script src="js/solucoes.js?v=3"></script>
 <script src="js/economia.js?v=1"></script>
 <script src="js/qualidade.js?v=3"></script>
+<script src="js/saude.js?v=1"></script>
 <script src="js/iqa.js?v=1"></script>
 <script src="js/custos.js?v=3"></script>
 <script src="js/desigualdade.js?v=2"></script>
