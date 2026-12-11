@@ -1,11 +1,14 @@
 name: tmp-wfs
 on: workflow_dispatch
 permissions:
-  contents: read
+  contents: write
 jobs:
   get:
     runs-on: ubuntu-latest
     steps:
-      - name: ruas
-        run: |
-          curl -sS -m 120 --data-urlencode 'data=[out:json];way["highway"]["name"](-20.40296,-43.50427,-20.39463,-43.49569);out tags center;' https://overpass-api.de/api/interpreter | python3 -c "import json,sys;d=json.load(sys.stdin);[print(e['tags']['name'],e['tags']['highway'],e['center']) for e in d['elements']]"
+      - uses: actions/checkout@v4
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python tmp_rec/rec.py
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add tmp_reels; git commit -m "tmp: gravações" || true; git pull --rebase; git push
