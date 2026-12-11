@@ -39,6 +39,7 @@ async def main():
     mp=pg.locator('#wgMap')
     await pg.evaluate("window.scrollTo(0, document.getElementById('wgMap').getBoundingClientRect().top+window.scrollY-6)"); await pg.wait_for_timeout(1500)
     st=await pg.evaluate("(()=>{var s=document.getElementById('wgStart');var r=s.getBoundingClientRect();return [s.className,r.top,r.height,getComputedStyle(s).position]})()"); print('wgStart',st)
+    await pg.evaluate("(()=>{var l=document.getElementById('wgLeg');if(l)l.style.display='none';})()")
     mb=await mp.bounding_box(); print('map bbox',mb); await shot(pg,'b')
     await pg.evaluate("document.querySelector('[aria-label=\"Medir distância e área\"]').click()"); await pg.wait_for_timeout(800)
     await pg.evaluate("document.querySelector('[data-ms=area]').click()"); await pg.wait_for_timeout(800); await shot(pg,'b')
