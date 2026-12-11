@@ -54,6 +54,7 @@
           <button role="menuitem" data-v="saneamento" aria-selected="false">Água e saneamento</button>
           <button role="menuitem" data-v="riscos" aria-selected="false">Riscos e desastres</button>
           <button role="menuitem" data-v="energia" aria-selected="false">Energia e emissões</button>
+          <button role="menuitem" data-v="ar" aria-selected="false">Qualidade do ar</button>
         </div>
         <div class="tm-col" role="presentation"><div class="tm-g" role="presentation">Território</div>
           <button role="menuitem" data-v="urbanizacao" aria-selected="false">Urbanização</button>
@@ -580,6 +581,49 @@
     </div>
   </div>
 </section>
+
+<section class="view" id="v-ar">
+  <h2>Qualidade do ar</h2>
+  <p class="lead">Ouro Preto não tem estação pública de monitoramento da qualidade do ar. As mineradoras e indústrias monitoram por exigência do licenciamento, mas esses dados não são divulgados de forma acessível. O que se sabe vem de estudos acadêmicos pontuais e de estimativas por modelo, que mostram o ar da região, mas não a poeira de cada bairro.</p>
+  <div class="tiles" id="arTiles"></div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Partículas finas estimadas por modelo (PM2,5)</h3>
+      <p class="sub">Média mensal em µg/m³, estimada pelo serviço europeu Copernicus (CAMS). A linha tracejada marca a referência diária da OMS (15 µg/m³).</p>
+      <div class="chart" id="cArPm"></div>
+      <p class="sub" style="margin-top:8px">Os picos de agosto a outubro coincidem com a estação seca e as queimadas. O modelo tem resolução de cerca de 40 km: a sede, Antônio Pereira, Cachoeira do Campo e Miguel Burnier caem no mesmo valor. Ele não capta a poeira local de minas, estradas e ruas, que só uma estação no local mediria.</p>
+      <div class="src"><span>Copernicus Atmosphere Monitoring Service (CAMS), via Open-Meteo; série desde set/2022, médias diárias com ao menos 18 horas de dados</span></div>
+    </div>
+    <div class="card">
+      <h3>De onde vem a poluição</h3>
+      <ul class="pt-list" style="margin-bottom:0">
+        <li><b>Mineração:</b> poeira de cavas, pilhas e do transporte de minério, sobretudo em Antônio Pereira e Miguel Burnier. Em Antônio Pereira, moradores relatam poeira constante e pedem medições.</li>
+        <li><b>Indústria:</b> a fábrica de alumínio de Saramenha, ao lado do centro histórico, e uma fábrica de ferro-ligas foram as principais fontes de alumínio e ferro no ar medido em 2002–2003.</li>
+        <li><b>Queimadas:</b> a área queimada no município variou muito ano a ano, e o fogo pesa no ar de toda a região na estação seca. <button class="linkbtn lk" data-goto="vegetacao">Ver no tema Vegetação →</button></li>
+        <li><b>Tráfego:</b> o cobre medido na Praça Tiradentes indicou a contribuição dos veículos no centro.</li>
+      </ul>
+      <div class="src"><span>Magalhães et al. (2010); Instituto Guaicuy (2025); MapBiomas Fogo</span></div>
+    </div>
+    <div class="card">
+      <h3>O que já foi medido</h3>
+      <ul class="pt-list" style="margin-bottom:0">
+        <li><b>Centro e entorno, 2002–2003:</b> 288 amostras de partículas totais em suspensão (PTS) no Pilar, na Praça Tiradentes e no limite oeste da cidade. A média anual ficou dentro do padrão legal, mas o limite de 24 horas foi ultrapassado ao menos três vezes, nos meses secos. <a href="https://www.scielo.br/j/qn/a/cbL4V7trHL5PGzrvgRYXQpQ/" target="_blank" rel="noopener">Magalhães et al., <i>Química Nova</i>, 2010</a>.</li>
+        <li><b>Antônio Pereira e Vila Samarco, 2017:</b> as partículas totais em suspensão no centro de Antônio Pereira ultrapassaram o padrão do Conama; na Vila Samarco e no campus da UFOP, não. O estudo também encontrou silício e mercúrio no ar, este ligado ao garimpo artesanal. <a href="https://www.repositorio.ufop.br/" target="_blank" rel="noopener">Carvalho, dissertação, PPGQUIM/UFOP, 2018</a>.</li>
+      </ul>
+      <p class="sub" style="margin:10px 0 0">São campanhas curtas e antigas: mostram que o problema existe em pontos do município, mas não permitem acompanhar como ele evolui.</p>
+    </div>
+    <div class="card">
+      <h3>O que falta</h3>
+      <ul class="pt-list" style="margin-bottom:0">
+        <li><b>Uma rede pública.</b> A rede estadual coordenada pela Feam cobre 15 municípios mineiros, entre eles Itabira, Congonhas e Nova Lima, mas não Ouro Preto. Em Congonhas, a rede foi viabilizada por um termo de compromisso com as mineradoras, o Ministério Público, a Feam e o município.</li>
+        <li><b>Dados das empresas acessíveis.</b> O monitoramento exigido no licenciamento poderia ser publicado de forma contínua, como os boletins da Feam.</li>
+        <li><b>Medições onde há queixa,</b> começando por Antônio Pereira.</li>
+      </ul>
+      <div class="src"><span>Feam e Agência Minas (2019); MPMG</span></div>
+    </div>
+  </div>
+</section>
+
 
 <section class="view" id="v-biodiversidade">
   <h2>Flora e fauna</h2>
@@ -1475,7 +1519,7 @@
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/temas-cores.js?v=9"></script>
+<script src="js/temas-cores.js?v=10"></script>
 <script src="js/painel.js?v=16"></script>
 <script src="js/mineracao.js"></script>
 <script src="js/webgis.js?v=70"></script>
@@ -1496,6 +1540,7 @@
 <script src="js/qualidade.js?v=4"></script>
 <script src="js/saude.js?v=5"></script>
 <script src="js/biofisico.js?v=9"></script>
+<script src="js/ar.js?v=1"></script>
 <script src="js/avaliacao.js?v=14"></script>
 <script src="js/diversificacao.js?v=2"></script>
 <script src="js/iqa.js?v=1"></script>
