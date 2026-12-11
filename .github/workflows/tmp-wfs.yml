@@ -1,0 +1,21 @@
+name: tmp-wfs
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch
+        run: |
+          mkdir -p tmp_reels
+          B="https://geoserver.meioambiente.mg.gov.br/IDE/wfs?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4326&bbox=-43.95,-20.65,-43.30,-20.10,EPSG:4326&typeName=IDE:"
+          for L in ide_2010_mg_unidades_conservacao_estaduais_pol ide_2010_mg_unidades_conservacao_federais_pol ide_2010_mg_reservas_particulares_patrimonio_natural_pol ide_1706_mg_processos_minerarios_pol; do
+            curl -sS -m 300 -o tmp_reels/$L.json "$B$L" || echo "falhou $L"
+            ls -la tmp_reels/$L.json; head -c 300 tmp_reels/$L.json; echo
+          done
+      - name: commit
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add tmp_reels; git commit -m "tmp: WFS Sisema" || true; git push
