@@ -9,6 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - run: python tmp_rec/rec.py
-      - run: |
+      - if: always()
+        run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
           git add tmp_reels; git commit -m "tmp: gravações" || true; git pull --rebase; git push

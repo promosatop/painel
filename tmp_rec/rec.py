@@ -17,12 +17,12 @@ async def main():
     await pg.goto(SITE+'#mapa?c=-20.39850,-43.50000,16&l=lim,bai&b=Sat%C3%A9lite',wait_until='networkidle'); await pg.wait_for_timeout(5000)
     await pg.evaluate("document.querySelectorAll('.cookie,.cc-banner,[id*=cookie]').forEach(e=>e.remove())")
     q=pg.locator('#wgQ'); await q.scroll_into_view_if_needed(); await shot(pg,'a')
-    await q.click(); txt='Rua da Lagoa'
+    await q.click(); txt='Rua Arthur Versiani Machado'
     for ch in txt:
         await q.type(ch); await pg.wait_for_timeout(60); await shot(pg,'a')
     await q.press('Enter'); await pg.wait_for_timeout(2500); await shot(pg,'a')
+    print('res:', await pg.locator('#wgRes').inner_html())
     r=pg.locator('#wgRes button, #wgRes a, #wgRes li').first
-    print('res:', await pg.locator('#wgRes').inner_text())
     await r.click(); await pg.wait_for_timeout(1500); await shot(pg,'a')
     await pg.wait_for_timeout(12000); await shot(pg,'a')
     await pg.screenshot(path=f'{OUT}/a_full.jpg',type='jpeg',quality=90,full_page=True)
@@ -32,17 +32,20 @@ async def main():
     n[0]=0; z=13.0
     await pg.goto(SITE+'#inicio'); await pg.wait_for_timeout(500)
     await pg.goto(SITE+'#mapa?c=-20.30500,-43.57650,'+str(z)+'&l=lim,uce,tmu,anm&b=Sat%C3%A9lite',wait_until='networkidle'); await pg.wait_for_timeout(7000)
-    mp=pg.locator('#wgMap'); await mp.scroll_into_view_if_needed(); await pg.wait_for_timeout(800)
+    mp=pg.locator('#wgMap')
+    await pg.evaluate("window.scrollTo(0, document.getElementById('wgMap').getBoundingClientRect().top+window.scrollY-6)"); await pg.wait_for_timeout(1500)
+    st=await pg.evaluate("(()=>{var s=document.getElementById('wgStart');var r=s.getBoundingClientRect();return [s.className,r.top,r.height,getComputedStyle(s).position]})()"); print('wgStart',st)
     mb=await mp.bounding_box(); print('map bbox',mb); await shot(pg,'b')
-    await pg.locator('[aria-label="Medir distância e área"]').click(); await pg.wait_for_timeout(600)
-    await pg.locator('[data-ms=area]').click(); await pg.wait_for_timeout(600); await shot(pg,'b')
+    await pg.evaluate("document.querySelector('[aria-label=\"Medir distância e área\"]').click()"); await pg.wait_for_timeout(800)
+    await pg.evaluate("document.querySelector('[data-ms=area]').click()"); await pg.wait_for_timeout(800); await shot(pg,'b')
     mb=await mp.bounding_box()
     cx,cy=px(-20.30500,-43.57650,z)
     V=[(-20.300,-43.605),(-20.275,-43.575),(-20.290,-43.548),(-20.330,-43.555),(-20.335,-43.590)]
     for la,lo in V:
         x,y=px(la,lo,z); X=mb['x']+mb['width']/2+(x-cx); Y=mb['y']+mb['height']/2+(y-cy)
+        print('hit', await pg.evaluate(f"(()=>{{var e=document.elementFromPoint({X},{Y});return e.id+' '+e.className+' '+(e.closest('#wgMap')?'MAP':'NO')}})()"))
         await pg.mouse.click(X,Y); await pg.wait_for_timeout(700); await shot(pg,'b'); await shot(pg,'b')
-    await pg.locator('[data-ms=fim]').click(); await pg.wait_for_timeout(1500); await shot(pg,'b')
+    await pg.evaluate("document.querySelector('[data-ms=fim]').click()"); await pg.wait_for_timeout(1500); await shot(pg,'b')
     await pg.wait_for_timeout(15000); await shot(pg,'b')
     await pg.screenshot(path=f'{OUT}/b_full.jpg',type='jpeg',quality=90,full_page=True)
     ms=pg.locator('.wg-ms'); print('ms bbox', await ms.bounding_box()); print('MS TEXT', (await ms.inner_text())[:3000])
