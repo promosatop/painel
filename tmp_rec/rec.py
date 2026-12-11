@@ -4,7 +4,9 @@ OUT='tmp_reels'; os.makedirs(OUT,exist_ok=True)
 SITE='https://promosatop.ufop.br/'
 W,H,DPR=432,768,2.5
 n=[0]
+HIDE="(()=>{var m=[...document.querySelectorAll('div,p,section,aside')].filter(e=>e.textContent.trim().startsWith('Alerta do Inmet'));var o=m.filter(e=>!e.parentElement.textContent.trim().startsWith('Alerta do Inmet'))[0];if(o)o.remove();var l=document.getElementById('wgLeg');if(l)l.style.display='none';})()"
 async def shot(pg,tag):
+    await pg.evaluate(HIDE)
     n[0]+=1; await pg.screenshot(path=f'{OUT}/{tag}_{n[0]:03d}.jpg',type='jpeg',quality=90)
 def px(lat,lon,z):
     s=256*2**z; x=s*(lon+180)/360; y=s*(0.5-math.log(math.tan(math.pi/4+math.radians(lat)/2))/(2*math.pi)); return x,y
@@ -25,7 +27,13 @@ async def main():
     r=pg.locator('#wgRes button[data-i]').filter(has_text='Lagoa').first
     await r.click(); await pg.wait_for_timeout(1500); await shot(pg,'a')
     await pg.wait_for_timeout(12000); await shot(pg,'a')
-    await pg.screenshot(path=f'{OUT}/a_full.jpg',type='jpeg',quality=90,full_page=True)
+    top=await pg.evaluate("document.getElementById('wgFicha').getBoundingClientRect().top+window.scrollY-8")
+    end=await pg.evaluate("(()=>{var h=[...document.querySelectorAll('#wgFicha h5')].find(e=>/Licen/i.test(e.textContent));return h?h.getBoundingClientRect().top+window.scrollY-700:99999})()")
+    print('scroll',top,end)
+    y=top
+    while y<=end:
+        await pg.evaluate(f"window.scrollTo(0,{y})"); await pg.wait_for_timeout(60); await pg.evaluate(HIDE)
+        await pg.screenshot(path=f'{OUT}/d_{int(y-top):05d}.jpg',type='jpeg',quality=90); y+=48
     fx=pg.locator('#wgFicha'); bb=await fx.bounding_box(); print('ficha bbox',bb, await pg.evaluate('document.documentElement.scrollHeight'))
     print('FICHA TEXT', (await fx.inner_text())[:3000])
     # ---- B: área em São Bartolomeu
