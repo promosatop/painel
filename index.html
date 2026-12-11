@@ -1084,8 +1084,8 @@
 <!-- RELATORIOS -->
 <section class="view" id="v-solucoes">
   <h2>Soluções: do diagnóstico à ação</h2>
-  <p class="lead">O desenvolvimento de Ouro Preto não depende de frear a economia, mas de orientar a ocupação do território pela capacidade de suporte do ambiente e pelo bem-estar da população. Esta aba leva o diagnóstico do painel à ação: mostra por onde começar, quanto custa resolver o que está pendente, como financiar esse esforço, o que cada um pode fazer, o que já está em andamento e o que pedem os bairros.</p>
-  <nav class="sb-nav so-nav" aria-label="Partes da aba Soluções"><button type="button" data-goto="so-prioridades">Por onde começar</button><button type="button" data-goto="passivo">Quanto custa</button><button type="button" data-goto="capacidade">Como financiar</button><button type="button" data-goto="so-atores">Quem pode agir</button><button type="button" data-goto="so-andamento">Em andamento</button><button type="button" data-goto="indCard">A voz dos bairros</button></nav>
+  <p class="lead">O desenvolvimento de Ouro Preto não depende de frear a economia, mas de orientar a ocupação do território pela capacidade de suporte do ambiente e pelo bem-estar da população. Esta aba leva o diagnóstico do painel à ação: mostra por onde começar, segundo os dados e segundo os pedidos dos bairros, quanto custa resolver o que está pendente, como financiar esse esforço, o que cada um pode fazer e o que já está em andamento.</p>
+  <nav class="sb-nav so-nav" aria-label="Partes da aba Soluções"><button type="button" data-goto="so-prioridades">Por onde começar</button><button type="button" data-goto="indCard">A voz dos bairros</button><button type="button" data-goto="passivo">Quanto custa</button><button type="button" data-goto="capacidade">Como financiar</button><button type="button" data-goto="so-atores">Quem pode agir</button><button type="button" data-goto="so-andamento">Em andamento</button></nav>
 
   <div class="card so-pri" id="so-prioridades">
     <h3>Por onde começar: o que a avaliação aponta</h3>
@@ -1097,6 +1097,15 @@
     </div>
     <p class="so-pri-mais"><b>Também pedem atenção</b>, porque a maioria das lentes aponta problema: <button type="button" class="linkbtn lk" data-so-tema="cidade" data-so-nome="Cidade, moradia e riscos">cidade, moradia e riscos</button> (ocupação de encostas e obras de contenção sem orçamento), <button type="button" class="linkbtn lk" data-goto="desigualdade">pobreza e desigualdade</button>, <button type="button" class="linkbtn lk" data-goto="plano-clima">clima e emissões</button> e <button type="button" class="linkbtn lk" data-so-tema="vegetacao" data-so-nome="Vegetação e capital natural">vegetação e capital natural</button>, em que as lentes divergem. O ponto forte é a <button type="button" class="linkbtn lk" data-goto="saude">saúde</button>.</p>
     <div class="src"><span>Fonte: PromoSAT-OP, matriz de convergência da avaliação integrada (dezembro de 2026). A classificação muda quando os dados das lentes são atualizados; a versão em vigor está sempre na aba Avaliação integrada.</span></div>
+  </div>
+
+  <div class="card gc" id="indCard" style="margin-top:16px">
+    <h3>A voz dos bairros: o que se pede à Prefeitura</h3>
+    <p class="sub" id="indLead" style="color:var(--text-primary);font-size:14.5px;line-height:1.55;margin-top:0">Carregando…</p>
+    <div id="indCorpo"></div>
+    <p class="sub">Indicação é o pedido formal de um vereador ao Executivo: uma obra, um reparo, um serviço. Não é uma obra feita nem prometida, e o número de pedidos não mede sozinho a necessidade de um lugar. O PromoSAT-OP leu as ementas das indicações publicadas desde 2021, localizou cada uma pelo distrito, bairro ou rua citado e classificou o tema por palavras-chave: uma classificação automática, que pode errar em casos isolados. Não são publicados o texto das indicações nem os nomes dos autores. Atualização manual, porque o sistema da Câmara não aceita consultas automáticas.</p>
+    <p class="sub so-conv">A Câmara, os vereadores e a Prefeitura estão convidados a comentar esta leitura. Respostas e correções serão publicadas aqui e no <button class="linkbtn lk" data-goto="correcoes">registro de correções</button>.</p>
+    <div class="src"><span>Fonte: Câmara Municipal de Ouro Preto, sistema SIGLA (matérias legislativas, tipo Indicação), consultado em 8/12/2026; classificação PromoSAT-OP. <a href="dados/indicacoes_bairros.csv">baixar dados (CSV)</a></span></div>
   </div>
 
   <div class="card pv" id="passivo" style="margin-top:16px">
@@ -1263,14 +1272,6 @@
     </ul>
   </div>
 
-  <div class="card gc" id="indCard" style="margin-top:16px">
-    <h3>A voz dos bairros: o que se pede à Prefeitura</h3>
-    <p class="sub" id="indLead" style="color:var(--text-primary);font-size:14.5px;line-height:1.55;margin-top:0">Carregando…</p>
-    <div id="indCorpo"></div>
-    <p class="sub">Indicação é o pedido formal de um vereador ao Executivo: uma obra, um reparo, um serviço. Não é uma obra feita nem prometida, e o número de pedidos não mede sozinho a necessidade de um lugar. O PromoSAT-OP leu as ementas das indicações publicadas desde 2021, localizou cada uma pelo distrito, bairro ou rua citado e classificou o tema por palavras-chave: uma classificação automática, que pode errar em casos isolados. Não são publicados o texto das indicações nem os nomes dos autores. Atualização manual, porque o sistema da Câmara não aceita consultas automáticas.</p>
-    <p class="sub so-conv">A Câmara, os vereadores e a Prefeitura estão convidados a comentar esta leitura. Respostas e correções serão publicadas aqui e no <button class="linkbtn lk" data-goto="correcoes">registro de correções</button>.</p>
-    <div class="src"><span>Fonte: Câmara Municipal de Ouro Preto, sistema SIGLA (matérias legislativas, tipo Indicação), consultado em 8/12/2026; classificação PromoSAT-OP. <a href="dados/indicacoes_bairros.csv">baixar dados (CSV)</a></span></div>
-  </div>
   <div class="card so-voce" style="margin-top:16px">
     <h3>E você?</h3>
     <p style="margin:0 0 10px">Viu um problema ambiental no território, ou tem uma sugestão? Seu relato entra no monitoramento do PromoSAT-OP.</p>
