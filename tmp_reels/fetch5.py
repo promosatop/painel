@@ -13,29 +13,12 @@ def mosaic(name,lat0,lon0,lat1,lon1,z,layer='s2cloudless-2024_3857'):
     for tx in range(tx0,tx1+1):
         for ty in range(ty0,ty1+1):
             u=f'https://tiles.maps.eox.at/wmts/1.0.0/{layer}/default/GoogleMapsCompatible/{z}/{ty}/{tx}.jpg'
-            try: im.paste(Image.open(io.BytesIO(get(u))),((tx-tx0)*256,(ty-ty0)*256))
-            except Exception as e: print('fail',u,e)
+            for k in range(5):
+                try: im.paste(Image.open(io.BytesIO(get(u))),((tx-tx0)*256,(ty-ty0)*256));break
+                except Exception as e:
+                    print('retry',u,e);import time;time.sleep(2)
     im.save(f'tmp_reels/r5/{name}.jpg',quality=90)
     json.dump({'z':z,'tx0':tx0,'ty0':ty0,'w':im.width,'h':im.height,'layer':layer},open(f'tmp_reels/r5/{name}.json','w'))
     print(name,im.size)
 mosaic('s2_municipio',-20.15,-43.95,-20.645,-43.39,13)
-mosaic('s2_antonio_pereira',-20.215,-43.575,-20.335,-43.415,15)
-# Rugendas via Wikimedia Commons
-api='https://commons.wikimedia.org/w/api.php?'
-out=[]
-for q in ['Rugendas Itacolumi','Rugendas lavage minerai or','Rugendas mineração ouro']:
-    p=urllib.parse.urlencode({'action':'query','format':'json','generator':'search','gsrsearch':q,'gsrnamespace':6,'gsrlimit':6,'prop':'imageinfo','iiprop':'url|extmetadata','iiurlwidth':1600})
-    try: d=json.loads(get(api+p))
-    except Exception as e: print('api fail',e);continue
-    for pg in (d.get('query',{}).get('pages',{}) or {}).values():
-        ii=pg['imageinfo'][0];md=ii.get('extmetadata',{})
-        out.append({'title':pg['title'],'thumb':ii.get('thumburl'),'url':ii.get('descriptionurl'),'license':md.get('LicenseShortName',{}).get('value'),'artist':md.get('Artist',{}).get('value'),'date':md.get('DateTimeOriginal',{}).get('value')})
-seen=set();k=0
-for o in out:
-    if o['title'] in seen or not o['thumb']: continue
-    seen.add(o['title'])
-    try:
-        open(f'tmp_reels/r5/rug_{k}.jpg','wb').write(get(o['thumb']));o['file']=f'rug_{k}.jpg';k+=1
-    except Exception as e: print('dl fail',e)
-json.dump(out,open('tmp_reels/r5/rugendas.json','w'),ensure_ascii=False,indent=1)
-print(k,'rugendas')
+mosaic('s2_antonio_pereira',-20.16,-43.58,-20.30,-43.40,15)
