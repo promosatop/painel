@@ -941,6 +941,10 @@ function msDentro(){var box=MS.box&&MS.box.querySelector('.wg-ms-in');if(!box)re
   getGJ('min','dados/mapa_minas_historicas.json').then(function(d){R.min=cnt(d).length;}).catch(function(){}),
   getGJ('sau','dados/mapa_saude.json').then(function(d){R.sau=cnt(d).map(function(f){return f.properties.nome;});}).catch(function(){}),
   atrData().then(function(d){R.atr=(d.pontos||[]).filter(function(a){return dentro(a.lat,a.lon);}).map(function(a){return a.nome;}).filter(function(x,i,arr){return x&&arr.indexOf(x)===i;});}).catch(function(){}),
+  getGJ('rar','dados/mapa_restricoes_area.json').then(function(d){var prep=function(L){L.forEach(function(it){if(!it._r){it._r=gjRings(it.g);it._bb=msBB(it._r);}});return L.filter(function(it){return bbHit(it._bb,bb);});};
+   R.uce=frac(prep(d.est),function(u){return u.nome+'|'+u.grupo;});R.ucf=frac(prep(d.fed),function(u){return u.nome+'|'+u.grupo;});R.rppn=frac(prep(d.rppn),function(u){return u.nome;});
+   var an={};prep(d.anm).forEach(function(a){var h=pts.some(function(q){return inRings(a._r,q[0],q[1]);});if(h)an[a.processo]=a;});R.anm=an;}).catch(function(){}),
+  pmopData().then(function(d){var C=d.camadas||{},T=[];[['tfe','federal (Iphan)'],['tes','estadual (Iepha)'],['tmu','municipal']].forEach(function(k){(C[k[0]]||[]).forEach(function(it){if(!it._r){it._r=gjRings(it.g);it._bb=msBB(it._r);}if(bbHit(it._bb,bb)&&pts.some(function(q){return inRings(it._r,q[0],q[1]);}))T.push(it.nome.replace(/^Per[ií]metro de [Tt]ombamento\s*/,'')+' ('+k[1]+')');});});R.tomb=T;}).catch(function(){}),
   riscoData().then(function(m){var c=[0,0,0,0],t=0;pts.forEach(function(q){var r=riscoClasse(m,q[0],q[1],0);if(r){t++;c[r.c]++;}});R.ris={c:c,t:t};}).catch(function(){})];
  Promise.all(jobs).then(function(){if(!live())return;box.innerHTML=msDentroHTML(R,A,N);});}
 function msPct(x){return x<0.005?'menos de 1%':Math.round(x*100)+'%';}
@@ -960,7 +964,14 @@ function msDentroHTML(R,A,N){var h='<h6>O que tem dentro</h6>';
  var lst=function(o,fmt){var k=Object.keys(o).sort(function(a,b){return o[b]-o[a];});return k.map(function(x){return fmt(x,o[x]/N);}).join(', ');};
  if(Object.keys(R.dis).length)L.push(['Distrito',lst(R.dis,function(x,f){return esc(x)+(Object.keys(R.dis).length>1?' ('+msPct(f)+')':'');})]);
  if(Object.keys(R.zon).length){var zs=0;for(var zk in R.zon)zs+=R.zon[zk];L.push(['Zoneamento urbano (2011)',lst(R.zon,function(x,f){return '<b>'+esc(x)+'</b> '+msPct(f);})+(zs/N<0.98?'; o restante fica fora das zonas urbanas':'')]);}
- L.push(['Unidades de conservação municipais',Object.keys(R.ucm).length?lst(R.ucm,function(x,f){return esc(x)+' ('+msPct(f)+')';}):'nenhuma']);
+ var UC=[];Object.keys(R.ucm).forEach(function(x){UC.push([R.ucm[x],esc(x)+' <small>(municipal, proteção integral)</small>']);});
+ [[R.uce,'estadual'],[R.ucf,'federal']].forEach(function(z){if(z[0])Object.keys(z[0]).forEach(function(x){var a=x.split('|');UC.push([z[0][x],esc(a[0])+' <small>('+z[1]+(a[1]?', '+esc(a[1].toLowerCase()):'')+')</small>']);});});
+ if(R.rppn)Object.keys(R.rppn).forEach(function(x){UC.push([R.rppn[x],esc(x)+' <small>(reserva particular)</small>']);});
+ UC.sort(function(a,b){return b[0]-a[0];});
+ L.push(['Unidades de conservação',UC.length?UC.map(function(u){return u[1]+' '+msPct(u[0]/N);}).join('; ')+'. Usos e obras seguem o plano de manejo e o órgão gestor.':'nenhuma mapeada']);
+ if(R.tomb)L.push(['Perímetros de tombamento',R.tomb.length?R.tomb.map(esc).join('; '):'nenhum']);
+ if(R.anm){var ak=Object.keys(R.anm),fs={};ak.forEach(function(k){var f=R.anm[k].fase||'outra fase';fs[f]=(fs[f]||0)+1;});
+  L.push(['Processos minerários (ANM)',ak.length?nfd(ak.length)+': '+Object.keys(fs).sort(function(a,b){return fs[b]-fs[a];}).map(function(f){return esc(f.toLowerCase())+' ('+fs[f]+')';}).join(', ')+'. Ter processo não autoriza, por si só, a lavra.':'nenhum']);}
  var ad=Object.keys(R.ada);if(ad.length){var g={};ad.forEach(function(k){g[R.ada[k]]=(g[R.ada[k]]||0)+1;});L.push(['Empreendimentos licenciados (ADAs)',nfd(ad.length)+': '+Object.keys(g).map(function(k){return esc(k)+(g[k]>1?' ('+g[k]+')':'');}).join(', ')]);}
  else L.push(['Empreendimentos licenciados (ADAs)','nenhum']);
  if(R.bar.length)L.push(['Barragens',nfd(R.bar.length)+': '+R.bar.slice(0,4).map(esc).join(', ')+(R.bar.length>4?'…':'')]);
@@ -971,7 +982,7 @@ function msDentroHTML(R,A,N){var h='<h6>O que tem dentro</h6>';
  if(R.sau&&R.sau.length)L.push(['Unidades de saúde do SUS',R.sau.slice(0,4).map(esc).join(', ')+(R.sau.length>4?'…':'')]);
  if(R.rel)L.push(['Relatos verificados da população',nfd(R.rel)]);
  h+='<table class="wg-in-l">'+L.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('')+'</table>';
- h+='<p class="wg-ms-n">Estimativas a partir de dados públicos: MapBiomas (via IDE-Sisema), IBGE (Censo 2022, moradores distribuídos por igual dentro de cada setor), Prefeitura, Semad, SGB, CECAV e CNES. Não substituem levantamento de campo.</p>';
+ h+='<p class="wg-ms-n">Estimativas a partir de dados públicos: MapBiomas (via IDE-Sisema), IBGE (Censo 2022, moradores distribuídos por igual dentro de cada setor), Prefeitura, Semad, IEF, ICMBio, ANM, Iphan, Iepha, SGB, CECAV e CNES. Não substituem levantamento de campo.</p>';
  return h;}
 function check(){var s=document.getElementById('v-mapa');if(s&&s.classList.contains('on'))init();}
 document.addEventListener('click',function(e){if(e.target.closest('nav.tabs button'))setTimeout(check,30);});
