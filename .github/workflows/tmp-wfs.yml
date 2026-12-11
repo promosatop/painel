@@ -1,0 +1,17 @@
+name: tmp-wfs
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        required: true
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p tmp_reels; curl -sS -L -m 120 -o tmp_reels/intro.mp3 "${{ inputs.url }}"; ls -la tmp_reels
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add tmp_reels; git commit -m "tmp: narração"; git push
