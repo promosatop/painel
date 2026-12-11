@@ -52,8 +52,11 @@ async def main():
     await pg.evaluate("document.querySelector('[data-ms=fim]').click()"); await pg.wait_for_timeout(1500); await shot(pg,'b')
     await pg.wait_for_timeout(15000); await shot(pg,'b')
     await pg.screenshot(path=f'{OUT}/b_full.jpg',type='jpeg',quality=90,full_page=True)
-    await pg.evaluate("(()=>{var b=document.querySelector('.wg-ms');b.style.maxHeight='none';b.style.overflow='visible';b.querySelectorAll('*').forEach(e=>{if(getComputedStyle(e).overflowY!='visible'){e.style.maxHeight='none';e.style.overflow='visible';}});})()")
-    await pg.wait_for_timeout(500); await pg.locator('.wg-ms').screenshot(path=f'{OUT}/b_box.png')
+    info=await pg.evaluate("(()=>{var b=document.querySelector('.wg-ms');var s=b;while(s&&s.scrollHeight<=s.clientHeight+2)s=s.querySelector('*');var all=[...b.querySelectorAll('*')].filter(e=>e.scrollHeight>e.clientHeight+20&&['auto','scroll'].includes(getComputedStyle(e).overflowY));return [b.scrollHeight,b.clientHeight,getComputedStyle(b).overflowY,all.map(e=>e.className+':'+e.scrollHeight+'/'+e.clientHeight)]})()"); print('scrollinfo',info)
+    rows=await pg.evaluate("[...document.querySelectorAll('.wg-ms table tr')].map(r=>[...r.cells].map(c=>c.innerText.replace(/\\n/g,' ')).join(' | ')).join('\\n')"); print('ROWS\n'+rows)
+    for k in range(1,16):
+        await pg.evaluate(f"(()=>{{var b=document.querySelector('.wg-ms');var all=[b,...b.querySelectorAll('*')].filter(e=>e.scrollHeight>e.clientHeight+20&&['auto','scroll'].includes(getComputedStyle(e).overflowY));var s=all[0];if(s)s.scrollTop={k}*90;}})()")
+        await pg.wait_for_timeout(120); await pg.screenshot(path=f'{OUT}/c_{k:03d}.jpg',type='jpeg',quality=90)
     ms=pg.locator('.wg-ms'); print('ms bbox', await ms.bounding_box()); print('MS TEXT', (await ms.inner_text())[:3000])
     await b.close()
 asyncio.run(main())
