@@ -22,7 +22,7 @@ async def main():
         await q.type(ch); await pg.wait_for_timeout(60); await shot(pg,'a')
     await q.press('Enter'); await pg.wait_for_timeout(2500); await shot(pg,'a')
     print('res:', await pg.locator('#wgRes').inner_html())
-    r=pg.locator('#wgRes button, #wgRes a, #wgRes li').first
+    r=pg.locator('#wgRes button[data-i]').filter(has_text='Lagoa').first
     await r.click(); await pg.wait_for_timeout(1500); await shot(pg,'a')
     await pg.wait_for_timeout(12000); await shot(pg,'a')
     await pg.screenshot(path=f'{OUT}/a_full.jpg',type='jpeg',quality=90,full_page=True)
@@ -30,7 +30,7 @@ async def main():
     print('FICHA TEXT', (await fx.inner_text())[:3000])
     # ---- B: área em São Bartolomeu
     n[0]=0; z=13.0
-    await pg.goto(SITE+'#inicio'); await pg.wait_for_timeout(500)
+    await pg.close(); pg=await ctx.new_page()
     await pg.goto(SITE+'#mapa?c=-20.30500,-43.57650,'+str(z)+'&l=lim,uce,tmu,anm&b=Sat%C3%A9lite',wait_until='networkidle'); await pg.wait_for_timeout(7000)
     mp=pg.locator('#wgMap')
     await pg.evaluate("window.scrollTo(0, document.getElementById('wgMap').getBoundingClientRect().top+window.scrollY-6)"); await pg.wait_for_timeout(1500)
