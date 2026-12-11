@@ -1,0 +1,18 @@
+name: tmp-audio
+on:
+  workflow_dispatch:
+    inputs:
+      url: {required: true}
+permissions:
+  contents: write
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {U: "${{ inputs.url }}"}
+        run: mkdir -p tmp_reels && curl -sSfL "$U" -o tmp_reels/narr_amanda.mp3 && ls -la tmp_reels
+      - run: |
+          git config user.name "promosat-bot"; git config user.email "bot@users.noreply.github.com"
+          git add tmp_reels; git commit -m "tmp: audio [skip ci]" || true
+          git pull --rebase origin main; git push origin HEAD:main
