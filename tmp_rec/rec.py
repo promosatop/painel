@@ -15,7 +15,7 @@ async def main():
     pg=await ctx.new_page(); pg.on('console',lambda m: print('console',m.type,m.text[:200]) if m.type=='error' else None)
     # ---- A: ficha na Rua da Lagoa
     await pg.goto(SITE+'#mapa?c=-20.39850,-43.50000,16&l=lim,bai&b=Sat%C3%A9lite',wait_until='networkidle'); await pg.wait_for_timeout(5000)
-    await pg.evaluate("document.querySelectorAll('.cookie,.cc-banner,[id*=cookie]').forEach(e=>e.remove())")
+    await pg.evaluate("(()=>{var m=[...document.querySelectorAll('div,p,section,aside')].filter(e=>e.textContent.trim().startsWith('Alerta do Inmet'));var o=m.filter(e=>!e.parentElement.textContent.trim().startsWith('Alerta do Inmet'))[0];if(o)o.remove();})()")
     q=pg.locator('#wgQ'); await q.scroll_into_view_if_needed(); await shot(pg,'a')
     await q.click(); txt='Rua Arthur Versiani Machado'
     for ch in txt:
@@ -29,9 +29,13 @@ async def main():
     fx=pg.locator('#wgFicha'); bb=await fx.bounding_box(); print('ficha bbox',bb, await pg.evaluate('document.documentElement.scrollHeight'))
     print('FICHA TEXT', (await fx.inner_text())[:3000])
     # ---- B: área em São Bartolomeu
-    n[0]=0; z=13.0
+    n[0]=0; z=12.8
+    V=[(-20.300,-43.605),(-20.275,-43.575),(-20.290,-43.548),(-20.330,-43.555),(-20.335,-43.590)]
+    s=256*2**z; yt=px(-20.275,0,z)[1]; cyp=yt+69; CLAT=math.degrees(2*math.atan(math.exp((0.5-cyp/s)*2*math.pi))-math.pi/2); CLON=-43.5765; print('center',CLAT)
     await pg.close(); pg=await ctx.new_page()
-    await pg.goto(SITE+'#mapa?c=-20.30500,-43.57650,'+str(z)+'&l=lim,uce,tmu,anm&b=Sat%C3%A9lite',wait_until='networkidle'); await pg.wait_for_timeout(7000)
+    await pg.goto(SITE+f'#mapa?c={CLAT:.5f},{CLON},{z}&l=lim&b=Sat%C3%A9lite',wait_until='networkidle'); await pg.wait_for_timeout(7000)
+    await pg.evaluate("(()=>{var m=[...document.querySelectorAll('div,p,section,aside')].filter(e=>e.textContent.trim().startsWith('Alerta do Inmet'));var o=m.filter(e=>!e.parentElement.textContent.trim().startsWith('Alerta do Inmet'))[0];if(o)o.remove();})()")
+
     mp=pg.locator('#wgMap')
     await pg.evaluate("window.scrollTo(0, document.getElementById('wgMap').getBoundingClientRect().top+window.scrollY-6)"); await pg.wait_for_timeout(1500)
     st=await pg.evaluate("(()=>{var s=document.getElementById('wgStart');var r=s.getBoundingClientRect();return [s.className,r.top,r.height,getComputedStyle(s).position]})()"); print('wgStart',st)
@@ -39,8 +43,7 @@ async def main():
     await pg.evaluate("document.querySelector('[aria-label=\"Medir distância e área\"]').click()"); await pg.wait_for_timeout(800)
     await pg.evaluate("document.querySelector('[data-ms=area]').click()"); await pg.wait_for_timeout(800); await shot(pg,'b')
     mb=await mp.bounding_box()
-    cx,cy=px(-20.30500,-43.57650,z)
-    V=[(-20.300,-43.605),(-20.275,-43.575),(-20.290,-43.548),(-20.330,-43.555),(-20.335,-43.590)]
+    cx,cy=px(CLAT,CLON,z)
     for la,lo in V:
         x,y=px(la,lo,z); X=mb['x']+mb['width']/2+(x-cx); Y=mb['y']+mb['height']/2+(y-cy)
         print('hit', await pg.evaluate(f"(()=>{{var e=document.elementFromPoint({X},{Y});return e.id+' '+e.className+' '+(e.closest('#wgMap')?'MAP':'NO')}})()"))
@@ -48,6 +51,8 @@ async def main():
     await pg.evaluate("document.querySelector('[data-ms=fim]').click()"); await pg.wait_for_timeout(1500); await shot(pg,'b')
     await pg.wait_for_timeout(15000); await shot(pg,'b')
     await pg.screenshot(path=f'{OUT}/b_full.jpg',type='jpeg',quality=90,full_page=True)
+    await pg.evaluate("(()=>{var b=document.querySelector('.wg-ms');b.style.maxHeight='none';b.style.overflow='visible';b.querySelectorAll('*').forEach(e=>{if(getComputedStyle(e).overflowY!='visible'){e.style.maxHeight='none';e.style.overflow='visible';}});})()")
+    await pg.wait_for_timeout(500); await pg.locator('.wg-ms').screenshot(path=f'{OUT}/b_box.png')
     ms=pg.locator('.wg-ms'); print('ms bbox', await ms.bounding_box()); print('MS TEXT', (await ms.inner_text())[:3000])
     await b.close()
 asyncio.run(main())
