@@ -29,9 +29,9 @@ async def main():
     fx=pg.locator('#wgFicha'); bb=await fx.bounding_box(); print('ficha bbox',bb, await pg.evaluate('document.documentElement.scrollHeight'))
     print('FICHA TEXT', (await fx.inner_text())[:3000])
     # ---- B: área em São Bartolomeu
-    n[0]=0; z=12.8
+    n[0]=0; z=12.5
     V=[(-20.300,-43.605),(-20.275,-43.575),(-20.290,-43.548),(-20.330,-43.555),(-20.335,-43.590)]
-    s=256*2**z; yt=px(-20.275,0,z)[1]; cyp=yt+69; CLAT=math.degrees(2*math.atan(math.exp((0.5-cyp/s)*2*math.pi))-math.pi/2); CLON=-43.5765; print('center',CLAT)
+    s=256*2**z; yt=px(-20.275,0,z)[1]; cyp=yt-20; CLAT=math.degrees(2*math.atan(math.exp((0.5-cyp/s)*2*math.pi))-math.pi/2); CLON=-43.5765; print('center',CLAT)
     await pg.close(); pg=await ctx.new_page()
     await pg.goto(SITE+f'#mapa?c={CLAT:.5f},{CLON},{z}&l=lim&b=Sat%C3%A9lite',wait_until='networkidle'); await pg.wait_for_timeout(7000)
     await pg.evaluate("(()=>{var m=[...document.querySelectorAll('div,p,section,aside')].filter(e=>e.textContent.trim().startsWith('Alerta do Inmet'));var o=m.filter(e=>!e.parentElement.textContent.trim().startsWith('Alerta do Inmet'))[0];if(o)o.remove();})()")
