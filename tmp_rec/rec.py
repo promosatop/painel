@@ -4,7 +4,7 @@ OUT='tmp_reels'; os.makedirs(OUT,exist_ok=True)
 SITE='https://promosatop.ufop.br/'
 W,H,DPR=432,768,2.5
 n=[0]
-HIDE="(()=>{var m=[...document.querySelectorAll('body *')].filter(e=>e.children.length<8&&(e.textContent||'').indexOf('Alerta do Inmet')>=0).sort((a,b)=>a.textContent.length-b.textContent.length);var e=m[0];if(e){while(e.parentElement&&e.parentElement.textContent.trim().length<e.textContent.trim().length+40&&e.parentElement.id!=='v-mapa')e=e.parentElement;e.remove();}var l=document.getElementById('wgLeg');if(l)l.style.display='none';})()"
+HIDE="(()=>{var m=[...document.querySelectorAll('body *')].filter(e=>{var x=e.textContent||'';return x.indexOf('ver detalhes')>=0&&(x.indexOf('perigo')>=0||x.indexOf('Inmet')>=0);}).sort((a,b)=>a.textContent.length-b.textContent.length);if(m[0])m[0].remove();var l=document.getElementById('wgLeg');if(l)l.style.display='none';})()"
 async def shot(pg,tag):
     await pg.evaluate(HIDE)
     n[0]+=1; await pg.screenshot(path=f'{OUT}/{tag}_{n[0]:03d}.jpg',type='jpeg',quality=90)
