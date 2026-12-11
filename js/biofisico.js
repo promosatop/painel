@@ -101,6 +101,44 @@ function flora(){Promise.all([get('dados/flora_levantamento_lista.csv'),get('dad
  document.getElementById('flEn').innerHTML='<table class="data"><thead><tr><th>Espécie</th><th>Família</th><th>Categoria (lista nacional)</th></tr></thead><tbody>'+E.map(function(r){return '<tr><td><i>'+esc(r.especie)+'</i> <span class="sub">'+esc(r.autor)+'</span></td><td>'+esc(r.familia)+'</td><td>'+(r.categoria_mma2022?CN[r.categoria_mma2022]+' ('+r.categoria_mma2022+')':'não avaliada')+'</td></tr>';}).join('')+'</tbody></table>';
 });}
 
+
+function faunaPmma(){get('dados/pmma_fauna.csv').then(function(R){var c=document.getElementById('faunaPmma');if(!R.length){if(c)c.hidden=true;return;}
+ var GR=['Aves','Répteis e anfíbios','Mamíferos','Insetos','Peixes'],n={},en={};GR.forEach(function(g){n[g]=0;en[g]=0;});
+ R.forEach(function(r){n[r.grupo]++;if(r.endemismo)en[r.grupo]++;});
+ var AM=R.filter(function(r){return /^(CR|EN|VU|NT)$/.test(r.categoria_iucn)&&!/exótica/.test(r.nome_popular);});
+ var ORD={CR:0,EN:1,VU:2,NT:3};AM.sort(function(a,b){return ORD[a.categoria_iucn]-ORD[b.categoria_iucn]||a.grupo.localeCompare(b.grupo);});
+ var ame=AM.filter(function(r){return r.categoria_iucn!=='NT';}).length,qa=AM.length-ame,ent=R.filter(function(r){return r.endemismo;}).length;
+ document.getElementById('fpTiles').innerHTML=tile('505','espécies de animais compiladas pelo plano: '+n['Aves']+' aves, '+n['Répteis e anfíbios']+' répteis e anfíbios, '+n['Mamíferos']+' mamíferos, '+n['Insetos']+' insetos e '+n['Peixes']+' peixes','PMMA (2024)')+
+  tile(nf(ame,0),'espécies ameaçadas pela IUCN, como o tapiti, o tamanduá-bandeira e o pixoxó; outras '+qa+' estão quase ameaçadas, como o lobo-guará e o sauá','IUCN, compilada no PMMA')+
+  tile(nf(ent,0),'espécies endêmicas, que só vivem na Mata Atlântica, no Cerrado ou nas serras do Espinhaço e de Minas Gerais','PMMA (2024)');
+ hbar('cFpGr',{items:GR.map(function(g){return {label:g,v:n[g]};}),fmt:function(d){return nf(d.v,0);},tip:function(d){return '<b>'+esc(d.label)+'</b><br>'+nf(d.v,0)+' espécies';}});
+ hbar('cFpEn',{items:GR.filter(function(g){return en[g];}).map(function(g){return {label:g,v:en[g],color:'--s2'};}),fmt:function(d){return nf(d.v,0);},tip:function(d){return '<b>'+esc(d.label)+'</b><br>'+nf(d.v,0)+' endêmicas';}});
+ var CN={CR:'Criticamente em perigo',EN:'Em perigo',VU:'Vulnerável',NT:'Quase ameaçada',DD:'Dados insuficientes',LC:'Pouco preocupante',NA:'Não avaliada'};
+ function nome(r){return (r.nome_popular?esc(r.nome_popular.charAt(0).toUpperCase()+r.nome_popular.slice(1))+' · ':'')+'<i>'+esc(r.especie)+'</i>';}
+ document.getElementById('fpAm').innerHTML='<table class="data"><thead><tr><th>Espécie</th><th>Grupo</th><th>Categoria (IUCN)</th><th>Endêmica de</th><th>Principais ameaças</th></tr></thead><tbody>'+AM.map(function(r){return '<tr><td>'+nome(r)+'</td><td>'+esc(r.grupo)+'</td><td>'+CN[r.categoria_iucn]+'</td><td>'+esc(r.endemismo||'–')+'</td><td>'+esc(r.tipos_ameaca||'–')+'</td></tr>';}).join('')+'</tbody></table>';
+ var fil=document.getElementById('fpFil'),lista=document.getElementById('fpLista'),cur='Todos';
+ function draw(){var F=R.filter(function(r){return cur==='Todos'||r.grupo===cur;});lista.innerHTML='<table class="data"><thead><tr><th>Espécie</th><th>Grupo</th><th>Família</th><th>Categoria (IUCN)</th><th>Endêmica de</th></tr></thead><tbody>'+F.map(function(r){return '<tr><td>'+nome(r)+'</td><td>'+esc(r.grupo)+'</td><td>'+esc(r.familia||'–')+'</td><td>'+(CN[r.categoria_iucn]||esc(r.categoria_iucn))+'</td><td>'+esc(r.endemismo||'–')+'</td></tr>';}).join('')+'</tbody></table>';}
+ fil.innerHTML=['Todos'].concat(GR).map(function(g){return '<button type="button" aria-pressed="'+(g===cur)+'" data-g="'+esc(g)+'">'+esc(g==='Todos'?'Todos ('+R.length+')':g+' ('+n[g]+')')+'</button>';}).join('');
+ fil.addEventListener('click',function(e){var b=e.target.closest('button[data-g]');if(!b)return;cur=b.getAttribute('data-g');[].forEach.call(fil.children,function(x){x.setAttribute('aria-pressed',String(x===b));});draw();});
+ draw();
+});}
+function uteisPmma(){get('dados/pmma_plantas_uteis.csv').then(function(R){var c=document.getElementById('uteisPmma');if(!R.length){if(c)c.hidden=true;return;}
+ var U={},P={};R.forEach(function(r){r.usos.split(', ').forEach(function(u){if(u)U[u]=(U[u]||0)+1;});P[r.procedencia]=(P[r.procedencia]||0)+1;});
+ var med=U['medicinal']||0,ali=U['alimentícia']||0,nat=(P['Floresta']||0)+(P['Campo brejoso']||0);
+ document.getElementById('upTiles').innerHTML=tile(nf(R.length,0),'plantas com uso tradicional registradas em comunidades rurais de Santa Rita de Ouro Preto','Gaião (2021), no PMMA')+
+  tile(nf(med,0),'são usadas como remédio caseiro, e '+ali+' como alimento','Gaião (2021)')+
+  tile(nf(nat,0),'são colhidas na mata ou em brejos; as demais são cultivadas em quintais ou nascem em áreas alteradas','Gaião (2021)');
+ var ul=Object.keys(U).sort(function(a,b){return U[b]-U[a];});
+ hbar('cUpUso',{items:ul.map(function(u){return {label:u.charAt(0).toUpperCase()+u.slice(1),v:U[u],color:u==='tóxica'?'--serious':undefined};}),fmt:function(d){return nf(d.v,0);},tip:function(d){return '<b>'+esc(d.label)+'</b><br>'+nf(d.v,0)+' plantas';}});
+ var PN={'Floresta':'Mata','Cultivado':'Cultivada (quintais, hortas)','Ruderal':'Áreas alteradas (beira de estrada, terrenos)','Campo brejoso':'Brejos'};
+ var pl=Object.keys(P).sort(function(a,b){return P[b]-P[a];});
+ hbar('cUpProc',{items:pl.map(function(p){return {label:PN[p]||p,v:P[p],color:p==='Floresta'?'--s2':'--s1'};}),fmt:function(d){return nf(d.v,0);},tip:function(d){return '<b>'+esc(d.label)+'</b><br>'+nf(d.v,0)+' plantas';}});
+ var lista=document.getElementById('upLista'),q=document.getElementById('upQ');
+ function norm(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+ function draw(){var t=norm(q.value).trim();var F=R.filter(function(r){return !t||norm(r.nome_popular+' '+r.especie+' '+r.usos+' '+r.parte_usada+' '+r.habito).indexOf(t)>=0;});
+  lista.innerHTML=F.length?'<table class="data"><thead><tr><th>Planta</th><th>Usos</th><th>Parte usada</th><th>Forma</th><th>Onde é colhida</th></tr></thead><tbody>'+F.map(function(r){return '<tr><td>'+esc(r.nome_popular)+' · <i>'+esc(r.especie)+'</i></td><td>'+esc(r.usos)+'</td><td>'+esc(r.parte_usada)+'</td><td>'+esc(r.habito)+'</td><td>'+esc(PN[r.procedencia]||r.procedencia)+'</td></tr>';}).join('')+'</tbody></table>':'<p class="sub">Nenhuma planta encontrada.</p>';}
+ q.addEventListener('input',draw);draw();
+});}
 var CATN={CR:'Criticamente em perigo',EN:'Em perigo',VU:'Vulnerável'};
 function vitrine(){get('dados/especies_vitrine.csv').then(function(V){var t=document.getElementById('vitTrilho');if(!t)return;
  if(!V.length){var c=document.getElementById('vitrine');if(c)c.hidden=true;return;}
@@ -115,7 +153,7 @@ function vitrine(){get('dados/especies_vitrine.csv').then(function(V){var t=docu
 }
 
 var feito={};
-function check(){[['v-energia',energia],['v-biodiversidade',function(){bio();vitrine();flora();}]].forEach(function(x){var s=document.getElementById(x[0]);if(s&&s.classList.contains('on')&&!feito[x[0]]){feito[x[0]]=1;x[1]();}});}
+function check(){[['v-energia',energia],['v-biodiversidade',function(){bio();vitrine();flora();faunaPmma();uteisPmma();}]].forEach(function(x){var s=document.getElementById(x[0]);if(s&&s.classList.contains('on')&&!feito[x[0]]){feito[x[0]]=1;x[1]();}});}
 document.addEventListener('click',function(){setTimeout(check,40);});
 window.addEventListener('hashchange',function(){setTimeout(check,60);});
 window.addEventListener('load',function(){setTimeout(check,200);});

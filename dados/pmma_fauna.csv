@@ -1,0 +1,505 @@
+grupo,familia,especie,nome_popular,endemismo,categoria_iucn,tipos_ameaca,referencia
+Aves,,Crypturellus obsoletus,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Crypturellus parvirostris,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Rhynchotus rufescens,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Penelope obscura,,,LC,desmatamento e caça,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Cathartes aura,,,LC,,Plano de Manejo (PNMA)
+Aves,,Coragyps atratus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Sarcoramphus papa,,,LC,Degradação do habitat,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Rupornis magnirostris,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Geranoaetus albicaudatus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Geranoaetus melanoleucus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Leptodon cayanensis,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Spizaetus tyrannus,,,LC,Fragmentação do habitat,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Accipiter bicolor,,,LC,,Guia de Aves Urbanas; Wiki Aves
+Aves,,Heterospizias meridionalis,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Buteo brachyurus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Megascops choliba,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Bulbo virginianus,,,LC,,Wiki Aves
+Aves,,Strix virgata,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Glaucidium brasilianum,,,LC,,Wiki Aves
+Aves,,Athene cunicularia,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Aegolius harrisii,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Aramides saracura,,,LC,,Guia de Aves Urbanas; Wiki Aves
+Aves,,Pardirallus nigricans,,,LC,,Guia de Aves Urbanas; Wiki Aves
+Aves,,Vanellus chilensis,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Syrigma sibilatrix,,,LC,,Guia de Aves Urbanas; Wiki Aves
+Aves,,Bubulcus ibis,,,LC,,Wiki Aves
+Aves,,Columbina talpacoti,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Columbina squammata,,,LC,,Guia de Aves Urbanas; Wiki Aves
+Aves,,Columba livia,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Patagioenas plumbea,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Patagioenas picazuro,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Leptotila verreauxi,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Piaya cayana,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Crotophaga ani,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Guira guira,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Nyctibius griseus,,,LC,,Wiki Aves
+Aves,,Nyctiphyrnus ocellatus,,,LC,,Wiki Aves; Plano de Manejo (PNMA)
+Aves,,Nyctidromus albicollis,,,LC,Atropelamentos,Wiki Aves
+Aves,,Hydropsalis longirostris,,,LC,Atropelamentos,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Hydropsalis torquata,,,LC,Atropelamentos,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Streptoprocne zonaris,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Streptoprocne biscutata,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Chaetura meridionalis,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Florisuga fusca,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Phaethornis ruber,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Phaethornis pretrei,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Phaethornis eurynome,,Mata Atlântica,LC,Fragmentação das florestas,Plano de Manejo (PNMA)
+Aves,,Eupetomena macroura,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Aphantochroa cirrochloris,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Chrysuronia versicolor,,,LC,,Wiki Aves
+Aves,,Colibri serrirostris,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Lophornis magnificus,,,LC,,Wiki Aves
+Aves,,Heliodoxa rubricauda,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Chlorostilbon lucidus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Thalurania glaucopis,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Leucochloris albicollis,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Augastes scutatus,beija-flor-de-gravata-verde,Topos de Montanha,NT,Influência antrópica,Plano de Manejo (PNMA)
+Aves,,Calliphlox amethystina,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Chionomesa lactea,,,LC,,Wiki Aves
+Aves,,Trogon surrucura,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Megaceryle torquata,,,LC,,Guia de Aves Urbanas; Wiki Aves
+Aves,,Nystalus chacuru,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Galbula ruficauda,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Malacoptila striata,barbudo-rajado,Mata Atlântica,NT,"Influência antrópica, desmatamento",Plano de Manejo (PNMA); Wiki Aves
+Aves,,Ramphastos toco,,,LC,Cativeiro e caça,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Picumnus cirratus,,,LC,,Plano de Manejo (PNMA)
+Aves,,Veniliornis maculifrons,,Mata Atlântica,LC,,Plano de Manejo (PNMA)
+Aves,,Veniliornis passerinus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Campephilus robustus,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Colaptes campestris,,,LC,desmatamento,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Colaptes melanochloros,,,LC,,Guia de Aves Urbanas; Wiki Aves
+Aves,,Cariama cristata,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Caracara plancus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Mivalgo chimachima,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Herpetotheres cachinnans,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Falco sparverius,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Falco rufigularis,,,LC,,Guia de Aves Urbanas; Wiki Aves
+Aves,,Falco femoralis,,,LC,,Guia de Aves Urbanas; Wiki Aves
+Aves,,Psittacara leucophthalmus,,,LC,Cativeiro e Tráfico de animais,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Eupsittula aurea,,,LC,Cativeiro e comércio ilegal,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Forpus xanthopterygius,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Pionus maximiliani,,,LC,Desmatamento e comércio ilegal,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Formicivora serrana,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Dysithammus mentalis,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Herpsilochmus atricapillus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Thamnophilus ruficapillus,,,LC,,Guia de Aves Urbanas; Wiki Aves
+Aves,,Thamnophilus caerulescens,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Mackenziaena leachii,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Myrmoderus loricatus,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Pyriglena leucoptera,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Drymophila rubricollis,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Drymophila ochropyga,choquinha-de-dorso-vermelho,Mata Atlântica,NT,Perda de habitat,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Drymophila malura,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Melanopareia torquata,,Cerrado,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Conophaga lineata,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Scytalopus petrophilus,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Sclerurus scansor,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Sittasomus griseicapillus,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Xiphorhynchus fuscus,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Lepidocolaptes squamatus,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Xenops rutilans,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Furnarius figulus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Furnarius rufus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Lochmias nematura,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Syndactyla rufosuperciliata,,,LC,,Guia de Aves Urbanas; Wiki Aves
+Aves,,Dendroma rufa,,,LC,,Wiki Aves
+Aves,,Automolus leucophthalmus,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Phacellodomus rufifrons,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Phacellodomus erythrophthalmus,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Phacellodomus ferrugineigula,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Cranioleuca pallida,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Certhiaxis cinnamomeus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Synallaxis cinerascens,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Synallaxis ruficapilla,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Synallaxis spixi,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Neopelma chrysolophum,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Ilicura militaris,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Chiroxiphia caudata,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Manacus manacus,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Phibalura flavirostris,tesourinha-da-mata,Mata Atlântica,NT,Fragmentação do habitat,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Schiffornis virescens,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Pachyramphus viridis,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Pachyramphus castaneus,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Pachyramphus validus,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Myiobius atricaudus,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Mionectes rufiventris,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Leptopogon amaurocephalus,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Corythopis delalandi,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Phylloscartes eximius,barbudinho,Mata Atlântica,NT,Fragmentação do habitat; aquecimento global,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Phylloscartes ventralis,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Tolmomyias sulphurescens,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Todirostrum poliocephalum,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Poecilotriccus plumbeiceps,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Hemitriccus diops,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Hemitriccus nidipendulus,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Hirundinea ferruginea,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Tyranniscus burmeisteri,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Camptostoma obsoletum,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Elaenia flavogaster,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Elaenia mesoleuca,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Elaenia chiriquensis,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Elaenia obscura,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Myiopagis caniceps,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Myiopagis viridicata,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Phaeomyias murina,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Phyllomyias fasciatus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Polystictus superciliaris,,Topos de Montanha,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Serpophaga nigricans,,,LC,,Guia de Aves Urbanas; Wiki Aves
+Aves,,Serpophaga subcristata,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Myiarchus swainsoni,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Myiarchus ferox,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Myarchus tyrannulus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Sirystes sibilator,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Casiornis rufus,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Pitangus sulphuratus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Machetornis rixosa,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Myiodynastes maculatus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Megarynchus pitangua,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Myiozetetes cayanensis,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Myiozetetes similis,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Tyrannus albogularis,,,LC,,Guia de Aves Urbanas; Wiki Aves
+Aves,,Tyrannus melancholicus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Tyrannus savana,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Empidonomus varius,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Colonia colonus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Fluvicola nengeta,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Muscipipra vetula,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Myiophobus fasciatus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Lathrotriccus euleri,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Contopus cinereus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Satrapa icterophrys,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Knipolegus lophotes,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Knipolegus nigerrimus,,Campos altimontanos (700 - 2700m),LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Knipolegus cyanirostris,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Xolmis velatus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Nengetus cinereus,,,LC,,Wiki Aves
+Aves,,Cyclarhis gujanensis,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Hylophilus amaurocephalus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Vireo chivi,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Cyanocorax cristatellus,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Pygochelidon cyanoleuca,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Stelgidopteryx ruficollis,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Progne tapera,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Troglodytes musculus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Turdus flavipes,,,LC,Caça,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Turdus leucomelas,,,LC,"Cativeiro, criação",Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Turdus rufiventris,,,LC,"Cativeiro, criação",Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Turdus amaurochalinus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Turdus albicollis,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Mimus saturninus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Passer domesticus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Anthus hellmayri,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Spinus magellanicus,,,LC,Comércio ilegal,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Chlorophonia cyanea,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Euphonia chlorotica,,,LC,,Guia de Aves Urbanas; Wiki Aves
+Aves,,Ammodramus humeralis,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Arremon semitorquatus,,,LC,,Wiki Aves
+Aves,,Zonotrichia capensis,,,LC,"Cativeiro, criação",Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Psarocolius decumanus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Molothrus bonariensis,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Gnorimopsar chopi,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Chrysomus ruficapillus,,,LC,"Criação, cativeiro",Wiki Aves
+Aves,,Pseudoleistes guirahuro,,,LC,,Wiki Aves
+Aves,,Geothlypis aequinoctialis,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Myiothlypis flaveola,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Myiothlypis leucoblephara,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Basileuterus culicivorus,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Piranga flava,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Nemosia pileata,,,LC,,Wiki Aves
+Aves,,Embernagra platensis,,,LC,,Guia de Aves Urbanas; Wiki Aves
+Aves,,Embernagra longicauda,,Topos de Montanha,LC,Distribuição restrita,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Emberizoides herbicola,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Hemithraupis ruficapilla,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Tersina viridis,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Dacnis cayana,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Saltator similis,,,LC,"Criação, cativeiro",Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Coereba flaveola,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Volatinia jacarina,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Trichothraupis melanops,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Coryphospingus pileatus,,,LC,,Guia de Aves Urbanas; Wiki Aves
+Aves,,Tachyphonus coronatus,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Sporophila lineola,,,LC,Captura e comércio ilegal,Guia de Aves Urbanas; Wiki Aves
+Aves,,Sporophila frontalis,pixoxó,,VU,"Captura, criação, cativeiro",Guia de Aves Urbanas; Wiki Aves
+Aves,,Sporophila nigricollis,,,LC,"Captura, criação, cativeiro",Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Sporophila ardesiaca,,Mata Atlântica,LC,,Guia de Aves Urbanas; Wiki Aves
+Aves,,Sporophila caerulescens,,,LC,"Captura, criação, cativeiro, tráfico de animais",Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Thlypopsis sordida,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Microspingus cinereus,capacetinho-do-oco-do-pau,Cerrado,VU,"Perda de habitat, distribuição restrita",Wiki Aves
+Aves,,Conirostrum speciosum,,,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Sicalis citrina,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Sicalis flaveola,,,LC,"Captura, criação, cativeiro",Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Haplospiza unicolor,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Wiki Aves
+Aves,,Pipraeidea melanonota,,,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Schistochlamys ruficapillus,,,LC,"Cativeiro, criação",Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Thraupis sayaca,,,LC,,Wiki Aves
+Aves,,Thraupis palmarum,,,LC,,Wiki Aves
+Aves,,Thraupis ornata,,Mata Atlântica,LC,,Wiki Aves
+Aves,,Stilpnia cayana,,,LC,,Wiki Aves
+Aves,,Tangara cyanoventris,saíra-douradinha,Mata Atlântica,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Aves,,Tangara desmaresti,,Mata Atlântica,LC,,Plano de Manejo (PNMA); Guia de Aves Urbanas
+Mamíferos,Cervidae,Mazama americana,,,DD,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Cervidae,Subulo gouazoubira,,,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Tayassuidae,Dicotyles tajacu,cateto,,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Canidae,Cerdocyon thous,cachorro-do-mato,,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Canidae,Chrysocyon brachyurus,lobo-guará,,NT,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Felidae,Leopardus pardalis,jaguatirica,,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Felidae,Leopardus tigrinus,gato-do-mato-pequeno,,VU,,"MYR, 2024; IUCN, 2024"
+Mamíferos,Felidae,Puma concolor,onça-parda,,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Felidae,Herpailurus yagouaroundi,gato-mourisco,,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Mustelidae,Eira barbara,irara,,LC,,"MYR, 2024; IUCN, 2024"
+Mamíferos,Mustelidae,Lontra longicaudis,lontra,,NT,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Procyonidae,Procyon cancrivorus,mão-pelada,,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Procyonidae,Nasua nasua,quati,,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Dasypodidae,Dasypus novemcinctus,tatu-galinha,,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Dasypodidae,Dasypus septemcinctus,,,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Dasypodidae,Euphractus sexcinctus,tatu-peba,,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Didelphidae,Cryptonanus agricolai,,Cerrado,DD,,"Abreu et al., 2023; IUCN, 2024; Melo et al., 2009"
+Mamíferos,Didelphidae,Didelphis aurita,gambá-de-orelha-preta,,LC,,"Abreu et al., 2023; IUCN, 2024; Melo et al., 2009"
+Mamíferos,Didelphidae,Didelphis albiventris,gambá-de-orelha-branca,,LC,,"Abreu et al., 2023; IUCN, 2024; Melo et al., 2009"
+Mamíferos,Didelphidae,Gracilinanus cf. agilis,,,LC,,"Abreu et al., 2023; IUCN, 2024; Melo et al., 2009"
+Mamíferos,Didelphidae,Marmosops incanus,,,LC,,"Abreu et al., 2023; IUCN, 2024; Melo et al., 2009"
+Mamíferos,Didelphidae,Monodelphis americana,,,LC,,"Abreu et al., 2023; IUCN, 2024; Melo et al., 2009"
+Mamíferos,Didelphidae,Monodelphis domestica,,,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Didelphidae,Gracilinanus microtarsus,,Mata atlântica,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Didelphidae,Philander frenata,,,LC,,"Abreu et al., 2023; IUCN, 2024; Melo et al., 2009"
+Mamíferos,Myrmecophagidae,Myrmecophaga tridactyla,tamanduá-bandeira,,VU,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Myrmecophagidae,Tamandua tetradactyla,tamanduá-mirim,,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Callitrichidae,Callithrix penicillata,mico-estrela,Cerrado,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Pitheciidae,Callicebus nigrifrons,sauá,Mata atlântico,NT,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Caviidae,Hydrochoerus hydrochaeris,capivara,,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Cricetidae,Abrawayaomys ruschii,,Mata atlântica,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Cricetidae,Akodon serrensis,,,LC,,"Abreu et al., 2023; IUCN, 2024; Melo et al., 2009"
+Mamíferos,Cricetidae,Bibimys labiosus,,Mata atlântica,LC,,"Abreu et al., 2023 MYR, 2024; IUCN, 2024"
+Mamíferos,Cricetidae,Blarinomys breviceps,,Mata atlântica,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Cricetidae,Calomys tener,,,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Cricetidae,Cerradomys subflavus,,,LC,,"Abreu et al., 2023;MYR, 2024; IUCN, 2024"
+Mamíferos,Cricetidae,Euryoryzomys russatus,,Mata atlântica,LC,,"Abreu et al., 2023; IUCN, 2024; Melo et al., 2009"
+Mamíferos,Cricetidae,Necromys lasiurus,,,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Cricetidae,Nectomys squamipes,,,LC,,"Abreu et al., 2023; IUCN, 2024; Melo et al., 2009"
+Mamíferos,Cricetidae,Oligoryzomys nigripes,,,LC,,"Abreu et al., 2023;MYR, 2024; IUCN, 2024"
+Mamíferos,Cricetidae,Oxymycterus rufus,,Mata atlântica,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Cricetidae,Rhagomys rufescens,rato-do-mato,Mata atlântica,VU,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Cricetidae,Rhipidomys mastacalis,,,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Cricetidae,Thaptomys nigrita,,Mata atlântica,LC,,"Abreu et al., 2023; IUCN, 2024; Melo et al., 2009"
+Mamíferos,Muridae,Mus musculus,,,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Muridae,Rattus norvegicus,,,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Cuniculidae,Cuniculus paca,paca,,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Mamíferos,Sciuridae,Guerlinguetus brasiliensis,,,LC,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024; SiBBr, 2024"
+Mamíferos,Sciuridae,Sylvilagus brasiliensis,tapiti,,EN,,"Abreu et al., 2023; MYR, 2024; IUCN, 2024"
+Répteis e anfíbios,Colubridae,Chironius brazili,,,LC,,"Silveira et at., 2010; Hamdan & Fernandes, 2015; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Colubridae,Chironius exoletus,,,LC,,"Silveira et at., 2010; Costa et al. 2010; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Colubridae,Chironius quadricarinatus,,,LC,,"Silveira et at., 2010; Costa et al. 2010; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Colubridae,Drymoluber dichrous,,,LC,,"Silveira et at., 2010; Santana et al., 2008; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Colubridae,Palusophis bifossatus,,,LC,,"Silveira et at., 2010; Costa et al. 2010; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Colubridae,Spilotes pullatus,,,LC,,"Silveira et at., 2010; Costa et al. 2010; Foerster et al., 2013; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Colubridae,Tantilla boipiranga,cobra-da-terra,Sul da Cadeia do Espinhaço,VU,,"Silveira et at., 2010; Silveira et at., 2009; Sawaya & Sazima, 2003; Wilson & Mata- Silva, 2015; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Adelphostigma occipitalis,,,LC,,"Silveira et at., 2010; Costa et al. 2010; Cunha & Nascimento 1978, Argôlo 2004, Sawaya et al. 2008; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Apostolepis assimilis,,,LC,,"Silveira et at., 2010; Sousa et al. 2010; Ferrarezzi 1993, Ferrarezzi et al. 2005; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Atractus pantostictus,,,LC,,"Silveira et at., 2010; Passos & Borges-Nojosa , 2007; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Atractus zebrinus,,Mata atlântica,LC,,"Silveira et at., 2010; Passos et al., 2010a; Barbo et al., 2011; Nogueira et al., 2019; v specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Boiruna maculata,,,LC,,"Silveira et at., 2010; Pinheiro & Silva, 2023; LZV – UFOP; Foerster et al., 2013; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Clelia plumbea,,,LC,,"Silveira et at., 2010; Pinheiro & Silva, 2023; Foerster et al., 2013; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Coronelaps lepidus,,,LC,,"Silveira et at., 2010; Ferrarezzi, 1993; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Dipsas albifrons,,Mata Atlântica,LC,,"Silveira et at., 2010; Silveira et at., 2018; Passos et al., 2005; IBGE 2004; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Dipsas mikanii,,,LC,,"Silveira et at., 2010; Costa et al. 2010; Franco, 1994; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Dipsas neuwiedi,,Mata Atlântica,LC,,"Silveira et at., 2010; Costa et al. 2010; Peters & Orejas-Miranda 1970, Franco 1994; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Dryophylax hypoconia,,,LC,,"Silveira et al., 2010, Bellini et al., 2013; França et al., 2008; Miranda et al., 2012; Recoder & Nogueira, 2007; Sawaya et al., 2008; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Echinanthera melanostigma,,,LC,,"Silveira et at., 2010; Costa et al., 2010; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Elapomorphus quinquelineatus,,Mata Atlântica do Sudesde Brasileiro,LC,,"Silveira et at., 2010; Costa et al. 2010; Pontes & Rocha 2008; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Erythrolamprus aesculapii,,,LC,,"Silveira et at., 2010; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Erythrolamprus almadensis,,,LC,,"Silveira et at., 2010; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Erythrolamprus jaegeri,,,LC,,"Silveira et at., 2010; Carreira et al., 2005; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Erythrolamprus maryellenae,,,LC,,"Silveira et at., 2010; Dixon & Thomas, 1985; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Erythrolamprus miliaris,,,LC,,"Silveira et at., 2010; Costa et al. 2010; Argôlo 2004, Marques & Sazima 2004); LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Erythrolamprus poecilogyrus,,,LC,,"Silveira et at., 2010; Dixon & Markezich, 1992; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Leptodeira annulata,,,LC,,"Silveira et at., 2010; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Lygophis meridionalis,,,LC,,"Silveira et at., 2010; Dixon, 1989; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Oxyrhopus clathratus,,Mata Atlântica,LC,,"Silveira et at., 2010; Costa et al. 2010; Morato 2005, Marques et al. 2009; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Oxyrhopus guibei,,,LC,,"Silveira et at., 2010; Costa et al. 2010; Sazima & Abe 1991, Sawaya et al. 2008; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Oxyrhopus rhombifer,,,LC,,"Silveira et at., 2010; Costa et al. 2010; Sawaya et al. 2008; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Philodryas aestiva,,,LC,,"Silveira et at., 2010; Quintela & Loebmann, 2009; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Philodryas olfersii,,,LC,,"Silveira et at., 2010; Costa et al. 2010; Argôlo 2004, Hartmann & Marques 2005, Pontes & Rocha 2008; Carvalho & Nogueira, 1998; Puorto & França, 2009; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Pseudablabes agassizii,,,LC,,"Silveira et at., 2010; Sawaya et al., 2008; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Pseudablabes patagoniensis,,,LC,,"Silveira et at., 2010; Costa et al. 2010; Hartmann & Marques 2005, Sawaya et al. 2008; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Tropidodryas striaticeps,,,LC,,"Silveira et at., 2010; Costa et al. 2010; Thomas & Dixon 1977, Sazima & Puorto 1993, Stender- Oliveira 2008; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Xenodon merremii,,,LC,,"Silveira et at., 2010; Costa et al. 2010; França et al. 2006, Argôlo 2004; Anchieta, 2023; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Dipsadidae,Xenodon neuwiedi,,,LC,,"Silveira et at., 2010; Sazima & Haddad 1992, Marques & Sazima 2004, Morato 2005; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Elapidae,Micrurus frontalis,,,LC,,"Silveira et at., 2010; Costa et al. 2010; Silva-Jr. & Sites 1999; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024"
+Répteis e anfíbios,Elapidae,Micrurus lemniscatus,,,LC,,"Silveira et at., 2010; Costa et al. 2010; Giraudo & Scrocchi 2002, Campbell & Lamar 2004; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Viperidae,Bothrops alternatus,,,LC,,"Sawaya et al., 2008; LZV – UFOP; IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Viperidae,Bothrops jararaca,,,LC,,"Silveira et at., 2010; Costa et al. 2010; Sazima 1992, Sazima & Haddad 1992; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Viperidae,Bothrops neuwiedi,,,LC,,"Silveira et at., 2010; Carvalho & Nogueira, 1998; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Viperidae,Crotalus durissus,,,LC,,"Silveira et at., 2010; Costa et al. 2010; Campbell & Lamar 2004, Wüster et al. 2005; LZV – UFOP; specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Leptotyphlopidae,Epictia albifrons,,,LC,,"LZV – UFOP; IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Leptotyphlopidae,Trilepida jani,,Mata Atlântica mineira,LC,,"Silveira et al., 2010; Silveira et al., 2004; IUCN, 2024; LZV - UFOP;CTZ, 2024"
+Répteis e anfíbios,Tropidophiidae,Tropidophis preciosus,,,DD,,"reptile- database.org/ specieslist.sibbr.g ov.br/ (Último acesso em 03/01/2024); IUCN, 2024;CTZ, 2024"
+Répteis e anfíbios,Tropidophiidae,Amphisbaena alba,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Diploglossidae,Ophiodes fragilis,,,LC,,"IUCN, 2024; CTZ, 2024"
+Répteis e anfíbios,Diploglossidae,Ophiodes striatus,,,LC,,"Barros & Teixeira, 2007; IUCN, 2024; CTZ, 2024"
+Répteis e anfíbios,Gekkonidae,Hemidactylus mabouia,,,LC,,"Cruz, 2012; IUCN, 2024; CTZ, 2024"
+Répteis e anfíbios,Gymnophtalmidae,Heterodactylus imbricatus,,,LC,,"Novelli et al., 2012; IUCN, 2024; CTZ, 2024"
+Répteis e anfíbios,Gymnophtalmidae,Cercosaura quadrilineata,,,LC,,"Pinto et at., 2015; IUCN, 2024; CTZ, 2024"
+Répteis e anfíbios,Gymnophtalmidae,Ecpleopus gaudichaudii,,,LC,,"Costa et al., 2009; IUCN, 2024; CTZ, 2024"
+Répteis e anfíbios,Leiosauridae,Enyalius perditus,,Mata Atlântica,LC,,"Migliore, 2016; IUCN, 2024; CTZ, 2024"
+Répteis e anfíbios,Leiosauridae,Enyalius bilineatus,,,LC,,"Costa et al., 2009; IUCN, 2024; CTZ, 2024"
+Répteis e anfíbios,Leiosauridae,Urostrophus vautieri,,,LC,,"Alvares, 2011; Entringer et al., 2022; IUCN, 2024; CTZ, 2024"
+Répteis e anfíbios,Polychrotidae,Polychrus acutirostris,,,LC,,"Olson et at., 2001; Teixeira Junior, 2010; IUCN, 2024; CTZ, 2024"
+Répteis e anfíbios,Scincidae,Mabuya dorsivittata,,,LC,,"Costa et al., 2009; IUCN, 2024; CTZ, 2024"
+Répteis e anfíbios,Scincidae,Notomabuya frenata,,,LC,,"Olson et at., 2001; Teixeira Junior, 2010; IUCN, 2024; CTZ, 2024"
+Répteis e anfíbios,Teiidae,Salvator merianae,,,LC,,"Olson et at., 2001; Teixeira Junior, 2010; IUCN, 2024; CTZ, 2024"
+Répteis e anfíbios,Teiidae,Ameiva ameiva,,,LC,,"Olson et at., 2001; Teixeira Junior, 2010; IUCN, 2024; CTZ, 2024"
+Répteis e anfíbios,Tropiduridae,Tropidurus itambere,,,LC,,
+Répteis e anfíbios,Tropiduridae,Tropidurus torquatus,,,LC,,"Costa et al., 2009; IUCN, 2024; CTZ, 2024"
+Répteis e anfíbios,Tropiduridae,Ischnocnema guentheri,,Mata atlântica,NT,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Ischnocnema izecksohni,,Sul da Cadeia do Espinhaço e Serra da Mantiqueira,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Ischnocnema juipoca,,Noroeste de SP e Sul da Cadeia do Espinhaço,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Ischnocnema lactea,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Ischnocnema surda,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Ischnocnema verrucosa,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Rhinella crucifer,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Rhinella rubescens,,Cerrado,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Rhinella schneideri,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Vitreorana eurygnatha,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Vitreorana uranoscopa,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Haddadus binotatus,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Proceratophrys boiei,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Aplastodiscus arildae,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Aplastodiscus cavicola,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Boana albopunctata,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Boana crepitans,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Boana faber,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Boana pardalis,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Boana polytaenia,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Boana semilineata,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Bokermannohyla alvarengai,,Cadeia do Espinhaço,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Bokermannohyla circumdata,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Bokermannohyla martinsi,perereca,MG,VU,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Bokermannohyla nanuzae,,Cadeia do Espinhaço,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Dendropsophus elegans,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Dendropsophus giesleri,,Mata atlântica,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Dendropsophus microps,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Dendropsophus minutus,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Dendropsophus parviceps,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Dendropsophus seniculus,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Phasmahyla jandaia,,Cadeia do Espinhaço,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Phyllomedusa burmeisteri,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Pithecopus ayeaye,,MG,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Pithecopus megacephalus,,Cadeia do Espinhaço,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Ololygon catharinae,,Mata atlântica,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Ololygon flavoguttata,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Scinax curicica,,Sul da Cadeia do Espinhaço,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Scinax eurydice,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Scinax fuscomarginatus,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Scinax fuscovarius,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Scinax hayii,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Scinax perereca,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Scinax rogerioi,,Chapada dos Veadeiros e Sul da Cadeia do Espinhaço,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Scinax ruber,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Scinax squalirostris,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Ololygon luizotavioi,,Cadeia do Espinhaço,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Ololygon longilinea,,MG,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Ololygon tripui,,MG,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Leptodactylus cunicularius,,Cadeia do Espinhaço e Serra da Mantiqueira,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Leptodactylus furnarius,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Leptodactylus fuscus,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Leptodactylus jolyi,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Leptodactylus labyrinthicus,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Leptodactylus latrans,,Mata atlântica,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Physalaemus cuvieri,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Physalaemus erythros,,Sul da Cadeia do Espinhaço,NT,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Physalaemus evangelistai,,Cadeia do Espinhaço,NT,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Physalaemus maximus,,,NT,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Pseudopaludicola mineira,,MG,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Pseudopaludicola murundu,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Pseudopaludicola saltica,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Elachistocleis ovalis,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Elachistocleis cesarii,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Odontophrynus cultripes,,,LC,,"CTZ, 2024; IUCN, 2024"
+Répteis e anfíbios,Tropiduridae,Luetkenotyphlus brasiliensis,,,LC,,"CTZ, 2024; IUCN, 2024"
+Peixes,,Astyanax lacustris,,,LC,,"Alves & Pompeu, 2001; IUCN, 2024;"
+Peixes,,Astyanax rivularis,,,LC,,"Alves & Pompeu, 2001; IUCN, 2024;"
+Peixes,,Characidium cf. zebra,,,LC,,"Alves & Pompeu, 2001; IUCN, 2024;"
+Peixes,,Characidium fasciatum,,,DD,,"Alves & Pompeu, 2001; IUCN, 2024;"
+Peixes,,Hoplias intermedius,,,LC,,"Alves & Pompeu, 2001; IUCN, 2024;"
+Peixes,,Lepomis gibbosus,,,LC,,"Santos et al.,2012; IUCN, 2024"
+Peixes,,Rhamdia quelen,,,LC,,"Alves & Pompeu, 2001; IUCN, 2024;"
+Peixes,,Harttia leiopleura,,,LC,,"Alves & Pompeu, 2001; IUCN, 2024;"
+Peixes,,Neoplecostomus franciscoensis,,,LC,,"Alves & Pompeu, 2001; IUCN, 2024;"
+Peixes,,Cyprinus carpio,carpa (exótica),,VU,,"Alves & Pompeu, 2001; IUCN, 2024;"
+Insetos,Andrenidae,Oxaea flavescens,,,NA,,"Antonini et al., 2005; IUCN, 2024"
+Insetos,Apidae,Apis mellifera,,,DD,,"Antonini et al., 2005; IUCN, 2024"
+Insetos,Apidae,Bombus atratus,,,LC,,"Antonini et al., 2005; IUCN, 2024"
+Insetos,Apidae,Bombus brasiliensis,,,DD,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Bombus morio,,,LC,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Centris aenea,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Centris tarsata,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Centris bicolor,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Cephalotrigona capitata,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Epicharis dejeanii,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Eulaema nigrita,,,NA,,"Antonini et al., 2005; IUCN, 2024"
+Insetos,Apidae,Frieseomelitta varia,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Geotrigona subterranea,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Melipona bicolor,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Melipona quadrifasciata,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Melipona quinquefasciata,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Melissodes nigroaenea,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Paratrigona lineata,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Paratrigona subnuda,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Paratetrapedia tricolor,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Scaptotrigona xanthotricha,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Schwarziana quadripunctata,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Tetragonisca angustula,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Thygater analis,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Trigona fulviventris,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Trigona hyalinata,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Trigona spinipes,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Xylocopa frontalis,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Xylocopa viridis,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Apidae,Xylocopa madida,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Halictidae,Augochloropsis cleopatra,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Halictidae,Augochloropsis cupreola,,,NA,,"Martins et al., 2012; IUCN, 2024"
+Insetos,Halictidae,Pseudaugochlora graminea,,,NA,,"Antonini et al., 2005; IUCN, 2024"
+Insetos,Megachilidae,Megachile anthidioides,,,NA,,"Sabino & Antonini, 2024; IUCN, 2024"
+Insetos,Perilestidae,Perilestes fragilis,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Calopterygidae,Hetaerina longipes,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Calopterygidae,Hetaerina simplex,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Calopterygidae,Mnesarete guttifera,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Megapodagrionidae,Allopodagrion contortum,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Heteragrionidae,Heteragrion cauei,libélula,Sul da Cadeia do Espinhaço,VU,,"Ávila et al., 2020; Junior et al., 2017; IUCN, 2024;"
+Insetos,Heteragrionidae,Heteragrion rogertaylori,,,DD,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Heteragrionidae,Heteragrion gracile,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Coenagrionidae,Acanthagrion gracile,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Coenagrionidae,Argia claussenii,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Coenagrionidae,Argia croceipennis,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Coenagrionidae,Argia lilacina,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Coenagrionidae,Argia reclusa,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Coenagrionidae,Argia smithiana,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Coenagrionidae,Argia sordida,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Coenagrionidae,Argia modesta,,,LC,,"MYR, 2024; IUCN, 2024"
+Insetos,Coenagrionidae,Ischnura capreolus,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Coenagrionidae,Minagrion waltheri,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Coenagrionidae,Oxyagrion basale,,,DD,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Coenagrionidae,Oxyagrion terminale,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Coenagrionidae,Telebasis carmesina,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Aeshnidae,Castoraeschna colorata,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Aeshnidae,Andaeschna unicolor,,,DD,,"MYR, 2024; IUCN, 2024"
+Insetos,Aeshnidae,Castoraeschna margarethae,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Aeshnidae,Coryphaeschna perrensi,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Aeshnidae,Rhionaeschna planaltica,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Gomphidae,Progomphus complicatus,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Gomphidae,Zonophora campanulata,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Libellulidae,Dasythemis mincki,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Libellulidae,Elasmothemis alcebiadesi,,,DD,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Libellulidae,Erythrodiplax acantha,libélula,,CR,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Libellulidae,Erythrodiplax fusca,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Libellulidae,Erythrodiplax melanica,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Libellulidae,Macrothemis heteronycha,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Libellulidae,Macrothemis tenuis,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Libellulidae,Macrothemis declivata,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Libellulidae,Macrothemis imitans,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Libellulidae,Micrathyria athenais,,,DD,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Libellulidae,Orthemis discolor,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Libellulidae,Pantala flavescens,,,LC,,"Ávila et al., 2020; IUCN, 2024"
+Insetos,Libellulidae,Tramea binotata,,,LC,,"Ávila et al., 2020;"
