@@ -5,7 +5,8 @@ def q(p,api=API):
 seen=set(json.load(open('tmp_rec/seen.json')))
 T=set()
 for la,lo in [(-20.475,-43.515),(-20.48,-43.565),(-20.455,-43.54)]:
-    j=q(dict(action='query',list='geosearch',gscoord=f'{la}|{lo}',gsradius=10000,gsnamespace=6,gslimit=500))
+    j=q(dict(action='query',list='geosearch',gscoord=f'{la}|{lo}',gsradius=10000,gsnamespace=6,gslimit=100))
+    if 'query' not in j: print('geoerr',j); continue
     print('geo',la,lo,len(j['query']['geosearch']))
     for x in j['query']['geosearch']: T.add(x['title'])
 for s in ['cachoeira Lavras Novas','Lavras Novas waterfall','Chapada Ouro Preto','Chapada Lavras Novas','cachoeira Chapada Ouro Preto','Castelinho cachoeira','cachoeira dos Namorados','Três Pingos','cachoeira Ouro Preto','waterfall Ouro Preto','cachoeira Itacolomi','Taboões cachoeira','Ponte do Calixto']:
