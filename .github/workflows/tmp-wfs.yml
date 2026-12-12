@@ -1,0 +1,16 @@
+name: tmp-wfs
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p tmp_reels
+          curl -sS -m 120 -o tmp_reels/bauxita.jpg "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-43.5132,-20.4059,-43.5008,-20.3949&bboxSR=4326&imageSR=3857&size=2160,2040&format=jpg&f=image"
+          curl -sS -m 120 -o tmp_reels/bauxita_l.jpg "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-43.5170,-20.4090,-43.4950,-20.3920&bboxSR=4326&imageSR=3857&size=2160,2040&format=jpg&f=image"
+          ls -la tmp_reels; file tmp_reels/*
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add tmp_reels; git commit -m "tmp: imagem"; git push
