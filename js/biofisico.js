@@ -149,7 +149,7 @@ function vitrine(){get('dados/especies_vitrine.csv').then(function(V){var t=docu
    '<span class="vit-d">'+grupo(r)+' · '+nf(+r.registros,0)+(+r.registros===1?' registro':' registros')+' no município · último em '+esc(r.ultimo_registro)+'</span>'+
    '<span class="vit-cr">'+(r.foto?'Foto: '+esc(r.autor||'autor não informado')+' ('+esc(r.licenca)+')'+(r.foto_tipo==='exsicata'?', planta de herbário (exsicata)':'')+(r.foto_no_municipio==='sim'?', registro de Ouro Preto':', registro de fora do município')+' · ':'')+'<a href="'+esc(r.pagina)+'" target="_blank" rel="noopener">ver a espécie no GBIF</a></span></div></article>';}).join('');
 });
- document.addEventListener('click',function(e){var b=e.target.closest('[data-vit]');if(!b)return;var t=document.getElementById('vitTrilho');var c=t.querySelector('.vit-c');t.scrollBy({left:(+b.dataset.vit)*((c?c.offsetWidth:260)+14),behavior:'smooth'});});
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-vit]');if(!b)return;var t=document.getElementById(b.dataset.vitT||'vitTrilho');if(!t)return;var c=t.querySelector('.vit-c');t.scrollBy({left:(+b.dataset.vit)*((c?c.offsetWidth:260)+14),behavior:'smooth'});});
 }
 
 var feito={};
