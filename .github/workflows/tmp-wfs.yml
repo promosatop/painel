@@ -1,0 +1,14 @@
+name: tmp-wfs
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tmp_rec/get.py
+      - if: always()
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add tmp_reels; git commit -m "tmp: foto" || true; git pull --rebase; git push
