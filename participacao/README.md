@@ -48,5 +48,5 @@ nunca saem da mestre.
 
 - Responda em até um mês a quem pediu retorno, mesmo que seja para dizer "não confirmado".
 - Encaminhe casos graves ao órgão competente sem identificar quem relatou.
-- Faça um balanço trimestral no Instagram (@observa.ouropreto): quantos relatos, o que mudou.
+- Faça um balanço trimestral no Instagram (@observe.ouropreto): quantos relatos, o que mudou.
 - Pedidos de exclusão de dados (LGPD): apague a linha na mestre e a submissão no Kobo.
