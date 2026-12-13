@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python tmp_rec/busca.py
+      - run: python tmp_rec/get.py
       - if: always()
         run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
