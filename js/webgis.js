@@ -105,6 +105,8 @@ var GRUPOS=[
   {id:'ren',n:'Renda mediana do responsável pelo domicílio',k:'cen',src:'IBGE, Censo 2022, agregados por setores (rendimento do responsável)'},
   {id:'neg',n:'Pessoas pretas e pardas (% dos moradores)',k:'cen',src:'IBGE, Censo 2022, agregados por setores (cor ou raça)'},
   {id:'ind',n:'O que os bairros pedem (indicações da Câmara)',k:'ind',src:'Câmara Municipal de Ouro Preto (SIGLA), indicações de 2021 a 2026; classificação PromoSAT-OP'}]},
+ {t:'Pesquisa da UFOP',tm:'participacao',c:[
+  {id:'ufp',n:'O que a UFOP já estudou (teses, dissertações e TCCs)',k:'ufp',src:'Repositório Institucional e Biblioteca Digital de TCCs da UFOP; localização pelo PromoSAT-OP (aproximada)'}]},
  {t:'Participação',tm:'participacao',c:[
   {id:'rel',n:'Relatos verificados da população',k:'rel',src:'PromoSAT-OP (relatos triados mensalmente; localização aproximada)'}]}
 ];
@@ -364,6 +366,7 @@ function toggle(L,on){
   else if(L.k==='ucm'){lay=ucmLayer(L);}
   else if(L.k==='rel'){lay=relLayer(L);}
   else if(L.k==='gj'){lay=gjLayer(L);}
+  else if(L.k==='ufp'){lay=window.CONHEC?window.CONHEC.layer(L,MAP,function(){legend();}):null;}
   else if(L.k==='cen'){lay=cenLayer(L.id);}
   else if(L.k==='ind'){lay=indLayer();}
   else if(L.k==='pmop'){lay=pmopLayer(L);}
@@ -396,6 +399,7 @@ function legend(){
  if(ACTIVE.set)h+='<b>Setores censitários (2022)</b><div>'+(LIVE.set||'')+' setores; clique para ver população e domicílios</div><div class="sub" style="font-size:11px">Fonte: IBGE, Censo 2022, via IDE-Sisema</div>';
  if(ACTIVE.alt){h+='<b>Alertas de desmatamento (MapBiomas Alerta)</b>'+(LIVE.alt?'<div>'+LIVE.alt+'</div>':'<div>Carregando…</div>')+'<div><span class="wg-sw" style="background:#ffd23f;border:1px solid #7a1d0c"></span>Detectado nos últimos 12 meses</div><div><span class="wg-sw" style="background:#d81b1b;border:1px solid #7a1d0c"></span>Mais antigo</div><div class="sub" style="font-size:11px">Clique num alerta para ver o laudo. Fonte: MapBiomas Alerta, ao vivo.</div>';}
  if(ACTIVE.fog){h+='<b>Focos de calor (INPE)</b>'+(LIVE.fog?'<div>'+LIVE.fog+'</div>':'<div>Carregando…</div>')+'<div class="sub" style="font-size:11px">Satélite de referência do INPE, que permite comparar anos. Um foco indica fogo ativo no momento da passagem do satélite, não a área queimada. Fonte: Programa Queimadas/INPE, ao vivo.</div>';}
+ if(ACTIVE.ufp&&window.CONHEC)h+=window.CONHEC.legend();
  if(ACTIVE.rel){var nr=REL.filter(function(r){return isFinite(parseFloat(r.lat));}).length;h+='<b>Relatos verificados</b>'+(nr?'<div>'+nr+' relato(s) publicado(s), localização aproximada</div>':'<div>Ainda não há relatos publicados</div>');}
  if(ACTIVE.mde)h+='<b>Altitude e relevo sombreado</b><div style="height:12px;border-radius:3px;background:linear-gradient(90deg,#ffffe9,#feeeb0,#fec663,#f28c3b,#c25f29,#7d462b)"></div><div style="display:flex;justify-content:space-between;font-size:11px"><span>600 m</span><span>1.250 m</span><span>1.900 m</span></div><div><span style="color:#C2531B">&#9733;</span> Ponto mais alto de Ouro Preto (cerca de 1.890 m)</div><div><span style="color:#fffcd8;text-shadow:0 0 1px #1c1b19,0 0 2px #1c1b19">&#9733;</span> Ponto mais baixo de Ouro Preto (cerca de 680 m)</div><div>&#9650; Pico do Itacolomi (1.772 m, em Mariana)</div><div class="sub" style="font-size:11px">Clique no mapa para ver a altitude do ponto. Fonte: Topodata/INPE (30 m), via IDE-Sisema</div>';
  if(ACTIVE.des)h+='<b>Suscetibilidade a deslizamentos</b>'+[['#c81e1e','Alta'],['#f59628','Média'],['#ffe678','Baixa']].map(function(x){return '<div><span class="wg-sw" style="background:'+x[0]+'"></span>'+x[1]+'</div>';}).join('')+'<div class="sub" style="font-size:11px">Propensão natural do terreno a deslizar; não é o mapa de áreas de risco da Defesa Civil. Fonte: SGB/CPRM (2024), via Prefeitura.</div>';
@@ -588,7 +592,7 @@ function gfiHtml(names,la,lo){var d=.0005,bb=[lo-d,la-d,lo+d,la+d].join(','),n=n
   return out;});}
 function pmopData(){if(FX.pmop)return Promise.resolve(FX.pmop);return fetch('dados/mapa_pmop_ficha.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){FX.pmop=d;return d;});}
 /* --- painel da ficha --- */
-var SEC=[['s1','Onde fica'],['s6','Saúde por perto'],['s2','Regras urbanísticas e patrimônio'],['s3','Natureza e água'],['s4','Mineração, barragens e risco'],['s5','Licenças, fiscalizações e registros por perto']];
+var SEC=[['s1','Onde fica'],['s6','Saúde por perto'],['s2','Regras urbanísticas e patrimônio'],['s3','Natureza e água'],['s4','Mineração, barragens e risco'],['s5','Licenças, fiscalizações e registros por perto'],['s7','O que a UFOP já estudou aqui']];
 function fxBox(){var b=document.getElementById('wgFicha');if(b)return b;b=document.createElement('div');b.id='wgFicha';b.className='wg-fx';b.setAttribute('role','region');b.setAttribute('aria-label','Ficha do lugar');
  document.querySelector('.wg-mapw').appendChild(b);window.L.DomEvent.disableScrollPropagation(b);window.L.DomEvent.disableClickPropagation(b);
  b.addEventListener('click',function(e){var t=e.target;if(t.closest('.wg-x'))fxClose();else if(t.id==='fxPrint')fxPrint();else if(t.id==='fxShare')copyLink(t);});return b;}
@@ -623,6 +627,7 @@ function fxLocal(la,lo,live){
  if(!GEO._mr)GEO._mr=GEO.municipio.map(dec);var dentro=inRings(GEO._mr,la,lo);
  add('s1','Município',dentro?'Ouro Preto':'Fora do município de Ouro Preto: parte das informações abaixo não se aplica',dentro?'':'al');
  var dis=null;GEO.distritos.forEach(function(d){if(!d._r)d._r=d.p.map(dec);if(inRings(d._r,la,lo))dis=d.nome;});if(dis)add('s1','Distrito',esc(dis));
+ if(window.CONHEC){pend('s7',1);window.CONHEC.ficha(la,lo,dis).then(function(rows){if(!live())return;rows.forEach(function(r){add('s7',r[0],r[1]);});pend('s7',-1);}).catch(function(){if(live()){add('s7','Trabalhos sobre este lugar','Não foi possível carregar a lista agora.');pend('s7',-1);}});}
  // zoneamento
  var zz=null;ZON.forEach(function(z){if(!z._r)z._r=flat(z.p.map(function(p){return p.map(dec);}));if(inRings(z._r,la,lo))zz=z.zona;});
  if(zz)add('s2','Zoneamento urbano (Lei Complementar nº 93/2011)','<b>'+esc(zz)+'</b>'+(ZNOME[zz]?' – '+ZNOME[zz]:'')+(zz==='ZPAM'?'<br><span class="sub">Zona de proteção ambiental: a ocupação é muito restrita. Confirme na Prefeitura antes de comprar, parcelar ou construir.</span>':zz==='ZPE'?'<br><span class="sub">Zona de proteção especial: parâmetros de ocupação mais rígidos. Consulte a Prefeitura e, no conjunto tombado, o Iphan.</span>':''),zz==='ZPAM'||zz==='ZPE'?'al':'');
