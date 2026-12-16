@@ -44,6 +44,30 @@ function cvTable(T){var t=document.getElementById('cvTable');if(!t)return;T=T.fi
  function f(v){v=+v;return v>=1000?nf(v,0):nf(v,1);}
  var ic={melhora:'<span style="color:var(--good-ink)">↗ melhora</span>',piora:'<span style="color:var(--critical-ink)">↘ piora</span>','ver nota':'<span style="color:var(--text-secondary)">ver nota</span>'};
  t.innerHTML='<table class="data"><thead><tr><th>Indicador</th><th style="text-align:right">Antes</th><th style="text-align:right">Agora</th><th style="text-align:right">Leitura</th></tr></thead><tbody>'+T.map(function(r){return '<tr><td>'+r.indicador+'</td><td class="n">'+f(r.antes)+' <small style="color:var(--text-secondary)">('+r.ano_antes+')</small></td><td class="n"><b>'+f(r.agora)+'</b> <small style="color:var(--text-secondary)">('+r.ano_agora+')</small></td><td class="n">'+(ic[r.leitura]||r.leitura)+'</td></tr>';}).join('')+'</tbody></table>';}
+/* População por distrito (Censos 1991 a 2022): barras com o ganho ou a perda de moradores entre 2010 e 2022 */
+function distritos(T){var host=document.getElementById('cPopDist');if(!host)return;
+ var A=['1991','2000','2010','2022'],R=T.map(function(r){var o={d:r.distrito,p:{}};A.forEach(function(a){o.p[a]=r['pop_'+a]===''?null:+r['pop_'+a];});o.dv=o.p['2022']-o.p['2010'];o.pc=o.dv/o.p['2010']*100;return o;}).sort(function(a,b){return b.dv-a.dv;});
+ function draw(){host.innerHTML='';var W=Math.max(host.clientWidth,280),bh=20,gap=7,l=W<520?150:190,r=W<520?96:120,H=8+R.length*(bh+gap);
+  var mx=Math.max.apply(null,R.map(function(o){return Math.abs(o.dv);})),mn=Math.min.apply(null,R.map(function(o){return o.dv;}));
+  var span=W-l-r,neg=mn<0?span*(-mn)/(mx-mn):0,x0=l+neg,X=function(v){return v/(mx-mn)*span;};
+  var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('role','img');svg.setAttribute('aria-label','Moradores ganhos ou perdidos por distrito de Ouro Preto entre os Censos de 2010 e 2022');host.appendChild(svg);
+  function e(t,a){var x=document.createElementNS(ns,t);for(var k in a)x.setAttribute(k,a[k]);svg.appendChild(x);return x;}
+  e('line',{x1:x0,x2:x0,y1:0,y2:H,stroke:css('--axis'),'stroke-width':1});
+  R.forEach(function(o,i){var y=4+i*(bh+gap),w=Math.max(Math.abs(X(o.dv)),1.5),pos=o.dv>=0;
+   e('text',{x:l-8,y:y+bh/2+4,'text-anchor':'end','font-size':12.5,fill:css('--text-primary')}).textContent=o.d;
+   e('rect',{x:pos?x0:x0-w,y:y,width:w,height:bh,rx:3,fill:css(pos?'--s1':'--axis')});
+   var t=e('text',{x:pos?x0+w+6:x0+6,y:y+bh/2+4,'font-size':12,'font-weight':600,fill:css('--text-primary'),'font-variant-numeric':'tabular-nums'});
+   if(!pos)t.setAttribute('x',Math.max(x0+6,x0+6));
+   t.textContent=(o.dv>0?'+':o.dv<0?'−':'')+nf(Math.abs(o.dv),0)+' ('+(o.pc>0?'+':o.pc<0?'−':'')+nf(Math.abs(o.pc),1)+'%)';
+   (function(o,y){var h=e('rect',{x:0,y:y-gap/2,width:W,height:bh+gap,fill:'transparent'});
+    h.addEventListener('mousemove',function(ev){showTip('<b>'+o.d+'</b><br>'+A.map(function(a){return a+': '+(o.p[a]==null?'distrito ainda não existia':'<b>'+nf(o.p[a],0)+'</b>');}).join('<br>'),ev,host);});
+    h.addEventListener('mouseleave',hideTip);})(o,y);});
+ }
+ var lw=-1;function maybe(){var w=host.clientWidth;if(w>0&&w!==lw){lw=w;draw();}}
+ if(window.ResizeObserver)new ResizeObserver(maybe).observe(host);else window.addEventListener('resize',maybe);maybe();
+ var tot={};A.forEach(function(a){tot[a]=R.reduce(function(s,o){return s+(o.p[a]||0);},0);});
+ TABLES['cPopDist']=function(){return tableHTML(['Distrito','1991','2000','2010','2022','2010 a 2022'],T.map(function(r){var o=R.filter(function(x){return x.d===r.distrito;})[0];return [o.d].concat(A.map(function(a){return o.p[a]==null?'—':nf(o.p[a],0);})).concat([(o.dv>0?'+':'')+nf(o.dv,0)]);}).concat([['<b>Município</b>'].concat(A.map(function(a){return '<b>'+nf(tot[a],0)+'</b>';})).concat(['<b>+'+nf(tot['2022']-tot['2010'],0)+'</b>'])]));};
+}
 function init(){
  function get(u,cb){fetch(u,{cache:'no-cache'}).then(function(r){return r.text();}).then(function(t){cb(parseCSV(t));});}
  get('dados/socioeconomicos.csv',function(T){var by={};T.forEach(function(r){by[r.indicador]=r;});
@@ -53,6 +77,7 @@ function init(){
   bars('cCvIdhm',by,'IDHM',function(d){return nf(d.v,3);});});
  get('dados/populacao_idade_2022.csv',idade);
  get('dados/populacao_cor_raca.csv',cor);
+ get('dados/populacao_distritos.csv',distritos);
  get('dados/condicoes_vida_op.csv',cvTable);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
