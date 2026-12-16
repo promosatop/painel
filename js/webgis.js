@@ -51,7 +51,9 @@ var GRUPOS=[
   {id:'ucm',n:'Unidades de conservação municipais',k:'ucm',src:'Prefeitura de Ouro Preto (IDE-OP, 2026)'},
   {id:'rppn',n:'RPPNs',w:'ide_2010_mg_reservas_particulares_patrimonio_natural_pol',src:'IDE-Sisema'},
   {id:'mb',n:'Uso e cobertura da terra (MapBiomas)',w:'ide_1402_mg_uso_terra_mapbiomas_',ano:2025,o:.7,src:'MapBiomas, via IDE-Sisema'},
-  {id:'apc',n:'Áreas prioritárias para conservação (ZEE)',w:'ide_2401_mg_areas_prioritarias_conservacao_pol',o:.5,src:'ZEE-MG, via IDE-Sisema'},
+  {id:'pmc',n:'Áreas prioritárias para conservar a Mata Atlântica (PMMA 2025)',k:'pmop',pl:'pmop:ide_iprt_op_pmmaconser_smmads_2025',o:.65,nota:'Prioridade em escala de Muito baixa a Muito alta, definida no Plano Municipal de Conservação e Recuperação da Mata Atlântica. Indica onde conservar a vegetação traz mais ganho; não é restrição legal por si só.',src:'Prefeitura de Ouro Preto (SMMADS), PMMA 2025, via IDE Ouro Preto, ao vivo'},
+ {id:'pmu',n:'Áreas prioritárias para recuperar a Mata Atlântica (PMMA 2025)',k:'pmop',pl:'pmop:ide_iprt_op_pmmarecu_smmads_2025',o:.65,nota:'Prioridade em escala de Muito baixa a Muito alta, definida no PMMA. Indica onde a recuperação da vegetação traz mais ganho; não é restrição legal por si só.',src:'Prefeitura de Ouro Preto (SMMADS), PMMA 2025, via IDE Ouro Preto, ao vivo'},
+ {id:'apc',n:'Áreas prioritárias para conservação (ZEE)',w:'ide_2401_mg_areas_prioritarias_conservacao_pol',o:.5,src:'ZEE-MG, via IDE-Sisema'},
   {id:'gbf',n:'Onde a biodiversidade foi registrada (densidade de registros, GBIF)',k:'gbf',src:'GBIF.org, mapa de densidade de registros de ocorrência'}]},
  {t:'Código Florestal e CAR',sec:'Natureza',tm:'vegetacao',c:[
   {id:'apz',n:'APPs mapeadas: rios, nascentes, represas e declividade (Semad)',w:'ide_240222_op_apps_pol',o:.7,src:'Semad, Zoneamento Ambiental Produtivo (ZAP) de Ouro Preto, via IDE-Sisema'},
@@ -72,7 +74,8 @@ var GRUPOS=[
   {id:'con',n:'Áreas contaminadas e reabilitadas',w:'ide_1902_mg_areas_contaminadas_reabilitadas_pto',src:'Feam, via IDE-Sisema'}]},
  {t:'Riscos e desastres',sec:'Natureza',tm:'riscos',c:[
   {id:'des',n:'Suscetibilidade a deslizamentos (SGB/CPRM, 2024)',k:'des',o:.6,src:'Serviço Geológico do Brasil (SGB/CPRM), 2024, via webGIS da Prefeitura'},
-  {id:'zas',n:'Zonas de autossalvamento (PAE de barragens)',w:'ide_1903_mg_zas_pae_pol',o:.5,src:'Feam, via IDE-Sisema'},
+  {id:'pmr',n:'Setores de risco geológico (PMRR 2024)',k:'pmop',pl:'pmop:ide_sgri_op_set_risco_pmrr_2024_pol',nota:'184 setores com moradias em risco, mapeados em vistorias de 2021 a 2023 na Sede e em Santa Rita, Amarantina e Cachoeira do Campo. Grau R2 médio, R3 alto, R4 muito alto. Em chuva forte, Defesa Civil: 199.',src:'Prefeitura de Ouro Preto, Plano Municipal de Redução de Risco (PMRR 2024), via IDE Ouro Preto, ao vivo'},
+ {id:'zas',n:'Zonas de autossalvamento (PAE de barragens)',w:'ide_1903_mg_zas_pae_pol',o:.5,src:'Feam, via IDE-Sisema'},
   {id:'inu',n:'Manchas de inundação (PAE de barragens)',w:'ide_1903_mg_mancha_inundacao_pae_pol',o:.5,src:'Feam, via IDE-Sisema'}]},
  {t:'Monitoramento ao vivo',sec:'Natureza',tm:'riscos',c:[
   {id:'alt',n:'Alertas de desmatamento validados (MapBiomas Alerta, 2019 em diante)',k:'alt',src:'MapBiomas Alerta, ao vivo'},
@@ -162,7 +165,7 @@ function buildSide(){
   h+='<div class="wg-it" id="wg-'+L.id+'"><label><input type="checkbox" data-l="'+L.id+'"'+(L.on?' checked':'')+'><span>'+L.n+'</span></label>';
   if(L.per){h+='<select data-per="'+L.id+'">';FPER.forEach(function(o){h+='<option value="'+o[0]+'"'+(o[0]===L.per?' selected':'')+'>'+o[1]+'</option>';});h+='</select>';}
   if(L.ano){h+='<select data-ano="'+L.id+'">';for(var y=2025;y>=1985;y--)h+='<option'+(y===L.ano?' selected':'')+'>'+y+'</option>';h+='</select><button type="button" class="wg-play" data-play="'+L.id+'" aria-label="Animar os anos de 1985 a 2025" title="Animar 1985–2025">▶</button>';}
-  if(L.w||L.k==='zon'||L.k==='ucm'||L.k==='des'||L.k==='apg'||L.id==='ada')h+='<input type="range" min="0.1" max="1" step="0.05" value="'+(L.o||(L.w?.9:.75))+'" data-op="'+L.id+'" aria-label="Opacidade de '+esc(L.n)+'">';
+  if(L.w||L.k==='zon'||L.k==='ucm'||L.k==='des'||L.k==='apg'||L.id==='ada'||(L.k==='pmop'&&L.o))h+='<input type="range" min="0.1" max="1" step="0.05" value="'+(L.o||(L.w?.9:.75))+'" data-op="'+L.id+'" aria-label="Opacidade de '+esc(L.n)+'">';
   h+='</div>';});h+='</details>';});
  h+='<p class="sub wg-nq" id="wgNq" style="display:none">Nenhuma camada com esse nome. Tente outra palavra.</p>';
  h+='<p class="sub" style="margin-top:12px">Camadas marcadas "via IDE-Sisema" vêm ao vivo do servidor do Sistema Estadual de Meio Ambiente e podem demorar a aparecer. Clique no mapa para ver os atributos das camadas ligadas.</p>';
@@ -256,13 +259,13 @@ function gjLayer(L){var g=window.L.featureGroup();
 var PMOP='https://webgis.ouropreto.mg.gov.br/geoserver/wms';
 var BAI_SLD='<StyledLayerDescriptor version="1.0.0" xmlns="http://www.opengis.net/sld" xmlns:ogc="http://www.opengis.net/ogc"><NamedLayer><Name>pmop:ide_limt_op_limite_bairros_smduh_2021_pol</Name><UserStyle><FeatureTypeStyle><Rule><PolygonSymbolizer><Stroke><CssParameter name="stroke">#a03bb8</CssParameter><CssParameter name="stroke-width">1.8</CssParameter></Stroke></PolygonSymbolizer><TextSymbolizer><Label><ogc:PropertyName>NOME_BAIRR</ogc:PropertyName></Label><Font><CssParameter name="font-family">SansSerif</CssParameter><CssParameter name="font-size">11</CssParameter><CssParameter name="font-weight">bold</CssParameter></Font><Halo><Radius>2</Radius><Fill><CssParameter name="fill">#ffffff</CssParameter></Fill></Halo><Fill><CssParameter name="fill">#4a1657</CssParameter></Fill><VendorOption name="autoWrap">80</VendorOption><VendorOption name="maxDisplacement">20</VendorOption><VendorOption name="goodnessOfFit">0.3</VendorOption></TextSymbolizer></Rule></FeatureTypeStyle></UserStyle></NamedLayer></StyledLayerDescriptor>';
 function polySld(n,c,dash){return '<StyledLayerDescriptor version="1.0.0" xmlns="http://www.opengis.net/sld" xmlns:ogc="http://www.opengis.net/ogc"><NamedLayer><Name>'+n+'</Name><UserStyle><FeatureTypeStyle><Rule><PolygonSymbolizer><Fill><CssParameter name="fill">'+c+'</CssParameter><CssParameter name="fill-opacity">0.10</CssParameter></Fill><Stroke><CssParameter name="stroke">'+c+'</CssParameter><CssParameter name="stroke-width">2.4</CssParameter>'+(dash?'<CssParameter name="stroke-dasharray">8 5</CssParameter>':'')+'</Stroke></PolygonSymbolizer></Rule></FeatureTypeStyle></UserStyle></NamedLayer></StyledLayerDescriptor>';}
-function pmopLayer(L){var g=window.L.layerGroup(),ov=null,op=L.op||1;
+function pmopLayer(L){var g=window.L.layerGroup(),ov=null,op=L.op||L.o||1,seq=0,shown=0;
  function upd(){if(!g._map)return;var m=g._map,b=m.getBounds(),sz=m.getSize(),r=Math.min(window.devicePixelRatio||1,2);
   var lyr=L.pl||'pmop:ide_limt_op_limite_bairros_smduh_2021_pol',sld=L.id==='bai'?BAI_SLD:(L.cor?polySld(lyr,L.cor,L.dash):null);
   var u=PMOP+'?service=WMS&version=1.1.1&request=GetMap&layers='+lyr+'&srs=EPSG:4326&format=image/png&transparent=true'
    +'&bbox='+[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].join(',')+'&width='+Math.round(sz.x*r)+'&height='+Math.round(sz.y*r)+(sld?'&SLD_BODY='+encodeURIComponent(sld):'');
   var nv=window.L.imageOverlay(u,b,{opacity:op,interactive:false,attribution:'Prefeitura de Ouro Preto (IDE-OP)'});
-  nv.once('load',function(){if(ov)g.removeLayer(ov);ov=nv;});nv.once('error',function(){g.removeLayer(nv);LIVE[L.id]='O webGIS da Prefeitura não respondeu agora.';legend();});g.addLayer(nv);}
+  var my=++seq;nv.once('load',function(){if(my<shown){g.removeLayer(nv);return;}shown=my;if(ov)g.removeLayer(ov);ov=nv;});/* imagem antiga que chega depois da nova é descartada */nv.once('error',function(){g.removeLayer(nv);LIVE[L.id]='O webGIS da Prefeitura não respondeu agora.';legend();});g.addLayer(nv);}
  g.on('add',function(){g._map.on('moveend',upd);upd();});
  g.on('remove',function(e){e.target._map&&e.target._map.off('moveend',upd);(MAP).off('moveend',upd);});
  g.setOpacity=function(v){op=v;g.eachLayer(function(l){l.setOpacity(v);});};
@@ -339,7 +342,8 @@ function alertaInmet(){var host=document.getElementById('v-mapa');if(!host||docu
   var wg=host.querySelector('.wg');host.insertBefore(d,wg);
   d.querySelector('#wgAlChu').onclick=function(){var L=findL('chu'),cb=document.querySelector('[data-l="chu"]');if(cb)cb.checked=true;if(!ACTIVE.chu)toggle(L,true);MAP.setView([-20.40,-43.55],10.5);d.open=false;document.getElementById('wgMap').scrollIntoView({behavior:'smooth',block:'center'});};
  }).catch(function(){});}
-var APPM=null;
+var APPM=null,PMMAM=null;
+function pmmaMeta(){if(PMMAM)return PMMAM;PMMAM=fetch('dados/pmma_prioridades.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(m){m.v=new Date().toISOString().slice(0,10);return m;});PMMAM.catch(function(){PMMAM=null;});return PMMAM;}
 function appMeta(){if(APPM)return APPM;APPM=fetch('dados/app_vegetacao.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();});APPM.catch(function(){APPM=null;});return APPM;}
 function apgLayer(L){var g=window.L.layerGroup();appMeta().then(function(m){if(ACTIVE[L.id]!==g)return;var ov=window.L.imageOverlay(L.png,m.bounds,{opacity:L.op||L.o||.9,interactive:false,attribution:'MapBiomas; Semad'});g.addLayer(ov);g.setOpacity=function(v){ov.setOpacity(v);};
  if(L.id==='apd')LIVE.apd=nfd(m.total.antropica_ha)+' ha, '+nfd(m.total.pct_antropica,1).replace('.',',')+'% das APPs do município.';else LIVE.ap8=nfd(m.convertida_pos2008_ha)+' ha.';legend();}).catch(function(){LIVE[L.id]='Dados ainda não disponíveis.';legend();});return g;}
@@ -404,9 +408,10 @@ function legend(){
  if(ACTIVE.ucm)h+='<b>UCs municipais</b><div><span class="wg-sw" style="background:#43a047;border:1px solid #1b5e20"></span>Proteção integral (6 UCs; 4 não constam do IDE-Sisema)</div>';
  if(ACTIVE.zon){h+='<b>Zoneamento de 2011</b>';ZON.forEach(function(z){h+='<div><span class="wg-sw" style="background:'+(ZCOR[z.zona]||'#999')+'"></span>'+esc(z.zona)+(ZNOME[z.zona]?' – '+ZNOME[z.zona]:'')+'</div>';});}
  GRUPOS.forEach(function(g){g.c.forEach(function(L){if(L.w&&ACTIVE[L.id])h+='<b>'+esc(L.n)+(L.ano?' ('+L.ano+')':'')+'</b><img alt="" loading="lazy" src="'+IDE+'?service=WMS&request=GetLegendGraphic&format=image/png&version=1.1.1&layer='+encodeURIComponent(wmsName(L))+'&legend_options=fontAntiAliasing:true;fontSize:10">'+'<div class="sub" style="font-size:11px">Fonte: '+esc(L.src)+'</div>';});});
- GRUPOS.forEach(function(g){g.c.forEach(function(Lx){if(Lx.k==='pmop'&&Lx.id!=='bai'&&ACTIVE[Lx.id]){h+='<b>'+esc(Lx.n)+'</b>'+(Lx.cor?'<div><span class="wg-sw" style="background:transparent;border:2px '+(Lx.dash?'dashed ':'solid ')+Lx.cor+'"></span>limite do perímetro</div>':'<img alt="" loading="lazy" src="'+PMOP+'?service=WMS&request=GetLegendGraphic&format=image/png&version=1.1.1&layer='+encodeURIComponent(Lx.pl)+'">')+(LIVE[Lx.id]?'<div class="sub">'+esc(LIVE[Lx.id])+'</div>':'');}});});
+ GRUPOS.forEach(function(g){g.c.forEach(function(Lx){if(Lx.k==='pmop'&&Lx.id!=='bai'&&ACTIVE[Lx.id]){h+='<b>'+esc(Lx.n)+'</b>'+(Lx.cor?'<div><span class="wg-sw" style="background:transparent;border:2px '+(Lx.dash?'dashed ':'solid ')+Lx.cor+'"></span>limite do perímetro</div>':'<img alt="" loading="lazy" src="'+PMOP+'?service=WMS&request=GetLegendGraphic&format=image/png&version=1.1.1&layer='+encodeURIComponent(Lx.pl)+'">')+(Lx.nota?'<div class="sub" style="font-size:11px">'+esc(Lx.nota)+'</div>':'')+(LIVE[Lx.id]?'<div class="sub">'+esc(LIVE[Lx.id])+'</div>':'');}});});
  if(ACTIVE.gbf)h+='<b>Onde a biodiversidade foi registrada</b><div style="display:flex;align-items:center;gap:6px;margin:3px 0"><span style="font-size:11px">poucos</span><span style="flex:1;height:10px;border-radius:2px;background:linear-gradient(90deg,#5b2a86,#b43f8c,#ef7d4b,#fde74c)"></span><span style="font-size:11px">muitos</span></div><div class="sub" style="font-size:11px">Cada hexágono soma os registros de ocorrência de plantas e animais no GBIF. Cor mais clara = mais registros. Mostra onde se procurou mais, não necessariamente onde há mais espécies. Áreas sem cor não têm registro. Fonte: GBIF.org</div>';
  if(ACTIVE.bai)h+='<b>Bairros oficiais (PMOP 2021)</b><div><span class="wg-sw" style="background:transparent;border:2px solid #a03bb8"></span>Limites dos bairros da sede'+(LIVE.bai?' · '+esc(LIVE.bai):'')+'</div>';
+ if(CURBASE&&CURBASE===BASES.Ortofoto)h+='<b>Ortofoto da Sede</b><div class="sub" style="font-size:11px">Foto aérea da Prefeitura de Ouro Preto, visível com o mapa bem aproximado e só na Sede; fora dela aparece o satélite. Na primeira vez, os quadros podem levar alguns segundos para chegar do servidor da Prefeitura.</div>';
  if(LEGMIN===null)LEGMIN=window.innerWidth<=820;LEG.classList.toggle('min',LEGMIN);LEG.innerHTML='<div class="wg-legh"><b style="margin:0">Legenda</b><button type="button" data-legt="1" aria-expanded="'+(!LEGMIN)+'">'+(LEGMIN?'Mostrar':'Recolher')+'</button></div><div class="wg-legb">'+(h||'<span class="sub">Ligue uma camada para ver a legenda.</span>')+'</div>';
 }
 function featureInfo(e){if(MS.on)return;
@@ -430,9 +435,18 @@ function bases(){
   ['Relevo','https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png','© OpenStreetMap, SRTM, © OpenTopoMap (CC-BY-SA)']];
  var box=document.getElementById('wgBases');
  defs.forEach(function(d,i){BASES[d[0]]=window.L.tileLayer(d[1],{attribution:d[2],maxZoom:20,maxNativeZoom:[16,18,19,17][i]});var bt=document.createElement('button');bt.textContent=d[0];bt.onclick=function(){setBase(d[0]);};box.appendChild(bt);});
+ // Ortofoto da Sede, da Prefeitura, sobre o satélite da Esri (as dos distritos ficam para depois). Quadros do cache (GeoWebCache)
+ // do GeoServer municipal, só dentro do retângulo da foto; quadro ainda fora do cache leva de 10 a 60 s, por isso só a partir do zoom 17.
+ var ORTO=[['ouro_preto_ortho',-20.4172,-43.5331,-20.3674,-43.4602]],
+  osat=window.L.tileLayer(defs[1][1],{attribution:defs[1][2],maxZoom:20,maxNativeZoom:18}),
+  ols=ORTO.map(function(o){return window.L.tileLayer('https://webgis.ouropreto.mg.gov.br/geoserver/gwc/service/wmts?layer=pmop_raster:'+o[0]+'&style=&tilematrixset=EPSG:900913&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/jpeg&TileMatrix=EPSG:900913:{z}&TileCol={x}&TileRow={y}',{bounds:[[o[1],o[2]],[o[3],o[4]]],minZoom:17,maxZoom:20,attribution:'Ortofotos: Prefeitura de Ouro Preto (IDE-OP)'});}),
+  og=window.L.layerGroup([osat].concat(ols));og.bringToBack=function(){ols.forEach(function(l){l.bringToBack();});osat.bringToBack();return og;};
+ BASES['Ortofoto']=og;var ob=document.createElement('button');ob.textContent='Ortofoto';ob.title='Foto aérea da Prefeitura da Sede de Ouro Preto (aproxime bem o mapa); fora dela, satélite';
+ ob.onclick=function(){setBase('Ortofoto');if(MAP.getZoom()<17){var c=MAP.getCenter(),best=null,bd=1e9;ORTO.forEach(function(o){var d=Math.pow((o[1]+o[3])/2-c.lat,2)+Math.pow((o[2]+o[4])/2-c.lng,2);if(d<bd){bd=d;best=o;}});
+  if(best)MAP.setView(MAP.getBounds().intersects([[best[1],best[2]],[best[3],best[4]]])&&window.L.latLngBounds([[best[1],best[2]],[best[3],best[4]]]).contains(c)?c:[-20.3856,-43.5035],17);anunciar('Ortofoto da Sede: aproxime o mapa para ver a foto aérea. Os quadros vêm do servidor da Prefeitura e podem demorar na primeira vez.');}};box.appendChild(ob);
  setBase('Ruas');
 }
-function setBase(n){if(CURBASE)MAP.removeLayer(CURBASE);CURBASE=BASES[n].addTo(MAP);CURBASE.bringToBack();document.querySelectorAll('#wgBases button').forEach(function(b){b.classList.toggle('on',b.textContent===n);});writeHash();}
+function setBase(n){if(CURBASE)MAP.removeLayer(CURBASE);CURBASE=BASES[n].addTo(MAP);CURBASE.bringToBack();if(LEG)legend();document.querySelectorAll('#wgBases button').forEach(function(b){b.classList.toggle('on',b.textContent===n);});writeHash();}
 function init(){
  if(LOADED){if(MAP)setTimeout(function(){MAP.invalidateSize();},50);return;}
  LOADED=true;css();
@@ -642,14 +656,22 @@ function fxLocal(la,lo,live){
   if(r){if(!D.ref){var P=0,PN=0,W=[];for(var k in D.t){var x=D.t[k];if(isFinite(x.pn)){P+=x.p;PN+=x.p*x.pn;}if(isFinite(x.rm))W.push([x.rm,x.p]);}W.sort(function(a,b){return a[0]-b[0];});var tw=W.reduce(function(a,b){return a+b[1];},0),acc=0,med=NaN;for(var i=0;i<W.length;i++){acc+=W[i][1];if(acc>=tw/2){med=W[i][0];break;}}D.ref={pn:PN/P,rm:med};}
    add('s1','Perfil do setor censitário (Censo 2022)',nfd(r.p)+' moradores<br>'+(isFinite(r.pn)?'<b>'+nfd(r.pn*100,0)+'%</b> pretos e pardos (município: '+nfd(D.ref.pn*100,0)+'%)':'cor ou raça: sem dado')+'<br>'+(isFinite(r.rm)?'Renda mediana do responsável: <b>R$ '+nfd(r.rm)+'</b> (município: R$ '+nfd(D.ref.rm)+')':'renda: sem dado')+'<br><span class="sub">Valores do setor como um todo, não de um domicílio. <a href="#desigualdade">Desigualdade em Ouro Preto</a></span>');}
   pend('s1',-1);}).catch(function(){if(live())pend('s1',-1);});
- pend('s1',1);pend('s2',1);pmopData().then(function(d){if(!live())return;var C=d.camadas,hit=function(k){return (C[k]||[]).filter(function(f){if(!f._r)f._r=gjRings(f.g);return inRings(f._r,la,lo);}).map(function(f){return f.nome;});};
+ pend('s1',1);pend('s2',1);pend('s4',1);pmopData().then(function(d){if(!live())return;var C=d.camadas,hit=function(k){return (C[k]||[]).filter(function(f){if(!f._r)f._r=gjRings(f.g);return inRings(f._r,la,lo);}).map(function(f){return f.nome;});};
   var bai=hit('bai');if(bai.length)add('s1','Bairro oficial (Prefeitura, 2021)',esc(bai[0]));
   [['tfe','Tombamento federal (Iphan)','Dentro do perímetro tombado do conjunto de Ouro Preto. Obras, reformas e anúncios dependem de autorização do Iphan.'],['tes','Tombamento estadual (Iepha)',''],['tmu','Tombamento municipal','']].forEach(function(x){var h=hit(x[0]);
    add('s2',x[1],h.length?(x[2]?x[2]+'<br>':'')+'<ul>'+h.map(function(n){return '<li>'+esc(n)+'</li>';}).join('')+'</ul>'+(x[2]?'':'Intervenções dependem de autorização do órgão de patrimônio.'):'<span class="ok">Fora dos perímetros</span>',h.length?'al':'');});
-  pend('s1',-1);pend('s2',-1);}).catch(function(){if(!live())return;add('s2','Tombamentos','Não foi possível carregar os perímetros agora.');pend('s1',-1);pend('s2',-1);});
+  if(C.pmr){var GR={R1:'baixo',R2:'médio',R3:'alto',R4:'muito alto'},sr=C.pmr.filter(function(f){if(!f._r)f._r=gjRings(f.g);return inRings(f._r,la,lo);});
+   if(sr.length){var s0=sr.sort(function(a,b){return b.r.localeCompare(a.r);})[0],dm0=s0.d?s0.d.split('-'):null;
+    add('s4','Setor de risco (PMRR 2024)','Dentro do setor <b>'+esc(s0.nome)+'</b>, grau <b>'+esc(s0.r)+(GR[s0.r]?' ('+GR[s0.r]+')':'')+'</b>'+(s0.p?'; processo: '+esc(s0.p.toLowerCase())+'.':'.')+(dm0?' Vistoria de '+dm0[1]+'/'+dm0[0]+'.':'')+'<br>Em chuva forte, fique atento a trincas, muros ou postes inclinados e água brotando do terreno, e siga as orientações da Defesa Civil (199).<br><span class="sub">Setores do Plano Municipal de Redução de Risco (PMRR 2024) da Prefeitura, com grau de R1 a R4 conforme a metodologia do Ministério das Cidades.</span>',(s0.r==='R3'||s0.r==='R4')?'al':'');}
+   else add('s4','Setor de risco (PMRR 2024)','Fora dos 184 setores de risco mapeados pela Prefeitura.<br><span class="sub">O plano mapeou áreas ocupadas da Sede e de Santa Rita, Amarantina e Cachoeira do Campo; locais fora delas podem não ter sido vistoriados.</span>');}
+  pend('s1',-1);pend('s2',-1);pend('s4',-1);}).catch(function(){if(!live())return;add('s2','Tombamentos','Não foi possível carregar os perímetros agora.');pend('s1',-1);pend('s2',-1);pend('s4',-1);});
  pend('s1',1);getGJ('bac','dados/mapa_subbacias.json').then(function(d){if(!live())return;var f=(d.features||[]).filter(function(f){if(!f._r)f._r=gjRings(f.geometry);return inRings(f._r,la,lo);})[0];if(f)add('s1','Bacia hidrográfica',esc(f.properties.nome)+' ('+esc(f.properties.ch)+')');pend('s1',-1);}).catch(function(){pend('s1',-1);});
  pend('s3',1);getGJ('cav','dados/mapa_cavidades.json').then(function(d){if(!live())return;var c=(d.features||[]).map(function(f){var p=ptOf(f);return p?{f:f,d:dm(la,lo,p[0],p[1])}:null;}).filter(Boolean).sort(function(a,b){return a.d-b.d;})[0];
   if(c)add('s3','Caverna mais próxima (CECAV)',esc(c.f.properties.nome||'Cavidade sem nome')+', '+fdist(c.d)+(c.d<250?'.<br>Dentro do raio de 250 m que a Resolução Conama nº 347/2004 adota como área de influência provisória de cavernas: obras podem exigir estudo espeleológico.':'.'),c.d<250?'al':'');pend('s3',-1);}).catch(function(){pend('s3',-1);});
+ pend('s3',1);pmmaMeta().then(function(m){return pngPx('dados/pmma_prioridades.png?d='+(m.v||''),m,la,lo,0).then(function(r){if(!live())return;var c=r&&r.c;
+  if(c&&(c[0]||c[1])){var K=m.classes,nm=function(i){return i&&K[i-1]?'<b>'+esc(K[i-1].toLowerCase())+'</b>':'fora das áreas classificadas';};
+   add('s3','Prioridade no Plano da Mata Atlântica (PMMA 2025)','Para conservação: '+nm(c[0])+'<br>Para recuperação: '+nm(c[1])+'<br><span class="sub">Escala de muito baixa a muito alta, definida pela Prefeitura no Plano Municipal de Conservação e Recuperação da Mata Atlântica. Orienta ações e investimentos; não é restrição legal por si só.</span>');}
+  pend('s3',-1);});}).catch(function(){if(live())pend('s3',-1);});
  pend('s3',1);appMeta().then(function(m){return Promise.all([pngPx('dados/app_tipos.png',m,la,lo,1),pngPx('dados/app_sem_vegetacao_2025.png',m,la,lo,0),pngPx('dados/app_convertida_pos2008.png',m,la,lo,0)]).then(function(r){if(!live())return;
   var tp=r[0],tn=function(rgb){return rgb?m.tipos[Math.round(rgb[0]/10)-1]:null;};
   if(!tp){pend('s3',-1);return;}
@@ -721,6 +743,7 @@ function bonito(t){return String(t||'').replace(/\b(De|Do|Da|Dos|Das|E|A|O|Em|No
 function cnefeData(){if(CNE)return Promise.resolve(CNE);return fetch('dados/enderecos_cnefe.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){var L={};d.ruas.forEach(function(r){r.k=nrm(r[0]);r.kl=nrm(r[1]);var o=L[r.kl]||(L[r.kl]={n:r[1],x:0,y:0,c:0});r[2].forEach(function(p){o.x+=p[1];o.y+=p[2];o.c++;});});d.locs=Object.keys(L).map(function(k){var o=L[k];return {k:k,n:o.n,x:o.x/o.c,y:o.y/o.c};});CNE=d;return d;});}
 function cxy(x,y){return [y/1e5-20.64,x/1e5-43.94];}
 var TIPOS={rua:1,r:1,av:1,avenida:1,travessa:1,tv:1,trav:1,beco:1,praca:1,pca:1,largo:1,ladeira:1,estrada:1,rodovia:1,alameda:1,al:1,via:1,acesso:1,de:1,da:1,do:1,das:1,dos:1,e:1};
+var ART={de:1,da:1,do:1,das:1,dos:1,e:1};
 var FORA={ouro:1,preto:1,mg:1,minas:1,gerais:1,brasil:1,brazil:1,bairro:1,n:1,no:1,numero:1,cep:1,casa:1,apto:1,apartamento:1};
 function parseQ(q){var m=String(q).match(/\b(\d{5})-?(\d{3})\b/),cep=m?m[1]+m[2]:'';if(m)q=q.replace(m[0],' ');var tk=nrm(q).split(' ').filter(function(w){return w&&!FORA[w];}),num=null;for(var i=0;i<tk.length;i++)if(/^\d{1,5}$/.test(tk[i])&&i>0){num=+tk[i];tk.splice(i,1);break;}return {tk:tk,num:num,cep:cep};}
 function cnefeBusca(d,q){var c=q.replace(/\D/g,'');if(/^\s*\d{5}-?\d{3}\s*$/.test(q)){if(/000$/.test(c)||!d.ceps[c])return [];var p=cxy(d.ceps[c][0],d.ceps[c][1]);return [{la:p[0],lo:p[1],t:'CEP '+c.slice(0,5)+'-'+c.slice(5),s:'Centro aproximado do CEP (IBGE)'}];}
@@ -728,11 +751,14 @@ function cnefeBusca(d,q){var c=q.replace(/\D/g,'');if(/^\s*\d{5}-?\d{3}\s*$/.tes
  var need=tk.filter(function(w){return !TIPOS[w];});if(!need.length)need=tk;if(!need.length)return [];
  var has=function(key,w){return (' '+key).indexOf(' '+w)>=0;};
  var qn=need.join(' '),locs=num==null?d.locs.filter(function(l){return need.every(function(w){return has(l.k,w);});}).sort(function(a,b){return (a.k===qn?-1:0)-(b.k===qn?-1:0)||a.k.length-b.k.length;}).slice(0,2).map(function(l){var p=cxy(l.x,l.y);return {la:p[0],lo:p[1],t:bonito(l.n),s:'Bairro ou localidade (centro aproximado)'};}):[];
- var res=[];d.ruas.forEach(function(r){var sc=0;for(var i=0;i<need.length;i++){if(has(r.k,need[i]))sc+=2;else if(has(r.kl,need[i]))sc+=1;else return;}
+ var fr=tk.join(' '),lg=tk.some(function(w){return TIPOS[w]&&!ART[w];});
+ var res=[];d.ruas.forEach(function(r){var sc=0;for(var i=0;i<need.length;i++){if(has(r.k,need[i]))sc+=2;else if(has(r.kl,need[i]))sc+=1;else return;}if(r.k===fr)sc+=3;
   if(tk.some(function(w){return TIPOS[w]&&w.length>2&&r.k.indexOf(w)===0;}))sc+=1;var gap=0;if(num!=null){gap=Infinity;r[2].forEach(function(p){if(p[0]>0)gap=Math.min(gap,Math.abs(p[0]-num));});}res.push({r:r,sc:sc,g:gap});});
  res.sort(function(a,b){return b.sc-a.sc||a.g-b.g||a.r.k.length-b.r.k.length;});
- return locs.concat(res.slice(0,8-locs.length).map(function(x){var pts=x.r[2],pt;if(num!=null){var com=pts.filter(function(p){return p[0]>0;});pt=(com.length?com:pts).reduce(function(a,b){return Math.abs(b[0]-num)<Math.abs(a[0]-num)?b:a;});}else pt=pts[Math.floor(pts.length/2)];
-  var ll2=cxy(pt[1],pt[2]),nome=bonito(x.r[0]);return {la:ll2[0],lo:ll2[1],t:nome+(num!=null?', '+num:''),s:bonito(x.r[1])+(num!=null&&pt[0]!==num?' · posição do nº '+(pt[0]||'s/n')+', o mais próximo no cadastro':'')};}));}
+ // quem digitou "rua", "travessa" etc. quer o logradouro: se há rua com todos os termos no nome, o bairro homônimo vai para o fim da lista
+ lg=lg&&res.length&&need.every(function(w){return has(res[0].r.k,w);});var st=res.slice(0,8-locs.length).map(function(x){var pts=x.r[2],pt;if(num!=null){var com=pts.filter(function(p){return p[0]>0;});pt=(com.length?com:pts).reduce(function(a,b){return Math.abs(b[0]-num)<Math.abs(a[0]-num)?b:a;});}else pt=pts[Math.floor(pts.length/2)];
+  var ll2=cxy(pt[1],pt[2]),nome=bonito(x.r[0]);return {la:ll2[0],lo:ll2[1],t:nome+(num!=null?', '+num:''),s:bonito(x.r[1])+(num!=null&&pt[0]!==num?' · posição do nº '+(pt[0]||'s/n')+', o mais próximo no cadastro':'')};});
+ return lg?st.concat(locs):locs.concat(st);}
 function fxMostra(ok,res,fonte){if(ok.length===1){res.innerHTML=ok[0].apx?'<p class="sub" style="font-size:12px">'+esc(ok[0].s)+'</p>':'';openFicha(ok[0].la,ok[0].lo,ok[0].t,false,!!ok[0].apx);return;}
  res.innerHTML=ok.map(function(x,i){return '<button class="wg-btn" data-i="'+i+'"><b>'+esc(x.t)+'</b>'+(x.s?'<br><span class="sub">'+esc(x.s)+'</span>':'')+'</button>';}).join('')+'<p class="sub" style="font-size:11px;margin:4px 0 0">Endereços: '+fonte+'</p>';
  res.onclick=function(e){var b=e.target.closest('button[data-i]');if(!b)return;var x=ok[+b.dataset.i];openFicha(x.la,x.lo,x.apx?x.t:x.t+(x.s?' · '+x.s.split(' · ')[0]:''),false,!!x.apx);};}

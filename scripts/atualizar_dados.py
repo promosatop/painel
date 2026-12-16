@@ -709,6 +709,7 @@ PMOP_FICHA = {
     "tes": "pmop:ide_rvpd_lim_tombamento_est_iepha_2026_pol",
     "tmu": "pmop:ide_rvpd_lim_tombamento_mun_pmop_2026_pol",
     "bai": "pmop:ide_limt_op_limite_bairros_smduh_2021_pol",
+    "pmr": "pmop:ide_sgri_op_set_risco_pmrr_2024_pol",  # setores de risco do PMRR 2024
 }
 
 
@@ -732,7 +733,12 @@ def pmop_ficha():
             gj = mapping(g)
             def rnd(c):
                 return [rnd(x) for x in c] if isinstance(c[0], (list, tuple)) else [round(c[0], 5), round(c[1], 5)]
-            itens.append({"nome": nome.strip()[:120], "g": {"type": gj["type"], "coordinates": rnd(gj["coordinates"])}})
+            it = {"nome": nome.strip()[:120], "g": {"type": gj["type"], "coordinates": rnd(gj["coordinates"])}}
+            if k == "pmr":  # só grau, processo e data; sem contagem de moradores por setor
+                it.update(nome=str(pr.get("D_SETOR") or "").strip(), r=str(pr.get("G_RISCO") or "").strip().upper(),
+                          p=re.sub(r"\bEnxurada\b", "Enxurrada", str(pr.get("PROCESSOS") or "").strip()),
+                          d=str(pr.get("DATA") or "")[:7], reg=str(pr.get("REGI_O") or "").strip())
+            itens.append(it)
         out["camadas"][k] = itens
     novo = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
     p = os.path.join(DADOS, "mapa_pmop_ficha.json")
@@ -741,6 +747,70 @@ def pmop_ficha():
         return False, "sem mudança"
     open(p, "w", encoding="utf-8").write(novo)
     return True, ", ".join(f"{k}: {len(v)}" for k, v in out["camadas"].items())
+
+
+# ------------------------------------------- áreas prioritárias do PMMA 2025 (Prefeitura) para a ficha do lugar
+PMMA_CLASSES = ["Muito baixa", "Baixa", "Intermediária 1", "Intermediária 2", "Intermediária 3", "Intermediária 4",
+                "Intermediária 5", "Intermediária 6", "Alta", "Muito alta"]
+PMMA_CAMADAS = {"conservacao": "pmop:ide_iprt_op_pmmaconser_smmads_2025", "recuperacao": "pmop:ide_iprt_op_pmmarecu_smmads_2025"}
+
+
+def pmma_prioridades():
+    """Rasteriza as áreas prioritárias para conservação e para recuperação do Plano Municipal da Mata Atlântica
+    (PMMA 2025), publicadas no webGIS da Prefeitura, numa grade de cerca de 25 m. PNG RGB: vermelho = classe de
+    conservação, verde = classe de recuperação (1 = Muito baixa ... 10 = Muito alta; 0 = fora). O mapa mostra a
+    camada original ao vivo; este arquivo serve só para a ficha do lugar, porque o servidor não libera CORS."""
+    from PIL import Image, ImageDraw
+    import numpy as np
+    feats = {}
+    for k, lyr in PMMA_CAMADAS.items():
+        q = {"service": "WFS", "version": "1.0.0", "request": "GetFeature", "typeName": lyr,
+             "outputFormat": "application/json", "srsName": "EPSG:4326"}
+        feats[k] = [f for f in json.loads(get(PMOP_WFS + "?" + urllib.parse.urlencode(q), timeout=900).decode("utf-8"))["features"] if f.get("geometry")]
+    xs, ys = [], []
+    for fs in feats.values():
+        for f in fs:
+            g = f["geometry"]
+            for poly in ([g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]):
+                xs += [p[0] for p in poly[0]]; ys += [p[1] for p in poly[0]]
+    r = 0.00025
+    x0, y0, x1, y1 = min(xs) - r, min(ys) - r, max(xs) + r, max(ys) + r
+    W, H = int((x1 - x0) / r) + 1, int((y1 - y0) / r) + 1
+    cl = {norm(c): i + 1 for i, c in enumerate(PMMA_CLASSES)}
+    canais, areas = [], {}
+    for k in ("conservacao", "recuperacao"):
+        arr = np.zeros((H, W), dtype=np.uint8); ar = {}
+        for f in feats[k]:
+            c = cl.get(norm(f["properties"].get("prioridade")))
+            if not c:
+                continue
+            mask = Image.new("L", (W, H), 0)
+            g = f["geometry"]
+            for poly in ([g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]):
+                sub = Image.new("1", (W, H), 0); ds = ImageDraw.Draw(sub)
+                for j, ring in enumerate(poly):
+                    pts = [((p[0] - x0) / r, (y1 - p[1]) / r) for p in ring]
+                    if len(pts) > 2:
+                        ds.polygon(pts, fill=(1 if j == 0 else 0))
+                mask.paste(255, mask=sub)
+            arr[np.array(mask) > 0] = c
+            a = f["properties"].get("area_km2")
+            if a is not None:
+                ar[PMMA_CLASSES[c - 1]] = round(ar.get(PMMA_CLASSES[c - 1], 0) + float(a), 2)
+        canais.append(arr); areas[k] = ar
+    rgb = np.dstack([canais[0], canais[1], np.zeros((H, W), dtype=np.uint8)])
+    buf = io.BytesIO(); Image.fromarray(rgb, "RGB").save(buf, "PNG", optimize=True)
+    novo = buf.getvalue()
+    p = os.path.join(DADOS, "pmma_prioridades.png")
+    velho = open(p, "rb").read() if os.path.exists(p) else b""
+    meta = {"fonte": "Prefeitura de Ouro Preto (SMMADS), Plano Municipal de Conservação e Recuperação da Mata Atlântica (PMMA 2025), via IDE Ouro Preto",
+            "bounds": [[round(y0, 6), round(x0, 6)], [round(y1, 6), round(x1, 6)]], "res_graus": r, "w": W, "h": H,
+            "canais": {"r": "conservacao", "g": "recuperacao"}, "classes": PMMA_CLASSES, "area_km2": areas}
+    json.dump(meta, open(os.path.join(DADOS, "pmma_prioridades.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    if novo == velho:
+        return False, "sem mudança"
+    open(p, "wb").write(novo)
+    return True, f"{W}x{H} px, {len(novo)//1024} KB"
 
 
 # ---------------------------------------------- endereços do Censo 2022 (CNEFE/IBGE) para a busca do mapa
@@ -2203,7 +2273,8 @@ FONTES = [
     ("Igam, Índice de Qualidade das Águas (via IDE-Sisema)", "qualidade_agua_iqa.csv", iqa),
     ("Fontes consultadas ao vivo pelo mapa", "(sem arquivo)", fontes_ao_vivo),
     ("Links externos do painel", "(sem arquivo)", links),
-    ("Prefeitura de Ouro Preto, tombamentos e bairros (IDE-OP)", "mapa_pmop_ficha.json", pmop_ficha),
+    ("Prefeitura de Ouro Preto, tombamentos, bairros e setores de risco do PMRR (IDE-OP)", "mapa_pmop_ficha.json", pmop_ficha),
+    ("Prefeitura de Ouro Preto, áreas prioritárias do PMMA 2025 (IDE-OP)", "pmma_prioridades.png", pmma_prioridades),
     ("IBGE, endereços do Censo 2022 (CNEFE)", "enderecos_cnefe.json", cnefe),
     ("OpenStreetMap e UFOP, atrativos naturais", "mapa_atrativos.json", atrativos),
     ("SGB/CPRM, suscetibilidade a deslizamentos (via Prefeitura)", "risco_deslizamento_cprm.png", risco_deslizamento),
