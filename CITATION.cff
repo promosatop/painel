@@ -13,14 +13,14 @@ repository-code: "https://github.com/promosatop/painel"
 url: "https://promosatop.ufop.br/"
 references:
   - type: report
-    title: "PromoSAT-OP Relatório 2026: O Estado Socioambiental do Território Ouro-pretano"
+    title: "O Estado Socioambiental do Território Ouro-pretano 2026: o que mudou desde 2022; e a importância do monitoramento integrado"
     authors:
       - family-names: Fonseca
         given-names: Alberto
     year: 2026
     publisher:
       name: Zenodo
-    doi: 10.5281/zenodo.24848451
+    doi: 10.5281/zenodo.25094095
 keywords:
   - Ouro Preto
   - indicadores socioambientais
