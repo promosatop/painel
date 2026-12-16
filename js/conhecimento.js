@@ -2,7 +2,7 @@
    Usado pela Ficha do lugar e pela camada "O que a UFOP já estudou" (webgis.js) e pelos cartões "Leia mais" dos temas.
    Dados: dados/conhecimento_ufop.json (metadados dos repositórios da UFOP) e dados/conhecimento_resgate.csv (números tirados dos PDFs). */
 (function(){
-var DADOS='dados/conhecimento_ufop.json?v=2',RESG='dados/conhecimento_resgate.csv?v=1',P=null,D=null,R=[];
+var DADOS='dados/conhecimento_ufop.json?v=3',RESG='dados/conhecimento_resgate.csv?v=1',P=null,D=null,R=[];
 var TIPO={T:'Tese',D:'Dissertação',G:'TCC',E:'TCC de especialização'};
 var COR='#5b4bb7',ST={tema:'',grupo:null,map:null,onchg:null};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -15,12 +15,12 @@ function load(){if(P)return P;P=Promise.all([fetch(DADOS).then(function(r){if(!r
   return D;});P.catch(function(){P=null;});return P;}
 function url(f,n){return f==='R'?'https://www.repositorio.ufop.br/handle/123456789/'+n:'https://monografias.ufop.br/handle/35400000/'+n;}
 function nome(a){return String(a||'').split(';').map(function(s){s=s.trim();var p=s.split(',');return p.length===2?(p[1].trim()+' '+p[0].trim()):s;}).filter(Boolean).join(', ');}
-function li(w){return '<li><a href="'+url(w.f,w.n)+'" target="_blank" rel="noopener">'+esc(w.t.replace(/\s*\.\s*$/,''))+'</a> <span class="cu-m">'+TIPO[w.tp]+', '+esc(w.y)+' · '+esc(nome(w.au))+(w.or?' (orientação: '+esc(nome(w.or))+')':'')+'</span></li>';}
+function li(w){return '<li><a href="'+url(w.f,w.n)+'" target="_blank" rel="noopener">'+esc(w.t.replace(/\s*\.\s*$/,''))+'</a> <span class="cu-m">'+TIPO[w.tp]+', '+esc(w.y)+'</span></li>';}
 function lista(ws,n){n=n||6;var h='<ul class="cu-l">'+ws.slice(0,n).map(li).join('')+'</ul>';
  if(ws.length>n)h+='<details class="cu-d"><summary>Ver mais '+nfd(ws.length-n)+'</summary><ul class="cu-l">'+ws.slice(n,n+80).map(li).join('')+'</ul>'+(ws.length>n+80?'<p class="cu-m">Lista cortada em '+nfd(n+80)+' trabalhos.</p>':'')+'</details>';return h;}
 function ordena(ws){return ws.slice().sort(function(a,b){var oa=a.on==='t'?0:1,ob=b.on==='t'?0:1;return oa-ob||String(b.y).localeCompare(String(a.y));});}
 function resgHtml(rs){if(!rs.length)return '';return '<table class="cu-r"><thead><tr><th>Onde e quando</th><th>O que foi medido</th><th>Resultado</th></tr></thead><tbody>'+rs.map(function(r){var w=D.idx[r.fonte+r.handle.split('/')[1]];
-  return '<tr><td>'+esc(r.local)+'<br><span class="cu-m">'+esc(r.periodo==='não informado no resumo'?'publicado em '+r.ano:r.periodo)+'</span></td><td>'+esc(r.parametro)+'</td><td>'+esc(r.resultado)+'<br><span class="cu-m">'+esc(r.referencia)+'. Fonte: <a href="'+url(r.fonte,r.handle.split('/')[1])+'" target="_blank" rel="noopener">'+esc(w?nome(w.au).split(',')[0]:'trabalho')+' ('+esc(r.ano)+')</a>, p. '+esc(r.pagina_pdf)+' do PDF</span></td></tr>';}).join('')+'</tbody></table>';}
+  return '<tr><td>'+esc(r.local)+'<br><span class="cu-m">'+esc(r.periodo==='não informado no resumo'?'publicado em '+r.ano:r.periodo)+'</span></td><td>'+esc(r.parametro)+'</td><td>'+esc(r.resultado)+'<br><span class="cu-m">'+esc(r.referencia)+'. Fonte: <a href="'+url(r.fonte,r.handle.split('/')[1])+'" target="_blank" rel="noopener">'+esc(w?TIPO[w.tp]:'Trabalho')+' de '+esc(r.ano)+'</a>, p. '+esc(r.pagina_pdf)+' do PDF</span></td></tr>';}).join('')+'</tbody></table>';}
 function dm(a,b,c,d){var R0=6371000,x=(d-b)*Math.PI/180*Math.cos((a+c)/2*Math.PI/180),y=(c-a)*Math.PI/180;return Math.sqrt(x*x+y*y)*R0;}
 var AVISO='<span class="cu-m">Lista montada automaticamente a partir do Repositório Institucional e da Biblioteca Digital de TCCs da UFOP, pelo nome do lugar no título, nos assuntos ou no resumo. Pode ter falhas: <a href="#participe">avise se faltar um trabalho</a>.</span>';
 
