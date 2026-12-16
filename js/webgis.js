@@ -411,7 +411,6 @@ function legend(){
  GRUPOS.forEach(function(g){g.c.forEach(function(Lx){if(Lx.k==='pmop'&&Lx.id!=='bai'&&ACTIVE[Lx.id]){h+='<b>'+esc(Lx.n)+'</b>'+(Lx.cor?'<div><span class="wg-sw" style="background:transparent;border:2px '+(Lx.dash?'dashed ':'solid ')+Lx.cor+'"></span>limite do perímetro</div>':'<img alt="" loading="lazy" src="'+PMOP+'?service=WMS&request=GetLegendGraphic&format=image/png&version=1.1.1&layer='+encodeURIComponent(Lx.pl)+'">')+(Lx.nota?'<div class="sub" style="font-size:11px">'+esc(Lx.nota)+'</div>':'')+(LIVE[Lx.id]?'<div class="sub">'+esc(LIVE[Lx.id])+'</div>':'');}});});
  if(ACTIVE.gbf)h+='<b>Onde a biodiversidade foi registrada</b><div style="display:flex;align-items:center;gap:6px;margin:3px 0"><span style="font-size:11px">poucos</span><span style="flex:1;height:10px;border-radius:2px;background:linear-gradient(90deg,#5b2a86,#b43f8c,#ef7d4b,#fde74c)"></span><span style="font-size:11px">muitos</span></div><div class="sub" style="font-size:11px">Cada hexágono soma os registros de ocorrência de plantas e animais no GBIF. Cor mais clara = mais registros. Mostra onde se procurou mais, não necessariamente onde há mais espécies. Áreas sem cor não têm registro. Fonte: GBIF.org</div>';
  if(ACTIVE.bai)h+='<b>Bairros oficiais (PMOP 2021)</b><div><span class="wg-sw" style="background:transparent;border:2px solid #a03bb8"></span>Limites dos bairros da sede'+(LIVE.bai?' · '+esc(LIVE.bai):'')+'</div>';
- if(CURBASE&&CURBASE===BASES.Ortofoto)h+='<b>Ortofoto da Sede</b><div class="sub" style="font-size:11px">Foto aérea da Prefeitura de Ouro Preto, visível com o mapa bem aproximado e só na Sede; fora dela aparece o satélite. Na primeira vez, os quadros podem levar alguns segundos para chegar do servidor da Prefeitura.</div>';
  if(LEGMIN===null)LEGMIN=window.innerWidth<=820;LEG.classList.toggle('min',LEGMIN);LEG.innerHTML='<div class="wg-legh"><b style="margin:0">Legenda</b><button type="button" data-legt="1" aria-expanded="'+(!LEGMIN)+'">'+(LEGMIN?'Mostrar':'Recolher')+'</button></div><div class="wg-legb">'+(h||'<span class="sub">Ligue uma camada para ver a legenda.</span>')+'</div>';
 }
 function featureInfo(e){if(MS.on)return;
@@ -435,18 +434,9 @@ function bases(){
   ['Relevo','https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png','© OpenStreetMap, SRTM, © OpenTopoMap (CC-BY-SA)']];
  var box=document.getElementById('wgBases');
  defs.forEach(function(d,i){BASES[d[0]]=window.L.tileLayer(d[1],{attribution:d[2],maxZoom:20,maxNativeZoom:[16,18,19,17][i]});var bt=document.createElement('button');bt.textContent=d[0];bt.onclick=function(){setBase(d[0]);};box.appendChild(bt);});
- // Ortofoto da Sede, da Prefeitura, sobre o satélite da Esri (as dos distritos ficam para depois). Quadros do cache (GeoWebCache)
- // do GeoServer municipal, só dentro do retângulo da foto; quadro ainda fora do cache leva de 10 a 60 s, por isso só a partir do zoom 17.
- var ORTO=[['ouro_preto_ortho',-20.4172,-43.5331,-20.3674,-43.4602]],
-  osat=window.L.tileLayer(defs[1][1],{attribution:defs[1][2],maxZoom:20,maxNativeZoom:18}),
-  ols=ORTO.map(function(o){return window.L.tileLayer('https://webgis.ouropreto.mg.gov.br/geoserver/gwc/service/wmts?layer=pmop_raster:'+o[0]+'&style=&tilematrixset=EPSG:900913&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/jpeg&TileMatrix=EPSG:900913:{z}&TileCol={x}&TileRow={y}',{bounds:[[o[1],o[2]],[o[3],o[4]]],minZoom:17,maxZoom:20,attribution:'Ortofotos: Prefeitura de Ouro Preto (IDE-OP)'});}),
-  og=window.L.layerGroup([osat].concat(ols));og.bringToBack=function(){ols.forEach(function(l){l.bringToBack();});osat.bringToBack();return og;};
- BASES['Ortofoto']=og;var ob=document.createElement('button');ob.textContent='Ortofoto';ob.title='Foto aérea da Prefeitura da Sede de Ouro Preto (aproxime bem o mapa); fora dela, satélite';
- ob.onclick=function(){setBase('Ortofoto');if(MAP.getZoom()<17){var c=MAP.getCenter(),best=null,bd=1e9;ORTO.forEach(function(o){var d=Math.pow((o[1]+o[3])/2-c.lat,2)+Math.pow((o[2]+o[4])/2-c.lng,2);if(d<bd){bd=d;best=o;}});
-  if(best)MAP.setView(MAP.getBounds().intersects([[best[1],best[2]],[best[3],best[4]]])&&window.L.latLngBounds([[best[1],best[2]],[best[3],best[4]]]).contains(c)?c:[-20.3856,-43.5035],17);anunciar('Ortofoto da Sede: aproxime o mapa para ver a foto aérea. Os quadros vêm do servidor da Prefeitura e podem demorar na primeira vez.');}};box.appendChild(ob);
  setBase('Ruas');
 }
-function setBase(n){if(CURBASE)MAP.removeLayer(CURBASE);CURBASE=BASES[n].addTo(MAP);CURBASE.bringToBack();if(LEG)legend();document.querySelectorAll('#wgBases button').forEach(function(b){b.classList.toggle('on',b.textContent===n);});writeHash();}
+function setBase(n){if(CURBASE)MAP.removeLayer(CURBASE);CURBASE=BASES[n].addTo(MAP);CURBASE.bringToBack();document.querySelectorAll('#wgBases button').forEach(function(b){b.classList.toggle('on',b.textContent===n);});writeHash();}
 function init(){
  if(LOADED){if(MAP)setTimeout(function(){MAP.invalidateSize();},50);return;}
  LOADED=true;css();
