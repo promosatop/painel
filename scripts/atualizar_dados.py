@@ -2054,11 +2054,26 @@ def _nome_cnes(n):
     return " ".join(out)
 
 
+def _coord_generica_cnes(la, lo):
+    """O CNES põe muitas unidades de Ouro Preto num ponto padrão da sede (-20.386776, -43.506447) ou nesse ponto
+    deslocado 0,1 ou 0,2 grau. Essas coordenadas não indicam o local real; sem correção conferida, a unidade fica fora do mapa."""
+    for x, x0 in ((la, -20.386776), (lo, -43.506447)):
+        k = (x - x0) / 0.1
+        if abs(k - round(k)) > 0.003:
+            return False
+    return True
+
+
 def servicos_saude():
     """Estabelecimentos de saúde que atendem pelo SUS em Ouro Preto, com coordenadas do CNES."""
     z = zipfile.ZipFile(io.BytesIO(get(CNES_ZIP, timeout=900)))
     t = z.read(z.namelist()[0]).decode("latin-1")
-    feats = []
+    feats, sem_coord = [], []
+    fix = {}
+    pfix = os.path.join(DADOS, "saude_coordenadas.csv")
+    if os.path.exists(pfix):
+        for x in csv.DictReader(open(pfix, encoding="utf-8")):
+            fix[x["cnes"].strip()] = (float(x["lat"]), float(x["lon"]))
     for r in csv.DictReader(io.StringIO(t), delimiter=";"):
         if r.get("CO_IBGE") != "314610" or (r.get("CO_MOTIVO_DESAB") or "").strip():
             continue
@@ -2072,6 +2087,12 @@ def servicos_saude():
         except (TypeError, ValueError):
             continue
         if not (-20.75 < la < -20.05 and -43.95 < lo < -43.3):  # coordenada fora do município
+            continue
+        cn = (r.get("CO_CNES") or "").strip()
+        if cn in fix:  # coordenada conferida no CNEFE 2022 (dados/saude_coordenadas.csv)
+            la, lo = fix[cn]
+        elif _coord_generica_cnes(la, lo):
+            sem_coord.append(cn)
             continue
         nome = _nome_cnes(r.get("NO_FANTASIA") or "")
         end = ", ".join(x for x in [(r.get("NO_LOGRADOURO") or "").title(), (r.get("NU_ENDERECO") or "").strip(), (r.get("NO_BAIRRO") or "").title()] if x and x != "S/N")
@@ -2087,7 +2108,8 @@ def servicos_saude():
     if novo != antigo:
         open(caminho, "w", encoding="utf-8").write(novo)
     n = Counter(f["properties"]["grupo"] for f in feats)
-    return novo != antigo, f"{len(feats)} estabelecimentos (atenção básica {n['basica']}, urgência e hospitais {n['urgencia']}, especializados {n['especializada']})"
+    aviso = f"; {len(sem_coord)} fora do mapa por coordenada genérica no CNES ({', '.join(sem_coord)})" if sem_coord else ""
+    return novo != antigo, f"{len(feats)} estabelecimentos (atenção básica {n['basica']}, urgência e hospitais {n['urgencia']}, especializados {n['especializada']}){aviso}"
 
 
 # ---------------------------------------------------------------- uso do solo (MapBiomas) para "o que tem dentro" no mapa
