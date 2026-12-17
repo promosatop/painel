@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="PromoSAT-OP">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=83">
+<link rel="stylesheet" href="css/painel.css?v=84">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=2">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icones-site/favicon-16x16.png?v=2">
@@ -58,6 +58,7 @@
         </div>
         <div class="tm-col" role="presentation"><div class="tm-g" role="presentation">Território</div>
           <button role="menuitem" data-v="bairros" aria-selected="false">Bairros da Sede</button>
+          <button role="menuitem" data-v="distritos" aria-selected="false">Distritos</button>
           <button role="menuitem" data-v="urbanizacao" aria-selected="false">Urbanização</button>
           <button role="menuitem" data-v="patrimonio" aria-selected="false">Patrimônio</button>
           <button role="menuitem" data-v="mineracao" aria-selected="false">Mineração</button>
@@ -490,6 +491,25 @@
       <li>A cobertura do solo vem do MapBiomas, com pixels de 30 m. Em bairros pequenos, cada pixel pesa bastante.</li>
       <li>Setores do Plano Municipal de Redução de Riscos aparecem como informação oficial, sem nível de alerta. As fichas não trazem dados de crimes.</li>
       <li>Dados e método: <a href="https://github.com/promosatop/painel/blob/main/dados/bairros_sede.json" target="_blank" rel="noopener">dados/bairros_sede.json</a>, gerado por <a href="https://github.com/promosatop/painel/blob/main/scripts/gerar_bairros_sede.py" target="_blank" rel="noopener">scripts/gerar_bairros_sede.py</a>.</li>
+    </ul>
+  </details>
+</section>
+
+<section class="view" id="v-distritos">
+  <h2>Distritos</h2>
+  <p class="lead">Uma ficha para cada um dos 12 distritos de Ouro Preto fora da sede: quantos moradores tem e como a população mudou desde 1991, serviços de saúde, cobertura do solo, natureza protegida, patrimônio, atrativos, o que o distrito pede à Prefeitura e o que a UFOP já estudou ali. Cada número tem fonte e data. As fichas comparam cada distrito com o município, nunca os distritos entre si. A sede tem fichas por bairro, no tema <button class="linkbtn lk" data-goto="bairros" style="font-size:inherit">Bairros da Sede</button>.</p>
+  <div class="bs-top">
+    <div class="bs-esc"><label for="dsSel">Escolha o distrito</label><select id="dsSel" aria-describedby="dsDica"></select><p class="sub" id="dsDica" style="margin-top:8px">Ou clique no mapa. O endereço da página muda com o distrito, para você compartilhar a ficha.</p></div>
+    <div class="card bs-mapa"><svg id="dsMapa" viewBox="0 0 600 540" role="group" aria-label="Mapa dos distritos de Ouro Preto"></svg><div class="src"><span>Limites: FJP/IDE-OP (2023). Em cinza claro, a sede</span></div></div>
+  </div>
+  <div id="dsFicha"><p class="sub">Carregando…</p></div>
+  <details class="card bs-met"><summary>Como as fichas foram feitas e seus limites</summary>
+    <ul class="bs-l">
+      <li>Os números do Censo 2022 somam os setores censitários de cada distrito, como o IBGE os delimita. A série de 1991 a 2022 vem dos Censos; Santo Antônio do Salto (sem dado de 1991) e Lavras Novas (sem dados de 1991 e 2000) foram criados depois; antes, seus moradores eram contados em outros distritos.</li>
+      <li>Os números valem para o distrito como um todo, nunca para uma casa ou pessoa.</li>
+      <li>A cobertura do solo vem do MapBiomas, com pixels de 30 m, recortado pelos limites dos distritos.</li>
+      <li>Setores do Plano Municipal de Redução de Riscos aparecem como informação oficial, sem nível de alerta. As fichas não trazem dados de crimes.</li>
+      <li>Dados e método: <a href="https://github.com/promosatop/painel/blob/main/dados/distritos.json" target="_blank" rel="noopener">dados/distritos.json</a>, gerado por <a href="https://github.com/promosatop/painel/blob/main/scripts/gerar_distritos.py" target="_blank" rel="noopener">scripts/gerar_distritos.py</a>.</li>
     </ul>
   </details>
 </section>
@@ -1548,7 +1568,7 @@
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/temas-cores.js?v=11"></script>
+<script src="js/temas-cores.js?v=12"></script>
 <script src="js/painel.js?v=16"></script>
 <script src="js/mineracao.js"></script>
 <script src="js/conhecimento.js?v=3"></script>
@@ -1578,5 +1598,6 @@
 <script src="js/desigualdade.js?v=2"></script>
 <script src="js/indicacoes.js?v=1"></script>
 <script src="js/bairros.js?v=2"></script>
+<script src="js/distritos.js?v=1"></script>
 </body>
 </html>

@@ -733,9 +733,9 @@ section.view>.grid{margin-top:20px}
 .bs-esc label{display:block;font-size:13px;color:var(--text-secondary);margin-bottom:4px}
 .bs-esc select{font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border-radius:10px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);width:min(100%,340px)}
 .bs-mapa{padding:10px}.bs-mapa svg{width:100%;height:auto;display:block}
-#bsMapa path{fill:var(--grid);stroke:var(--surface-1);stroke-width:1.2;cursor:pointer}
-#bsMapa path:hover,#bsMapa path:focus{fill:color-mix(in srgb,var(--brand) 35%,var(--grid));outline:none}
-#bsMapa path.on{fill:var(--brand)}
+#bsMapa path,#dsMapa path{fill:var(--grid);stroke:var(--surface-1);stroke-width:1.2;cursor:pointer}
+#bsMapa path:hover,#bsMapa path:focus,#dsMapa path:hover,#dsMapa path:focus{fill:color-mix(in srgb,var(--brand) 35%,var(--grid));outline:none}
+#bsMapa path.on,#dsMapa path.on{fill:var(--brand)}
 .bs-nome{font-size:28px!important;margin:4px 0 2px!important}
 .bs-aviso{display:inline-block;background:#fff3c4;color:#4a3d00;border:1px solid #e0c96a;border-radius:8px;font-size:12px;padding:2px 8px;margin-left:4px}
 .bs-full{grid-column:1/-1}
@@ -751,3 +751,4 @@ section.view>.grid{margin-top:20px}
 .bs-l{margin:0;padding-left:18px}.bs-l li{margin:4px 0}
 .bs-cta{background:var(--wash)}
 .bs-met{margin-top:16px}.bs-met summary{cursor:pointer;font-weight:650;min-height:28px}
+#dsMapa path.ds-sede{fill:color-mix(in srgb,var(--grid) 45%,var(--surface-1));stroke-dasharray:3 2}
