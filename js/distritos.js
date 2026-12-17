@@ -1,6 +1,6 @@
-/* Tema Distritos: Ficha do Distrito para os 12 distritos fora da sede (dados/distritos.json,
+/* Tema Distritos: Ficha do Distrito para os 13 distritos, a sede incluída (dados/distritos.json,
    gerado por scripts/gerar_distritos.py). Compara cada distrito só com o município; não há ranking entre distritos.
-   Link direto: #distritos?d=<nome-do-distrito>. A sede tem fichas por bairro (tema Bairros da Sede). */
+   Link direto: #distritos?d=<nome-do-distrito> (a sede é #distritos?d=sede). A sede também tem fichas por bairro (tema Bairros da Sede). */
 (function(){
 var D=null,feito=0;
 var USO=[['Floresta e cerrado','#1f8d49'],['Campos e afloramentos rochosos','#d6bc74'],['Pastagem','#edde8e'],['Agricultura e mosaico de usos','#e974ed'],['Silvicultura (eucalipto, pinus)','#7a5900'],['Área urbanizada','#d4271e'],['Mineração','#9c0027'],['Outras áreas sem vegetação','#969696'],['Água','#2532e4']];
@@ -19,19 +19,19 @@ function veg(u){return (u['Floresta e cerrado']||0)+(u['Campos e afloramentos ro
 function soma(o){return Object.keys(o).reduce(function(a,k){return a+o[k];},0);}
 function pts(x){return nf(Math.abs(x)*100)+(Math.round(Math.abs(x)*100)===1?' ponto':' pontos');}
 function mapa(){
- var L=D.distritos.map(function(d){return {s:slug(d.nome),n:d.nome,g:d.geo};}).concat([{s:'',n:'Sede (veja Bairros da Sede)',g:D.sede_geo}]),x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+ var L=D.distritos.map(function(d){return {s:slug(d.nome),n:d.sede?'Sede':d.nome,g:d.geo};}),x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
  L.forEach(function(b){b.g.forEach(function(r){r.forEach(function(p){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);});});});
  var k=Math.cos(-20.39*Math.PI/180),W=600,H=540,sc=Math.min((W-20)/((x1-x0)*k),(H-20)/(y1-y0)),ox=(W-(x1-x0)*k*sc)/2,oy=(H-(y1-y0)*sc)/2;
  $('dsMapa').setAttribute('viewBox','0 0 '+W+' '+H);
  $('dsMapa').innerHTML=L.map(function(b){var d=b.g.map(function(r){return 'M'+r.map(function(p){return ((p[0]-x0)*k*sc+ox).toFixed(1)+','+((y1-p[1])*sc+oy).toFixed(1);}).join('L')+'Z';}).join('');
-  return b.s?'<path data-d="'+b.s+'" tabindex="0" role="button" aria-label="'+esc(b.n)+'" d="'+d+'"><title>'+esc(b.n)+'</title></path>':'<path class="ds-sede" data-sede="1" tabindex="0" role="link" aria-label="'+esc(b.n)+'" d="'+d+'"><title>'+esc(b.n)+'</title></path>';}).join('');
- function vai(e){var p=e.target.closest('path');if(!p)return;if(p.dataset.sede){location.hash='bairros';return;}abrir(p.dataset.d,1);}
+  return '<path data-d="'+b.s+'" tabindex="0" role="button" aria-label="'+esc(b.n)+'" d="'+d+'"><title>'+esc(b.n)+'</title></path>';}).join('');
+ function vai(e){var p=e.target.closest('path[data-d]');if(p)abrir(p.dataset.d,1);}
  $('dsMapa').addEventListener('click',vai);
  $('dsMapa').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();vai(e);}});
 }
 function init(){
  fetch('dados/distritos.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
-  D=d;$('dsSel').innerHTML=D.distritos.map(function(b){return '<option value="'+slug(b.nome)+'">'+esc(b.nome)+'</option>';}).join('');
+  D=d;$('dsSel').innerHTML=D.distritos.map(function(b){return '<option value="'+slug(b.nome)+'">'+esc(b.sede?'Sede (distrito-sede)':b.nome)+'</option>';}).join('');
   $('dsSel').addEventListener('change',function(e){abrir(e.target.value,1);});
   mapa();abrir(pedido()||'cachoeira-do-campo',0);
  }).catch(function(){$('dsFicha').innerHTML='<p class="sub">Não foi possível carregar as fichas agora. Tente recarregar a página.</p>';});
@@ -44,7 +44,8 @@ function abrir(s,muda){
  var neg=(b.preta+b.parda)/b.pessoas,negM=(M.preta+M.parda)/M.pessoas,mor=b.pessoas/b.dom_ocup,morM=M.pessoas/M.dom_ocup,vag=1-b.dom_ocup/b.dom_part,vagM=1-M.dom_ocup/M.dom_part;
  var anos=Object.keys(b.pop).sort(),a0=anos[0],var0=b.pop['2022']/b.pop[a0]-1,varM=M.pop['2022']/M.pop[a0]-1;
  var mapaUrl='#mapa?c='+b.centro[0]+','+b.centro[1]+',12&l=lim,dis,sau,pmr,ucm&b=Mapa%20claro';
- var h='<h3 class="bs-nome">'+esc(b.nome)+'</h3><p class="sub" style="font-size:14px">Distrito de Ouro Preto, com '+nf(b.area_km2)+' km². '+pc(b.urbana/b.pessoas)+' dos moradores vivem em área urbana, segundo o IBGE.'+(b.pessoas<300?' <span class="bs-aviso">Poucos moradores: leia os números com cautela</span>':'')+'</p>';
+ var nome=b.sede?'Sede de Ouro Preto':b.nome,ond=b.sede?'na sede':'em '+b.nome;
+ var h='<h3 class="bs-nome">'+esc(nome)+'</h3><p class="sub" style="font-size:14px">'+(b.sede?'Distrito-sede do município, com ':'Distrito de Ouro Preto, com ')+nf(b.area_km2)+' km². '+pc(b.urbana/b.pessoas)+' dos moradores vivem em área urbana, segundo o IBGE.'+(b.sede?' A sede também tem uma ficha para cada bairro: <button class="linkbtn lk" data-goto="bairros" style="font-size:inherit">Bairros da Sede →</button>':'')+(b.pessoas<300?' <span class="bs-aviso">Poucos moradores: leia os números com cautela</span>':'')+'</p>';
  h+='<div class="tiles">'+[
   [nf(b.pessoas),'moradores no Censo 2022',(var0>=0?'+':'')+nf(var0*100)+'% desde '+a0+'; município: '+(varM>=0?'+':'')+nf(varM*100)+'%'],
   [nf(mor,1),'pessoas por domicílio ocupado','Município: '+nf(morM,1)],
@@ -90,7 +91,7 @@ function abrir(s,muda){
  c.push('<div class="card bs-full"><h3>O que a UFOP já estudou aqui</h3><p class="sub" style="font-size:14px">'+(b.ufop.length?b.ufop.length+' trabalho'+(b.ufop.length>1?'s':'')+' da UFOP trata'+(b.ufop.length>1?'m':'')+' do distrito ou de lugares dentro dele'+(b.ufop.length>8?'. Os mais recentes:':'.'):'Nenhum trabalho da UFOP cita o distrito pelo nome. Pode ser um bom tema de pesquisa.')+'</p>'+
   (b.ufop.length?'<ul class="bs-l">'+b.ufop.slice(0,8).map(function(t){return '<li><a href="'+urlUfop(t.fonte,t.handle)+'" target="_blank" rel="noopener">'+esc(t.titulo)+'</a> <span class="sub">('+esc(TIPO[t.tipo]||'')+', '+esc(t.ano)+')</span></li>';}).join('')+'</ul>':'')+
   '<div class="src"><span>Repositório Institucional da UFOP e Biblioteca Digital de TCCs; seleção automática pelo PromoSAT-OP</span></div></div>');
- c.push('<div class="card bs-full bs-cta"><h3>Você mora em '+esc(b.nome)+'?</h3><p style="margin:4px 0 12px">Conte o que falta, o que melhorou e o que esta ficha deixou de fora. As mensagens são lidas todo mês pela equipe.</p><button class="pt-cta" type="button" data-goto="participe">O que falta no meu distrito? →</button></div>');
+ c.push('<div class="card bs-full bs-cta"><h3>Você mora '+esc(ond)+'?</h3><p style="margin:4px 0 12px">Conte o que falta, o que melhorou e o que esta ficha deixou de fora. As mensagens são lidas todo mês pela equipe.</p><button class="pt-cta" type="button" data-goto="participe">'+(b.sede?'O que falta no meu bairro? →':'O que falta no meu distrito? →')+'</button></div>');
  $('dsFicha').innerHTML=h+'<div class="grid g2 bs-grid">'+c.join('')+'</div>';
 }
 function check(){var s=$('v-distritos');if(!s||!s.classList.contains('on'))return;if(!feito){feito=1;init();}else if(D){var p=pedido();if(p&&p!==$('dsSel').value)abrir(p,0);}}

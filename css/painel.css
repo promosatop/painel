@@ -751,4 +751,3 @@ section.view>.grid{margin-top:20px}
 .bs-l{margin:0;padding-left:18px}.bs-l li{margin:4px 0}
 .bs-cta{background:var(--wash)}
 .bs-met{margin-top:16px}.bs-met summary{cursor:pointer;font-weight:650;min-height:28px}
-#dsMapa path.ds-sede{fill:color-mix(in srgb,var(--grid) 45%,var(--surface-1));stroke-dasharray:3 2}

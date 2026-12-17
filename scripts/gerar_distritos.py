@@ -1,6 +1,6 @@
 """Ficha dos Distritos: gera dados/distritos.json a partir de arquivos que já estão no repositório.
 
-Para cada um dos 12 distritos fora da sede (limites de dados/mapa_mineracao.json):
+Para cada um dos 13 distritos, a sede incluída (limites de dados/mapa_mineracao.json):
 - população de 1991 a 2022 (dados/populacao_distritos.csv) e, do Censo 2022 por setor censitário (setores
   inteiros do distrito, sem repartição): domicílios, cor ou raça, renda do responsável e parte urbana;
 - cobertura do solo em 1985 e no ano mais recente (MapBiomas), inclusive mineração;
@@ -53,6 +53,9 @@ def nomes_tomb(nomes):
     for n in nomes:
         if "entorno" in n.lower():
             continue
+        if n == "Perímetro de Tombamento IPHAN":
+            out.add("Conjunto arquitetônico e urbanístico de Ouro Preto (Iphan)")
+            continue
         if n.lower().startswith("poligonal de tombamento"):
             out.add("Conjunto urbano tombado do distrito")
             continue
@@ -60,7 +63,7 @@ def nomes_tomb(nomes):
             if n.startswith(pre):
                 n = n[len(pre):]
                 break
-        out.add(n)
+        out.add("Núcleo histórico (Prefeitura, 1931)" if n == "PMOP Núcleo Histórico 1931" else n)
     return sorted(out)
 
 
@@ -70,7 +73,9 @@ def main():
     for d in mm["distritos"]:
         partes = [Polygon(grade(a)) for a in d["p"]]
         dist[d["nome"]] = unary_union([q.buffer(0) for q in partes])
-    nomes = sorted(n for n in dist if n != "Sede")
+    nomes = ["Sede"] + sorted(n for n in dist if n != "Sede")
+    # a sede aparece com outro nome em cada base
+    NOME_SEDE, POP_SEDE, CENSO_SEDE = "Sede", "Ouro Preto (Sede)", "Ouro Preto"
 
     pop = {r["distrito"]: r for r in ler_csv("populacao_distritos.csv")}
     censo = ler_csv("setores_censo2022_op.csv")
@@ -100,20 +105,22 @@ def main():
     ucs = [(u["nome"], "municipal", unary_union([poligono(p, 5) for p in u["p"]])) for u in ler_json("mapa_ucs_municipais.json")]
     ucs += [(u["nome"], {"est": "estadual", "fed": "federal", "rppn": "RPPN"}[k], shape(u["g"]).buffer(0)) for k in ("est", "fed", "rppn") for u in rest[k]]
     pm = ler_json("mapa_pmop_ficha.json")
-    tomb = [(t["nome"], shape(t["g"]).buffer(0)) for k in ("tes", "tmu") for t in pm["camadas"].get(k, [])]
+    tomb = [(t["nome"], shape(t["g"]).buffer(0)) for k in ("tfe", "tes", "tmu") for t in pm["camadas"].get(k, [])]
     pmr = pm["camadas"]["pmr"]
 
     ind, ind_per = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
     for r in ler_csv("indicacoes_bairros.csv"):
-        if r["tipo_local"] == "distrito":
-            ind[chave(r["local"])][r["tema"]] += int(r["indicacoes"])
-            ind_per[chave(r["local"])][r["periodo"]] += int(r["indicacoes"])
+        if r["tipo_local"] in ("distrito", "bairro"):
+            loc = chave(r["local"]) if r["tipo_local"] == "distrito" else "SEDE"  # bairros da Câmara são todos da sede
+            ind[loc][r["tema"]] += int(r["indicacoes"])
+            ind_per[loc][r["periodo"]] += int(r["indicacoes"])
 
     cu = ler_json("conhecimento_ufop.json")
     slug_nome = {k: chave(v[0]) for k, v in cu["locais"].items() if v[1] == "distrito"}
+    slug_nome["sede"] = "SEDE"
     trab = collections.defaultdict(list)
     for t in cu["t"]:
-        ds = {cu["dist"].get(l) for l in (t[9] or "").split()} - {None, "sede"}
+        ds = {cu["dist"].get(l) for l in (t[9] or "").split()} - {None}
         for d in ds:
             if d in slug_nome and t[10] != "m":
                 trab[slug_nome[d]].append({"ano": t[2], "tipo": t[3], "titulo": t[4], "fonte": t[0], "handle": t[1]})
@@ -126,8 +133,8 @@ def main():
     for nome in nomes:
         g = dist[nome]
         k = chave(nome)
-        o = cen[nome]
-        p = pop[nome]
+        o = cen[CENSO_SEDE if nome == NOME_SEDE else nome]
+        p = pop[POP_SEDE if nome == NOME_SEDE else nome]
         area = utm(g).area / 1e6
         u0, _ = amostra_raster(g, *rasters[uso["inicial"]], cores)
         u1, _ = amostra_raster(g, *rasters[uso["recente"]], cores)
@@ -142,7 +149,7 @@ def main():
         geo = [[[round(x, 4), round(y, 4)] for x, y in q.exterior.coords] for q in ([simp] if simp.geom_type == "Polygon" else simp.geoms)]
         c = g.representative_point()
         saida.append({
-            "nome": nome, "area_km2": round(area, 1), "centro": [round(c.y, 5), round(c.x, 5)],
+            "nome": "Sede" if nome == NOME_SEDE else nome, "sede": nome == NOME_SEDE, "area_km2": round(area, 1), "centro": [round(c.y, 5), round(c.x, 5)],
             "pop": {a: int(p[f"pop_{a}"]) for a in ("1991", "2000", "2010", "2022") if p[f"pop_{a}"]},  # distritos criados depois ficam sem os anos anteriores
             "pessoas": round(o["pessoas"]), "urbana": round(o["urbana"]), "dom_part": round(o["dom_part"]), "dom_ocup": round(o["dom_ocup"]),
             "branca": round(o["branca"]), "preta": round(o["preta"]), "parda": round(o["parda"]),
@@ -156,7 +163,6 @@ def main():
             "pmrr": dict(sorted(collections.Counter(s["r"] for s in pmr if chave(s.get("reg", "")).endswith(k)).items())),
             "indicacoes": dict(ind[k].most_common()), "indicacoes_periodo": dict(sorted(ind_per[k].items())),
             "ufop": sorted(trab[k], key=lambda t: t["ano"], reverse=True), "geo": geo})
-    sede = dist["Sede"].simplify(0.0004)
     mun = {kk: round(tot[kk]) for kk in ("pessoas", "urbana", "dom_part", "dom_ocup", "branca", "preta", "parda")}
     mun["renda_resp"] = round(tot["renda_x"] / tot["renda_w"])
     pm_ = {a: sum(int(r[f"pop_{a}"] or 0) for r in pop.values()) for a in ("1991", "2000", "2010", "2022")}
@@ -165,7 +171,6 @@ def main():
     u1, _ = amostra_raster(gm, *rasters[uso["recente"]], cores)
     mun["uso_recente"] = {kk: round(v, 3) for kk, v in u1.items()}
     out = {"gerado": date.today().isoformat(), "ano_uso_inicial": uso["inicial"], "ano_uso_recente": uso["recente"], "municipio": mun,
-           "sede_geo": [[[round(x, 4), round(y, 4)] for x, y in q.exterior.coords] for q in ([sede] if sede.geom_type == "Polygon" else sede.geoms)],
            "distritos": saida}
     with open(os.path.join(DADOS, "distritos.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
