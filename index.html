@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="PromoSAT-OP">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=82">
+<link rel="stylesheet" href="css/painel.css?v=83">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=2">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icones-site/favicon-16x16.png?v=2">
@@ -57,6 +57,7 @@
           <button role="menuitem" data-v="ar" aria-selected="false">Qualidade do ar</button>
         </div>
         <div class="tm-col" role="presentation"><div class="tm-g" role="presentation">Território</div>
+          <button role="menuitem" data-v="bairros" aria-selected="false">Bairros da Sede</button>
           <button role="menuitem" data-v="urbanizacao" aria-selected="false">Urbanização</button>
           <button role="menuitem" data-v="patrimonio" aria-selected="false">Patrimônio</button>
           <button role="menuitem" data-v="mineracao" aria-selected="false">Mineração</button>
@@ -474,6 +475,25 @@
 </section>
 
 <!-- URBANIZACAO -->
+<section class="view" id="v-bairros">
+  <h2>Bairros da Sede</h2>
+  <p class="lead">Uma ficha para cada um dos 40 bairros oficiais da sede de Ouro Preto: quem mora, serviços de saúde, como a cobertura do solo mudou, patrimônio, o que o bairro pede à Prefeitura e o que a UFOP já estudou ali. Cada número tem fonte e data. As fichas comparam cada bairro com a sede, nunca os bairros entre si. Os distritos terão fichas próprias.</p>
+  <div class="bs-top">
+    <div class="bs-esc"><label for="bsSel">Escolha o bairro</label><select id="bsSel" aria-describedby="bsDica"></select><p class="sub" id="bsDica" style="margin-top:8px">Ou clique no mapa. O endereço da página muda com o bairro, para você compartilhar a ficha.</p></div>
+    <div class="card bs-mapa"><svg id="bsMapa" viewBox="0 0 600 380" role="group" aria-label="Mapa dos 40 bairros oficiais da sede"></svg><div class="src"><span>Limites: Prefeitura de Ouro Preto, SMDUH (2021)</span></div></div>
+  </div>
+  <div id="bsFicha"><p class="sub">Carregando…</p></div>
+  <details class="card bs-met"><summary>Como as fichas foram feitas e seus limites</summary>
+    <ul class="bs-l">
+      <li>Os bairros são os 40 limites oficiais da Prefeitura (SMDUH, 2021). Os setores do Censo não seguem esses limites, então a população de cada setor foi repartida entre os bairros pela proporção dos endereços do CNEFE 2022 que cai em cada um. A soma dos 40 bairros dá 40.321 moradores, perto dos 40.888 dos setores urbanos do distrito-sede.</li>
+      <li>Os números valem para o bairro como um todo, nunca para uma casa ou pessoa. Bairros com menos de 300 moradores ganham um aviso de baixa precisão.</li>
+      <li>A cobertura do solo vem do MapBiomas, com pixels de 30 m. Em bairros pequenos, cada pixel pesa bastante.</li>
+      <li>Setores do Plano Municipal de Redução de Riscos aparecem como informação oficial, sem nível de alerta. As fichas não trazem dados de crimes.</li>
+      <li>Dados e método: <a href="https://github.com/promosatop/painel/blob/main/dados/bairros_sede.json" target="_blank" rel="noopener">dados/bairros_sede.json</a>, gerado por <a href="https://github.com/promosatop/painel/blob/main/scripts/gerar_bairros_sede.py" target="_blank" rel="noopener">scripts/gerar_bairros_sede.py</a>.</li>
+    </ul>
+  </details>
+</section>
+
 <section class="view" id="v-urbanizacao">
   <h2>Urbanização</h2>
   <p class="lead">A área urbanizada cresce sobretudo fora das zonas onde o plano diretor de 2011 previa o adensamento: entre 2022 e 2025, só 3% da nova área urbanizada ficou nas zonas de adensamento, e um terço surgiu fora de qualquer zona urbana.</p>
@@ -1528,11 +1548,11 @@
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/temas-cores.js?v=10"></script>
+<script src="js/temas-cores.js?v=11"></script>
 <script src="js/painel.js?v=16"></script>
 <script src="js/mineracao.js"></script>
 <script src="js/conhecimento.js?v=3"></script>
-<script src="js/webgis.js?v=76"></script>
+<script src="js/webgis.js?v=77"></script>
 <script src="js/participe.js?v=3"></script>
 <script src="js/sobre.js?v=21"></script>
 <script src="js/atrativos.js?v=9"></script>
@@ -1557,5 +1577,6 @@
 <script src="js/custos.js?v=3"></script>
 <script src="js/desigualdade.js?v=2"></script>
 <script src="js/indicacoes.js?v=1"></script>
+<script src="js/bairros.js?v=1"></script>
 </body>
 </html>

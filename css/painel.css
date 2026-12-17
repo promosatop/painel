@@ -727,3 +727,27 @@ section.view>.grid{margin-top:20px}
 .gl-grp{border-top:0;padding-top:0;margin-top:22px}
 .gl-busca input{background:var(--page);border-color:transparent}
 .gl-busca input:focus{background:var(--surface-1)}
+/* Bairros da Sede (Ficha do Bairro) */
+.bs-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:center;margin-bottom:16px}
+@media(max-width:760px){.bs-top{grid-template-columns:minmax(0,1fr)}}
+.bs-esc label{display:block;font-size:13px;color:var(--text-secondary);margin-bottom:4px}
+.bs-esc select{font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border-radius:10px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);width:min(100%,340px)}
+.bs-mapa{padding:10px}.bs-mapa svg{width:100%;height:auto;display:block}
+#bsMapa path{fill:var(--grid);stroke:var(--surface-1);stroke-width:1.2;cursor:pointer}
+#bsMapa path:hover,#bsMapa path:focus{fill:color-mix(in srgb,var(--brand) 35%,var(--grid));outline:none}
+#bsMapa path.on{fill:var(--brand)}
+.bs-nome{font-size:28px!important;margin:4px 0 2px!important}
+.bs-aviso{display:inline-block;background:#fff3c4;color:#4a3d00;border:1px solid #e0c96a;border-radius:8px;font-size:12px;padding:2px 8px;margin-left:4px}
+.bs-full{grid-column:1/-1}
+.bs-bar{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.bs-stk{display:flex;height:20px;border-radius:6px;overflow:hidden;background:var(--grid)}.bs-stk i{display:block;height:100%}
+.bs-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--text-secondary);margin-top:6px}
+.bs-leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--c)}
+.bs-row{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.bs-row b{text-align:end;font-variant-numeric:tabular-nums}
+.bs-trk{height:10px;background:var(--grid);border-radius:5px;overflow:hidden}.bs-trk i{display:block;height:100%;background:var(--brand);border-radius:5px}
+.bs-big{font-size:24px}
+.bs-tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--wash);color:var(--brand-ink);font-weight:600;margin:2px 4px 2px 0}
+.bs-l{margin:0;padding-left:18px}.bs-l li{margin:4px 0}
+.bs-cta{background:var(--wash)}
+.bs-met{margin-top:16px}.bs-met summary{cursor:pointer;font-weight:650;min-height:28px}
