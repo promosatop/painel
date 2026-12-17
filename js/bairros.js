@@ -29,7 +29,7 @@ function init(){
  fetch('dados/bairros_sede.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
   D=d;$('bsSel').innerHTML=D.bairros.map(function(b){return '<option value="'+slug(b.nome)+'">'+esc(b.nome)+'</option>';}).join('');
   $('bsSel').addEventListener('change',function(e){abrir(e.target.value,1);});
-  mapa();abrir(pedido()||'sao-cristovao',0);
+  mapa();abrir(pedido()||'centro',0);
  }).catch(function(){$('bsFicha').innerHTML='<p class="sub">Não foi possível carregar as fichas agora. Tente recarregar a página.</p>';});
 }
 function abrir(s,muda){
