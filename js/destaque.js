@@ -1,5 +1,5 @@
 /* Destaque do dia: um achado por dia na página inicial, escolhido pela data (todos veem o mesmo no mesmo dia).
-   Chuva forte ou alerta do Inmet passam à frente (evento 'psat-vivo', disparado por panorama.js).
+   Alertas e chuva forte ficam na faixa do Inmet e no cartão de chuva, sem substituir o destaque.
    Números conferidos com os arquivos de dados/ (ver a fonte de cada item). */
 (function(){
 var M='#mapa?c=-20.39673,-43.66753,10.75&b=Mapa%20claro&l=lim,dis,mask,';
@@ -109,11 +109,7 @@ function render(){var el=document.getElementById('destaque');if(!el)return;var i
 document.addEventListener('click',function(e){if(!e.target.closest('#dqSh'))return;var it=VIVO||D[idx()],txt=it.h+' — PromoSAT-OP',url='https://promosatop.ufop.br/'+(it.href||('#'+it.go));
  if(navigator.share){navigator.share({title:'PromoSAT-OP',text:txt,url:url}).catch(function(){});}
  else{var b=e.target.closest('#dqSh');(navigator.clipboard?navigator.clipboard.writeText(txt+' '+url):Promise.reject()).then(function(){b.textContent='Link copiado ✓';setTimeout(function(){b.textContent='Compartilhar';},2500);}).catch(function(){window.open('https://wa.me/?text='+encodeURIComponent(txt+' '+url),'_blank','noopener');});}});
-/* dado ao vivo passa à frente: chuva forte (>= 30 mm em 24 h) ou alerta do Inmet */
-window.addEventListener('psat-vivo',function(e){var x=e.detail||{};
- if(x.inmet){VIVO={t:'riscos',h:'Alerta do Inmet para Ouro Preto',p:x.inmet,v:{k:'big',n:'⚠️',s:'alerta meteorológico ativo'},f:'Inmet, avisos ativos',href:M+'chu,des'};}
- else if(x.chuva>=30&&!VIVO){VIVO={t:'riscos',h:nf(x.chuva,1)+' mm de chuva nas últimas 24 horas',p:'Maior acumulado em '+x.est+'. Com chuva forte, encostas ficam mais instáveis: acompanhe os alertas e a suscetibilidade a deslizamentos no mapa.',v:{k:'big',n:nf(x.chuva,0)+' mm',s:'em 24 horas'},f:'Cemaden, pluviômetros do município',href:M+'chu,des'};}
- else return;render();});
+/* 17/12/2026: o destaque do dia fica sempre visível. Alerta do Inmet e chuva forte já aparecem na faixa do Inmet e no cartão de chuva (panorama.js). */
 window.PSAT_DESTAQUES={D:D,html:html,cor:cor};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render();
 })();
