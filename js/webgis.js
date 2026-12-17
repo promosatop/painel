@@ -603,7 +603,10 @@ function copyLink(bt){writeHash(true);var u=location.href,done=function(){var o=
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,function(){fallbackCopy(u);done();});else{fallbackCopy(u);done();}}
 function fallbackCopy(u){var i=document.createElement('textarea');i.value=u;i.style.position='fixed';i.style.opacity='0';document.body.appendChild(i);i.select();try{document.execCommand('copy');}catch(e){}i.remove();}
 function S(id){return FX.sec[id];}
-function add(id,k,v,cls){S(id).rows.push([k,v,cls||'']);draw(id);}
+/* ordem fixa das primeiras linhas de "Onde fica" (as fontes respondem em tempos diferentes); linha sem rótulo acompanha a anterior */
+var FXORD={'Município':1,'Distrito':2,'Bairro oficial (Prefeitura, 2021)':3,'Perfil do setor censitário (Censo 2022)':4};
+function fxSlug(n){return String(n).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+function add(id,k,v,cls){var R=S(id).rows,o=k?(FXORD[k]||9):(R.length?R[R.length-1][3]:9);R.push([k,v,cls||'',o]);if(id==='s1')R.sort(function(a,b){return a[3]-b[3];});draw(id);}
 function pend(id,n){S(id).pend+=n;draw(id);}
 function draw(id){var s=S(id),el=document.getElementById('fx-'+id);if(!el)return;var h=s.rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+(r[2]?'<span class="'+r[2]+'">'+r[1]+'</span>':r[1])+'</td></tr>';}).join('');
  if(s.pend>0)h+='<tr><td></td><td class="pend">Consultando as fontes…</td></tr>';el.innerHTML=h;}
@@ -627,7 +630,7 @@ function openFicha(la,lo,label,noFly,apx){
 function fxLocal(la,lo,live){
  if(!GEO._mr)GEO._mr=GEO.municipio.map(dec);var dentro=inRings(GEO._mr,la,lo);
  add('s1','Município',dentro?'Ouro Preto':'Fora do município de Ouro Preto: parte das informações abaixo não se aplica',dentro?'':'al');
- var dis=null;GEO.distritos.forEach(function(d){if(!d._r)d._r=d.p.map(dec);if(inRings(d._r,la,lo))dis=d.nome;});if(dis)add('s1','Distrito',esc(dis));
+ var dis=null;GEO.distritos.forEach(function(d){if(!d._r)d._r=d.p.map(dec);if(inRings(d._r,la,lo))dis=d.nome;});if(dis)add('s1','Distrito',esc(dis)+'<br><a href="#distritos?d='+fxSlug(dis)+'">Abrir a ficha do distrito →</a>');
  if(window.CONHEC){pend('s7',1);window.CONHEC.ficha(la,lo,dis).then(function(rows){if(!live())return;rows.forEach(function(r){add('s7',r[0],r[1]);});pend('s7',-1);}).catch(function(){if(live()){add('s7','Trabalhos sobre este lugar','Não foi possível carregar a lista agora.');pend('s7',-1);}});}
  // zoneamento
  var zz=null;ZON.forEach(function(z){if(!z._r)z._r=flat(z.p.map(function(p){return p.map(dec);}));if(inRings(z._r,la,lo))zz=z.zona;});
@@ -653,7 +656,7 @@ function fxLocal(la,lo,live){
    add('s1','Perfil do setor censitário (Censo 2022)',nfd(r.p)+' moradores<br>'+(isFinite(r.pn)?'<b>'+nfd(r.pn*100,0)+'%</b> pretos e pardos (município: '+nfd(D.ref.pn*100,0)+'%)':'cor ou raça: sem dado')+'<br>'+(isFinite(r.rm)?'Renda mediana do responsável: <b>R$ '+nfd(r.rm)+'</b> (município: R$ '+nfd(D.ref.rm)+')':'renda: sem dado')+'<br><span class="sub">Valores do setor como um todo, não de um domicílio. <a href="#desigualdade">Desigualdade em Ouro Preto</a></span>');}
   pend('s1',-1);}).catch(function(){if(live())pend('s1',-1);});
  pend('s1',1);pend('s2',1);pend('s4',1);pmopData().then(function(d){if(!live())return;var C=d.camadas,hit=function(k){return (C[k]||[]).filter(function(f){if(!f._r)f._r=gjRings(f.g);return inRings(f._r,la,lo);}).map(function(f){return f.nome;});};
-  var bai=hit('bai');if(bai.length)add('s1','Bairro oficial (Prefeitura, 2021)',esc(bai[0])+'<br><a href="#bairros?b='+bai[0].normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'">Abrir a ficha do bairro →</a>');
+  var bai=hit('bai');if(bai.length)add('s1','Bairro oficial (Prefeitura, 2021)',esc(bai[0])+'<br><a href="#bairros?b='+fxSlug(bai[0])+'">Abrir a ficha do bairro →</a>');
   [['tfe','Tombamento federal (Iphan)','Dentro do perímetro tombado do conjunto de Ouro Preto. Obras, reformas e anúncios dependem de autorização do Iphan.'],['tes','Tombamento estadual (Iepha)',''],['tmu','Tombamento municipal','']].forEach(function(x){var h=hit(x[0]);
    add('s2',x[1],h.length?(x[2]?x[2]+'<br>':'')+'<ul>'+h.map(function(n){return '<li>'+esc(n)+'</li>';}).join('')+'</ul>'+(x[2]?'':'Intervenções dependem de autorização do órgão de patrimônio.'):'<span class="ok">Fora dos perímetros</span>',h.length?'al':'');});
   if(C.pmr){var GR={R1:'baixo',R2:'médio',R3:'alto',R4:'muito alto'},sr=C.pmr.filter(function(f){if(!f._r)f._r=gjRings(f.g);return inRings(f._r,la,lo);});
