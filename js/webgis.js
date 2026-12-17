@@ -593,7 +593,7 @@ function gfiHtml(names,la,lo){var d=.0005,bb=[lo-d,la-d,lo+d,la+d].join(','),n=n
   return out;});}
 function pmopData(){if(FX.pmop)return Promise.resolve(FX.pmop);return fetch('dados/mapa_pmop_ficha.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){FX.pmop=d;return d;});}
 /* --- painel da ficha --- */
-var SEC=[['s1','Onde fica'],['s6','Saúde por perto'],['s2','Regras urbanísticas e patrimônio'],['s3','Natureza e água'],['s4','Mineração, barragens e risco'],['s5','Licenças, fiscalizações e registros por perto'],['s7','O que a UFOP já estudou aqui']];
+var SEC=[['s1','Onde fica'],['s2','Regras urbanísticas e patrimônio'],['s3','Natureza e água'],['s6','Saúde por perto'],['s4','Mineração, barragens e risco'],['s5','Licenças, fiscalizações e registros por perto'],['s7','O que a UFOP já estudou aqui']];
 function fxBox(){var b=document.getElementById('wgFicha');if(b)return b;b=document.createElement('div');b.id='wgFicha';b.className='wg-fx';b.setAttribute('role','region');b.setAttribute('aria-label','Ficha do lugar');
  document.querySelector('.wg-mapw').appendChild(b);window.L.DomEvent.disableScrollPropagation(b);window.L.DomEvent.disableClickPropagation(b);
  b.addEventListener('click',function(e){var t=e.target;if(t.closest('.wg-x'))fxClose();else if(t.id==='fxPrint')fxPrint();else if(t.id==='fxShare')copyLink(t);});return b;}
