@@ -239,6 +239,17 @@ export async function iniciar(){
   for(const f of corF)for(let k=1;k<f.p.length;k++){const [ax,ay]=f.p[k-1], [bx,by]=f.p[k], dx=bx-ax, dy=by-ay, L2=dx*dx+dy*dy||1, t=Math.max(0,Math.min(1,((X-ax)*dx+(Y-ay)*dy)/L2)), d=Math.hypot(X-ax-t*dx,Y-ay-t*dy); if(d<bd){bd=d; best=f;}}
   if(!best)return ''; if(best.i<0)return ' · Córrego sem nome nas fontes (nome a confirmar)';
   const c=COR.c[best.i]; return ` · ${c.n} (nome: ${c.f.map(k=>FN[k]).join('; ')}${c.h?'; nome histórico citado em 1809/1888':''})`;};
+ // Água e saneamento (dados/agua_3d.json): pontos clicáveis por camada
+ const pinBox=$('m3Pins'), pins=[], AG=await (await fetch('dados/agua_3d.json?v=1')).json();
+ $('m3Agua').innerHTML=AG.camadas.map(c=>`<li><label><input type="checkbox" data-ag="${c.id}"><span class="m3-pin" style="background:${c.cor}"></span><span class="m3-n"></span> <span class="m3-km">${c.itens.length}</span></label></li>`).join('');
+ AG.camadas.forEach((c,i)=>{$('m3Agua').children[i].querySelector('.m3-n').textContent=c.nome;
+  for(const [lo,la,n,det] of c.itens){const [X,Y]=ll2utm(la,lo); const d=document.createElement('button'); d.type='button'; d.className='m3-pt'; d.style.background=c.cor; d.hidden=true;
+   d.title=n; d.setAttribute('aria-label',n); d.onclick=()=>{ro.textContent=`${c.nome.replace(/ \(.*\)$/,'')}: ${n}${det?' · '+det:''}`;}; pinBox.appendChild(d);
+   const dentro=X>M.x0&&X<M.x1&&Y>M.y0&&Y<M.y1; pins.push({d,c:c.id,v:new THREE.Vector3(wx(X),(dentro?zMesh(X,Y):(ezat(X,Y)-base)*km)+0.015,wz(Y))});}});
+ const agOn=new Set();
+ $('m3Agua').addEventListener('change',e=>{const k=e.target.dataset.ag; if(!k)return; e.target.checked?agOn.add(k):agOn.delete(k);
+  pins.forEach(o=>{if(o.c===k)o.d.hidden=!e.target.checked;});
+  if(e.target.checked)ro.textContent='Clique num ponto para ver o nome e os dados. Fonte: '+AG.fontes+'.';});
  $('m3Tg').onclick=()=>{showL=!showL; $('m3Tg').setAttribute('aria-pressed',showL); box.style.display=showL?'':'none';};
  // altitude no clique
  const ray=new THREE.Raycaster(), mv=new THREE.Vector2(); let down=null;
@@ -265,11 +276,15 @@ export async function iniciar(){
   const H=156543.03*Math.cos(v.lat*Math.PI/180)/2**v.z*(v.h||600), d=Math.min(190,Math.max(1.2,H/1000/(2*tg))), a=30*Math.PI/180;
   ctl.target.set(wx(X),(zz-base)*km*ex,wz(Y)); cam.position.set(wx(X),(zz-base)*km*ex+d*Math.cos(a),wz(Y)+d*Math.sin(a)); ctl.update();};
  ctl.addEventListener('change',()=>{clearTimeout(pub3d.t); pub3d.t=setTimeout(pub3d,200);});
- const pedidoCor=()=>{if(window.PSCorregos3D){window.PSCorregos3D=false; $('m3_cor').checked=true; corregos(true);}}; // vindo do tema Bacias e água
+ const pedidoCor=()=>{if(window.PSCorregos3D){window.PSCorregos3D=false; $('m3_cor').checked=true; corregos(true);}
+  const ag=window.PSAgua3D; if(ag){window.PSAgua3D=null; ag.forEach(k=>{const i=$('m3Agua').querySelector(`[data-ag="${k}"]`); if(i&&!i.checked){i.checked=true; i.dispatchEvent(new Event('change',{bubbles:true}));}});}}; // vindo do tema Bacias e água
  new MutationObserver(()=>{if(sec.classList.contains('on')){aplica2d(); pedidoCor();}}).observe(sec,{attributes:true,attributeFilter:['class']}); aplica2d(); pedidoCor();
  ren.setAnimationLoop(()=>{ if(!sec.classList.contains('on'))return; // parado quando a vista está fechada
   ctl.update(); const dd=cam.position.distanceTo(ctl.target); ctl.maxPolarAngle=Math.min(Math.PI*0.47,Math.asin(Math.min(1,85/dd))); fog.near=Math.max(60,dd*0.9); fog.far=Math.max(200,dd*2.3);
   const tn=performance.now(); if(tn-tick>250){tick=tn; escolher();} ren.render(scene,cam);
+  if(agOn.size){const w=ren.domElement.clientWidth,h=ren.domElement.clientHeight;
+   for(const o of pins){if(!agOn.has(o.c))continue; v3.copy(o.v); v3.y*=ex; v3.project(cam); const vis=v3.z<1&&Math.abs(v3.x)<1.02&&Math.abs(v3.y)<1.02;
+    o.d.style.display=vis?'':'none'; if(vis){o.d.style.left=((v3.x+1)/2*w)+'px'; o.d.style.top=((1-v3.y)/2*h)+'px';}}}
   if(showL){const w=ren.domElement.clientWidth,h=ren.domElement.clientHeight, taken=[];
    const vS=fundo==='subbacias'||chk('m3_subbacias'), vR=chk('m3_nomes'), vC=chk('m3_cor');
    for(const o of lab){v3.copy(o.v); v3.y*=ex; v3.project(cam); let vis=(o.k!=='sub'||vS)&&(o.k!=='rio'||vR)&&(o.k!=='cor'||(vC&&cam.position.distanceTo(o.v)<25))&&cam.position.distanceTo(o.v)<300&&v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05;
