@@ -69,7 +69,8 @@ export async function iniciar(){
  const mat=new THREE.MeshLambertMaterial({color:0xffffff});
  const grp=new THREE.Group(); scene.add(grp);
  const terr=new THREE.Mesh(g,mat); grp.add(terr);
- const etx=new THREE.TextureLoader().load(P+'entorno_textura.jpg'); etx.colorSpace=THREE.SRGBColorSpace; etx.anisotropy=ren.capabilities.getMaxAnisotropy();
+ const oc=document.createElement('canvas'), ocx=oc.getContext('2d'); oc.width=1; oc.height=1; ocx.fillStyle='#7d8571'; ocx.fillRect(0,0,1,1);
+ const etx=new THREE.CanvasTexture(oc); etx.colorSpace=THREE.SRGBColorSpace; etx.anisotropy=ren.capabilities.getMaxAnisotropy();
  const chao=new THREE.Mesh(new THREE.PlaneGeometry(4000,4000),new THREE.MeshLambertMaterial({color:0xa9b48f})); chao.rotation.x=-Math.PI/2; chao.position.y=(E.zmin-30-base)*km; grp.add(chao);
  const outer=new THREE.Mesh(eg,new THREE.MeshLambertMaterial({map:etx,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2})); grp.add(outer);
  const ctl=new OrbitControls(cam,ren.domElement); ctl.enableDamping=true; ctl.maxPolarAngle=Math.PI*0.47; ctl.minDistance=2; ctl.maxDistance=210;
@@ -105,6 +106,13 @@ export async function iniciar(){
   tcx.drawImage(eim,(M.x0-E.x0)/100,(E.y1-M.y1)/100,(M.x1-M.x0)/100,(M.y1-M.y0)/100,0,0,tc.width,tc.height);
   fcx.globalCompositeOperation='copy'; fcx.drawImage(cache['f_'+fundo+'.jpg'],0,0); fcx.globalCompositeOperation='destination-in'; fcx.drawImage(mask,0,0,fc.width,fc.height);
   tcx.drawImage(fc,0,0);
+  // satélite por cima do fundo, com a opacidade escolhida (dentro e no entorno)
+  const sa=chk('m3Sat')?+$('m3SatOp').value/100:0;
+  if(sa>0){const si=await img('satelite.jpg'); if(my!==job)return; tcx.globalAlpha=sa; tcx.drawImage(si,0,0,tc.width,tc.height); tcx.globalAlpha=1;}
+  if(oc.width!==eim.width){oc.width=eim.width; oc.height=eim.height; etx.dispose();}
+  ocx.drawImage(eim,0,0);
+  if(sa>0){const se=await img('entorno_satelite.jpg'); if(my!==job)return; ocx.globalAlpha=sa; ocx.drawImage(se,0,0,oc.width,oc.height); ocx.globalAlpha=1;}
+  etx.needsUpdate=true;
   if(cores){ const im=tcx.getImageData(0,0,tc.width,tc.height), q=im.data, A=dataCache[USO[0]], u85=dataCache[USO[1]], u25=dataCache[USO[2]], ua=ano==='1985'?u85:u25;
    const col=[[0,0,0],...CL.map(c=>hex(c.c))], en=[false,...on], U=chk('m3_uso'), R=chk('m3_urb');
    for(let k=0;k<q.length;k+=4){ let c=null; const w=A[k]/255;
@@ -126,7 +134,9 @@ export async function iniciar(){
  $('m3y2025').onclick=()=>setAno('2025'); $('m3y1985').onclick=()=>setAno('1985');
  const dica=()=>{$('m3Dica').textContent=(chk('m3_uso')||chk('m3_urb'))&&fundo!=='neutro'?'Dica: com o fundo "Relevo neutro" as cores do MapBiomas ficam mais fáceis de ler.':'';};
  const setFundo=k=>{fundo=k; document.querySelectorAll('#m3Fundo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k)); $('m3Leg').innerHTML=LEG[k]; dica(); paint();};
- $('m3Fundo').addEventListener('click',e=>{const b=e.target.closest('button'); if(b)setFundo(b.dataset.k);});
+ $('m3Fundo').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; if(chk('m3Sat')&&+$('m3SatOp').value>=80){$('m3SatOp').value=30; $('m3SatV').textContent='30%';} setFundo(b.dataset.k);});
+ let satT=0; $('m3SatOp').addEventListener('input',e=>{$('m3SatV').textContent=e.target.value+'%'; if(!chk('m3Sat'))$('m3Sat').checked=true; clearTimeout(satT); satT=setTimeout(paint,60);});
+ $('m3Sat').addEventListener('change',paint);
  $('m3Ovl').addEventListener('change',e=>{ if(e.target.id==='m3_uso'){$('m3Uso').hidden=!e.target.checked; if(e.target.checked&&fundo==='relevo'){setFundo('neutro');return;}} dica(); paint();});
  let ex=1.5; const setEx=v=>{ex=v; grp.scale.y=v; $('m3Exv').textContent=v.toFixed(1).replace('.',',')+'×';};
  $('m3Ex').addEventListener('input',e=>setEx(+e.target.value)); setEx(1.5);
