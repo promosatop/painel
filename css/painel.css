@@ -784,3 +784,29 @@ section.view>.grid{margin-top:20px}
 .m3-note{font-size:12.5px;color:var(--text-secondary);border-top:1px solid var(--border);margin-top:16px;padding-top:10px}.m3-note p{margin:0 0 7px}
 .m3-seg button:focus-visible,.m3-lay button:focus-visible,.m3-tools button:focus-visible,.m3 input:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 @media(max-width:860px){.m3{grid-template-columns:1fr}.m3-view{height:62vh}.m3-side{border-left:0;border-top:1px solid var(--border);max-height:none}}
+/* Tema Bacias e água */
+.bq-abas{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.bq-abas button{font:inherit;font-size:14px;border:1px solid var(--border);background:var(--surface-1);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+.bq-abas button[aria-pressed=true]{background:var(--ink);color:var(--page);border-color:var(--ink)}
+.bq-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.bq-mapa svg{width:100%;height:auto;display:block}
+.bq-lim{fill:var(--wash);stroke:var(--ink);stroke-width:1.3}
+.bq-rio{fill:none;stroke:#7fb2de;stroke-linecap:round}
+.bq-pol{fill:#b9ab9b;fill-opacity:.3;stroke:#8f8477;stroke-width:.6;cursor:pointer}.bq-pol:hover{fill-opacity:.55}
+.bq-pol.sel{fill:var(--brand);fill-opacity:.35;stroke:var(--brand);stroke-width:1.6}
+.bq-cam{fill:none;stroke-linecap:round}
+.bq-pt{stroke:#fff;stroke-width:1.5;cursor:pointer}
+.bq-tx{font-size:11px;fill:var(--ink);paint-order:stroke;stroke:var(--surface-1);stroke-width:3px}
+.bq-lado select{font:inherit;width:100%;padding:7px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface-1);color:var(--ink);margin:4px 0 6px}
+.bq-t{margin:12px 0 2px!important;font-size:18px!important}
+.bq-lado h4{font-size:14px;margin:16px 0 6px}
+.bq-kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.bq-kp div{background:var(--wash);border-radius:9px;padding:8px 10px}.bq-kp b{display:block;font-size:19px;line-height:1.25}.bq-kp span{font-size:12px;color:var(--text-secondary)}
+.bq-tab{overflow-x:auto}.bq-tab table{border-collapse:collapse;width:100%;font-size:13px}
+.bq-tab th,.bq-tab td{padding:5px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}.bq-tab th{font-weight:600;color:var(--text-secondary);font-size:12px}
+.bq-tab .n{text-align:right;font-variant-numeric:tabular-nums}
+.bq-tab tr[data-i]{cursor:pointer}.bq-tab tr[data-i]:hover,.bq-tab tr.on{background:var(--wash)}
+.bq-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.bq-nota{font-size:12.5px;color:var(--text-secondary);background:var(--wash);border-radius:9px;padding:8px 10px;margin-top:12px}
+.bq-seq{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px}.bq-seq span{background:color-mix(in srgb,#1f6fb2 14%,transparent);border-radius:6px;padding:2px 7px}.bq-seq em{color:var(--text-secondary);font-style:normal}
+@media(max-width:860px){.bq-top{grid-template-columns:1fr}}
