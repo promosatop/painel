@@ -1,11 +1,12 @@
 /* Tema Bacias e água (Temas › Território). Dados: dados/bacias_agua.json, gerado por scripts/bacias_agua/.
-   Quatro abas: sub-bacias, de onde vem a água (captações), qualidade da água (IQA) e para onde vai a água.
-   Link direto: #bacias?a=sub|cap|iqa|cam */
+   Abas: sub-bacias, córregos da Sede (dados/corregos_sede.json, scripts/corregos_sede/), de onde vem a água (captações),
+   qualidade da água (IQA), para onde vai a água e serviço de água e esgoto.
+   Link direto: #bacias?a=sub|cor|cap|iqa|cam|srv */
 (function(){
 var D=null,feito=0,tab='sub',sel=0,P=null;
 var UC=[['veg','Vegetação nativa','#1f8d49'],['silv','Silvicultura','#7a5900'],['past','Pastagem','#edde8e'],['agri','Agricultura e mosaico','#e974ed'],['urb','Área urbanizada','#d4271e'],['min','Mineração','#9c0027'],['agua','Água','#2532e4'],['outra','Outras sem vegetação','#969696']];
 var IC={'Excelente':'#1f6fb2','Bom':'#0e8a6f','Médio':'#e0a21b','Ruim':'#d9622b','Muito ruim':'#b42324'};
-var ABAS=[['sub','Sub-bacias'],['cap','De onde vem a água'],['iqa','Qualidade da água'],['cam','Para onde vai a água'],['srv','Serviço de água e esgoto']];
+var ABAS=[['sub','Sub-bacias'],['cor','Córregos da Sede'],['cap','De onde vem a água'],['iqa','Qualidade da água'],['cam','Para onde vai a água'],['srv','Serviço de água e esgoto']];
 function $(i){return document.getElementById(i);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function f1(v){return v==null?'–':Number(v).toLocaleString('pt-BR',{maximumFractionDigits:1});}
@@ -33,7 +34,36 @@ function app(s){var d=s.app_veg_2025_pct-s.app_veg_1985_pct;
  ((s.app_urb_2025_pct+s.app_min_2025_pct)>=1?'<p class="sub">Área urbanizada: '+f1(s.app_urb_2025_pct)+'% · mineração: '+f1(s.app_min_2025_pct)+'% · silvicultura: '+f1(s.app_silv_2025_pct)+'%.</p>':'');}
 function linhas(){[].forEach.call($('bqLado').querySelectorAll('tr[data-i]'),function(r){r.onclick=function(){sel=+r.dataset.i;render();};r.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel=+r.dataset.i;render();}};});}
 function tr(i,cells){return '<tr data-i="'+i+'" tabindex="0" class="'+(i===sel?'on':'')+'">'+cells+'</tr>';}
+var FON={pmrr:['Prefeitura (IDE-OP): rios do Plano Municipal de Redução de Risco, 2024','PMRR'],zap:['Prefeitura (IDE-OP): hidrografia do zoneamento ambiental produtivo (UFV), 2024','ZAP'],igam:['IGAM: hidrografia principal (via IDE-OP)','IGAM'],ana:['ANA: base ottocodificada (via IDE-OP), 2024','ANA']};
+var CPC='https://revistas.usp.br/cpc/en/article/download/119887/122086/',PET='https://petambiental.ufop.br/curso-corregos-de-ouro-analise-da-qualidade-da-agua-de-corregos-de-ouro-preto',TCC='https://www.monografias.ufop.br/handle/35400000/3338';
+var corU=-1;
+function linha(g){return g.map(function(p,i){var q=P(p);return (i?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1);}).join('');}
 var T={
+cor:function(){var C=D.cor;if(!C){$('bqLado').innerHTML='<p class="sub">Carregando…</p>';fetch('dados/corregos_sede.json?v=1').then(function(r){return r.json();}).then(function(x){D.cor=x;if(tab==='cor')render();});return;}
+ svg.innerHTML='';var b=C.bbox,ck=Math.cos((b[1]+b[3])/2*Math.PI/180),VH=Math.round(600*(b[3]-b[1])/((b[2]-b[0])*ck));svg.setAttribute('viewBox','0 0 600 '+VH);
+ P=function(p){return [(p[0]-b[0])/(b[2]-b[0])*600,(b[3]-p[1])/(b[3]-b[1])*VH];};var a=P([b[0],b[3]]),z=P([b[2],b[1]]);
+ el('image',{href:'assets/corregos_sede_fundo.jpg?v=1',x:a[0],y:a[1],width:z[0]-a[0],height:z[1]-a[1],preserveAspectRatio:'none'});
+ el('path',{d:path(C.sede),class:'bq-sede'});
+ var fs=C.f.map(function(f,j){return [f,j];}).sort(function(x,y){return (x[0].i>=0)-(y[0].i>=0);});
+ fs.forEach(function(fj){var f=fj[0],on=f.i>=0?f.i===sel&&corU<0:fj[1]===corU;
+  var pth=el('path',{d:linha(f.g),class:'bq-cor'+(f.i<0?' sn':'')+(on?' sel':'')});
+  pth.onclick=function(){if(f.i>=0){sel=f.i;corU=-1;}else corU=fj[1];render();};
+  el('title',{},pth).textContent=f.i>=0?C.c[f.i].n:'Nome a confirmar';});
+ C.k.forEach(function(k){el('path',{d:linha(k.g),class:'bq-cob'});});
+ C.lab.forEach(function(l){var q=P([l[1],l[2]]),t=el('text',{x:q[0],y:q[1]-5,class:'bq-tx bq-ctx'+(l[0]===sel&&corU<0?' on':''),'text-anchor':'middle'});t.textContent=C.c[l[0]].n.replace(/^C[óo]rrego (d[aeo]s? )?/,'').replace('Ribeirão do ','');});
+ $('bqLeg').innerHTML='<span class="bq-ln"></span>com nome nas fontes &nbsp;<span class="bq-ln sn"></span>nome a confirmar &nbsp;<span class="bq-ln cob"></span>provavelmente coberto ou canalizado (estimativa). Clique num córrego. Fundo: CBERS-4A (INPE), julho de 2026, 2 m.';
+ var R=C.resumo,h='<h3 class="bq-t">Os córregos que cortam a Sede</h3><p class="sub">Traçados a partir do relevo de 15 m e nomeados só com o que as fontes dizem. São '+f1(R.km)+' km de cursos d\'água em volta da Sede; '+f1(R.km_sem_nome)+' km ('+f0(100*R.km_sem_nome/R.km)+'%) não têm nome em nenhuma fonte consultada.</p>'+
+ kp([[C.c.length,'córregos e rios com nome e fonte'],[f1(R.km_sem_nome)+' km','com nome a confirmar'],[f1(R.km_cob)+' km','provavelmente cobertos ou canalizados (estimativa)']])+
+ '<p><button type="button" class="linkbtn lk" id="bqCor3d" data-goto="mapa3d">Ver os córregos no 3D, sobre a imagem de 2 m →</button></p>';
+ if(corU>=0)h+='<h3 class="bq-t">Nome a confirmar</h3><p class="sub">Nenhuma das fontes consultadas (Prefeitura, IGAM, ANA, nomes históricos, UFOP) dá nome a este curso d\'água. Se você sabe como ele é chamado, conte na aba <button class="linkbtn lk" type="button" data-goto="participe">Participe!</button>.</p>';
+ else{var c=C.c[sel];h+='<label for="bqSel" class="sub">Escolha o córrego</label><select id="bqSel">'+C.c.map(function(x,i){return '<option value="'+i+'"'+(i===sel?' selected':'')+'>'+esc(x.n)+'</option>';}).join('')+'</select>'+
+  '<h3 class="bq-t">'+esc(c.n)+'</h3>'+kp([[f1(c.km)+' km','traçados em volta da Sede'],[c.cob?f1(c.cob)+' km':'nenhum','provavelmente coberto ou canalizado'],[c.conf+'%','do traçado coincide com a linha da fonte']])+
+  '<h4>De onde vem o nome</h4><ul class="bs-l">'+c.f.map(function(k){return '<li>'+esc(FON[k][0])+'</li>';}).join('')+(c.h?'<li>Nome histórico, <a href="'+CPC+'" target="_blank" rel="noopener">segundo o cadastro de 1809 e a planta de 1888</a>: '+esc(c.h)+'</li>':'')+'</ul>'+
+  (c.u?'<h4>O que a UFOP já estudou</h4><p class="sub">'+esc(c.u)+' <a href="'+PET+'" target="_blank" rel="noopener">Ver o estudo</a>'+(/TCC/.test(c.u)?' · <a href="'+TCC+'" target="_blank" rel="noopener">ver o TCC</a>':'')+'.</p>':'')+
+  (c.conf<50?'<p class="bq-nota">A fonte dá nome a trechos curtos deste curso. No restante do traçado, o nome segue o mesmo curso d\'água, rio acima e rio abaixo, até encontrar outro com nome próprio.</p>':'');}
+ h+='<h4>Nomes antigos ainda sem traçado</h4><p class="sub">O cadastro de 1809 e a planta de 1888 citam córregos que ainda não conseguimos ligar a um curso atual:</p><ul class="bs-l">'+C.hist_sem_tracado.map(function(x){return '<li><b>'+esc(x[0])+'</b> ('+x[1]+'): '+esc(x[2])+'</li>';}).join('')+'</ul>'+
+ '<p class="bq-nota">Os trechos "provavelmente cobertos" são uma estimativa feita pela imagem de satélite de 2 m e pelo modelo de superfície: neles o traçado passa sob telhados ou ruas, sem faixa de vegetação. Não há cadastro público de galerias para conferir. O traçado pode se afastar algumas dezenas de metros do leito real, sobretudo onde a cidade alterou o terreno.</p>';
+ $('bqLado').innerHTML=h;$('bqCor3d').addEventListener('click',function(){window.PSCorregos3D=true;},true);var se=$('bqSel');if(se)se.onchange=function(e){sel=+e.target.value;corU=-1;render();};},
 sub:function(){base(bbox(D.limite.coordinates));
  D.sub.forEach(function(s,i){if(!s.g)return;var p=el('path',{d:path(s.g),class:'bq-pol'+(i===sel?' sel':'')});p.onclick=function(){sel=i;render();};el('title',{},p).textContent=s.nome;});
  $('bqLeg').textContent='Clique numa sub-bacia. Ottobacias do IGAM, recortadas no limite do município.';
@@ -96,8 +126,8 @@ cam:function(){var b=bbox(D.limite.coordinates);D.cam.forEach(function(c){bbox(c
  '<h3 class="bq-t">'+esc(c.n)+'</h3><div class="bq-seq">'+c.seq.map(function(s){return '<span>'+esc(s)+'</span>';}).join('<em>›</em>')+'</div><p class="sub" style="margin-top:8px">No mapa: '+f1(c.km)+' km de percurso até a borda do recorte.</p>'+
  '<p class="bq-nota">Menos de 2% do esgoto coletado no município é tratado (SINISA 2024). O que sai de cada lugar segue este caminho.</p>';
  $('bqSel').onchange=function(e){sel=+e.target.value;render();};}};
-function render(){[].forEach.call($('bqAbas').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.a===tab);});T[tab]();}
-function abrir(a,hist){if(!T[a])a='sub';if(a!==tab){tab=a;sel=0;}render();
+function render(){if(svg)svg.setAttribute('viewBox','0 0 600 540');[].forEach.call($('bqAbas').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.a===tab);});T[tab]();}
+function abrir(a,hist){if(!T[a])a='sub';if(a!==tab){tab=a;sel=0;corU=-1;}render();
  if(hist)try{history.replaceState(null,'','#bacias?a='+a);}catch(e){}}
 function init(){svg=$('bqMapa');
  $('bqAbas').innerHTML=ABAS.map(function(x){return '<button type="button" data-a="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>';}).join('');

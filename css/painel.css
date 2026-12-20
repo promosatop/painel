@@ -764,6 +764,7 @@ section.view>.grid{margin-top:20px}
 .m3-lb.m3-sede{background:#C2531B;color:#fff}.m3-lb.m3-alto,.m3-lb.m3-baixo,.m3-lb.m3-pico{font-weight:400}
 .m3-lb.m3-sub{background:rgba(40,36,31,.82);color:#fff;font-weight:600}
 .m3-lb.m3-rio{background:none;box-shadow:none;color:#123f73;font-weight:500;font-style:italic;font-size:11.5px;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff}
+.m3-lb.m3-cor{background:rgba(14,38,58,.8);color:#fff;font-size:11.5px;font-weight:600;box-shadow:none}
 .m3-lb.m3-viz{font-weight:400;font-style:italic;background:rgba(255,255,255,.7);color:#4a4640}
 .m3-tools{position:absolute;left:12px;top:12px;display:flex;gap:8px;flex-wrap:wrap}
 .m3-tools button{font:600 14px/1 inherit;font-family:inherit;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-1);color:var(--ink);cursor:pointer}
@@ -810,6 +811,13 @@ section.view>.grid{margin-top:20px}
 .bq-tab tr[data-i]{cursor:pointer}.bq-tab tr[data-i]:hover,.bq-tab tr.on{background:var(--wash)}
 .bq-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .bq-nota{font-size:12.5px;color:var(--text-secondary);background:var(--wash);border-radius:9px;padding:8px 10px;margin-top:12px}
+.bq-sede{fill:none;stroke:#fff;stroke-width:1.1;stroke-dasharray:4 3;opacity:.8}
+.bq-cor{fill:none;stroke:#3fb6ff;stroke-width:2.6;stroke-linecap:round;cursor:pointer}.bq-cor:hover{stroke-width:4}
+.bq-cor.sn{stroke:#d9f1ff;stroke-width:1.3;stroke-dasharray:3 2;opacity:.85}
+.bq-cor.sel{stroke:#ffb347;stroke-width:4.2}
+.bq-cob{fill:none;stroke:#e8262b;stroke-width:2.2;stroke-dasharray:2.5 2;pointer-events:none}
+.bq-ctx{font-size:10.5px;font-weight:650;fill:#fff;stroke:#10202c;stroke-width:2.6px;pointer-events:none}.bq-ctx.on{fill:#ffd08a}
+.bq-ln{display:inline-block;width:18px;height:0;border-top:3px solid #3fb6ff;vertical-align:3px;margin-right:4px}.bq-ln.sn{border-top:2px dashed #7aa8c4}.bq-ln.cob{border-top:3px dotted #e8262b}
 .bq-seq{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px}.bq-seq span{background:color-mix(in srgb,#1f6fb2 14%,transparent);border-radius:6px;padding:2px 7px}.bq-seq em{color:var(--text-secondary);font-style:normal}
 @media(max-width:860px){.bq-top{grid-template-columns:1fr}}
 .m3-sat{display:flex;align-items:center;gap:10px}.m3-sat input[type=range]{flex:1;min-width:0}.m3-sat output{font-variant-numeric:tabular-nums;min-width:3em;text-align:right;font-size:13px}
