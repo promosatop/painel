@@ -442,8 +442,11 @@ function bases(){
  setBase('Ruas');
 }
 function setBase(n){if(CURBASE)MAP.removeLayer(CURBASE);CURBASE=BASES[n].addTo(MAP);CURBASE.bringToBack();document.querySelectorAll('#wgBases button').forEach(function(b){b.classList.toggle('on',b.textContent===n);});writeHash();}
+/* troca 2D <-> 3D: as duas vistas compartilham centro e escala por window.PSVista */
+function vistaPub(){if(!MAP||!document.getElementById('v-mapa').classList.contains('on'))return;var c=MAP.getCenter(),z=MAP.getSize();window.PSVista={src:'2d',t:Date.now(),lat:c.lat,lng:c.lng,z:MAP.getZoom(),h:z.y,w:z.x};}
+function vista3d(){var v=window.PSVista;if(!MAP||!v||v.src!=='3d'||v.t<=(FX.v3t||0))return;FX.v3t=v.t;MAP.setView([v.lat,v.lng],Math.max(9,Math.min(18,v.z)),{animate:false});}
 function init(){
- if(LOADED){if(MAP)setTimeout(function(){MAP.invalidateSize();},50);return;}
+ if(LOADED){if(MAP)setTimeout(function(){MAP.invalidateSize();vista3d();},50);return;}
  LOADED=true;css();
  var host=document.getElementById('wgSide');if(!host)return;host.innerHTML='<p class="sub">Carregando o mapa…</p>';
  load('link',{rel:'stylesheet',href:'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'});
@@ -834,14 +837,14 @@ function fxInit(){fxCss();
  document.getElementById('wgSwipe').addEventListener('click',function(){swSet(!SW.on);});
  document.getElementById('wgStart').addEventListener('change',function(e){if(e.target.id==='wgPre'&&e.target.value)preset(e.target.value);});
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.wg-fxbtn');if(b)openFicha(+b.dataset.la,+b.dataset.lo,'');});
- MAP.on('moveend zoomend',function(){writeHash();});MAP.on('move zoom resize viewreset',swClip);
+ MAP.on('moveend zoomend',function(){writeHash();vistaPub();});MAP.on('move zoom resize viewreset',swClip);
  var fab=document.createElement('button');fab.type='button';fab.id='wgFab';fab.setAttribute('aria-controls','wgSide');fab.setAttribute('aria-expanded','false');document.querySelector('.wg-mapw').appendChild(fab);fab.addEventListener('click',function(){drawer(true);});
  sideSync();LOADED_UI=true;msInit();
  var rs=document.getElementById('wgRes');if(rs)rs.setAttribute('aria-live','polite');
  document.addEventListener('keydown',function(e){if(e.key!=='Escape'||!document.getElementById('v-mapa').classList.contains('on'))return;var sd=document.getElementById('wgSide');
   if(sd&&sd.classList.contains('open')){drawer(false);return;}if(document.querySelector('.leaflet-popup')){MAP.closePopup();return;}if(FX.pt){fxClose();anunciar('Ficha do lugar fechada');document.getElementById('wgMap').focus();}});
  alertaInmet();
- readHash();
+ readHash();if(location.hash.indexOf('?')<0)vista3d();vistaPub();
  window.addEventListener('hashchange',function(){if(location.hash.slice(1).split('?')[0]==='mapa'&&location.hash.indexOf('?')>0)setTimeout(readHash,80);});}
 /* ================= Medir distância e área (geodésico) ================= */
 var MS={on:false,modo:'dist',pts:[],fim:false,g:null,tmp:null,btn:null,box:null,seq:0};

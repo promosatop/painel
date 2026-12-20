@@ -5,7 +5,7 @@
 var D=null,feito=0,tab='sub',sel=0,P=null;
 var UC=[['veg','Vegetação nativa','#1f8d49'],['silv','Silvicultura','#7a5900'],['past','Pastagem','#edde8e'],['agri','Agricultura e mosaico','#e974ed'],['urb','Área urbanizada','#d4271e'],['min','Mineração','#9c0027'],['agua','Água','#2532e4'],['outra','Outras sem vegetação','#969696']];
 var IC={'Excelente':'#1f6fb2','Bom':'#0e8a6f','Médio':'#e0a21b','Ruim':'#d9622b','Muito ruim':'#b42324'};
-var ABAS=[['sub','Sub-bacias'],['cap','De onde vem a água'],['iqa','Qualidade da água'],['cam','Para onde vai a água']];
+var ABAS=[['sub','Sub-bacias'],['cap','De onde vem a água'],['iqa','Qualidade da água'],['cam','Para onde vai a água'],['srv','Serviço de água e esgoto']];
 function $(i){return document.getElementById(i);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function f1(v){return v==null?'–':Number(v).toLocaleString('pt-BR',{maximumFractionDigits:1});}
@@ -67,6 +67,24 @@ iqa:function(){var b=bbox(D.limite.coordinates);D.iqa.forEach(function(x){bbox(x
  D.iqa.map(function(y,i){return tr(i,'<td><span class="bq-dot" style="background:'+(IC[y.classe]||'#888')+'"></span>'+esc(y.estacao)+'</td><td>'+esc(y.curso)+'</td><td class="n">'+f1(y.iqa)+'</td><td class="n">'+f0(y.km2)+'</td><td class="n">'+f0(y.veg_2025_pct)+'%</td><td class="n">'+f0(y.past_2025_pct)+'%</td><td class="n">'+f1(y.urb_2025_pct)+'%</td><td class="n">'+f1(y.min_2025_pct)+'%</td>');}).join('')+'</tbody></table></div>'+
  '<h3 class="bq-t">'+esc(x.estacao)+' · '+esc(x.curso)+'</h3><p class="sub">IQA '+f1(x.iqa)+' ('+esc(x.classe)+') em 2024. Área de drenagem: '+f1(x.km2)+' km², com '+x.outorgas+' outorgas.</p>'+usoBars(x)+app(x)+
  '<p class="bq-nota">São só '+D.iqa.length+' estações, poucas para tirar conclusões. O IQA depende muito do esgoto lançado sem tratamento, que o uso da terra não mostra. Use a tabela para levantar perguntas, não para apontar causas. A estação com o pior índice ('+esc(pior.estacao)+', '+esc(pior.curso)+', '+f1(pior.iqa)+') drena a área com mais pasto e mais área urbanizada da lista.</p>';
+ linhas();},
+srv:function(){var S=D.srv;if(!S){$('bqLado').innerHTML='<p class="sub">Carregando…</p>';fetch('dados/saneamento_servico.json?v=1').then(function(r){return r.json();}).then(function(x){D.srv=x;if(tab==='srv')render();});return;}
+ base(bbox(D.limite.coordinates));var pc=function(a,b){return b?100*a/b:0;},cor=function(v){return v>=10?'#b2182b':v>=3?'#ef8a62':v>0?'#fddbc7':'#4d9a6a';};
+ S.sis.forEach(function(x,i){var q=P([x.lon,x.lat]),v=pc(x.turb_fora+x.cor_fora,x.turb_n+x.cor_n),k=el('circle',{cx:q[0],cy:q[1],r:i===sel?9:6.5,class:'bq-pt',fill:cor(v)});k.onclick=function(){sel=i;render();};var dir=q[0]>505||x.n==='Engenheiro Correia',t=el('text',{x:q[0]+(dir?-10:10),y:q[1]+(x.n==='Cachoeira do Campo'?-9:x.n==='Santo Antônio do Leite'?13:4),class:'bq-tx','text-anchor':dir?'end':'start'});t.textContent=x.n.replace(' (Itacolomi e Jardim Botânico)','').replace(' de Ouro Preto','');});
+ $('bqLeg').innerHTML='Sistemas de abastecimento da Saneouro. Cor: amostras de água distribuída fora do padrão de cor ou turbidez em 2025 &nbsp;<span class="bq-dot" style="background:#4d9a6a"></span>nenhuma <span class="bq-dot" style="background:#fddbc7"></span>até 3% <span class="bq-dot" style="background:#ef8a62"></span>3 a 10% <span class="bq-dot" style="background:#b2182b"></span>10% ou mais';
+ var x=S.sis[sel],F=S.fisc,Y=F.sistema;
+ $('bqLado').innerHTML='<h3 class="bq-t">Metas do contrato de concessão ('+S.ind_ano+')</h3><p class="sub">Apuradas pela agência reguladora (Arisb-MG) para a Saneouro, que opera a água e o esgoto do município desde 2020.</p>'+
+ '<div class="bq-tab"><table><thead><tr><th>Indicador</th><th class="n">Resultado</th><th class="n">Meta</th><th>Cumpriu?</th></tr></thead><tbody>'+
+ S.ind.map(function(r){return '<tr title="'+esc(r[5])+'"><td>'+esc(r[0])+'</td><td class="n"><b>'+f1(r[1])+esc(r[2])+'</b></td><td class="n">'+esc(r[3])+'</td><td>'+(r[4]===true?'Sim':r[4]===false?'Não':'–')+'</td></tr>';}).join('')+'</tbody></table></div>'+
+ '<p class="bq-nota">Os prazos destas metas estão suspensos enquanto vigora um plano de ação acordado entre a Prefeitura e a concessionária; a Arisb registra os números como referência, não como infração.</p>'+
+ '<h3 class="bq-t">Fiscalização da Arisb ('+esc(F.data)+')</h3><p class="sub">O sistema tem '+Y.cap_sup+' captações em rios e córregos, '+Y.cap_sub+' poços, '+Y.eta+' estações de tratamento de água, '+Y.res+' reservatórios e '+Y.ete+' estações de tratamento de esgoto, para cerca de '+f0(Y.economias)+' economias. Parte das unidades foi vistoriada.</p>'+
+ kp([[F.nc,'não conformidades registradas'],[F.tipos[0][1],'em reservatórios'],[F.tipos[1][1]+' e '+F.tipos[2][1],'em captações e em estações de tratamento de água']])+
+ '<ul class="bs-l">'+F.notas.map(function(n){return '<li>'+esc(n)+'</li>';}).join('')+'</ul>'+
+ '<h3 class="bq-t">Água da torneira em 2025, por sistema</h3><p class="sub">Amostras da água distribuída analisadas pela Saneouro. Nenhuma teve coliformes totais ou E. coli, e o cloro esteve dentro do padrão em todas. Os desvios foram de cor e turbidez.</p>'+
+ '<div class="bq-tab"><table><thead><tr><th>Sistema</th><th class="n">Amostras</th><th class="n">Turbidez fora</th><th class="n">Cor fora</th><th class="n">Bactérias</th></tr></thead><tbody>'+
+ S.sis.map(function(y,i){return tr(i,'<td><span class="bq-dot" style="background:'+cor(pc(y.turb_fora+y.cor_fora,y.turb_n+y.cor_n))+'"></span>'+esc(y.n)+'</td><td class="n">'+f0(y.amostras)+'</td><td class="n">'+f1(pc(y.turb_fora,y.turb_n))+'%</td><td class="n">'+f1(pc(y.cor_fora,y.cor_n))+'%</td><td class="n">'+(y.colif_fora+y.ecoli_fora?y.colif_fora+y.ecoli_fora:'0')+'</td>');}).join('')+'</tbody></table></div>'+
+ '<p class="bq-nota">'+esc(x.n)+': '+x.turb_fora+' de '+x.turb_n+' amostras com turbidez acima de 5 NTU e '+x.cor_fora+' com cor acima de 15 uH. Turbidez e cor altas deixam a água turva ou amarelada; o padrão é da Portaria GM/MS 888/2021.</p>'+
+ '<h4>Fontes</h4><ul class="bs-l">'+S.fontes.map(function(f){return '<li><a href="'+esc(f[1])+'" target="_blank" rel="noopener">'+esc(f[0])+'</a></li>';}).join('')+'</ul>';
  linhas();},
 cam:function(){var b=bbox(D.limite.coordinates);D.cam.forEach(function(c){bbox(c.g.coordinates,b);});base(b);
  D.cam.forEach(function(c,i){el('path',{d:path(c.g),class:'bq-cam',stroke:c.bacia==='Doce'?'#0e8a6f':'#1f6fb2','stroke-width':i===sel?4:1.8,opacity:i===sel?1:.55});});

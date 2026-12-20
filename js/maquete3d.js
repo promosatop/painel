@@ -15,6 +15,18 @@ const LEG={
  neutro:`<p>Só o sombreado do relevo, bom para ler as camadas por cima.</p>`
 };
 
+
+// UTM 23S (SIRGAS 2000/GRS80) <-> lat/lon, para combinar a vista 3D com o mapa 2D
+const UA=6378137, UF=1/298.257222101, UE2=UF*(2-UF), UK0=0.9996, UL0=-45*Math.PI/180, UEP=UE2/(1-UE2);
+const ll2utm=(lat,lon)=>{const p=lat*Math.PI/180, l=lon*Math.PI/180-UL0, N=UA/Math.sqrt(1-UE2*Math.sin(p)**2), T=Math.tan(p)**2, C=UEP*Math.cos(p)**2, A=Math.cos(p)*l;
+ const Mm=UA*((1-UE2/4-3*UE2**2/64-5*UE2**3/256)*p-(3*UE2/8+3*UE2**2/32+45*UE2**3/1024)*Math.sin(2*p)+(15*UE2**2/256+45*UE2**3/1024)*Math.sin(4*p)-(35*UE2**3/3072)*Math.sin(6*p));
+ return [500000+UK0*N*(A+(1-T+C)*A**3/6+(5-18*T+T*T+72*C-58*UEP)*A**5/120), 10000000+UK0*(Mm+N*Math.tan(p)*(A*A/2+(5-T+9*C+4*C*C)*A**4/24+(61-58*T+T*T+600*C-330*UEP)*A**6/720))];};
+const utm2ll=(x,y)=>{const Mm=(y-10000000)/UK0, mu=Mm/(UA*(1-UE2/4-3*UE2**2/64-5*UE2**3/256)), e1=(1-Math.sqrt(1-UE2))/(1+Math.sqrt(1-UE2));
+ const p1=mu+(3*e1/2-27*e1**3/32)*Math.sin(2*mu)+(21*e1*e1/16-55*e1**4/32)*Math.sin(4*mu)+(151*e1**3/96)*Math.sin(6*mu);
+ const N1=UA/Math.sqrt(1-UE2*Math.sin(p1)**2), T1=Math.tan(p1)**2, C1=UEP*Math.cos(p1)**2, R1=UA*(1-UE2)/(1-UE2*Math.sin(p1)**2)**1.5, D=(x-500000)/(N1*UK0);
+ const lat=p1-(N1*Math.tan(p1)/R1)*(D*D/2-(5+3*T1+10*C1-4*C1*C1-9*UEP)*D**4/24+(61+90*T1+298*C1+45*T1*T1-252*UEP-3*C1*C1)*D**6/720);
+ const lon=UL0+(D-(1+2*T1+C1)*D**3/6+(5-2*C1+28*T1-3*C1*C1+8*UEP+24*T1*T1)*D**5/120)/Math.cos(p1); return [lat*180/Math.PI, lon*180/Math.PI];};
+
 export async function iniciar(){
  const view=$('m3View'), prog=$('m3Prog');
  const M=await (await fetch(P+'meta.json?v=2')).json();
@@ -208,6 +220,18 @@ export async function iniciar(){
  setFundo('relevo'); $('m3Load').remove();
  const v3=new THREE.Vector3();
  const sec=$('v-mapa3d');
+ // troca 2D <-> 3D: mesmo centro e escala (window.PSVista é escrito pelo mapa 2D e por esta vista)
+ const tg=Math.tan(cam.fov*Math.PI/360); let v2t=0;
+ const pub3d=()=>{ if(!sec.classList.contains('on'))return; const t=ctl.target, X=M.x0+(t.x+Wk/2)/km, Y=M.y1-(t.z+Hk/2)/km, [lat,lon]=utm2ll(X,Y);
+  const H=2*cam.position.distanceTo(t)*tg*1000, h=(window.PSVista&&window.PSVista.h)||Math.round(innerHeight*0.7);
+  window.PSVista={src:'3d',t:Date.now(),lat,lng:lon,z:Math.log2(156543.03*Math.cos(lat*Math.PI/180)*h/H),h};};
+ const aplica2d=()=>{ const v=window.PSVista; if(!v||v.src!=='2d'||v.t<=v2t)return; v2t=v.t;
+  let [X,Y]=ll2utm(v.lat,v.lng); X=Math.min(E.x1-500,Math.max(E.x0+500,X)); Y=Math.min(E.y1-500,Math.max(E.y0+500,Y));
+  const i=Math.round((X-M.x0)/M.res), j=Math.round((M.y1-Y)/M.res), zz=(i>=0&&j>=0&&i<M.W&&j<M.H)?zat(i,j):ezat(X,Y);
+  const H=156543.03*Math.cos(v.lat*Math.PI/180)/2**v.z*(v.h||600), d=Math.min(190,Math.max(1.2,H/1000/(2*tg))), a=30*Math.PI/180;
+  ctl.target.set(wx(X),(zz-base)*km*ex,wz(Y)); cam.position.set(wx(X),(zz-base)*km*ex+d*Math.cos(a),wz(Y)+d*Math.sin(a)); ctl.update();};
+ ctl.addEventListener('change',()=>{clearTimeout(pub3d.t); pub3d.t=setTimeout(pub3d,200);});
+ new MutationObserver(()=>{if(sec.classList.contains('on'))aplica2d();}).observe(sec,{attributes:true,attributeFilter:['class']}); aplica2d();
  ren.setAnimationLoop(()=>{ if(!sec.classList.contains('on'))return; // parado quando a vista está fechada
   ctl.update(); const dd=cam.position.distanceTo(ctl.target); ctl.maxPolarAngle=Math.min(Math.PI*0.47,Math.asin(Math.min(1,85/dd))); fog.near=Math.max(60,dd*0.9); fog.far=Math.max(200,dd*2.3);
   const tn=performance.now(); if(tn-tick>250){tick=tn; escolher();} ren.render(scene,cam);
