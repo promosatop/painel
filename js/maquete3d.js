@@ -11,14 +11,18 @@ const LEG={
  relevo:`<div class="m3-bar" style="background:linear-gradient(90deg,#ffffe9,#feeeb0,#fec663,#f28c3b,#c25f29,#7d462b)"></div><div class="m3-ends"><span>600 m</span><span>1.150 m</span><span>1.950 m</span></div>`,
  declividade:`<ul>${[['#edf8e9','Plano (0 a 3%)'],['#c7e9c0','Suave ondulado (3 a 8%)'],['#ffeda0','Ondulado (8 a 20%)'],['#fdae61','Forte ondulado (20 a 45%)'],['#d73027','Montanhoso (45 a 75%)'],['#67000d','Escarpado (acima de 75%)']].map(([c,t])=>`<li><span class="m3-sw" style="background:${c}"></span>${t}</li>`).join('')}</ul><p>Classes de relevo da Embrapa.</p>`,
  bacias:`<ul><li><span class="m3-sw" style="background:#78aad7"></span>Bacia do rio São Francisco (rio das Velhas)</li><li><span class="m3-sw" style="background:#78c8a0"></span>Bacia do rio Doce</li></ul><p>A chuva de um lado da divisa segue para o São Francisco; a do outro, para o rio Doce.</p>`,
+ subbacias:`<p>As 28 sub-bacias (ottobacias do IGAM) da área mostrada, 23 delas no município, cada uma com uma cor e o nome no mapa. Clique no relevo para ver em qual você está. A ficha de cada uma está no tema <button class="linkbtn lk" type="button" data-goto="bacias">Bacias e água</button>.</p>`,
  neutro:`<p>Só o sombreado do relevo, bom para ler as camadas por cima.</p>`
 };
 
 export async function iniciar(){
  const view=$('m3View'), prog=$('m3Prog');
  const M=await (await fetch(P+'meta.json?v=2')).json();
- const L=await (await fetch(P+'rotulos.json?v=2')).json();
+ const L=await (await fetch(P+'rotulos.json?v=3')).json();
  const CL=await (await fetch(P+'uso_classes.json')).json();
+ const SBJ=await (await fetch(P+'subbacias.json?v=1')).json();
+ const dentroPol=(x,y,r)=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[i],b=r[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;};
+ const subDe=(x,y)=>{const s=SBJ.find(o=>o.g.some(r=>dentroPol(x,y,r)));return s?s.n:'';};
  // altura: PNG RGB, R = byte alto, G = byte baixo, em décimos de metro acima de zmin
  const r=await fetch(P+'altura.png'); const tot=+r.headers.get('Content-Length')||0;
  const rd=r.body.getReader(); const parts=[]; let got=0;
@@ -86,7 +90,7 @@ export async function iniciar(){
  const tx=new THREE.CanvasTexture(tc); tx.colorSpace=THREE.SRGBColorSpace; tx.anisotropy=ren.capabilities.getMaxAnisotropy(); mat.map=tx;
  const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
  const chk=id=>$(id).checked;
- const USO=['mascara_moldura.png','uso_1985.png','uso_2025.png'], OV=['o_rios','o_divisor','o_limite'];
+ const USO=['mascara_moldura.png','uso_1985.png','uso_2025.png'], OV=['o_subbacias','o_rios','o_divisor','o_limite'];
  const ro=$('m3Readout'); let job=0, fc=null, fcx=null, mask=null;
  async function paint(){ const my=++job; ro.textContent='Montando as camadas…';
   const cores=chk('m3_uso')||chk('m3_urb');
@@ -133,7 +137,7 @@ export async function iniciar(){
   if(!dentro&&(o.x<E.x0||o.x>E.x1||o.y<E.y0||o.y>E.y1))return null;
   const d=document.createElement('div'); d.className='m3-lb m3-'+o.k; d.textContent=o.n; box.appendChild(d);
   const zz=dentro?zat(Math.round(i),Math.round(j)):ezat(o.x,o.y);
-  return {d,p:{sede:0,dist:1,pico:2,viz:3,alto:4,baixo:4}[o.k],v:new THREE.Vector3(wx(o.x),(zz-base)*km,wz(o.y))};}).filter(Boolean).sort((a,b)=>a.p-b.p);
+  return {d,k:o.k,p:{sede:0,dist:1,pico:2,sub:2.5,viz:3,rio:3.6-(o.o||0)*0.05,alto:4,baixo:4}[o.k],v:new THREE.Vector3(wx(o.x),(zz-base)*km,wz(o.y))};}).filter(Boolean).sort((a,b)=>a.p-b.p);
  $('m3Tg').onclick=()=>{showL=!showL; $('m3Tg').setAttribute('aria-pressed',showL); box.style.display=showL?'':'none';};
  // altitude no clique
  const ray=new THREE.Raycaster(), mv=new THREE.Vector2(); let down=null;
@@ -143,7 +147,7 @@ export async function iniciar(){
   ray.setFromCamera(mv,cam); const hit=ray.intersectObjects([terr,outer])[0]; if(!hit)return;
   if(hit.object===outer){const X=E.x0+hit.uv.x*E.W*E.res, Y=E.y1-(1-hit.uv.y)*E.H*E.res; ro.textContent=`Fora da área estudada. Altitude: cerca de ${Math.round(ezat(X,Y)).toLocaleString('pt-BR')} m (Copernicus, células de 300 m)`; return;}
   const i=Math.round(hit.uv.x*(M.W-1)), j=Math.round((1-hit.uv.y)*(M.H-1));
-  ro.textContent=`Altitude neste ponto: cerca de ${Math.round(zat(i,j)).toLocaleString('pt-BR')} m (GEM-15, média em células de 60 m)`;});
+  const sb=subDe(M.x0+i*M.res,M.y1-j*M.res); ro.textContent=`Altitude neste ponto: cerca de ${Math.round(zat(i,j)).toLocaleString('pt-BR')} m (GEM-15, média em células de 60 m)`+(sb?` · ${sb}`:'');});
  const size=()=>{const w=view.clientWidth,h=view.clientHeight; if(!w||!h)return; ren.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix();};
  new ResizeObserver(size).observe(view); size(); home();
  setFundo('relevo'); $('m3Load').remove();
@@ -152,7 +156,8 @@ export async function iniciar(){
  ren.setAnimationLoop(()=>{ if(!sec.classList.contains('on'))return; // parado quando a vista está fechada
   ctl.update(); const dd=cam.position.distanceTo(ctl.target); ctl.maxPolarAngle=Math.min(Math.PI*0.47,Math.asin(Math.min(1,85/dd))); fog.near=Math.max(60,dd*0.9); fog.far=Math.max(200,dd*2.3); ren.render(scene,cam);
   if(showL){const w=ren.domElement.clientWidth,h=ren.domElement.clientHeight, taken=[];
-   for(const o of lab){v3.copy(o.v); v3.y*=ex; v3.project(cam); let vis=cam.position.distanceTo(o.v)<300&&v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05;
+   const vS=fundo==='subbacias'||chk('m3_subbacias'), vR=chk('m3_nomes');
+   for(const o of lab){v3.copy(o.v); v3.y*=ex; v3.project(cam); let vis=(o.k!=='sub'||vS)&&(o.k!=='rio'||vR)&&cam.position.distanceTo(o.v)<300&&v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05;
     if(vis){const x=(v3.x+1)/2*w, y=(1-v3.y)/2*h-4, bw=o.w||(o.w=o.d.offsetWidth||120), rr=[x-bw/2-2,y-24,x+bw/2+2,y];
      if(taken.some(t=>rr[0]<t[2]&&rr[2]>t[0]&&rr[1]<t[3]&&rr[3]>t[1]))vis=false; else{taken.push(rr); o.d.style.left=x+'px'; o.d.style.top=y+'px';}}
     o.d.style.display=vis?'':'none';}}
