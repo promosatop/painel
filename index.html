@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="PromoSAT-OP">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=90">
+<link rel="stylesheet" href="css/painel.css?v=92">
 <script type="importmap">{"imports":{"three":"./js/lib/three/three.module.js"}}</script>
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=2">
@@ -519,7 +519,7 @@
 
 <section class="view" id="v-bacias">
   <h2>Bacias e água</h2>
-  <p class="lead">De onde vem e para onde vai a água de Ouro Preto. As fichas das 23 sub-bacias mostram relevo, uso da terra e o estado das faixas de proteção de rios e nascentes. As outras abas mostram a área que drena para cada captação de abastecimento e para cada estação de qualidade da água, e o caminho que a água faz a partir da Sede e de cada distrito. Os números valem para a bacia como um todo.</p>
+  <p class="lead">De onde vem e para onde vai a água de Ouro Preto. As fichas das 23 sub-bacias mostram relevo, uso da terra e o estado das faixas de proteção de rios e nascentes. A aba Córregos da Sede dá nome e fonte aos pequenos córregos da cidade e estima onde eles correm cobertos. As outras abas mostram a área que drena para cada captação de abastecimento e para cada estação de qualidade da água, o caminho que a água faz a partir da Sede e de cada distrito, e como está o serviço de água e esgoto, segundo a agência reguladora e a concessionária. Os números valem para a bacia como um todo.</p>
   <div class="bq-abas" id="bqAbas" role="group" aria-label="Escolha a análise"></div>
   <div class="bq-top">
     <div class="card bq-mapa"><svg id="bqMapa" viewBox="0 0 600 540" role="group" aria-label="Mapa de Ouro Preto com rios e bacias"></svg><p class="sub" id="bqLeg"></p><div class="src"><span>Rios e bacias: IGAM (2021); limite: FJP/IDE-OP (2023)</span></div></div>
@@ -532,6 +532,8 @@
       <li><b>Uso da terra:</b> MapBiomas (via IDE-Sisema), 1985 e 2025, nos mesmos grupos do painel. "Vegetação nativa" soma florestas, cerrados, campos e afloramentos rochosos.</li>
       <li><b>APP:</b> Lei 12.651/2012, art. 4º. São 30 m de cada margem nos rios do IGAM, considerando todos com menos de 10 m de largura, e 50 m de raio nas nascentes do CAR. A vegetação é medida com o MapBiomas (pixel de 30 m), então o percentual é uma estimativa e não substitui a vistoria. Não entram aqui as APPs de topo de morro, encosta e altitude.</li>
       <li><b>Outorgas:</b> IGAM, via IDE-Sisema (base de 16/10/2026), só as deferidas. Vazão e volume são os máximos permitidos, não o que é retirado. Não mostramos o nome de pessoas físicas.</li>
+      <li><b>Serviço de água e esgoto:</b> metas do contrato apuradas pela Arisb-MG para 2024 (Relatório de Acompanhamento 007/2026), vistoria de 28 e 29 de julho de 2026 (Relatório de Fiscalização 118/2026) e amostras da água distribuída em 2025 (Relatório Anual de Qualidade da Água da Saneouro). Os números são os publicados pela agência e pela concessionária; não foram conferidos em campo.</li>
+      <li><b>Córregos da Sede:</b> traçados com o GEM-15 na resolução original de 15 m (terreno sem edificações), sem gravar outra hidrografia: preenchimento de depressões, direção de fluxo D8 e início do curso com 0,1 km² de área de drenagem. Dentro da Sede, 78% do traçado fica a menos de 60 m da hidrografia ZAP da Prefeitura. Os nomes vêm, nesta ordem, dos rios do PMRR 2024 e da hidrografia ZAP/UFV 2024 (Prefeitura, IDE-OP), da hidrografia do IGAM e da base ottocodificada da ANA; o nome vale para o curso inteiro em que a fonte o põe. Nomes históricos: cadastro de 1809 e planta de 1888, segundo a <a href="https://revistas.usp.br/cpc/en/article/download/119887/122086/" target="_blank" rel="noopener">Revista CPC (USP, 2016)</a>, ligados a um curso só quando a ponte citada está sobre ele (pontes do IPHAN na IDE-OP). Sem fonte, o curso fica com nome "a confirmar". Trechos provavelmente cobertos ou canalizados: em área urbanizada (MapBiomas 2025), trechos de 90 m ou mais em que não há vegetação a até 10 m do traçado na imagem CBERS-4A de 2 m e há telhado ou pavimento sobre ele (imagem e diferença entre os modelos de superfície e de terreno do GEM-15). É uma estimativa; não há cadastro público de galerias para conferir.</li>
       <li><b>Limites:</b> a base do IGAM tem escala de 1:50.000 a 1:100.000. Captações em córregos muito pequenos podem ter a área de drenagem subestimada. As 7 estações do IQA são poucas para conclusões sobre causas.</li>
       <li>Dados e método: <a href="https://github.com/promosatop/painel/blob/main/dados/bacias_agua.json" target="_blank" rel="noopener">dados/bacias_agua.json</a>, gerado pelos scripts em <a href="https://github.com/promosatop/painel/tree/main/scripts/bacias_agua" target="_blank" rel="noopener">scripts/bacias_agua</a>.</li>
     </ul>
@@ -1256,20 +1258,21 @@
       <p class="m3-note">CBERS-4A, câmera WPM (INPE), julho de 2026, pixel de 2 m. A imagem fica mais nítida conforme você aproxima. No entorno, Sentinel-2 (ESA). Diminua a opacidade para ver o fundo escolhido abaixo.</p>
       <h3>Fundo</h3>
       <div class="m3-lay" id="m3Fundo">
-        <button type="button" data-k="relevo" aria-pressed="true">Altitude</button>
+        <button type="button" data-k="relevo" aria-pressed="false">Altitude</button>
         <button type="button" data-k="declividade" aria-pressed="false">Declividade</button>
         <button type="button" data-k="bacias" aria-pressed="false">Bacias: São Francisco e Doce</button>
         <button type="button" data-k="subbacias" aria-pressed="false">Sub-bacias</button>
-        <button type="button" data-k="neutro" aria-pressed="false">Relevo neutro (cinza)</button>
+        <button type="button" data-k="neutro" aria-pressed="true">Relevo neutro (cinza)</button>
       </div>
       <div class="m3-leg" id="m3Leg"></div>
       <h3>Camadas por cima</h3>
       <ul class="m3-ovl" id="m3Ovl">
         <li><label><input type="checkbox" id="m3_rios" checked><span class="m3-ln" style="border-color:#1f5faf"></span>Rios (IGAM 2021)</label></li>
         <li><label><input type="checkbox" id="m3_nomes"><span class="m3-ln" style="border-color:#1f5faf;border-style:dotted"></span>Nomes dos rios e córregos</label></li>
+        <li><label><input type="checkbox" id="m3_cor"><span class="m3-ln" style="border-color:#3fb6ff"></span>Córregos da Sede, com nome e fonte (vermelho: provavelmente coberto, estimativa)</label></li>
         <li><label><input type="checkbox" id="m3_subbacias"><span class="m3-ln" style="border-color:#28241f"></span>Contorno e nome das sub-bacias</label></li>
         <li><label><input type="checkbox" id="m3_divisor"><span class="m3-ln" style="border-color:#141e3c"></span>Divisor de águas e área que drena para o município (contorno branco)</label></li>
-        <li><label><input type="checkbox" id="m3_limite" checked><span class="m3-ln" style="border-color:#C2531B"></span>Limite de Ouro Preto</label></li>
+        <li><label><input type="checkbox" id="m3_limite" checked><span class="m3-ln" style="border-color:#ffd21f"></span>Limite de Ouro Preto</label></li>
         <li><label><input type="checkbox" id="m3_urb"><span class="m3-sw" style="background:linear-gradient(90deg,#7a1410 50%,#f2992e 50%)"></span>Áreas urbanizadas: em 1985 (vinho) e novas até 2025 (laranja)</label></li>
         <li><label><input type="checkbox" id="m3_uso"><span class="m3-sw" style="background:linear-gradient(90deg,#1f8d49 33%,#d6bc74 33% 66%,#9c0027 66%)"></span>Uso da terra (MapBiomas)</label></li>
       </ul>
@@ -1287,6 +1290,7 @@
         <p><b>Relevo:</b> GEM-15, modelo digital de terreno de 15 m (Google, CC BY 4.0), reamostrado para 60 m na maquete e 30 m nas imagens. Falhas pequenas (0,4%, sobretudo cavas de mineração) preenchidas com o Copernicus GLO-30 (ESA). O relevo em volta da área estudada (cerca de 30 km além do recorte), que aparece mais apagado, é só o Copernicus GLO-30 em células de 300 m, para dar contexto.</p>
         <p><b>Imagem de satélite (padrão):</b> CBERS-4A, câmera WPM, produto fundido de 2 m do Brazil Data Cube (INPE, CC BY 4.0), 4 cenas de 23 e 28 de julho de 2026, com as cores ajustadas ao Sentinel-2. Blocos de 16 e 8 m em toda a área e de 4 e 2 m dentro do município, carregados conforme a aproximação. No entorno, mosaico Sentinel-2 L2A (ESA, Copernicus), junho a agosto de 2026. Opacidade ajustável.</p>
         <p><b>Uso da terra e área urbanizada:</b> MapBiomas, via IDE-Sisema, 30 m, anos 1985 e 2025.</p>
+        <p><b>Córregos da Sede:</b> traçados no GEM-15 de 15 m; nomes da Prefeitura (PMRR e ZAP 2024, IDE-OP), do IGAM, da ANA e de fontes históricas (1809 e 1888), ou "a confirmar"; trechos cobertos estimados pela imagem de 2 m. Detalhes no tema <button class="linkbtn lk" type="button" data-goto="bacias">Bacias e água</button>, aba Córregos da Sede.</p>
         <p><b>Hidrografia e bacias:</b> base ottocodificada IGAM 2021 (Portaria Igam nº 67/2021, CC BY 4.0), via IDE-Sisema. <b>Limite municipal:</b> FJP 2023, via IDE-OP (Prefeitura).</p>
         <p><b>Recortes:</b> contorno branco = município mais toda a área que drena para ele (1.593 km²); área esmaecida = bacias vizinhas que recebem a água que sai de Ouro Preto.</p>
         <p><b>Limite de uso:</b> serve para leitura do território e das bacias. Não serve para análises na escala do lote ou da rua.</p>
@@ -1649,10 +1653,10 @@
 
 <script src="js/temas-cores.js?v=13"></script>
 <script src="js/painel.js?v=17"></script>
-<script type="module">{const s=document.getElementById('v-mapa3d');let ok=false;const go=()=>{if(ok||!s.classList.contains('on'))return;ok=true;import('./js/maquete3d.js?v=5').then(m=>m.iniciar()).catch(e=>{const l=document.getElementById('m3Load');if(l)l.textContent='Não foi possível abrir a vista 3D neste navegador.';console.error(e);});};new MutationObserver(go).observe(s,{attributes:true,attributeFilter:['class']});go();}</script>
+<script type="module">{const s=document.getElementById('v-mapa3d');let ok=false;const go=()=>{if(ok||!s.classList.contains('on'))return;ok=true;import('./js/maquete3d.js?v=7').then(m=>m.iniciar()).catch(e=>{const l=document.getElementById('m3Load');if(l)l.textContent='Não foi possível abrir a vista 3D neste navegador.';console.error(e);});};new MutationObserver(go).observe(s,{attributes:true,attributeFilter:['class']});go();}</script>
 <script src="js/mineracao.js"></script>
 <script src="js/conhecimento.js?v=3"></script>
-<script src="js/webgis.js?v=80"></script>
+<script src="js/webgis.js?v=81"></script>
 <script src="js/participe.js?v=3"></script>
 <script src="js/sobre.js?v=21"></script>
 <script src="js/atrativos.js?v=9"></script>
@@ -1679,6 +1683,6 @@
 <script src="js/indicacoes.js?v=1"></script>
 <script src="js/bairros.js?v=2"></script>
 <script src="js/distritos.js?v=2"></script>
-<script src="js/bacias.js?v=1"></script>
+<script src="js/bacias.js?v=3"></script>
 </body>
 </html>
