@@ -32,6 +32,7 @@ function app(s){var d=s.app_veg_2025_pct-s.app_veg_1985_pct;
  return '<h4>Faixas de proteção de rios e nascentes (APP)</h4><p class="sub">Pela Lei 12.651/2012: 30 m de cada margem dos cursos d\'água e 50 m em volta das nascentes. São '+km2(s.app_km2)+' km² aqui.</p>'+
  kp([[f1(s.app_veg_2025_pct)+'%','com vegetação nativa em 2025'],[(d>=0?'+':'−')+f1(Math.abs(d))+(Math.round(Math.abs(d)*10)===10?' ponto':' pontos'),'desde 1985 ('+f1(s.app_veg_1985_pct)+'%)'],[f1(s.app_past_2025_pct+s.app_agri_2025_pct)+'%','com pasto ou lavoura']])+
  ((s.app_urb_2025_pct+s.app_min_2025_pct)>=1?'<p class="sub">Área urbanizada: '+f1(s.app_urb_2025_pct)+'% · mineração: '+f1(s.app_min_2025_pct)+'% · silvicultura: '+f1(s.app_silv_2025_pct)+'%.</p>':'');}
+function ver3d(ks,txt){return '<p><button type="button" class="linkbtn lk bq-3d" data-goto="mapa3d" data-ag="'+ks+'">'+txt+' →</button></p>';}
 function linhas(){[].forEach.call($('bqLado').querySelectorAll('tr[data-i]'),function(r){r.onclick=function(){sel=+r.dataset.i;render();};r.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();sel=+r.dataset.i;render();}};});}
 function tr(i,cells){return '<tr data-i="'+i+'" tabindex="0" class="'+(i===sel?'on':'')+'">'+cells+'</tr>';}
 var FON={pmrr:['Prefeitura (IDE-OP): rios do Plano Municipal de Redução de Risco, 2024','PMRR'],zap:['Prefeitura (IDE-OP): hidrografia do zoneamento ambiental produtivo (UFV), 2024','ZAP'],igam:['IGAM: hidrografia principal (via IDE-OP)','IGAM'],ana:['ANA: base ottocodificada (via IDE-OP), 2024','ANA']};
@@ -85,7 +86,7 @@ cap:function(){base(bbox(D.limite.coordinates));
  D.cap.map(function(x,i){return tr(i,'<td>'+esc(x.curso)+'</td><td>'+esc(x.perto)+'</td><td class="n">'+f1(x.q_ls)+'</td><td class="n">'+km2(x.km2)+'</td><td class="n">'+f0(x.veg_2025_pct)+'%</td>');}).join('')+'</tbody></table></div>'+
  '<h3 class="bq-t">'+esc(c.curso)+' · perto de '+esc(c.perto)+'</h3><p class="sub">Operador: '+esc(c.operador)+'. Área de drenagem: '+km2(c.km2)+' km².</p>'+
  kp([[f1(c.q_ls)+' L/s','vazão máxima outorgada'],[f0(c.vol_mil_m3)+' mil m³','volume outorgado por ano'],[esc((c.validade||'–').slice(-4)),'outorga válida até']])+usoBars(c)+app(c)+
- '<p class="bq-nota">Os '+e.pocos+' poços e as '+e.nasc+' nascentes captadas para abastecimento não estão no mapa: a água deles vem do subsolo, e a área que os recarrega não segue só o relevo. Vazão e volume são os máximos que a outorga permite (IGAM), não o que é de fato retirado.</p>';
+ ver3d('cap,sub,eta','Ver as captações e estações de tratamento no 3D')+'<p class="bq-nota">Os '+e.pocos+' poços e as '+e.nasc+' nascentes captadas para abastecimento não estão no mapa: a água deles vem do subsolo, e a área que os recarrega não segue só o relevo. Vazão e volume são os máximos que a outorga permite (IGAM), não o que é de fato retirado.</p>';
  linhas();},
 iqa:function(){var b=bbox(D.limite.coordinates);D.iqa.forEach(function(x){bbox(x.g.coordinates,b);});base(b);
  D.iqa.map(function(x,i){return i;}).sort(function(a,c){return D.iqa[c].km2-D.iqa[a].km2;}).forEach(function(i){el('path',{d:path(D.iqa[i].g),class:'bq-pol'+(i===sel?' sel':'')});});
@@ -95,7 +96,7 @@ iqa:function(){var b=bbox(D.limite.coordinates);D.iqa.forEach(function(x){bbox(x
  $('bqLado').innerHTML='<h3 class="bq-t">O que há rio acima de cada estação</h3><p class="sub">O Índice de Qualidade das Águas (IQA) mede a água num ponto. Aqui, ao lado dele, está o uso da terra em toda a área que drena para esse ponto.</p>'+
  '<div class="bq-tab"><table><thead><tr><th>Estação</th><th>Rio</th><th class="n">IQA 2024</th><th class="n">Área (km²)</th><th class="n">Veg.</th><th class="n">Pasto</th><th class="n">Urb.</th><th class="n">Miner.</th></tr></thead><tbody>'+
  D.iqa.map(function(y,i){return tr(i,'<td><span class="bq-dot" style="background:'+(IC[y.classe]||'#888')+'"></span>'+esc(y.estacao)+'</td><td>'+esc(y.curso)+'</td><td class="n">'+f1(y.iqa)+'</td><td class="n">'+f0(y.km2)+'</td><td class="n">'+f0(y.veg_2025_pct)+'%</td><td class="n">'+f0(y.past_2025_pct)+'%</td><td class="n">'+f1(y.urb_2025_pct)+'%</td><td class="n">'+f1(y.min_2025_pct)+'%</td>');}).join('')+'</tbody></table></div>'+
- '<h3 class="bq-t">'+esc(x.estacao)+' · '+esc(x.curso)+'</h3><p class="sub">IQA '+f1(x.iqa)+' ('+esc(x.classe)+') em 2024. Área de drenagem: '+f1(x.km2)+' km², com '+x.outorgas+' outorgas.</p>'+usoBars(x)+app(x)+
+ ver3d('iqa','Ver as estações no 3D')+'<h3 class="bq-t">'+esc(x.estacao)+' · '+esc(x.curso)+'</h3><p class="sub">IQA '+f1(x.iqa)+' ('+esc(x.classe)+') em 2024. Área de drenagem: '+f1(x.km2)+' km², com '+x.outorgas+' outorgas.</p>'+usoBars(x)+app(x)+
  '<p class="bq-nota">São só '+D.iqa.length+' estações, poucas para tirar conclusões. O IQA depende muito do esgoto lançado sem tratamento, que o uso da terra não mostra. Use a tabela para levantar perguntas, não para apontar causas. A estação com o pior índice ('+esc(pior.estacao)+', '+esc(pior.curso)+', '+f1(pior.iqa)+') drena a área com mais pasto e mais área urbanizada da lista.</p>';
  linhas();},
 srv:function(){var S=D.srv;if(!S){$('bqLado').innerHTML='<p class="sub">Carregando…</p>';fetch('dados/saneamento_servico.json?v=1').then(function(r){return r.json();}).then(function(x){D.srv=x;if(tab==='srv')render();});return;}
@@ -114,7 +115,7 @@ srv:function(){var S=D.srv;if(!S){$('bqLado').innerHTML='<p class="sub">Carregan
  '<div class="bq-tab"><table><thead><tr><th>Sistema</th><th class="n">Amostras</th><th class="n">Turbidez fora</th><th class="n">Cor fora</th><th class="n">Bactérias</th></tr></thead><tbody>'+
  S.sis.map(function(y,i){return tr(i,'<td><span class="bq-dot" style="background:'+cor(pc(y.turb_fora+y.cor_fora,y.turb_n+y.cor_n))+'"></span>'+esc(y.n)+'</td><td class="n">'+f0(y.amostras)+'</td><td class="n">'+f1(pc(y.turb_fora,y.turb_n))+'%</td><td class="n">'+f1(pc(y.cor_fora,y.cor_n))+'%</td><td class="n">'+(y.colif_fora+y.ecoli_fora?y.colif_fora+y.ecoli_fora:'0')+'</td>');}).join('')+'</tbody></table></div>'+
  '<p class="bq-nota">'+esc(x.n)+': '+x.turb_fora+' de '+x.turb_n+' amostras com turbidez acima de 5 NTU e '+x.cor_fora+' com cor acima de 15 uH. Turbidez e cor altas deixam a água turva ou amarelada; o padrão é da Portaria GM/MS 888/2021.</p>'+
- '<h4>Fontes</h4><ul class="bs-l">'+S.fontes.map(function(f){return '<li><a href="'+esc(f[1])+'" target="_blank" rel="noopener">'+esc(f[0])+'</a></li>';}).join('')+'</ul>';
+ ver3d('cap,sub,eta,ete','Ver captações, estações de tratamento e ETE no 3D')+'<h4>Fontes</h4><ul class="bs-l">'+S.fontes.map(function(f){return '<li><a href="'+esc(f[1])+'" target="_blank" rel="noopener">'+esc(f[0])+'</a></li>';}).join('')+'</ul>';
  linhas();},
 cam:function(){var b=bbox(D.limite.coordinates);D.cam.forEach(function(c){bbox(c.g.coordinates,b);});base(b);
  D.cam.forEach(function(c,i){el('path',{d:path(c.g),class:'bq-cam',stroke:c.bacia==='Doce'?'#0e8a6f':'#1f6fb2','stroke-width':i===sel?4:1.8,opacity:i===sel?1:.55});});
@@ -130,6 +131,7 @@ function render(){if(svg)svg.setAttribute('viewBox','0 0 600 540');[].forEach.ca
 function abrir(a,hist){if(!T[a])a='sub';if(a!==tab){tab=a;sel=0;corU=-1;}render();
  if(hist)try{history.replaceState(null,'','#bacias?a='+a);}catch(e){}}
 function init(){svg=$('bqMapa');
+ $('bqLado').addEventListener('click',function(e){var b=e.target.closest('.bq-3d');if(b)window.PSAgua3D=b.dataset.ag.split(',');},true);
  $('bqAbas').innerHTML=ABAS.map(function(x){return '<button type="button" data-a="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>';}).join('');
  $('bqAbas').addEventListener('click',function(e){var b=e.target.closest('button');if(b)abrir(b.dataset.a,1);});
  fetch('dados/bacias_agua.json?v=1').then(function(r){return r.json();}).then(function(d){D=d;abrir(pedido()||'sub',0);})

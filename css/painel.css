@@ -759,6 +759,11 @@ section.view>.grid{margin-top:20px}
 .m3-view{position:relative;height:min(78vh,760px);background:var(--page);overflow:hidden}
 .m3-view canvas{display:block;width:100%;height:100%;touch-action:none}
 .m3-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--text-secondary)}
+.m3-ovl .m3-km{color:var(--text-secondary);font-size:12px}
+.m3-pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.m3-pt{position:absolute;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.45);padding:0;cursor:pointer;pointer-events:auto}
+.m3-pt:hover,.m3-pt:focus-visible{transform:scale(1.4);z-index:2}
+.m3-pin{width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);flex:none}
 .m3-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .m3-lb{position:absolute;transform:translate(-50%,-100%);font:600 12.5px/1.2 inherit;font-family:inherit;color:#1c1b19;background:rgba(255,255,255,.88);padding:3px 7px;border-radius:6px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .m3-lb.m3-sede{background:#C2531B;color:#fff}.m3-lb.m3-alto,.m3-lb.m3-baixo,.m3-lb.m3-pico{font-weight:400}
