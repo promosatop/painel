@@ -3,6 +3,9 @@
    Dados gerados pelos scripts do PromoSAT-OP (prep.py, prep2.py, uso.py, rios.py, lin.py); ver assets/maquete3d/meta.json. */
 import * as THREE from 'three';
 import {OrbitControls} from './lib/three/OrbitControls.js';
+import {Line2} from './lib/three/lines/Line2.js';
+import {LineGeometry} from './lib/three/lines/LineGeometry.js';
+import {LineMaterial} from './lib/three/lines/LineMaterial.js';
 
 const P='assets/maquete3d/';
 const $=id=>document.getElementById(id);
@@ -147,7 +150,18 @@ export async function iniciar(){
   if(tiles.size>LIM){[...tiles].filter(([kk,o])=>!o.me.visible).sort((a,b)=>a[1].uso-b[1].uso).slice(0,tiles.size-LIM).forEach(([kk,o])=>{grp.remove(o.me); o.me.geometry.dispose(); o.me.material.dispose(); o.t.dispose(); o.t.image.close&&o.t.image.close(); tiles.delete(kk);});}};
  const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
  const chk=id=>$(id).checked;
- const USO=['mascara_moldura.png','uso_1985.png','uso_2025.png'], OV=['o_subbacias','o_rios','o_divisor','o_limite'];
+ const USO=['mascara_moldura.png','uso_1985.png','uso_2025.png'], OV=['o_rios','o_divisor']; // limite e sub-bacias são linhas vetoriais (ver contornos)
+ // contornos vetoriais nítidos (largura em pixels): limite do município e sub-bacias, sobre o relevo
+ const LIMV=await (await fetch(P+'limite.json?v=1')).json(), linMats=[];
+ const zM=(X,Y)=>{const fx=(X-M.x0)/cellM, fy=(M.y1-Y)/cellM; if(fx<0||fy<0||fx>nx-1||fy>ny-1)return (ezat(X,Y)-base)*km; const a=Math.min(nx-2,Math.floor(fx)), b=Math.min(ny-2,Math.floor(fy)), u=fx-a, v=fy-b, q=b*nx+a, h=k=>gp[3*k+1];
+  return (h(q)*(1-u)+h(q+1)*u)*(1-v)+(h(q+nx)*(1-u)+h(q+nx+1)*u)*v;};
+ const contorno=(ring,cor,px,ord)=>{const p=[]; for(let k=0;k<ring.length;k++){const [X,Y]=ring[k]; if(k){const [X0,Y0]=ring[k-1], n=Math.ceil(Math.hypot(X-X0,Y-Y0)/40); for(let t=1;t<n;t++){const x=X0+(X-X0)*t/n, y=Y0+(Y-Y0)*t/n; p.push(wx(x),zM(x,y)+0.01,wz(y));}} p.push(wx(X),zM(X,Y)+0.01,wz(Y));}
+  const ge=new LineGeometry(); ge.setPositions(p); const m=new LineMaterial({color:cor,linewidth:px,transparent:true,depthWrite:false}); linMats.push(m); const l=new Line2(ge,m); l.computeLineDistances(); l.renderOrder=ord; return l;};
+ const gLim=new THREE.Group(), gSub=new THREE.Group();
+ for(const r of LIMV){gLim.add(contorno(r,0x1a1405,7,6)); gLim.add(contorno(r,0xffd21f,3.6,7));}
+ for(const s of SBJ)for(const r of s.g){gSub.add(contorno(r,0x14202b,3.6,4)); gSub.add(contorno(r,0xffffff,1.6,5));}
+ grp.add(gSub); grp.add(gLim);
+ const contornos=()=>{gLim.visible=chk('m3_limite'); gSub.visible=chk('m3_subbacias');};
  const ro=$('m3Readout'); let job=0, fc=null, fcx=null, mask=null;
  async function paint(){ const my=++job; ro.textContent='Montando as camadas…';
   const cores=chk('m3_uso')||chk('m3_urb');
@@ -177,12 +191,9 @@ export async function iniciar(){
     else if(U){const v=ua[k]; if(v&&en[v])c=col[v];}
     if(c){q[k]=c[0]; q[k+1]=c[1]; q[k+2]=c[2]; q[k+3]=Math.round(255*(0.78*w+0.12));}}
    vcx.putImageData(im,0,0);}
-  let temOv=cores; for(const o of OV)if(chk('m3'+o.slice(1))){vcx.drawImage(o==='o_limite'?amarelo():cache[o+'.png'],0,0); temOv=true;}
-  ovl.visible=temOv; vtx.needsUpdate=true; tick=0;
+  let temOv=cores; for(const o of OV)if(chk('m3'+o.slice(1))){vcx.drawImage(cache[o+'.png'],0,0); temOv=true;}
+  contornos(); ovl.visible=temOv; vtx.needsUpdate=true; tick=0;
   tx.needsUpdate=true; mat.needsUpdate=true; ro.textContent='Arraste para girar, clique com o botão direito (ou dois dedos) e arraste para mover o mapa, role ou faça pinça para aproximar. Clique no relevo para ver a altitude.';}
- // limite municipal em amarelo (contrasta com a imagem de satélite): pinta o PNG pela transparência
- let limA=null; const amarelo=()=>{ if(limA)return limA; const b=cache['o_limite.png']; limA=document.createElement('canvas'); limA.width=b.width; limA.height=b.height;
-  const x=limA.getContext('2d'); x.drawImage(b,0,0); x.globalCompositeOperation='source-in'; x.fillStyle='#ffd21f'; x.fillRect(0,0,b.width,b.height); return limA;};
  const ul=$('m3Cls');
  ul.innerHTML=CL.map((c,i)=>`<li><label><input type="checkbox" id="m3c${i}" checked><span class="m3-sw" style="background:${c.c}"></span><span class="m3-n"></span><span class="m3-km" id="m3k${i}"></span></label></li>`).join('');
  CL.forEach((c,i)=>{ul.children[i].querySelector('.m3-n').textContent=c.n;});
@@ -260,9 +271,9 @@ export async function iniciar(){
   if(hit.object===outer){const X=E.x0+hit.uv.x*E.W*E.res, Y=E.y1-(1-hit.uv.y)*E.H*E.res; ro.textContent=`Fora da área estudada. Altitude: cerca de ${Math.round(ezat(X,Y)).toLocaleString('pt-BR')} m (Copernicus, células de 300 m)`; return;}
   const i=Math.round(hit.uv.x*(M.W-1)), j=Math.round((1-hit.uv.y)*(M.H-1));
   const sb=subDe(M.x0+i*M.res,M.y1-j*M.res), Xc=M.x0+hit.uv.x*(M.W-1)*M.res, Yc=M.y1-(1-hit.uv.y)*(M.H-1)*M.res; ro.textContent=`Altitude neste ponto: cerca de ${Math.round(zat(i,j)).toLocaleString('pt-BR')} m (GEM-15, média em células de 60 m)`+(sb?` · ${sb}`:'')+corPerto(Xc,Yc);});
- const size=()=>{const w=view.clientWidth,h=view.clientHeight; if(!w||!h)return; ren.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix();};
+ const size=()=>{const w=view.clientWidth,h=view.clientHeight; if(!w||!h)return; ren.setSize(w,h,false); linMats.forEach(m=>m.resolution.set(w,h)); cam.aspect=w/h; cam.updateProjectionMatrix();};
  new ResizeObserver(size).observe(view); size(); home();
- setFundo('neutro'); $('m3Load').remove();
+ setFundo('declividade'); $('m3Load').remove();
  const v3=new THREE.Vector3();
  const sec=$('v-mapa3d');
  // troca 2D <-> 3D: mesmo centro e escala (window.PSVista é escrito pelo mapa 2D e por esta vista)
@@ -287,7 +298,7 @@ export async function iniciar(){
     o.d.style.display=vis?'':'none'; if(vis){o.d.style.left=((v3.x+1)/2*w)+'px'; o.d.style.top=((1-v3.y)/2*h)+'px';}}}
   if(showL){const w=ren.domElement.clientWidth,h=ren.domElement.clientHeight, taken=[];
    const vS=fundo==='subbacias'||chk('m3_subbacias'), vR=chk('m3_nomes'), vC=chk('m3_cor');
-   for(const o of lab){v3.copy(o.v); v3.y*=ex; v3.project(cam); let vis=(o.k!=='sub'||vS)&&(o.k!=='rio'||vR)&&(o.k!=='cor'||(vC&&cam.position.distanceTo(o.v)<25))&&cam.position.distanceTo(o.v)<300&&v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05;
+   for(const o of lab){v3.copy(o.v); v3.y*=ex; v3.project(cam); let vis=(o.k!=='sub'||(vS&&(fundo==='subbacias'||cam.position.distanceTo(o.v)<75)))&&(o.k!=='rio'||vR)&&(o.k!=='cor'||(vC&&cam.position.distanceTo(o.v)<25))&&cam.position.distanceTo(o.v)<300&&v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05;
     if(vis){const x=(v3.x+1)/2*w, y=(1-v3.y)/2*h-4, bw=o.w||(o.w=o.d.offsetWidth||120), rr=[x-bw/2-2,y-24,x+bw/2+2,y];
      if(taken.some(t=>rr[0]<t[2]&&rr[2]>t[0]&&rr[1]<t[3]&&rr[3]>t[1]))vis=false; else{taken.push(rr); o.d.style.left=x+'px'; o.d.style.top=y+'px';}}
     o.d.style.display=vis?'':'none';}}
