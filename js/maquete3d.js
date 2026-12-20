@@ -73,7 +73,7 @@ export async function iniciar(){
  const etx=new THREE.CanvasTexture(oc); etx.colorSpace=THREE.SRGBColorSpace; etx.anisotropy=ren.capabilities.getMaxAnisotropy();
  const chao=new THREE.Mesh(new THREE.PlaneGeometry(4000,4000),new THREE.MeshLambertMaterial({color:0xa9b48f})); chao.rotation.x=-Math.PI/2; chao.position.y=(E.zmin-30-base)*km; grp.add(chao);
  const outer=new THREE.Mesh(eg,new THREE.MeshLambertMaterial({map:etx,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2})); grp.add(outer);
- const ctl=new OrbitControls(cam,ren.domElement); ctl.enableDamping=true; ctl.maxPolarAngle=Math.PI*0.47; ctl.minDistance=2; ctl.maxDistance=210;
+ const ctl=new OrbitControls(cam,ren.domElement); ctl.enableDamping=true; ctl.maxPolarAngle=Math.PI*0.47; ctl.minDistance=1; ctl.maxDistance=210;
  ctl.screenSpacePanning=false; ctl.enablePan=true; ctl.panSpeed=0.8; ctl.zoomToCursor=true;
  const lim=[wx(E.x0)+8,wx(E.x1)-8,wz(E.y1)+8,wz(E.y0)-8];
  ctl.addEventListener('change',()=>{const t=ctl.target, cx=Math.min(lim[1],Math.max(lim[0],t.x)), cz=Math.min(lim[3],Math.max(lim[2],t.z)); if(cx!==t.x||cz!==t.z){cam.position.x+=cx-t.x; cam.position.z+=cz-t.z; t.x=cx; t.z=cz;} t.y=Math.max(0,t.y);});
@@ -89,6 +89,50 @@ export async function iniciar(){
  const tc=document.createElement('canvas'); tc.width=M.tex[0]; tc.height=M.tex[1]; const tcx=tc.getContext('2d',{willReadFrequently:true});
  tcx.fillStyle='#d9d6d0'; tcx.fillRect(0,0,tc.width,tc.height);
  const tx=new THREE.CanvasTexture(tc); tx.colorSpace=THREE.SRGBColorSpace; tx.anisotropy=ren.capabilities.getMaxAnisotropy(); mat.map=tx;
+ // camadas por cima (MapBiomas, rios, limites) numa textura transparente, desenhada acima da imagem de satélite
+ const vc=document.createElement('canvas'); vc.width=tc.width; vc.height=tc.height; const vcx=vc.getContext('2d',{willReadFrequently:true});
+ const vtx=new THREE.CanvasTexture(vc); vtx.colorSpace=THREE.SRGBColorSpace; vtx.anisotropy=ren.capabilities.getMaxAnisotropy();
+ const ovl=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:vtx,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4})); ovl.renderOrder=2; grp.add(ovl);
+ const satA=()=>chk('m3Sat')?+$('m3SatOp').value/100:0;
+ // imagem CBERS-4A (INPE) em blocos: 16 e 8 m em toda a área; 4 e 2 m dentro do município. Carrega conforme a aproximação.
+ const IX=await (await fetch(P+'cbers/indice.json?v=1')).json(), tem={}; for(const s in IX.niveis)tem[s]=new Set(IX.niveis[s]);
+ const cellM=M.res*S, gp=g.attributes.position.array, gn=g.attributes.normal.array, zmaxK=(M.zmin+Z.reduce((m,v)=>v>m?v:m,0)*M.zscale-base)*km;
+ const tileMat=tex=>{const m=new THREE.MeshLambertMaterial({map:tex,transparent:true,depthWrite:false,opacity:satA(),polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2});
+  m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>','if(vMapUv.x<0.0||vMapUv.x>1.0||vMapUv.y<0.0||vMapUv.y>1.0)discard;\n#include <map_fragment>');}; m.customProgramCacheKey=()=>'m3tile'; return m;};
+ const tExt=(s,ix,iy)=>{const sz=512*s, xa=IX.x0+ix*sz, yb=IX.y1-iy*sz; return [xa,yb-sz,xa+sz,yb,sz];};
+ const tGeo=(s,ix,iy)=>{const [xa,ya,xb,yb,sz]=tExt(s,ix,iy);
+  const a0=Math.max(0,Math.floor((xa-M.x0)/cellM)), a1=Math.min(nx-1,Math.ceil((xb-M.x0)/cellM)), b0=Math.max(0,Math.floor((M.y1-yb)/cellM)), b1=Math.min(ny-1,Math.ceil((M.y1-ya)/cellM));
+  if(a1<=a0||b1<=b0)return null; const w=a1-a0+1, h=b1-b0+1, ps=new Float32Array(w*h*3), nm=new Float32Array(w*h*3), u=new Float32Array(w*h*2), id=[];
+  for(let b=0;b<h;b++)for(let a=0;a<w;a++){const k=b*w+a, q=(b0+b)*nx+(a0+a); ps.set(gp.subarray(3*q,3*q+3),3*k); nm.set(gn.subarray(3*q,3*q+3),3*k);
+   u[2*k]=(M.x0+(a0+a)*cellM-xa)/sz; u[2*k+1]=(M.y1-(b0+b)*cellM-ya)/sz;}
+  for(let b=0;b<h-1;b++)for(let a=0;a<w-1;a++){const k=b*w+a; id.push(k,k+w,k+1,k+1,k+w,k+w+1);}
+  const ge=new THREE.BufferGeometry(); ge.setAttribute('position',new THREE.BufferAttribute(ps,3)); ge.setAttribute('normal',new THREE.BufferAttribute(nm,3)); ge.setAttribute('uv',new THREE.BufferAttribute(u,2)); ge.setIndex(id); return ge;};
+ const tiles=new Map(), fila=new Set(); let ativos=0, tick=0; const LIM=matchMedia('(pointer:coarse)').matches?48:110;
+ const carrega=key=>{ if(tiles.has(key)||fila.has(key)||ativos>=6)return; fila.add(key); ativos++; const [s,r]=key.split('/'), [iy,ix]=r.split('_').map(Number);
+  fetch(P+'cbers/'+key+'.webp').then(x=>x.blob()).then(b=>createImageBitmap(b,{imageOrientation:'flipY'})).then(bm=>{
+   const ge=tGeo(+s,ix,iy); if(!ge){bm.close&&bm.close(); return;} const t=new THREE.Texture(bm); t.flipY=false; t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=ren.capabilities.getMaxAnisotropy(); t.needsUpdate=true;
+   const me=new THREE.Mesh(ge,tileMat(t)); me.renderOrder=1; me.visible=false; grp.add(me); tiles.set(key,{me,t,uso:0});}).catch(()=>{}).finally(()=>{fila.delete(key); ativos--; tick=0;});};
+ const fr=new THREE.Frustum(), pm=new THREE.Matrix4(), bb=new THREE.Box3(), cw=new THREE.Vector3();
+ const dentroRet=(s,ix,iy)=>{const [xa,ya,xb,yb]=tExt(s,ix,iy); return xb>M.x0&&xa<M.x1&&yb>M.y0&&ya<M.y1;};
+ const escolher=()=>{ const sa=satA(); if(sa<=0){tiles.forEach(o=>{o.me.visible=false;}); return;}
+  pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse); fr.setFromProjectionMatrix(pm); cw.copy(cam.position); cw.y/=ex;
+  const k=2*Math.tan(cam.fov*Math.PI/360)/(ren.domElement.clientHeight||600), quer=[];
+  const visita=(s,ix,iy)=>{ if(!dentroRet(s,ix,iy))return; const key=s+'/'+iy+'_'+ix; if(!tem[s].has(iy+'_'+ix))return;
+   const [xa,ya,xb,yb]=tExt(s,ix,iy); bb.min.set(wx(Math.max(xa,M.x0)),0,wz(Math.min(yb,M.y1))); bb.max.set(wx(Math.min(xb,M.x1)),zmaxK*ex,wz(Math.max(ya,M.y0)));
+   if(!fr.intersectsBox(bb))return; bb.min.y=0; bb.max.y=zmaxK; const res=bb.distanceToPoint(cw)*1000*k;
+   if(s===16&&res>28)return;
+   if(s>2&&res<s*0.8){const f=[[0,0],[1,0],[0,1],[1,1]].map(([a,b])=>[s/2,ix*2+a,iy*2+b]).filter(c=>dentroRet(...c));
+    if(f.every(c=>tem[c[0]].has(c[2]+'_'+c[1]))){f.forEach(c=>visita(...c)); return;}}
+   quer.push([s,ix,iy,key,res]);};
+  const n16=512*16; for(let iy=0;iy*n16<M.y1-M.y0+n16;iy++)for(let ix=0;ix*n16<M.x1-M.x0+n16;ix++)visita(16,ix,iy);
+  quer.sort((a,b)=>b[0]-a[0]||a[4]-b[4]); const mostra=new Set();
+  for(const [s,ix,iy,key] of quer){ let ss=s,jx=ix,jy=iy,kk=key;
+   while(!tiles.has(kk)){carrega(kk); if(ss===16){kk=null;break;} ss*=2; jx=Math.floor(jx/2); jy=Math.floor(jy/2); kk=ss+'/'+jy+'_'+jx;}
+   if(kk)mostra.add(kk);}
+  // não desenhar um bloco e o seu "pai" ao mesmo tempo
+  for(const kk of [...mostra]){let [s,r]=kk.split('/'), [iy,ix]=r.split('_').map(Number); s=+s; while(s<16){s*=2; ix=Math.floor(ix/2); iy=Math.floor(iy/2); if(mostra.has(s+'/'+iy+'_'+ix)){mostra.delete(kk);break;}}}
+  const agora=performance.now(); tiles.forEach((o,kk)=>{o.me.visible=mostra.has(kk); if(o.me.visible){o.uso=agora; o.me.material.opacity=sa;}});
+  if(tiles.size>LIM){[...tiles].filter(([kk,o])=>!o.me.visible).sort((a,b)=>a[1].uso-b[1].uso).slice(0,tiles.size-LIM).forEach(([kk,o])=>{grp.remove(o.me); o.me.geometry.dispose(); o.me.material.dispose(); o.t.dispose(); o.t.image.close&&o.t.image.close(); tiles.delete(kk);});}};
  const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
  const chk=id=>$(id).checked;
  const USO=['mascara_moldura.png','uso_1985.png','uso_2025.png'], OV=['o_subbacias','o_rios','o_divisor','o_limite'];
@@ -108,20 +152,21 @@ export async function iniciar(){
   tcx.drawImage(fc,0,0);
   // satélite por cima do fundo, com a opacidade escolhida (dentro e no entorno)
   const sa=chk('m3Sat')?+$('m3SatOp').value/100:0;
-  if(sa>0){const si=await img('satelite.jpg'); if(my!==job)return; tcx.globalAlpha=sa; tcx.drawImage(si,0,0,tc.width,tc.height); tcx.globalAlpha=1;}
+  if(sa>0){const si=await img('cbers/base30.jpg'); if(my!==job)return; tcx.globalAlpha=sa; tcx.drawImage(si,0,0,tc.width,tc.height); tcx.globalAlpha=1;}
   if(oc.width!==eim.width){oc.width=eim.width; oc.height=eim.height; etx.dispose();}
   ocx.drawImage(eim,0,0);
   if(sa>0){const se=await img('entorno_satelite.jpg'); if(my!==job)return; ocx.globalAlpha=sa; ocx.drawImage(se,0,0,oc.width,oc.height); ocx.globalAlpha=1;}
   etx.needsUpdate=true;
-  if(cores){ const im=tcx.getImageData(0,0,tc.width,tc.height), q=im.data, A=dataCache[USO[0]], u85=dataCache[USO[1]], u25=dataCache[USO[2]], ua=ano==='1985'?u85:u25;
+  vcx.clearRect(0,0,vc.width,vc.height);
+  if(cores){ const im=vcx.createImageData(vc.width,vc.height), q=im.data, A=dataCache[USO[0]], u85=dataCache[USO[1]], u25=dataCache[USO[2]], ua=ano==='1985'?u85:u25;
    const col=[[0,0,0],...CL.map(c=>hex(c.c))], en=[false,...on], U=chk('m3_uso'), R=chk('m3_urb');
    for(let k=0;k<q.length;k+=4){ let c=null; const w=A[k]/255;
     if(R&&u85[k]===6)c=[122,20,16]; else if(R&&u25[k]===6)c=[242,153,46];
     else if(U){const v=ua[k]; if(v&&en[v])c=col[v];}
-    if(c){const al=0.78*w+0.12, s=0.55+0.45*(q[k]+q[k+1]+q[k+2])/705;
-     q[k]=q[k]*(1-al)+c[0]*s*al; q[k+1]=q[k+1]*(1-al)+c[1]*s*al; q[k+2]=q[k+2]*(1-al)+c[2]*s*al;}}
-   tcx.putImageData(im,0,0);}
-  for(const o of OV)if(chk('m3'+o.slice(1)))tcx.drawImage(cache[o+'.png'],0,0);
+    if(c){q[k]=c[0]; q[k+1]=c[1]; q[k+2]=c[2]; q[k+3]=Math.round(255*(0.78*w+0.12));}}
+   vcx.putImageData(im,0,0);}
+  let temOv=cores; for(const o of OV)if(chk('m3'+o.slice(1))){vcx.drawImage(cache[o+'.png'],0,0); temOv=true;}
+  ovl.visible=temOv; vtx.needsUpdate=true; tick=0;
   tx.needsUpdate=true; mat.needsUpdate=true; ro.textContent='Arraste para girar, clique com o botão direito (ou dois dedos) e arraste para mover o mapa, role ou faça pinça para aproximar. Clique no relevo para ver a altitude.';}
  const ul=$('m3Cls');
  ul.innerHTML=CL.map((c,i)=>`<li><label><input type="checkbox" id="m3c${i}" checked><span class="m3-sw" style="background:${c.c}"></span><span class="m3-n"></span><span class="m3-km" id="m3k${i}"></span></label></li>`).join('');
@@ -164,7 +209,8 @@ export async function iniciar(){
  const v3=new THREE.Vector3();
  const sec=$('v-mapa3d');
  ren.setAnimationLoop(()=>{ if(!sec.classList.contains('on'))return; // parado quando a vista está fechada
-  ctl.update(); const dd=cam.position.distanceTo(ctl.target); ctl.maxPolarAngle=Math.min(Math.PI*0.47,Math.asin(Math.min(1,85/dd))); fog.near=Math.max(60,dd*0.9); fog.far=Math.max(200,dd*2.3); ren.render(scene,cam);
+  ctl.update(); const dd=cam.position.distanceTo(ctl.target); ctl.maxPolarAngle=Math.min(Math.PI*0.47,Math.asin(Math.min(1,85/dd))); fog.near=Math.max(60,dd*0.9); fog.far=Math.max(200,dd*2.3);
+  const tn=performance.now(); if(tn-tick>250){tick=tn; escolher();} ren.render(scene,cam);
   if(showL){const w=ren.domElement.clientWidth,h=ren.domElement.clientHeight, taken=[];
    const vS=fundo==='subbacias'||chk('m3_subbacias'), vR=chk('m3_nomes');
    for(const o of lab){v3.copy(o.v); v3.y*=ex; v3.project(cam); let vis=(o.k!=='sub'||vS)&&(o.k!=='rio'||vR)&&cam.position.distanceTo(o.v)<300&&v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05;
