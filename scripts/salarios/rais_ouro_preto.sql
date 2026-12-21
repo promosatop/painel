@@ -6,6 +6,7 @@
 -- Repositório: scripts/salarios/rais_ouro_preto.sql; depois rode scripts/gerar_salarios.py --rais.
 -- Medida: remuneração de dezembro (R$ nominais) dos vínculos ativos em 31/12,
 --         com 30 h semanais ou mais (jornada comparável). Também por hora.
+--         O recorte professores_40h usa todas as jornadas, padronizadas a 40 h.
 
 WITH base AS (
   SELECT
@@ -16,6 +17,7 @@ WITH base AS (
     CAST(natureza_juridica AS STRING) AS nj,
     SUBSTR(CAST(cnae_2 AS STRING), 1, 2) AS div,
     SUBSTR(CAST(cbo_2002 AS STRING), 1, 4) AS cbo4,
+    SUBSTR(CAST(cbo_2002 AS STRING), 1, 1) AS cbo1,
     SAFE_CAST(grau_instrucao_apos_2005 AS INT64) AS instr,
     CAST(sexo AS STRING) AS sexo
   FROM `basedosdados.br_me_rais.microdados_vinculos`
@@ -24,7 +26,7 @@ WITH base AS (
     AND id_municipio IN ('3146107', '3140001', '3131901')
     AND CAST(vinculo_ativo_3112 AS STRING) = '1'
 ),
-v AS (
+v0 AS (
   SELECT *,
     CASE
       WHEN nj IN ('1015','1040','1074','1104','1139','1163','1252') THEN 'Público federal'
@@ -49,8 +51,19 @@ v AS (
          WHEN instr >= 1 THEN 'Até médio incompleto' END AS escolaridade,
     SAFE_DIVIDE(rem, horas * 4.345) AS rem_hora
   FROM base
-  WHERE rem > 0 AND horas >= 30
+  WHERE rem > 0 AND horas > 0
 ),
+-- Todas as jornadas, salário padronizado a 40 h semanais (professores costumam ter jornadas menores)
+va AS (
+  SELECT municipio, ano, grupo, rem_hora, SAFE_DIVIDE(rem, horas) * 40 AS rem40,
+    CASE
+      WHEN cbo4 IN ('2311','2312','2313','2321','3311','3312','3313') THEN 'Professor da educação básica'
+      WHEN STARTS_WITH(cbo4, '234') THEN 'Professor do ensino superior'
+      WHEN escolaridade = 'Superior completo ou mais' AND NOT STARTS_WITH(cbo4, '23') AND NOT STARTS_WITH(cbo4, '33') THEN 'Outros profissionais com nível superior'
+    END AS tipo
+  FROM v0
+),
+v AS (SELECT * FROM v0 WHERE horas >= 30),
 cargos AS (
   SELECT *, CASE cbo4
       WHEN '2311' THEN 'Professor de educação infantil'
@@ -130,6 +143,31 @@ SELECT 'natureza_publica' AS recorte, municipio, ano, nj AS categoria, grupo AS 
   ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(90)], 2) AS p90,
   ROUND(APPROX_QUANTILES(rem_hora, 100)[OFFSET(50)], 2) AS mediana_hora
 FROM v WHERE STARTS_WITH(nj, '1') GROUP BY municipio, ano, nj, grupo HAVING COUNT(*) >= 10
+UNION ALL
+SELECT 'grupo_ocupacao' AS recorte, municipio, ano, grupo AS categoria,
+  CASE cbo1 WHEN '1' THEN 'Dirigentes e gerentes' WHEN '2' THEN 'Profissionais de nível superior'
+    WHEN '3' THEN 'Técnicos de nível médio' WHEN '4' THEN 'Trabalhadores administrativos'
+    WHEN '5' THEN 'Serviços e comércio' WHEN '6' THEN 'Agropecuária'
+    WHEN '7' THEN 'Produção e operação' WHEN '8' THEN 'Produção e operação'
+    WHEN '9' THEN 'Manutenção e reparação' ELSE 'Outras' END AS subcategoria,
+  COUNT(*) AS n, ROUND(AVG(rem), 2) AS media,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(10)], 2) AS p10,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(25)], 2) AS p25,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(50)], 2) AS mediana,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(75)], 2) AS p75,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(90)], 2) AS p90,
+  ROUND(APPROX_QUANTILES(rem_hora, 100)[OFFSET(50)], 2) AS mediana_hora
+FROM v GROUP BY municipio, ano, grupo, subcategoria HAVING COUNT(*) >= 10
+UNION ALL
+SELECT 'professores_40h' AS recorte, municipio, ano, tipo AS categoria, grupo AS subcategoria,
+  COUNT(*) AS n, ROUND(AVG(rem40), 2) AS media,
+  ROUND(APPROX_QUANTILES(rem40, 100)[OFFSET(10)], 2) AS p10,
+  ROUND(APPROX_QUANTILES(rem40, 100)[OFFSET(25)], 2) AS p25,
+  ROUND(APPROX_QUANTILES(rem40, 100)[OFFSET(50)], 2) AS mediana,
+  ROUND(APPROX_QUANTILES(rem40, 100)[OFFSET(75)], 2) AS p75,
+  ROUND(APPROX_QUANTILES(rem40, 100)[OFFSET(90)], 2) AS p90,
+  ROUND(APPROX_QUANTILES(rem_hora, 100)[OFFSET(50)], 2) AS mediana_hora
+FROM va WHERE tipo IS NOT NULL GROUP BY municipio, ano, tipo, grupo HAVING COUNT(*) >= 10
 UNION ALL
 SELECT 'total' AS recorte, municipio, ano, 'Todos os vínculos formais' AS categoria, '' AS subcategoria,
   COUNT(*) AS n, ROUND(AVG(rem), 2) AS media,

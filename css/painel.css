@@ -895,3 +895,5 @@ section.view>.grid{margin-top:20px}
 .sl-mdl{position:absolute;top:1px;width:3px;height:22px;margin-left:-1.5px;border-radius:2px;box-shadow:0 0 0 2px var(--surface-1)}
 .sl-ln{position:absolute;top:11px;height:2px;background:var(--axis,#999)}
 .sl-dot{position:absolute;top:6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;box-shadow:0 0 0 2px var(--surface-1);cursor:default}
+.sl-ref{position:absolute;top:-2px;bottom:-2px;width:0;border-left:2px dashed var(--text-secondary,#888);opacity:.7}
+.sl-refl{margin:6px 0 0}.sl-refl i{display:inline-block;width:14px;height:0;border-top:2px dashed var(--text-secondary,#888);margin-right:6px;vertical-align:3px}
