@@ -95,6 +95,15 @@ export async function iniciar(){
  const home=()=>{const f=Math.min(1.9,Math.max(1,1.25/(cam.aspect||1))); cam.position.set(-10*f,66*f,82*f); ctl.target.set(0,0.4,2); ctl.update();};
  const topv=()=>{cam.position.set(0,95,0.01); ctl.target.set(0,0,0); ctl.update();};
  $('m3Reset').onclick=home; $('m3Top').onclick=topv;
+ // celular: tela cheia (sem a API de tela cheia, que o iPhone não tem) e camadas em gaveta sobre o mapa
+ const m3=view.parentElement, mob=matchMedia('(max-width:860px)'); let cheiaAntes=false;
+ const cheia=on=>{m3.classList.toggle('m3-full',on); $('m3Full').setAttribute('aria-pressed',on); $('m3Full').setAttribute('aria-label',on?'Sair da tela cheia':'Tela cheia'); $('m3Full').title=on?'Sair da tela cheia':'Tela cheia'; document.documentElement.style.overflow=on?'hidden':''; if(!on)gaveta(false);};
+ const gaveta=on=>{if(on===m3.classList.contains('m3-sheet'))return; if(on){cheiaAntes=m3.classList.contains('m3-full'); cheia(true);} m3.classList.toggle('m3-sheet',on); $('m3Lay').setAttribute('aria-expanded',on); if(!on&&!cheiaAntes&&m3.classList.contains('m3-full'))cheia(false); if(on)$('m3SheetX').focus({preventScroll:true});};
+ $('m3Full').onclick=()=>cheia(!m3.classList.contains('m3-full')); $('m3Lay').onclick=()=>gaveta(true); $('m3SheetX').onclick=()=>{gaveta(false); $('m3Lay').focus({preventScroll:true});};
+ addEventListener('keydown',e=>{if(e.key!=='Escape')return; if(m3.classList.contains('m3-sheet'))gaveta(false); else if(m3.classList.contains('m3-full'))cheia(false);});
+ mob.addEventListener('change',()=>{if(!mob.matches)gaveta(false);});
+ $('m3RoX').onclick=()=>{$('m3RoBox').hidden=true;};
+ new MutationObserver(()=>{$('m3RoBox').hidden=false;}).observe($('m3Readout'),{childList:true,characterData:true,subtree:true});
 
  // composição das imagens: fundo + camadas por cima
  const on=CL.map(()=>true); let ano='2025', fundo='relevo';
@@ -193,7 +202,7 @@ export async function iniciar(){
    vcx.putImageData(im,0,0);}
   let temOv=cores; for(const o of OV)if(chk('m3'+o.slice(1))){vcx.drawImage(cache[o+'.png'],0,0); temOv=true;}
   contornos(); ovl.visible=temOv; vtx.needsUpdate=true; tick=0;
-  tx.needsUpdate=true; mat.needsUpdate=true; ro.textContent='Arraste para girar, clique com o botão direito (ou dois dedos) e arraste para mover o mapa, role ou faça pinça para aproximar. Clique no relevo para ver a altitude.';}
+  tx.needsUpdate=true; mat.needsUpdate=true; ro.textContent=matchMedia('(pointer:coarse)').matches?'Um dedo gira; dois dedos movem e aproximam. Toque no relevo para ver a altitude.':'Arraste para girar, clique com o botão direito e arraste para mover o mapa, role para aproximar. Clique no relevo para ver a altitude.';}
  const ul=$('m3Cls');
  ul.innerHTML=CL.map((c,i)=>`<li><label><input type="checkbox" id="m3c${i}" checked><span class="m3-sw" style="background:${c.c}"></span><span class="m3-n"></span><span class="m3-km" id="m3k${i}"></span></label></li>`).join('');
  CL.forEach((c,i)=>{ul.children[i].querySelector('.m3-n').textContent=c.n;});
@@ -296,10 +305,12 @@ export async function iniciar(){
   if(agOn.size){const w=ren.domElement.clientWidth,h=ren.domElement.clientHeight;
    for(const o of pins){if(!agOn.has(o.c))continue; v3.copy(o.v); v3.y*=ex; v3.project(cam); const vis=v3.z<1&&Math.abs(v3.x)<1.02&&Math.abs(v3.y)<1.02;
     o.d.style.display=vis?'':'none'; if(vis){o.d.style.left=((v3.x+1)/2*w)+'px'; o.d.style.top=((1-v3.y)/2*h)+'px';}}}
-  if(showL){const w=ren.domElement.clientWidth,h=ren.domElement.clientHeight, taken=[];
+  if(showL){const w=ren.domElement.clientWidth,h=ren.domElement.clientHeight, vr=view.getBoundingClientRect(), taken=[], peq=w<600;
+   for(const el of [view.querySelector('.m3-tools'),$('m3RoBox'),$('m3Lay')]){const r=el.getBoundingClientRect(); if(r.width)taken.push([r.left-vr.left-4,r.top-vr.top-4,r.right-vr.left+4,r.bottom-vr.top+4]);}
    const vS=fundo==='subbacias'||chk('m3_subbacias'), vR=chk('m3_nomes'), vC=chk('m3_cor');
-   for(const o of lab){v3.copy(o.v); v3.y*=ex; v3.project(cam); let vis=(o.k!=='sub'||(vS&&(fundo==='subbacias'||cam.position.distanceTo(o.v)<75)))&&(o.k!=='rio'||vR)&&(o.k!=='cor'||(vC&&cam.position.distanceTo(o.v)<25))&&cam.position.distanceTo(o.v)<300&&v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05;
-    if(vis){const x=(v3.x+1)/2*w, y=(1-v3.y)/2*h-4, bw=o.w||(o.w=o.d.offsetWidth||120), rr=[x-bw/2-2,y-24,x+bw/2+2,y];
+   for(const o of lab){v3.copy(o.v); v3.y*=ex; v3.project(cam); let vis=(o.k!=='sub'||(vS&&(fundo==='subbacias'||cam.position.distanceTo(o.v)<75)))&&(o.k!=='rio'||vR)&&(o.k!=='cor'||(vC&&cam.position.distanceTo(o.v)<25))&&cam.position.distanceTo(o.v)<(peq&&o.p>=2?60:300)&&v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05;
+    if(vis&&(!o.w||o.pq!==peq)){o.d.style.display=''; o.w=o.d.offsetWidth||120; o.hh=o.d.offsetHeight||22; o.pq=peq;}
+    if(vis){const x=(v3.x+1)/2*w, y=(1-v3.y)/2*h-4, bw=o.w, rr=[x-bw/2-2,y-o.hh-2,x+bw/2+2,y+2];
      if(taken.some(t=>rr[0]<t[2]&&rr[2]>t[0]&&rr[1]<t[3]&&rr[3]>t[1]))vis=false; else{taken.push(rr); o.d.style.left=x+'px'; o.d.style.top=y+'px';}}
     o.d.style.display=vis?'':'none';}}
  });
