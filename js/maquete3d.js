@@ -10,6 +10,12 @@ import {LineMaterial} from './lib/three/lines/LineMaterial.js';
 const P='assets/maquete3d/';
 const $=id=>document.getElementById(id);
 
+const sw=(c,t)=>`<li><span class="m3-sw" style="background:${c}"></span>${t}</li>`, ln=(c,t,x='')=>`<li><span class="m3-ln" style="border-color:${c};${x}"></span>${t}</li>`;
+const FLEG={ // legenda compacta sobre o mapa
+ relevo:['Altitude',`<div class="m3-bar" style="background:linear-gradient(90deg,#ffffe9,#feeeb0,#fec663,#f28c3b,#c25f29,#7d462b)"></div><div class="m3-ends"><span>600 m</span><span>1.950 m</span></div>`],
+ declividade:['Declividade',`<ul>${[['#edf8e9','Plano, 0–3%'],['#c7e9c0','Suave, 3–8%'],['#ffeda0','Ondulado, 8–20%'],['#fdae61','Forte, 20–45%'],['#d73027','Montanhoso, 45–75%'],['#67000d','Escarpado, >75%']].map(([c,t])=>sw(c,t)).join('')}</ul>`],
+ bacias:['Bacias',`<ul>${sw('#78aad7','São Francisco')}${sw('#78c8a0','Doce')}</ul>`],
+ subbacias:['Sub-bacias',''], neutro:['Relevo neutro','']};
 const LEG={
  relevo:`<div class="m3-bar" style="background:linear-gradient(90deg,#ffffe9,#feeeb0,#fec663,#f28c3b,#c25f29,#7d462b)"></div><div class="m3-ends"><span>600 m</span><span>1.150 m</span><span>1.950 m</span></div>`,
  declividade:`<ul>${[['#edf8e9','Plano (0 a 3%)'],['#c7e9c0','Suave ondulado (3 a 8%)'],['#ffeda0','Ondulado (8 a 20%)'],['#fdae61','Forte ondulado (20 a 45%)'],['#d73027','Montanhoso (45 a 75%)'],['#67000d','Escarpado (acima de 75%)']].map(([c,t])=>`<li><span class="m3-sw" style="background:${c}"></span>${t}</li>`).join('')}</ul><p>Classes de relevo da Embrapa.</p>`,
@@ -95,6 +101,27 @@ export async function iniciar(){
  const home=()=>{const f=Math.min(1.9,Math.max(1,1.25/(cam.aspect||1))); cam.position.set(-10*f,66*f,82*f); ctl.target.set(0,0.4,2); ctl.update();};
  const topv=()=>{cam.position.set(0,95,0.01); ctl.target.set(0,0,0); ctl.update();};
  $('m3Reset').onclick=home; $('m3Top').onclick=topv;
+ // voo suave da câmera até um ponto (atalho para os distritos)
+ let voo=null; const voar=(X,Y,dd)=>{const zz=zMesh(X,Y)*ex, a=50*Math.PI/180, t=new THREE.Vector3(wx(X),zz,wz(Y)), az=ctl.getAzimuthalAngle();
+  voo={t0:performance.now(),p0:cam.position.clone(),g0:ctl.target.clone(),g1:t,p1:new THREE.Vector3(t.x+dd*Math.sin(a)*Math.sin(az),zz+dd*Math.cos(a),t.z+dd*Math.sin(a)*Math.cos(az))};};
+ const DST=L.filter(o=>o.k==='sede'||o.k==='dist').sort((a,b)=>a.k==='sede'?-1:b.k==='sede'?1:a.n.localeCompare(b.n,'pt-BR'));
+ $('m3Ir').insertAdjacentHTML('beforeend',DST.map((o,i)=>`<option value="${i}"></option>`).join('')); DST.forEach((o,i)=>{$('m3Ir').options[i+1].textContent=o.n;});
+ $('m3Ir').addEventListener('change',e=>{const o=DST[+e.target.value]; e.target.value=''; if(!o)return; voar(o.x,o.y,o.k==='sede'?10:12); ro.textContent=o.n+(o.k==='dist'?' (distrito). Abra a ficha em Temas › Território › Distritos.':'.');});
+ $('m3Comp').onclick=()=>{const t=ctl.target, d=cam.position.distanceTo(t), ph=ctl.getPolarAngle(); voo={t0:performance.now(),p0:cam.position.clone(),g0:t.clone(),g1:t.clone(),p1:new THREE.Vector3(t.x,t.y+d*Math.cos(ph),t.z+d*Math.sin(ph))};};
+ const NICE=[0.05,0.1,0.2,0.5,1,2,5,10,20,50]; let escK='';
+ const escala=()=>{const h=view.clientHeight, d=cam.position.distanceTo(ctl.target), kmpx=2*d*Math.tan(cam.fov*Math.PI/360)/h; // km por pixel no centro (1 unidade = 1 km)
+  const alvo=kmpx*90, n=NICE.reduce((b,v)=>v<=alvo?v:b,NICE[0]), px=Math.round(n/kmpx), k=n+'|'+px; if(k===escK)return; escK=k;
+  const sc=$('m3Scale'); sc.firstChild.style.width=px+'px'; sc.lastChild.textContent=n<1?Math.round(n*1000)+' m':n.toLocaleString('pt-BR')+' km';};
+ const bussola=()=>{$('m3CompS').style.transform=`rotate(${ctl.getAzimuthalAngle()*180/Math.PI}deg)`;};
+ // celular: tela cheia (sem a API de tela cheia, que o iPhone não tem) e camadas em gaveta sobre o mapa
+ const m3=view.parentElement, mob=matchMedia('(max-width:860px)'); let cheiaAntes=false;
+ const cheia=on=>{m3.classList.toggle('m3-full',on); $('m3Full').setAttribute('aria-pressed',on); $('m3Full').setAttribute('aria-label',on?'Sair da tela cheia':'Tela cheia'); $('m3Full').title=on?'Sair da tela cheia':'Tela cheia'; document.documentElement.style.overflow=on?'hidden':''; if(!on)gaveta(false);};
+ const gaveta=on=>{if(on===m3.classList.contains('m3-sheet'))return; if(on){cheiaAntes=m3.classList.contains('m3-full'); cheia(true);} m3.classList.toggle('m3-sheet',on); $('m3Lay').setAttribute('aria-expanded',on); if(!on&&!cheiaAntes&&m3.classList.contains('m3-full'))cheia(false); if(on)$('m3SheetX').focus({preventScroll:true});};
+ $('m3Full').onclick=()=>cheia(!m3.classList.contains('m3-full')); $('m3Lay').onclick=()=>gaveta(true); $('m3SheetX').onclick=()=>{gaveta(false); $('m3Lay').focus({preventScroll:true});};
+ addEventListener('keydown',e=>{if(e.key!=='Escape')return; if(m3.classList.contains('m3-sheet'))gaveta(false); else if(m3.classList.contains('m3-full'))cheia(false);});
+ mob.addEventListener('change',()=>{if(!mob.matches)gaveta(false);});
+ $('m3RoX').onclick=()=>{$('m3RoBox').hidden=true;};
+ new MutationObserver(()=>{$('m3RoBox').hidden=false;}).observe($('m3Readout'),{childList:true,characterData:true,subtree:true});
 
  // composição das imagens: fundo + camadas por cima
  const on=CL.map(()=>true); let ano='2025', fundo='relevo';
@@ -193,7 +220,7 @@ export async function iniciar(){
    vcx.putImageData(im,0,0);}
   let temOv=cores; for(const o of OV)if(chk('m3'+o.slice(1))){vcx.drawImage(cache[o+'.png'],0,0); temOv=true;}
   contornos(); ovl.visible=temOv; vtx.needsUpdate=true; tick=0;
-  tx.needsUpdate=true; mat.needsUpdate=true; ro.textContent='Arraste para girar, clique com o botão direito (ou dois dedos) e arraste para mover o mapa, role ou faça pinça para aproximar. Clique no relevo para ver a altitude.';}
+  tx.needsUpdate=true; mat.needsUpdate=true; ro.textContent=matchMedia('(pointer:coarse)').matches?'Um dedo gira; dois dedos movem e aproximam. Toque no relevo para ver a altitude.':'Arraste para girar, clique com o botão direito e arraste para mover o mapa, role para aproximar. Clique no relevo para ver a altitude.';}
  const ul=$('m3Cls');
  ul.innerHTML=CL.map((c,i)=>`<li><label><input type="checkbox" id="m3c${i}" checked><span class="m3-sw" style="background:${c.c}"></span><span class="m3-n"></span><span class="m3-km" id="m3k${i}"></span></label></li>`).join('');
  CL.forEach((c,i)=>{ul.children[i].querySelector('.m3-n').textContent=c.n;});
@@ -204,10 +231,14 @@ export async function iniciar(){
  const setAno=a=>{ano=a; $('m3y2025').setAttribute('aria-pressed',a==='2025'); $('m3y1985').setAttribute('aria-pressed',a==='1985'); kms(); paint();};
  $('m3y2025').onclick=()=>setAno('2025'); $('m3y1985').onclick=()=>setAno('1985');
  const dica=()=>{$('m3Dica').textContent=(chk('m3_uso')||chk('m3_urb'))&&fundo!=='neutro'?'Dica: com o fundo "Relevo neutro" as cores do MapBiomas ficam mais fáceis de ler.':'';};
- const setFundo=k=>{fundo=k; document.querySelectorAll('#m3Fundo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k)); $('m3Leg').innerHTML=LEG[k]; dica(); paint();};
+ const fleg=()=>{const [t,h]=FLEG[fundo], o=[chk('m3_limite')&&ln('#ffd21f','Limite de Ouro Preto','box-shadow:0 1px 0 #1a1405'),(chk('m3_subbacias')||fundo==='subbacias')&&ln('#fff','Sub-bacias','box-shadow:0 0 0 1px #14202b'),chk('m3_rios')&&ln('#1f5faf','Rios'),chk('m3_cor')&&ln('#2fa8ff','Córregos com nome')+ln('#ff2d2d','Provavelmente cobertos')].filter(Boolean).join('');
+  $('m3FLegT').textContent=t; $('m3FLegB').innerHTML=h+(o?(h?'<hr>':'')+'<ul>'+o+'</ul>':'');};
+ if(matchMedia('(max-width:860px)').matches)$('m3FLeg').open=false;
+ const setFundo=k=>{fundo=k; document.querySelectorAll('#m3Fundo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k)); $('m3Leg').innerHTML=LEG[k]; dica(); fleg(); paint();};
  $('m3Fundo').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; if(chk('m3Sat')&&+$('m3SatOp').value>=80){$('m3SatOp').value=30; $('m3SatV').textContent='30%';} setFundo(b.dataset.k);});
  let satT=0; $('m3SatOp').addEventListener('input',e=>{$('m3SatV').textContent=e.target.value+'%'; if(!chk('m3Sat'))$('m3Sat').checked=true; clearTimeout(satT); satT=setTimeout(paint,60);});
  $('m3Sat').addEventListener('change',paint);
+ $('m3Ovl').addEventListener('change',fleg);
  $('m3Ovl').addEventListener('change',e=>{ if(e.target.id==='m3_cor'){corregos(e.target.checked); return;} if(e.target.id==='m3_uso'){$('m3Uso').hidden=!e.target.checked; if(e.target.checked&&fundo==='relevo'){setFundo('neutro');return;}} dica(); paint();});
  let ex=1.5; const setEx=v=>{ex=v; grp.scale.y=v; $('m3Exv').textContent=v.toFixed(1).replace('.',',')+'×';};
  $('m3Ex').addEventListener('input',e=>setEx(+e.target.value)); setEx(1.5);
@@ -291,15 +322,18 @@ export async function iniciar(){
   const ag=window.PSAgua3D; if(ag){window.PSAgua3D=null; ag.forEach(k=>{const i=$('m3Agua').querySelector(`[data-ag="${k}"]`); if(i&&!i.checked){i.checked=true; i.dispatchEvent(new Event('change',{bubbles:true}));}});}}; // vindo do tema Bacias e água
  new MutationObserver(()=>{if(sec.classList.contains('on')){aplica2d(); pedidoCor();}}).observe(sec,{attributes:true,attributeFilter:['class']}); aplica2d(); pedidoCor();
  ren.setAnimationLoop(()=>{ if(!sec.classList.contains('on'))return; // parado quando a vista está fechada
-  ctl.update(); const dd=cam.position.distanceTo(ctl.target); ctl.maxPolarAngle=Math.min(Math.PI*0.47,Math.asin(Math.min(1,85/dd))); fog.near=Math.max(60,dd*0.9); fog.far=Math.max(200,dd*2.3);
+  if(voo){const u=Math.min(1,(performance.now()-voo.t0)/700), e=u<.5?2*u*u:1-(-2*u+2)**2/2; ctl.enableDamping=false; cam.position.lerpVectors(voo.p0,voo.p1,e); ctl.target.lerpVectors(voo.g0,voo.g1,e); if(u>=1){voo=null; queueMicrotask(()=>{ctl.enableDamping=true;});}}
+  ctl.update(); bussola(); escala(); const dd=cam.position.distanceTo(ctl.target); ctl.maxPolarAngle=Math.min(Math.PI*0.47,Math.asin(Math.min(1,85/dd))); fog.near=Math.max(60,dd*0.9); fog.far=Math.max(200,dd*2.3);
   const tn=performance.now(); if(tn-tick>250){tick=tn; escolher();} ren.render(scene,cam);
   if(agOn.size){const w=ren.domElement.clientWidth,h=ren.domElement.clientHeight;
    for(const o of pins){if(!agOn.has(o.c))continue; v3.copy(o.v); v3.y*=ex; v3.project(cam); const vis=v3.z<1&&Math.abs(v3.x)<1.02&&Math.abs(v3.y)<1.02;
     o.d.style.display=vis?'':'none'; if(vis){o.d.style.left=((v3.x+1)/2*w)+'px'; o.d.style.top=((1-v3.y)/2*h)+'px';}}}
-  if(showL){const w=ren.domElement.clientWidth,h=ren.domElement.clientHeight, taken=[];
+  if(showL){const w=ren.domElement.clientWidth,h=ren.domElement.clientHeight, vr=view.getBoundingClientRect(), taken=[], peq=w<600;
+   for(const el of [view.querySelector('.m3-tools'),$('m3RoBox'),$('m3Lay'),$('m3FLeg'),view.querySelector('.m3-nav')]){const r=el.getBoundingClientRect(); if(r.width)taken.push([r.left-vr.left-4,r.top-vr.top-4,r.right-vr.left+4,r.bottom-vr.top+4]);}
    const vS=fundo==='subbacias'||chk('m3_subbacias'), vR=chk('m3_nomes'), vC=chk('m3_cor');
-   for(const o of lab){v3.copy(o.v); v3.y*=ex; v3.project(cam); let vis=(o.k!=='sub'||(vS&&(fundo==='subbacias'||cam.position.distanceTo(o.v)<75)))&&(o.k!=='rio'||vR)&&(o.k!=='cor'||(vC&&cam.position.distanceTo(o.v)<25))&&cam.position.distanceTo(o.v)<300&&v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05;
-    if(vis){const x=(v3.x+1)/2*w, y=(1-v3.y)/2*h-4, bw=o.w||(o.w=o.d.offsetWidth||120), rr=[x-bw/2-2,y-24,x+bw/2+2,y];
+   for(const o of lab){v3.copy(o.v); v3.y*=ex; v3.project(cam); let vis=(o.k!=='sub'||(vS&&(fundo==='subbacias'||cam.position.distanceTo(o.v)<75)))&&(o.k!=='rio'||vR)&&(o.k!=='cor'||(vC&&cam.position.distanceTo(o.v)<25))&&cam.position.distanceTo(o.v)<(peq&&o.p>=2?60:300)&&v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05;
+    if(vis&&(!o.w||o.pq!==peq)){o.d.style.display=''; o.w=o.d.offsetWidth||120; o.hh=o.d.offsetHeight||22; o.pq=peq;}
+    if(vis){const x=(v3.x+1)/2*w, y=(1-v3.y)/2*h-4, bw=o.w, rr=[x-bw/2-2,y-o.hh-2,x+bw/2+2,y+2];
      if(taken.some(t=>rr[0]<t[2]&&rr[2]>t[0]&&rr[1]<t[3]&&rr[3]>t[1]))vis=false; else{taken.push(rr); o.d.style.left=x+'px'; o.d.style.top=y+'px';}}
     o.d.style.display=vis?'':'none';}}
  });
