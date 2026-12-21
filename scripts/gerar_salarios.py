@@ -8,7 +8,7 @@ Entradas
 
 Saídas (sem nomes, CPF ou matrícula; grupos com menos de 10 pessoas são omitidos)
   dados/salarios_rais.csv     mediana, P25, P75 e média por recorte (RAIS)
-  dados/salarios_federais.csv mediana, P25, P75 e média por cargo (UFOP e IFMG)
+  dados/salarios_federais.csv P10, P25, mediana, P75, P90 e média por cargo (UFOP e IFMG)
 
 Os arquivos individuais da CGU são lidos em memória e apagados ao final; nada com
 identificação pessoal é gravado no repositório.
@@ -67,8 +67,9 @@ def siape(ym):
         ref = f'{m.ANO.iloc[0]}-{m.MES.iloc[0]}'
 
         def ag(g):
-            return pd.Series({'n': len(g), 'media': g.bruta.mean(), 'p25': g.bruta.quantile(.25),
-                              'mediana': g.bruta.median(), 'p75': g.bruta.quantile(.75),
+            return pd.Series({'n': len(g), 'media': g.bruta.mean(), 'p10': g.bruta.quantile(.10),
+                              'p25': g.bruta.quantile(.25), 'mediana': g.bruta.median(),
+                              'p75': g.bruta.quantile(.75), 'p90': g.bruta.quantile(.90),
                               'mediana_indenizatorias': g.indeniz.median()}).round(2)
         a = m.groupby('orgao')[['bruta', 'indeniz']].apply(ag).reset_index().assign(cargo='Todos os cargos')
         b = m.groupby(['orgao', 'DESCRICAO_CARGO'])[['bruta', 'indeniz']].apply(ag).reset_index() \
@@ -78,7 +79,7 @@ def siape(ym):
         t['n'] = t.n.astype(int)
         t.insert(0, 'referencia', ref)
         t = t.sort_values(['orgao', 'n'], ascending=[True, False])
-        t[['referencia', 'orgao', 'cargo', 'n', 'media', 'p25', 'mediana', 'p75', 'mediana_indenizatorias']] \
+        t[['referencia', 'orgao', 'cargo', 'n', 'media', 'p10', 'p25', 'mediana', 'p75', 'p90', 'mediana_indenizatorias']] \
             .to_csv(os.path.join(DADOS, 'salarios_federais.csv'), index=False)
         print('salarios_federais.csv:', len(t), 'linhas; referência', ref)
     finally:

@@ -73,49 +73,71 @@ cargos AS (
 )
 SELECT 'grupo' AS recorte, municipio, ano, grupo AS categoria, '' AS subcategoria,
   COUNT(*) AS n, ROUND(AVG(rem), 2) AS media,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(10)], 2) AS p10,
   ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(25)], 2) AS p25,
   ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(50)], 2) AS mediana,
   ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(75)], 2) AS p75,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(90)], 2) AS p90,
   ROUND(APPROX_QUANTILES(rem_hora, 100)[OFFSET(50)], 2) AS mediana_hora
 FROM v GROUP BY municipio, ano, grupo HAVING COUNT(*) >= 10
 UNION ALL
-SELECT 'setor_escolaridade', municipio, ano, setor, escolaridade,
-  COUNT(*), ROUND(AVG(rem), 2),
-  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(25)], 2),
-  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(50)], 2),
-  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(75)], 2),
-  ROUND(APPROX_QUANTILES(rem_hora, 100)[OFFSET(50)], 2)
+SELECT 'setor' AS recorte, municipio, ano, setor AS categoria, '' AS subcategoria,
+  COUNT(*) AS n, ROUND(AVG(rem), 2) AS media,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(10)], 2) AS p10,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(25)], 2) AS p25,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(50)], 2) AS mediana,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(75)], 2) AS p75,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(90)], 2) AS p90,
+  ROUND(APPROX_QUANTILES(rem_hora, 100)[OFFSET(50)], 2) AS mediana_hora
+FROM v GROUP BY municipio, ano, setor HAVING COUNT(*) >= 10
+UNION ALL
+SELECT 'setor_escolaridade' AS recorte, municipio, ano, setor AS categoria, escolaridade AS subcategoria,
+  COUNT(*) AS n, ROUND(AVG(rem), 2) AS media,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(10)], 2) AS p10,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(25)], 2) AS p25,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(50)], 2) AS mediana,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(75)], 2) AS p75,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(90)], 2) AS p90,
+  ROUND(APPROX_QUANTILES(rem_hora, 100)[OFFSET(50)], 2) AS mediana_hora
 FROM v WHERE escolaridade IS NOT NULL GROUP BY municipio, ano, setor, escolaridade HAVING COUNT(*) >= 10
 UNION ALL
-SELECT 'setor_sexo', municipio, ano, setor, CASE sexo WHEN '1' THEN 'Homens' WHEN '2' THEN 'Mulheres' END,
-  COUNT(*), ROUND(AVG(rem), 2),
-  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(25)], 2),
-  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(50)], 2),
-  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(75)], 2),
-  ROUND(APPROX_QUANTILES(rem_hora, 100)[OFFSET(50)], 2)
+SELECT 'setor_sexo' AS recorte, municipio, ano, setor AS categoria, CASE sexo WHEN '1' THEN 'Homens' WHEN '2' THEN 'Mulheres' END AS subcategoria,
+  COUNT(*) AS n, ROUND(AVG(rem), 2) AS media,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(10)], 2) AS p10,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(25)], 2) AS p25,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(50)], 2) AS mediana,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(75)], 2) AS p75,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(90)], 2) AS p90,
+  ROUND(APPROX_QUANTILES(rem_hora, 100)[OFFSET(50)], 2) AS mediana_hora
 FROM v WHERE sexo IN ('1','2') GROUP BY municipio, ano, setor, sexo HAVING COUNT(*) >= 10
 UNION ALL
-SELECT 'cargo_setor', municipio, ano, cargo, setor,
-  COUNT(*), ROUND(AVG(rem), 2),
-  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(25)], 2),
-  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(50)], 2),
-  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(75)], 2),
-  ROUND(APPROX_QUANTILES(rem_hora, 100)[OFFSET(50)], 2)
+SELECT 'cargo_setor' AS recorte, municipio, ano, cargo AS categoria, setor AS subcategoria,
+  COUNT(*) AS n, ROUND(AVG(rem), 2) AS media,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(10)], 2) AS p10,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(25)], 2) AS p25,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(50)], 2) AS mediana,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(75)], 2) AS p75,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(90)], 2) AS p90,
+  ROUND(APPROX_QUANTILES(rem_hora, 100)[OFFSET(50)], 2) AS mediana_hora
 FROM cargos WHERE cargo IS NOT NULL GROUP BY municipio, ano, cargo, setor HAVING COUNT(*) >= 10
 UNION ALL
-SELECT 'natureza_publica', municipio, ano, nj, grupo,
-  COUNT(*), ROUND(AVG(rem), 2),
-  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(25)], 2),
-  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(50)], 2),
-  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(75)], 2),
-  ROUND(APPROX_QUANTILES(rem_hora, 100)[OFFSET(50)], 2)
+SELECT 'natureza_publica' AS recorte, municipio, ano, nj AS categoria, grupo AS subcategoria,
+  COUNT(*) AS n, ROUND(AVG(rem), 2) AS media,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(10)], 2) AS p10,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(25)], 2) AS p25,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(50)], 2) AS mediana,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(75)], 2) AS p75,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(90)], 2) AS p90,
+  ROUND(APPROX_QUANTILES(rem_hora, 100)[OFFSET(50)], 2) AS mediana_hora
 FROM v WHERE STARTS_WITH(nj, '1') GROUP BY municipio, ano, nj, grupo HAVING COUNT(*) >= 10
 UNION ALL
-SELECT 'total', municipio, ano, 'Todos os vínculos formais', '',
-  COUNT(*), ROUND(AVG(rem), 2),
-  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(25)], 2),
-  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(50)], 2),
-  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(75)], 2),
-  ROUND(APPROX_QUANTILES(rem_hora, 100)[OFFSET(50)], 2)
-FROM v GROUP BY municipio, ano
+SELECT 'total' AS recorte, municipio, ano, 'Todos os vínculos formais' AS categoria, '' AS subcategoria,
+  COUNT(*) AS n, ROUND(AVG(rem), 2) AS media,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(10)], 2) AS p10,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(25)], 2) AS p25,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(50)], 2) AS mediana,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(75)], 2) AS p75,
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(90)], 2) AS p90,
+  ROUND(APPROX_QUANTILES(rem_hora, 100)[OFFSET(50)], 2) AS mediana_hora
+FROM v GROUP BY municipio, ano HAVING COUNT(*) >= 10
 ORDER BY recorte, municipio, ano, categoria, subcategoria;
