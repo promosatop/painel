@@ -295,7 +295,7 @@ export async function iniciar(){
   $('m3FLegT').textContent=t; $('m3FLegB').innerHTML=h+(o?(h?'<hr>':'')+'<ul>'+o+'</ul>':'');};
  if(matchMedia('(max-width:860px)').matches)$('m3FLeg').open=false;
  const setFundo=k=>{fundo=k; document.querySelectorAll('#m3Fundo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k)); $('m3Leg').innerHTML=LEG[k]; dica(); fleg(); paint();};
- $('m3Fundo').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; if(chk('m3Sat')&&+$('m3SatOp').value>=80){$('m3SatOp').value=30; $('m3SatV').textContent='30%';} setFundo(b.dataset.k);});
+ $('m3Fundo').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; setFundo(b.dataset.k);});
  let satT=0; $('m3SatOp').addEventListener('input',e=>{$('m3SatV').textContent=e.target.value+'%'; if(!chk('m3Sat'))$('m3Sat').checked=true; clearTimeout(satT); satT=setTimeout(paint,60);});
  $('m3Sat').addEventListener('change',paint);
  $('m3Ovl').addEventListener('change',fleg);
