@@ -6,6 +6,8 @@ import {OrbitControls} from './lib/three/OrbitControls.js';
 import {Line2} from './lib/three/lines/Line2.js';
 import {LineGeometry} from './lib/three/lines/LineGeometry.js';
 import {LineMaterial} from './lib/three/lines/LineMaterial.js';
+import {LineSegments2} from './lib/three/lines/LineSegments2.js';
+import {LineSegmentsGeometry} from './lib/three/lines/LineSegmentsGeometry.js';
 
 const P='assets/maquete3d/';
 const $=id=>document.getElementById(id);
@@ -177,7 +179,7 @@ export async function iniciar(){
   if(tiles.size>LIM){[...tiles].filter(([kk,o])=>!o.me.visible).sort((a,b)=>a[1].uso-b[1].uso).slice(0,tiles.size-LIM).forEach(([kk,o])=>{grp.remove(o.me); o.me.geometry.dispose(); o.me.material.dispose(); o.t.dispose(); o.t.image.close&&o.t.image.close(); tiles.delete(kk);});}};
  const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
  const chk=id=>$(id).checked;
- const USO=['mascara_moldura.png','uso_1985.png','uso_2025.png'], OV=['o_rios','o_divisor']; // limite e sub-bacias são linhas vetoriais (ver contornos)
+ const USO=['mascara_moldura.png','uso_1985.png','uso_2025.png'], OV=['o_divisor']; // limite, sub-bacias e rios são linhas vetoriais (ver contornos)
  // contornos vetoriais nítidos (largura em pixels): limite do município e sub-bacias, sobre o relevo
  const LIMV=await (await fetch(P+'limite.json?v=1')).json(), linMats=[];
  const zM=(X,Y)=>{const fx=(X-M.x0)/cellM, fy=(M.y1-Y)/cellM; if(fx<0||fy<0||fx>nx-1||fy>ny-1)return (ezat(X,Y)-base)*km; const a=Math.min(nx-2,Math.floor(fx)), b=Math.min(ny-2,Math.floor(fy)), u=fx-a, v=fy-b, q=b*nx+a, h=k=>gp[3*k+1];
@@ -188,7 +190,20 @@ export async function iniciar(){
  for(const r of LIMV){gLim.add(contorno(r,0x1a1405,7,6)); gLim.add(contorno(r,0xffd21f,3.6,7));}
  for(const s of SBJ)for(const r of s.g){gSub.add(contorno(r,0x14202b,3.6,4)); gSub.add(contorno(r,0xffffff,1.6,5));}
  grp.add(gSub); grp.add(gLim);
- const contornos=()=>{gLim.visible=chk('m3_limite'); gSub.visible=chk('m3_subbacias');};
+ // rios traçados pelo relevo de 15 m (assets/maquete3d/rios.json), largura conforme a área drenada; batem com os fundos de vale do relevo e da imagem
+ const gRio=new THREE.Group(), rioC=[[],[],[],[]]; grp.add(gRio);
+ fetch(P+'rios.json?v=1').then(x=>x.json()).then(RJ=>{
+  const EST=[[0x56b4ff,1.2,0,0],[0x3aa2ff,1.9,0,0],[0x2b93ff,2.8,0x0a2a47,5],[0x1f86ff,3.8,0x0a2a47,6.4]];
+  RJ.c.forEach((tr,ci)=>{const p=[];
+   for(const v of tr){let X=RJ.x0+v[0], Y=RJ.y1-v[1], zp=zM(X,Y)+0.008;
+    for(let k=2;k<v.length;k+=2){const X1=X+v[k], Y1=Y-v[k+1], n=Math.max(1,Math.ceil(Math.hypot(v[k],v[k+1])/60));
+     for(let t=1;t<=n;t++){const x=X+(X1-X)*t/n, y=Y+(Y1-Y)*t/n, z=zM(x,y)+0.008; p.push(wx(X+(X1-X)*(t-1)/n),zp,wz(Y-(Y-Y1)*(t-1)/n),wx(x),z,wz(y)); zp=z;}
+     X=X1; Y=Y1;}}
+   const ge=new LineSegmentsGeometry(); ge.setPositions(p); const fw=view.clientWidth<600?0.75:1, [cor,px0,hc,hpx0]=EST[ci], px=px0*fw, hpx=hpx0*fw;
+   if(hc){const mh=new LineMaterial({color:hc,linewidth:hpx,transparent:true,opacity:.85,depthWrite:false}); linMats.push(mh); const lh=new LineSegments2(ge,mh); lh.renderOrder=2; gRio.add(lh); rioC[ci].push(lh);}
+   const m=new LineMaterial({color:cor,linewidth:px,transparent:true,depthWrite:false}); linMats.push(m); const l=new LineSegments2(ge,m); l.renderOrder=3; gRio.add(l); rioC[ci].push(l);});
+  linMats.forEach(m=>m.resolution.set(view.clientWidth||1,view.clientHeight||1)); contornos();});
+ const contornos=()=>{gLim.visible=chk('m3_limite'); gSub.visible=chk('m3_subbacias'); gRio.visible=chk('m3_rios');};
  const ro=$('m3Readout'); let job=0, fc=null, fcx=null, mask=null;
  async function paint(){ const my=++job; ro.textContent='Montando as camadas…';
   const cores=chk('m3_uso')||chk('m3_urb');
@@ -231,7 +246,7 @@ export async function iniciar(){
  const setAno=a=>{ano=a; $('m3y2025').setAttribute('aria-pressed',a==='2025'); $('m3y1985').setAttribute('aria-pressed',a==='1985'); kms(); paint();};
  $('m3y2025').onclick=()=>setAno('2025'); $('m3y1985').onclick=()=>setAno('1985');
  const dica=()=>{$('m3Dica').textContent=(chk('m3_uso')||chk('m3_urb'))&&fundo!=='neutro'?'Dica: com o fundo "Relevo neutro" as cores do MapBiomas ficam mais fáceis de ler.':'';};
- const fleg=()=>{const [t,h]=FLEG[fundo], o=[chk('m3_limite')&&ln('#ffd21f','Limite de Ouro Preto','box-shadow:0 1px 0 #1a1405'),(chk('m3_subbacias')||fundo==='subbacias')&&ln('#fff','Sub-bacias','box-shadow:0 0 0 1px #14202b'),chk('m3_rios')&&ln('#1f5faf','Rios'),chk('m3_cor')&&ln('#2fa8ff','Córregos com nome')+ln('#ff2d2d','Provavelmente cobertos')].filter(Boolean).join('');
+ const fleg=()=>{const [t,h]=FLEG[fundo], o=[chk('m3_limite')&&ln('#ffd21f','Limite de Ouro Preto','box-shadow:0 1px 0 #1a1405'),(chk('m3_subbacias')||fundo==='subbacias')&&ln('#fff','Sub-bacias','box-shadow:0 0 0 1px #14202b'),chk('m3_rios')&&ln('#2b93ff','Rios','box-shadow:0 0 0 1px #0a2a47'),chk('m3_cor')&&ln('#2fa8ff','Córregos com nome')+ln('#ff2d2d','Provavelmente cobertos')].filter(Boolean).join('');
   $('m3FLegT').textContent=t; $('m3FLegB').innerHTML=h+(o?(h?'<hr>':'')+'<ul>'+o+'</ul>':'');};
  if(matchMedia('(max-width:860px)').matches)$('m3FLeg').open=false;
  const setFundo=k=>{fundo=k; document.querySelectorAll('#m3Fundo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k)); $('m3Leg').innerHTML=LEG[k]; dica(); fleg(); paint();};
@@ -323,7 +338,8 @@ export async function iniciar(){
  new MutationObserver(()=>{if(sec.classList.contains('on')){aplica2d(); pedidoCor();}}).observe(sec,{attributes:true,attributeFilter:['class']}); aplica2d(); pedidoCor();
  ren.setAnimationLoop(()=>{ if(!sec.classList.contains('on'))return; // parado quando a vista está fechada
   if(voo){const u=Math.min(1,(performance.now()-voo.t0)/700), e=u<.5?2*u*u:1-(-2*u+2)**2/2; ctl.enableDamping=false; cam.position.lerpVectors(voo.p0,voo.p1,e); ctl.target.lerpVectors(voo.g0,voo.g1,e); if(u>=1){voo=null; queueMicrotask(()=>{ctl.enableDamping=true;});}}
-  ctl.update(); bussola(); escala(); const dd=cam.position.distanceTo(ctl.target); ctl.maxPolarAngle=Math.min(Math.PI*0.47,Math.asin(Math.min(1,85/dd))); fog.near=Math.max(60,dd*0.9); fog.far=Math.max(200,dd*2.3);
+  ctl.update(); bussola(); escala(); const dd=cam.position.distanceTo(ctl.target);
+  { const f=view.clientWidth<600?0.6:1; rioC[0].forEach(o=>o.visible=dd<45*f); rioC[1].forEach(o=>o.visible=dd<(f<1?200:110)); } // córregos pequenos aparecem ao aproximar ctl.maxPolarAngle=Math.min(Math.PI*0.47,Math.asin(Math.min(1,85/dd))); fog.near=Math.max(60,dd*0.9); fog.far=Math.max(200,dd*2.3);
   const tn=performance.now(); if(tn-tick>250){tick=tn; escolher();} ren.render(scene,cam);
   if(agOn.size){const w=ren.domElement.clientWidth,h=ren.domElement.clientHeight;
    for(const o of pins){if(!agOn.has(o.c))continue; v3.copy(o.v); v3.y*=ex; v3.project(cam); const vis=v3.z<1&&Math.abs(v3.x)<1.02&&Math.abs(v3.y)<1.02;
