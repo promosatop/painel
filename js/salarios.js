@@ -7,7 +7,7 @@ var NOMEPUB={'Público federal':'UFOP','Público municipal: Prefeitura e autarqu
 var SM={2015:788,2016:880,2017:937,2018:954,2019:998,2020:1045,2021:1100,2022:1212,2023:1320,2024:1412,2025:1518,2026:1621};
 var ESC=['Até médio incompleto','Médio completo ou superior incompleto','Superior completo ou mais'];
 var ESCN={'Até médio incompleto':'Até o médio incompleto','Médio completo ou superior incompleto':'Médio completo','Superior completo ou mais':'Superior completo'};
-function rot(g){if(NOMEPUB[g])return NOMEPUB[g];var l=g==='Privado sem fins lucrativos'?'Entidades sem fins lucrativos':g.replace(/^Privado: /,'');return l.charAt(0).toUpperCase()+l.slice(1);}
+function rot(g){if(NOMEPUB[g])return NOMEPUB[g];var l=g==='Privado sem fins lucrativos'?'Entidades sem fins lucrativos':g==='Privado: educação'?'Escolas e faculdades privadas':g.replace(/^Privado: /,'');return l.charAt(0).toUpperCase()+l.slice(1);}
 function setorDe(g){return /^Privado/.test(g)?'Privado':'Público';}
 function brl(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR');}
 function mil(v){return 'R$ '+(v/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' mil';}
@@ -91,7 +91,7 @@ function go(){
   tabela('t-slEmp',HEAD,P.concat(V).map(function(x){return lt(x.r,x.label);}).concat(tot?[lt(tot,'Todos os vínculos formais')]:[]));
   // ---- perguntas do debate
   var GO=qa('grupo_ocupacao');
-  function porGrupo(rows,ord){return rows.filter(function(r){return !/Câmara|outros$/.test(r.categoria);}).sort(function(x,y){return y.mediana-x.mediana;}).map(function(r){return {label:rot(r.categoria),setor:setorDe(r.categoria),r:r,tit:rot(r.categoria)+(ord?', '+ord.toLowerCase():'')};});}
+  function porGrupo(rows,ord,k){k=k||'categoria';return rows.filter(function(r){return !/Câmara|outros$/.test(r[k])&&r.n>=20;}).sort(function(x,y){return y.mediana-x.mediana;}).map(function(r){return {label:rot(r[k]),setor:setorDe(r[k]),r:r,tit:rot(r[k])+(ord?', '+ord.toLowerCase():'')};});}
   var qg=document.getElementById('slQGer');
   if(GO.length&&qg){var oc=['Dirigentes e gerentes','Profissionais de nível superior','Produção e operação'],gg=[];
    oc.forEach(function(o){var it=porGrupo(GO.filter(function(r){return r.subcategoria===o;}),o);if(it.length)gg.push({titulo:o,itens:it});});
@@ -101,13 +101,14 @@ function go(){
    var tx=document.getElementById('slQGerT');if(tx&&gx)tx.innerHTML='Na indústria extrativa, a mediana de dirigentes e gerentes é de <b>'+mil(gx.mediana)+'</b>, e 1 em cada 10 ganha mais de '+mil(gx.p90)+'.'+(gp?' No setor privado não mineral, o maior valor é o de '+esc(rot(gp.categoria).toLowerCase())+', com '+mil(gp.mediana)+'.':'')+' Compare também os operadores da produção: é aí que se vê se a mineração paga bem para a maioria, e não só no topo.';}
   var PR=qa('professores_40h'),qp=document.getElementById('slQProf');
   if(PR.length&&qp){var tp=['Professor da educação básica','Professor do ensino superior','Outros profissionais com nível superior'],gp2=[];
-   tp.forEach(function(o){var it=porGrupo(PR.filter(function(r){return r.categoria===o;}),o);if(it.length)gp2.push({titulo:o,itens:it});});
+   var OUT=/Prefeitura|Público federal|indústria extrativa|outros serviços|comércio/;
+   tp.forEach(function(o){var it=porGrupo(PR.filter(function(r){return r.categoria===o&&(o!=='Outros profissionais com nível superior'||OUT.test(r.subcategoria));}),o,'subcategoria');if(it.length)gp2.push({titulo:o,itens:it});});
    var PISO={2024:4580.57,2025:4867.77,2026:5130.63};
    boxplots('slQProf',gp2,PISO[ano]?{v:PISO[ano],t:'Piso nacional do magistério em '+ano+' ('+brl(PISO[ano])+' por 40 horas)'}:null);qp.closest('.card').hidden=false;
    tabela('t-slQProf',HEAD,gp2.reduce(function(a,g){g.itens.forEach(function(x){a.push(lt(x.r,g.titulo+' · '+x.label));});return a;},[]));
    var pm=PR.filter(function(r){return r.categoria==='Professor da educação básica'&&/Prefeitura/.test(r.subcategoria);})[0],om=PR.filter(function(r){return r.categoria==='Outros profissionais com nível superior'&&/Prefeitura/.test(r.subcategoria);})[0];
    var viz=['Mariana','Itabirito'].map(function(m){var r=R.filter(function(x){return x.recorte==='professores_40h'&&x.municipio===m&&x.ano===ano&&x.categoria==='Professor da educação básica'&&/Prefeitura/.test(x.subcategoria);})[0];return r?m+', '+mil(r.mediana):null;}).filter(Boolean);
-   var tx2=document.getElementById('slQProfT');if(tx2&&pm)tx2.innerHTML='Padronizado para 40 horas, o professor da rede municipal tem mediana de <b>'+mil(pm.mediana)+'</b>'+(PISO[ano]?', '+f1(pm.mediana/PISO[ano])+' vez o piso nacional':'')+'.'+(om?' Os demais servidores municipais com nível superior têm mediana de '+mil(om.mediana)+': o professor ganha '+Math.round(pm.mediana/om.mediana*100)+'% disso. O Plano Nacional de Educação tem como meta igualar essas duas remunerações.':'')+(viz.length?' Nos municípios vizinhos, a mediana do professor municipal é: '+viz.join('; ')+'.':'');}
+   var tx2=document.getElementById('slQProfT');if(tx2&&pm)tx2.innerHTML='Padronizado para 40 horas, o professor da rede municipal tem mediana de <b>'+mil(pm.mediana)+'</b>'+(PISO[ano]?', '+f1(pm.mediana/PISO[ano])+' vez o piso nacional':'')+'.'+(om?' Os demais servidores municipais com nível superior têm mediana de '+mil(om.mediana)+': o professor recebe o equivalente a '+Math.round(pm.mediana/om.mediana*100)+'% disso. O Plano Nacional de Educação tem como meta igualar essas duas remunerações.':'')+(viz.length?' Nos municípios vizinhos, a mediana do professor municipal é: '+viz.join('; ')+'.':'');}
   // ---- série em salários mínimos
   var anos=R.filter(function(r){return r.recorte==='total'&&r.municipio==='Ouro Preto';}).map(function(r){return r.ano;}).sort();
   var ser=['Ouro Preto','Mariana','Itabirito'].map(function(m,i){return {name:m,color:['--s1','--s2','--s3'][i],values:anos.map(function(y){var r=R.filter(function(x){return x.recorte==='total'&&x.municipio===m&&x.ano===y;})[0];return r&&SM[y]?Math.round(r.mediana/SM[y]*100)/100:null;})};});
