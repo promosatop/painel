@@ -47,7 +47,7 @@ function halteres(id,pares){
    '<span class="sl-ln" style="'+span(a,b,mx)+'"></span>'+
    '<span class="sl-dot" data-k="'+i+'-priv" style="left:'+pct(p.priv.mediana,mx)+';background:var(--s1)"></span>'+
    '<span class="sl-dot" data-k="'+i+'-pub" style="left:'+pct(p.pub.mediana,mx)+';background:var(--s3)"></span></div>'+
-   '<div class="sl-v">×'+f1(p.pub.mediana/p.priv.mediana)+'</div></div>';});
+   '<div class="sl-v"></div></div>';});
  h.innerHTML=s+eixo(mx);
  hover(h,'.sl-dot',function(el){var k=el.dataset.k.split('-'),p=pares[+k[0]];return k[1]==='pub'?{r:p.pub,tit:p.label+', setor público'}:{r:p.priv,tit:p.label+', setor privado'};});
 }
@@ -78,17 +78,18 @@ function go(){
   // ---- mesmo cargo
   var cg={};qa('cargo_setor').forEach(function(r){(cg[r.categoria]=cg[r.categoria]||{})[r.subcategoria]=r;});
   var pares=Object.keys(cg).filter(function(k){return cg[k]['Público']&&cg[k]['Privado'];}).map(function(k){return {label:k,pub:cg[k]['Público'],priv:cg[k]['Privado']};})
-   .sort(function(x,y){return y.pub.mediana/y.priv.mediana-x.pub.mediana/x.priv.mediana;});
+   .sort(function(x,y){return x.label.localeCompare(y.label,'pt-BR');});
   halteres('slCargo',pares);
   tabela('t-slCargo',['Cargo','Setor','Vínculos','P25','Mediana','P75'],pares.reduce(function(a,p){[['Público',p.pub],['Privado',p.priv]].forEach(function(z){a.push([esc(p.label),z[0],int(z[1].n),brl(z[1].p25),brl(z[1].mediana),brl(z[1].p75)]);});return a;},[]));
   // ---- por empregador e setor
   var ifmg=F.filter(function(r){return r.orgao==='IFMG, campus Ouro Preto'&&r.cargo==='Todos os cargos';})[0];
-  var P=qa('grupo').filter(function(r){return !/^Privado/.test(r.categoria);}).map(function(r){return {label:NOMEPUB[r.categoria]||r.categoria,setor:'Público',r:r,tit:(NOMEPUB[r.categoria]||r.categoria)+' (RAIS, dez/'+ano+')'};});
+  var P=qa('grupo').filter(function(r){return !/^Privado/.test(r.categoria)&&!/Câmara|outros$/.test(r.categoria);}).map(function(r){return {label:NOMEPUB[r.categoria]||r.categoria,setor:'Público',r:r,tit:(NOMEPUB[r.categoria]||r.categoria)+' (RAIS, dez/'+ano+')'};});
   if(ifmg)P.push({label:'IFMG, campus Ouro Preto*',setor:'Público',r:ifmg,tit:'IFMG, campus Ouro Preto (Portal da Transparência, '+ifmg.referencia.split('-').reverse().join('/')+')'});
   P.sort(function(x,y){return y.r.mediana-x.r.mediana;});
   var V=qa('grupo').filter(function(r){return /^Privado/.test(r.categoria);}).sort(function(x,y){return y.mediana-x.mediana;}).map(function(r){var l=r.categoria==='Privado sem fins lucrativos'?'Entidades sem fins lucrativos':r.categoria.replace(/^Privado: /,'');l=l.charAt(0).toUpperCase()+l.slice(1);return {label:l,setor:'Privado',r:r,tit:l+' (setor privado)'};});
   boxplots('slEmp',[{titulo:'Setor público',itens:P},{titulo:'Setor privado',itens:V}]);
-  tabela('t-slEmp',HEAD,P.concat(V).map(function(x){return lt(x.r,x.label);}).concat(tot?[lt(tot,'Todos os vínculos formais')]:[]));
+  var CAM=qa('grupo').filter(function(r){return /Câmara/.test(r.categoria);}).map(function(r){return {label:'Câmara Municipal (a conferir)',r:r};});
+  tabela('t-slEmp',HEAD,P.concat(V).concat(CAM).map(function(x){return lt(x.r,x.label);}).concat(tot?[lt(tot,'Todos os vínculos formais')]:[]));
   // ---- série em salários mínimos
   var anos=R.filter(function(r){return r.recorte==='total'&&r.municipio==='Ouro Preto';}).map(function(r){return r.ano;}).sort();
   var ser=['Ouro Preto','Mariana','Itabirito'].map(function(m,i){return {name:m,color:['--s1','--s2','--s3'][i],values:anos.map(function(y){var r=R.filter(function(x){return x.recorte==='total'&&x.municipio===m&&x.ano===y;})[0];return r&&SM[y]?Math.round(r.mediana/SM[y]*100)/100:null;})};});
@@ -98,13 +99,9 @@ function go(){
   var mar=R.filter(function(r){return r.recorte==='total'&&r.ano===ano&&r.municipio==='Mariana';})[0],ita=R.filter(function(r){return r.recorte==='total'&&r.ano===ano&&r.municipio==='Itabirito';})[0];
   var sp=q('setor_escolaridade','Público','Superior completo ou mais'),sv=q('setor_escolaridade','Privado','Superior completo ou mais');
   var T=document.getElementById('slTiles'),t=function(v,l,r){return '<div class="tile"><div class="v">'+v+'</div><div class="l">'+l+'</div><div class="r">'+r+'</div></div>';};
-  T.innerHTML=(tot?t(mil(tot.mediana),'é o salário mediano do emprego formal em Ouro Preto ('+ano+'): metade ganha menos que isso'+(mar&&ita?'; em Mariana, '+mil(mar.mediana)+', e em Itabirito, '+mil(ita.mediana):''),'MTE, RAIS'):'')
-   +(pub&&priv?t('×'+f1(pub.mediana/priv.mediana),'é quanto a mediana do setor público ('+mil(pub.mediana)+') supera a do privado ('+mil(priv.mediana)+'); '+int(pub.n)+' vínculos públicos e '+int(priv.n)+' privados','MTE, RAIS'):'')
-   +(sp&&sv?t('×'+f1(sp.mediana/sv.mediana),'é a mesma comparação só entre quem tem nível superior ('+mil(sp.mediana)+' e '+mil(sv.mediana)+')','MTE, RAIS'):'');
-  var maior=pares[0],menor=pares[pares.length-1],L=document.getElementById('slLer');
-  if(L&&maior&&menor)L.innerHTML='<li><b>O setor público paga mais, mas a comparação direta exagera a diferença.</b> Ele emprega mais gente com nível superior (professores, médicos, técnicos). A comparação justa é por escolaridade e por cargo, como nos gráficos acima.</li>'+
-   '<li><b>A diferença é maior nos cargos de menor escolaridade.</b> Em '+esc(maior.label.toLowerCase())+', o setor público paga '+f1(maior.pub.mediana/maior.priv.mediana)+' vezes o privado; em '+esc(menor.label.toLowerCase())+', '+f1(menor.pub.mediana/menor.priv.mediana)+' vez. É um padrão conhecido no Brasil: o setor público tende a pagar acima do mercado na base e mais perto dele no topo.</li>'+
-   '<li><b>A maior parte do emprego formal é privada e ganha pouco.</b> Quem trabalha na informalidade não aparece na RAIS.</li>';
+  T.innerHTML=(tot?t(mil(tot.mediana),'salário mediano do emprego formal em Ouro Preto ('+ano+')'+(mar&&ita?'; Mariana, '+mil(mar.mediana)+'; Itabirito, '+mil(ita.mediana):''),'MTE, RAIS'):'')
+   +(pub?t(mil(pub.mediana),'salário mediano no setor público ('+int(pub.n)+' vínculos)','MTE, RAIS'):'')
+   +(priv?t(mil(priv.mediana),'salário mediano no setor privado ('+int(priv.n)+' vínculos)','MTE, RAIS'):'');
  }).catch(function(){var e=box.querySelector('.sl-erro');if(e)e.hidden=false;});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
