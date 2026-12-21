@@ -1,0 +1,1673 @@
+recorte,municipio,ano,categoria,subcategoria,n,media,p25,mediana,p75,mediana_hora
+cargo_setor,Itabirito,2015,Auxiliar administrativo,Privado,599,1431.78,918.0,1123.92,1687.39,5.95
+cargo_setor,Itabirito,2015,Auxiliar administrativo,Público,157,1882.42,1243.29,1257.3,2055.6,7.23
+cargo_setor,Itabirito,2015,Contador,Privado,10,2695.62,1518.0,2454.32,2713.54,12.84
+cargo_setor,Itabirito,2015,Cozinheiro,Privado,53,887.09,845.0,880.0,899.55,4.6
+cargo_setor,Itabirito,2015,Enfermeiro,Privado,15,3240.94,2467.53,3334.02,3728.88,18.27
+cargo_setor,Itabirito,2015,Enfermeiro,Público,24,5380.51,4286.22,5161.58,5161.58,29.7
+cargo_setor,Itabirito,2015,Motorista de carro ou van,Privado,109,1516.62,1195.38,1478.74,1715.11,7.73
+cargo_setor,Itabirito,2015,Motorista de carro ou van,Público,22,2250.16,1903.16,2048.62,2354.66,11.79
+cargo_setor,Itabirito,2015,Motorista de ônibus ou caminhão,Privado,450,2100.62,1624.08,1987.17,2546.32,10.6
+cargo_setor,Itabirito,2015,Motorista de ônibus ou caminhão,Público,84,1610.77,1502.6,1502.6,1505.61,8.65
+cargo_setor,Itabirito,2015,Médico clínico,Público,14,13335.21,13304.37,13304.37,13304.37,76.55
+cargo_setor,Itabirito,2015,Supervisor administrativo,Privado,104,2562.32,1301.33,1539.52,3420.78,8.05
+cargo_setor,Itabirito,2015,Supervisor administrativo,Público,25,4287.58,3612.36,3965.5,4914.65,22.82
+cargo_setor,Itabirito,2015,Trabalhador de limpeza,Privado,219,965.26,835.0,918.12,1090.1,4.82
+cargo_setor,Itabirito,2015,Técnico ou auxiliar de enfermagem,Privado,77,1842.92,1254.88,1541.79,1799.17,8.17
+cargo_setor,Itabirito,2015,Técnico ou auxiliar de enfermagem,Público,108,1861.73,1400.89,1576.04,1878.47,9.07
+cargo_setor,Itabirito,2015,Vigilante ou porteiro,Privado,12,2125.92,1100.0,2054.64,2527.16,11.26
+cargo_setor,Itabirito,2016,Analista de TI,Privado,10,4706.08,3263.71,4293.26,5292.0,22.46
+cargo_setor,Itabirito,2016,Auxiliar administrativo,Privado,568,1559.38,1000.0,1202.0,1626.19,6.29
+cargo_setor,Itabirito,2016,Auxiliar administrativo,Público,293,1874.66,1257.3,1689.36,1944.8,9.86
+cargo_setor,Itabirito,2016,Contador,Privado,11,2833.32,2000.0,2471.98,2835.76,12.93
+cargo_setor,Itabirito,2016,Cozinheiro,Privado,47,1026.25,947.33,963.63,1090.8,5.13
+cargo_setor,Itabirito,2016,Enfermeiro,Privado,14,3406.21,2516.3,3398.67,3743.74,18.62
+cargo_setor,Itabirito,2016,Enfermeiro,Público,21,5341.94,5179.98,5179.98,5179.98,29.8
+cargo_setor,Itabirito,2016,Motorista de carro ou van,Privado,80,1616.73,1210.0,1539.14,1742.0,8.05
+cargo_setor,Itabirito,2016,Motorista de carro ou van,Público,23,2112.75,1968.69,2049.61,2186.55,11.79
+cargo_setor,Itabirito,2016,Motorista de ônibus ou caminhão,Privado,350,2079.41,1739.39,1938.29,2319.19,10.14
+cargo_setor,Itabirito,2016,Motorista de ônibus ou caminhão,Público,83,1733.06,1502.6,1511.62,2003.46,8.7
+cargo_setor,Itabirito,2016,Médico clínico,Público,13,13322.77,13322.77,13322.77,13322.77,76.66
+cargo_setor,Itabirito,2016,Supervisor administrativo,Privado,108,2755.38,1448.12,1945.29,3632.65,10.18
+cargo_setor,Itabirito,2016,Supervisor administrativo,Público,42,3925.64,2832.5,3682.25,4325.06,21.19
+cargo_setor,Itabirito,2016,Trabalhador de limpeza,Privado,198,1059.44,932.5,1004.57,1122.0,5.28
+cargo_setor,Itabirito,2016,Técnico ou auxiliar de enfermagem,Privado,85,1791.41,1326.16,1434.53,1728.21,8.28
+cargo_setor,Itabirito,2016,Técnico ou auxiliar de enfermagem,Público,103,2149.56,1751.01,1891.56,2201.07,10.88
+cargo_setor,Itabirito,2016,Vigilante ou porteiro,Público,15,2073.72,1324.36,1324.36,2105.1,10.16
+cargo_setor,Itabirito,2017,Analista de TI,Privado,10,5279.31,1874.0,4714.59,6486.17,24.66
+cargo_setor,Itabirito,2017,Analista de TI,Público,23,11281.05,9800.91,11036.94,14180.76,63.5
+cargo_setor,Itabirito,2017,Auxiliar administrativo,Privado,563,1610.23,1035.0,1282.05,1760.0,6.73
+cargo_setor,Itabirito,2017,Auxiliar administrativo,Público,468,3676.55,1491.16,1944.8,3592.6,11.19
+cargo_setor,Itabirito,2017,Cozinheiro,Privado,41,1097.89,1037.0,1051.0,1114.59,5.5
+cargo_setor,Itabirito,2017,Enfermeiro,Privado,13,3312.66,2646.68,3206.06,4102.25,17.57
+cargo_setor,Itabirito,2017,Enfermeiro,Público,23,4904.78,4233.2,4316.02,5191.38,24.83
+cargo_setor,Itabirito,2017,Motorista de carro ou van,Privado,74,1743.12,1400.0,1690.75,1955.07,8.84
+cargo_setor,Itabirito,2017,Motorista de carro ou van,Público,25,2325.22,1998.76,2156.04,2263.93,12.41
+cargo_setor,Itabirito,2017,Motorista de ônibus ou caminhão,Privado,620,2251.59,1911.93,2177.7,2480.94,11.39
+cargo_setor,Itabirito,2017,Motorista de ônibus ou caminhão,Público,106,1822.05,1502.6,1502.6,2026.16,8.65
+cargo_setor,Itabirito,2017,Médico clínico,Público,42,17310.19,13461.1,16409.82,19698.89,96.26
+cargo_setor,Itabirito,2017,Supervisor administrativo,Privado,93,2925.1,1552.97,1902.94,3646.16,9.95
+cargo_setor,Itabirito,2017,Supervisor administrativo,Público,38,4088.22,2832.5,3648.37,4757.57,20.99
+cargo_setor,Itabirito,2017,Trabalhador de limpeza,Privado,221,1150.84,1000.0,1053.14,1277.87,5.62
+cargo_setor,Itabirito,2017,Técnico ou auxiliar de enfermagem,Privado,87,1978.53,1451.76,1633.52,2080.4,9.59
+cargo_setor,Itabirito,2017,Técnico ou auxiliar de enfermagem,Público,123,2219.57,1914.4,2052.56,2232.17,11.81
+cargo_setor,Itabirito,2017,Vigilante ou porteiro,Público,22,4859.39,1324.36,2097.6,10866.52,12.07
+cargo_setor,Itabirito,2018,Analista de TI,Privado,11,5413.04,1908.0,4085.41,8932.81,21.37
+cargo_setor,Itabirito,2018,Analista de TI,Público,27,11937.73,10807.5,11950.32,14824.69,68.76
+cargo_setor,Itabirito,2018,Auxiliar administrativo,Privado,586,1675.05,1095.6,1313.44,1780.18,6.92
+cargo_setor,Itabirito,2018,Auxiliar administrativo,Público,462,3949.89,1844.04,2139.28,3951.86,12.31
+cargo_setor,Itabirito,2018,Cozinheiro,Privado,57,1153.94,1078.0,1131.53,1208.8,5.92
+cargo_setor,Itabirito,2018,Enfermeiro,Privado,15,3089.82,2546.83,3020.56,3881.73,16.55
+cargo_setor,Itabirito,2018,Enfermeiro,Público,23,6283.02,5724.13,5724.13,6188.22,32.94
+cargo_setor,Itabirito,2018,Motorista de carro ou van,Privado,94,1833.19,1409.02,1818.5,2048.39,9.51
+cargo_setor,Itabirito,2018,Motorista de carro ou van,Público,23,2791.02,2250.4,2659.47,2884.44,15.3
+cargo_setor,Itabirito,2018,Motorista de ônibus ou caminhão,Privado,540,2343.86,1858.54,2087.86,2657.82,10.92
+cargo_setor,Itabirito,2018,Motorista de ônibus ou caminhão,Público,103,2310.09,1843.66,2210.81,2658.68,12.72
+cargo_setor,Itabirito,2018,Médico clínico,Público,41,19277.94,14791.87,18174.36,21788.88,110.67
+cargo_setor,Itabirito,2018,Supervisor administrativo,Privado,92,2653.78,1599.56,1876.85,3364.1,9.82
+cargo_setor,Itabirito,2018,Supervisor administrativo,Público,36,4476.45,3115.75,3592.23,5233.33,20.67
+cargo_setor,Itabirito,2018,Trabalhador de limpeza,Privado,275,1238.61,1050.0,1150.79,1361.16,6.04
+cargo_setor,Itabirito,2018,Técnico ou auxiliar de enfermagem,Privado,94,1963.22,1507.62,1597.61,1970.31,9.8
+cargo_setor,Itabirito,2018,Técnico ou auxiliar de enfermagem,Público,122,2614.38,2090.5,2394.46,2902.89,13.78
+cargo_setor,Itabirito,2018,Vigilante ou porteiro,Público,23,4599.43,1452.18,2320.74,9249.1,14.43
+cargo_setor,Itabirito,2019,Analista de TI,Público,25,12428.69,11062.31,13042.08,15107.13,75.04
+cargo_setor,Itabirito,2019,Auxiliar administrativo,Privado,650,1803.09,1129.65,1400.0,1900.0,7.4
+cargo_setor,Itabirito,2019,Auxiliar administrativo,Público,412,3703.83,1905.68,2139.28,3951.86,12.31
+cargo_setor,Itabirito,2019,Contador,Privado,13,4365.82,2908.48,3579.99,4221.8,18.73
+cargo_setor,Itabirito,2019,Cozinheiro,Privado,95,1259.39,1119.16,1188.0,1331.13,6.25
+cargo_setor,Itabirito,2019,Enfermeiro,Privado,17,3466.6,2902.17,3128.41,4071.59,17.14
+cargo_setor,Itabirito,2019,Enfermeiro,Público,23,6523.94,5732.93,5732.93,6723.86,32.99
+cargo_setor,Itabirito,2019,Motorista de carro ou van,Privado,88,1783.54,1470.4,1680.0,1997.04,8.91
+cargo_setor,Itabirito,2019,Motorista de carro ou van,Público,24,2973.02,2207.62,2488.96,3008.73,14.32
+cargo_setor,Itabirito,2019,Motorista de ônibus ou caminhão,Privado,494,2303.57,1952.77,2147.53,2610.47,11.29
+cargo_setor,Itabirito,2019,Motorista de ônibus ou caminhão,Público,107,2262.46,1808.64,2095.41,2768.95,12.06
+cargo_setor,Itabirito,2019,Médico clínico,Público,13,14998.01,14800.67,14800.67,14800.67,85.16
+cargo_setor,Itabirito,2019,Supervisor administrativo,Privado,106,3041.83,1663.55,2103.9,3771.47,11.0
+cargo_setor,Itabirito,2019,Supervisor administrativo,Público,34,4249.62,3115.75,3115.75,5233.33,17.93
+cargo_setor,Itabirito,2019,Trabalhador de limpeza,Privado,327,1223.89,1086.0,1146.3,1303.92,6.04
+cargo_setor,Itabirito,2019,Técnico ou auxiliar de enfermagem,Privado,106,2012.66,1562.51,1580.51,2076.73,10.0
+cargo_setor,Itabirito,2019,Técnico ou auxiliar de enfermagem,Público,113,2745.15,2099.3,2407.19,2860.13,13.85
+cargo_setor,Itabirito,2019,Vigilante ou porteiro,Público,21,4581.45,1438.35,2307.36,9275.57,13.28
+cargo_setor,Itabirito,2020,Analista de TI,Privado,12,4995.61,1193.5,4403.43,6923.1,23.03
+cargo_setor,Itabirito,2020,Analista de TI,Público,26,13149.31,11475.71,12737.17,15446.38,73.29
+cargo_setor,Itabirito,2020,Auxiliar administrativo,Privado,754,2080.62,1250.09,1558.52,2224.2,8.2
+cargo_setor,Itabirito,2020,Auxiliar administrativo,Público,405,3696.02,2003.52,2139.28,3659.2,12.31
+cargo_setor,Itabirito,2020,Contador,Privado,14,4838.65,3233.28,3855.97,5100.0,23.63
+cargo_setor,Itabirito,2020,Cozinheiro,Privado,91,1299.1,1155.6,1245.02,1440.34,6.74
+cargo_setor,Itabirito,2020,Enfermeiro,Privado,16,3258.08,2416.88,3263.75,3402.62,17.88
+cargo_setor,Itabirito,2020,Enfermeiro,Público,20,6697.52,5841.54,6050.54,6050.54,34.81
+cargo_setor,Itabirito,2020,Motorista de carro ou van,Privado,91,1934.38,1500.0,1764.44,2142.51,9.28
+cargo_setor,Itabirito,2020,Motorista de carro ou van,Público,24,2924.9,2290.81,2414.18,3041.61,13.89
+cargo_setor,Itabirito,2020,Motorista de ônibus ou caminhão,Privado,822,2676.51,2036.83,2460.91,3153.34,13.46
+cargo_setor,Itabirito,2020,Motorista de ônibus ou caminhão,Público,103,2651.21,2006.27,2505.88,3004.02,14.42
+cargo_setor,Itabirito,2020,Médico clínico,Público,12,16039.91,15623.35,15623.35,15623.35,89.89
+cargo_setor,Itabirito,2020,Supervisor administrativo,Privado,128,3152.72,1738.04,2166.66,3972.9,11.33
+cargo_setor,Itabirito,2020,Supervisor administrativo,Público,30,4334.5,3115.75,3115.75,5233.33,17.93
+cargo_setor,Itabirito,2020,Trabalhador de limpeza,Privado,359,1269.22,1111.98,1196.59,1402.0,6.29
+cargo_setor,Itabirito,2020,Técnico ou auxiliar de enfermagem,Privado,119,2182.46,1630.52,1780.6,2576.88,10.87
+cargo_setor,Itabirito,2020,Técnico ou auxiliar de enfermagem,Público,119,2799.41,2214.51,2519.35,2869.31,14.5
+cargo_setor,Itabirito,2020,Vigilante ou porteiro,Público,18,4698.37,1533.07,2435.88,10176.21,14.02
+cargo_setor,Itabirito,2021,Analista de TI,Privado,16,5929.72,2100.0,4819.99,8557.27,25.21
+cargo_setor,Itabirito,2021,Auxiliar administrativo,Privado,904,1971.95,1278.32,1570.13,2151.8,8.29
+cargo_setor,Itabirito,2021,Auxiliar administrativo,Público,373,2907.15,2226.85,2348.06,3308.1,14.33
+cargo_setor,Itabirito,2021,Contador,Privado,15,5996.0,3649.9,4790.82,7557.41,25.06
+cargo_setor,Itabirito,2021,Cozinheiro,Privado,131,1316.98,1200.0,1288.42,1442.15,6.87
+cargo_setor,Itabirito,2021,Enfermeiro,Privado,20,3650.97,3019.47,3412.21,4451.91,18.7
+cargo_setor,Itabirito,2021,Enfermeiro,Público,18,6146.87,5208.31,6422.17,6422.17,36.95
+cargo_setor,Itabirito,2021,Motorista de carro ou van,Privado,92,2104.59,1575.0,1928.23,2556.31,10.36
+cargo_setor,Itabirito,2021,Motorista de carro ou van,Público,24,3025.02,2499.4,2643.18,2868.81,15.21
+cargo_setor,Itabirito,2021,Motorista de ônibus ou caminhão,Privado,1015,2932.79,2304.75,2721.9,3429.86,15.1
+cargo_setor,Itabirito,2021,Motorista de ônibus ou caminhão,Público,97,2981.38,2389.4,2804.7,3234.38,16.14
+cargo_setor,Itabirito,2021,Médico clínico,Privado,11,10553.09,5788.16,10895.78,16893.45,58.28
+cargo_setor,Itabirito,2021,Médico clínico,Público,11,16013.21,16585.97,16585.97,16585.97,95.43
+cargo_setor,Itabirito,2021,Supervisor administrativo,Privado,157,3074.13,1900.0,2414.62,3804.79,12.77
+cargo_setor,Itabirito,2021,Supervisor administrativo,Público,34,4582.15,3308.1,3528.1,5556.41,20.3
+cargo_setor,Itabirito,2021,Trabalhador de limpeza,Privado,466,1490.29,1200.0,1313.92,1581.7,6.95
+cargo_setor,Itabirito,2021,Técnico ou auxiliar de enfermagem,Privado,118,2346.12,1705.49,2111.83,2698.58,11.61
+cargo_setor,Itabirito,2021,Técnico ou auxiliar de enfermagem,Público,124,2965.58,2349.32,2672.98,2902.95,15.38
+cargo_setor,Itabirito,2021,Vigilante ou porteiro,Público,16,3582.0,1627.72,2362.01,3017.28,14.88
+cargo_setor,Itabirito,2022,Analista de TI,Privado,24,7463.71,3574.77,6155.5,9793.24,35.42
+cargo_setor,Itabirito,2022,Auxiliar administrativo,Privado,972,2162.28,1446.0,1779.06,2384.47,9.45
+cargo_setor,Itabirito,2022,Auxiliar administrativo,Público,395,3591.63,2386.91,3103.58,4393.2,21.65
+cargo_setor,Itabirito,2022,Contador,Privado,14,5680.02,3800.0,4266.98,5207.36,22.32
+cargo_setor,Itabirito,2022,Cozinheiro,Privado,112,1472.06,1338.0,1433.0,1685.45,7.63
+cargo_setor,Itabirito,2022,Enfermeiro,Privado,24,3961.29,3084.91,3772.98,4831.89,22.78
+cargo_setor,Itabirito,2022,Enfermeiro,Público,22,8778.94,8717.05,8717.05,9786.33,60.79
+cargo_setor,Itabirito,2022,Motorista de carro ou van,Privado,133,2174.7,1717.71,2046.3,2582.19,10.7
+cargo_setor,Itabirito,2022,Motorista de carro ou van,Público,25,4031.1,3391.09,3642.86,4020.69,25.41
+cargo_setor,Itabirito,2022,Motorista de ônibus ou caminhão,Privado,971,3177.23,2441.43,3014.58,3633.46,16.31
+cargo_setor,Itabirito,2022,Motorista de ônibus ou caminhão,Público,100,3808.89,3055.28,3444.5,4377.9,24.02
+cargo_setor,Itabirito,2022,Supervisor administrativo,Privado,166,3758.37,2093.04,2786.4,4793.04,15.17
+cargo_setor,Itabirito,2022,Supervisor administrativo,Público,32,6068.7,4520.19,4762.59,7592.28,33.22
+cargo_setor,Itabirito,2022,Trabalhador de limpeza,Privado,550,1619.28,1318.04,1445.79,1716.92,7.6
+cargo_setor,Itabirito,2022,Técnico ou auxiliar de enfermagem,Privado,119,2741.56,1885.35,2380.65,3102.08,13.43
+cargo_setor,Itabirito,2022,Técnico ou auxiliar de enfermagem,Público,143,3878.13,3209.36,3518.84,3802.76,24.54
+cargo_setor,Itabirito,2023,Analista de TI,Privado,30,6432.59,2727.28,4890.82,7934.97,26.06
+cargo_setor,Itabirito,2023,Auxiliar administrativo,Privado,925,2279.87,1563.15,1937.49,2627.79,10.13
+cargo_setor,Itabirito,2023,Auxiliar administrativo,Público,363,5448.3,3653.58,4155.31,5598.19,23.91
+cargo_setor,Itabirito,2023,Contador,Privado,14,4863.12,3799.46,4633.39,5453.74,24.8
+cargo_setor,Itabirito,2023,Cozinheiro,Privado,141,1606.66,1430.0,1540.0,1821.48,8.17
+cargo_setor,Itabirito,2023,Enfermeiro,Privado,23,8231.33,5379.91,8001.75,9291.11,47.83
+cargo_setor,Itabirito,2023,Enfermeiro,Público,19,10374.65,9288.65,9462.38,11114.99,54.44
+cargo_setor,Itabirito,2023,Motorista de carro ou van,Privado,127,2496.73,1747.24,2200.0,2955.42,11.51
+cargo_setor,Itabirito,2023,Motorista de carro ou van,Público,24,6236.64,5166.21,5808.36,6765.68,33.42
+cargo_setor,Itabirito,2023,Motorista de ônibus ou caminhão,Privado,1209,3216.11,2647.1,3077.78,3658.1,16.33
+cargo_setor,Itabirito,2023,Motorista de ônibus ou caminhão,Público,94,5213.98,4472.4,4919.08,5844.93,28.3
+cargo_setor,Itabirito,2023,Supervisor administrativo,Privado,194,4585.47,2406.17,3500.0,5843.94,18.31
+cargo_setor,Itabirito,2023,Supervisor administrativo,Público,31,7724.99,5334.19,8649.23,9869.56,49.77
+cargo_setor,Itabirito,2023,Trabalhador de limpeza,Privado,601,1736.73,1423.67,1598.8,1921.55,8.37
+cargo_setor,Itabirito,2023,Trabalhador de limpeza,Público,139,3419.07,2883.65,3147.65,3739.8,18.11
+cargo_setor,Itabirito,2023,Técnico ou auxiliar de enfermagem,Privado,125,6756.43,3824.27,6960.39,9435.0,37.44
+cargo_setor,Itabirito,2023,Técnico ou auxiliar de enfermagem,Público,138,7309.94,5588.6,6982.47,8459.73,40.18
+cargo_setor,Itabirito,2024,Analista de TI,Privado,36,6807.09,3600.0,4528.64,8917.63,23.97
+cargo_setor,Itabirito,2024,Auxiliar administrativo,Privado,981,2345.04,1655.4,2050.0,2660.98,11.01
+cargo_setor,Itabirito,2024,Auxiliar administrativo,Público,354,5647.66,3746.69,4311.49,5905.18,27.56
+cargo_setor,Itabirito,2024,Contador,Privado,12,5634.82,4179.42,5183.33,6169.82,27.11
+cargo_setor,Itabirito,2024,Cozinheiro,Privado,154,1791.71,1500.0,1714.0,2011.76,9.3
+cargo_setor,Itabirito,2024,Enfermeiro,Privado,29,6175.46,5104.33,5797.8,7414.15,34.44
+cargo_setor,Itabirito,2024,Enfermeiro,Público,22,9988.29,9420.08,9561.29,11442.42,55.01
+cargo_setor,Itabirito,2024,Motorista de carro ou van,Privado,156,2507.2,1905.95,2332.0,2979.09,12.33
+cargo_setor,Itabirito,2024,Motorista de carro ou van,Público,21,6216.05,5818.23,6357.12,6642.59,36.58
+cargo_setor,Itabirito,2024,Motorista de ônibus ou caminhão,Privado,1220,3500.41,2847.06,3344.7,3854.95,17.7
+cargo_setor,Itabirito,2024,Motorista de ônibus ou caminhão,Público,95,5495.91,4510.62,5423.54,6355.18,31.21
+cargo_setor,Itabirito,2024,Médico clínico,Público,13,17700.02,15730.47,15730.47,15730.47,90.51
+cargo_setor,Itabirito,2024,Supervisor administrativo,Privado,207,4379.44,2500.0,3299.78,5345.21,16.87
+cargo_setor,Itabirito,2024,Supervisor administrativo,Público,32,7985.1,5488.2,8489.21,9668.9,48.84
+cargo_setor,Itabirito,2024,Trabalhador de limpeza,Privado,665,1846.46,1562.33,1809.2,1954.59,9.95
+cargo_setor,Itabirito,2024,Trabalhador de limpeza,Público,136,3577.72,3012.59,3236.06,4116.57,18.91
+cargo_setor,Itabirito,2024,Técnico ou auxiliar de enfermagem,Privado,150,3949.14,3451.49,3846.96,4292.38,23.16
+cargo_setor,Itabirito,2024,Técnico ou auxiliar de enfermagem,Público,160,7175.5,5463.12,6955.16,8210.57,40.02
+cargo_setor,Itabirito,2025,Analista de TI,Privado,37,7622.64,4010.13,6925.97,9930.87,35.96
+cargo_setor,Itabirito,2025,Auxiliar administrativo,Privado,908,2400.95,1765.58,2156.78,2745.12,11.58
+cargo_setor,Itabirito,2025,Auxiliar administrativo,Público,361,5355.76,3351.09,4114.08,4880.68,26.39
+cargo_setor,Itabirito,2025,Contador,Privado,15,5483.91,2228.18,5591.5,6841.56,29.25
+cargo_setor,Itabirito,2025,Cozinheiro,Privado,175,1890.86,1607.03,1854.62,2106.98,9.8
+cargo_setor,Itabirito,2025,Enfermeiro,Privado,33,5564.05,5185.2,5354.17,6117.66,33.51
+cargo_setor,Itabirito,2025,Enfermeiro,Público,23,10652.81,9150.5,10084.1,12746.14,58.02
+cargo_setor,Itabirito,2025,Motorista de carro ou van,Privado,162,2669.72,2236.6,2430.36,3043.46,12.87
+cargo_setor,Itabirito,2025,Motorista de carro ou van,Público,18,7197.46,6617.67,6999.54,7829.83,40.27
+cargo_setor,Itabirito,2025,Motorista de ônibus ou caminhão,Privado,1232,3505.94,2954.53,3315.01,3931.66,18.04
+cargo_setor,Itabirito,2025,Motorista de ônibus ou caminhão,Público,95,5833.37,4731.72,5411.49,6825.58,31.14
+cargo_setor,Itabirito,2025,Médico clínico,Público,16,19226.71,16551.25,16551.25,16551.25,95.23
+cargo_setor,Itabirito,2025,Supervisor administrativo,Privado,190,4361.09,2621.4,3655.33,5306.2,18.83
+cargo_setor,Itabirito,2025,Supervisor administrativo,Público,33,8177.5,5814.28,9177.16,10503.83,52.8
+cargo_setor,Itabirito,2025,Trabalhador de limpeza,Privado,635,1989.79,1649.12,1937.28,2121.67,10.13
+cargo_setor,Itabirito,2025,Trabalhador de limpeza,Público,109,3695.18,2871.1,3456.51,4340.67,20.25
+cargo_setor,Itabirito,2025,Técnico ou auxiliar de enfermagem,Privado,143,4456.55,3992.33,4535.08,4836.68,27.71
+cargo_setor,Itabirito,2025,Técnico ou auxiliar de enfermagem,Público,152,7538.01,5787.98,7438.94,8796.04,42.8
+cargo_setor,Mariana,2015,Analista de TI,Privado,17,6375.93,1903.88,3100.0,11755.33,16.22
+cargo_setor,Mariana,2015,Auxiliar administrativo,Privado,516,1410.28,909.5,1170.2,1662.0,6.13
+cargo_setor,Mariana,2015,Auxiliar administrativo,Público,645,2821.61,1710.46,2322.62,3074.27,13.36
+cargo_setor,Mariana,2015,Cozinheiro,Privado,50,949.55,856.26,875.96,980.91,4.7
+cargo_setor,Mariana,2015,Enfermeiro,Privado,26,2553.08,2070.55,2400.0,2891.95,14.4
+cargo_setor,Mariana,2015,Enfermeiro,Público,22,6942.04,6633.26,6828.68,6986.28,39.29
+cargo_setor,Mariana,2015,Motorista de carro ou van,Privado,401,1482.55,1221.29,1410.09,1628.27,7.38
+cargo_setor,Mariana,2015,Motorista de ônibus ou caminhão,Privado,306,1988.17,1558.6,1923.83,2408.89,10.4
+cargo_setor,Mariana,2015,Motorista de ônibus ou caminhão,Público,75,2058.56,1726.83,1977.9,2196.92,11.38
+cargo_setor,Mariana,2015,Médico clínico,Público,21,15992.16,14500.0,15853.85,17282.54,91.22
+cargo_setor,Mariana,2015,Supervisor administrativo,Privado,30,2499.41,1380.0,1720.0,3291.52,9.0
+cargo_setor,Mariana,2015,Trabalhador de limpeza,Privado,235,1024.35,848.44,963.47,1090.07,5.07
+cargo_setor,Mariana,2015,Técnico ou auxiliar de enfermagem,Privado,117,1502.85,1249.76,1387.79,1698.15,8.78
+cargo_setor,Mariana,2015,Técnico ou auxiliar de enfermagem,Público,109,2313.23,1697.18,2413.45,2584.95,13.89
+cargo_setor,Mariana,2016,Analista de TI,Privado,10,5020.93,1857.85,2446.62,10634.45,16.08
+cargo_setor,Mariana,2016,Auxiliar administrativo,Privado,533,1474.01,989.78,1233.33,1666.97,6.48
+cargo_setor,Mariana,2016,Auxiliar administrativo,Público,394,2291.22,1730.07,1815.05,2628.2,12.64
+cargo_setor,Mariana,2016,Cozinheiro,Privado,84,1109.67,986.0,1062.02,1160.45,5.56
+cargo_setor,Mariana,2016,Enfermeiro,Privado,24,2881.61,2269.87,2573.26,3106.44,15.5
+cargo_setor,Mariana,2016,Enfermeiro,Público,23,7368.67,6940.21,7170.11,7346.11,41.25
+cargo_setor,Mariana,2016,Motorista de carro ou van,Privado,352,1515.43,1272.75,1447.75,1729.25,7.57
+cargo_setor,Mariana,2016,Motorista de ônibus ou caminhão,Privado,424,1874.52,1266.98,1877.99,2230.26,10.13
+cargo_setor,Mariana,2016,Motorista de ônibus ou caminhão,Público,61,2185.45,1911.32,2136.75,2482.77,12.29
+cargo_setor,Mariana,2016,Médico clínico,Público,22,16362.33,15363.98,15400.98,17791.7,88.61
+cargo_setor,Mariana,2016,Supervisor administrativo,Privado,38,3233.71,1532.0,2206.07,4011.07,11.54
+cargo_setor,Mariana,2016,Trabalhador de limpeza,Privado,234,1102.0,925.0,1030.54,1202.66,5.52
+cargo_setor,Mariana,2016,Técnico ou auxiliar de enfermagem,Privado,124,1632.24,1379.46,1482.23,1809.68,9.43
+cargo_setor,Mariana,2016,Técnico ou auxiliar de enfermagem,Público,115,2378.36,1828.84,2526.88,2643.26,14.54
+cargo_setor,Mariana,2017,Analista de TI,Privado,13,5710.93,2078.92,3466.73,10348.15,18.13
+cargo_setor,Mariana,2017,Auxiliar administrativo,Privado,562,1649.99,1045.16,1300.0,1863.85,6.93
+cargo_setor,Mariana,2017,Auxiliar administrativo,Público,575,2451.32,1700.0,2220.0,2880.0,13.27
+cargo_setor,Mariana,2017,Cozinheiro,Privado,83,1169.67,1048.86,1085.36,1254.18,5.7
+cargo_setor,Mariana,2017,Enfermeiro,Privado,22,3546.12,2653.95,2939.35,3750.0,18.48
+cargo_setor,Mariana,2017,Enfermeiro,Público,22,7293.19,7009.83,7152.65,7357.51,41.15
+cargo_setor,Mariana,2017,Motorista de carro ou van,Privado,279,1631.65,1290.79,1546.13,1835.32,8.09
+cargo_setor,Mariana,2017,Motorista de ônibus ou caminhão,Privado,253,1798.26,1405.94,1817.83,2061.56,9.51
+cargo_setor,Mariana,2017,Motorista de ônibus ou caminhão,Público,64,2158.52,1812.46,2060.53,2372.68,11.86
+cargo_setor,Mariana,2017,Médico clínico,Público,24,16142.84,15224.98,15412.38,17791.7,88.68
+cargo_setor,Mariana,2017,Supervisor administrativo,Privado,35,2750.49,1753.02,2509.29,3350.68,13.13
+cargo_setor,Mariana,2017,Trabalhador de limpeza,Privado,258,1276.72,1029.87,1192.46,1482.33,6.31
+cargo_setor,Mariana,2017,Técnico ou auxiliar de enfermagem,Privado,136,2001.71,1563.76,1628.85,2014.6,10.1
+cargo_setor,Mariana,2017,Técnico ou auxiliar de enfermagem,Público,112,2414.02,1728.13,2538.28,2677.93,14.6
+cargo_setor,Mariana,2018,Analista de TI,Privado,16,7098.96,3000.8,4314.28,11317.59,22.57
+cargo_setor,Mariana,2018,Auxiliar administrativo,Privado,588,1794.26,1096.0,1415.89,2102.01,7.6
+cargo_setor,Mariana,2018,Auxiliar administrativo,Público,396,2088.86,1647.69,1795.98,2327.6,12.77
+cargo_setor,Mariana,2018,Cozinheiro,Privado,108,1181.92,1075.08,1111.15,1250.31,5.85
+cargo_setor,Mariana,2018,Enfermeiro,Privado,27,3148.19,2491.97,2844.27,3474.25,17.74
+cargo_setor,Mariana,2018,Enfermeiro,Público,23,7353.51,7019.48,7170.11,7429.2,41.25
+cargo_setor,Mariana,2018,Motorista de carro ou van,Privado,205,1642.51,1301.49,1504.16,1911.02,7.87
+cargo_setor,Mariana,2018,Motorista de ônibus ou caminhão,Privado,275,1928.57,1439.32,1782.33,2215.64,9.32
+cargo_setor,Mariana,2018,Motorista de ônibus ou caminhão,Público,55,2184.46,1838.49,2069.17,2484.01,11.91
+cargo_setor,Mariana,2018,Médico clínico,Público,23,16361.68,15224.98,15415.78,17976.14,88.7
+cargo_setor,Mariana,2018,Supervisor administrativo,Privado,48,4201.89,1949.28,2550.0,4748.42,13.34
+cargo_setor,Mariana,2018,Supervisor administrativo,Público,170,3390.1,2880.0,3152.35,3980.0,18.14
+cargo_setor,Mariana,2018,Trabalhador de limpeza,Privado,301,1268.07,1050.0,1176.0,1505.19,6.3
+cargo_setor,Mariana,2018,Trabalhador de limpeza,Público,30,1036.31,954.0,1001.7,1039.86,5.76
+cargo_setor,Mariana,2018,Técnico ou auxiliar de enfermagem,Privado,142,1913.1,1490.65,1518.56,1963.74,9.64
+cargo_setor,Mariana,2018,Técnico ou auxiliar de enfermagem,Público,110,2454.32,1894.06,2564.95,2722.61,14.76
+cargo_setor,Mariana,2019,Analista de TI,Privado,21,7234.74,3051.1,4458.33,10542.34,23.32
+cargo_setor,Mariana,2019,Auxiliar administrativo,Privado,626,1821.44,1136.0,1441.92,2101.62,7.63
+cargo_setor,Mariana,2019,Auxiliar administrativo,Público,367,2203.9,1713.59,2054.6,2340.7,13.28
+cargo_setor,Mariana,2019,Contador,Privado,11,3688.7,1300.0,3428.5,5207.09,17.93
+cargo_setor,Mariana,2019,Cozinheiro,Privado,123,1204.27,1088.0,1150.2,1300.12,6.03
+cargo_setor,Mariana,2019,Enfermeiro,Privado,29,3819.32,3159.44,3647.96,5065.57,19.08
+cargo_setor,Mariana,2019,Enfermeiro,Público,43,6636.79,3600.0,7301.43,7720.89,42.01
+cargo_setor,Mariana,2019,Motorista de carro ou van,Privado,281,1676.6,1353.55,1555.8,1900.0,8.14
+cargo_setor,Mariana,2019,Motorista de ônibus ou caminhão,Privado,487,1910.71,1550.0,1869.66,2124.78,9.78
+cargo_setor,Mariana,2019,Motorista de ônibus ou caminhão,Público,60,2316.01,1971.36,2148.78,2593.42,12.36
+cargo_setor,Mariana,2019,Médico clínico,Público,27,13662.05,14903.36,15833.98,16033.58,91.1
+cargo_setor,Mariana,2019,Professor do ensino fundamental,Privado,19,2171.45,2077.06,2101.69,2163.6,10.99
+cargo_setor,Mariana,2019,Supervisor administrativo,Privado,53,6829.41,1998.0,3034.71,7863.55,15.87
+cargo_setor,Mariana,2019,Supervisor administrativo,Público,195,3549.31,2792.35,3406.6,4139.2,19.84
+cargo_setor,Mariana,2019,Trabalhador de limpeza,Privado,348,1370.31,1101.0,1238.7,1575.37,6.56
+cargo_setor,Mariana,2019,Trabalhador de limpeza,Público,71,1868.32,1733.18,1794.92,2132.38,10.33
+cargo_setor,Mariana,2019,Técnico ou auxiliar de enfermagem,Privado,144,1837.85,1509.44,1565.78,1970.21,8.56
+cargo_setor,Mariana,2019,Técnico ou auxiliar de enfermagem,Público,114,2563.71,2213.57,2692.92,2838.17,15.49
+cargo_setor,Mariana,2020,Analista de TI,Privado,24,7649.38,2733.58,6475.48,10615.11,36.61
+cargo_setor,Mariana,2020,Auxiliar administrativo,Privado,614,1821.13,1201.52,1477.77,2133.59,7.77
+cargo_setor,Mariana,2020,Auxiliar administrativo,Público,157,2498.98,1906.56,2214.54,2678.6,13.23
+cargo_setor,Mariana,2020,Cozinheiro,Privado,86,1197.63,1125.11,1187.62,1322.68,6.21
+cargo_setor,Mariana,2020,Enfermeiro,Privado,30,3744.49,2775.15,3163.46,4085.72,17.33
+cargo_setor,Mariana,2020,Enfermeiro,Público,28,6523.19,5015.11,5729.0,7856.94,32.96
+cargo_setor,Mariana,2020,Motorista de carro ou van,Privado,268,1636.71,1380.62,1586.92,1798.65,8.3
+cargo_setor,Mariana,2020,Motorista de carro ou van,Público,45,2494.95,2148.78,2256.32,2987.67,12.98
+cargo_setor,Mariana,2020,Motorista de ônibus ou caminhão,Privado,445,2140.29,1700.0,1952.77,2524.59,10.21
+cargo_setor,Mariana,2020,Médico clínico,Público,19,13590.11,12000.0,12209.0,16042.98,70.25
+cargo_setor,Mariana,2020,Professor do ensino fundamental,Privado,23,2051.33,1922.0,2101.69,2250.65,10.99
+cargo_setor,Mariana,2020,Supervisor administrativo,Privado,65,6040.94,2040.0,3330.0,9796.0,17.42
+cargo_setor,Mariana,2020,Supervisor administrativo,Público,11,3397.09,2818.12,2995.2,4000.11,17.23
+cargo_setor,Mariana,2020,Trabalhador de limpeza,Privado,463,1498.67,1150.0,1385.35,1796.18,7.4
+cargo_setor,Mariana,2020,Trabalhador de limpeza,Público,72,2026.48,1794.92,1917.2,2212.92,11.02
+cargo_setor,Mariana,2020,Técnico ou auxiliar de enfermagem,Privado,142,1938.89,1635.73,1674.54,2077.31,9.18
+cargo_setor,Mariana,2020,Técnico ou auxiliar de enfermagem,Público,104,2779.19,2629.7,2774.17,2970.18,15.96
+cargo_setor,Mariana,2020,Vigilante ou porteiro,Privado,12,1681.95,1440.79,1486.6,1706.8,7.78
+cargo_setor,Mariana,2021,Analista de TI,Privado,20,8894.66,2856.59,4900.0,11549.23,25.63
+cargo_setor,Mariana,2021,Auxiliar administrativo,Privado,660,1762.5,1226.8,1533.11,2033.24,8.15
+cargo_setor,Mariana,2021,Auxiliar administrativo,Público,310,2463.02,1885.4,2462.1,2694.82,14.17
+cargo_setor,Mariana,2021,Contador,Privado,13,2870.52,1600.5,2779.87,3765.65,14.54
+cargo_setor,Mariana,2021,Cozinheiro,Privado,134,1376.93,1200.0,1324.86,1468.01,6.93
+cargo_setor,Mariana,2021,Enfermeiro,Privado,32,3457.28,2649.47,2994.5,4021.88,16.41
+cargo_setor,Mariana,2021,Enfermeiro,Público,42,6738.81,5331.39,5404.72,7952.06,31.1
+cargo_setor,Mariana,2021,Motorista de carro ou van,Privado,206,1807.07,1477.26,1698.0,2043.44,8.88
+cargo_setor,Mariana,2021,Motorista de carro ou van,Público,35,2977.18,2354.53,2906.37,3409.2,16.72
+cargo_setor,Mariana,2021,Motorista de ônibus ou caminhão,Privado,455,2358.05,1900.0,2108.95,2763.21,11.14
+cargo_setor,Mariana,2021,Motorista de ônibus ou caminhão,Público,10,2473.59,2251.5,2454.11,2852.31,14.12
+cargo_setor,Mariana,2021,Médico clínico,Público,15,15295.1,12796.8,13016.8,18793.9,74.9
+cargo_setor,Mariana,2021,Supervisor administrativo,Privado,72,5360.07,2237.29,3025.21,5413.49,15.82
+cargo_setor,Mariana,2021,Supervisor administrativo,Público,169,3752.34,3194.07,3693.08,4414.04,21.25
+cargo_setor,Mariana,2021,Trabalhador de limpeza,Privado,664,1647.52,1201.94,1427.59,1869.15,7.68
+cargo_setor,Mariana,2021,Trabalhador de limpeza,Público,57,2337.25,2134.1,2345.21,2473.77,13.39
+cargo_setor,Mariana,2021,Técnico ou auxiliar de enfermagem,Privado,161,2016.27,1708.81,1756.1,2118.44,9.47
+cargo_setor,Mariana,2021,Técnico ou auxiliar de enfermagem,Público,163,3079.35,2801.43,3085.38,3427.64,17.75
+cargo_setor,Mariana,2021,Vigilante ou porteiro,Público,116,1730.01,1548.41,1701.97,1886.25,9.79
+cargo_setor,Mariana,2022,Analista de TI,Privado,17,10336.0,4331.81,7724.28,17509.7,40.4
+cargo_setor,Mariana,2022,Auxiliar administrativo,Privado,766,2027.87,1440.31,1800.0,2339.42,9.57
+cargo_setor,Mariana,2022,Auxiliar administrativo,Público,324,3093.92,2193.47,2864.41,3304.52,16.48
+cargo_setor,Mariana,2022,Contador,Privado,12,3886.28,2000.0,2374.79,5478.48,12.42
+cargo_setor,Mariana,2022,Cozinheiro,Privado,147,1533.31,1338.0,1496.89,1682.73,7.99
+cargo_setor,Mariana,2022,Enfermeiro,Privado,33,3858.05,2936.94,3492.55,4431.31,19.14
+cargo_setor,Mariana,2022,Enfermeiro,Público,46,7784.41,6197.52,6423.78,8490.84,36.96
+cargo_setor,Mariana,2022,Motorista de carro ou van,Privado,252,2052.38,1669.46,1923.2,2301.94,10.06
+cargo_setor,Mariana,2022,Motorista de carro ou van,Público,33,3508.37,2996.06,3401.6,3901.42,19.57
+cargo_setor,Mariana,2022,Motorista de ônibus ou caminhão,Privado,695,2723.25,2275.38,2415.0,3068.21,12.65
+cargo_setor,Mariana,2022,Motorista de ônibus ou caminhão,Público,12,3096.89,2685.39,2903.12,3737.4,16.7
+cargo_setor,Mariana,2022,Médico clínico,Público,23,16018.99,14887.8,14887.8,20360.97,85.66
+cargo_setor,Mariana,2022,Professor do ensino fundamental,Privado,19,2398.25,1894.46,2229.0,2414.75,11.66
+cargo_setor,Mariana,2022,Supervisor administrativo,Privado,98,6949.37,2351.01,3460.96,7290.0,18.76
+cargo_setor,Mariana,2022,Supervisor administrativo,Público,161,4639.26,3715.99,4429.84,5399.35,25.49
+cargo_setor,Mariana,2022,Trabalhador de limpeza,Privado,808,1774.98,1336.0,1522.21,2080.1,8.21
+cargo_setor,Mariana,2022,Trabalhador de limpeza,Público,48,2910.96,2713.3,2823.7,3092.85,16.25
+cargo_setor,Mariana,2022,Técnico ou auxiliar de enfermagem,Privado,174,2218.72,1890.16,1934.86,2383.38,10.52
+cargo_setor,Mariana,2022,Técnico ou auxiliar de enfermagem,Público,170,3518.75,3245.64,3491.96,3763.7,20.09
+cargo_setor,Mariana,2022,Vigilante ou porteiro,Público,117,2283.2,2066.55,2283.4,2470.02,13.14
+cargo_setor,Mariana,2023,Analista de TI,Privado,18,10151.98,3380.55,4492.22,15778.98,23.5
+cargo_setor,Mariana,2023,Auxiliar administrativo,Privado,777,2234.89,1515.84,1963.01,2536.38,10.26
+cargo_setor,Mariana,2023,Auxiliar administrativo,Público,322,3544.27,2855.86,3586.26,3913.19,20.63
+cargo_setor,Mariana,2023,Contador,Privado,14,4325.01,2500.0,3680.0,5807.19,19.25
+cargo_setor,Mariana,2023,Cozinheiro,Privado,145,1647.96,1430.0,1531.22,1793.42,8.09
+cargo_setor,Mariana,2023,Enfermeiro,Privado,35,4916.94,3634.36,5014.0,5805.74,26.13
+cargo_setor,Mariana,2023,Enfermeiro,Público,47,7942.3,7126.42,7126.42,8972.8,41.0
+cargo_setor,Mariana,2023,Motorista de carro ou van,Privado,253,2151.76,1777.97,2025.37,2354.0,10.59
+cargo_setor,Mariana,2023,Motorista de carro ou van,Público,30,4140.97,3621.28,4129.02,4651.41,23.76
+cargo_setor,Mariana,2023,Motorista de ônibus ou caminhão,Privado,755,2904.41,2422.59,2656.53,3409.52,13.9
+cargo_setor,Mariana,2023,Motorista de ônibus ou caminhão,Público,10,4679.89,3376.77,3628.87,5293.56,20.88
+cargo_setor,Mariana,2023,Médico clínico,Público,120,16634.64,9606.91,16330.79,22697.1,93.96
+cargo_setor,Mariana,2023,Professor de educação infantil,Público,390,5460.24,3372.75,6592.66,7268.77,37.93
+cargo_setor,Mariana,2023,Professor do ensino fundamental,Privado,30,2561.98,1894.46,2229.0,2550.56,11.66
+cargo_setor,Mariana,2023,Professor do ensino médio,Público,256,4199.77,3375.39,3761.44,4709.56,21.64
+cargo_setor,Mariana,2023,Supervisor administrativo,Privado,110,5580.85,2384.36,3485.48,5667.87,18.52
+cargo_setor,Mariana,2023,Supervisor administrativo,Público,56,5450.54,4488.93,5079.77,5993.38,29.23
+cargo_setor,Mariana,2023,Trabalhador de limpeza,Privado,693,1747.57,1419.0,1627.0,1993.28,8.67
+cargo_setor,Mariana,2023,Trabalhador de limpeza,Público,45,3552.61,3053.77,3440.65,3718.71,19.8
+cargo_setor,Mariana,2023,Técnico ou auxiliar de enfermagem,Privado,169,3636.76,3334.2,3679.95,3867.55,19.64
+cargo_setor,Mariana,2023,Técnico ou auxiliar de enfermagem,Público,171,4275.1,3997.12,4252.1,4570.08,24.47
+cargo_setor,Mariana,2023,Vigilante ou porteiro,Público,109,2916.21,2726.42,2973.97,3062.32,17.11
+cargo_setor,Mariana,2024,Analista de TI,Privado,10,11998.94,4000.0,5612.2,20252.22,29.36
+cargo_setor,Mariana,2024,Auxiliar administrativo,Privado,732,2422.36,1680.1,2078.17,2662.39,10.97
+cargo_setor,Mariana,2024,Auxiliar administrativo,Público,264,4375.66,3417.93,3952.96,4823.44,22.74
+cargo_setor,Mariana,2024,Cozinheiro,Privado,141,1638.11,1430.0,1568.23,1850.71,8.23
+cargo_setor,Mariana,2024,Enfermeiro,Privado,32,6105.6,5519.58,6159.41,6564.14,33.75
+cargo_setor,Mariana,2024,Enfermeiro,Público,10,9843.57,7805.55,8649.83,10950.41,49.77
+cargo_setor,Mariana,2024,Motorista de carro ou van,Privado,208,2377.34,1884.65,2254.29,2609.02,11.82
+cargo_setor,Mariana,2024,Motorista de carro ou van,Público,22,4438.17,3714.43,4260.51,4821.0,24.51
+cargo_setor,Mariana,2024,Motorista de ônibus ou caminhão,Privado,684,3066.12,2574.18,2784.78,3584.15,14.65
+cargo_setor,Mariana,2024,Médico clínico,Público,93,18159.12,10916.1,17485.45,25011.13,100.61
+cargo_setor,Mariana,2024,Professor de educação infantil,Público,184,4768.46,3620.34,3620.34,7110.85,20.83
+cargo_setor,Mariana,2024,Professor do ensino fundamental,Privado,17,2522.32,2125.48,2443.14,2605.86,13.11
+cargo_setor,Mariana,2024,Professor do ensino médio,Público,89,4468.96,3824.71,3985.95,4630.89,22.93
+cargo_setor,Mariana,2024,Supervisor administrativo,Privado,121,5658.02,2625.15,3889.23,6193.8,20.64
+cargo_setor,Mariana,2024,Supervisor administrativo,Público,70,5851.89,4814.66,4891.25,6424.42,28.14
+cargo_setor,Mariana,2024,Trabalhador de limpeza,Privado,771,1993.81,1550.0,1837.31,2401.2,9.68
+cargo_setor,Mariana,2024,Trabalhador de limpeza,Público,34,3720.84,3258.0,3609.26,3907.98,20.77
+cargo_setor,Mariana,2024,Técnico ou auxiliar de enfermagem,Privado,174,4417.97,3969.52,4759.51,5196.28,26.18
+cargo_setor,Mariana,2024,Técnico ou auxiliar de enfermagem,Público,48,4558.06,3969.16,4750.2,5241.39,27.33
+cargo_setor,Mariana,2024,Vigilante ou porteiro,Público,86,3136.23,2896.09,3207.38,3336.88,18.45
+cargo_setor,Mariana,2025,Analista de TI,Privado,15,9096.53,4000.0,4740.0,16662.2,24.79
+cargo_setor,Mariana,2025,Auxiliar administrativo,Privado,702,2477.69,1795.55,2239.82,2880.48,11.77
+cargo_setor,Mariana,2025,Auxiliar administrativo,Público,382,4496.5,4069.02,4230.97,5008.43,24.34
+cargo_setor,Mariana,2025,Contador,Privado,11,5422.69,4073.51,4270.51,6200.0,24.17
+cargo_setor,Mariana,2025,Cozinheiro,Privado,139,1804.0,1603.8,1710.72,2004.29,9.06
+cargo_setor,Mariana,2025,Enfermeiro,Privado,45,5690.52,5076.64,5727.61,6391.24,31.61
+cargo_setor,Mariana,2025,Enfermeiro,Público,51,9382.28,8055.6,8856.18,10017.72,50.96
+cargo_setor,Mariana,2025,Motorista de carro ou van,Privado,337,2530.03,2062.18,2454.64,2805.34,12.97
+cargo_setor,Mariana,2025,Motorista de carro ou van,Público,29,4663.06,4171.94,4542.82,5186.47,26.14
+cargo_setor,Mariana,2025,Motorista de ônibus ou caminhão,Privado,578,3511.27,2903.78,3208.85,3907.82,16.8
+cargo_setor,Mariana,2025,Médico clínico,Público,104,19709.84,11975.12,18693.32,24392.64,107.56
+cargo_setor,Mariana,2025,Professor de educação infantil,Público,376,6366.63,3831.36,7733.77,8445.9,44.5
+cargo_setor,Mariana,2025,Professor do ensino fundamental,Privado,25,2595.43,2139.47,2589.55,2741.0,13.34
+cargo_setor,Mariana,2025,Professor do ensino médio,Público,309,4702.21,4045.95,4284.31,4560.6,24.65
+cargo_setor,Mariana,2025,Supervisor administrativo,Privado,116,5064.94,2560.97,3401.95,5935.8,18.03
+cargo_setor,Mariana,2025,Supervisor administrativo,Público,62,6913.16,5085.39,6775.64,6775.64,38.99
+cargo_setor,Mariana,2025,Trabalhador de limpeza,Privado,729,2018.21,1612.66,1895.07,2407.51,9.97
+cargo_setor,Mariana,2025,Trabalhador de limpeza,Público,43,4054.6,3595.02,3878.41,4302.23,22.32
+cargo_setor,Mariana,2025,Técnico ou auxiliar de enfermagem,Privado,184,4430.0,3712.37,4676.55,5189.26,25.63
+cargo_setor,Mariana,2025,Técnico ou auxiliar de enfermagem,Público,153,4965.3,4611.1,5024.78,5334.56,28.91
+cargo_setor,Mariana,2025,Vigilante ou porteiro,Público,107,3429.09,3083.3,3401.42,3595.82,19.57
+cargo_setor,Ouro Preto,2015,Analista de TI,Privado,65,4069.37,1470.0,2954.12,5820.95,15.45
+cargo_setor,Ouro Preto,2015,Analista de TI,Público,27,8980.6,6369.67,7472.19,11328.54,42.99
+cargo_setor,Ouro Preto,2015,Auxiliar administrativo,Privado,641,1626.52,1055.04,1395.72,1982.71,7.47
+cargo_setor,Ouro Preto,2015,Auxiliar administrativo,Público,576,3330.51,1531.02,2753.97,4695.69,18.16
+cargo_setor,Ouro Preto,2015,Contador,Privado,18,3791.95,2329.77,2520.27,5303.39,14.5
+cargo_setor,Ouro Preto,2015,Cozinheiro,Privado,63,1039.8,868.91,945.76,1173.67,4.95
+cargo_setor,Ouro Preto,2015,Enfermeiro,Privado,32,3373.8,2924.08,3305.77,3930.14,19.39
+cargo_setor,Ouro Preto,2015,Enfermeiro,Público,14,7139.81,6735.03,7485.96,7485.96,52.21
+cargo_setor,Ouro Preto,2015,Motorista de carro ou van,Privado,149,1657.84,1105.46,1381.16,1989.47,7.7
+cargo_setor,Ouro Preto,2015,Motorista de carro ou van,Público,40,3132.97,2505.78,2730.4,3238.48,19.04
+cargo_setor,Ouro Preto,2015,Motorista de ônibus ou caminhão,Privado,206,1640.37,1255.6,1624.08,1861.73,8.5
+cargo_setor,Ouro Preto,2015,Médico clínico,Público,22,13593.74,12507.74,12876.74,14523.71,89.81
+cargo_setor,Ouro Preto,2015,Professor do ensino fundamental,Privado,17,2921.61,954.08,1788.9,4839.79,9.36
+cargo_setor,Ouro Preto,2015,Professor do ensino fundamental,Público,583,15355.58,10007.23,15312.54,19757.2,88.1
+cargo_setor,Ouro Preto,2015,Professor do ensino médio,Público,14,4457.95,3415.99,4095.42,4703.11,30.21
+cargo_setor,Ouro Preto,2015,Supervisor administrativo,Privado,60,2591.34,1570.82,2054.77,3332.27,10.75
+cargo_setor,Ouro Preto,2015,Trabalhador de limpeza,Privado,420,1003.37,845.0,886.91,1056.0,4.65
+cargo_setor,Ouro Preto,2015,Trabalhador de limpeza,Público,25,3294.45,3045.5,3468.56,3732.93,19.96
+cargo_setor,Ouro Preto,2015,Técnico ou auxiliar de enfermagem,Privado,167,1668.23,1326.5,1644.88,1775.2,8.67
+cargo_setor,Ouro Preto,2015,Técnico ou auxiliar de enfermagem,Público,97,2627.0,2181.8,2443.42,2774.92,17.04
+cargo_setor,Ouro Preto,2015,Vigilante ou porteiro,Público,42,4936.58,1861.23,5901.11,7432.58,33.95
+cargo_setor,Ouro Preto,2016,Analista de TI,Privado,70,4644.82,1787.96,3413.48,6642.2,18.08
+cargo_setor,Ouro Preto,2016,Analista de TI,Público,27,9416.46,6250.73,7883.19,12418.62,45.36
+cargo_setor,Ouro Preto,2016,Auxiliar administrativo,Privado,608,1652.89,1071.04,1404.76,1898.29,7.55
+cargo_setor,Ouro Preto,2016,Auxiliar administrativo,Público,637,3381.56,1469.88,2649.87,4698.28,17.07
+cargo_setor,Ouro Preto,2016,Contador,Privado,17,4341.66,2420.64,2594.0,5546.44,14.09
+cargo_setor,Ouro Preto,2016,Cozinheiro,Privado,104,1047.29,959.2,977.83,1065.26,5.11
+cargo_setor,Ouro Preto,2016,Enfermeiro,Privado,30,3528.32,3136.38,3606.78,3874.83,19.2
+cargo_setor,Ouro Preto,2016,Enfermeiro,Público,15,7990.15,7602.03,8189.97,8275.67,57.12
+cargo_setor,Ouro Preto,2016,Motorista de carro ou van,Privado,142,1662.88,1264.72,1462.5,1848.42,7.79
+cargo_setor,Ouro Preto,2016,Motorista de carro ou van,Público,39,3416.64,2563.48,2977.3,4026.47,20.53
+cargo_setor,Ouro Preto,2016,Motorista de ônibus ou caminhão,Privado,1059,2013.78,1713.39,1947.16,2322.4,12.93
+cargo_setor,Ouro Preto,2016,Médico clínico,Público,23,15194.89,12945.51,13274.31,17833.51,92.58
+cargo_setor,Ouro Preto,2016,Professor do ensino fundamental,Privado,12,2314.29,1048.82,1573.27,2097.67,8.23
+cargo_setor,Ouro Preto,2016,Professor do ensino fundamental,Público,561,15643.53,10557.63,15836.44,19360.95,91.12
+cargo_setor,Ouro Preto,2016,Professor do ensino médio,Público,19,4302.04,3441.37,4096.33,4879.96,30.22
+cargo_setor,Ouro Preto,2016,Supervisor administrativo,Privado,65,2808.84,1623.55,2048.39,3378.5,10.71
+cargo_setor,Ouro Preto,2016,Trabalhador de limpeza,Privado,367,1100.57,935.6,966.79,1206.0,5.17
+cargo_setor,Ouro Preto,2016,Trabalhador de limpeza,Público,28,2987.24,2491.88,3271.97,3938.26,18.83
+cargo_setor,Ouro Preto,2016,Técnico ou auxiliar de enfermagem,Privado,178,1769.75,1472.41,1776.5,1878.3,9.3
+cargo_setor,Ouro Preto,2016,Técnico ou auxiliar de enfermagem,Público,84,3030.03,2523.77,2785.33,3182.38,19.43
+cargo_setor,Ouro Preto,2016,Vigilante ou porteiro,Privado,56,2240.63,1769.27,2232.95,2710.82,12.21
+cargo_setor,Ouro Preto,2016,Vigilante ou porteiro,Público,42,4873.88,2297.03,5238.73,6945.37,31.06
+cargo_setor,Ouro Preto,2017,Analista de TI,Privado,49,5981.93,3270.45,5587.87,7583.76,31.19
+cargo_setor,Ouro Preto,2017,Analista de TI,Público,28,10817.73,7570.21,10225.08,14252.44,58.83
+cargo_setor,Ouro Preto,2017,Auxiliar administrativo,Privado,581,1672.29,1124.4,1437.24,1956.0,7.78
+cargo_setor,Ouro Preto,2017,Auxiliar administrativo,Público,719,3489.76,1469.88,2720.05,4986.95,16.84
+cargo_setor,Ouro Preto,2017,Contador,Privado,19,4572.93,2486.25,4257.6,6496.98,22.27
+cargo_setor,Ouro Preto,2017,Contador,Público,11,9427.88,6268.68,7246.46,12743.6,48.6
+cargo_setor,Ouro Preto,2017,Cozinheiro,Privado,88,1139.9,1021.33,1067.83,1147.97,5.6
+cargo_setor,Ouro Preto,2017,Enfermeiro,Privado,31,3759.03,3169.83,3755.21,4264.86,19.98
+cargo_setor,Ouro Preto,2017,Enfermeiro,Público,15,8979.96,8203.61,8548.26,9295.8,59.42
+cargo_setor,Ouro Preto,2017,Motorista de carro ou van,Privado,92,1822.99,1294.88,1601.22,2133.66,8.61
+cargo_setor,Ouro Preto,2017,Motorista de carro ou van,Público,33,3445.7,2613.53,2871.33,3312.18,20.03
+cargo_setor,Ouro Preto,2017,Motorista de ônibus ou caminhão,Privado,306,2013.13,1498.43,1871.45,2419.95,9.79
+cargo_setor,Ouro Preto,2017,Médico clínico,Público,23,14689.31,13203.61,13265.37,17552.16,92.52
+cargo_setor,Ouro Preto,2017,Professor do ensino fundamental,Privado,28,2421.91,1667.04,2115.68,2317.18,11.07
+cargo_setor,Ouro Preto,2017,Professor do ensino fundamental,Público,530,16821.93,11629.58,16952.79,21795.0,97.54
+cargo_setor,Ouro Preto,2017,Professor do ensino médio,Público,18,4945.82,3696.73,4203.83,5544.96,29.32
+cargo_setor,Ouro Preto,2017,Supervisor administrativo,Privado,69,2985.3,1561.37,2245.65,3592.26,11.75
+cargo_setor,Ouro Preto,2017,Trabalhador de limpeza,Privado,347,1190.36,1006.42,1109.7,1308.93,5.87
+cargo_setor,Ouro Preto,2017,Trabalhador de limpeza,Público,20,3758.61,3249.1,3909.49,4296.32,22.49
+cargo_setor,Ouro Preto,2017,Técnico ou auxiliar de enfermagem,Privado,176,1914.36,1443.47,1850.12,1980.92,9.91
+cargo_setor,Ouro Preto,2017,Técnico ou auxiliar de enfermagem,Público,85,3077.14,2572.32,2851.14,3231.08,19.88
+cargo_setor,Ouro Preto,2017,Vigilante ou porteiro,Privado,49,2161.46,1766.99,2186.69,2520.48,12.3
+cargo_setor,Ouro Preto,2017,Vigilante ou porteiro,Público,31,6618.68,5769.69,7179.3,8816.64,41.73
+cargo_setor,Ouro Preto,2018,Analista de TI,Privado,55,6420.66,3575.94,6304.86,8340.37,36.28
+cargo_setor,Ouro Preto,2018,Analista de TI,Público,29,11200.34,7668.81,8966.61,14354.26,51.59
+cargo_setor,Ouro Preto,2018,Auxiliar administrativo,Privado,555,1751.42,1189.15,1510.66,2042.98,8.02
+cargo_setor,Ouro Preto,2018,Auxiliar administrativo,Público,714,3516.53,1514.53,2894.58,5006.51,18.78
+cargo_setor,Ouro Preto,2018,Contador,Privado,16,5002.16,2500.0,4257.6,7123.87,22.27
+cargo_setor,Ouro Preto,2018,Contador,Público,20,8287.92,6095.86,6734.81,9431.35,42.5
+cargo_setor,Ouro Preto,2018,Cozinheiro,Privado,173,1217.79,1090.0,1133.46,1278.36,5.93
+cargo_setor,Ouro Preto,2018,Enfermeiro,Privado,36,3827.09,3294.32,3924.6,4188.03,20.58
+cargo_setor,Ouro Preto,2018,Enfermeiro,Público,26,7929.98,6127.75,8251.35,8989.64,47.48
+cargo_setor,Ouro Preto,2018,Motorista de carro ou van,Privado,97,1656.79,1265.05,1540.4,1959.93,8.19
+cargo_setor,Ouro Preto,2018,Motorista de carro ou van,Público,51,2961.0,2402.38,2617.39,2884.75,15.06
+cargo_setor,Ouro Preto,2018,Motorista de ônibus ou caminhão,Privado,240,2031.12,1568.04,1875.35,2315.88,9.81
+cargo_setor,Ouro Preto,2018,Médico clínico,Público,22,15292.01,13060.41,13122.65,17919.96,75.5
+cargo_setor,Ouro Preto,2018,Professor do ensino fundamental,Privado,25,2226.66,1693.44,2353.32,2498.08,12.31
+cargo_setor,Ouro Preto,2018,Professor do ensino fundamental,Público,497,19269.91,12893.12,19030.62,25710.12,109.5
+cargo_setor,Ouro Preto,2018,Professor do ensino médio,Público,15,4792.5,3725.45,4301.04,5544.96,25.21
+cargo_setor,Ouro Preto,2018,Supervisor administrativo,Privado,76,3235.61,1602.31,2073.3,3969.53,10.84
+cargo_setor,Ouro Preto,2018,Trabalhador de limpeza,Privado,337,1216.53,1027.25,1118.92,1331.56,5.95
+cargo_setor,Ouro Preto,2018,Trabalhador de limpeza,Público,135,1847.98,1463.06,1621.28,1759.6,12.44
+cargo_setor,Ouro Preto,2018,Técnico ou auxiliar de enfermagem,Privado,181,1984.52,1493.15,1896.64,1974.57,9.92
+cargo_setor,Ouro Preto,2018,Técnico ou auxiliar de enfermagem,Público,90,2914.46,2357.54,2811.95,3181.99,16.18
+cargo_setor,Ouro Preto,2018,Vigilante ou porteiro,Privado,44,2275.59,1769.86,2172.26,2667.12,11.36
+cargo_setor,Ouro Preto,2018,Vigilante ou porteiro,Público,27,6610.1,4180.73,7275.09,8787.16,41.86
+cargo_setor,Ouro Preto,2019,Analista de TI,Privado,77,6049.77,4139.63,5677.36,8117.05,32.66
+cargo_setor,Ouro Preto,2019,Analista de TI,Público,30,10742.55,7103.91,10623.86,12421.76,61.13
+cargo_setor,Ouro Preto,2019,Auxiliar administrativo,Privado,563,1789.85,1225.22,1541.27,2000.0,8.17
+cargo_setor,Ouro Preto,2019,Auxiliar administrativo,Público,637,3841.02,1755.17,3430.71,5452.89,20.59
+cargo_setor,Ouro Preto,2019,Contador,Privado,15,4504.46,2551.01,3228.66,7408.82,16.89
+cargo_setor,Ouro Preto,2019,Contador,Público,27,6314.21,4309.81,6333.6,7659.54,36.44
+cargo_setor,Ouro Preto,2019,Cozinheiro,Privado,194,1224.94,1115.0,1150.2,1282.59,6.02
+cargo_setor,Ouro Preto,2019,Enfermeiro,Privado,39,3638.51,3427.26,3957.89,4181.32,20.7
+cargo_setor,Ouro Preto,2019,Enfermeiro,Público,31,8009.55,6338.87,8258.71,9559.72,47.52
+cargo_setor,Ouro Preto,2019,Motorista de carro ou van,Privado,77,1643.39,1329.19,1479.8,1943.74,7.96
+cargo_setor,Ouro Preto,2019,Motorista de carro ou van,Público,50,3143.42,2571.64,2943.78,3152.7,16.94
+cargo_setor,Ouro Preto,2019,Motorista de ônibus ou caminhão,Privado,206,2100.62,1634.67,1962.64,2506.41,10.27
+cargo_setor,Ouro Preto,2019,Médico clínico,Público,24,15068.25,13482.88,13691.88,18424.1,78.78
+cargo_setor,Ouro Preto,2019,Professor do ensino fundamental,Privado,23,2312.71,1974.98,2345.93,2511.55,12.27
+cargo_setor,Ouro Preto,2019,Professor do ensino fundamental,Público,459,20288.87,13356.63,19615.18,26918.71,112.86
+cargo_setor,Ouro Preto,2019,Professor do ensino médio,Privado,10,2114.86,1085.0,2234.15,2792.69,11.69
+cargo_setor,Ouro Preto,2019,Professor do ensino médio,Público,13,5459.94,4535.84,5882.65,5961.93,37.88
+cargo_setor,Ouro Preto,2019,Supervisor administrativo,Privado,56,3510.24,1657.3,2409.77,4844.42,12.6
+cargo_setor,Ouro Preto,2019,Trabalhador de limpeza,Privado,364,1253.68,1058.07,1180.0,1386.04,6.4
+cargo_setor,Ouro Preto,2019,Trabalhador de limpeza,Público,156,2203.33,1550.24,1715.67,2383.61,13.16
+cargo_setor,Ouro Preto,2019,Técnico ou auxiliar de enfermagem,Privado,202,2012.69,1554.04,1941.82,2116.86,10.29
+cargo_setor,Ouro Preto,2019,Técnico ou auxiliar de enfermagem,Público,94,3067.89,2465.56,3078.61,3313.44,17.72
+cargo_setor,Ouro Preto,2019,Vigilante ou porteiro,Privado,47,2260.57,2006.7,2149.95,2641.53,11.29
+cargo_setor,Ouro Preto,2019,Vigilante ou porteiro,Público,25,7634.32,6877.52,8297.12,9446.48,47.74
+cargo_setor,Ouro Preto,2020,Analista de TI,Privado,127,6111.74,4083.58,5558.55,8065.82,31.79
+cargo_setor,Ouro Preto,2020,Analista de TI,Público,27,10561.37,7380.95,8966.61,12236.36,53.6
+cargo_setor,Ouro Preto,2020,Auxiliar administrativo,Privado,551,1939.0,1280.43,1631.0,2172.65,8.54
+cargo_setor,Ouro Preto,2020,Auxiliar administrativo,Público,525,4472.77,2466.54,4015.15,5665.55,24.03
+cargo_setor,Ouro Preto,2020,Contador,Privado,18,4604.75,2385.1,4500.0,5867.8,23.54
+cargo_setor,Ouro Preto,2020,Contador,Público,25,7013.64,4823.73,6580.61,8444.8,45.61
+cargo_setor,Ouro Preto,2020,Cozinheiro,Privado,161,1227.07,1120.76,1176.81,1367.66,6.23
+cargo_setor,Ouro Preto,2020,Enfermeiro,Privado,47,4117.2,3549.63,4127.94,4511.93,21.9
+cargo_setor,Ouro Preto,2020,Enfermeiro,Público,35,8228.79,6709.8,6928.84,10171.57,39.87
+cargo_setor,Ouro Preto,2020,Motorista de carro ou van,Privado,76,1804.78,1418.88,1650.0,2122.39,8.63
+cargo_setor,Ouro Preto,2020,Motorista de carro ou van,Público,49,3543.47,3085.91,3449.09,3634.5,19.85
+cargo_setor,Ouro Preto,2020,Motorista de ônibus ou caminhão,Privado,241,2201.27,1659.84,2050.62,2541.3,10.84
+cargo_setor,Ouro Preto,2020,Médico clínico,Público,25,15469.05,13882.04,14101.08,16085.0,81.13
+cargo_setor,Ouro Preto,2020,Professor do ensino fundamental,Privado,15,1973.27,1396.11,1861.46,2468.34,9.74
+cargo_setor,Ouro Preto,2020,Professor do ensino fundamental,Público,447,20097.52,13746.19,19618.52,26918.71,112.88
+cargo_setor,Ouro Preto,2020,Professor do ensino médio,Público,13,5793.44,4479.55,6239.68,6630.26,42.39
+cargo_setor,Ouro Preto,2020,Supervisor administrativo,Privado,59,3413.36,1737.22,2465.98,4824.69,12.95
+cargo_setor,Ouro Preto,2020,Trabalhador de limpeza,Privado,364,1413.74,1081.09,1269.05,1561.54,6.79
+cargo_setor,Ouro Preto,2020,Trabalhador de limpeza,Público,150,2623.05,1966.18,2179.62,2864.47,16.72
+cargo_setor,Ouro Preto,2020,Técnico ou auxiliar de enfermagem,Privado,196,2257.24,1739.42,2071.16,2627.76,10.88
+cargo_setor,Ouro Preto,2020,Técnico ou auxiliar de enfermagem,Público,138,3214.21,2599.31,2813.7,3659.64,16.19
+cargo_setor,Ouro Preto,2020,Vigilante ou porteiro,Privado,42,2386.7,1987.78,2239.18,2711.6,11.71
+cargo_setor,Ouro Preto,2020,Vigilante ou porteiro,Público,24,7806.0,5754.29,7965.6,9350.94,45.83
+cargo_setor,Ouro Preto,2021,Analista de TI,Privado,107,6736.3,3700.0,6011.0,9087.38,34.59
+cargo_setor,Ouro Preto,2021,Analista de TI,Público,30,9916.65,7309.11,8306.11,12119.86,51.53
+cargo_setor,Ouro Preto,2021,Auxiliar administrativo,Privado,655,1928.89,1361.38,1650.0,2163.67,8.82
+cargo_setor,Ouro Preto,2021,Auxiliar administrativo,Público,596,4111.68,2175.63,3588.71,5665.55,22.94
+cargo_setor,Ouro Preto,2021,Contador,Privado,18,4629.55,2876.81,3782.0,5870.92,20.62
+cargo_setor,Ouro Preto,2021,Contador,Público,12,8854.55,6333.6,8226.32,11074.81,50.48
+cargo_setor,Ouro Preto,2021,Cozinheiro,Privado,215,1300.96,1200.0,1245.87,1365.17,6.55
+cargo_setor,Ouro Preto,2021,Enfermeiro,Privado,56,4471.24,3681.49,4670.3,4973.12,24.43
+cargo_setor,Ouro Preto,2021,Enfermeiro,Público,31,8892.68,6977.38,8004.7,10612.23,46.06
+cargo_setor,Ouro Preto,2021,Motorista de carro ou van,Privado,96,1842.73,1500.0,1700.0,2082.46,8.99
+cargo_setor,Ouro Preto,2021,Motorista de carro ou van,Público,52,3836.62,3051.23,3703.76,4067.43,21.31
+cargo_setor,Ouro Preto,2021,Motorista de ônibus ou caminhão,Privado,304,2329.66,1679.6,2103.52,2734.58,11.0
+cargo_setor,Ouro Preto,2021,Médico clínico,Público,24,17200.32,14650.79,14650.79,19969.06,84.3
+cargo_setor,Ouro Preto,2021,Professor do ensino fundamental,Público,413,21717.69,17255.59,20530.01,27475.17,118.12
+cargo_setor,Ouro Preto,2021,Professor do ensino médio,Público,10,5230.37,4293.11,4293.11,6917.88,32.94
+cargo_setor,Ouro Preto,2021,Supervisor administrativo,Privado,69,3373.99,1903.97,2367.98,3913.53,12.39
+cargo_setor,Ouro Preto,2021,Trabalhador de limpeza,Privado,423,1433.92,1164.0,1300.0,1567.44,7.0
+cargo_setor,Ouro Preto,2021,Trabalhador de limpeza,Público,107,2444.23,2062.38,2288.6,2468.94,17.56
+cargo_setor,Ouro Preto,2021,Técnico ou auxiliar de enfermagem,Privado,243,2499.63,1881.3,2226.45,2873.13,11.65
+cargo_setor,Ouro Preto,2021,Técnico ou auxiliar de enfermagem,Público,128,3725.05,3020.61,3361.95,4377.09,19.41
+cargo_setor,Ouro Preto,2021,Vigilante ou porteiro,Privado,48,2409.69,1914.85,2090.39,2877.75,10.93
+cargo_setor,Ouro Preto,2021,Vigilante ou porteiro,Público,25,8056.77,6679.97,8394.38,9552.57,48.61
+cargo_setor,Ouro Preto,2022,Analista de TI,Privado,163,7812.45,4200.0,6367.06,10805.33,41.99
+cargo_setor,Ouro Preto,2022,Analista de TI,Público,28,8873.14,6124.14,8601.52,11298.91,49.49
+cargo_setor,Ouro Preto,2022,Auxiliar administrativo,Privado,790,2102.87,1415.55,1830.32,2425.85,9.71
+cargo_setor,Ouro Preto,2022,Auxiliar administrativo,Público,530,3650.92,2185.3,3295.99,4646.92,21.94
+cargo_setor,Ouro Preto,2022,Contador,Privado,24,5052.51,2719.0,3721.95,6272.07,25.22
+cargo_setor,Ouro Preto,2022,Contador,Público,12,7927.35,5720.0,6580.61,8630.04,37.86
+cargo_setor,Ouro Preto,2022,Cozinheiro,Privado,191,1430.34,1318.07,1368.02,1487.11,7.18
+cargo_setor,Ouro Preto,2022,Enfermeiro,Privado,59,4528.89,3728.23,4373.13,5122.16,22.88
+cargo_setor,Ouro Preto,2022,Enfermeiro,Público,36,9615.27,7817.41,7817.41,11888.44,44.98
+cargo_setor,Ouro Preto,2022,Motorista de carro ou van,Privado,136,2123.64,1634.63,2000.0,2500.78,10.93
+cargo_setor,Ouro Preto,2022,Motorista de carro ou van,Público,57,4016.25,3200.95,4148.2,4620.44,23.87
+cargo_setor,Ouro Preto,2022,Motorista de ônibus ou caminhão,Privado,469,2647.01,2103.52,2524.01,3075.58,13.24
+cargo_setor,Ouro Preto,2022,Médico clínico,Público,27,19447.83,16411.63,16411.63,21793.04,94.43
+cargo_setor,Ouro Preto,2022,Professor do ensino fundamental,Público,17,4891.13,4376.11,4513.82,5279.46,28.86
+cargo_setor,Ouro Preto,2022,Supervisor administrativo,Privado,87,4050.84,2093.42,2800.0,6281.14,14.65
+cargo_setor,Ouro Preto,2022,Trabalhador de limpeza,Privado,591,1584.54,1292.04,1398.79,1724.33,7.47
+cargo_setor,Ouro Preto,2022,Trabalhador de limpeza,Público,99,2552.88,2331.24,2551.54,2681.76,19.15
+cargo_setor,Ouro Preto,2022,Técnico ou auxiliar de enfermagem,Privado,236,2503.23,1954.51,2321.95,2949.2,12.47
+cargo_setor,Ouro Preto,2022,Técnico ou auxiliar de enfermagem,Público,119,4232.4,3361.32,4167.04,4986.61,23.98
+cargo_setor,Ouro Preto,2022,Vigilante ou porteiro,Privado,47,2771.45,2263.96,2428.77,3127.88,12.72
+cargo_setor,Ouro Preto,2022,Vigilante ou porteiro,Público,25,7195.1,6436.37,7517.86,8347.2,43.26
+cargo_setor,Ouro Preto,2023,Analista de TI,Privado,121,8643.39,4743.67,7500.0,11854.58,45.32
+cargo_setor,Ouro Preto,2023,Analista de TI,Público,31,11114.68,6003.66,10064.74,13935.68,57.91
+cargo_setor,Ouro Preto,2023,Auxiliar administrativo,Privado,910,2327.64,1585.56,2044.46,2687.5,10.81
+cargo_setor,Ouro Preto,2023,Auxiliar administrativo,Público,624,4674.56,2248.95,4030.57,6145.61,23.19
+cargo_setor,Ouro Preto,2023,Contador,Privado,26,5602.65,3707.04,4255.07,6438.94,27.76
+cargo_setor,Ouro Preto,2023,Contador,Público,20,11481.98,8392.23,10623.7,12272.89,61.13
+cargo_setor,Ouro Preto,2023,Cozinheiro,Privado,242,1600.49,1430.0,1530.8,1720.07,8.03
+cargo_setor,Ouro Preto,2023,Enfermeiro,Privado,65,6421.6,5407.01,5910.27,6938.68,33.06
+cargo_setor,Ouro Preto,2023,Enfermeiro,Público,60,11088.93,8193.01,10670.68,12775.6,61.4
+cargo_setor,Ouro Preto,2023,Motorista de carro ou van,Privado,164,2482.5,1873.9,2240.29,2765.75,11.64
+cargo_setor,Ouro Preto,2023,Motorista de carro ou van,Público,48,4748.49,4054.6,4823.67,5200.12,27.75
+cargo_setor,Ouro Preto,2023,Motorista de ônibus ou caminhão,Privado,724,3217.71,2507.78,3190.61,3758.27,16.64
+cargo_setor,Ouro Preto,2023,Médico clínico,Privado,10,15313.36,8842.67,15417.0,20602.67,49.64
+cargo_setor,Ouro Preto,2023,Médico clínico,Público,62,16277.69,10902.93,17252.88,17570.18,99.27
+cargo_setor,Ouro Preto,2023,Professor do ensino fundamental,Público,333,6793.78,5287.35,6108.16,8120.56,35.14
+cargo_setor,Ouro Preto,2023,Professor do ensino médio,Público,119,6155.34,5033.12,5495.59,6563.94,31.62
+cargo_setor,Ouro Preto,2023,Supervisor administrativo,Privado,102,5000.51,2281.64,3283.05,7125.97,16.7
+cargo_setor,Ouro Preto,2023,Trabalhador de limpeza,Privado,663,1706.11,1412.26,1588.33,1869.69,8.37
+cargo_setor,Ouro Preto,2023,Trabalhador de limpeza,Público,98,3145.21,2613.44,2871.6,3149.43,16.52
+cargo_setor,Ouro Preto,2023,Técnico ou auxiliar de enfermagem,Privado,248,4489.48,4215.96,4707.41,5029.88,24.62
+cargo_setor,Ouro Preto,2023,Técnico ou auxiliar de enfermagem,Público,122,4904.94,3570.69,4600.75,5533.29,26.47
+cargo_setor,Ouro Preto,2023,Vigilante ou porteiro,Privado,42,2966.4,2392.82,2604.91,3434.13,13.63
+cargo_setor,Ouro Preto,2023,Vigilante ou porteiro,Público,23,9284.68,7832.95,9133.81,11675.27,52.55
+cargo_setor,Ouro Preto,2024,Analista de TI,Privado,121,9993.18,5500.72,9426.97,13400.65,58.43
+cargo_setor,Ouro Preto,2024,Analista de TI,Público,31,10820.41,7358.08,10741.3,13841.1,61.8
+cargo_setor,Ouro Preto,2024,Auxiliar administrativo,Privado,940,2629.76,1750.88,2213.52,2917.79,11.73
+cargo_setor,Ouro Preto,2024,Auxiliar administrativo,Público,522,5550.3,3264.76,4999.26,7046.0,28.76
+cargo_setor,Ouro Preto,2024,Contador,Privado,27,6615.08,4000.0,5267.74,8166.24,32.64
+cargo_setor,Ouro Preto,2024,Contador,Público,20,11912.93,9024.88,11339.81,12614.89,65.25
+cargo_setor,Ouro Preto,2024,Cozinheiro,Privado,264,1797.23,1525.33,1720.94,2028.21,9.13
+cargo_setor,Ouro Preto,2024,Enfermeiro,Privado,63,5965.37,5032.4,5694.57,6381.6,30.76
+cargo_setor,Ouro Preto,2024,Enfermeiro,Público,62,12007.66,9154.25,11524.33,14203.44,66.31
+cargo_setor,Ouro Preto,2024,Motorista de carro ou van,Privado,159,2377.15,1892.29,2200.0,2633.0,11.63
+cargo_setor,Ouro Preto,2024,Motorista de carro ou van,Público,47,5371.8,4413.17,5254.28,6314.2,30.23
+cargo_setor,Ouro Preto,2024,Motorista de ônibus ou caminhão,Privado,765,3342.26,2640.22,3095.96,3932.76,16.18
+cargo_setor,Ouro Preto,2024,Médico clínico,Privado,14,16092.26,12936.11,17850.0,20895.0,114.79
+cargo_setor,Ouro Preto,2024,Médico clínico,Público,64,17064.19,10273.41,18992.91,18992.91,109.28
+cargo_setor,Ouro Preto,2024,Professor do ensino fundamental,Público,539,6121.13,3795.5,5673.63,6836.59,32.64
+cargo_setor,Ouro Preto,2024,Professor do ensino médio,Público,204,5632.48,4020.42,5274.82,6118.16,30.35
+cargo_setor,Ouro Preto,2024,Supervisor administrativo,Privado,122,5138.42,2535.38,3484.18,6072.15,18.22
+cargo_setor,Ouro Preto,2024,Trabalhador de limpeza,Privado,589,1842.83,1512.0,1710.0,2030.74,8.94
+cargo_setor,Ouro Preto,2024,Trabalhador de limpeza,Público,93,3439.68,2851.44,3101.33,3482.49,17.84
+cargo_setor,Ouro Preto,2024,Técnico ou auxiliar de enfermagem,Privado,267,3911.98,3607.4,3873.03,4234.58,20.76
+cargo_setor,Ouro Preto,2024,Técnico ou auxiliar de enfermagem,Público,128,5303.58,4010.42,4601.34,6064.03,26.47
+cargo_setor,Ouro Preto,2024,Vigilante ou porteiro,Privado,45,3074.57,2597.71,2914.28,3409.05,15.96
+cargo_setor,Ouro Preto,2024,Vigilante ou porteiro,Público,20,9783.1,7939.04,9320.47,11732.08,53.63
+cargo_setor,Ouro Preto,2025,Analista de TI,Privado,120,10815.99,6604.82,10802.0,14935.95,63.58
+cargo_setor,Ouro Preto,2025,Analista de TI,Público,37,12034.58,8336.7,11686.72,15294.72,67.24
+cargo_setor,Ouro Preto,2025,Auxiliar administrativo,Privado,929,2821.24,1852.92,2343.66,3077.15,12.32
+cargo_setor,Ouro Preto,2025,Auxiliar administrativo,Público,685,5431.67,2163.74,4789.65,7159.41,27.56
+cargo_setor,Ouro Preto,2025,Contador,Privado,26,7410.78,4263.3,5678.27,9438.52,34.42
+cargo_setor,Ouro Preto,2025,Contador,Público,28,12101.29,9756.93,11988.2,14457.14,68.98
+cargo_setor,Ouro Preto,2025,Cozinheiro,Privado,319,1924.76,1653.0,1887.47,2145.6,9.96
+cargo_setor,Ouro Preto,2025,Enfermeiro,Privado,69,6181.33,5557.39,6267.91,6903.6,32.94
+cargo_setor,Ouro Preto,2025,Enfermeiro,Público,67,14438.87,10004.58,13142.83,16987.25,75.62
+cargo_setor,Ouro Preto,2025,Motorista de carro ou van,Privado,164,2630.35,1976.51,2500.0,3137.04,13.24
+cargo_setor,Ouro Preto,2025,Motorista de carro ou van,Público,43,6561.3,5340.97,6381.28,7994.69,36.72
+cargo_setor,Ouro Preto,2025,Motorista de ônibus ou caminhão,Privado,699,3977.87,2903.78,3502.26,4841.65,18.25
+cargo_setor,Ouro Preto,2025,Médico clínico,Privado,12,16252.0,8432.65,17225.0,21331.84,111.58
+cargo_setor,Ouro Preto,2025,Médico clínico,Público,62,20169.98,12748.92,20827.1,22917.68,119.83
+cargo_setor,Ouro Preto,2025,Professor do ensino fundamental,Público,541,6992.91,4175.05,6469.82,8212.84,37.23
+cargo_setor,Ouro Preto,2025,Professor do ensino médio,Público,214,6451.34,4360.6,6148.34,7392.22,35.38
+cargo_setor,Ouro Preto,2025,Supervisor administrativo,Privado,123,5491.66,2854.42,4267.83,6799.0,22.32
+cargo_setor,Ouro Preto,2025,Trabalhador de limpeza,Privado,603,1980.75,1596.27,1837.5,2238.29,9.83
+cargo_setor,Ouro Preto,2025,Trabalhador de limpeza,Público,86,3942.23,3454.28,3770.33,4137.48,21.69
+cargo_setor,Ouro Preto,2025,Técnico ou auxiliar de enfermagem,Privado,265,4840.66,4374.85,4990.21,5365.7,26.21
+cargo_setor,Ouro Preto,2025,Técnico ou auxiliar de enfermagem,Público,131,5635.11,4346.36,5455.06,6775.82,31.39
+cargo_setor,Ouro Preto,2025,Vigilante ou porteiro,Privado,39,3056.55,2646.59,2907.05,3586.53,15.43
+cargo_setor,Ouro Preto,2025,Vigilante ou porteiro,Público,20,11482.0,8639.75,10372.3,13773.29,59.68
+grupo,Itabirito,2015,Empresas estatais,,61,5182.39,2546.38,4096.04,6614.0,28.18
+grupo,Itabirito,2015,Privado sem fins lucrativos,,443,1839.25,1047.22,1302.51,1850.2,7.02
+grupo,Itabirito,2015,Privado: alojamento e alimentação,,469,1084.76,880.0,968.0,1212.28,5.08
+grupo,Itabirito,2015,Privado: comércio,,2868,1179.19,835.04,963.0,1273.04,5.07
+grupo,Itabirito,2015,Privado: construção,,438,1499.02,890.99,1185.87,1464.75,6.2
+grupo,Itabirito,2015,Privado: educação,,98,1188.02,860.0,1023.81,1304.0,5.45
+grupo,Itabirito,2015,Privado: indústria de transformação,,1458,2451.98,1170.55,1807.91,2812.37,9.71
+grupo,Itabirito,2015,Privado: indústria extrativa,,1916,3551.45,2233.09,2905.61,3823.27,16.61
+grupo,Itabirito,2015,Privado: outros serviços,,1865,1770.23,970.0,1455.04,2147.98,7.64
+grupo,Itabirito,2015,Privado: saúde e assistência,,126,1110.5,919.93,998.0,1182.0,5.35
+grupo,Itabirito,2015,Público municipal: Câmara,,29,3187.59,1670.15,2503.8,2503.8,16.01
+grupo,Itabirito,2015,Público municipal: Prefeitura e autarquias,,1953,2268.21,1127.65,1489.48,2387.27,8.57
+grupo,Itabirito,2016,Empresas estatais,,62,6021.98,2977.34,4927.33,8049.49,30.74
+grupo,Itabirito,2016,Privado sem fins lucrativos,,467,1976.53,1105.0,1338.97,1893.35,7.34
+grupo,Itabirito,2016,Privado: alojamento e alimentação,,448,1255.31,979.26,1091.59,1337.2,5.75
+grupo,Itabirito,2016,Privado: comércio,,2582,1346.98,932.5,1100.0,1446.1,5.8
+grupo,Itabirito,2016,Privado: construção,,462,1944.84,1119.91,1557.62,1997.91,8.15
+grupo,Itabirito,2016,Privado: educação,,101,1330.87,945.23,1184.32,1519.56,6.19
+grupo,Itabirito,2016,Privado: indústria de transformação,,1548,2566.19,1259.51,1826.08,2916.68,9.9
+grupo,Itabirito,2016,Privado: indústria extrativa,,2097,4250.06,2617.14,3382.25,4504.26,19.34
+grupo,Itabirito,2016,Privado: outros serviços,,1835,1707.99,988.74,1414.0,2000.0,7.42
+grupo,Itabirito,2016,Privado: saúde e assistência,,120,1246.76,1032.8,1126.56,1319.9,5.89
+grupo,Itabirito,2016,Público municipal: Câmara,,28,3137.84,1670.15,2503.8,3399.21,16.01
+grupo,Itabirito,2016,Público municipal: Prefeitura e autarquias,,2261,2222.3,1173.33,1502.6,2388.47,8.7
+grupo,Itabirito,2017,Empresas estatais,,71,6516.44,3266.85,5029.29,7943.63,32.76
+grupo,Itabirito,2017,Privado sem fins lucrativos,,469,2018.02,1203.17,1495.78,2084.26,8.26
+grupo,Itabirito,2017,Privado: alojamento e alimentação,,470,1353.67,1037.0,1116.5,1417.24,5.94
+grupo,Itabirito,2017,Privado: comércio,,2469,1409.83,1000.0,1169.7,1503.77,6.16
+grupo,Itabirito,2017,Privado: construção,,840,2373.54,1500.65,2169.07,2637.47,11.35
+grupo,Itabirito,2017,Privado: educação,,102,1400.76,985.87,1234.0,1600.0,6.47
+grupo,Itabirito,2017,Privado: indústria de transformação,,1384,2789.8,1365.0,1968.0,3381.22,10.59
+grupo,Itabirito,2017,Privado: indústria extrativa,,1953,3745.75,2226.7,2948.83,3969.07,16.75
+grupo,Itabirito,2017,Privado: outros serviços,,1666,1847.48,1058.58,1500.0,2231.83,7.94
+grupo,Itabirito,2017,Privado: saúde e assistência,,127,1365.15,1102.44,1183.4,1444.12,6.19
+grupo,Itabirito,2017,Público federal,,162,11765.75,9004.63,11036.94,13153.69,63.5
+grupo,Itabirito,2017,Público municipal: Câmara,,39,2822.31,1670.15,2503.8,2503.8,16.01
+grupo,Itabirito,2017,Público municipal: Prefeitura e autarquias,,2531,2311.22,1249.33,1664.42,2632.08,9.61
+grupo,Itabirito,2018,Empresas estatais,,72,6583.5,3227.19,5054.65,8507.34,32.01
+grupo,Itabirito,2018,Privado sem fins lucrativos,,508,2094.34,1235.08,1519.11,2230.48,8.45
+grupo,Itabirito,2018,Privado: alojamento e alimentação,,488,1443.86,1119.96,1269.06,1539.68,6.71
+grupo,Itabirito,2018,Privado: comércio,,2476,1430.37,1050.0,1160.1,1529.43,6.09
+grupo,Itabirito,2018,Privado: construção,,941,2393.17,1505.14,1967.62,2653.07,10.29
+grupo,Itabirito,2018,Privado: educação,,134,1547.05,1054.0,1307.0,1920.0,6.95
+grupo,Itabirito,2018,Privado: indústria de transformação,,1408,2769.86,1350.0,1962.0,3292.24,10.52
+grupo,Itabirito,2018,Privado: indústria extrativa,,2291,3835.24,2261.39,3020.22,4142.41,17.19
+grupo,Itabirito,2018,Privado: outros serviços,,1651,1982.96,1135.0,1585.69,2404.65,8.37
+grupo,Itabirito,2018,Privado: saúde e assistência,,124,1427.99,1126.0,1233.42,1507.86,6.48
+grupo,Itabirito,2018,Público federal,,160,12430.17,9132.94,11982.48,13895.63,68.94
+grupo,Itabirito,2018,Público municipal: Câmara,,35,3051.04,1937.17,2754.17,2792.24,17.61
+grupo,Itabirito,2018,Público municipal: Prefeitura e autarquias,,2662,2671.09,1399.2,2023.39,3080.73,11.67
+grupo,Itabirito,2019,Empresas estatais,,65,7160.05,3379.98,6037.03,9750.3,40.57
+grupo,Itabirito,2019,Privado sem fins lucrativos,,527,2119.54,1250.8,1562.51,2218.82,8.66
+grupo,Itabirito,2019,Privado: alojamento e alimentação,,611,1456.13,1155.6,1299.9,1531.83,6.85
+grupo,Itabirito,2019,Privado: comércio,,2518,1516.47,1092.0,1219.0,1598.05,6.42
+grupo,Itabirito,2019,Privado: construção,,1382,3134.22,1660.42,2195.55,3081.31,11.63
+grupo,Itabirito,2019,Privado: educação,,112,1569.32,998.0,1250.0,1910.42,6.54
+grupo,Itabirito,2019,Privado: indústria de transformação,,1445,2773.76,1467.44,1982.74,3280.0,10.75
+grupo,Itabirito,2019,Privado: indústria extrativa,,2293,3844.28,2244.29,2984.84,4055.77,17.06
+grupo,Itabirito,2019,Privado: outros serviços,,1479,1988.13,1174.18,1707.9,2437.93,9.05
+grupo,Itabirito,2019,Privado: saúde e assistência,,137,1450.35,1140.7,1266.6,1487.19,6.63
+grupo,Itabirito,2019,Público federal,,102,10622.27,8756.3,9787.17,12459.48,56.31
+grupo,Itabirito,2019,Público municipal: Câmara,,40,3568.9,2337.17,2868.21,3402.08,18.34
+grupo,Itabirito,2019,Público municipal: Prefeitura e autarquias,,2638,2729.23,1427.18,2099.3,3115.75,12.08
+grupo,Itabirito,2020,Empresas estatais,,61,7937.01,3415.6,5203.3,11495.19,37.98
+grupo,Itabirito,2020,Privado sem fins lucrativos,,515,2192.08,1289.2,1630.52,2359.78,9.13
+grupo,Itabirito,2020,Privado: alojamento e alimentação,,566,1486.45,1140.92,1283.04,1561.43,6.94
+grupo,Itabirito,2020,Privado: comércio,,2468,1596.9,1144.73,1329.19,1694.62,6.98
+grupo,Itabirito,2020,Privado: construção,,3890,2998.54,1686.67,2311.53,3670.11,12.36
+grupo,Itabirito,2020,Privado: educação,,136,2023.77,1216.13,1600.0,2500.0,8.46
+grupo,Itabirito,2020,Privado: indústria de transformação,,1970,2668.69,1320.0,1847.11,3000.0,10.22
+grupo,Itabirito,2020,Privado: indústria extrativa,,2382,4037.9,2310.0,3105.34,4260.99,18.08
+grupo,Itabirito,2020,Privado: outros serviços,,1435,2097.09,1200.0,1800.0,2591.02,9.53
+grupo,Itabirito,2020,Privado: saúde e assistência,,135,1588.91,1254.0,1326.85,1724.68,6.98
+grupo,Itabirito,2020,Público federal,,98,10859.25,8744.04,10896.46,12726.64,62.7
+grupo,Itabirito,2020,Público municipal: Câmara,,30,3131.48,1837.17,2754.17,3185.03,17.61
+grupo,Itabirito,2020,Público municipal: Prefeitura e autarquias,,2643,2839.88,1486.36,2139.28,3164.96,12.31
+grupo,Itabirito,2021,Empresas estatais,,61,9917.51,5558.4,8687.32,12756.21,50.23
+grupo,Itabirito,2021,Privado sem fins lucrativos,,511,2353.13,1376.05,1732.48,2489.6,9.54
+grupo,Itabirito,2021,Privado: alojamento e alimentação,,659,1528.83,1200.0,1349.07,1663.9,7.17
+grupo,Itabirito,2021,Privado: comércio,,2764,1671.42,1203.1,1344.0,1793.58,7.13
+grupo,Itabirito,2021,Privado: construção,,3041,3207.19,1839.36,2840.64,3653.54,14.97
+grupo,Itabirito,2021,Privado: educação,,165,2055.1,1299.88,1761.9,2505.08,9.22
+grupo,Itabirito,2021,Privado: indústria de transformação,,2506,2734.1,1455.0,2000.0,3046.67,10.94
+grupo,Itabirito,2021,Privado: indústria extrativa,,2621,4709.63,2698.58,3649.9,5043.12,20.8
+grupo,Itabirito,2021,Privado: outros serviços,,2152,2385.15,1389.07,2049.74,2883.67,10.81
+grupo,Itabirito,2021,Privado: saúde e assistência,,184,1636.13,1241.86,1396.5,1732.69,7.43
+grupo,Itabirito,2021,Público federal,,11,11098.54,7710.62,11921.73,13033.78,68.59
+grupo,Itabirito,2021,Público municipal: Câmara,,46,3381.82,2105.76,3156.84,3606.45,24.22
+grupo,Itabirito,2021,Público municipal: Prefeitura e autarquias,,2579,3121.17,1631.68,2349.32,3617.72,13.52
+grupo,Itabirito,2022,Empresas estatais,,53,7988.28,4430.81,6003.08,9012.35,39.96
+grupo,Itabirito,2022,Privado sem fins lucrativos,,533,2690.31,1602.26,1944.0,2786.4,12.05
+grupo,Itabirito,2022,Privado: alojamento e alimentação,,782,1652.0,1338.0,1459.2,1798.93,7.83
+grupo,Itabirito,2022,Privado: comércio,,3006,1912.19,1325.33,1571.74,2072.22,8.22
+grupo,Itabirito,2022,Privado: construção,,4204,3102.38,1900.31,2724.47,3718.41,14.25
+grupo,Itabirito,2022,Privado: educação,,195,2084.1,1387.07,1758.62,2420.0,9.51
+grupo,Itabirito,2022,Privado: indústria de transformação,,1714,3580.25,1862.47,2635.31,4231.5,14.16
+grupo,Itabirito,2022,Privado: indústria extrativa,,2875,4968.66,2844.19,3822.33,5291.84,21.42
+grupo,Itabirito,2022,Privado: outros serviços,,3150,2829.21,1610.25,2163.57,3190.34,11.4
+grupo,Itabirito,2022,Privado: saúde e assistência,,204,1925.39,1454.4,1599.18,1974.34,8.44
+grupo,Itabirito,2022,Público municipal: Câmara,,50,4312.43,2343.71,3513.55,5700.93,22.46
+grupo,Itabirito,2022,Público municipal: Prefeitura e autarquias,,2432,3927.51,1984.46,3103.58,4888.4,21.53
+grupo,Itabirito,2023,Empresas estatais,,53,9891.19,5305.29,7586.38,13234.95,50.42
+grupo,Itabirito,2023,Privado sem fins lucrativos,,569,3916.86,1723.78,2437.95,5316.6,14.13
+grupo,Itabirito,2023,Privado: alojamento e alimentação,,894,1853.63,1430.0,1659.81,2053.62,8.72
+grupo,Itabirito,2023,Privado: comércio,,3169,2096.57,1423.67,1756.54,2327.93,9.04
+grupo,Itabirito,2023,Privado: construção,,3787,3683.28,2239.16,3115.96,4256.05,16.3
+grupo,Itabirito,2023,Privado: educação,,213,2322.78,1500.0,1920.86,2700.13,10.13
+grupo,Itabirito,2023,Privado: indústria de transformação,,1814,4006.67,2102.27,2986.13,4850.77,15.93
+grupo,Itabirito,2023,Privado: indústria extrativa,,3162,4999.44,2850.98,3798.42,5429.98,21.24
+grupo,Itabirito,2023,Privado: outros serviços,,4255,3217.56,1897.17,2696.26,3540.7,13.92
+grupo,Itabirito,2023,Privado: saúde e assistência,,216,2029.99,1500.0,1691.07,2112.0,8.91
+grupo,Itabirito,2023,Público municipal: Câmara,,59,4476.45,2469.34,3506.21,3701.89,20.17
+grupo,Itabirito,2023,Público municipal: Prefeitura e autarquias,,2553,5546.02,3127.31,4354.78,6707.2,25.14
+grupo,Itabirito,2024,Empresas estatais,,48,10746.2,5763.18,7696.82,13490.5,53.16
+grupo,Itabirito,2024,Privado sem fins lucrativos,,642,3381.64,1945.8,2733.92,3999.04,15.37
+grupo,Itabirito,2024,Privado: alojamento e alimentação,,854,2032.05,1546.6,1777.05,2272.21,9.42
+grupo,Itabirito,2024,Privado: comércio,,2873,2235.42,1522.9,1821.27,2452.58,9.41
+grupo,Itabirito,2024,Privado: construção,,3056,3992.41,2482.34,3687.13,4827.26,19.28
+grupo,Itabirito,2024,Privado: educação,,205,2168.08,1471.5,1882.67,2400.0,10.24
+grupo,Itabirito,2024,Privado: indústria de transformação,,2403,4197.5,2328.82,3218.77,4881.14,16.84
+grupo,Itabirito,2024,Privado: indústria extrativa,,3177,5252.77,2981.59,3971.23,5751.9,22.48
+grupo,Itabirito,2024,Privado: outros serviços,,4641,3223.25,1834.96,2611.57,3675.13,13.51
+grupo,Itabirito,2024,Privado: saúde e assistência,,213,2190.35,1658.7,1891.43,2259.2,9.93
+grupo,Itabirito,2024,Público municipal: Câmara,,46,4884.26,3515.63,3793.33,6895.18,28.35
+grupo,Itabirito,2024,Público municipal: Prefeitura e autarquias,,2659,5804.11,3400.92,4744.14,6918.11,27.5
+grupo,Itabirito,2025,Empresas estatais,,45,10314.26,5993.32,7477.32,13016.41,45.08
+grupo,Itabirito,2025,Privado sem fins lucrativos,,664,3493.06,2049.3,2822.14,4670.8,15.94
+grupo,Itabirito,2025,Privado: alojamento e alimentação,,752,2185.85,1623.93,1922.14,2406.72,10.09
+grupo,Itabirito,2025,Privado: comércio,,2963,2373.4,1637.27,1958.54,2610.24,9.98
+grupo,Itabirito,2025,Privado: construção,,2330,4126.3,2709.03,3964.3,5044.24,20.74
+grupo,Itabirito,2025,Privado: educação,,160,2300.14,1581.86,2032.19,2500.0,11.33
+grupo,Itabirito,2025,Privado: indústria de transformação,,2374,4491.66,2461.45,3463.6,5479.36,17.89
+grupo,Itabirito,2025,Privado: indústria extrativa,,3333,5353.77,3093.33,4052.42,5840.35,23.04
+grupo,Itabirito,2025,Privado: outros serviços,,4130,2871.12,1918.53,2328.86,3470.62,12.18
+grupo,Itabirito,2025,Privado: saúde e assistência,,222,2378.16,1794.15,2018.56,2490.42,10.68
+grupo,Itabirito,2025,Público municipal: Câmara,,85,4263.51,2871.1,3952.09,4172.66,30.32
+grupo,Itabirito,2025,Público municipal: Prefeitura e autarquias,,2549,6246.36,3519.52,5391.87,7309.2,31.5
+grupo,Mariana,2015,Empresas estatais,,64,5513.0,2550.76,3878.33,6740.36,28.86
+grupo,Mariana,2015,Privado sem fins lucrativos,,556,1588.68,1030.52,1249.76,1673.17,6.94
+grupo,Mariana,2015,Privado: alojamento e alimentação,,592,1137.63,882.4,970.0,1156.63,5.08
+grupo,Mariana,2015,Privado: comércio,,2669,1193.3,831.0,968.44,1266.82,5.07
+grupo,Mariana,2015,Privado: construção,,1134,1795.73,985.32,1403.33,2048.15,7.34
+grupo,Mariana,2015,Privado: educação,,177,1546.15,887.1,1300.0,1874.24,6.8
+grupo,Mariana,2015,Privado: indústria de transformação,,284,1259.98,855.0,1005.65,1549.58,5.26
+grupo,Mariana,2015,Privado: indústria extrativa,,1581,5397.92,3137.26,3970.57,5657.01,24.85
+grupo,Mariana,2015,Privado: outros serviços,,1913,1756.84,974.0,1433.0,1972.4,7.5
+grupo,Mariana,2015,Privado: saúde e assistência,,202,1438.04,968.63,1213.78,1759.08,6.35
+grupo,Mariana,2015,Público municipal: Câmara,,98,4568.22,2516.82,2779.24,4406.73,15.99
+grupo,Mariana,2015,Público municipal: Prefeitura e autarquias,,2163,2174.82,1012.47,1569.23,2518.61,8.94
+grupo,Mariana,2016,Empresas estatais,,61,6139.66,2725.33,4565.81,8319.35,31.15
+grupo,Mariana,2016,Privado sem fins lucrativos,,555,1762.9,1151.46,1354.99,1807.72,7.61
+grupo,Mariana,2016,Privado: alojamento e alimentação,,517,1261.07,1000.87,1092.96,1286.57,5.73
+grupo,Mariana,2016,Privado: comércio,,2508,1244.05,925.0,1032.0,1322.24,5.41
+grupo,Mariana,2016,Privado: construção,,1470,1967.67,1050.0,1500.0,2159.61,7.85
+grupo,Mariana,2016,Privado: educação,,183,1554.33,950.0,1166.45,1794.24,6.18
+grupo,Mariana,2016,Privado: indústria de transformação,,251,1430.57,927.25,1170.73,1645.25,6.12
+grupo,Mariana,2016,Privado: indústria extrativa,,1030,5283.6,2792.65,3584.46,5699.8,22.19
+grupo,Mariana,2016,Privado: outros serviços,,2006,1820.95,1068.02,1533.03,2053.29,8.06
+grupo,Mariana,2016,Privado: saúde e assistência,,195,1594.4,1082.07,1350.21,1799.64,7.06
+grupo,Mariana,2016,Público municipal: Câmara,,165,2972.16,1815.05,2628.2,3306.49,15.12
+grupo,Mariana,2016,Público municipal: Prefeitura e autarquias,,1928,2036.15,1046.45,1413.51,2420.7,8.13
+grupo,Mariana,2017,Empresas estatais,,62,6060.69,2834.22,4412.25,7578.34,32.02
+grupo,Mariana,2017,Privado sem fins lucrativos,,548,1833.51,1235.52,1461.6,2000.79,8.33
+grupo,Mariana,2017,Privado: alojamento e alimentação,,517,1320.83,1035.94,1141.39,1385.39,6.04
+grupo,Mariana,2017,Privado: comércio,,2521,1330.57,985.87,1092.45,1424.0,5.73
+grupo,Mariana,2017,Privado: construção,,1252,1914.1,1096.21,1491.94,2013.56,7.8
+grupo,Mariana,2017,Privado: educação,,188,1652.28,1114.0,1304.0,1950.05,7.02
+grupo,Mariana,2017,Privado: indústria de transformação,,268,1494.4,992.68,1178.2,1818.52,6.16
+grupo,Mariana,2017,Privado: indústria extrativa,,2466,4251.8,2461.47,3417.19,4525.98,21.18
+grupo,Mariana,2017,Privado: outros serviços,,1793,1835.65,1041.18,1500.0,2093.56,7.89
+grupo,Mariana,2017,Privado: saúde e assistência,,203,1618.14,1137.96,1430.0,1840.06,7.48
+grupo,Mariana,2017,Público municipal: Câmara,,168,2600.59,1470.05,2340.7,2569.51,13.47
+grupo,Mariana,2017,Público municipal: Prefeitura e autarquias,,2138,2250.0,1106.32,1647.69,2659.28,9.58
+grupo,Mariana,2018,Empresas estatais,,57,6932.5,3370.99,5676.25,8969.91,36.7
+grupo,Mariana,2018,Privado sem fins lucrativos,,743,3670.21,1307.9,1595.65,3213.69,9.64
+grupo,Mariana,2018,Privado: alojamento e alimentação,,521,1375.42,1104.0,1224.73,1442.08,6.47
+grupo,Mariana,2018,Privado: comércio,,2773,1388.69,1050.0,1139.87,1476.3,5.98
+grupo,Mariana,2018,Privado: construção,,572,1837.27,1205.21,1568.14,2066.67,8.2
+grupo,Mariana,2018,Privado: educação,,138,1591.65,1131.31,1302.49,1699.5,7.17
+grupo,Mariana,2018,Privado: indústria de transformação,,231,1569.74,1050.43,1303.8,1879.51,6.82
+grupo,Mariana,2018,Privado: indústria extrativa,,2444,5326.22,3130.15,3967.37,5267.36,24.52
+grupo,Mariana,2018,Privado: outros serviços,,2590,2012.41,1159.1,1603.79,2352.42,8.52
+grupo,Mariana,2018,Privado: saúde e assistência,,205,1729.43,1179.4,1422.16,2018.2,7.44
+grupo,Mariana,2018,Público municipal: Câmara,,160,2566.34,1470.05,2340.7,2874.38,13.47
+grupo,Mariana,2018,Público municipal: Prefeitura e autarquias,,2125,2276.0,1110.5,1642.98,2681.33,9.48
+grupo,Mariana,2019,Empresas estatais,,61,6635.51,3418.67,5042.72,8720.5,37.64
+grupo,Mariana,2019,Privado sem fins lucrativos,,792,4461.86,1349.24,1754.45,5226.25,9.42
+grupo,Mariana,2019,Privado: alojamento e alimentação,,582,1404.35,1118.0,1277.6,1489.05,6.78
+grupo,Mariana,2019,Privado: comércio,,2550,1464.55,1086.0,1177.22,1554.73,6.2
+grupo,Mariana,2019,Privado: construção,,1342,2178.61,1300.0,1691.31,2331.98,8.85
+grupo,Mariana,2019,Privado: educação,,198,1772.82,1207.89,1493.1,2147.25,7.88
+grupo,Mariana,2019,Privado: indústria de transformação,,309,1495.16,1086.0,1261.34,1675.32,6.6
+grupo,Mariana,2019,Privado: indústria extrativa,,2348,5093.01,2926.98,3634.88,5021.99,23.65
+grupo,Mariana,2019,Privado: outros serviços,,3510,2136.94,1219.78,1670.24,2437.93,8.79
+grupo,Mariana,2019,Privado: saúde e assistência,,209,1839.19,1312.51,1493.28,2030.0,7.81
+grupo,Mariana,2019,Público municipal: Câmara,,161,2346.9,1470.05,2340.7,2340.7,13.47
+grupo,Mariana,2019,Público municipal: Prefeitura e autarquias,,2023,2590.66,1332.0,1867.81,3110.59,10.91
+grupo,Mariana,2020,Empresas estatais,,54,6796.07,3118.15,5481.73,9496.86,38.73
+grupo,Mariana,2020,Privado sem fins lucrativos,,696,4617.16,1417.61,1993.62,6857.0,10.69
+grupo,Mariana,2020,Privado: alojamento e alimentação,,489,1393.2,1118.82,1258.86,1499.7,6.63
+grupo,Mariana,2020,Privado: comércio,,2432,1477.74,1134.65,1208.95,1577.19,6.32
+grupo,Mariana,2020,Privado: construção,,2906,2146.31,1173.62,1741.38,2418.66,9.11
+grupo,Mariana,2020,Privado: educação,,127,1646.78,1087.61,1573.44,2101.69,8.47
+grupo,Mariana,2020,Privado: indústria de transformação,,275,1556.86,1134.65,1294.56,1844.08,6.77
+grupo,Mariana,2020,Privado: indústria extrativa,,2238,5360.94,3102.41,3854.72,5588.5,25.24
+grupo,Mariana,2020,Privado: outros serviços,,3488,2340.47,1362.03,2014.38,2626.37,10.66
+grupo,Mariana,2020,Privado: saúde e assistência,,219,1765.61,1270.0,1528.85,1993.8,8.15
+grupo,Mariana,2020,Público municipal: Câmara,,102,2943.84,1600.88,2549.02,3674.97,14.71
+grupo,Mariana,2020,Público municipal: Prefeitura e autarquias,,1654,2454.28,1400.0,1895.95,2920.19,10.98
+grupo,Mariana,2021,Empresas estatais,,54,9030.11,5558.4,7471.43,10711.03,46.1
+grupo,Mariana,2021,Privado sem fins lucrativos,,571,2094.67,1389.05,1705.51,2225.94,9.35
+grupo,Mariana,2021,Privado: alojamento e alimentação,,723,1518.19,1200.0,1346.4,1616.27,7.04
+grupo,Mariana,2021,Privado: comércio,,2533,1574.07,1196.48,1300.47,1693.07,6.82
+grupo,Mariana,2021,Privado: construção,,2237,2451.4,1378.99,1909.31,2764.72,10.0
+grupo,Mariana,2021,Privado: educação,,142,1951.26,1300.0,1629.1,2214.81,8.54
+grupo,Mariana,2021,Privado: indústria de transformação,,320,2035.57,1300.0,1702.13,2465.19,8.9
+grupo,Mariana,2021,Privado: indústria extrativa,,2098,6045.84,3337.61,4325.57,6125.19,27.13
+grupo,Mariana,2021,Privado: outros serviços,,3963,2474.5,1383.21,2072.7,2828.39,10.93
+grupo,Mariana,2021,Privado: saúde e assistência,,251,1916.19,1322.4,1694.1,2180.4,9.07
+grupo,Mariana,2021,Público municipal: Câmara,,138,2952.32,1692.45,2694.82,3099.04,20.67
+grupo,Mariana,2021,Público municipal: Prefeitura e autarquias,,2188,2889.99,1684.86,2321.19,3446.94,14.17
+grupo,Mariana,2022,Empresas estatais,,54,8622.36,4199.13,6651.13,11381.77,46.95
+grupo,Mariana,2022,Privado sem fins lucrativos,,784,5571.23,1684.0,2291.15,7238.0,12.73
+grupo,Mariana,2022,Privado: alojamento e alimentação,,836,1783.12,1342.38,1556.95,1880.69,8.22
+grupo,Mariana,2022,Privado: comércio,,2841,1730.15,1318.04,1428.1,1872.72,7.58
+grupo,Mariana,2022,Privado: construção,,4292,3056.81,1655.42,2384.62,3387.9,12.46
+grupo,Mariana,2022,Privado: educação,,197,1972.55,1482.89,1799.68,2212.64,9.38
+grupo,Mariana,2022,Privado: indústria de transformação,,343,2298.51,1395.42,1895.93,2778.26,10.01
+grupo,Mariana,2022,Privado: indústria extrativa,,2072,6497.84,3600.65,4901.96,6955.97,29.58
+grupo,Mariana,2022,Privado: outros serviços,,3998,2821.99,1649.13,2365.83,3115.48,12.44
+grupo,Mariana,2022,Privado: saúde e assistência,,314,1935.13,1430.0,1705.88,1937.36,9.12
+grupo,Mariana,2022,Público municipal: Câmara,,137,3401.68,1969.0,3135.15,3774.09,24.05
+grupo,Mariana,2022,Público municipal: Prefeitura e autarquias,,2406,3428.51,2066.22,2696.7,3974.02,16.22
+grupo,Mariana,2023,Empresas estatais,,53,9594.29,4784.33,8033.99,12081.0,50.31
+grupo,Mariana,2023,Privado sem fins lucrativos,,761,5587.57,1857.17,3259.01,5916.4,17.97
+grupo,Mariana,2023,Privado: alojamento e alimentação,,827,1910.39,1440.4,1673.48,2089.8,8.76
+grupo,Mariana,2023,Privado: comércio,,2711,1853.75,1415.84,1565.36,2001.44,8.15
+grupo,Mariana,2023,Privado: construção,,4678,3319.0,1766.4,2543.55,3765.85,13.31
+grupo,Mariana,2023,Privado: educação,,221,2270.48,1550.66,1883.99,2776.78,9.78
+grupo,Mariana,2023,Privado: indústria de transformação,,402,2627.72,1509.29,2113.86,3176.61,11.65
+grupo,Mariana,2023,Privado: indústria extrativa,,2082,7133.4,3598.75,5003.54,7659.94,29.78
+grupo,Mariana,2023,Privado: outros serviços,,4117,2845.56,1777.97,2500.0,3213.43,13.12
+grupo,Mariana,2023,Privado: saúde e assistência,,297,2326.73,1584.0,1890.0,2710.4,9.79
+grupo,Mariana,2023,Público municipal: Câmara,,148,4267.29,2677.07,3913.19,4290.9,22.52
+grupo,Mariana,2023,Público municipal: Prefeitura e autarquias,,3355,4539.5,2692.28,3532.35,5746.87,20.32
+grupo,Mariana,2024,Empresas estatais,,45,11568.14,5253.64,9322.41,16110.47,64.36
+grupo,Mariana,2024,Privado sem fins lucrativos,,741,5779.67,1965.44,3358.54,6263.37,19.68
+grupo,Mariana,2024,Privado: alojamento e alimentação,,764,1928.36,1515.0,1742.0,2070.28,9.21
+grupo,Mariana,2024,Privado: comércio,,2686,2024.96,1515.0,1722.5,2193.56,9.02
+grupo,Mariana,2024,Privado: construção,,5288,3487.8,2009.76,2806.22,3861.79,14.67
+grupo,Mariana,2024,Privado: educação,,208,2464.05,1675.43,2114.02,3000.0,10.98
+grupo,Mariana,2024,Privado: indústria de transformação,,373,2776.19,1609.79,2282.0,3500.0,12.23
+grupo,Mariana,2024,Privado: indústria extrativa,,2364,6854.71,3516.54,5014.81,7549.12,30.28
+grupo,Mariana,2024,Privado: outros serviços,,4475,3056.52,1913.89,2696.77,3434.9,14.17
+grupo,Mariana,2024,Privado: saúde e assistência,,278,2366.12,1717.97,1971.67,2586.83,10.46
+grupo,Mariana,2024,Público municipal: Câmara,,114,5593.07,4438.21,4711.15,6264.31,27.11
+grupo,Mariana,2024,Público municipal: Prefeitura e autarquias,,2184,4881.63,2925.21,3706.4,5475.72,21.33
+grupo,Mariana,2025,Empresas estatais,,48,10946.41,5040.35,9049.08,13361.0,59.37
+grupo,Mariana,2025,Privado sem fins lucrativos,,636,3372.45,1937.91,2620.98,4711.68,14.92
+grupo,Mariana,2025,Privado: alojamento e alimentação,,732,2124.61,1624.0,1882.3,2317.88,9.94
+grupo,Mariana,2025,Privado: comércio,,2783,2202.23,1628.63,1877.57,2409.8,9.93
+grupo,Mariana,2025,Privado: construção,,2730,3777.05,2130.15,2943.14,4135.6,15.38
+grupo,Mariana,2025,Privado: educação,,219,2598.09,1800.4,2310.94,3029.11,12.09
+grupo,Mariana,2025,Privado: indústria de transformação,,382,3051.66,1835.0,2587.76,3679.96,13.61
+grupo,Mariana,2025,Privado: indústria extrativa,,2467,7898.56,4008.47,5667.16,8657.58,34.25
+grupo,Mariana,2025,Privado: outros serviços,,5059,3112.12,2000.0,2800.0,3532.98,14.72
+grupo,Mariana,2025,Privado: saúde e assistência,,281,2466.13,1821.6,2150.05,2747.6,11.31
+grupo,Mariana,2025,Público municipal: Câmara,,191,6190.49,4764.88,5008.43,6621.0,28.82
+grupo,Mariana,2025,Público municipal: Prefeitura e autarquias,,3491,5347.67,3272.21,4284.31,6733.03,24.65
+grupo,Ouro Preto,2015,Empresas estatais,,237,2901.22,1080.0,1707.04,3087.79,8.93
+grupo,Ouro Preto,2015,Privado sem fins lucrativos,,1295,2540.87,1060.02,1462.79,2465.94,8.17
+grupo,Ouro Preto,2015,Privado: alojamento e alimentação,,1500,1209.65,940.78,1093.91,1332.1,5.74
+grupo,Ouro Preto,2015,Privado: comércio,,2759,1207.31,835.0,1016.13,1328.65,5.32
+grupo,Ouro Preto,2015,Privado: construção,,737,1478.25,949.76,1189.55,1586.07,6.22
+grupo,Ouro Preto,2015,Privado: educação,,159,1430.73,916.15,1378.98,1703.42,7.21
+grupo,Ouro Preto,2015,Privado: indústria de transformação,,1385,2822.6,1325.0,2017.81,3174.87,10.56
+grupo,Ouro Preto,2015,Privado: indústria extrativa,,1963,3418.02,2244.23,2920.73,3749.14,16.95
+grupo,Ouro Preto,2015,Privado: outros serviços,,1736,1711.26,918.0,1277.0,1843.93,6.68
+grupo,Ouro Preto,2015,Privado: saúde e assistência,,140,1274.29,917.07,1076.94,1350.36,5.71
+grupo,Ouro Preto,2015,Público estadual,,44,2636.31,1050.01,2200.0,3300.0,12.66
+grupo,Ouro Preto,2015,Público federal,,1765,9765.13,4695.69,7604.82,13419.04,43.76
+grupo,Ouro Preto,2015,Público municipal: Câmara,,233,1937.79,788.0,1098.91,1789.44,7.03
+grupo,Ouro Preto,2015,Público municipal: Prefeitura e autarquias,,1981,2486.1,1409.43,1765.8,2811.1,13.24
+grupo,Ouro Preto,2015,Público: outros,,40,1600.78,1103.11,1528.97,1861.23,8.41
+grupo,Ouro Preto,2016,Empresas estatais,,89,5646.15,3116.43,4565.87,6692.27,28.39
+grupo,Ouro Preto,2016,Privado sem fins lucrativos,,1143,2500.01,1148.18,1523.25,2377.72,8.42
+grupo,Ouro Preto,2016,Privado: alojamento e alimentação,,1463,1326.55,1025.0,1199.32,1450.44,6.28
+grupo,Ouro Preto,2016,Privado: comércio,,2659,1262.78,925.0,1051.95,1386.24,5.5
+grupo,Ouro Preto,2016,Privado: construção,,1572,2065.69,1192.62,1654.67,2504.59,8.66
+grupo,Ouro Preto,2016,Privado: educação,,149,1402.66,950.0,1313.41,1599.99,6.87
+grupo,Ouro Preto,2016,Privado: indústria de transformação,,857,2435.69,1268.25,1849.08,2640.0,9.67
+grupo,Ouro Preto,2016,Privado: indústria extrativa,,3402,3166.18,1964.52,2520.62,3616.25,15.84
+grupo,Ouro Preto,2016,Privado: outros serviços,,1739,1813.48,970.0,1359.45,1871.46,7.22
+grupo,Ouro Preto,2016,Privado: saúde e assistência,,145,1441.02,1080.0,1180.0,1565.25,6.47
+grupo,Ouro Preto,2016,Público estadual,,41,2585.82,1050.01,2200.0,3056.04,12.66
+grupo,Ouro Preto,2016,Público federal,,1586,10505.31,5238.73,8561.96,14679.91,49.26
+grupo,Ouro Preto,2016,Público municipal: Prefeitura e autarquias,,1994,2746.26,1443.01,1974.06,3206.58,14.66
+grupo,Ouro Preto,2016,Público: outros,,37,1877.08,1416.12,1756.58,2297.03,10.02
+grupo,Ouro Preto,2017,Empresas estatais,,86,5754.24,3059.94,4519.25,7286.14,26.94
+grupo,Ouro Preto,2017,Privado sem fins lucrativos,,1088,2481.63,1193.21,1596.86,2403.56,8.87
+grupo,Ouro Preto,2017,Privado: alojamento e alimentação,,1529,1387.34,1104.99,1259.09,1506.19,6.65
+grupo,Ouro Preto,2017,Privado: comércio,,2664,1331.17,985.87,1100.0,1465.92,5.8
+grupo,Ouro Preto,2017,Privado: construção,,863,2027.02,1115.38,1510.88,2306.05,7.9
+grupo,Ouro Preto,2017,Privado: educação,,186,1548.5,1063.64,1430.52,1800.0,7.53
+grupo,Ouro Preto,2017,Privado: indústria de transformação,,870,2507.66,1314.49,1801.13,2740.97,9.49
+grupo,Ouro Preto,2017,Privado: indústria extrativa,,2791,3534.0,2183.6,2843.96,3873.37,17.21
+grupo,Ouro Preto,2017,Privado: outros serviços,,1609,1915.95,1057.4,1419.3,2083.91,7.52
+grupo,Ouro Preto,2017,Privado: saúde e assistência,,145,1490.21,1080.0,1267.95,1669.5,6.8
+grupo,Ouro Preto,2017,Público estadual,,39,2624.39,1050.01,2200.0,3185.65,12.66
+grupo,Ouro Preto,2017,Público federal,,1760,10560.42,5032.21,8271.72,13410.88,47.59
+grupo,Ouro Preto,2017,Público municipal: Prefeitura e autarquias,,1975,2810.35,1505.09,2016.68,3146.41,14.99
+grupo,Ouro Preto,2018,Empresas estatais,,80,5926.76,3212.93,4609.82,7706.52,29.84
+grupo,Ouro Preto,2018,Privado sem fins lucrativos,,1088,2533.54,1230.23,1679.4,2420.48,9.17
+grupo,Ouro Preto,2018,Privado: alojamento e alimentação,,1487,1471.0,1172.23,1328.26,1600.15,6.96
+grupo,Ouro Preto,2018,Privado: comércio,,2621,1392.37,1050.0,1147.4,1518.25,6.03
+grupo,Ouro Preto,2018,Privado: construção,,690,2253.13,1200.0,1728.02,2508.07,9.04
+grupo,Ouro Preto,2018,Privado: educação,,197,1668.34,1151.37,1480.29,2109.3,7.75
+grupo,Ouro Preto,2018,Privado: indústria de transformação,,882,2451.82,1318.14,1800.0,2689.24,9.42
+grupo,Ouro Preto,2018,Privado: indústria extrativa,,2913,3760.74,2316.23,3078.29,4235.44,18.26
+grupo,Ouro Preto,2018,Privado: outros serviços,,1652,2015.58,1109.62,1490.07,2107.34,7.92
+grupo,Ouro Preto,2018,Privado: saúde e assistência,,145,1555.09,1144.8,1341.9,1630.42,7.07
+grupo,Ouro Preto,2018,Público estadual,,33,2337.71,1138.46,2200.0,2907.22,12.66
+grupo,Ouro Preto,2018,Público federal,,1724,11689.5,5223.34,9354.24,17342.86,53.82
+grupo,Ouro Preto,2018,Público municipal: Prefeitura e autarquias,,1917,2726.47,1495.24,2020.26,3043.75,13.71
+grupo,Ouro Preto,2019,Empresas estatais,,73,6133.97,3629.47,4877.27,7956.01,30.19
+grupo,Ouro Preto,2019,Privado sem fins lucrativos,,1177,2527.63,1305.29,1717.33,2637.38,9.39
+grupo,Ouro Preto,2019,Privado: alojamento e alimentação,,1475,1477.43,1196.56,1362.02,1591.7,7.18
+grupo,Ouro Preto,2019,Privado: comércio,,2513,1422.93,1086.0,1177.4,1513.48,6.19
+grupo,Ouro Preto,2019,Privado: construção,,512,2044.61,1161.83,1600.0,2306.98,8.37
+grupo,Ouro Preto,2019,Privado: educação,,174,1706.08,1191.87,1569.44,2148.95,8.21
+grupo,Ouro Preto,2019,Privado: indústria de transformação,,826,2544.78,1501.96,2000.0,2804.11,10.48
+grupo,Ouro Preto,2019,Privado: indústria extrativa,,3111,3677.08,2315.32,3001.73,4054.41,18.09
+grupo,Ouro Preto,2019,Privado: outros serviços,,1533,2268.59,1146.61,1662.6,2399.5,8.75
+grupo,Ouro Preto,2019,Privado: saúde e assistência,,145,1625.15,1200.0,1431.38,1767.47,7.64
+grupo,Ouro Preto,2019,Público estadual,,33,2649.84,1505.69,2241.76,2733.35,12.9
+grupo,Ouro Preto,2019,Público federal,,1704,12276.85,5526.69,10063.44,17700.18,57.9
+grupo,Ouro Preto,2019,Público municipal: Prefeitura e autarquias,,1908,3053.34,1617.69,2280.69,3466.94,14.8
+grupo,Ouro Preto,2020,Empresas estatais,,70,7008.7,3752.98,5836.47,8837.42,39.06
+grupo,Ouro Preto,2020,Privado sem fins lucrativos,,1063,2503.56,1345.75,1870.91,2825.68,10.09
+grupo,Ouro Preto,2020,Privado: alojamento e alimentação,,902,1512.22,1189.36,1411.25,1722.03,7.42
+grupo,Ouro Preto,2020,Privado: comércio,,2208,1432.41,1134.65,1200.0,1561.65,6.29
+grupo,Ouro Preto,2020,Privado: construção,,1002,2300.49,1314.66,1757.47,2535.79,9.24
+grupo,Ouro Preto,2020,Privado: educação,,143,1641.01,1058.0,1609.0,2223.96,8.42
+grupo,Ouro Preto,2020,Privado: indústria de transformação,,945,2570.83,1545.64,2126.7,2928.03,11.29
+grupo,Ouro Preto,2020,Privado: indústria extrativa,,3290,3828.47,2337.94,3089.56,4197.59,18.37
+grupo,Ouro Preto,2020,Privado: outros serviços,,1659,2666.69,1268.3,1915.06,2882.91,10.2
+grupo,Ouro Preto,2020,Privado: saúde e assistência,,131,1554.66,1126.0,1341.5,1702.48,7.32
+grupo,Ouro Preto,2020,Público estadual,,33,2662.45,1225.35,2292.09,2665.49,13.19
+grupo,Ouro Preto,2020,Público federal,,1675,12431.83,5687.93,10255.88,17700.18,59.01
+grupo,Ouro Preto,2020,Público municipal: Prefeitura e autarquias,,1562,3734.77,2253.33,2886.24,4172.11,18.55
+grupo,Ouro Preto,2021,Empresas estatais,,69,9096.12,5711.65,7630.13,10381.54,43.47
+grupo,Ouro Preto,2021,Privado sem fins lucrativos,,1175,2682.91,1436.88,1996.59,2901.61,10.89
+grupo,Ouro Preto,2021,Privado: alojamento e alimentação,,1246,1643.06,1281.84,1472.94,1800.0,7.79
+grupo,Ouro Preto,2021,Privado: comércio,,2644,1513.19,1196.48,1275.61,1585.21,6.68
+grupo,Ouro Preto,2021,Privado: construção,,1036,2181.47,1232.87,1713.15,2503.35,8.96
+grupo,Ouro Preto,2021,Privado: educação,,142,1979.67,1360.32,1857.57,2414.27,9.93
+grupo,Ouro Preto,2021,Privado: indústria de transformação,,913,2778.64,1500.0,2123.31,3239.84,11.15
+grupo,Ouro Preto,2021,Privado: indústria extrativa,,3682,4468.5,2548.08,3659.0,5179.91,20.99
+grupo,Ouro Preto,2021,Privado: outros serviços,,1986,2861.97,1400.0,1938.63,3000.0,10.69
+grupo,Ouro Preto,2021,Privado: saúde e assistência,,182,1757.51,1289.9,1500.0,2016.09,7.95
+grupo,Ouro Preto,2021,Público estadual,,31,2714.95,1540.01,2214.57,2674.86,12.74
+grupo,Ouro Preto,2021,Público federal,,1701,12797.91,5831.21,11036.25,17945.81,63.5
+grupo,Ouro Preto,2021,Público municipal: Câmara,,179,2951.73,1138.95,1295.54,3588.71,8.28
+grupo,Ouro Preto,2021,Público municipal: Prefeitura e autarquias,,1838,3865.91,2322.74,3070.62,4352.45,19.87
+grupo,Ouro Preto,2022,Empresas estatais,,65,9245.12,5001.35,7126.25,12524.82,46.95
+grupo,Ouro Preto,2022,Privado sem fins lucrativos,,1186,2940.4,1630.93,2138.35,3086.96,11.85
+grupo,Ouro Preto,2022,Privado: alojamento e alimentação,,1519,1810.49,1393.01,1638.77,1948.75,8.64
+grupo,Ouro Preto,2022,Privado: comércio,,2644,1680.83,1318.04,1405.85,1800.0,7.35
+grupo,Ouro Preto,2022,Privado: construção,,3071,2730.4,1510.98,2158.72,3158.56,11.29
+grupo,Ouro Preto,2022,Privado: educação,,177,1878.54,1273.72,1650.0,2292.4,9.1
+grupo,Ouro Preto,2022,Privado: indústria de transformação,,859,2791.12,1626.76,2332.5,3293.18,12.45
+grupo,Ouro Preto,2022,Privado: indústria extrativa,,3791,5188.19,2773.71,4153.6,5982.3,23.53
+grupo,Ouro Preto,2022,Privado: outros serviços,,2183,3536.9,1539.24,2285.42,3717.46,12.1
+grupo,Ouro Preto,2022,Privado: saúde e assistência,,205,1847.4,1333.2,1542.73,2006.44,8.59
+grupo,Ouro Preto,2022,Público estadual,,31,2827.93,1389.08,2542.39,3024.21,14.63
+grupo,Ouro Preto,2022,Público federal,,1630,10738.22,5434.85,10097.0,14256.7,58.1
+grupo,Ouro Preto,2022,Público municipal: Câmara,,155,3400.95,1450.0,1450.0,4500.0,9.27
+grupo,Ouro Preto,2022,Público municipal: Prefeitura e autarquias,,1944,4373.81,2583.62,3546.17,4956.65,23.52
+grupo,Ouro Preto,2023,Empresas estatais,,61,8865.51,4895.4,6670.72,11213.12,41.74
+grupo,Ouro Preto,2023,Privado sem fins lucrativos,,1278,3584.71,1732.66,2540.63,4692.78,14.17
+grupo,Ouro Preto,2023,Privado: alojamento e alimentação,,1600,2013.65,1538.7,1803.09,2221.63,9.55
+grupo,Ouro Preto,2023,Privado: comércio,,2702,1835.04,1415.84,1543.14,1964.61,8.07
+grupo,Ouro Preto,2023,Privado: construção,,5003,3420.82,1893.98,2672.58,3985.72,13.86
+grupo,Ouro Preto,2023,Privado: educação,,196,2045.67,1375.62,1717.6,2500.0,9.19
+grupo,Ouro Preto,2023,Privado: indústria de transformação,,1008,3274.86,1977.54,2792.84,3853.37,14.68
+grupo,Ouro Preto,2023,Privado: indústria extrativa,,3954,5696.53,2936.13,4358.41,6493.8,24.33
+grupo,Ouro Preto,2023,Privado: outros serviços,,2291,3571.99,1704.0,2451.34,3976.14,12.82
+grupo,Ouro Preto,2023,Privado: saúde e assistência,,192,1976.77,1550.0,1776.3,2129.6,9.67
+grupo,Ouro Preto,2023,Público estadual,,41,2722.06,1694.92,2421.32,3077.66,13.93
+grupo,Ouro Preto,2023,Público federal,,1650,13982.18,7247.08,13486.09,19466.6,77.6
+grupo,Ouro Preto,2023,Público municipal: Câmara,,179,3861.4,1580.5,2180.0,4905.0,12.54
+grupo,Ouro Preto,2023,Público municipal: Prefeitura e autarquias,,2494,5375.72,3176.66,4560.24,6108.16,26.24
+grupo,Ouro Preto,2024,Empresas estatais,,56,9877.96,5791.34,7959.93,11584.66,50.75
+grupo,Ouro Preto,2024,Privado sem fins lucrativos,,1429,3696.27,1967.8,2773.74,4160.0,15.4
+grupo,Ouro Preto,2024,Privado: alojamento e alimentação,,1625,2138.69,1590.12,1919.85,2383.63,10.15
+grupo,Ouro Preto,2024,Privado: comércio,,2660,1984.92,1515.0,1700.0,2126.67,8.92
+grupo,Ouro Preto,2024,Privado: construção,,5202,4009.99,2159.52,3000.0,4627.73,15.64
+grupo,Ouro Preto,2024,Privado: educação,,191,2064.5,1469.74,1837.31,2550.81,9.84
+grupo,Ouro Preto,2024,Privado: indústria de transformação,,1151,3439.44,1998.91,2835.38,4256.86,14.83
+grupo,Ouro Preto,2024,Privado: indústria extrativa,,4520,6124.22,3163.97,4703.26,7005.21,26.91
+grupo,Ouro Preto,2024,Privado: outros serviços,,2498,4068.77,1800.0,2664.02,4581.67,13.81
+grupo,Ouro Preto,2024,Privado: saúde e assistência,,210,2199.74,1614.0,1896.4,2541.6,10.12
+grupo,Ouro Preto,2024,Público estadual,,46,2783.33,1899.13,2406.52,3219.85,13.85
+grupo,Ouro Preto,2024,Público federal,,1586,14888.86,7926.51,14007.49,20560.93,80.6
+grupo,Ouro Preto,2024,Público municipal: Câmara,,45,9547.85,5603.53,8588.94,12744.42,49.42
+grupo,Ouro Preto,2024,Público municipal: Prefeitura e autarquias,,3058,5536.4,3430.79,4546.73,6186.68,26.16
+grupo,Ouro Preto,2025,Empresas estatais,,55,10365.93,5775.88,8653.42,12602.75,60.32
+grupo,Ouro Preto,2025,Privado sem fins lucrativos,,1378,3801.0,1974.13,2727.34,4971.38,15.37
+grupo,Ouro Preto,2025,Privado: alojamento e alimentação,,1907,2394.14,1733.52,2117.27,2704.09,11.12
+grupo,Ouro Preto,2025,Privado: comércio,,2727,2287.47,1628.63,1872.92,2444.05,9.85
+grupo,Ouro Preto,2025,Privado: construção,,5809,4340.21,2422.41,3502.55,5019.03,18.31
+grupo,Ouro Preto,2025,Privado: educação,,146,2237.65,1581.86,1979.51,2599.55,10.8
+grupo,Ouro Preto,2025,Privado: indústria de transformação,,1161,3726.07,2127.87,3005.48,4434.57,15.92
+grupo,Ouro Preto,2025,Privado: indústria extrativa,,5123,6554.34,3380.24,4961.54,7544.11,27.98
+grupo,Ouro Preto,2025,Privado: outros serviços,,2693,4249.1,1976.51,2824.0,4705.08,14.96
+grupo,Ouro Preto,2025,Privado: saúde e assistência,,208,2319.62,1773.89,2037.89,2530.0,10.8
+grupo,Ouro Preto,2025,Público federal,,1721,15683.31,8253.94,14650.62,21576.86,84.3
+grupo,Ouro Preto,2025,Público municipal: Câmara,,176,5099.0,1877.63,1877.63,6215.62,10.8
+grupo,Ouro Preto,2025,Público municipal: Prefeitura e autarquias,,3235,6227.16,3773.87,5031.82,7061.27,28.95
+natureza_publica,Itabirito,2015,1031,Público municipal: Prefeitura e autarquias,1801,2240.94,1127.65,1400.89,2387.27,8.06
+natureza_publica,Itabirito,2015,1066,Público municipal: Câmara,29,3187.59,1670.15,2503.8,2503.8,16.01
+natureza_publica,Itabirito,2015,1120,Público municipal: Prefeitura e autarquias,152,2591.32,1549.21,1947.2,2473.22,11.2
+natureza_publica,Itabirito,2016,1031,Público municipal: Prefeitura e autarquias,2102,2192.97,1173.33,1474.91,2376.86,8.65
+natureza_publica,Itabirito,2016,1066,Público municipal: Câmara,28,3137.84,1670.15,2503.8,3399.21,16.01
+natureza_publica,Itabirito,2016,1120,Público municipal: Prefeitura e autarquias,159,2609.98,1637.92,2001.86,2706.94,11.52
+natureza_publica,Itabirito,2017,1031,Público municipal: Prefeitura e autarquias,2348,2276.39,1249.33,1613.98,2593.06,9.4
+natureza_publica,Itabirito,2017,1066,Público municipal: Câmara,39,2822.31,1670.15,2503.8,2503.8,16.01
+natureza_publica,Itabirito,2017,1104,Público federal,162,11765.75,9004.63,11036.94,13153.69,63.5
+natureza_publica,Itabirito,2017,1120,Público municipal: Prefeitura e autarquias,183,2758.16,1529.21,2100.3,3028.04,12.08
+natureza_publica,Itabirito,2018,1031,Público municipal: Prefeitura e autarquias,2479,2640.76,1399.2,1962.17,3059.76,11.34
+natureza_publica,Itabirito,2018,1066,Público municipal: Câmara,35,3051.04,1937.17,2754.17,2792.24,17.61
+natureza_publica,Itabirito,2018,1104,Público federal,158,12570.89,9170.43,12005.77,14243.58,69.08
+natureza_publica,Itabirito,2018,1120,Público municipal: Prefeitura e autarquias,183,3081.95,1682.13,2309.16,3330.84,13.29
+natureza_publica,Itabirito,2019,1031,Público municipal: Prefeitura e autarquias,2473,2694.37,1427.18,2082.68,3115.75,12.02
+natureza_publica,Itabirito,2019,1066,Público municipal: Câmara,40,3568.9,2337.17,2868.21,3402.08,18.34
+natureza_publica,Itabirito,2019,1104,Público federal,102,10622.27,8756.3,9787.17,12459.48,56.31
+natureza_publica,Itabirito,2019,1120,Público municipal: Prefeitura e autarquias,165,3251.78,1682.13,2380.98,3429.63,13.7
+natureza_publica,Itabirito,2020,1031,Público municipal: Prefeitura e autarquias,2484,2800.04,1477.13,2139.28,3164.96,12.31
+natureza_publica,Itabirito,2020,1066,Público municipal: Câmara,30,3131.48,1837.17,2754.17,3185.03,17.61
+natureza_publica,Itabirito,2020,1104,Público federal,96,11056.04,8744.04,11013.66,12726.64,63.37
+natureza_publica,Itabirito,2020,1120,Público municipal: Prefeitura e autarquias,159,3462.36,1905.45,2641.26,4092.24,15.2
+natureza_publica,Itabirito,2021,1031,Público municipal: Prefeitura e autarquias,2421,3079.42,1631.68,2345.21,3588.36,13.51
+natureza_publica,Itabirito,2021,1066,Público municipal: Câmara,46,3381.82,2105.76,3156.84,3606.45,24.22
+natureza_publica,Itabirito,2021,1104,Público federal,11,11098.54,7710.62,11921.73,13033.78,68.59
+natureza_publica,Itabirito,2021,1120,Público municipal: Prefeitura e autarquias,158,3760.97,2136.72,3002.03,4760.83,17.27
+natureza_publica,Itabirito,2022,1031,Público municipal: Prefeitura e autarquias,2275,3846.81,1928.66,3086.38,4873.54,21.53
+natureza_publica,Itabirito,2022,1066,Público municipal: Câmara,50,4312.43,2343.71,3513.55,5700.93,22.46
+natureza_publica,Itabirito,2022,1120,Público municipal: Prefeitura e autarquias,157,5096.85,2823.55,3767.15,6729.52,21.68
+natureza_publica,Itabirito,2023,1066,Público municipal: Câmara,59,4476.45,2469.34,3506.21,3701.89,20.17
+natureza_publica,Itabirito,2023,1120,Público municipal: Prefeitura e autarquias,159,6278.14,3620.15,4181.79,8632.67,24.06
+natureza_publica,Itabirito,2023,1244,Público municipal: Prefeitura e autarquias,2394,5497.39,3102.0,4370.15,6607.46,25.14
+natureza_publica,Itabirito,2024,1066,Público municipal: Câmara,46,4884.26,3515.63,3793.33,6895.18,28.35
+natureza_publica,Itabirito,2024,1120,Público municipal: Prefeitura e autarquias,168,5836.85,3376.21,4012.14,7486.74,23.08
+natureza_publica,Itabirito,2024,1244,Público municipal: Prefeitura e autarquias,2491,5801.9,3452.42,4853.22,6898.25,27.93
+natureza_publica,Itabirito,2025,1066,Público municipal: Câmara,85,4263.51,2871.1,3952.09,4172.66,30.32
+natureza_publica,Itabirito,2025,1120,Público municipal: Prefeitura e autarquias,161,6171.24,3780.65,4540.86,8052.92,27.02
+natureza_publica,Itabirito,2025,1244,Público municipal: Prefeitura e autarquias,2388,6251.43,3385.24,5532.02,7309.2,32.11
+natureza_publica,Mariana,2015,1031,Público municipal: Prefeitura e autarquias,2041,2167.54,989.71,1490.75,2514.91,8.57
+natureza_publica,Mariana,2015,1066,Público municipal: Câmara,98,4568.22,2516.82,2779.24,4406.73,15.99
+natureza_publica,Mariana,2015,1120,Público municipal: Prefeitura e autarquias,117,2293.4,1418.53,1758.1,2592.78,10.12
+natureza_publica,Mariana,2016,1031,Público municipal: Prefeitura e autarquias,1824,2037.34,1046.45,1413.51,2425.36,8.13
+natureza_publica,Mariana,2016,1066,Público municipal: Câmara,165,2972.16,1815.05,2628.2,3306.49,15.12
+natureza_publica,Mariana,2016,1120,Público municipal: Prefeitura e autarquias,101,2030.15,1391.05,1835.92,2304.07,10.56
+natureza_publica,Mariana,2017,1031,Público municipal: Prefeitura e autarquias,1999,2238.32,1063.09,1590.02,2651.13,9.21
+natureza_publica,Mariana,2017,1066,Público municipal: Câmara,168,2600.59,1470.05,2340.7,2569.51,13.47
+natureza_publica,Mariana,2017,1120,Público municipal: Prefeitura e autarquias,133,2431.6,1623.42,1894.1,2773.0,10.9
+natureza_publica,Mariana,2018,1031,Público municipal: Prefeitura e autarquias,1990,2268.85,1063.09,1597.95,2669.69,9.23
+natureza_publica,Mariana,2018,1066,Público municipal: Câmara,160,2566.34,1470.05,2340.7,2874.38,13.47
+natureza_publica,Mariana,2018,1120,Público municipal: Prefeitura e autarquias,135,2381.28,1528.28,1958.48,2803.46,11.27
+natureza_publica,Mariana,2019,1031,Público municipal: Prefeitura e autarquias,1890,2589.81,1332.0,1816.4,3110.6,10.75
+natureza_publica,Mariana,2019,1066,Público municipal: Câmara,161,2346.9,1470.05,2340.7,2340.7,13.47
+natureza_publica,Mariana,2019,1120,Público municipal: Prefeitura e autarquias,133,2602.76,1642.58,2022.17,2936.27,11.64
+natureza_publica,Mariana,2020,1031,Público municipal: Prefeitura e autarquias,1518,2429.75,1400.0,1816.95,2878.64,10.48
+natureza_publica,Mariana,2020,1066,Público municipal: Câmara,102,2943.84,1600.88,2549.02,3674.97,14.71
+natureza_publica,Mariana,2020,1120,Público municipal: Prefeitura e autarquias,136,2728.04,1908.07,2468.38,3130.77,15.15
+natureza_publica,Mariana,2021,1031,Público municipal: Prefeitura e autarquias,2043,2867.23,1684.86,2267.1,3446.94,13.71
+natureza_publica,Mariana,2021,1066,Público municipal: Câmara,138,2952.32,1692.45,2694.82,3099.04,20.67
+natureza_publica,Mariana,2021,1120,Público municipal: Prefeitura e autarquias,145,3210.64,2241.67,2865.69,3450.49,16.69
+natureza_publica,Mariana,2022,1031,Público municipal: Prefeitura e autarquias,2251,3413.31,2047.07,2666.4,3947.29,15.78
+natureza_publica,Mariana,2022,1066,Público municipal: Câmara,137,3401.68,1969.0,3135.15,3774.09,24.05
+natureza_publica,Mariana,2022,1120,Público municipal: Prefeitura e autarquias,155,3649.23,2510.45,3279.65,4037.77,19.04
+natureza_publica,Mariana,2023,1066,Público municipal: Câmara,148,4267.29,2677.07,3913.19,4290.9,22.52
+natureza_publica,Mariana,2023,1120,Público municipal: Prefeitura e autarquias,149,5209.73,3341.83,4636.15,6107.29,26.68
+natureza_publica,Mariana,2023,1244,Público municipal: Prefeitura e autarquias,3206,4508.35,2659.62,3490.07,5683.98,20.08
+natureza_publica,Mariana,2024,1066,Público municipal: Câmara,114,5593.07,4438.21,4711.15,6264.31,27.11
+natureza_publica,Mariana,2024,1120,Público municipal: Prefeitura e autarquias,140,5470.12,3977.05,5130.62,6200.44,29.52
+natureza_publica,Mariana,2024,1244,Público municipal: Prefeitura e autarquias,2044,4841.33,2823.22,3659.91,5358.98,21.06
+natureza_publica,Mariana,2025,1066,Público municipal: Câmara,191,6190.49,4764.88,5008.43,6621.0,28.82
+natureza_publica,Mariana,2025,1120,Público municipal: Prefeitura e autarquias,139,5672.77,4049.44,5067.4,6951.78,29.16
+natureza_publica,Mariana,2025,1244,Público municipal: Prefeitura e autarquias,3352,5334.19,3272.21,4282.96,6733.03,24.64
+natureza_publica,Ouro Preto,2015,1015,Público federal,12,1195.8,882.0,882.0,1134.1,4.61
+natureza_publica,Ouro Preto,2015,1031,Público municipal: Prefeitura e autarquias,1856,2517.15,1417.76,1765.8,2811.1,13.28
+natureza_publica,Ouro Preto,2015,1066,Público municipal: Câmara,233,1937.79,788.0,1098.91,1789.44,7.03
+natureza_publica,Ouro Preto,2015,1120,Público municipal: Prefeitura e autarquias,125,2025.07,1379.87,1603.45,2176.89,12.3
+natureza_publica,Ouro Preto,2015,1139,Público federal,1752,9828.51,4712.87,7686.24,13644.61,44.22
+natureza_publica,Ouro Preto,2015,1147,Público estadual,44,2636.31,1050.01,2200.0,3300.0,12.66
+natureza_publica,Ouro Preto,2015,1210,Público: outros,40,1600.78,1103.11,1528.97,1861.23,8.41
+natureza_publica,Ouro Preto,2016,1031,Público municipal: Prefeitura e autarquias,1874,2794.06,1443.01,2018.92,3232.77,14.89
+natureza_publica,Ouro Preto,2016,1120,Público municipal: Prefeitura e autarquias,120,1999.8,1434.39,1650.89,2155.15,12.67
+natureza_publica,Ouro Preto,2016,1139,Público federal,1585,10510.83,5243.73,8584.75,14679.91,49.39
+natureza_publica,Ouro Preto,2016,1147,Público estadual,41,2585.82,1050.01,2200.0,3056.04,12.66
+natureza_publica,Ouro Preto,2016,1210,Público: outros,37,1877.08,1416.12,1756.58,2297.03,10.02
+natureza_publica,Ouro Preto,2017,1031,Público municipal: Prefeitura e autarquias,1858,2840.43,1469.88,2006.67,3202.87,14.88
+natureza_publica,Ouro Preto,2017,1120,Público municipal: Prefeitura e autarquias,117,2332.68,1706.17,2100.07,2471.33,16.11
+natureza_publica,Ouro Preto,2017,1139,Público federal,1758,10570.3,5032.21,8271.72,13410.88,47.59
+natureza_publica,Ouro Preto,2017,1147,Público estadual,39,2624.39,1050.01,2200.0,3185.65,12.66
+natureza_publica,Ouro Preto,2018,1031,Público municipal: Prefeitura e autarquias,1804,2753.6,1478.43,2016.68,3077.11,13.49
+natureza_publica,Ouro Preto,2018,1120,Público municipal: Prefeitura e autarquias,113,2293.35,1686.91,2039.39,2401.26,15.65
+natureza_publica,Ouro Preto,2018,1139,Público federal,1723,11695.2,5244.81,9378.24,17342.86,53.96
+natureza_publica,Ouro Preto,2018,1147,Público estadual,33,2337.71,1138.46,2200.0,2907.22,12.66
+natureza_publica,Ouro Preto,2019,1031,Público municipal: Prefeitura e autarquias,1810,3080.68,1606.17,2274.49,3488.61,14.7
+natureza_publica,Ouro Preto,2019,1120,Público municipal: Prefeitura e autarquias,98,2548.3,2009.0,2340.05,2923.88,17.95
+natureza_publica,Ouro Preto,2019,1139,Público federal,1704,12276.85,5526.69,10063.44,17700.18,57.9
+natureza_publica,Ouro Preto,2019,1147,Público estadual,33,2649.84,1505.69,2241.76,2733.35,12.9
+natureza_publica,Ouro Preto,2020,1031,Público municipal: Prefeitura e autarquias,1562,3734.77,2253.33,2886.24,4172.11,18.55
+natureza_publica,Ouro Preto,2020,1139,Público federal,1675,12431.83,5687.93,10255.88,17700.18,59.01
+natureza_publica,Ouro Preto,2020,1147,Público estadual,33,2662.45,1225.35,2292.09,2665.49,13.19
+natureza_publica,Ouro Preto,2021,1031,Público municipal: Prefeitura e autarquias,1838,3865.91,2322.74,3070.62,4352.45,19.87
+natureza_publica,Ouro Preto,2021,1066,Público municipal: Câmara,179,2951.73,1138.95,1295.54,3588.71,8.28
+natureza_publica,Ouro Preto,2021,1139,Público federal,1701,12797.91,5831.21,11036.25,17945.81,63.5
+natureza_publica,Ouro Preto,2021,1147,Público estadual,31,2714.95,1540.01,2214.57,2674.86,12.74
+natureza_publica,Ouro Preto,2022,1031,Público municipal: Prefeitura e autarquias,1944,4373.81,2583.62,3546.17,4956.65,23.52
+natureza_publica,Ouro Preto,2022,1066,Público municipal: Câmara,155,3400.95,1450.0,1450.0,4500.0,9.27
+natureza_publica,Ouro Preto,2022,1139,Público federal,1630,10738.22,5434.85,10097.0,14256.7,58.1
+natureza_publica,Ouro Preto,2022,1147,Público estadual,31,2827.93,1389.08,2542.39,3024.21,14.63
+natureza_publica,Ouro Preto,2023,1066,Público municipal: Câmara,179,3861.4,1580.5,2180.0,4905.0,12.54
+natureza_publica,Ouro Preto,2023,1139,Público federal,1650,13982.18,7247.08,13486.09,19466.6,77.6
+natureza_publica,Ouro Preto,2023,1147,Público estadual,41,2722.06,1694.92,2421.32,3077.66,13.93
+natureza_publica,Ouro Preto,2023,1244,Público municipal: Prefeitura e autarquias,2494,5375.72,3176.66,4560.24,6108.16,26.24
+natureza_publica,Ouro Preto,2024,1066,Público municipal: Câmara,45,9547.85,5603.53,8588.94,12744.42,49.42
+natureza_publica,Ouro Preto,2024,1139,Público federal,1586,14888.86,7926.51,14007.49,20560.93,80.6
+natureza_publica,Ouro Preto,2024,1147,Público estadual,46,2783.33,1899.13,2406.52,3219.85,13.85
+natureza_publica,Ouro Preto,2024,1244,Público municipal: Prefeitura e autarquias,3058,5536.4,3430.79,4546.73,6186.68,26.16
+natureza_publica,Ouro Preto,2025,1066,Público municipal: Câmara,176,5099.0,1877.63,1877.63,6215.62,10.8
+natureza_publica,Ouro Preto,2025,1139,Público federal,1721,15683.31,8253.94,14650.62,21576.86,84.3
+natureza_publica,Ouro Preto,2025,1244,Público municipal: Prefeitura e autarquias,3235,6227.16,3773.87,5031.82,7061.27,28.95
+setor_escolaridade,Itabirito,2015,Estatal,Médio completo ou superior incompleto,30,3713.33,2523.46,3065.15,4238.06,19.36
+setor_escolaridade,Itabirito,2015,Estatal,Superior completo ou mais,31,6604.06,3673.75,5399.37,8505.24,38.06
+setor_escolaridade,Itabirito,2015,Privado,Até médio incompleto,2158,1548.81,890.99,1235.0,1876.89,6.46
+setor_escolaridade,Itabirito,2015,Privado,Médio completo ou superior incompleto,6927,1830.8,930.83,1352.53,2331.08,7.11
+setor_escolaridade,Itabirito,2015,Privado,Superior completo ou mais,596,5495.2,2475.44,3860.89,7460.11,21.59
+setor_escolaridade,Itabirito,2015,Público,Até médio incompleto,850,1428.77,1037.6,1139.05,1601.13,6.55
+setor_escolaridade,Itabirito,2015,Público,Médio completo ou superior incompleto,787,1965.26,1171.6,1502.6,1944.8,8.65
+setor_escolaridade,Itabirito,2015,Público,Superior completo ou mais,345,5104.74,2832.5,4286.22,5970.68,26.84
+setor_escolaridade,Itabirito,2016,Estatal,Médio completo ou superior incompleto,26,4137.93,2316.31,3127.23,5123.04,19.17
+setor_escolaridade,Itabirito,2016,Estatal,Superior completo ou mais,36,7382.68,4105.69,6058.44,8904.27,41.54
+setor_escolaridade,Itabirito,2016,Privado,Até médio incompleto,2196,1755.23,1070.94,1455.32,2025.22,7.72
+setor_escolaridade,Itabirito,2016,Privado,Médio completo ou superior incompleto,6694,2019.42,1024.66,1463.9,2546.52,7.8
+setor_escolaridade,Itabirito,2016,Privado,Superior completo ou mais,770,6223.88,2647.0,4248.61,8447.72,23.41
+setor_escolaridade,Itabirito,2016,Público,Até médio incompleto,874,1453.68,1056.0,1232.0,1637.92,7.09
+setor_escolaridade,Itabirito,2016,Público,Médio completo ou superior incompleto,1019,1934.27,1190.0,1502.6,2052.93,8.77
+setor_escolaridade,Itabirito,2016,Público,Superior completo ou mais,396,4724.59,2832.5,4128.62,5179.98,26.71
+setor_escolaridade,Itabirito,2017,Estatal,Médio completo ou superior incompleto,32,5154.4,2699.01,3763.57,5852.66,21.59
+setor_escolaridade,Itabirito,2017,Estatal,Superior completo ou mais,39,7634.01,3573.47,6140.05,8667.0,42.39
+setor_escolaridade,Itabirito,2017,Privado,Até médio incompleto,2295,1878.38,1196.39,1618.6,2293.7,8.65
+setor_escolaridade,Itabirito,2017,Privado,Médio completo ou superior incompleto,6293,1939.62,1070.0,1517.58,2367.37,8.02
+setor_escolaridade,Itabirito,2017,Privado,Superior completo ou mais,892,5729.91,2831.61,4500.0,7105.14,24.59
+setor_escolaridade,Itabirito,2017,Público,Até médio incompleto,918,1665.23,1126.8,1311.8,1772.74,7.55
+setor_escolaridade,Itabirito,2017,Público,Médio completo ou superior incompleto,1244,2313.1,1257.3,1676.4,2245.98,9.72
+setor_escolaridade,Itabirito,2017,Público,Superior completo ou mais,570,6069.54,3489.16,4233.2,7725.32,28.84
+setor_escolaridade,Itabirito,2018,Estatal,Médio completo ou superior incompleto,32,4984.84,2758.98,3677.97,6033.82,22.56
+setor_escolaridade,Itabirito,2018,Estatal,Superior completo ou mais,40,7862.43,3586.98,6303.59,9822.57,45.01
+setor_escolaridade,Itabirito,2018,Privado,Até médio incompleto,2372,2109.22,1253.07,1724.27,2454.88,9.37
+setor_escolaridade,Itabirito,2018,Privado,Médio completo ou superior incompleto,6797,2061.24,1123.06,1590.0,2503.61,8.43
+setor_escolaridade,Itabirito,2018,Privado,Superior completo ou mais,852,5743.59,2443.77,4140.0,7500.0,22.98
+setor_escolaridade,Itabirito,2018,Público,Até médio incompleto,953,1881.86,1300.64,1431.0,2047.71,8.23
+setor_escolaridade,Itabirito,2018,Público,Médio completo ou superior incompleto,1295,2621.42,1399.2,2090.5,2852.37,12.03
+setor_escolaridade,Itabirito,2018,Público,Superior completo ou mais,609,6597.55,3816.1,4732.28,8271.67,31.78
+setor_escolaridade,Itabirito,2019,Estatal,Médio completo ou superior incompleto,28,4909.68,2714.86,3703.34,7038.56,22.52
+setor_escolaridade,Itabirito,2019,Estatal,Superior completo ou mais,37,8863.03,4747.23,7966.02,12773.77,53.83
+setor_escolaridade,Itabirito,2019,Privado,Até médio incompleto,2580,2223.34,1301.14,1796.22,2539.5,9.67
+setor_escolaridade,Itabirito,2019,Privado,Médio completo ou superior incompleto,7015,2149.13,1188.0,1681.19,2559.37,8.96
+setor_escolaridade,Itabirito,2019,Privado,Superior completo ou mais,909,6031.08,2363.77,4198.32,7884.35,23.39
+setor_escolaridade,Itabirito,2019,Público,Até médio incompleto,903,1928.01,1397.2,1555.96,2135.38,8.95
+setor_escolaridade,Itabirito,2019,Público,Médio completo ou superior incompleto,1286,2556.83,1427.18,2099.3,2852.37,12.08
+setor_escolaridade,Itabirito,2019,Público,Superior completo ou mais,591,5747.66,3576.93,4607.87,7016.79,30.42
+setor_escolaridade,Itabirito,2020,Estatal,Médio completo ou superior incompleto,24,5346.57,2923.97,4177.97,5203.3,22.02
+setor_escolaridade,Itabirito,2020,Estatal,Superior completo ou mais,37,9617.29,4410.5,9073.92,14488.09,54.64
+setor_escolaridade,Itabirito,2020,Privado,Até médio incompleto,3828,2433.59,1346.92,1976.97,2995.13,10.66
+setor_escolaridade,Itabirito,2020,Privado,Médio completo ou superior incompleto,8558,2329.22,1277.62,1836.53,2836.28,9.88
+setor_escolaridade,Itabirito,2020,Privado,Superior completo ou mais,1111,6031.63,2500.0,4330.06,7693.67,23.78
+setor_escolaridade,Itabirito,2020,Público,Até médio incompleto,856,1998.54,1431.47,1640.96,2173.81,9.44
+setor_escolaridade,Itabirito,2020,Público,Médio completo ou superior incompleto,1316,2645.26,1477.13,2139.28,3041.79,12.31
+setor_escolaridade,Itabirito,2020,Público,Superior completo ou mais,599,5796.39,3289.3,4495.31,6896.97,31.65
+setor_escolaridade,Itabirito,2021,Estatal,Médio completo ou superior incompleto,25,7871.97,6162.78,7133.92,9603.79,38.47
+setor_escolaridade,Itabirito,2021,Estatal,Superior completo ou mais,36,11338.02,5558.4,10489.54,15632.91,60.64
+setor_escolaridade,Itabirito,2021,Privado,Até médio incompleto,3778,2548.21,1431.8,2092.25,3144.7,11.29
+setor_escolaridade,Itabirito,2021,Privado,Médio completo ou superior incompleto,9547,2483.98,1332.93,1977.66,3080.47,10.64
+setor_escolaridade,Itabirito,2021,Privado,Superior completo ou mais,1278,6423.91,2697.48,4578.38,8800.0,24.85
+setor_escolaridade,Itabirito,2021,Público,Até médio incompleto,792,2159.14,1526.76,1851.48,2424.58,10.65
+setor_escolaridade,Itabirito,2021,Público,Médio completo ou superior incompleto,1255,2764.88,1670.26,2284.35,3259.92,13.52
+setor_escolaridade,Itabirito,2021,Público,Superior completo ou mais,589,5343.29,3316.24,4649.54,6380.89,29.97
+setor_escolaridade,Itabirito,2022,Estatal,Médio completo ou superior incompleto,21,4607.18,3730.88,4430.81,5260.61,25.96
+setor_escolaridade,Itabirito,2022,Estatal,Superior completo ou mais,32,10207.13,6003.08,8751.86,11675.1,64.12
+setor_escolaridade,Itabirito,2022,Privado,Até médio incompleto,4284,2568.88,1520.99,2098.13,3045.42,11.22
+setor_escolaridade,Itabirito,2022,Privado,Médio completo ou superior incompleto,11014,2787.16,1578.88,2281.72,3434.64,12.19
+setor_escolaridade,Itabirito,2022,Privado,Superior completo ou mais,1365,7286.45,3166.82,5301.0,9406.98,29.03
+setor_escolaridade,Itabirito,2022,Público,Até médio incompleto,702,2677.48,1759.9,2158.2,3097.3,14.59
+setor_escolaridade,Itabirito,2022,Público,Médio completo ou superior incompleto,1254,3483.43,2118.21,3094.47,4079.46,21.53
+setor_escolaridade,Itabirito,2022,Público,Superior completo ou mais,526,6691.06,3707.44,5733.18,8368.37,39.98
+setor_escolaridade,Itabirito,2023,Estatal,Médio completo ou superior incompleto,19,5634.17,4079.73,5378.08,6106.37,29.14
+setor_escolaridade,Itabirito,2023,Estatal,Superior completo ou mais,34,12270.11,7296.84,9762.91,18146.12,71.85
+setor_escolaridade,Itabirito,2023,Privado,Até médio incompleto,4502,2841.88,1675.16,2433.74,3289.69,12.97
+setor_escolaridade,Itabirito,2023,Privado,Médio completo ou superior incompleto,11442,3062.85,1736.22,2580.89,3686.89,13.6
+setor_escolaridade,Itabirito,2023,Privado,Superior completo ou mais,2135,6716.35,2902.25,4938.6,8414.25,26.19
+setor_escolaridade,Itabirito,2023,Público,Até médio incompleto,704,3676.97,2572.85,3274.86,4100.63,18.84
+setor_escolaridade,Itabirito,2023,Público,Médio completo ou superior incompleto,1213,4798.88,3093.9,3917.58,5447.33,22.56
+setor_escolaridade,Itabirito,2023,Público,Superior completo ou mais,695,8652.45,6033.18,7870.15,9794.56,48.31
+setor_escolaridade,Itabirito,2024,Estatal,Médio completo ou superior incompleto,18,6324.97,4628.97,5766.84,6636.0,30.22
+setor_escolaridade,Itabirito,2024,Estatal,Superior completo ou mais,30,13398.94,7133.31,11845.13,18970.0,77.62
+setor_escolaridade,Itabirito,2024,Privado,Até médio incompleto,4260,2924.69,1809.2,2472.02,3494.81,13.21
+setor_escolaridade,Itabirito,2024,Privado,Médio completo ou superior incompleto,11611,3243.95,1851.93,2762.26,4007.54,14.55
+setor_escolaridade,Itabirito,2024,Privado,Superior completo ou mais,2193,6862.56,3126.67,5070.0,8367.01,26.77
+setor_escolaridade,Itabirito,2024,Público,Até médio incompleto,640,4159.56,3012.59,3664.97,4698.5,21.09
+setor_escolaridade,Itabirito,2024,Público,Médio completo ou superior incompleto,1240,4880.76,3222.33,4029.09,5534.41,23.82
+setor_escolaridade,Itabirito,2024,Público,Superior completo ou mais,825,8416.41,6101.68,7448.25,9427.26,49.76
+setor_escolaridade,Itabirito,2025,Estatal,Médio completo ou superior incompleto,19,6747.35,4699.92,6284.49,7219.29,32.87
+setor_escolaridade,Itabirito,2025,Estatal,Superior completo ou mais,26,12920.85,7131.51,10605.26,18557.29,77.48
+setor_escolaridade,Itabirito,2025,Privado,Até médio incompleto,3648,2914.76,1735.14,2398.62,3540.7,12.76
+setor_escolaridade,Itabirito,2025,Privado,Médio completo ou superior incompleto,11079,3324.97,1951.55,2833.33,4097.93,14.89
+setor_escolaridade,Itabirito,2025,Privado,Superior completo ou mais,2201,6542.68,3161.74,5023.19,7830.71,26.6
+setor_escolaridade,Itabirito,2025,Público,Até médio incompleto,535,4355.98,2923.07,3675.35,5062.15,21.17
+setor_escolaridade,Itabirito,2025,Público,Médio completo ou superior incompleto,1248,5361.93,3351.09,4790.4,6679.2,27.93
+setor_escolaridade,Itabirito,2025,Público,Superior completo ou mais,851,8533.76,6190.4,7256.34,9415.38,49.87
+setor_escolaridade,Mariana,2015,Estatal,Médio completo ou superior incompleto,35,4455.51,2122.04,2722.34,5455.51,19.63
+setor_escolaridade,Mariana,2015,Estatal,Superior completo ou mais,28,6910.47,3521.53,5015.39,7731.98,33.68
+setor_escolaridade,Mariana,2015,Privado,Até médio incompleto,3072,1273.68,861.99,1050.0,1500.0,5.54
+setor_escolaridade,Mariana,2015,Privado,Médio completo ou superior incompleto,5220,1978.42,937.81,1368.29,2581.82,7.32
+setor_escolaridade,Mariana,2015,Privado,Superior completo ou mais,816,6562.36,2153.16,4536.0,9499.78,25.85
+setor_escolaridade,Mariana,2015,Público,Até médio incompleto,798,1309.9,973.39,1036.28,1467.36,5.73
+setor_escolaridade,Mariana,2015,Público,Médio completo ou superior incompleto,1016,2018.38,1116.87,1710.46,2520.45,9.84
+setor_escolaridade,Mariana,2015,Público,Superior completo ou mais,454,4542.83,2322.62,3746.86,5024.37,21.89
+setor_escolaridade,Mariana,2016,Estatal,Médio completo ou superior incompleto,30,4685.28,2142.95,2746.69,5251.83,15.83
+setor_escolaridade,Mariana,2016,Estatal,Superior completo ou mais,30,7674.26,3493.28,5467.14,8647.01,39.64
+setor_escolaridade,Mariana,2016,Privado,Até médio incompleto,2995,1396.79,938.48,1177.37,1624.71,6.19
+setor_escolaridade,Mariana,2016,Privado,Médio completo ou superior incompleto,4965,1832.35,998.06,1350.21,2159.23,7.2
+setor_escolaridade,Mariana,2016,Privado,Superior completo ou mais,755,5842.81,2000.0,3650.0,8233.95,20.01
+setor_escolaridade,Mariana,2016,Público,Até médio incompleto,766,1318.17,1022.06,1068.94,1423.1,6.04
+setor_escolaridade,Mariana,2016,Público,Médio completo ou superior incompleto,987,1894.04,1172.71,1713.59,2526.88,10.1
+setor_escolaridade,Mariana,2016,Público,Superior completo ou mais,344,4479.56,1838.81,3930.74,5180.95,23.47
+setor_escolaridade,Mariana,2017,Estatal,Médio completo ou superior incompleto,27,4774.97,2438.96,3142.63,4885.74,20.88
+setor_escolaridade,Mariana,2017,Estatal,Superior completo ou mais,34,7135.12,4222.93,5715.48,8785.03,40.0
+setor_escolaridade,Mariana,2017,Privado,Até médio incompleto,2800,1448.16,986.41,1213.5,1632.15,6.38
+setor_escolaridade,Mariana,2017,Privado,Médio completo ou superior incompleto,6075,2131.32,1065.1,1550.0,2760.82,8.29
+setor_escolaridade,Mariana,2017,Privado,Superior completo ou mais,881,5961.06,2135.0,3805.34,8337.84,21.7
+setor_escolaridade,Mariana,2017,Público,Até médio incompleto,765,1345.06,1018.81,1090.12,1470.05,6.19
+setor_escolaridade,Mariana,2017,Público,Médio completo ou superior incompleto,1072,1989.19,1192.42,1727.07,2538.28,10.13
+setor_escolaridade,Mariana,2017,Público,Superior completo ou mais,475,4405.09,2327.6,3934.21,4600.0,22.9
+setor_escolaridade,Mariana,2018,Estatal,Médio completo ou superior incompleto,17,5838.78,2931.16,3389.14,6379.29,26.0
+setor_escolaridade,Mariana,2018,Estatal,Superior completo ou mais,40,7397.33,4411.86,5919.85,8969.91,38.05
+setor_escolaridade,Mariana,2018,Privado,Até médio incompleto,2658,1532.46,1050.0,1287.0,1729.0,6.81
+setor_escolaridade,Mariana,2018,Privado,Médio completo ou superior incompleto,6376,2333.71,1154.0,1716.52,3117.04,9.16
+setor_escolaridade,Mariana,2018,Privado,Superior completo ou mais,1183,7234.62,2547.28,4722.92,9941.76,26.97
+setor_escolaridade,Mariana,2018,Público,Até médio incompleto,753,1364.46,1020.78,1090.12,1518.12,6.19
+setor_escolaridade,Mariana,2018,Público,Médio completo ou superior incompleto,1055,2020.78,1278.26,1746.55,2537.08,10.37
+setor_escolaridade,Mariana,2018,Público,Superior completo ou mais,482,4342.73,2327.6,3934.21,4607.25,22.9
+setor_escolaridade,Mariana,2019,Estatal,Médio completo ou superior incompleto,23,5787.33,2971.86,3516.28,6688.89,25.39
+setor_escolaridade,Mariana,2019,Estatal,Superior completo ou mais,37,7237.23,4602.01,6627.49,9466.67,46.25
+setor_escolaridade,Mariana,2019,Privado,Até médio incompleto,3258,1641.86,1104.0,1395.96,1931.4,7.33
+setor_escolaridade,Mariana,2019,Privado,Médio completo ou superior incompleto,7091,2253.75,1204.8,1717.32,2888.12,9.13
+setor_escolaridade,Mariana,2019,Privado,Superior completo ou mais,1491,6931.8,2560.27,4393.03,9294.26,24.56
+setor_escolaridade,Mariana,2019,Público,Até médio incompleto,642,1656.55,1308.0,1395.82,1762.58,8.01
+setor_escolaridade,Mariana,2019,Público,Médio completo ou superior incompleto,1028,2239.67,1421.96,1915.87,2782.6,11.57
+setor_escolaridade,Mariana,2019,Público,Superior completo ou mais,514,4383.03,2308.8,4056.0,4989.6,23.82
+setor_escolaridade,Mariana,2020,Estatal,Médio completo ou superior incompleto,21,5728.98,2876.6,3097.88,5641.57,18.99
+setor_escolaridade,Mariana,2020,Estatal,Superior completo ou mais,32,7583.15,4713.29,6782.54,9637.0,45.7
+setor_escolaridade,Mariana,2020,Privado,Até médio incompleto,3316,1738.06,1134.67,1460.96,2088.97,7.67
+setor_escolaridade,Mariana,2020,Privado,Médio completo ou superior incompleto,8045,2298.11,1216.74,1804.2,2909.63,9.56
+setor_escolaridade,Mariana,2020,Privado,Superior completo ou mais,1509,7063.93,2852.19,4799.0,9691.64,27.0
+setor_escolaridade,Mariana,2020,Público,Até médio incompleto,488,1643.57,1320.0,1404.0,1794.92,8.01
+setor_escolaridade,Mariana,2020,Público,Médio completo ou superior incompleto,879,2276.28,1470.05,1931.93,2813.6,11.52
+setor_escolaridade,Mariana,2020,Público,Superior completo ou mais,389,4001.88,2006.55,3181.63,4562.75,22.58
+setor_escolaridade,Mariana,2021,Estatal,Médio completo ou superior incompleto,21,8432.54,5492.14,6719.75,7555.42,36.74
+setor_escolaridade,Mariana,2021,Estatal,Superior completo ou mais,33,9410.38,5723.02,8782.25,11054.52,60.64
+setor_escolaridade,Mariana,2021,Privado,Até médio incompleto,3153,1810.95,1200.0,1542.44,2165.45,8.15
+setor_escolaridade,Mariana,2021,Privado,Médio completo ou superior incompleto,8277,2423.06,1309.04,1871.36,2969.91,9.93
+setor_escolaridade,Mariana,2021,Privado,Superior completo ou mais,1408,7030.57,2855.0,4652.87,9350.0,26.15
+setor_escolaridade,Mariana,2021,Público,Até médio incompleto,487,1875.45,1420.44,1676.38,2218.75,9.65
+setor_escolaridade,Mariana,2021,Público,Médio completo ou superior incompleto,1164,2601.29,1689.5,2300.09,3194.08,13.42
+setor_escolaridade,Mariana,2021,Público,Superior completo ou mais,675,4132.54,2343.73,3438.07,4991.47,25.4
+setor_escolaridade,Mariana,2022,Estatal,Médio completo ou superior incompleto,23,6938.14,3803.46,4325.44,7449.36,29.32
+setor_escolaridade,Mariana,2022,Estatal,Superior completo ou mais,31,9871.94,4856.0,8159.86,11656.0,52.19
+setor_escolaridade,Mariana,2022,Privado,Até médio incompleto,4085,2242.31,1377.41,1859.0,2685.16,9.83
+setor_escolaridade,Mariana,2022,Privado,Médio completo ou superior incompleto,9885,2742.15,1491.56,2133.22,3310.36,11.44
+setor_escolaridade,Mariana,2022,Privado,Superior completo ou mais,1707,8294.21,3146.17,5698.77,11244.86,31.55
+setor_escolaridade,Mariana,2022,Público,Até médio incompleto,466,2376.23,1734.81,2204.12,2697.56,12.71
+setor_escolaridade,Mariana,2022,Público,Médio completo ou superior incompleto,1369,2988.17,1969.0,2666.4,3582.0,15.34
+setor_escolaridade,Mariana,2022,Público,Superior completo ou mais,709,4974.46,2784.44,3999.85,6041.7,29.55
+setor_escolaridade,Mariana,2023,Estatal,Médio completo ou superior incompleto,20,7570.85,3834.71,4786.01,8132.04,30.49
+setor_escolaridade,Mariana,2023,Estatal,Superior completo ou mais,33,10820.61,6340.83,8743.56,12351.0,61.63
+setor_escolaridade,Mariana,2023,Privado,Até médio incompleto,4129,2359.38,1488.81,2045.31,2832.65,10.71
+setor_escolaridade,Mariana,2023,Privado,Médio completo ou superior incompleto,9804,2883.42,1595.16,2274.0,3477.46,12.04
+setor_escolaridade,Mariana,2023,Privado,Superior completo ou mais,2163,7946.78,3011.2,5162.51,11200.0,28.06
+setor_escolaridade,Mariana,2023,Público,Até médio incompleto,486,2772.0,2361.2,2832.53,3146.74,16.3
+setor_escolaridade,Mariana,2023,Público,Médio completo ou superior incompleto,1260,3672.02,2677.07,3454.0,4258.53,19.87
+setor_escolaridade,Mariana,2023,Público,Superior completo ou mais,1758,5630.05,2998.67,4733.72,6972.98,27.24
+setor_escolaridade,Mariana,2024,Estatal,Médio completo ou superior incompleto,11,11072.19,3628.47,8495.02,12547.07,60.61
+setor_escolaridade,Mariana,2024,Estatal,Superior completo ou mais,34,11728.59,5253.64,9325.03,16188.79,71.52
+setor_escolaridade,Mariana,2024,Privado,Até médio incompleto,4508,2603.99,1664.41,2309.86,3205.46,12.16
+setor_escolaridade,Mariana,2024,Privado,Médio completo ou superior incompleto,10586,3130.7,1778.2,2574.18,3757.34,13.7
+setor_escolaridade,Mariana,2024,Privado,Superior completo ou mais,2083,8087.57,3000.0,5775.63,11851.66,30.81
+setor_escolaridade,Mariana,2024,Público,Até médio incompleto,302,3105.26,2788.97,3162.34,3659.4,18.2
+setor_escolaridade,Mariana,2024,Público,Médio completo ou superior incompleto,904,4027.92,2823.44,3706.4,4750.2,21.33
+setor_escolaridade,Mariana,2024,Público,Superior completo ou mais,1092,6153.91,3132.86,4466.07,7382.12,25.7
+setor_escolaridade,Mariana,2025,Estatal,Médio completo ou superior incompleto,18,8766.89,4180.4,5281.66,10150.33,27.63
+setor_escolaridade,Mariana,2025,Estatal,Superior completo ou mais,30,12254.12,7737.2,10220.12,17108.43,63.53
+setor_escolaridade,Mariana,2025,Privado,Até médio incompleto,3505,2680.97,1781.09,2349.08,3179.07,12.36
+setor_escolaridade,Mariana,2025,Privado,Médio completo ou superior incompleto,9772,3241.9,1880.98,2686.29,3919.11,14.28
+setor_escolaridade,Mariana,2025,Privado,Superior completo ou mais,2012,8310.75,2965.08,5337.47,11193.26,29.04
+setor_escolaridade,Mariana,2025,Público,Até médio incompleto,453,3309.64,3050.68,3371.95,3800.48,19.4
+setor_escolaridade,Mariana,2025,Público,Médio completo ou superior incompleto,1312,4452.46,3097.87,4230.97,5085.4,24.34
+setor_escolaridade,Mariana,2025,Público,Superior completo ou mais,1919,6530.59,3831.36,5085.39,8066.1,29.26
+setor_escolaridade,Ouro Preto,2015,Estatal,Até médio incompleto,92,1438.11,907.9,1455.02,1693.04,7.61
+setor_escolaridade,Ouro Preto,2015,Estatal,Médio completo ou superior incompleto,97,2277.67,1080.0,1806.9,2691.72,9.45
+setor_escolaridade,Ouro Preto,2015,Estatal,Superior completo ou mais,48,6965.62,3814.82,5372.73,7825.01,33.68
+setor_escolaridade,Ouro Preto,2015,Privado,Até médio incompleto,3810,1387.32,870.0,1134.34,1582.49,5.97
+setor_escolaridade,Ouro Preto,2015,Privado,Médio completo ou superior incompleto,6859,1883.9,1000.04,1414.5,2388.09,7.62
+setor_escolaridade,Ouro Preto,2015,Privado,Superior completo ou mais,1005,5287.07,2056.24,3558.01,7144.19,20.67
+setor_escolaridade,Ouro Preto,2015,Público,Até médio incompleto,780,2185.75,1357.26,1638.34,2476.77,12.39
+setor_escolaridade,Ouro Preto,2015,Público,Médio completo ou superior incompleto,1317,2342.63,1314.17,1696.89,2811.1,12.55
+setor_escolaridade,Ouro Preto,2015,Público,Superior completo ou mais,1966,9156.57,3838.19,6767.33,12507.73,41.52
+setor_escolaridade,Ouro Preto,2016,Estatal,Médio completo ou superior incompleto,40,3972.9,2634.04,3293.04,4565.87,19.83
+setor_escolaridade,Ouro Preto,2016,Estatal,Superior completo ou mais,48,7067.78,4204.07,5468.18,8460.86,37.94
+setor_escolaridade,Ouro Preto,2016,Privado,Até médio incompleto,4000,1592.91,1001.8,1320.0,1831.6,6.94
+setor_escolaridade,Ouro Preto,2016,Privado,Médio completo ou superior incompleto,8051,1990.77,1105.07,1622.97,2408.79,8.91
+setor_escolaridade,Ouro Preto,2016,Privado,Superior completo ou mais,1078,5041.04,2000.0,3511.76,6499.99,20.5
+setor_escolaridade,Ouro Preto,2016,Público,Até médio incompleto,686,2316.32,1436.8,1786.29,2617.4,13.53
+setor_escolaridade,Ouro Preto,2016,Público,Médio completo ou superior incompleto,1180,2549.09,1443.01,2015.61,3069.34,14.56
+setor_escolaridade,Ouro Preto,2016,Público,Superior completo ou mais,1792,9886.17,4414.35,7925.24,13505.3,47.89
+setor_escolaridade,Ouro Preto,2017,Estatal,Médio completo ou superior incompleto,36,4204.81,2738.32,3357.99,5004.71,21.35
+setor_escolaridade,Ouro Preto,2017,Estatal,Superior completo ou mais,49,6919.46,3384.0,5725.56,8542.78,36.92
+setor_escolaridade,Ouro Preto,2017,Privado,Até médio incompleto,3221,1574.45,1042.87,1295.23,1792.91,6.85
+setor_escolaridade,Ouro Preto,2017,Privado,Médio completo ou superior incompleto,7483,2053.96,1126.25,1605.0,2515.7,8.73
+setor_escolaridade,Ouro Preto,2017,Privado,Superior completo ou mais,1041,5098.59,2052.0,3464.51,6564.23,20.11
+setor_escolaridade,Ouro Preto,2017,Público,Até médio incompleto,590,2338.72,1476.73,1827.6,2484.89,13.72
+setor_escolaridade,Ouro Preto,2017,Público,Médio completo ou superior incompleto,1155,2594.44,1469.88,2140.88,3054.27,15.09
+setor_escolaridade,Ouro Preto,2017,Público,Superior completo ou mais,2029,9789.41,4315.96,7436.8,12781.26,45.73
+setor_escolaridade,Ouro Preto,2018,Estatal,Médio completo ou superior incompleto,33,4149.49,2874.47,3569.41,4877.68,22.03
+setor_escolaridade,Ouro Preto,2018,Estatal,Superior completo ou mais,46,7232.34,3783.49,6270.28,8969.91,38.45
+setor_escolaridade,Ouro Preto,2018,Privado,Até médio incompleto,2929,1605.26,1090.0,1339.84,1833.68,7.04
+setor_escolaridade,Ouro Preto,2018,Privado,Médio completo ou superior incompleto,7574,2180.06,1189.15,1709.65,2675.29,9.16
+setor_escolaridade,Ouro Preto,2018,Privado,Superior completo ou mais,1172,5064.68,1993.86,3429.79,6550.22,19.73
+setor_escolaridade,Ouro Preto,2018,Público,Até médio incompleto,541,2220.86,1468.57,1788.8,2388.61,13.26
+setor_escolaridade,Ouro Preto,2018,Público,Médio completo ou superior incompleto,1115,2498.83,1456.42,2076.97,2962.82,13.46
+setor_escolaridade,Ouro Preto,2018,Público,Superior completo ou mais,2018,10638.66,4345.46,7963.12,15954.0,47.45
+setor_escolaridade,Ouro Preto,2019,Estatal,Médio completo ou superior incompleto,29,4000.86,2667.55,3790.9,4795.52,20.02
+setor_escolaridade,Ouro Preto,2019,Estatal,Superior completo ou mais,44,7539.89,4263.58,5978.6,9467.77,40.1
+setor_escolaridade,Ouro Preto,2019,Privado,Até médio incompleto,2550,1658.08,1130.0,1395.9,1896.98,7.39
+setor_escolaridade,Ouro Preto,2019,Privado,Médio completo ou superior incompleto,7740,2194.26,1230.8,1726.38,2702.24,9.32
+setor_escolaridade,Ouro Preto,2019,Privado,Superior completo ou mais,1176,5201.44,2250.74,3759.3,6760.0,21.33
+setor_escolaridade,Ouro Preto,2019,Público,Até médio incompleto,477,2336.02,1542.19,1851.55,2614.26,13.75
+setor_escolaridade,Ouro Preto,2019,Público,Médio completo ou superior incompleto,1034,2652.79,1530.89,2222.58,3234.4,14.2
+setor_escolaridade,Ouro Preto,2019,Público,Superior completo ou mais,2134,10766.49,4304.92,8145.56,15365.67,47.79
+setor_escolaridade,Ouro Preto,2020,Estatal,Médio completo ou superior incompleto,22,3848.38,3214.91,3413.01,4205.71,17.85
+setor_escolaridade,Ouro Preto,2020,Estatal,Superior completo ou mais,48,8457.17,5345.83,7078.03,10564.77,51.21
+setor_escolaridade,Ouro Preto,2020,Privado,Até médio incompleto,2413,1764.94,1171.67,1530.6,2081.61,8.1
+setor_escolaridade,Ouro Preto,2020,Privado,Médio completo ou superior incompleto,7611,2335.29,1277.23,1932.11,2921.46,10.46
+setor_escolaridade,Ouro Preto,2020,Privado,Superior completo ou mais,1319,5570.85,2401.61,4199.63,7342.0,23.74
+setor_escolaridade,Ouro Preto,2020,Público,Até médio incompleto,376,2805.03,2108.86,2340.65,3164.94,17.54
+setor_escolaridade,Ouro Preto,2020,Público,Médio completo ou superior incompleto,873,3175.79,2266.66,2764.43,3634.5,17.63
+setor_escolaridade,Ouro Preto,2020,Público,Superior completo ou mais,2021,11339.79,4959.91,9119.05,16591.91,54.37
+setor_escolaridade,Ouro Preto,2021,Estatal,Médio completo ou superior incompleto,25,7040.82,6089.66,7343.96,7827.61,38.41
+setor_escolaridade,Ouro Preto,2021,Estatal,Superior completo ou mais,44,10263.9,5573.14,8346.89,13547.37,54.23
+setor_escolaridade,Ouro Preto,2021,Privado,Até médio incompleto,2665,1870.36,1223.09,1559.56,2111.11,8.2
+setor_escolaridade,Ouro Preto,2021,Privado,Médio completo ou superior incompleto,8748,2500.73,1329.19,1900.0,3133.82,10.36
+setor_escolaridade,Ouro Preto,2021,Privado,Superior completo ou mais,1593,6198.63,2681.03,4794.76,8330.07,26.91
+setor_escolaridade,Ouro Preto,2021,Público,Até médio incompleto,456,2894.44,2093.06,2534.23,3407.01,18.45
+setor_escolaridade,Ouro Preto,2021,Público,Médio completo ou superior incompleto,1136,3287.63,2173.35,2965.58,3924.44,18.6
+setor_escolaridade,Ouro Preto,2021,Público,Superior completo ou mais,2157,11327.16,4751.38,8904.42,16591.91,54.15
+setor_escolaridade,Ouro Preto,2022,Estatal,Médio completo ou superior incompleto,23,5301.43,3974.55,5170.56,6403.61,28.62
+setor_escolaridade,Ouro Preto,2022,Estatal,Superior completo ou mais,42,11404.76,6267.34,8466.83,16350.69,62.74
+setor_escolaridade,Ouro Preto,2022,Privado,Até médio incompleto,3642,2129.32,1379.9,1808.83,2440.37,9.49
+setor_escolaridade,Ouro Preto,2022,Privado,Médio completo ou superior incompleto,10035,2746.07,1464.5,2093.46,3410.46,11.32
+setor_escolaridade,Ouro Preto,2022,Privado,Superior completo ou mais,1958,7279.44,3048.23,5448.38,10302.0,31.16
+setor_escolaridade,Ouro Preto,2022,Público,Até médio incompleto,430,3265.68,2475.61,2996.86,3864.18,21.06
+setor_escolaridade,Ouro Preto,2022,Público,Médio completo ou superior incompleto,1147,3572.28,2302.18,3295.99,4445.26,21.61
+setor_escolaridade,Ouro Preto,2022,Público,Superior completo ou mais,2183,9674.36,4808.28,8306.11,13273.52,51.23
+setor_escolaridade,Ouro Preto,2023,Estatal,Médio completo ou superior incompleto,25,5271.24,3662.97,5138.05,6200.7,27.66
+setor_escolaridade,Ouro Preto,2023,Estatal,Superior completo ou mais,36,11361.53,5576.79,8871.22,17615.0,58.84
+setor_escolaridade,Ouro Preto,2023,Privado,Até médio incompleto,4326,2474.91,1538.94,2062.22,2895.65,10.73
+setor_escolaridade,Ouro Preto,2023,Privado,Médio completo ou superior incompleto,11058,3049.27,1643.11,2392.82,3838.59,12.79
+setor_escolaridade,Ouro Preto,2023,Privado,Superior completo ou mais,2840,7126.59,2947.51,5200.0,9189.01,29.34
+setor_escolaridade,Ouro Preto,2023,Público,Até médio incompleto,366,3906.75,2793.17,3443.33,4540.56,19.81
+setor_escolaridade,Ouro Preto,2023,Público,Médio completo ou superior incompleto,1030,4022.36,2105.03,3570.89,4993.33,20.55
+setor_escolaridade,Ouro Preto,2023,Público,Superior completo ou mais,2968,10683.13,5165.4,8254.77,14569.69,47.5
+setor_escolaridade,Ouro Preto,2024,Estatal,Médio completo ou superior incompleto,22,6726.38,4721.06,5909.42,7922.1,30.91
+setor_escolaridade,Ouro Preto,2024,Estatal,Superior completo ou mais,34,11917.21,6614.93,9635.54,16564.52,60.12
+setor_escolaridade,Ouro Preto,2024,Privado,Até médio incompleto,4274,2737.74,1687.4,2271.36,3171.16,11.94
+setor_escolaridade,Ouro Preto,2024,Privado,Médio completo ou superior incompleto,11888,3334.55,1811.2,2625.11,4158.14,14.2
+setor_escolaridade,Ouro Preto,2024,Privado,Superior completo ou mais,3324,7886.68,3289.45,5879.78,10811.54,32.99
+setor_escolaridade,Ouro Preto,2024,Público,Até médio incompleto,337,4352.42,3108.67,3945.92,5003.45,22.7
+setor_escolaridade,Ouro Preto,2024,Público,Médio completo ou superior incompleto,1042,4411.89,2349.18,3986.12,5366.95,22.94
+setor_escolaridade,Ouro Preto,2024,Público,Superior completo ou mais,3356,10440.34,4925.06,7356.02,14376.61,42.32
+setor_escolaridade,Ouro Preto,2025,Estatal,Médio completo ou superior incompleto,17,6780.33,5000.75,6251.52,8549.0,32.7
+setor_escolaridade,Ouro Preto,2025,Estatal,Superior completo ou mais,38,11970.02,7186.2,9956.65,17004.4,69.18
+setor_escolaridade,Ouro Preto,2025,Privado,Até médio incompleto,4446,3051.39,1807.67,2488.73,3653.09,13.08
+setor_escolaridade,Ouro Preto,2025,Privado,Médio completo ou superior incompleto,13237,3641.91,2006.0,2937.41,4611.05,15.89
+setor_escolaridade,Ouro Preto,2025,Privado,Superior completo ou mais,3469,8542.82,3500.0,6323.38,11895.87,35.62
+setor_escolaridade,Ouro Preto,2025,Público,Até médio incompleto,361,4786.43,3507.45,4392.34,5746.42,25.27
+setor_escolaridade,Ouro Preto,2025,Público,Médio completo ou superior incompleto,1185,4613.57,2500.77,4140.2,6021.82,23.82
+setor_escolaridade,Ouro Preto,2025,Público,Superior completo ou mais,3586,11388.25,5212.65,8211.37,15309.9,47.25
+setor_sexo,Itabirito,2015,Estatal,Homens,35,4316.24,2523.46,3605.28,5217.22,21.68
+setor_sexo,Itabirito,2015,Estatal,Mulheres,26,6348.36,2630.45,5012.26,8505.24,32.97
+setor_sexo,Itabirito,2015,Privado,Homens,6164,2335.41,1146.29,1772.91,2797.53,9.42
+setor_sexo,Itabirito,2015,Privado,Mulheres,3517,1394.36,850.0,988.31,1400.0,5.19
+setor_sexo,Itabirito,2015,Público,Homens,744,2443.86,1160.94,1601.13,2634.58,9.21
+setor_sexo,Itabirito,2015,Público,Mulheres,1238,2184.19,1127.65,1400.89,2333.76,8.06
+setor_sexo,Itabirito,2016,Estatal,Homens,37,5294.88,2977.34,4456.81,7320.75,26.8
+setor_sexo,Itabirito,2016,Estatal,Mulheres,25,7098.09,3081.66,5342.89,9416.41,31.69
+setor_sexo,Itabirito,2016,Privado,Homens,6338,2667.98,1281.18,1892.24,3220.13,10.05
+setor_sexo,Itabirito,2016,Privado,Mulheres,3322,1581.94,939.0,1108.55,1551.0,5.86
+setor_sexo,Itabirito,2016,Público,Homens,879,2339.38,1228.7,1637.92,2473.22,9.42
+setor_sexo,Itabirito,2016,Público,Mulheres,1410,2167.49,1173.33,1419.29,2376.86,8.17
+setor_sexo,Itabirito,2017,Estatal,Homens,47,6651.77,3441.05,4785.27,8542.78,30.61
+setor_sexo,Itabirito,2017,Estatal,Mulheres,24,6251.41,2976.97,5565.54,7367.08,32.76
+setor_sexo,Itabirito,2017,Privado,Homens,6293,2610.81,1366.48,2035.6,2991.12,10.92
+setor_sexo,Itabirito,2017,Privado,Mulheres,3187,1631.06,1007.81,1196.39,1616.71,6.32
+setor_sexo,Itabirito,2017,Público,Homens,1040,3083.51,1311.8,1789.32,3325.42,10.35
+setor_sexo,Itabirito,2017,Público,Mulheres,1692,2753.53,1249.33,1670.15,3019.9,9.65
+setor_sexo,Itabirito,2018,Estatal,Homens,47,6991.65,3258.71,5123.81,9101.0,37.13
+setor_sexo,Itabirito,2018,Estatal,Mulheres,25,5816.18,3163.22,4899.42,7822.47,32.01
+setor_sexo,Itabirito,2018,Privado,Homens,6696,2710.63,1422.32,2075.86,3173.65,11.1
+setor_sexo,Itabirito,2018,Privado,Mulheres,3325,1731.27,1050.0,1241.39,1722.28,6.55
+setor_sexo,Itabirito,2018,Público,Homens,1077,3391.21,1431.0,2139.28,3857.45,12.31
+setor_sexo,Itabirito,2018,Público,Mulheres,1780,3120.07,1399.2,2102.32,3306.93,12.31
+setor_sexo,Itabirito,2019,Estatal,Homens,44,7552.66,3362.4,6210.17,10558.74,40.57
+setor_sexo,Itabirito,2019,Estatal,Mulheres,21,6337.43,3473.97,5542.02,9185.02,36.9
+setor_sexo,Itabirito,2019,Privado,Homens,7045,2851.88,1507.41,2142.57,3143.76,11.61
+setor_sexo,Itabirito,2019,Privado,Mulheres,3459,1793.31,1094.67,1284.93,1763.24,6.8
+setor_sexo,Itabirito,2019,Público,Homens,1024,3044.54,1511.13,2099.3,3330.84,12.08
+setor_sexo,Itabirito,2019,Público,Mulheres,1756,3022.97,1427.18,2139.28,3270.01,12.31
+setor_sexo,Itabirito,2020,Estatal,Homens,40,8229.34,3880.19,5583.77,11495.19,42.84
+setor_sexo,Itabirito,2020,Estatal,Mulheres,21,7380.19,3401.68,4411.0,9563.82,33.84
+setor_sexo,Itabirito,2020,Privado,Homens,9796,2936.25,1545.66,2262.87,3446.94,12.22
+setor_sexo,Itabirito,2020,Privado,Mulheres,3701,1941.87,1154.49,1384.0,2006.37,7.29
+setor_sexo,Itabirito,2020,Público,Homens,994,3224.1,1642.63,2189.48,3667.44,12.6
+setor_sexo,Itabirito,2020,Público,Mulheres,1777,3072.15,1477.13,2139.28,3289.3,12.38
+setor_sexo,Itabirito,2021,Estatal,Homens,41,10172.59,6678.23,8826.41,12277.72,52.62
+setor_sexo,Itabirito,2021,Estatal,Mulheres,20,9394.58,5015.17,5558.4,14750.99,42.64
+setor_sexo,Itabirito,2021,Privado,Homens,10182,3160.53,1663.65,2552.69,3665.63,13.65
+setor_sexo,Itabirito,2021,Privado,Mulheres,4421,2119.63,1212.2,1467.36,2200.0,7.76
+setor_sexo,Itabirito,2021,Público,Homens,931,3291.14,1770.21,2491.35,4091.83,14.48
+setor_sexo,Itabirito,2021,Público,Mulheres,1705,3086.87,1631.68,2329.13,3511.38,13.52
+setor_sexo,Itabirito,2022,Estatal,Homens,35,7848.11,4430.81,5430.32,9012.35,32.62
+setor_sexo,Itabirito,2022,Estatal,Mulheres,18,8260.85,4144.81,6003.08,11381.77,45.11
+setor_sexo,Itabirito,2022,Privado,Homens,11594,3421.45,1868.32,2732.98,3907.12,14.63
+setor_sexo,Itabirito,2022,Privado,Mulheres,5069,2363.5,1360.0,1657.0,2500.0,8.86
+setor_sexo,Itabirito,2022,Público,Homens,841,4378.9,2470.8,3390.22,5374.28,22.48
+setor_sexo,Itabirito,2022,Público,Mulheres,1641,3707.9,1849.61,2815.25,4520.19,19.6
+setor_sexo,Itabirito,2023,Estatal,Homens,36,9907.81,5233.54,8726.8,11903.05,48.08
+setor_sexo,Itabirito,2023,Estatal,Mulheres,17,9855.99,5305.29,7572.36,14415.84,55.98
+setor_sexo,Itabirito,2023,Privado,Homens,12492,3770.73,2119.06,3021.17,4269.85,15.98
+setor_sexo,Itabirito,2023,Privado,Mulheres,5587,2698.18,1480.65,1876.34,2879.84,9.98
+setor_sexo,Itabirito,2023,Público,Homens,860,6096.33,3513.8,4808.63,7159.48,27.67
+setor_sexo,Itabirito,2023,Público,Mulheres,1752,5239.86,2836.57,3917.58,6561.16,22.54
+setor_sexo,Itabirito,2024,Estatal,Homens,31,10202.85,5763.18,8716.46,12667.28,53.92
+setor_sexo,Itabirito,2024,Estatal,Mulheres,17,11737.03,6363.7,7696.82,18970.0,53.16
+setor_sexo,Itabirito,2024,Privado,Homens,12023,4032.58,2290.4,3277.94,4634.58,17.31
+setor_sexo,Itabirito,2024,Privado,Mulheres,6041,2762.89,1590.98,1968.42,3080.27,10.72
+setor_sexo,Itabirito,2024,Público,Homens,910,6322.48,3773.79,5205.8,7165.85,29.95
+setor_sexo,Itabirito,2024,Público,Mulheres,1795,5517.74,3121.6,4419.83,6768.47,25.85
+setor_sexo,Itabirito,2025,Estatal,Homens,31,9467.24,5993.32,7219.29,12073.17,39.11
+setor_sexo,Itabirito,2025,Estatal,Mulheres,14,12189.8,4933.79,7834.49,19485.14,59.37
+setor_sexo,Itabirito,2025,Privado,Homens,10822,4095.85,2328.86,3375.7,4764.15,18.04
+setor_sexo,Itabirito,2025,Privado,Mulheres,6106,2873.5,1691.8,2074.4,3276.37,11.38
+setor_sexo,Itabirito,2025,Público,Homens,905,6566.89,3893.54,5453.14,7309.2,31.58
+setor_sexo,Itabirito,2025,Público,Mulheres,1729,5981.11,3333.37,5318.87,7309.2,30.67
+setor_sexo,Mariana,2015,Estatal,Homens,39,5617.78,2550.76,3416.0,7045.51,23.9
+setor_sexo,Mariana,2015,Estatal,Mulheres,25,5349.54,2708.58,4227.6,6740.36,29.75
+setor_sexo,Mariana,2015,Privado,Homens,5581,2595.85,1075.0,1644.63,3033.23,8.69
+setor_sexo,Mariana,2015,Privado,Mulheres,3527,1448.13,835.36,994.98,1384.66,5.23
+setor_sexo,Mariana,2015,Público,Homens,933,2528.22,1130.99,1728.7,2779.24,9.93
+setor_sexo,Mariana,2015,Público,Mulheres,1335,2097.07,973.39,1461.31,2514.91,8.41
+setor_sexo,Mariana,2016,Estatal,Homens,40,6252.96,2725.33,4378.7,8099.54,23.53
+setor_sexo,Mariana,2016,Estatal,Mulheres,21,5923.84,2725.33,4565.81,8340.16,31.66
+setor_sexo,Mariana,2016,Privado,Homens,5326,2369.95,1104.0,1605.65,2550.56,8.45
+setor_sexo,Mariana,2016,Privado,Mulheres,3389,1496.0,932.5,1098.78,1475.87,5.77
+setor_sexo,Mariana,2016,Público,Homens,832,2178.19,1160.55,1682.08,2537.08,9.7
+setor_sexo,Mariana,2016,Público,Mulheres,1265,2061.55,1046.45,1413.12,2497.73,8.13
+setor_sexo,Mariana,2017,Estatal,Homens,44,6070.19,2834.22,4395.32,7367.06,28.11
+setor_sexo,Mariana,2017,Estatal,Mulheres,18,6037.48,2804.93,4412.25,7578.34,32.4
+setor_sexo,Mariana,2017,Privado,Homens,6298,2616.4,1171.92,1818.53,3113.64,9.63
+setor_sexo,Mariana,2017,Privado,Mulheres,3458,1670.4,996.0,1171.0,1584.0,6.19
+setor_sexo,Mariana,2017,Público,Homens,949,2488.71,1212.38,1812.93,2848.97,10.43
+setor_sexo,Mariana,2017,Público,Mulheres,1363,2121.8,1022.06,1484.18,2545.73,8.57
+setor_sexo,Mariana,2018,Estatal,Homens,37,7430.23,4040.86,6088.34,9145.29,38.05
+setor_sexo,Mariana,2018,Estatal,Mulheres,20,6011.7,3052.72,4411.86,6572.12,33.85
+setor_sexo,Mariana,2018,Privado,Homens,6609,3097.87,1319.58,2104.24,3602.08,11.23
+setor_sexo,Mariana,2018,Privado,Mulheres,3608,1950.58,1050.0,1234.34,1764.0,6.54
+setor_sexo,Mariana,2018,Público,Homens,971,2446.79,1223.28,1812.46,2872.13,10.77
+setor_sexo,Mariana,2018,Público,Mulheres,1319,2180.98,1039.86,1518.12,2613.89,8.97
+setor_sexo,Mariana,2019,Estatal,Homens,41,6451.12,3351.41,5042.72,8038.67,35.05
+setor_sexo,Mariana,2019,Estatal,Mulheres,20,7013.53,3418.67,4906.11,8720.5,37.64
+setor_sexo,Mariana,2019,Privado,Homens,7845,2978.43,1362.33,2045.06,3239.17,10.88
+setor_sexo,Mariana,2019,Privado,Mulheres,3995,2077.61,1095.0,1316.53,1994.81,6.98
+setor_sexo,Mariana,2019,Público,Homens,916,2692.63,1476.0,2091.68,3166.27,12.25
+setor_sexo,Mariana,2019,Público,Mulheres,1268,2486.05,1308.0,1743.15,2995.2,10.35
+setor_sexo,Mariana,2020,Estatal,Homens,38,6403.59,3009.76,5047.98,9496.86,35.58
+setor_sexo,Mariana,2020,Estatal,Mulheres,16,7728.22,3206.42,5641.57,8655.29,43.28
+setor_sexo,Mariana,2020,Privado,Homens,8902,2952.23,1353.3,2089.89,3316.56,11.1
+setor_sexo,Mariana,2020,Privado,Mulheres,3968,2175.0,1134.66,1387.4,2125.41,7.35
+setor_sexo,Mariana,2020,Público,Homens,676,2623.63,1609.0,2050.0,3186.27,12.13
+setor_sexo,Mariana,2020,Público,Mulheres,1080,2394.51,1344.0,1784.55,2818.77,10.45
+setor_sexo,Mariana,2021,Estatal,Homens,36,8970.85,5558.4,7555.42,10711.03,43.47
+setor_sexo,Mariana,2021,Estatal,Mulheres,18,9148.63,5340.82,6382.02,10554.47,46.1
+setor_sexo,Mariana,2021,Privado,Homens,8328,3133.87,1484.38,2264.26,3467.03,12.0
+setor_sexo,Mariana,2021,Privado,Mulheres,4510,2121.01,1203.1,1449.52,2161.86,7.66
+setor_sexo,Mariana,2021,Público,Homens,854,3168.41,1919.52,2548.88,3839.04,15.08
+setor_sexo,Mariana,2021,Público,Mulheres,1472,2734.3,1588.75,2139.76,3392.89,12.98
+setor_sexo,Mariana,2022,Estatal,Homens,39,8710.52,4295.29,7320.04,11381.77,46.95
+setor_sexo,Mariana,2022,Estatal,Mulheres,15,8393.14,3757.5,6344.0,11398.84,48.67
+setor_sexo,Mariana,2022,Privado,Homens,10257,3603.43,1750.49,2581.26,3926.77,13.6
+setor_sexo,Mariana,2022,Privado,Mulheres,5420,2484.11,1338.0,1638.43,2388.76,8.75
+setor_sexo,Mariana,2022,Público,Homens,865,3886.73,2477.28,3135.15,4548.02,18.67
+setor_sexo,Mariana,2022,Público,Mulheres,1679,3194.16,1960.17,2666.4,3831.27,15.34
+setor_sexo,Mariana,2023,Estatal,Homens,38,9464.42,4786.01,8033.99,11903.05,49.1
+setor_sexo,Mariana,2023,Estatal,Mulheres,15,9923.28,3974.44,7208.26,12348.17,55.3
+setor_sexo,Mariana,2023,Privado,Homens,10511,3803.55,1886.4,2699.02,4115.44,14.08
+setor_sexo,Mariana,2023,Privado,Mulheres,5585,2725.29,1462.0,1804.0,2818.85,9.56
+setor_sexo,Mariana,2023,Público,Homens,996,5120.76,3035.55,3913.19,5993.38,22.52
+setor_sexo,Mariana,2023,Público,Mulheres,2508,4294.77,2627.78,3454.0,5383.72,19.87
+setor_sexo,Mariana,2024,Estatal,Homens,31,11494.97,5253.64,9322.41,16110.47,63.01
+setor_sexo,Mariana,2024,Estatal,Mulheres,14,11730.16,5210.92,11180.11,18433.99,67.46
+setor_sexo,Mariana,2024,Privado,Homens,11615,3903.41,2075.85,2974.46,4229.32,15.58
+setor_sexo,Mariana,2024,Privado,Mulheres,5562,2946.54,1576.73,1970.84,3056.36,10.46
+setor_sexo,Mariana,2024,Público,Homens,748,5837.69,3254.48,4288.67,6432.64,24.68
+setor_sexo,Mariana,2024,Público,Mulheres,1550,4472.59,2823.22,3620.34,5076.58,20.83
+setor_sexo,Mariana,2025,Estatal,Homens,33,10522.2,5281.66,9049.08,13361.0,59.37
+setor_sexo,Mariana,2025,Estatal,Mulheres,15,11879.66,4653.65,9555.13,19089.52,63.53
+setor_sexo,Mariana,2025,Privado,Homens,9888,4166.58,2164.18,3085.21,4519.69,16.25
+setor_sexo,Mariana,2025,Privado,Mulheres,5401,3073.26,1694.06,2146.67,3302.11,11.47
+setor_sexo,Mariana,2025,Público,Homens,1067,6231.98,3554.43,5008.43,7644.92,28.82
+setor_sexo,Mariana,2025,Público,Mulheres,2617,5052.96,3171.36,4230.97,6066.34,24.34
+setor_sexo,Ouro Preto,2015,Estatal,Homens,144,3399.15,1642.64,1933.84,3748.92,10.12
+setor_sexo,Ouro Preto,2015,Estatal,Mulheres,93,2130.23,883.22,1024.35,2561.53,5.36
+setor_sexo,Ouro Preto,2015,Privado,Homens,6989,2337.52,1114.24,1675.6,2761.38,9.03
+setor_sexo,Ouro Preto,2015,Privado,Mulheres,4685,1533.39,862.0,1069.4,1551.6,5.65
+setor_sexo,Ouro Preto,2015,Público,Homens,1909,6604.21,1958.01,4105.32,9014.61,26.09
+setor_sexo,Ouro Preto,2015,Público,Mulheres,2154,4728.18,1516.34,2654.16,5492.62,17.58
+setor_sexo,Ouro Preto,2016,Estatal,Homens,59,5938.61,3116.43,4565.87,6692.27,26.69
+setor_sexo,Ouro Preto,2016,Estatal,Mulheres,30,5070.98,2978.05,4554.07,7197.73,31.37
+setor_sexo,Ouro Preto,2016,Privado,Homens,8487,2418.84,1287.17,1845.48,2800.0,10.28
+setor_sexo,Ouro Preto,2016,Privado,Mulheres,4642,1573.65,957.31,1176.61,1660.32,6.2
+setor_sexo,Ouro Preto,2016,Público,Homens,1718,7166.94,2177.18,4490.55,10348.84,28.64
+setor_sexo,Ouro Preto,2016,Público,Mulheres,1940,5154.71,1632.01,2900.47,6295.53,19.6
+setor_sexo,Ouro Preto,2017,Estatal,Homens,57,6103.79,3081.52,4568.83,7396.42,27.31
+setor_sexo,Ouro Preto,2017,Estatal,Mulheres,29,5067.2,3015.14,4215.63,7192.77,26.94
+setor_sexo,Ouro Preto,2017,Privado,Homens,7347,2516.04,1289.44,1882.23,2877.97,10.23
+setor_sexo,Ouro Preto,2017,Privado,Mulheres,4398,1651.52,1022.0,1224.12,1705.24,6.49
+setor_sexo,Ouro Preto,2017,Público,Homens,1806,7393.51,2375.36,4698.57,10426.27,28.89
+setor_sexo,Ouro Preto,2017,Público,Mulheres,1968,5531.74,1792.18,3229.72,6831.01,22.16
+setor_sexo,Ouro Preto,2018,Estatal,Homens,52,6306.91,3393.77,4764.13,7350.1,29.84
+setor_sexo,Ouro Preto,2018,Estatal,Mulheres,28,5220.79,3212.93,4361.8,7706.52,30.15
+setor_sexo,Ouro Preto,2018,Privado,Homens,7305,2685.38,1345.03,1994.78,3121.15,10.72
+setor_sexo,Ouro Preto,2018,Privado,Mulheres,4370,1723.71,1075.0,1279.57,1774.09,6.75
+setor_sexo,Ouro Preto,2018,Público,Homens,1734,8128.01,2411.65,4884.09,11561.91,29.55
+setor_sexo,Ouro Preto,2018,Público,Mulheres,1940,5856.97,1789.44,3121.76,6837.25,19.59
+setor_sexo,Ouro Preto,2019,Estatal,Homens,52,6401.09,3783.75,4795.52,8038.67,29.68
+setor_sexo,Ouro Preto,2019,Estatal,Mulheres,21,5472.53,3451.94,4877.27,5978.6,32.71
+setor_sexo,Ouro Preto,2019,Privado,Homens,7116,2709.11,1399.6,2084.2,3125.61,11.55
+setor_sexo,Ouro Preto,2019,Privado,Mulheres,4350,1850.69,1120.85,1346.79,1888.16,7.12
+setor_sexo,Ouro Preto,2019,Público,Homens,1678,8711.26,2792.61,5284.97,12763.01,32.0
+setor_sexo,Ouro Preto,2019,Público,Mulheres,1967,6210.2,1931.89,3473.79,7405.44,21.27
+setor_sexo,Ouro Preto,2020,Estatal,Homens,49,7341.53,3752.98,6167.02,8837.42,37.96
+setor_sexo,Ouro Preto,2020,Estatal,Mulheres,21,6232.09,3837.55,5422.51,7217.0,41.6
+setor_sexo,Ouro Preto,2020,Privado,Homens,7456,2879.23,1496.03,2241.23,3361.38,12.57
+setor_sexo,Ouro Preto,2020,Privado,Mulheres,3887,2035.79,1145.48,1441.36,2125.34,7.67
+setor_sexo,Ouro Preto,2020,Público,Homens,1440,9898.05,3566.11,6497.42,14424.27,39.46
+setor_sexo,Ouro Preto,2020,Público,Mulheres,1830,6826.06,2599.31,4088.68,8630.04,24.89
+setor_sexo,Ouro Preto,2021,Estatal,Homens,44,10148.23,6853.92,7937.71,11592.47,44.59
+setor_sexo,Ouro Preto,2021,Estatal,Mulheres,25,7244.41,4816.59,5711.65,7533.34,38.41
+setor_sexo,Ouro Preto,2021,Privado,Homens,8131,3194.52,1509.72,2293.39,3834.73,12.65
+setor_sexo,Ouro Preto,2021,Privado,Mulheres,4875,2207.32,1224.28,1500.0,2272.83,8.03
+setor_sexo,Ouro Preto,2021,Público,Homens,1687,9271.02,3288.35,5675.64,13273.52,33.55
+setor_sexo,Ouro Preto,2021,Público,Mulheres,2062,6715.37,2629.23,4076.96,8189.83,24.96
+setor_sexo,Ouro Preto,2022,Estatal,Homens,43,9784.32,5072.26,8041.13,14236.8,46.27
+setor_sexo,Ouro Preto,2022,Estatal,Mulheres,22,8191.22,4843.75,6203.63,11381.77,47.59
+setor_sexo,Ouro Preto,2022,Privado,Homens,10006,3579.17,1684.96,2500.0,4154.5,13.6
+setor_sexo,Ouro Preto,2022,Privado,Mulheres,5629,2443.02,1349.0,1679.5,2459.2,8.92
+setor_sexo,Ouro Preto,2022,Público,Homens,1623,8146.4,3548.09,5501.82,12348.96,33.81
+setor_sexo,Ouro Preto,2022,Público,Mulheres,2137,6270.09,2830.83,4328.13,7994.33,27.67
+setor_sexo,Ouro Preto,2023,Estatal,Homens,43,9109.2,4929.14,7267.27,11246.25,41.17
+setor_sexo,Ouro Preto,2023,Estatal,Mulheres,18,8283.37,4422.13,5440.17,11213.12,41.74
+setor_sexo,Ouro Preto,2023,Privado,Homens,11895,3958.63,1956.67,2861.34,4562.29,15.33
+setor_sexo,Ouro Preto,2023,Privado,Mulheres,6329,2777.21,1480.0,1893.82,3024.91,10.07
+setor_sexo,Ouro Preto,2023,Público,Homens,1730,10341.06,4560.24,7085.0,14569.69,40.77
+setor_sexo,Ouro Preto,2023,Público,Mulheres,2634,7361.58,3270.0,5320.37,9093.98,30.61
+setor_sexo,Ouro Preto,2024,Estatal,Homens,38,9896.53,5791.34,7922.1,11584.66,41.64
+setor_sexo,Ouro Preto,2024,Estatal,Mulheres,18,9838.75,5692.59,6922.63,9925.68,53.11
+setor_sexo,Ouro Preto,2024,Privado,Homens,12753,4419.73,2145.0,3137.62,5152.65,17.01
+setor_sexo,Ouro Preto,2024,Privado,Mulheres,6733,3147.58,1594.78,2104.16,3558.12,11.21
+setor_sexo,Ouro Preto,2024,Público,Homens,1789,10701.94,4657.91,7291.4,15148.33,41.95
+setor_sexo,Ouro Preto,2024,Público,Mulheres,2946,7452.8,3721.6,5435.77,9136.05,31.28
+setor_sexo,Ouro Preto,2025,Estatal,Homens,38,11143.96,6251.52,8862.95,13197.97,47.35
+setor_sexo,Ouro Preto,2025,Estatal,Mulheres,17,8626.81,5492.05,8549.0,10489.46,61.15
+setor_sexo,Ouro Preto,2025,Privado,Homens,14242,4763.44,2379.64,3523.37,5455.4,19.09
+setor_sexo,Ouro Preto,2025,Privado,Mulheres,6910,3410.79,1733.94,2289.75,3772.07,12.23
+setor_sexo,Ouro Preto,2025,Público,Homens,1941,11301.62,4970.25,7672.52,15516.6,44.15
+setor_sexo,Ouro Preto,2025,Público,Mulheres,3191,8178.25,4124.17,5977.51,10073.15,34.39
+total,Itabirito,2015,Todos os vínculos formais,,11724,2058.84,975.78,1410.14,2415.04,7.64
+total,Itabirito,2016,Todos os vínculos formais,,12011,2302.12,1087.0,1546.67,2673.31,8.37
+total,Itabirito,2017,Todos os vínculos formais,,12283,2438.86,1192.27,1686.26,2716.7,9.28
+total,Itabirito,2018,Todos os vínculos formais,,12950,2593.58,1259.28,1838.81,2900.0,9.92
+total,Itabirito,2019,Todos os vínculos formais,,13349,2635.85,1310.4,1891.8,2910.9,10.35
+total,Itabirito,2020,Todos os vínculos formais,,16329,2761.86,1389.15,2025.46,3173.82,11.06
+total,Itabirito,2021,Todos os vínculos formais,,17300,2918.12,1464.86,2198.6,3439.77,12.08
+total,Itabirito,2022,Todos os vínculos formais,,19198,3221.15,1630.75,2413.64,3726.1,13.45
+total,Itabirito,2023,Todos os vínculos formais,,20744,3717.99,1909.3,2870.84,4272.72,15.26
+total,Itabirito,2024,Todos os vínculos formais,,20817,3907.76,1980.44,3100.0,4600.0,16.59
+total,Itabirito,2025,Todos os vínculos formais,,19607,4009.76,2058.98,3142.96,4794.93,17.0
+total,Mariana,2015,Todos os vínculos formais,,11440,2194.6,958.0,1338.99,2436.06,7.21
+total,Mariana,2016,Todos os vínculos formais,,10873,2068.14,1018.81,1377.07,2170.79,7.41
+total,Mariana,2017,Todos os vínculos formais,,12130,2298.75,1062.1,1503.52,2629.82,8.13
+total,Mariana,2018,Todos os vínculos formais,,12564,2639.23,1141.07,1642.37,3007.91,8.97
+total,Mariana,2019,Todos os vínculos formais,,14085,2675.85,1248.0,1746.13,2995.2,9.49
+total,Mariana,2020,Todos os vínculos formais,,14680,2700.12,1260.0,1854.16,3022.41,9.96
+total,Mariana,2021,Todos os vínculos formais,,15218,2817.91,1371.44,1981.01,3176.13,10.7
+total,Mariana,2022,Todos os vínculos formais,,18275,3262.1,1572.97,2301.64,3596.63,12.42
+total,Mariana,2023,Todos os vínculos formais,,19653,3642.19,1719.21,2627.78,4020.28,14.0
+total,Mariana,2024,Todos os vínculos formais,,19520,3767.75,1878.4,2823.22,4119.05,15.14
+total,Mariana,2025,Todos os vínculos formais,,19021,4111.06,2048.78,3065.24,4565.11,16.79
+total,Ouro Preto,2015,Todos os vínculos formais,,15974,2942.31,1052.67,1620.0,3037.0,9.49
+total,Ouro Preto,2016,Todos os vínculos formais,,16876,3001.25,1179.2,1770.73,3059.46,10.34
+total,Ouro Preto,2017,Todos os vínculos formais,,15605,3235.04,1205.59,1840.05,3262.43,10.52
+total,Ouro Preto,2018,Todos os vínculos formais,,15429,3440.27,1257.8,1905.35,3430.71,10.84
+total,Ouro Preto,2019,Todos os vínculos formais,,15184,3596.5,1315.2,2020.98,3567.94,11.71
+total,Ouro Preto,2020,Todos os vínculos formais,,14683,3855.9,1436.66,2302.94,3891.92,13.63
+total,Ouro Preto,2021,Todos os vínculos formais,,16824,3973.51,1450.0,2326.59,4286.66,13.47
+total,Ouro Preto,2022,Todos os vínculos formais,,19460,3945.87,1599.67,2481.27,4480.9,13.89
+total,Ouro Preto,2023,Todos os vínculos formais,,22649,4524.97,1829.35,2890.67,5142.17,15.71
+total,Ouro Preto,2024,Todos os vínculos formais,,24277,4910.51,2030.74,3247.68,5593.07,17.81
+total,Ouro Preto,2025,Todos os vínculos formais,,26339,5315.8,2228.53,3599.45,6045.59,19.83

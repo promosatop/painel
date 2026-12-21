@@ -27,10 +27,10 @@ WITH base AS (
 v AS (
   SELECT *,
     CASE
-      WHEN nj IN ('1015','1040','1074','1104','1139','1163') THEN 'Público federal'
-      WHEN nj IN ('1023','1058','1082','1112','1147','1171') THEN 'Público estadual'
+      WHEN nj IN ('1015','1040','1074','1104','1139','1163','1252') THEN 'Público federal'
+      WHEN nj IN ('1023','1058','1082','1112','1147','1171','1236','1260') THEN 'Público estadual'
       WHEN nj = '1066' THEN 'Público municipal: Câmara'
-      WHEN nj IN ('1031','1120','1155','1180') THEN 'Público municipal: Prefeitura e autarquias'
+      WHEN nj IN ('1031','1120','1155','1180','1244','1279') THEN 'Público municipal: Prefeitura e autarquias'
       WHEN STARTS_WITH(nj, '1') THEN 'Público: outros'
       WHEN nj IN ('2011','2038') THEN 'Empresas estatais'
       WHEN STARTS_WITH(nj, '3') THEN 'Privado sem fins lucrativos'
@@ -102,6 +102,14 @@ SELECT 'cargo_setor', municipio, ano, cargo, setor,
   ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(75)], 2),
   ROUND(APPROX_QUANTILES(rem_hora, 100)[OFFSET(50)], 2)
 FROM cargos WHERE cargo IS NOT NULL GROUP BY municipio, ano, cargo, setor HAVING COUNT(*) >= 10
+UNION ALL
+SELECT 'natureza_publica', municipio, ano, nj, grupo,
+  COUNT(*), ROUND(AVG(rem), 2),
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(25)], 2),
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(50)], 2),
+  ROUND(APPROX_QUANTILES(rem, 100)[OFFSET(75)], 2),
+  ROUND(APPROX_QUANTILES(rem_hora, 100)[OFFSET(50)], 2)
+FROM v WHERE STARTS_WITH(nj, '1') GROUP BY municipio, ano, nj, grupo HAVING COUNT(*) >= 10
 UNION ALL
 SELECT 'total', municipio, ano, 'Todos os vínculos formais', '',
   COUNT(*), ROUND(AVG(rem), 2),

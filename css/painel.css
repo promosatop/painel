@@ -870,3 +870,19 @@ section.view>.grid{margin-top:20px}
 @media(max-width:860px){.bq-top{grid-template-columns:1fr}}
 .m3-sat{display:flex;align-items:center;gap:10px}.m3-sat input[type=range]{flex:1;min-width:0}.m3-sat output{font-variant-numeric:tabular-nums;min-width:3em;text-align:right;font-size:13px}
 .m3-note{font-size:12px;color:var(--text-secondary);margin:6px 0 0}
+/* salários (Economia e finanças) */
+.sl-chart{margin:8px 0 4px}
+.sl-row{display:grid;grid-template-columns:minmax(120px,30%) 1fr 78px;align-items:center;gap:8px;min-height:24px;cursor:default}
+.sl-row:hover .sl-lab{color:var(--text-primary);font-weight:600}
+.sl-lab{font-size:12.5px;color:var(--text-primary);text-align:right;line-height:1.2}
+.sl-tr{position:relative;height:22px;border-left:1px solid var(--border,#ccc)}
+.sl-band{position:absolute;top:7px;height:8px;border-radius:4px;opacity:.85}
+.sl-med{position:absolute;top:3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--surface-1);border:3px solid;box-sizing:border-box;box-shadow:0 0 0 2px var(--surface-1)}
+.sl-v{font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text-primary)}
+.sl-ax .sl-tr{height:16px;border-left:none;border-top:1px solid var(--border,#ccc)}
+.sl-axt{display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary,#666)}
+.sl-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 3px 0 8px;vertical-align:-1px}
+@media(max-width:600px){.sl-row{grid-template-columns:42% 1fr 56px}}
+.sl-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:800px){.sl-g{grid-template-columns:1fr}}
+.sl-g .sl-row{grid-template-columns:minmax(110px,34%) 1fr 78px}

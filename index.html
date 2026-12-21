@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="PromoSAT-OP">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=95">
+<link rel="stylesheet" href="css/painel.css?v=96">
 <script type="importmap">{"imports":{"three":"./js/lib/three/three.module.js"}}</script>
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=2">
@@ -1210,6 +1210,35 @@
       </ul>
     </div>
   </div>
+  <div id="salarios" style="margin-top:24px">
+  <h3 style="margin-top:28px;font-size:19px">Quanto se ganha no trabalho formal: setor público e privado</h3>
+  <p class="sub" style="font-size:15px;color:var(--text-primary)">Salários de dezembro de <span class="sl-ano"></span> de todos os empregos formais com jornada de 30 horas semanais ou mais, inclusive dos servidores públicos, declarados pelos empregadores à RAIS. Mostramos a <b>mediana</b> (metade ganha menos, metade ganha mais) e a faixa em que está a metade do meio, do 1.º quartil (P25) ao 3.º (P75). <span class="sl-leg"><i style="background:var(--s3)"></i>público <i style="background:var(--s1)"></i>privado <i style="background:var(--s2)"></i>empresas estatais</span></p>
+  <p class="sub sl-erro" hidden>Não foi possível carregar os dados de salários.</p>
+  <div class="tiles" id="slTiles"></div>
+  <div class="grid sl-g">
+    <div class="card" style="grid-column:1/-1"><h3>Salário por setor da economia, Ouro Preto, <span class="sl-ano"></span></h3><p class="sub">A barra vai do P25 ao P75; o círculo marca a mediana. Passe o cursor para ver a média e o número de vínculos.</p><div class="sl-chart" id="slGrupo"></div><div class="src"><span>MTE, RAIS (microdados via Base dos Dados); PromoSAT-OP</span><button class="linkbtn" data-table="slGrupo">Ver dados</button></div><div class="tablewrap" id="t-slGrupo"></div></div>
+    <div class="card"><h3>Mesmo cargo, setor público e privado, <span class="sl-ano"></span></h3><p class="sub">Só aparecem cargos com pelo menos 10 vínculos nos dois setores, ordenados da maior para a menor diferença.</p><div class="sl-chart" id="slCargo"></div><div class="src"><span>MTE, RAIS (CBO 2002, família ocupacional)</span><button class="linkbtn" data-table="slCargo">Ver dados</button></div><div class="tablewrap" id="t-slCargo"></div></div>
+    <div class="card"><h3>Mesma escolaridade, setor público e privado, <span class="sl-ano"></span></h3><p class="sub">Boa parte da diferença média entre os setores vem de quem eles empregam: o setor público tem mais pessoas com nível superior.</p><div class="sl-chart" id="slEsc"></div><div class="src"><span>MTE, RAIS</span><button class="linkbtn" data-table="slEsc">Ver dados</button></div><div class="tablewrap" id="t-slEsc"></div>
+      <h3 style="margin-top:18px">Mulheres e homens</h3><div class="sl-chart" id="slSexo"></div><div class="src"><span>MTE, RAIS. Mais na aba <button class="linkbtn lk" data-goto="desigualdade">Desigualdade</button>.</span></div></div>
+    <div class="card"><h3>Salário mediano em salários mínimos, 2015–<span class="sl-ano"></span></h3><p class="sub">Todos os vínculos formais. Em salários mínimos para comparar anos diferentes.</p><div class="chart" id="slSerie"></div><div class="src"><span>MTE, RAIS; salário mínimo nacional de cada ano</span><button class="linkbtn" data-table="slSerie">Ver dados</button></div><div class="tablewrap" id="t-slSerie"></div></div>
+    <div class="card" style="grid-column:1/-1"><h3>UFOP e IFMG por cargo, <span class="sl-fref"></span></h3><p class="sub">Remuneração básica bruta (vencimento e gratificações permanentes), sem 13.º, férias e pagamentos eventuais. Os auxílios (alimentação, saúde, creche, transporte) são pagos à parte e aparecem na última coluna. Servidores ativos com cargo efetivo; cargos com menos de 10 pessoas não aparecem. A UFOP inclui os campi de Mariana e João Monlevade.</p><div class="tablewrap" id="slFed" style="display:block;overflow-x:auto"></div><div class="src"><span>CGU, Portal da Transparência (servidores do Executivo federal)</span></div></div>
+    <div class="card" style="grid-column:1/-1">
+      <h3>Como ler, e o que estes dados não dizem</h3>
+      <ul class="pt-list" id="slLer"></ul>
+      <ul class="pt-list" style="margin-bottom:0">
+        <li><b>Só o emprego formal.</b> Autônomos, informais e quem trabalha em outro município ficam de fora. A RAIS conta o vínculo pelo endereço do empregador.</li>
+        <li><b>Salário não é produtividade nem mérito.</b> As diferenças refletem escolaridade, cargo, tempo de casa, jornada e regras de carreira. Estes números não avaliam pessoas nem órgãos.</li>
+        <li><b>Sem nomes.</b> Trabalhamos só com totais por grupo. Grupos com menos de 10 pessoas não aparecem. Por isso não há números próprios da comarca (Judiciário), que tem poucos juízes.</li>
+        <li><b>Quem não aparece no setor público.</b> O Estado de Minas Gerais (escolas estaduais, polícias, Judiciário) e o IFMG declaram a RAIS de forma centralizada, em Belo Horizonte, e por isso não aparecem em Ouro Preto. Aqui, "público" é sobretudo a Prefeitura e a UFOP. O IFMG aparece na tabela do Portal da Transparência.</li>
+        <li><b>Câmara Municipal.</b> Os dados da Câmara na RAIS (176 vínculos em 2025) têm pelo menos um quarto dos vínculos com o mesmo valor, R$ 1.878 (P25 igual à mediana), o que pede conferência. Por isso ficam fora do gráfico, aparecem só na tabela "Ver dados" e serão conferidos com o portal da Câmara.</li>
+        <li><b>Prefeitura e Câmara.</b> Os contracheques individuais estão nos portais de transparência de cada órgão; aqui usamos a RAIS, que mede todos do mesmo jeito. A <a href="https://www.ouropreto.mg.gov.br/transparencia/arquivos/tabela-de-vencimentos.pdf" target="_blank" rel="noopener">tabela de vencimentos</a> da Prefeitura (maio de 2026), sem gratificações, começa em R$ 2.296 nos cargos de nível fundamental, em R$ 4.509 para professores da educação básica e em R$ 21.497 para médicos da atenção básica com 40 horas.</li>
+        <li><b>Conflito de interesse.</b> O PromoSAT-OP é um projeto da UFOP, e a UFOP está entre os órgãos analisados. Por isso usamos fontes oficiais, o mesmo método para todos e publicamos os dados e o código.</li>
+      </ul>
+      <p class="sub so-conv">Os órgãos citados estão convidados a comentar estes números. Respostas e correções serão publicadas aqui e no <button class="linkbtn lk" data-goto="correcoes">registro de correções</button>.</p>
+      <div class="src"><span><a href="dados/salarios_rais.csv">RAIS agregada (CSV)</a> · <a href="dados/salarios_federais.csv">UFOP e IFMG (CSV)</a> · método em scripts/gerar_salarios.py</span></div>
+    </div>
+  </div>
+  </div>
   </div>
   <h3 style="margin-top:28px;font-size:19px">Finanças municipais e emprego, comparadas com Mariana e Itabirito</h3>
   <p class="sub" style="font-size:15px;color:var(--text-primary)">A receita da mineração (CFEM) cresce, mas o gasto com gestão ambiental de Ouro Preto ainda é uma fração do de Itabirito. A dependência do emprego na indústria extrativa também aumenta.</p>
@@ -1685,6 +1714,7 @@
 <script src="js/temas3.js?v=5"></script>
 <script src="js/solucoes.js?v=4"></script>
 <script src="js/economia.js?v=1"></script>
+<script src="js/salarios.js?v=1"></script>
 <script src="js/qualidade.js?v=4"></script>
 <script src="js/saude.js?v=5"></script>
 <script src="js/biofisico.js?v=10"></script>
