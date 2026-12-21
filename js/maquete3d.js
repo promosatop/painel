@@ -39,7 +39,7 @@ const utm2ll=(x,y)=>{const Mm=(y-10000000)/UK0, mu=Mm/(UA*(1-UE2/4-3*UE2**2/64-5
  const lon=UL0+(D-(1+2*T1+C1)*D**3/6+(5-2*C1+28*T1-3*C1*C1+8*UEP+24*T1*T1)*D**5/120)/Math.cos(p1); return [lat*180/Math.PI, lon*180/Math.PI];};
 
 export async function iniciar(){
- const view=$('m3View'), prog=$('m3Prog');
+ const view=$('m3View'), prog=$('m3Prog'); let linkAt=-1e9;
  const M=await (await fetch(P+'meta.json?v=2')).json();
  const L=await (await fetch(P+'rotulos.json?v=3')).json();
  const CL=await (await fetch(P+'uso_classes.json')).json();
@@ -192,7 +192,11 @@ export async function iniciar(){
  grp.add(gSub); grp.add(gLim);
  // rios traçados pelo relevo de 15 m (assets/maquete3d/rios.json), largura conforme a área drenada; batem com os fundos de vale do relevo e da imagem
  const gRio=new THREE.Group(), rioC=[[],[],[],[]]; grp.add(gRio);
- fetch(P+'rios.json?v=1').then(x=>x.json()).then(RJ=>{
+ let RIO=null; const RG=new Map(), rgk=(X,Y)=>Math.floor(X/500)+'_'+Math.floor(Y/500);
+ fetch(P+'rios.json?v=2').then(x=>x.json()).then(RJ=>{
+  const lk=[]; RJ.c.forEach(tr=>tr.forEach(v=>{let X=RJ.x0+v[0], Y=RJ.y1-v[1]; const p=[[X,Y]]; for(let k=2;k<v.length;k+=2){X+=v[k]; Y-=v[k+1]; p.push([X,Y]);} lk.push(p);}));
+  lk.forEach((p,i)=>p.forEach(([X,Y],j)=>{const k=rgk(X,Y); if(!RG.has(k))RG.set(k,[]); RG.get(k).push(i,j);}));
+  RIO={lk,d:RJ.d,n:RJ.n,nomes:RJ.nomes};
   const EST=[[0x56b4ff,1.2,0,0],[0x3aa2ff,1.9,0,0],[0x2b93ff,2.8,0x0a2a47,5],[0x1f86ff,3.8,0x0a2a47,6.4]];
   RJ.c.forEach((tr,ci)=>{const p=[];
    for(const v of tr){let X=RJ.x0+v[0], Y=RJ.y1-v[1], zp=zM(X,Y)+0.008;
@@ -203,6 +207,26 @@ export async function iniciar(){
    if(hc){const mh=new LineMaterial({color:hc,linewidth:hpx,transparent:true,opacity:.85,depthWrite:false}); linMats.push(mh); const lh=new LineSegments2(ge,mh); lh.renderOrder=2; gRio.add(lh); rioC[ci].push(lh);}
    const m=new LineMaterial({color:cor,linewidth:px,transparent:true,depthWrite:false}); linMats.push(m); const l=new LineSegments2(ge,m); l.renderOrder=3; gRio.add(l); rioC[ci].push(l);});
   linMats.forEach(m=>m.resolution.set(view.clientWidth||1,view.clientHeight||1)); contornos();});
+ // caminho da água: desce pelo relevo até o córrego mais próximo e segue a rede até sair da área
+ const gAg=new THREE.Group(); grp.add(gAg);
+ const perto=(X,Y,r)=>{let b=null,bd=r*r; const a0=Math.floor((X-r)/500), a1=Math.floor((X+r)/500), b0=Math.floor((Y-r)/500), b1=Math.floor((Y+r)/500);
+  for(let a=a0;a<=a1;a++)for(let c=b0;c<=b1;c++){const q=RG.get(a+'_'+c); if(!q)continue; for(let t=0;t<q.length;t+=2){const [x,y]=RIO.lk[q[t]][q[t+1]], d=(x-X)**2+(y-Y)**2; if(d<bd){bd=d; b=[q[t],q[t+1]];}}} return b;};
+ const noLim=(X,Y)=>LIMV.some(r=>dentroPol(X,Y,r));
+ const caminhoAgua=(X,Y)=>{ if(!RIO){ro.textContent='A rede de rios ainda está carregando. Tente de novo em instantes.'; return;}
+  const pts=[[X,Y]]; let s=null;
+  for(let n=0;n<120&&!(s=perto(X,Y,90));n++){let bz=zM(X,Y), bx=null; for(let a=0;a<8;a++){const x=X+60*Math.cos(a*Math.PI/4), y=Y+60*Math.sin(a*Math.PI/4), z=zM(x,y); if(z<bz){bz=z; bx=[x,y];}} if(!bx)break; X=bx[0]; Y=bx[1]; pts.push([X,Y]);}
+  if(!s)s=perto(X,Y,800); if(!s){ro.textContent='Não encontrei um curso d’água perto deste ponto.'; return;}
+  const nomes=[], vis=new Set(); let [k,j]=s, saiu=false, saiuPor=null, dentro=noLim(X,Y);
+  while(k>=0&&!vis.has(k)){vis.add(k); const p=RIO.lk[k], nm=RIO.n[k]!=null?RIO.nomes[RIO.n[k]]:null; if(nm&&nomes[nomes.length-1]!==nm)nomes.push(nm);
+   for(let t=j;t<p.length;t++){pts.push(p[t]); if(dentro&&!saiu&&!noLim(p[t][0],p[t][1])){saiu=true; saiuPor=nm||nomes[nomes.length-1]||null;}} k=RIO.d[k]; j=1;}
+  let km=0; for(let t=1;t<pts.length;t++)km+=Math.hypot(pts[t][0]-pts[t-1][0],pts[t][1]-pts[t-1][1]); km/=1000;
+  limpaAg(); gAg.add(contorno(pts,0x3b1300,9,8)); gAg.add(contorno(pts,0xff8a1f,5,9)); linMats.forEach(m=>m.resolution.set(view.clientWidth||1,view.clientHeight||1));
+  let sbf=null; for(let t=pts.length-1;t>=0&&!sbf;t-=5){const [x,y]=pts[t]; sbf=SBJ.find(o=>o.g.some(r=>dentroPol(x,y,r)));} const bac=sbf?(/^SF/.test(sbf.ch)?'do rio São Francisco':/^DO/.test(sbf.ch)?'do rio Doce':''):'';
+  const de=w=>w.replace(/^(Rio|Ribeirão|Córrego) /,(m,t)=>t==='Rio'?'pelo rio ':t==='Ribeirão'?'pelo ribeirão ':'pelo córrego ');
+  acao=pto; ro.textContent=`Caminho da água (laranja), ${km.toLocaleString('pt-BR',{maximumFractionDigits:0})} km até a borda do mapa`+(nomes.length?`, por: ${nomes.join(' → ')}. `:'. Os córregos do caminho não têm nome nas fontes oficiais. ')
+   +(saiu?`Sai de Ouro Preto${saiuPor?' '+de(saiuPor):''}`:'Não sai de Ouro Preto dentro do mapa')+(bac?` e vai para a bacia ${bac}.`:'.');};
+ const limpaAg=()=>{gAg.children.forEach(o=>{o.geometry.dispose(); o.material.dispose(); const i=linMats.indexOf(o.material); if(i>=0)linMats.splice(i,1);}); gAg.clear();};
+ $('m3RoX').addEventListener('click',limpaAg);
  const contornos=()=>{gLim.visible=chk('m3_limite'); gSub.visible=chk('m3_subbacias'); gRio.visible=chk('m3_rios');};
  const ro=$('m3Readout'); let job=0, fc=null, fcx=null, mask=null;
  async function paint(){ const my=++job; ro.textContent='Montando as camadas…';
@@ -235,7 +259,7 @@ export async function iniciar(){
    vcx.putImageData(im,0,0);}
   let temOv=cores; for(const o of OV)if(chk('m3'+o.slice(1))){vcx.drawImage(cache[o+'.png'],0,0); temOv=true;}
   contornos(); ovl.visible=temOv; vtx.needsUpdate=true; tick=0;
-  tx.needsUpdate=true; mat.needsUpdate=true; ro.textContent=matchMedia('(pointer:coarse)').matches?'Um dedo gira; dois dedos movem e aproximam. Toque no relevo para ver a altitude.':'Arraste para girar, clique com o botão direito e arraste para mover o mapa, role para aproximar. Clique no relevo para ver a altitude.';}
+  tx.needsUpdate=true; mat.needsUpdate=true; if(ro.textContent==='Montando as camadas…')ro.textContent=matchMedia('(pointer:coarse)').matches?'Um dedo gira; dois dedos movem e aproximam. Toque no relevo para ver a altitude.':'Arraste para girar, clique com o botão direito e arraste para mover o mapa, role para aproximar. Clique no relevo para ver a altitude.';}
  const ul=$('m3Cls');
  ul.innerHTML=CL.map((c,i)=>`<li><label><input type="checkbox" id="m3c${i}" checked><span class="m3-sw" style="background:${c.c}"></span><span class="m3-n"></span><span class="m3-km" id="m3k${i}"></span></label></li>`).join('');
  CL.forEach((c,i)=>{ul.children[i].querySelector('.m3-n').textContent=c.n;});
@@ -290,7 +314,7 @@ export async function iniciar(){
    lab.sort((a,b)=>a.p-b.p);
    ro.textContent='Córregos da Sede: azul = com nome nas fontes; branco = nome a confirmar; vermelho = provavelmente coberto ou canalizado (estimativa). Clique num córrego para ver o nome e a fonte.';}
   if(corG)corG.visible=on;
-  if(on){const t=ctl.target, [X,Y]=ll2utm(-20.3855,-43.5045), d=cam.position.distanceTo(t); if(d>30||Math.hypot(t.x-wx(X),t.z-wz(Y))>6){const zz=zMesh(X,Y)*ex, a=50*Math.PI/180, dd=9; ctl.target.set(wx(X),zz,wz(Y)); cam.position.set(wx(X),zz+dd*Math.cos(a),wz(Y)+dd*Math.sin(a)); ctl.update();}}}
+  if(on&&!(performance.now()-linkAt<8000)){const t=ctl.target, [X,Y]=ll2utm(-20.3855,-43.5045), d=cam.position.distanceTo(t); if(d>30||Math.hypot(t.x-wx(X),t.z-wz(Y))>6){const zz=zMesh(X,Y)*ex, a=50*Math.PI/180, dd=9; ctl.target.set(wx(X),zz,wz(Y)); cam.position.set(wx(X),zz+dd*Math.cos(a),wz(Y)+dd*Math.sin(a)); ctl.update();}}}
  const FN={pmrr:'Prefeitura, PMRR 2024',zap:'Prefeitura, hidrografia ZAP 2024',igam:'IGAM',ana:'ANA'};
  const corPerto=(X,Y)=>{ if(!corG||!corG.visible)return ''; let best=null, bd=45;
   for(const f of corF)for(let k=1;k<f.p.length;k++){const [ax,ay]=f.p[k-1], [bx,by]=f.p[k], dx=bx-ax, dy=by-ay, L2=dx*dx+dy*dy||1, t=Math.max(0,Math.min(1,((X-ax)*dx+(Y-ay)*dy)/L2)), d=Math.hypot(X-ax-t*dx,Y-ay-t*dy); if(d<bd){bd=d; best=f;}}
@@ -316,7 +340,11 @@ export async function iniciar(){
   ray.setFromCamera(mv,cam); const hit=ray.intersectObjects([terr,outer])[0]; if(!hit)return;
   if(hit.object===outer){const X=E.x0+hit.uv.x*E.W*E.res, Y=E.y1-(1-hit.uv.y)*E.H*E.res; ro.textContent=`Fora da área estudada. Altitude: cerca de ${Math.round(ezat(X,Y)).toLocaleString('pt-BR')} m (Copernicus, células de 300 m)`; return;}
   const i=Math.round(hit.uv.x*(M.W-1)), j=Math.round((1-hit.uv.y)*(M.H-1));
-  const sb=subDe(M.x0+i*M.res,M.y1-j*M.res), Xc=M.x0+hit.uv.x*(M.W-1)*M.res, Yc=M.y1-(1-hit.uv.y)*(M.H-1)*M.res; ro.textContent=`Altitude neste ponto: cerca de ${Math.round(zat(i,j)).toLocaleString('pt-BR')} m (GEM-15, média em células de 60 m)`+(sb?` · ${sb}`:'')+corPerto(Xc,Yc);});
+  const sb=subDe(M.x0+i*M.res,M.y1-j*M.res), Xc=M.x0+hit.uv.x*(M.W-1)*M.res, Yc=M.y1-(1-hit.uv.y)*(M.H-1)*M.res; ro.textContent=`Altitude neste ponto: cerca de ${Math.round(zat(i,j)).toLocaleString('pt-BR')} m (GEM-15, média em células de 60 m)`+(sb?` · ${sb}`:'')+corPerto(Xc,Yc); acao=[Xc,Yc];});
+ // ações do ponto clicado: Ficha do Lugar (no 2D) e caminho da água
+ let acao=null, pto=null; new MutationObserver(()=>{$('m3Acts').hidden=!acao; pto=acao; acao=null;}).observe(ro,{childList:true,characterData:true,subtree:true});
+ $('m3Fx').onclick=()=>{if(!pto)return; const [la,lo]=utm2ll(pto[0],pto[1]); location.hash=`#mapa?c=${la.toFixed(5)},${lo.toFixed(5)},16&f=${la.toFixed(5)},${lo.toFixed(5)}`;};
+ $('m3Agua2').onclick=()=>{if(pto)caminhoAgua(pto[0],pto[1]);};
  const size=()=>{const w=view.clientWidth,h=view.clientHeight; if(!w||!h)return; ren.setSize(w,h,false); linMats.forEach(m=>m.resolution.set(w,h)); cam.aspect=w/h; cam.updateProjectionMatrix();};
  new ResizeObserver(size).observe(view); size(); home();
  setFundo('declividade'); $('m3Load').remove();
@@ -335,7 +363,27 @@ export async function iniciar(){
  ctl.addEventListener('change',()=>{clearTimeout(pub3d.t); pub3d.t=setTimeout(pub3d,200);});
  const pedidoCor=()=>{if(window.PSCorregos3D){window.PSCorregos3D=false; $('m3_cor').checked=true; corregos(true);}
   const ag=window.PSAgua3D; if(ag){window.PSAgua3D=null; ag.forEach(k=>{const i=$('m3Agua').querySelector(`[data-ag="${k}"]`); if(i&&!i.checked){i.checked=true; i.dispatchEvent(new Event('change',{bubbles:true}));}});}}; // vindo do tema Bacias e água
- new MutationObserver(()=>{if(sec.classList.contains('on')){aplica2d(); pedidoCor();}}).observe(sec,{attributes:true,attributeFilter:['class']}); aplica2d(); pedidoCor();
+ // link da vista: câmera, fundo, satélite, camadas e exagero no endereço (#mapa3d?v=...)
+ const OVL=[...$('m3Ovl').querySelectorAll('input[id^="m3_"]')];
+ $('m3Link').onclick=async()=>{const t=ctl.target, p=cam.position, sa=chk('m3Sat')?$('m3SatOp').value:'0';
+  const ls=OVL.filter(i=>i.checked).map(i=>i.id.slice(3)).concat([...$('m3Agua').querySelectorAll('input:checked')].map(i=>'a.'+i.dataset.ag));
+  const h=`#mapa3d?v=${[t.x,t.y,t.z,p.x,p.y,p.z].map(n=>n.toFixed(2)).join(',')}&f=${fundo}&s=${sa}&l=${ls.join(',')}&e=${ex.toFixed(1)}`;
+  try{history.replaceState(null,'',h);}catch(e){} const url=location.origin+location.pathname+h;
+  try{await navigator.clipboard.writeText(url); ro.textContent='Link desta vista copiado. Quem abrir o link verá o mesmo ângulo e as mesmas camadas.';}
+  catch(e){ro.textContent='Copie o link desta vista: '+url;}};
+ let linkT='';
+ const aplicaLink=()=>{const h=location.hash, i=h.indexOf('?'); if(i<0||h.slice(1,i)!=='mapa3d'||h===linkT)return false; linkT=h; linkAt=performance.now();
+  const q={}; h.slice(i+1).split('&').forEach(kv=>{const [a,b]=kv.split('='); q[a]=decodeURIComponent(b||'');}); if(!q.v)return false;
+  const v=q.v.split(',').map(Number); if(v.length!==6||!v.every(isFinite))return false;
+  if(q.l!=null){const L2=new Set(q.l.split(',').filter(Boolean));
+   OVL.forEach(inp=>{const on=L2.has(inp.id.slice(3)); if(inp.checked!==on){inp.checked=on; inp.dispatchEvent(new Event('change',{bubbles:true}));}});
+   $('m3Agua').querySelectorAll('input[data-ag]').forEach(inp=>{const on=L2.has('a.'+inp.dataset.ag); if(inp.checked!==on){inp.checked=on; inp.dispatchEvent(new Event('change',{bubbles:true}));}});}
+  if(q.s!=null&&isFinite(+q.s)){const sv=Math.max(0,Math.min(100,+q.s)); $('m3Sat').checked=sv>0; if(sv>0){$('m3SatOp').value=sv; $('m3SatV').textContent=sv+'%';}}
+  if(q.e&&isFinite(+q.e)){const e=Math.max(1,Math.min(3,+q.e)); $('m3Ex').value=e; setEx(e);}
+  if(q.f&&FLEG[q.f])setFundo(q.f); else paint();
+  ctl.target.set(v[0],v[1],v[2]); cam.position.set(v[3],v[4],v[5]); ctl.update(); return true;};
+ new MutationObserver(()=>{if(sec.classList.contains('on')){if(!aplicaLink())aplica2d(); pedidoCor();}}).observe(sec,{attributes:true,attributeFilter:['class']}); if(!aplicaLink())aplica2d(); pedidoCor();
+ addEventListener('hashchange',()=>{if(sec.classList.contains('on'))aplicaLink();});
  ren.setAnimationLoop(()=>{ if(!sec.classList.contains('on'))return; // parado quando a vista está fechada
   if(voo){const u=Math.min(1,(performance.now()-voo.t0)/700), e=u<.5?2*u*u:1-(-2*u+2)**2/2; ctl.enableDamping=false; cam.position.lerpVectors(voo.p0,voo.p1,e); ctl.target.lerpVectors(voo.g0,voo.g1,e); if(u>=1){voo=null; queueMicrotask(()=>{ctl.enableDamping=true;});}}
   ctl.update(); bussola(); escala(); const dd=cam.position.distanceTo(ctl.target);

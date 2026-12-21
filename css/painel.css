@@ -787,6 +787,11 @@ section.view>.grid{margin-top:20px}
 .m3-comp svg{transition:transform .1s linear}.m3-comp .m3-n{position:absolute;top:-1px;font-size:9px;font-weight:700;display:none}
 .m3-laybtn{display:none;position:absolute;right:12px;bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .m3-readout{display:flex;align-items:flex-start;gap:8px}.m3-readout[hidden]{display:none}
+.m3-tools #m3Link,.m3-tools #m3Full{padding:0;width:40px;justify-content:center}.m3-tools #m3Link span,.m3-tools #m3Full span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.m3-rot{display:flex;flex-direction:column;gap:6px;min-width:0}
+.m3-acts{display:flex;flex-wrap:wrap;gap:6px}.m3-acts[hidden]{display:none}
+.m3-acts button{font:600 13px/1.1 inherit;font-family:inherit;min-height:34px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-1);color:var(--ink);cursor:pointer}
+.m3-acts #m3Fx{background:linear-gradient(135deg,#d2632a,#a8441a);color:#fff;border:0}
 .m3-rox{flex:none;border:0;background:none;color:var(--text-secondary);font-size:20px;line-height:1;padding:0 2px;cursor:pointer;margin:-2px -4px 0 0}
 .m3-shead{display:none}
 .m3.m3-full{position:fixed;inset:0;z-index:1500;background:var(--page);margin:0;border-radius:0}
@@ -812,6 +817,7 @@ section.view>.grid{margin-top:20px}
 @media(max-width:860px){.m3{grid-template-columns:1fr}.m3-view{height:70vh;height:70svh}.m3-side{border-left:0;border-top:1px solid var(--border);max-height:none}
  .m3-tools{left:8px;top:8px;gap:6px}.m3-tools button{padding:0;width:40px;justify-content:center}.m3-tools button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
  .m3-laybtn{display:inline-flex}
+ .m3-acts button{font-size:12.5px;min-height:32px;padding:5px 8px}
  .m3-ir{padding:0;width:40px;justify-content:center}.m3-ir span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
  .m3-fleg{right:8px;top:56px;max-width:180px;font-size:12px}.m3-fleg summary{padding:7px 9px}
  .m3-nav{right:8px;bottom:62px}.m3.m3-sheet .m3-nav{bottom:8px}
