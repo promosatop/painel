@@ -40,6 +40,8 @@ const utm2ll=(x,y)=>{const Mm=(y-10000000)/UK0, mu=Mm/(UA*(1-UE2/4-3*UE2**2/64-5
 
 export async function iniciar(){
  const view=$('m3View'), prog=$('m3Prog'); let linkAt=-1e9;
+ // o navegador pode restaurar o valor antigo do controle ao recarregar: começa sempre do valor da página (90%)
+ {const so=$('m3SatOp'); so.value=so.defaultValue; $('m3SatV').textContent=so.value+'%'; $('m3Sat').checked=$('m3Sat').defaultChecked;}
  const M=await (await fetch(P+'meta.json?v=2')).json();
  const L=await (await fetch(P+'rotulos.json?v=3')).json();
  const CL=await (await fetch(P+'uso_classes.json')).json();
