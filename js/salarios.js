@@ -47,7 +47,7 @@ function halteres(id,pares){
    '<span class="sl-ln" style="'+span(a,b,mx)+'"></span>'+
    '<span class="sl-dot" data-k="'+i+'-priv" style="left:'+pct(p.priv.mediana,mx)+';background:var(--s1)"></span>'+
    '<span class="sl-dot" data-k="'+i+'-pub" style="left:'+pct(p.pub.mediana,mx)+';background:var(--s3)"></span></div>'+
-   '<div class="sl-v">×'+f1(p.pub.mediana/p.priv.mediana)+'</div></div>';});
+   '<div class="sl-v"></div></div>';});
  h.innerHTML=s+eixo(mx);
  hover(h,'.sl-dot',function(el){var k=el.dataset.k.split('-'),p=pares[+k[0]];return k[1]==='pub'?{r:p.pub,tit:p.label+', setor público'}:{r:p.priv,tit:p.label+', setor privado'};});
 }
@@ -78,37 +78,18 @@ function go(){
   // ---- mesmo cargo
   var cg={};qa('cargo_setor').forEach(function(r){(cg[r.categoria]=cg[r.categoria]||{})[r.subcategoria]=r;});
   var pares=Object.keys(cg).filter(function(k){return cg[k]['Público']&&cg[k]['Privado'];}).map(function(k){return {label:k,pub:cg[k]['Público'],priv:cg[k]['Privado']};})
-   .sort(function(x,y){return y.pub.mediana/y.priv.mediana-x.pub.mediana/x.priv.mediana;});
+   .sort(function(x,y){return x.label.localeCompare(y.label,'pt-BR');});
   halteres('slCargo',pares);
   tabela('t-slCargo',['Cargo','Setor','Vínculos','P25','Mediana','P75'],pares.reduce(function(a,p){[['Público',p.pub],['Privado',p.priv]].forEach(function(z){a.push([esc(p.label),z[0],int(z[1].n),brl(z[1].p25),brl(z[1].mediana),brl(z[1].p75)]);});return a;},[]));
   // ---- por empregador e setor
   var ifmg=F.filter(function(r){return r.orgao==='IFMG, campus Ouro Preto'&&r.cargo==='Todos os cargos';})[0];
-  var P=qa('grupo').filter(function(r){return !/^Privado/.test(r.categoria);}).map(function(r){return {label:NOMEPUB[r.categoria]||r.categoria,setor:'Público',r:r,tit:(NOMEPUB[r.categoria]||r.categoria)+' (RAIS, dez/'+ano+')'};});
+  var P=qa('grupo').filter(function(r){return !/^Privado/.test(r.categoria)&&!/Câmara|outros$/.test(r.categoria);}).map(function(r){return {label:NOMEPUB[r.categoria]||r.categoria,setor:'Público',r:r,tit:(NOMEPUB[r.categoria]||r.categoria)+' (RAIS, dez/'+ano+')'};});
   if(ifmg)P.push({label:'IFMG, campus Ouro Preto*',setor:'Público',r:ifmg,tit:'IFMG, campus Ouro Preto (Portal da Transparência, '+ifmg.referencia.split('-').reverse().join('/')+')'});
   P.sort(function(x,y){return y.r.mediana-x.r.mediana;});
   var V=qa('grupo').filter(function(r){return /^Privado/.test(r.categoria);}).sort(function(x,y){return y.mediana-x.mediana;}).map(function(r){var l=r.categoria==='Privado sem fins lucrativos'?'Entidades sem fins lucrativos':r.categoria.replace(/^Privado: /,'');l=l.charAt(0).toUpperCase()+l.slice(1);return {label:l,setor:'Privado',r:r,tit:l+' (setor privado)'};});
   boxplots('slEmp',[{titulo:'Setor público',itens:P},{titulo:'Setor privado',itens:V}]);
-  tabela('t-slEmp',HEAD,P.concat(V).map(function(x){return lt(x.r,x.label);}).concat(tot?[lt(tot,'Todos os vínculos formais')]:[]));
-  // ---- perguntas do debate
-  var GO=qa('grupo_ocupacao');
-  function porGrupo(rows,ord,k){k=k||'categoria';return rows.filter(function(r){return !/Câmara|outros$/.test(r[k])&&r.n>=20;}).sort(function(x,y){return y.mediana-x.mediana;}).map(function(r){return {label:rot(r[k]),setor:setorDe(r[k]),r:r,tit:rot(r[k])+(ord?', '+ord.toLowerCase():'')};});}
-  var qg=document.getElementById('slQGer');
-  if(GO.length&&qg){var oc=['Dirigentes e gerentes','Profissionais de nível superior','Produção e operação'],gg=[];
-   oc.forEach(function(o){var it=porGrupo(GO.filter(function(r){return r.subcategoria===o;}),o);if(it.length)gg.push({titulo:o,itens:it});});
-   boxplots('slQGer',gg);qg.closest('.card').hidden=false;
-   tabela('t-slQGer',HEAD,gg.reduce(function(a,g){g.itens.forEach(function(x){a.push(lt(x.r,g.titulo+' · '+x.label));});return a;},[]));
-   var ge=GO.filter(function(r){return r.subcategoria==='Dirigentes e gerentes';}),gx=ge.filter(function(r){return r.categoria==='Privado: indústria extrativa';})[0],gp=ge.filter(function(r){return /^Privado/.test(r.categoria)&&r.categoria!=='Privado: indústria extrativa';}).sort(function(x,y){return y.mediana-x.mediana;})[0];
-   var tx=document.getElementById('slQGerT');if(tx&&gx)tx.innerHTML='Na indústria extrativa, a mediana de dirigentes e gerentes é de <b>'+mil(gx.mediana)+'</b>, e 1 em cada 10 ganha mais de '+mil(gx.p90)+'.'+(gp?' No setor privado não mineral, o maior valor é o de '+esc(rot(gp.categoria).toLowerCase())+', com '+mil(gp.mediana)+'.':'')+' Compare também os operadores da produção: é aí que se vê se a mineração paga bem para a maioria, e não só no topo.';}
-  var PR=qa('professores_40h'),qp=document.getElementById('slQProf');
-  if(PR.length&&qp){var tp=['Professor da educação básica','Professor do ensino superior','Outros profissionais com nível superior'],gp2=[];
-   var OUT=/Prefeitura|Público federal|indústria extrativa|outros serviços|comércio/;
-   tp.forEach(function(o){var it=porGrupo(PR.filter(function(r){return r.categoria===o&&(o!=='Outros profissionais com nível superior'||OUT.test(r.subcategoria));}),o,'subcategoria');if(it.length)gp2.push({titulo:o,itens:it});});
-   var PISO={2024:4580.57,2025:4867.77,2026:5130.63};
-   boxplots('slQProf',gp2,PISO[ano]?{v:PISO[ano],t:'Piso nacional do magistério em '+ano+' ('+brl(PISO[ano])+' por 40 horas)'}:null);qp.closest('.card').hidden=false;
-   tabela('t-slQProf',HEAD,gp2.reduce(function(a,g){g.itens.forEach(function(x){a.push(lt(x.r,g.titulo+' · '+x.label));});return a;},[]));
-   var pm=PR.filter(function(r){return r.categoria==='Professor da educação básica'&&/Prefeitura/.test(r.subcategoria);})[0],om=PR.filter(function(r){return r.categoria==='Outros profissionais com nível superior'&&/Prefeitura/.test(r.subcategoria);})[0];
-   var viz=['Mariana','Itabirito'].map(function(m){var r=R.filter(function(x){return x.recorte==='professores_40h'&&x.municipio===m&&x.ano===ano&&x.categoria==='Professor da educação básica'&&/Prefeitura/.test(x.subcategoria);})[0];return r?m+', '+mil(r.mediana):null;}).filter(Boolean);
-   var tx2=document.getElementById('slQProfT');if(tx2&&pm)tx2.innerHTML='Padronizado para 40 horas, o professor da rede municipal tem mediana de <b>'+mil(pm.mediana)+'</b>'+(PISO[ano]?', '+f1(pm.mediana/PISO[ano])+' vez o piso nacional':'')+'.'+(om?' Os demais servidores municipais com nível superior têm mediana de '+mil(om.mediana)+': o professor recebe o equivalente a '+Math.round(pm.mediana/om.mediana*100)+'% disso. O Plano Nacional de Educação tem como meta igualar essas duas remunerações.':'')+(viz.length?' Nos municípios vizinhos, a mediana do professor municipal é: '+viz.join('; ')+'.':'');}
+  var CAM=qa('grupo').filter(function(r){return /Câmara/.test(r.categoria);}).map(function(r){return {label:'Câmara Municipal (a conferir)',r:r};});
+  tabela('t-slEmp',HEAD,P.concat(V).concat(CAM).map(function(x){return lt(x.r,x.label);}).concat(tot?[lt(tot,'Todos os vínculos formais')]:[]));
   // ---- série em salários mínimos
   var anos=R.filter(function(r){return r.recorte==='total'&&r.municipio==='Ouro Preto';}).map(function(r){return r.ano;}).sort();
   var ser=['Ouro Preto','Mariana','Itabirito'].map(function(m,i){return {name:m,color:['--s1','--s2','--s3'][i],values:anos.map(function(y){var r=R.filter(function(x){return x.recorte==='total'&&x.municipio===m&&x.ano===y;})[0];return r&&SM[y]?Math.round(r.mediana/SM[y]*100)/100:null;})};});
@@ -118,13 +99,9 @@ function go(){
   var mar=R.filter(function(r){return r.recorte==='total'&&r.ano===ano&&r.municipio==='Mariana';})[0],ita=R.filter(function(r){return r.recorte==='total'&&r.ano===ano&&r.municipio==='Itabirito';})[0];
   var sp=q('setor_escolaridade','Público','Superior completo ou mais'),sv=q('setor_escolaridade','Privado','Superior completo ou mais');
   var T=document.getElementById('slTiles'),t=function(v,l,r){return '<div class="tile"><div class="v">'+v+'</div><div class="l">'+l+'</div><div class="r">'+r+'</div></div>';};
-  T.innerHTML=(tot?t(mil(tot.mediana),'é o salário mediano do emprego formal em Ouro Preto ('+ano+'): metade ganha menos que isso'+(mar&&ita?'; em Mariana, '+mil(mar.mediana)+', e em Itabirito, '+mil(ita.mediana):''),'MTE, RAIS'):'')
-   +(pub&&priv?t('×'+f1(pub.mediana/priv.mediana),'é quanto a mediana do setor público ('+mil(pub.mediana)+') supera a do privado ('+mil(priv.mediana)+'); '+int(pub.n)+' vínculos públicos e '+int(priv.n)+' privados','MTE, RAIS'):'')
-   +(sp&&sv?t('×'+f1(sp.mediana/sv.mediana),'é a mesma comparação só entre quem tem nível superior ('+mil(sp.mediana)+' e '+mil(sv.mediana)+')','MTE, RAIS'):'');
-  var maior=pares[0],menor=pares[pares.length-1],L=document.getElementById('slLer');
-  if(L&&maior&&menor)L.innerHTML='<li><b>O setor público paga mais, mas a comparação direta exagera a diferença.</b> Ele emprega mais gente com nível superior (professores, médicos, técnicos). A comparação justa é por escolaridade e por cargo, como nos gráficos acima.</li>'+
-   '<li><b>A diferença é maior nos cargos de menor escolaridade.</b> Em '+esc(maior.label.toLowerCase())+', o setor público paga '+f1(maior.pub.mediana/maior.priv.mediana)+' vezes o privado; em '+esc(menor.label.toLowerCase())+', '+f1(menor.pub.mediana/menor.priv.mediana)+' vez. É um padrão conhecido no Brasil: o setor público tende a pagar acima do mercado na base e mais perto dele no topo.</li>'+
-   '<li><b>A maior parte do emprego formal é privada e ganha pouco.</b> Quem trabalha na informalidade não aparece na RAIS.</li>';
+  T.innerHTML=(tot?t(mil(tot.mediana),'salário mediano do emprego formal em Ouro Preto ('+ano+')'+(mar&&ita?'; Mariana, '+mil(mar.mediana)+'; Itabirito, '+mil(ita.mediana):''),'MTE, RAIS'):'')
+   +(pub?t(mil(pub.mediana),'salário mediano no setor público ('+int(pub.n)+' vínculos)','MTE, RAIS'):'')
+   +(priv?t(mil(priv.mediana),'salário mediano no setor privado ('+int(priv.n)+' vínculos)','MTE, RAIS'):'');
  }).catch(function(){var e=box.querySelector('.sl-erro');if(e)e.hidden=false;});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();

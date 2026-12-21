@@ -28,6 +28,8 @@ def rais(caminho):
     t = pd.read_csv(caminho, dtype={'subcategoria': str})
     t['subcategoria'] = t['subcategoria'].fillna('')
     t = t[t.n >= N_MIN]
+    # Recortes calculados pela consulta mas não publicados (decisão de 21/12/2026)
+    t = t[~t.recorte.isin(['grupo_ocupacao', 'professores_40h'])]
     t = t.sort_values(['recorte', 'municipio', 'ano', 'categoria', 'subcategoria'])
     t.to_csv(os.path.join(DADOS, 'salarios_rais.csv'), index=False)
     print('salarios_rais.csv:', len(t), 'linhas; anos', t.ano.min(), '-', t.ano.max())
