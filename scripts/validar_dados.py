@@ -177,6 +177,23 @@ try:
 except (OSError, ValueError, KeyError, TypeError) as e:
     erro("noticias.json", f"arquivo ausente ou malformado ({e})")
 
+# faixa "No Instagram" do Início: link do Reels, capa guardada no painel e aba de destino
+try:
+    destaques = 0
+    for i, item in enumerate(json.loads((DADOS / "instagram.json").read_text(encoding="utf-8"))["itens"], start=1):
+        if set(item) != {"titulo", "url", "data", "capa", "destino", "destaque", "credito"}:
+            erro("instagram.json", f"item {i}: campos esperados: titulo, url, data, capa, destino, destaque e credito"); continue
+        date.fromisoformat(item["data"])
+        if not item["url"].startswith("https://www.instagram.com/"):
+            erro("instagram.json", f"item {i}: o link deve ser do Instagram")
+        if not (DADOS.parent / item["capa"]).is_file():
+            erro("instagram.json", f"item {i}: capa não encontrada ({item['capa']})")
+        destaques += bool(item["destaque"])
+    if destaques > 1:
+        erro("instagram.json", "só um item pode ser o destaque")
+except (OSError, ValueError, KeyError, TypeError) as e:
+    erro("instagram.json", f"arquivo ausente ou malformado ({e})")
+
 if erros:
     print("Problemas encontrados nos dados:\n")
     print("\n".join(" - " + e for e in erros))
