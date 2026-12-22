@@ -102,7 +102,7 @@ function wrap(root){
  var seen={};root.querySelectorAll('.gl').forEach(function(e){seen[e.dataset.gl]=1;});
  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
    if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
-   for(var p=n.parentNode;p&&p!==root;p=p.parentNode){if(SKIP[p.nodeName.toUpperCase()]||(p.classList&&(p.classList.contains('gl')||p.classList.contains('gl-no')||p.id==='wgSide'||p.id==='wgMap'||p.id==='wgLeg'||p.classList.contains('cite'))))return NodeFilter.FILTER_REJECT;}
+   for(var p=n.parentNode;p&&p!==root;p=p.parentNode){if(SKIP[p.nodeName.toUpperCase()]||(p.classList&&(p.classList.contains('gl')||p.classList.contains('gl-no')||p.id==='wgSide'||p.id==='wgMap'||p.id==='wgLeg'||p.classList.contains('bg-lista')||p.classList.contains('cite'))))return NodeFilter.FILTER_REJECT;}
    return NodeFilter.FILTER_ACCEPT;}});
  var nodes=[];while(w.nextNode())nodes.push(w.currentNode);
  nodes.forEach(function(n){

@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="PromoSAT-OP">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=102">
+<link rel="stylesheet" href="css/painel.css?v=103">
 <script type="importmap">{"imports":{"three":"./js/lib/three/three.module.js"}}</script>
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=2">
@@ -40,6 +40,7 @@
     <a class="ig-btn" href="https://www.instagram.com/observe.ouropreto/" target="_blank" rel="noopener" title="Instagram do PromoSAT-OP (@observe.ouropreto)" aria-label="Instagram do PromoSAT-OP" style="color:#fff;display:flex;align-items:center;gap:7px;opacity:.85;text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg><span class="ig-h">@observe.ouropreto</span></a>
     <button class="theme-btn" id="themeBtn" aria-label="Alternar tema claro ou escuro">Tema escuro</button>
   </div>
+  <button class="bg-btn" id="bgBtn" type="button" aria-label="Buscar no painel" title="Buscar no painel" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav"><span class="nt-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="nt-lab">Seções:</span> <b id="ntCur">Início</b><span class="nt-car" aria-hidden="true">▾</span></button>
   <nav class="tabs" id="mainNav" role="tablist" aria-label="Seções do painel">
     <button role="tab" data-v="resumo" aria-selected="true">Início</button>
@@ -94,6 +95,10 @@
   </nav>
 </header>
 
+<dialog class="bg-dlg" id="bgDlg" aria-label="Buscar no painel">
+  <form id="bgForm" role="search"><label class="vh" for="bgQ">Buscar no painel</label><input type="search" id="bgQ" placeholder="Tema, gráfico, indicador, bairro ou endereço" autocomplete="off"><button type="button" class="bg-x" id="bgX" aria-label="Fechar a busca">✕</button></form>
+  <div class="bg-lista" id="bgSug" aria-label="Resultados da busca" hidden></div>
+</dialog>
 <main id="conteudo" tabindex="-1">
 <div id="loadErr" class="note" style="display:none;border-left-color:var(--critical)">Não foi possível carregar os dados. Abra o painel pelo endereço publicado (GitHub Pages), não como arquivo local.</div>
 <!-- RESUMO -->
@@ -102,11 +107,12 @@
     <h2>O território de Ouro Preto, ao alcance de todos</h2>
     <p>Consulte o que vale para o seu endereço, acompanhe a chuva, os alertas e a mineração ao vivo e entenda como o município está mudando, com dados públicos oficiais atualizados toda semana.</p>
     <form class="pn-busca" id="pnBusca" role="search">
-      <label class="vh" for="pnQ">Endereço, CEP ou lugar em Ouro Preto</label>
-      <input type="search" id="pnQ" placeholder="Digite seu endereço, CEP ou lugar (ex.: Rua São José, 120)" autocomplete="street-address">
-      <button type="submit" class="pn-btn">Ver a ficha do lugar</button>
+      <label class="vh" for="pnQ">Endereço, bairro, tema ou indicador</label>
+      <input type="search" id="pnQ" placeholder="Endereço, bairro ou assunto (ex.: Rua São José, 120; salários)" autocomplete="off">
+      <button type="submit" class="pn-btn">Buscar</button>
+      <div class="bg-lista" id="pnSug" aria-label="Resultados da busca" hidden></div>
     </form>
-    <p class="pn-nota">A ficha mostra zoneamento, tombamento, APP, unidades de conservação e risco no ponto escolhido. É informativa: não substitui a consulta oficial à Prefeitura.</p>
+    <p class="pn-nota">Busque um assunto para ir ao tema ou ao gráfico, ou um endereço para abrir a ficha do lugar no mapa. A ficha mostra zoneamento, tombamento, APP, unidades de conservação e risco no ponto escolhido. É informativa: não substitui a consulta oficial à Prefeitura.</p>
   </div>
   <h3 class="pn-h">Agora em Ouro Preto</h3>
   <div class="pn-inmet" id="pnInmet" hidden></div>
@@ -1746,21 +1752,21 @@
 
 <script src="js/temas-cores.js?v=14"></script>
 <script src="js/painel.js?v=19"></script>
-<script type="module">{const s=document.getElementById('v-mapa3d');let ok=false;const go=()=>{if(ok||!s.classList.contains('on'))return;ok=true;import('./js/maquete3d.js?v=13').then(m=>m.iniciar()).catch(e=>{const l=document.getElementById('m3Load');if(l)l.textContent='Não foi possível abrir a vista 3D neste navegador.';console.error(e);});};new MutationObserver(go).observe(s,{attributes:true,attributeFilter:['class']});go();}</script>
+<script type="module">{const s=document.getElementById('v-mapa3d');let ok=false;const go=()=>{if(ok||!s.classList.contains('on'))return;ok=true;import('./js/maquete3d.js?v=14').then(m=>m.iniciar()).catch(e=>{const l=document.getElementById('m3Load');if(l)l.textContent='Não foi possível abrir a vista 3D neste navegador.';console.error(e);});};new MutationObserver(go).observe(s,{attributes:true,attributeFilter:['class']});go();}</script>
 <script src="js/mineracao.js"></script>
 <script src="js/conhecimento.js?v=3"></script>
 <script src="js/relevo2d.js?v=1"></script>
-<script src="js/webgis.js?v=82"></script>
+<script src="js/webgis.js?v=83"></script>
 <script src="js/participe.js?v=3"></script>
 <script src="js/sobre.js?v=21"></script>
 <script src="js/atrativos.js?v=9"></script>
 <script src="js/app.js?v=1"></script>
 <script src="js/tramitacao.js?v=2"></script>
-<script src="js/panorama.js?v=6"></script>
+<script src="js/panorama.js?v=7"></script>
 <script src="js/destaque.js?v=7"></script>
 <script src="js/sobre-secoes.js?v=1"></script>
 <script src="js/contador.js?v=3"></script>
-<script src="js/glossario.js?v=12"></script>
+<script src="js/glossario.js?v=13"></script>
 <script src="js/temas2.js?v=1"></script>
 <script src="js/temas3.js?v=6"></script>
 <script src="js/solucoes.js?v=4"></script>
@@ -1780,5 +1786,6 @@
 <script src="js/bairros.js?v=3"></script>
 <script src="js/distritos.js?v=2"></script>
 <script src="js/bacias.js?v=4"></script>
+<script src="js/busca.js?v=1"></script>
 </body>
 </html>
