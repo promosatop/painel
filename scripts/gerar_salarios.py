@@ -8,7 +8,8 @@ Entradas
 
 Saídas (sem nomes, CPF ou matrícula; grupos com menos de 10 pessoas são omitidos)
   dados/salarios_rais.csv     mediana, P25, P75 e média por recorte (RAIS)
-  dados/salarios_federais.csv P10, P25, mediana, P75, P90 e média por cargo (UFOP e IFMG)
+  dados/salarios_federais.csv P10, P25, mediana, P75, P90 e média por carreira (docentes e
+                              técnicos-administrativos) e por cargo (UFOP e IFMG)
 
 Os arquivos individuais da CGU são lidos em memória e apagados ao final; nada com
 identificação pessoal é gravado no repositório.
@@ -21,6 +22,7 @@ import pandas as pd
 AQUI = os.path.dirname(os.path.abspath(__file__))
 DADOS = os.path.join(AQUI, '..', 'dados')
 N_MIN = 10
+DOCENTES, TAES = 'Docentes', 'Técnicos-administrativos em educação'
 SIAPE_URL = 'https://dadosabertos-download.cgu.gov.br/PortalDaTransparencia/saida/servidores/{}_Servidores_SIAPE.zip'
 
 
@@ -76,11 +78,15 @@ def siape(ym):
         a = m.groupby('orgao')[['bruta', 'indeniz']].apply(ag).reset_index().assign(cargo='Todos os cargos')
         b = m.groupby(['orgao', 'DESCRICAO_CARGO'])[['bruta', 'indeniz']].apply(ag).reset_index() \
              .rename(columns={'DESCRICAO_CARGO': 'cargo'})
-        t = pd.concat([a, b])
+        # Carreira: cargos de professor (magistério superior e EBTT) e todos os demais cargos efetivos (TAE)
+        m['cargo'] = m.DESCRICAO_CARGO.str.startswith('PROFESSOR').map({True: DOCENTES, False: TAES})
+        print(m[m.cargo.eq(TAES)].groupby('orgao').DESCRICAO_CARGO.unique().map(sorted).to_dict())
+        d = m.groupby(['orgao', 'cargo'])[['bruta', 'indeniz']].apply(ag).reset_index()
+        t = pd.concat([a, d, b])
         t = t[t.n >= N_MIN].copy()
         t['n'] = t.n.astype(int)
         t.insert(0, 'referencia', ref)
-        t = t.sort_values(['orgao', 'n'], ascending=[True, False])
+        t = t.sort_values(['orgao', 'n'], ascending=[True, False], kind='stable')
         t[['referencia', 'orgao', 'cargo', 'n', 'media', 'p10', 'p25', 'mediana', 'p75', 'p90', 'mediana_indenizatorias']] \
             .to_csv(os.path.join(DADOS, 'salarios_federais.csv'), index=False)
         print('salarios_federais.csv:', len(t), 'linhas; referência', ref)

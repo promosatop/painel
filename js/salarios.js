@@ -87,9 +87,14 @@ function go(){
   if(ifmg)P.push({label:'IFMG, campus Ouro Preto*',setor:'Público',r:ifmg,tit:'IFMG, campus Ouro Preto (Portal da Transparência, '+ifmg.referencia.split('-').reverse().join('/')+')'});
   P.sort(function(x,y){return y.r.mediana-x.r.mediana;});
   var V=qa('grupo').filter(function(r){return /^Privado/.test(r.categoria);}).sort(function(x,y){return y.mediana-x.mediana;}).map(function(r){var l=r.categoria==='Privado sem fins lucrativos'?'Entidades sem fins lucrativos':r.categoria.replace(/^Privado: /,'');l=l.charAt(0).toUpperCase()+l.slice(1);return {label:l,setor:'Privado',r:r,tit:l+' (setor privado)'};});
-  boxplots('slEmp',[{titulo:'Setor público',itens:P},{titulo:'Setor privado',itens:V}]);
+  // UFOP e IFMG por carreira: as quatro linhas vêm da mesma fonte e do mesmo mês (Portal da Transparência)
+  var CR=[];[['UFOP (todos os campi)','UFOP'],['IFMG, campus Ouro Preto','IFMG']].forEach(function(o){[['Docentes','docentes'],['Técnicos-administrativos em educação','TAEs']].forEach(function(c){
+   var r=F.filter(function(x){return x.orgao===o[0]&&x.cargo===c[0];})[0];
+   if(r)CR.push({label:o[1]+', '+c[1]+'*',setor:'Público',r:r,tit:o[0]+', '+c[0].toLowerCase()+' (Portal da Transparência, '+r.referencia.split('-').reverse().join('/')+')'});});});
+  var GE=[{titulo:'Setor público',itens:P}];if(CR.length)GE.push({titulo:'UFOP e IFMG por carreira*',itens:CR});GE.push({titulo:'Setor privado',itens:V});
+  boxplots('slEmp',GE);
   var CAM=qa('grupo').filter(function(r){return /Câmara/.test(r.categoria);}).map(function(r){return {label:'Câmara Municipal (a conferir)',r:r};});
-  tabela('t-slEmp',HEAD,P.concat(V).concat(CAM).map(function(x){return lt(x.r,x.label);}).concat(tot?[lt(tot,'Todos os vínculos formais')]:[]));
+  tabela('t-slEmp',HEAD,P.concat(CR).concat(V).concat(CAM).map(function(x){return lt(x.r,x.label);}).concat(tot?[lt(tot,'Todos os vínculos formais')]:[]));
   // ---- série em salários mínimos
   var anos=R.filter(function(r){return r.recorte==='total'&&r.municipio==='Ouro Preto';}).map(function(r){return r.ano;}).sort();
   var ser=['Ouro Preto','Mariana','Itabirito'].map(function(m,i){return {name:m,color:['--s1','--s2','--s3'][i],values:anos.map(function(y){var r=R.filter(function(x){return x.recorte==='total'&&x.municipio===m&&x.ano===y;})[0];return r&&SM[y]?Math.round(r.mediana/SM[y]*100)/100:null;})};});
