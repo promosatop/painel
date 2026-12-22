@@ -1,28 +1,29 @@
 fonte,arquivo,status,detalhe,verificado_em
-Cadastro estadual de barragens (IDE-Sisema),mineracao_barragens.csv,sem novidade,20 barragens dentro do município (antes: 20),2026-12-16 18:39
-Processos minerários da ANM (IDE-Sisema),mineracao_processos_anm_fase.csv,sem novidade,573 processos ativos em Ouro Preto (antes: 573),2026-12-16 18:39
-SICONFI/DCA (Tesouro) e estimativas de população (IBGE),financas_municipais.csv,sem novidade,nenhum ano novo depois de 2025,2026-12-16 18:39
-"IBGE, Cadastro Central de Empresas",emprego_industria_extrativa.csv,sem novidade,tabela 9418 do IBGE vai até 2024; nada novo depois de 2024,2026-12-16 18:39
-"SICONFI (receitas e despesas), IBGE (PIB por setor e IPCA)",financas_publicas.csv,sem novidade,33 anos-município (2015–2025); conferência com 2024 ok; VAB até 2021,2026-12-16 18:39
-"CECAV/ICMBio, cavidades naturais (via IDE-Sisema)",mapa_cavidades.json,sem novidade,474 cavidades do CANIE dentro do município (antes: 474); 329 em áreas com fase de lavra (69.4%),2026-12-16 18:39
-"Igam, contaminação por tóxicos (via IDE-Sisema)",contaminacao_toxicos_igam.csv,sem novidade,"7 estações; em 2024, 0 com contaminação média ou alta",2026-12-16 18:39
-"Igam, Índice de Qualidade das Águas (via IDE-Sisema)",qualidade_agua_iqa.csv,sem novidade,7 estações do Igam no município; último ano com IQA: 2024,2026-12-16 18:39
-Fontes consultadas ao vivo pelo mapa,(sem arquivo),ok,"todas respondendo: INPE, focos de calor, MapBiomas Alerta, IDE-Sisema (camadas do mapa), Prefeitura, bairros oficiais",2026-12-16 18:39
-Links externos do painel,(sem arquivo),falhou,ValueError: 2 de 79 links sem resposta: http://www.dsr.inpe.br/topodata/ (URLError); https://www.repositorio.ufop.br/ (URLError),2026-12-16 18:39
-"Prefeitura de Ouro Preto, tombamentos, bairros e setores de risco do PMRR (IDE-OP)",mapa_pmop_ficha.json,sem novidade,sem mudança,2026-12-16 18:39
-"Prefeitura de Ouro Preto, áreas prioritárias do PMMA 2025 (IDE-OP)",pmma_prioridades.png,atualizado,"2118x1888 px, 490 KB",2026-12-16 18:39
-"IBGE, endereços do Censo 2022 (CNEFE)",enderecos_cnefe.json,sem novidade,sem mudança,2026-12-16 18:39
-"OpenStreetMap e UFOP, atrativos naturais",mapa_atrativos.json,atualizado,"mirante: 22, cachoeira: 21, pico: 6, gruta: 1, poco: 6, trilhas e rotas: 19; parques: 2",2026-12-16 18:39
-"SGB/CPRM, suscetibilidade a deslizamentos (via Prefeitura)",risco_deslizamento_cprm.png,sem novidade,sem mudança,2026-12-16 18:39
-"ANM, eventos minerários recentes",tramitacao.json,atualizado,mineração: 239 eventos em 12 meses (37 relevantes),2026-12-16 18:39
-"SICONFI/DCA (Tesouro), custos do Legislativo e da Administração",custos_gestao.csv,sem novidade,"55 municípios de 50 a 150 mil hab.; anos 2023, 2024, 2025",2026-12-16 18:39
-"IBGE, Censo 2022: renda por cor ou raça e agregados por setor",desigualdade_renda.csv,sem novidade,"422 valores municipais; 201 setores, 49 variáveis",2026-12-16 18:39
-"DATASUS (SIH, SIM e SINAN, via TabNet): saúde",saude.csv,atualizado,internacoes_drsai: 11 anos; internacoes_alcool: 11 anos; mortalidade_prematura_dcnt: 13 anos; obitos_alcool: 13 anos,2026-12-16 18:39
-Sejusp-MG e PCMG (dados abertos) e DATASUS/SIM: segurança pública,seguranca.csv,sem novidade,crimes_violentos: 8 anos; homicidios_sejusp: 15 anos; violencia_domestica_vitimas: 13 anos; homicidios_sim: 13 anos; mortes_transito: 13 anos,2026-12-16 18:39
-ANEEL (dados abertos): geração distribuída e usinas,energia_gd.csv,atualizado,Ouro Preto: 1002 instalações de geração distribuída (11020 kW); 1 usinas no SIGA,2026-12-16 18:39
-GBIF: registros de ocorrência e espécies ameaçadas (IUCN),biodiversidade_resumo.csv,atualizado,"33877 registros, 3732 espécies, 44 ameaçadas (IUCN)",2026-12-16 18:39
-"SICONFI, IBGE (CEMPRE) e Comex Stat: dependência da mineração",diversificacao_indice.csv,atualizado,índice 2018–2024; Ouro Preto 46.4 em 2024 (5º de 7 mais dependente),2026-12-16 18:39
-CNES (Ministério da Saúde): estabelecimentos de saúde no mapa,mapa_saude.json,sem novidade,"30 estabelecimentos (atenção básica 21, urgência e hospitais 2, especializados 7)",2026-12-16 18:39
-MapBiomas (via IDE-Sisema): uso do solo em grade para o mapa,uso_solo.json,sem novidade,"MapBiomas 2025 e 1985, 2004×1818 células",2026-12-16 18:39
-IDSC-BR (Instituto Cidades Sustentáveis): desenvolvimento sustentável por ODS,idsc_geral.csv,sem novidade,"IDSC-BR 2026: Ouro Preto 55.19 pontos, 1342º de 5570",2026-12-16 18:39
-Tendência dos indicadores (Mann-Kendall),tendencias_indicadores.csv,sem novidade,18 indicadores com série testados,2026-12-16 18:39
+Cadastro estadual de barragens (IDE-Sisema),mineracao_barragens.csv,falhou,interrompida: passou de 8 minutos,2026-12-22 18:03
+Processos minerários da ANM (IDE-Sisema),mineracao_processos_anm_fase.csv,falhou,interrompida: passou de 8 minutos,2026-12-22 18:03
+SICONFI/DCA (Tesouro) e estimativas de população (IBGE),financas_municipais.csv,sem novidade,nenhum ano novo depois de 2025,2026-12-22 18:03
+"IBGE, Cadastro Central de Empresas",emprego_industria_extrativa.csv,sem novidade,tabela 9418 do IBGE vai até 2024; nada novo depois de 2024,2026-12-22 18:03
+"IBGE, Cadastro Central de Empresas: trabalhadores por setor",trabalhadores_setores.csv,sem novidade,nada novo depois de 2024,2026-12-22 18:03
+"SICONFI (receitas e despesas), IBGE (PIB por setor e IPCA)",financas_publicas.csv,sem novidade,33 anos-município (2015–2025); conferência com 2024 ok; VAB até 2021,2026-12-22 18:03
+"CECAV/ICMBio, cavidades naturais (via IDE-Sisema)",mapa_cavidades.json,falhou,interrompida: passou de 8 minutos,2026-12-22 18:03
+"Igam, contaminação por tóxicos (via IDE-Sisema)",contaminacao_toxicos_igam.csv,falhou,interrompida: passou de 8 minutos,2026-12-22 18:03
+"Igam, Índice de Qualidade das Águas (via IDE-Sisema)",qualidade_agua_iqa.csv,falhou,interrompida: passou de 8 minutos,2026-12-22 18:03
+Fontes consultadas ao vivo pelo mapa,(sem arquivo),falhou,"ValueError: fora do ar agora: IDE-Sisema (camadas do mapa) (URLError); Prefeitura, bairros oficiais (URLError)",2026-12-22 18:03
+Links externos do painel,(sem arquivo),falhou,ValueError: 29 de 93 links sem resposta: http://www.dsr.inpe.br/topodata/ (URLError); https://cnes.datasus.gov.br (URLError); https://dados.mg.gov.br/organization/secretaria-de-estado-de-justica-e-seguranca-publica-sejusp (URLError); https://feam.br (URLError); https://fjp.mg.gov.br (URLError); https://idesisema.meioambiente.mg.gov.br (URLError); https://igam.mg.gov.br (URLError); https://liga.ufo,2026-12-22 18:03
+"Prefeitura de Ouro Preto, tombamentos, bairros e setores de risco do PMRR (IDE-OP)",mapa_pmop_ficha.json,falhou,não consultada: a rotina chegou ao limite de tempo,2026-12-22 18:03
+"Prefeitura de Ouro Preto, áreas prioritárias do PMMA 2025 (IDE-OP)",pmma_prioridades.png,falhou,não consultada: a rotina chegou ao limite de tempo,2026-12-22 18:03
+"IBGE, endereços do Censo 2022 (CNEFE)",enderecos_cnefe.json,falhou,não consultada: a rotina chegou ao limite de tempo,2026-12-22 18:03
+"OpenStreetMap e UFOP, atrativos naturais",mapa_atrativos.json,falhou,não consultada: a rotina chegou ao limite de tempo,2026-12-22 18:03
+"SGB/CPRM, suscetibilidade a deslizamentos (via Prefeitura)",risco_deslizamento_cprm.png,falhou,não consultada: a rotina chegou ao limite de tempo,2026-12-22 18:03
+"ANM, eventos minerários recentes",tramitacao.json,falhou,não consultada: a rotina chegou ao limite de tempo,2026-12-22 18:03
+"SICONFI/DCA (Tesouro), custos do Legislativo e da Administração",custos_gestao.csv,falhou,não consultada: a rotina chegou ao limite de tempo,2026-12-22 18:03
+"IBGE, Censo 2022: renda por cor ou raça e agregados por setor",desigualdade_renda.csv,falhou,não consultada: a rotina chegou ao limite de tempo,2026-12-22 18:03
+"DATASUS (SIH, SIM e SINAN, via TabNet): saúde",saude.csv,falhou,não consultada: a rotina chegou ao limite de tempo,2026-12-22 18:03
+Sejusp-MG e PCMG (dados abertos) e DATASUS/SIM: segurança pública,seguranca.csv,falhou,não consultada: a rotina chegou ao limite de tempo,2026-12-22 18:03
+ANEEL (dados abertos): geração distribuída e usinas,energia_gd.csv,falhou,não consultada: a rotina chegou ao limite de tempo,2026-12-22 18:03
+GBIF: registros de ocorrência e espécies ameaçadas (IUCN),biodiversidade_resumo.csv,falhou,não consultada: a rotina chegou ao limite de tempo,2026-12-22 18:03
+"SICONFI, IBGE (CEMPRE) e Comex Stat: dependência da mineração",diversificacao_indice.csv,falhou,não consultada: a rotina chegou ao limite de tempo,2026-12-22 18:03
+CNES (Ministério da Saúde): estabelecimentos de saúde no mapa,mapa_saude.json,falhou,não consultada: a rotina chegou ao limite de tempo,2026-12-22 18:03
+MapBiomas (via IDE-Sisema): uso do solo em grade para o mapa,uso_solo.json,falhou,não consultada: a rotina chegou ao limite de tempo,2026-12-22 18:03
+IDSC-BR (Instituto Cidades Sustentáveis): desenvolvimento sustentável por ODS,idsc_geral.csv,falhou,não consultada: a rotina chegou ao limite de tempo,2026-12-22 18:03
+Tendência dos indicadores (Mann-Kendall),tendencias_indicadores.csv,atualizado,18 indicadores com série testados,2026-12-22 18:03
