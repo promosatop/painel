@@ -1659,6 +1659,7 @@ def seguranca():
     out = []
     P = _pops(range(2010, ano_atual + 1))
     cods = {"314610": "Ouro Preto", "314000": "Mariana", "313190": "Itabirito"}
+    nomes = {norm(n): n for n in cods.values()}
     # 1. Crimes violentos registrados (Sejusp), por ano
     cv, meses = defaultdict(lambda: defaultdict(int)), defaultdict(set)
     for r in _sejusp_recursos("crimes-violentos"):
@@ -1669,10 +1670,21 @@ def seguranca():
                 continue
             meses[a].add(l.get("mes"))
             cv["Minas Gerais"][a] += v
-            if l.get("cod_municipio") in cods:
-                cv[cods[l["cod_municipio"]]][a] += v
+            # o código já veio com 6 ou 7 dígitos e com casas decimais; o nome do município é a alternativa
+            cod = re.sub(r"\D", "", str(l.get("cod_municipio") or "").split(".")[0])[:6]
+            m = cods.get(cod) or nomes.get(norm(l.get("municipio")))
+            if m:
+                cv[m][a] += v
+    # ano com total do estado e sem nenhum dos três municípios: a fonte mudou de formato; mantém o que já estava publicado
+    sem_mun = [a for a in cv["Minas Gerais"] if not any(cv[m].get(a) for m in cods.values())]
+    for a in sem_mun:
+        del cv["Minas Gerais"][a]
+    antigas = [r for r in ler("seguranca.csv") if r["indicador"] == "crimes_violentos" and int(r["ano"]) in sem_mun]
+    if sem_mun:
+        print(f"  aviso: crimes violentos sem os municípios em {sem_mun}; mantidas {len(antigas)} linhas anteriores")
     sit = lambda a: "parcial" if len(meses.get(a, ())) < 12 else "final"
     out += _linhas_taxa("seguranca", "crimes_violentos", cv, P, 100000, "Sejusp-MG, registros de crimes violentos (13 naturezas)", sit)
+    out += antigas
     # 2. Vítimas de homicídio consumado (Sejusp)
     hv, mh = defaultdict(lambda: defaultdict(int)), defaultdict(set)
     for r in _sejusp_recursos("sejusp_homicidio_consumado"):
@@ -1805,7 +1817,7 @@ VITRINE_DESTAQUES = ["Alouatta guariba", "Myrmecophaga tridactyla", "Leopardus t
 LIC_ABERTAS = ["CC0_1_0", "CC_BY_4_0"]
 
 
-FOTO_EVITAR = set()  # chaves de ocorrência do GBIF cujas fotos não devem ir para a vitrine (ex.: animal morto)
+FOTO_EVITAR = {"6953339403"}  # chaves de ocorrência do GBIF cujas fotos não devem ir para a vitrine (ex.: animal morto)
 MORTO = re.compile(r"atropel|morto|morta|carca|roadkill|dead|road-kill|killed", re.I)
 
 
@@ -1850,8 +1862,17 @@ def _vitrine(am, base):
     os.makedirs(pasta, exist_ok=True)
     top = [r for r in sorted(am, key=lambda r: -r["registros"]) if r["especie"] not in VITRINE_DESTAQUES][:5]
     sel = [(r, "mais registrada") for r in top] + [(r, "espécie-símbolo") for d in VITRINE_DESTAQUES for r in am if r["especie"] == d]
+    # foto já publicada (e, portanto, já vista) não é trocada: a escolha automática pode trazer pegada, régua ou coordenada na imagem
+    antes = {}
+    if os.path.exists(os.path.join(DADOS, "especies_vitrine.csv")):
+        antes = {x["especie"]: x for x in ler("especies_vitrine.csv")
+                 if x["foto"] and x["ocorrencia_foto"] not in FOTO_EVITAR and os.path.exists(os.path.join(RAIZ, x["foto"]))}
     out = []
     for r, motivo in sel:
+        if r["especie"] in antes:
+            out.append({**antes[r["especie"]], "nome_popular": r["nome_popular"], "categoria": r["categoria"], "registros": r["registros"],
+                        "ultimo_registro": r["ultimo_registro"], "motivo": motivo})
+            continue
         f = _foto_especie(r["_key"], base)
         arq = ""
         if f:
