@@ -1,0 +1,40 @@
+{
+ "itens": [
+  {
+   "titulo": "7 rankings curiosos dos 40 bairros de Ouro Preto",
+   "url": "https://www.instagram.com/observe.ouropreto/reel/DhGNxEPzxHj/",
+   "data": "2026-12-18",
+   "capa": "assets/instagram/bairros.jpg",
+   "destino": "bairros",
+   "destaque": true,
+   "credito": "Wikimedia Commons"
+  },
+  {
+   "titulo": "5 perguntas sobre a água de Ouro Preto",
+   "url": "https://www.instagram.com/observe.ouropreto/reel/DhOXZABTi_2/",
+   "data": "2026-12-21",
+   "capa": "assets/instagram/agua.jpg",
+   "destino": "bacias",
+   "destaque": false,
+   "credito": "VP Fotografias (CC BY-SA 3.0)"
+  },
+  {
+   "titulo": "O que a UFOP já pesquisou sobre Ouro Preto?",
+   "url": "https://www.instagram.com/observe.ouropreto/reel/DhBUCr7TSEo/",
+   "data": "2026-12-16",
+   "capa": "assets/instagram/ufop.jpg",
+   "destino": "cu-lacunas",
+   "destaque": false,
+   "credito": "Wikimedia Commons"
+  },
+  {
+   "titulo": "Como Ouro Preto está, de verdade?",
+   "url": "https://www.instagram.com/observe.ouropreto/reel/Dg5mSQQzYUs/",
+   "data": "2026-12-13",
+   "capa": "assets/instagram/avaliacao.jpg",
+   "destino": "avaliacao",
+   "destaque": false,
+   "credito": "Roberto Carlos Barreto (CC BY-SA 4.0)"
+  }
+ ]
+}
