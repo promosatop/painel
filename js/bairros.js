@@ -15,6 +15,8 @@ function urlUfop(f,n){return f==='R'?'https://www.repositorio.ufop.br/handle/123
 function pedido(){var h=location.hash,i=h.indexOf('?');if(h.slice(1).split('?')[0]!=='bairros'||i<0)return '';var m=h.slice(i+1).match(/(?:^|&)b=([^&]+)/);return m?decodeURIComponent(m[1]):'';}
 function stk(u){return '<div class="bs-stk">'+USO.filter(function(c){return (u[c[0]]||0)>0.004;}).map(function(c){return '<i style="width:'+(u[c[0]]*100)+'%;background:'+c[1]+'" title="'+esc(c[0])+': '+pc(u[c[0]])+'"></i>';}).join('')+'</div>';}
 function veg(u){return (u['Floresta e cerrado']||0)+(u['Campos e afloramentos rochosos']||0);}
+// atrativos sem nome no mapa: só a contagem por tipo
+function semNome(L){var n={};L.forEach(function(a){if(!a.nome)n[a.tipo]=(n[a.tipo]||0)+1;});return Object.keys(n).map(function(k){return '<span class="bs-tag">'+n[k]+' '+esc(k)+(n[k]>1?'s':'')+' sem nome no mapa</span>';}).join('');}
 function soma(o){return Object.keys(o).reduce(function(a,k){return a+o[k];},0);}
 function mapa(){
  var B=D.bairros,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
@@ -66,7 +68,7 @@ function abrir(s,muda){
  var tb=Object.keys(b.tombamento).sort(function(x,y){return b.tombamento[y]-b.tombamento[x];});
  c.push('<div class="card"><h3>Patrimônio e paisagem</h3><p class="sub">Parte do bairro dentro de perímetros de tombamento</p>'+
   (tb.length?tb.map(function(n){var f=b.tombamento[n];return '<div class="bs-row"><span>'+esc(n.replace('Perímetro de Tombamento ','').replace(/^IPHAN$/,'Conjunto tombado pelo Iphan'))+'</span><div class="bs-trk"><i style="width:'+(f*100)+'%"></i></div><b>'+pc(f)+'</b></div>';}).join(''):'<p style="margin:0">O bairro não está dentro dos perímetros de tombamento mapeados.</p>')+
-  (b.atrativos.length?'<p style="margin:12px 0 0">Atrativos naturais no bairro: '+b.atrativos.map(function(a){return '<span class="bs-tag">'+esc(a.nome||a.tipo)+'</span>';}).join('')+'</p>':'')+
+  (b.atrativos.length?'<p style="margin:12px 0 0">Atrativos naturais no bairro: '+b.atrativos.filter(function(a){return a.nome;}).map(function(a){return '<span class="bs-tag">'+esc(a.nome)+'</span>';}).join('')+semNome(b.atrativos)+'</p>':'')+
   '<div class="src"><span>Iphan e Prefeitura de Ouro Preto, via IDE-OP (2026)</span><button class="linkbtn lk" data-goto="patrimonio">Tema Patrimônio →</button></div></div>');
  var ind=Object.keys(b.indicacoes).filter(function(t){return t!=='Outros';}).sort(function(x,y){return b.indicacoes[y]-b.indicacoes[x];}),it=soma(b.indicacoes),mx=ind.length?b.indicacoes[ind[0]]:1;
  c.push('<div class="card"><h3>O que o bairro pede</h3><p class="sub" style="font-size:14px">'+(it?nf(it)+' indicações de vereadores à Prefeitura citam o bairro desde 2021. Os temas mais pedidos:':'Nenhuma indicação de vereador cita o bairro pelo nome desde 2021.')+'</p>'+

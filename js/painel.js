@@ -13,11 +13,13 @@ function niceTicks(min,max,n=5){const span=max-min||1;const step0=span/n;const m
 const REG={};
 // ---- line chart ----
 function chartLabel(h){var c=h&&h.closest&&h.closest('.card'),t=c&&c.querySelector('h3');return 'Gráfico: '+(t?t.textContent.trim():(h.id||''));}
+// nomes longos das séries: quebra em linhas de até 16 letras, para caberem na margem direita
+function quebra(n){const L=[''];String(n).split(' ').forEach(p=>{const a=L[L.length-1];if(a&&(a+' '+p).length>16)L.push(p);else L[L.length-1]=a?a+' '+p:p;});return L;}
 function lineChart(id,o){REG[id]={type:'line',o};drawLine(id);}
 function drawLine(id){
   const o=REG[id].o, host=document.getElementById(id); host.innerHTML='';
   const W=Math.max(host.clientWidth,260), H=o.h||(W<420?220:260);
-  const m={t:12,r:o.directLabels?92:16,b:26,l:o.ylw||54};
+  const m={t:12,r:o.directLabels?Math.max(92,14+7*Math.max(...o.series.flatMap(s=>quebra(s.name).map(l=>l.length)))):16,b:26,l:o.ylw||54};
   const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':o.aria||chartLabel(host)},host);
   const xs=o.x, all=o.series.flatMap(s=>s.values).filter(v=>v!=null).concat(o.ref?[o.ref.v]:[]);
   let ymin=o.zero?0:Math.min(...all), ymax=Math.max(...all);
@@ -29,7 +31,7 @@ function drawLine(id){
   const maxLab=Math.max(2,Math.floor((W-m.l-m.r)/44)), step=[1,2,5,10,20].find(s=>Math.ceil(xs.length/s)<=maxLab)||20, numX=xs.every(x=>typeof x==='number'&&isFinite(x)); xs.forEach((x,i)=>{if(numX?x%step===0:i%step===0){const t=el('text',{x:X(i),y:H-m.b+17,'text-anchor':'middle','font-size':11.5,fill:css('--text-secondary')},svg);t.textContent=x;}});
   if(o.ref){const y=Y(o.ref.v);el('line',{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:css('--text-secondary'),'stroke-dasharray':'5 4','stroke-width':1.3},svg);const t=el('text',{x:W-m.r,y:y-6,'text-anchor':'end','font-size':11.5,fill:css('--text-secondary')},svg);t.textContent=o.ref.label;}
   o.series.forEach(s=>{let d='';s.values.forEach((v,i)=>{if(v==null)return;d+=(d?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1);});el('path',{d,fill:'none',stroke:css(s.color),'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},svg);});
-  if(o.directLabels){const pts=o.series.map(s=>{let i=s.values.length-1;while(s.values[i]==null)i--;return {s,y:Y(s.values[i]),i};}).sort((a,b)=>a.y-b.y);for(let k=1;k<pts.length;k++)if(pts[k].y-pts[k-1].y<15)pts[k].y=pts[k-1].y+15;pts.forEach(p=>{el('circle',{cx:X(p.i),cy:Y(p.s.values[p.i]),r:3.5,fill:css(p.s.color),stroke:css('--surface-1'),'stroke-width':2},svg);const t=el('text',{x:X(p.i)+8,y:p.y+4,'font-size':12,fill:css('--text-primary'),'font-weight':600},svg);t.textContent=p.s.name;});}
+  if(o.directLabels){const pts=o.series.map(s=>{let i=s.values.length-1;while(s.values[i]==null)i--;return {s,y:Y(s.values[i]),i,l:quebra(s.name)};}).sort((a,b)=>a.y-b.y);for(let k=1;k<pts.length;k++){const g=1+7*(pts[k].l.length+pts[k-1].l.length);if(pts[k].y-pts[k-1].y<g)pts[k].y=pts[k-1].y+g;}const sobra=pts.length?pts[pts.length-1].y+7*(pts[pts.length-1].l.length-1)-(H-m.b+2):0;if(sobra>0)for(let k=pts.length-1,lim=pts[k].y-sobra;k>=0&&pts[k].y>lim;k--){pts[k].y=lim;if(k)lim-=1+7*(pts[k].l.length+pts[k-1].l.length);}pts.forEach(p=>{el('circle',{cx:X(p.i),cy:Y(p.s.values[p.i]),r:3.5,fill:css(p.s.color),stroke:css('--surface-1'),'stroke-width':2},svg);const t=el('text',{x:X(p.i)+8,y:p.y+4,'font-size':12,fill:css('--text-primary'),'font-weight':600},svg);p.l.forEach((l,k)=>{const q=el('tspan',{x:X(p.i)+8,y:p.y+4+(k-(p.l.length-1)/2)*14},t);q.textContent=l;});});}
   // hover
   const cross=el('line',{y1:m.t,y2:H-m.b,stroke:css('--axis'),'stroke-width':1,opacity:0},svg);
   const dots=o.series.map(s=>el('circle',{r:4.5,fill:css(s.color),stroke:css('--surface-1'),'stroke-width':2,opacity:0},svg));

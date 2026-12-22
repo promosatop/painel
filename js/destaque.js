@@ -19,7 +19,7 @@ var D=[
   v:{k:'line',u:'fragmentos',d:[[1985,527],[1990,534],[1995,523],[2000,558],[2005,575],[2010,560],[2015,571],[2020,646],[2025,778]],c:VE},f:'MapBiomas, análise de paisagem do PromoSAT-OP',go:'vegetacao'},
  {t:'vegetacao',h:'Regenerar não compensa desmatar',p:'De 1987 a 2024, foram 15.923 hectares desmatados e 15.520 regenerados. Parece empate, mas a mata jovem não tem a biodiversidade da que foi perdida.',
   v:{k:'bars',u:'ha',d:[['Desmatado',15923,RI],['Regenerado',15520,VE]]},f:'MapBiomas, 1987–2024',go:'vegetacao'},
- {t:'vegetacao',h:'As florestas recuaram 10% desde 1985',p:'A formação florestal caiu de 60.984 para 54.535 hectares, uma perda de 6,4 mil hectares.',
+ {t:'vegetacao',h:'As florestas recuaram quase 11% desde 1985',p:'A formação florestal caiu de 60.984 para 54.535 hectares, uma perda de 6,4 mil hectares.',
   v:{k:'line',u:'mil ha',d:[[1985,61.0],[1990,60.4],[1995,59.3],[2000,58.3],[2005,57.4],[2010,56.4],[2015,55.9],[2020,55.0],[2025,54.5]],c:VE},f:'MapBiomas, 1985–2025',href:M+'mb.2025'},
  {t:'riscos',h:'2024 teve a maior área queimada desde pelo menos 2010',p:'Foram 7,6 mil hectares, um dos piores anos da série iniciada em 1985. Em 2025, a área caiu para 2 mil hectares.',
   v:{k:'cols',u:'mil ha',d:[[2010,5.5],[2011,6.6],[2012,2.1],[2013,1.8],[2014,3.1],[2015,1.8],[2016,2.1],[2017,5.9],[2018,1.3],[2019,3.1],[2020,3.1],[2021,4.7],[2022,3.3],[2023,1.6],[2024,7.6],[2025,2.0]],c:RI,hl:2024},f:'MapBiomas Fogo',href:M+'fog'},
