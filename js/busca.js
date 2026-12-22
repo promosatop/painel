@@ -63,6 +63,8 @@ function buscar(q){var ws=palavras(q);if(!ws.length)return [];var fr=' '+nrm(q)+
   out.push({i:i,s:s,n:n,todas:titulo===ws.length});});
  return out.sort(function(a,b){return b.s-a.s||a.n-b.n;});}
 function endereco(q){return /\d{5}-?\d{3}/.test(q)||/\d/.test(q)&&/[a-z]{3}/i.test(q)&&!/\b(19|20)\d\d\b/.test(q)||/^\s*(r\.|rua|av\.?|avenida|travessa|tv\.|ladeira|pra[çc]a|largo|beco|alameda|rodovia|estrada|caminho|via)\s/i.test(q);}
+// só citado no texto, sem nada no título: mais provável que a pessoa procure um lugar
+function fraco(x){return !x.todas&&x.s<6;}
 function noMapa(q){location.hash='#mapa?q='+encodeURIComponent(q);}
 
 function ligar(inp,lista,aoIr){var ops=[],sel=-1,nid='bg'+(++SEQ);lista.id=lista.id||nid+'l';
@@ -70,8 +72,8 @@ function ligar(inp,lista,aoIr){var ops=[],sel=-1,nid='bg'+(++SEQ);lista.id=lista
  function fechar(){lista.hidden=true;sel=-1;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant');}
  function marca(n){sel=n;[].forEach.call(lista.children,function(e,k){var on=k===n;e.setAttribute('aria-selected',on);if(on){inp.setAttribute('aria-activedescendant',e.id);e.scrollIntoView({block:'nearest'});}});if(n<0)inp.removeAttribute('aria-activedescendant');}
  function desenha(){var q=inp.value.trim();if(q.length<2){fechar();return;}montar();
-  var r=buscar(q).slice(0,8).map(function(x){return x.i;}),mapa=item('Mapa','Procurar “'+q+'” no mapa','Endereço, CEP ou lugar','',function(){noMapa(q);});
-  ops=endereco(q)?[mapa].concat(r):r.concat([mapa]);
+  var bs=buscar(q).slice(0,8),r=bs.map(function(x){return x.i;}),mapa=item('Mapa','Procurar “'+q+'” no mapa','Endereço, CEP ou lugar','',function(){noMapa(q);});
+  ops=endereco(q)||bs[0]&&fraco(bs[0])?[mapa].concat(r):r.concat([mapa]);
   lista.innerHTML=ops.map(function(o,k){return '<div role="option" class="bg-op" id="'+nid+'-'+k+'" aria-selected="false" data-k="'+k+'"><span class="bg-t">'+esc(o.t)+'</span><span class="bg-c"><b>'+o.tipo+'</b> · '+esc(o.ctx)+'</span></div>';}).join('');
   lista.hidden=false;inp.setAttribute('aria-expanded','true');marca(-1);}
  function ir(o){fechar();inp.blur();if(aoIr)aoIr();o.ir();}
@@ -83,9 +85,9 @@ function ligar(inp,lista,aoIr){var ops=[],sel=-1,nid='bg'+(++SEQ);lista.id=lista
  lista.addEventListener('mousedown',function(e){e.preventDefault();});
  lista.addEventListener('click',function(e){var o=e.target.closest('.bg-op');if(o)ir(ops[+o.dataset.k]);});
  inp.addEventListener('blur',function(){setTimeout(fechar,150);});
- // Enter: a opção marcada; sem marca, endereço ou lugar sem resultado vai ao mapa, resultado claro abre direto e resultado fraco só mostra a lista
+ // Enter: a opção marcada; sem marca, resultado claro abre direto; endereço, lugar ou resultado fraco vai ao mapa
  return function(){var q=inp.value.trim();if(!q){inp.focus();return;}montar();if(sel>=0&&!lista.hidden){ir(ops[sel]);return;}
-  var r=endereco(q)?null:buscar(q)[0];if(r&&!r.todas&&r.s<6){desenha();marca(0);return;}ir(r?r.i:{ir:function(){noMapa(q);}});};}
+  var r=endereco(q)?null:buscar(q)[0];ir(r&&!fraco(r)?r.i:{ir:function(){noMapa(q);}});};}
 
 var f=$('pnBusca');
 if(f){var ok=ligar($('pnQ'),$('pnSug'));f.addEventListener('submit',function(e){e.preventDefault();ok();});}
