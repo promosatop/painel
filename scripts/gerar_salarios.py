@@ -8,6 +8,9 @@ Entradas
 
 Saídas (sem nomes, CPF ou matrícula; grupos com menos de 10 pessoas são omitidos)
   dados/salarios_rais.csv     mediana, P25, P75 e média por recorte (RAIS)
+  dados/salarios_altos.csv    percentis 90, 95 e 99 e vínculos por faixa a partir de R$ 10 mil (RAIS,
+                              consulta scripts/salarios/rais_altos_ouro_preto.sql, em --altos)
+  dados/salarios_judiciario.csv juízes de primeiro grau do TJMG em todo o estado (DadosJusBr, em --tjmg)
   dados/salarios_federais.csv P10, P25, mediana, P75, P90 e média por carreira (docentes e
                               técnicos-administrativos) e por cargo (UFOP e IFMG)
 
@@ -23,6 +26,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 DADOS = os.path.join(AQUI, '..', 'dados')
 N_MIN = 10
 DOCENTES, TAES = 'Docentes', 'Técnicos-administrativos em educação'
+TJMG_URL = 'https://dadosjusbr-public.s3.amazonaws.com/tjmg/datapackage/tjmg-{}.zip'
 SIAPE_URL = 'https://dadosabertos-download.cgu.gov.br/PortalDaTransparencia/saida/servidores/{}_Servidores_SIAPE.zip'
 
 
@@ -35,6 +39,45 @@ def rais(caminho):
     t = t.sort_values(['recorte', 'municipio', 'ano', 'categoria', 'subcategoria'])
     t.to_csv(os.path.join(DADOS, 'salarios_rais.csv'), index=False)
     print('salarios_rais.csv:', len(t), 'linhas; anos', t.ano.min(), '-', t.ano.max())
+
+
+def altos(caminho):
+    t = pd.read_csv(caminho)
+    cont = t[t.recorte.eq('faixa')].valor.dropna()
+    # A consulta já omite as contagens pequenas; aqui só se confere antes de gravar
+    if (cont < 20).any():
+        raise SystemExit('Há contagem abaixo de 20 vínculos: não publicar.')
+    t.to_csv(os.path.join(DADOS, 'salarios_altos.csv'), index=False)
+    print('salarios_altos.csv:', len(t), 'linhas')
+
+
+def tjmg(ano):
+    """Juízes de primeiro grau do TJMG, todo o estado, média mensal de cada juiz no ano.
+    DadosJusBr (Transparência Brasil, CC BY 4.0), a partir do Painel de Remuneração do CNJ.
+    O pacote é lido só em memória; o nome serve apenas para juntar os meses de cada juiz."""
+    with urllib.request.urlopen(TJMG_URL.format(ano), timeout=120) as r:
+        z = zipfile.ZipFile(io.BytesIO(r.read()))
+    c = pd.read_csv(z.open('contracheque.csv'), sep=';', dtype=str,
+                    usecols=['id_contracheque', 'mes', 'nome', 'funcao', 'salario', 'beneficios'])
+    i = pd.read_csv(z.open('remuneracao.csv'), sep=';', dtype=str,
+                    usecols=['id_contracheque', 'mes', 'valor', 'desambiguacao_micro'])
+    # 13.º fora, como na RAIS e no Portal da Transparência
+    i = i[i.desambiguacao_micro.eq('grat-natalina')]
+    d13 = pd.to_numeric(i.valor.str.replace(',', '.')).groupby([i.id_contracheque, i.mes]).sum().rename('d13')
+    c = c[c.funcao.str.startswith('JUIZ')].join(d13, on=['id_contracheque', 'mes'])
+    if not c.d13.gt(0).any():
+        raise SystemExit('13.º não encontrado no pacote do DadosJusBr: conferir os nomes das rubricas.')
+    c['base'] = pd.to_numeric(c.salario.str.replace(',', '.'))
+    c['total'] = c.base + pd.to_numeric(c.beneficios.str.replace(',', '.')) - c.d13.fillna(0)
+    m = c.groupby('nome')[['base', 'total']].mean()
+    L = []
+    for k, rot in [('base', 'Salário-base'), ('total', 'Total bruto, com indenizações e outras verbas')]:
+        s = m[k]
+        L.append({'ano': ano, 'orgao': 'TJMG (todo o estado)', 'grupo': 'Juízes de primeiro grau', 'medida': rot,
+                  'n': len(s), 'media': s.mean(), **{q: s.quantile(v) for q, v in
+                  [('p10', .10), ('p25', .25), ('mediana', .50), ('p75', .75), ('p90', .90)]}})
+    pd.DataFrame(L).round(2).to_csv(os.path.join(DADOS, 'salarios_judiciario.csv'), index=False)
+    print('salarios_judiciario.csv:', len(m), 'juízes;', c.mes.nunique(), 'meses de', ano, '; 13.º em', int(c.d13.gt(0).sum()), 'contracheques')
 
 
 def num(s):
@@ -98,7 +141,13 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--rais')
     p.add_argument('--siape', help='mês AAAAMM do arquivo de servidores da CGU')
+    p.add_argument('--altos', help='CSV da consulta rais_altos_ouro_preto.sql')
+    p.add_argument('--tjmg', help='ano dos contracheques do TJMG no DadosJusBr')
     a = p.parse_args()
+    if a.tjmg:
+        tjmg(a.tjmg)
+    if a.altos:
+        altos(a.altos)
     if a.rais:
         rais(a.rais)
     if a.siape:
