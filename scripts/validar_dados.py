@@ -24,6 +24,8 @@ ESPERADO = {
     "emprego_industria_extrativa.csv": (["municipio", "ano", "pct_pessoal_ocupado"], ["pct_pessoal_ocupado"]),
     "trabalhadores_setores.csv": (["municipio", "ano", "pessoal_ocupado", "assalariados"], ["pessoal_ocupado", "assalariados"]),
     "trabalhadores_censo2022.csv": (["municipio", "moradores_ocupados", "informais"], ["moradores_ocupados", "informais"]),
+    "comparacao_municipios.csv": (["populacao_2022", "salario_formal_medio_2024", "renda_trabalho_mediana_2022",
+                                   "renda_domiciliar_mediana_2022", "setor_publico_pct_2022", "alojamento_alimentacao_pct_2024"], "todas"),
     "expansao_urbana_zonas_2011_2022_2025.csv": (["zona", "urbanizada_2022_ha", "urbanizada_2025_ha", "ganho_bruto_ha", "perda_bruta_ha"],
                                                  ["urbanizada_2022_ha", "urbanizada_2025_ha", "ganho_bruto_ha", "perda_bruta_ha"]),
     "indicadores.csv": (["id", "cadeia", "indicador", "grupo", "camada", "referencia", "tipo_referencia", "situacao_atual", "situacao",
