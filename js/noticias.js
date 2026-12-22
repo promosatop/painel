@@ -18,12 +18,31 @@ function semana(a){var b=new Date(a);b.setDate(b.getDate()+6);
 function recente(i){return i.noticias.reduce(function(m,n){return n.data>m?n.data:m;},'');}
 function tag(t){return '<span class="nt-tag tc-'+t+'">'+(window.PSAT_TEMAS?window.PSAT_TEMAS.svg(t):'')+esc(TEMAS[t][1])+'</span>';}
 function link(n){return '<a class="nt-a" href="'+esc(n.url)+'" target="_blank" rel="noopener">'+esc(n.titulo)+'<span class="vh"> (abre o site do veículo)</span></a><span class="nt-v">'+esc(n.veiculo)+' · '+curta(n.data)+'</span>';}
-// as três mais recentes, de temas diferentes quando houver
-function tres(){var v={},a=[],b=[];IT.forEach(function(i){if(v[i.tema])b.push(i);else{v[i.tema]=1;a.push(i);}});return a.concat(b).slice(0,3);}
+// até nove notícias recentes, começando por uma de cada tema
+function chamada(){var v={},a=[],b=[];IT.forEach(function(i){if(v[i.tema])b.push(i);else{v[i.tema]=1;a.push(i);}});return a.concat(b).slice(0,9);}
 function inicio(){var el=$('ntIni');if(!el||!IT.length)return;
- el.innerHTML='<div class="nt-top"><h3>Notícias do território</h3><button type="button" class="linkbtn lk" data-goto="noticias">Ver todas →</button></div>'+
-  '<div class="nt-tres">'+tres().map(function(i){return '<div class="nt-i">'+tag(i.tema)+link(i.noticias[0])+'</div>';}).join('')+'</div>';
- el.hidden=false;}
+ el.innerHTML='<div class="nt-top"><h3>Notícias do território</h3><div class="nt-ctl"><button type="button" class="nt-b" id="ntPausa"></button><button type="button" class="nt-b nt-seta" data-ntm="-1" aria-label="Notícia anterior">‹</button><button type="button" class="nt-b nt-seta" data-ntm="1" aria-label="Próxima notícia">›</button><button type="button" class="linkbtn lk" data-goto="noticias">Ver todas →</button></div></div>'+
+  '<div class="nt-trilho" id="ntTrilho">'+chamada().map(function(i){return '<div class="nt-i">'+tag(i.tema)+link(i.noticias[0])+'</div>';}).join('')+'</div>';
+ el.hidden=false;carrossel(el,$('ntTrilho'),$('ntPausa'));}
+/* Carrossel do Início: avança uma notícia a cada 6 s e dá a volta sem fim (o cartão que sai pela esquerda vai para o fim da fila).
+   Para com o mouse em cima, com o foco do teclado, com o toque, fora da tela e no botão Pausar. Quem pede menos movimento no aparelho já o encontra pausado. */
+function carrossel(el,tr,bt){
+ var calmo=window.matchMedia('(prefers-reduced-motion: reduce)').matches,parado=calmo,sobre=false,foco=false,visivel=false,toque=0;
+ function passo(){var c=tr.children;return c.length>1?c[1].offsetLeft-c[0].offsetLeft:0;}
+ function sobra(){return tr.scrollWidth-tr.clientWidth>4;}
+ function rotulo(){bt.innerHTML='<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">'+(parado?'<path d="M2.5 1v10l8-5z"/>':'<path d="M2 1h3v10H2zM7 1h3v10H7z"/>')+'</svg>';bt.setAttribute('aria-label',parado?'Passar as notícias automaticamente':'Pausar as notícias');bt.title=parado?'Continuar':'Pausar';}
+ function mover(d){var w=passo();if(!w||!sobra())return;tr.classList.remove('toque');
+  while(d>0&&tr.scrollLeft>=w-2){var x=tr.scrollLeft;tr.appendChild(tr.firstElementChild);tr.scrollLeft=x-w;}
+  if(d<0&&tr.scrollLeft<w-2){var y=tr.scrollLeft;tr.insertBefore(tr.lastElementChild,tr.firstElementChild);tr.scrollLeft=y+w;}
+  tr.scrollTo({left:(Math.round(tr.scrollLeft/w)+d)*w,behavior:calmo?'auto':'smooth'});}
+ el.querySelectorAll('[data-ntm]').forEach(function(b){b.addEventListener('click',function(){mover(+b.dataset.ntm);});});
+ bt.addEventListener('click',function(){parado=!parado;rotulo();});
+ el.addEventListener('pointerenter',function(e){sobre=e.pointerType==='mouse';});el.addEventListener('pointerleave',function(){sobre=false;});
+ el.addEventListener('focusin',function(e){foco=e.target.matches(':focus-visible');});el.addEventListener('focusout',function(){foco=false;});
+ tr.addEventListener('touchstart',function(){toque=Date.now();tr.classList.add('toque');},{passive:true});
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){visivel=e[e.length-1].isIntersecting;},{threshold:.4}).observe(el);else visivel=true;
+ rotulo();
+ setInterval(function(){if(!parado&&!sobre&&!foco&&visivel&&!document.hidden&&Date.now()-toque>12000)mover(1);},6000);}
 function filtros(){var c={};IT.forEach(function(i){c[i.tema]=(c[i.tema]||0)+1;});
  $('ntFil').innerHTML='<button type="button" class="chipbtn" data-nt="" aria-pressed="'+(FIL===''?'true':'false')+'">Todos os temas</button>'+
   Object.keys(TEMAS).filter(function(t){return c[t];}).map(function(t){return '<button type="button" class="chipbtn" data-nt="'+t+'" aria-pressed="'+(FIL===t?'true':'false')+'">'+esc(TEMAS[t][1])+' ('+c[t]+')</button>';}).join('');}
