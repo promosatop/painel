@@ -1,0 +1,36 @@
+recorte,ano,categoria,faixa,valor
+percentil,2025,P90,,11061.6
+percentil,2025,P95,,15996.46
+percentil,2025,P99,,27340.56
+faixa,2025,Comércio e serviços privados,10 a 15 mil,152.0
+faixa,2025,Comércio e serviços privados,15 a 20 mil,50.0
+faixa,2025,Comércio e serviços privados,20 a 30 mil,27.0
+faixa,2025,Comércio e serviços privados,30 mil ou mais,
+faixa,2025,Construção,10 a 15 mil,189.0
+faixa,2025,Construção,15 a 20 mil,62.0
+faixa,2025,Construção,20 a 30 mil,25.0
+faixa,2025,Construção,30 mil ou mais,
+faixa,2025,"Câmara, estatais e outros públicos",10 a 15 mil,27.0
+faixa,2025,"Câmara, estatais e outros públicos",15 a 20 mil,
+faixa,2025,"Câmara, estatais e outros públicos",20 a 30 mil,
+faixa,2025,"Câmara, estatais e outros públicos",30 mil ou mais,
+faixa,2025,Entidades sem fins lucrativos,10 a 15 mil,37.0
+faixa,2025,Entidades sem fins lucrativos,15 a 20 mil,
+faixa,2025,Entidades sem fins lucrativos,20 a 30 mil,
+faixa,2025,Entidades sem fins lucrativos,30 mil ou mais,
+faixa,2025,Indústria de transformação,10 a 15 mil,29.0
+faixa,2025,Indústria de transformação,15 a 20 mil,
+faixa,2025,Indústria de transformação,20 a 30 mil,
+faixa,2025,Indústria de transformação,30 mil ou mais,
+faixa,2025,Indústria extrativa,10 a 15 mil,422.0
+faixa,2025,Indústria extrativa,15 a 20 mil,219.0
+faixa,2025,Indústria extrativa,20 a 30 mil,112.0
+faixa,2025,Indústria extrativa,30 mil ou mais,40.0
+faixa,2025,Prefeitura e autarquias,10 a 15 mil,250.0
+faixa,2025,Prefeitura e autarquias,15 a 20 mil,71.0
+faixa,2025,Prefeitura e autarquias,20 a 30 mil,61.0
+faixa,2025,Prefeitura e autarquias,30 mil ou mais,
+faixa,2025,UFOP,10 a 15 mil,364.0
+faixa,2025,UFOP,15 a 20 mil,274.0
+faixa,2025,UFOP,20 a 30 mil,413.0
+faixa,2025,UFOP,30 mil ou mais,116.0
