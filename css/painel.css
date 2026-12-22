@@ -1009,3 +1009,10 @@ i.sl-mk{position:static;display:inline-block;margin:0 6px 0 2px;vertical-align:-
 .ig-t{display:block;margin-top:9px;font-size:15px;line-height:1.35;font-weight:600}.ig-a:hover .ig-t{text-decoration:underline}
 .ig-p{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:6px;font-size:13px;color:var(--text-secondary)}
 @media(max-width:720px){.ig-l{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:12px;padding-bottom:6px}.ig-i{flex:0 0 58%;scroll-snap-align:start}}
+/* Início: entradas da abertura e temas por grupo */
+.in-ent{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.in-ent button{display:flex;flex-direction:column;gap:3px;text-align:left;padding:13px 15px;border:1px solid var(--border);border-radius:12px;background:var(--surface-1);color:var(--text-primary);font:inherit;cursor:pointer}.in-ent button:hover{border-color:var(--brand)}
+.in-ent b{font-size:15px}.in-ent b::after{content:" →";color:var(--brand)}.in-ent span{font-size:13px;line-height:1.35;color:var(--text-secondary)}
+.in-temas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.in-temas>.card.in-tema{margin:0}.in-tema h4{margin:0 0 4px;font-size:17px}.in-tema p{margin:0 0 12px;font-size:14px;line-height:1.4;color:var(--text-secondary)}
+.in-tema>div{display:flex;flex-wrap:wrap;gap:8px}.in-t{padding:6px 12px;border:1px solid var(--border);border-radius:99px;background:none;color:var(--text-primary);font:inherit;font-size:14px;cursor:pointer}.in-t:hover{border-color:var(--brand);color:var(--brand-ink)}
+@media(max-width:900px){.in-ent{grid-template-columns:1fr 1fr}.in-temas{grid-template-columns:1fr}}
