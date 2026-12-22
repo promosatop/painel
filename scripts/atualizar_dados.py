@@ -11,7 +11,7 @@ substituídos automaticamente; se a fonte revisar um ano antigo, isso fica regis
 O resultado de cada fonte vai para dados/atualizacoes.csv, que a aba Sobre mostra.
 Dependências: shapely e pyproj (pip install shapely pyproj).
 """
-import csv, functools, io, json, re, os, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request, zipfile
+import csv, functools, io, json, re, os, signal, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request, zipfile
 from collections import Counter, defaultdict
 from datetime import datetime, timezone, timedelta
 
@@ -25,15 +25,37 @@ LOG = []
 
 
 # ---------------------------------------------------------------- utilidades
+class TempoEsgotado(BaseException):
+    """Limite de tempo da fonte. Não herda de Exception para não ser engolida pelas novas tentativas."""
+
+
+LIMITE_FONTE = 8 * 60   # segundos por fonte
+LIMITE_TOTAL = 45 * 60  # depois disso, as fontes restantes ficam para a semana seguinte
+SEM_RESPOSTA = {}       # servidor -> erro; quem não respondeu uma vez não é esperado de novo nesta execução
+
+
+def _servidor(url):
+    return urllib.parse.urlsplit(url).netloc
+
+
 def get(url, timeout=180, tentativas=3):
+    srv = _servidor(url)
+    if srv in SEM_RESPOSTA:
+        raise ConnectionError(f"{srv} já falhou nesta execução ({SEM_RESPOSTA[srv]})")
     for i in range(tentativas):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
                 return r.read()
-        except Exception:
-            if i == tentativas - 1:
+        except urllib.error.HTTPError as e:
+            # recusa (401, 403) e página inexistente (404) não melhoram com insistência
+            if e.code in (401, 403, 404, 410) or i == tentativas - 1:
                 raise
-            time.sleep(30 * (i + 1))
+        except Exception as e:
+            if i == tentativas - 1:
+                if tentativas > 1 and isinstance(e, (urllib.error.URLError, TimeoutError)):
+                    SEM_RESPOSTA[srv] = str(e)[:80]
+                raise
+        time.sleep(30 * (i + 1))
 
 
 def get_json(url, **kw):
@@ -102,6 +124,11 @@ def barragens():
     from shapely.geometry import shape
     M = municipio()
     fs = wfs("ide_1901_mg_barragens_rejeitos_residuos_pto", bbox=M["bbox"])
+    if fs and "nome_estru" not in fs[0]["properties"]:
+        # Desde dez/2026 a camada traz outro cadastro (SIGIBAR), com outros campos e sem classe nem dano potencial.
+        n = sum(1 for f in fs if M["geo"].contains(shape(f["geometry"])))
+        return False, (f"o cadastro estadual mudou de formato e lista {n} barragens, sem o dano potencial; "
+                       f"o painel mantém as {len(ler('mineracao_barragens.csv'))} do cadastro de 2024")
     linhas = []
     for f in fs:
         if not M["geo"].contains(shape(f["geometry"])):
@@ -343,7 +370,7 @@ def cfem():
 
 
 # ------------------------------------- 6. links externos e fontes ao vivo do mapa
-def status_url(url, timeout=40):
+def status_url(url, timeout=20):
     try:
         req = urllib.request.Request(url, headers={**UA, "User-Agent": "Mozilla/5.0 (PromoSAT-OP link check)"})
         with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -359,9 +386,11 @@ def links():
     import re
     html = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read()
     urls = sorted(set(re.findall(r'href="(https?://[^"]+)"', html)))
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(12) as ex:
+        estados = list(ex.map(status_url, urls))
     quebrados = []
-    for u in urls:
-        st = status_url(u)
+    for u, st in zip(urls, estados):
         # 401, 403 e 429: o site existe mas recusa robôs; não é link quebrado
         if not (isinstance(st, int) and (st < 400 or st in (401, 403, 405, 429))):
             quebrados.append(f"{u} ({st})")
@@ -2345,16 +2374,36 @@ FONTES_MANUAIS = [("ANM, arrecadação da CFEM", "mineracao_cfem_substancia.csv"
                   ("Minas históricas (Google My Maps; só à mão, pois o painel usa os shapefiles do PromoSAT)", "mapa_minas_historicas_kml.json", minas_historicas)]
 
 
+def com_limite(fn, segundos):
+    """Roda fn() e interrompe se passar do limite, para uma fonte lenta não derrubar a rotina inteira."""
+    def estourou(*_):
+        raise TempoEsgotado()
+    antes = signal.signal(signal.SIGALRM, estourou)
+    signal.alarm(int(segundos))
+    try:
+        return fn()
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, antes)
+
+
 def main():
     so = set(sys.argv[1:])
+    inicio = time.monotonic()
     for fonte, arq, fn in FONTES + [x for x in FONTES_MANUAIS if x[2].__name__ in so]:
         if so and fn.__name__ not in so:
             continue
+        resta = LIMITE_TOTAL - (time.monotonic() - inicio)
+        if not so and resta < 60:
+            registra(fonte, arq, "falhou", "não consultada: a rotina chegou ao limite de tempo")
+            continue
         try:
-            mudou, det = fn()
+            mudou, det = fn() if so else com_limite(fn, min(LIMITE_FONTE, resta))
             registra(fonte, arq, "atualizado" if mudou else ("ok" if arq.startswith("(") else "sem novidade"), det)
         except Exception as e:
             registra(fonte, arq, "falhou", f"{type(e).__name__}: {e}"[:400])
+        except TempoEsgotado:
+            registra(fonte, arq, "falhou", f"interrompida: passou de {LIMITE_FONTE // 60} minutos")
     if not so:
         # tendência dos indicadores (protocolo 1.0), recalculada com os dados da semana
         try:
