@@ -86,7 +86,7 @@ var TEMAS=[
  {t:'Vegetação e capital natural',dn:['Desmatamento','Campos rupestres','Queimadas'],ods:['15'],ind:['1','2','29','3','4','30','5','6'],cap:'nat',go:'vegetacao'},
  {t:'Mineração e passivos',dn:['Mineração'],ods:[],ind:['7','32','8','33','34'],cap:'nat',go:'mineracao'},
  {t:'Economia e diversificação',dn:['Trabalho'],ods:['8'],ind:['19','38','22'],cap:'div',go:'diversificacao'},
- {t:'Finanças públicas e investimento',ods:['17'],ind:['23','24','25'],cap:'reinv',go:'economia'},
+ {t:'Finanças públicas e investimento',ods:['17'],ind:['23','24','25'],cap:'reinv',go:'financas'},
  {t:'Educação',dn:['Educação'],ods:['4'],ind:[],cap:'hum',go:'qualidade'},
  {t:'Saúde',dn:['Saúde','Alimentação'],ods:['3'],ind:['21'],cap:null,go:'saude'},
  {t:'Pobreza e desigualdade',dn:['Renda','Igualdade de gênero','Equidade racial'],ods:['1','10'],ind:['20'],cap:null,go:'desigualdade'},

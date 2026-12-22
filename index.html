@@ -72,7 +72,8 @@
           <button role="menuitem" data-v="diversificacao" aria-selected="false">Diversificação econômica</button>
           <button role="menuitem" data-v="saude" aria-selected="false">Saúde</button>
           <button role="menuitem" data-v="seguranca" aria-selected="false">Segurança pública</button>
-          <button role="menuitem" data-v="economia" aria-selected="false">Economia e finanças</button>
+          <button role="menuitem" data-v="economia" aria-selected="false">Economia, trabalho e renda</button>
+          <button role="menuitem" data-v="financas" aria-selected="false">Finanças da Prefeitura</button>
         </div>
       </div>
     </div>
@@ -1013,7 +1014,7 @@
     <div class="card" style="grid-column:1/-1">
       <h3>Como ler</h3>
       <ul class="pt-list" style="margin-bottom:0" id="dvLer"></ul>
-      <div class="src"><span>Leitura PromoSAT-OP · veja também <button class="linkbtn lk" data-goto="economia">Economia</button> e <button class="linkbtn lk" data-goto="mineracao">Mineração</button></span></div>
+      <div class="src"><span>Leitura PromoSAT-OP · veja também <button class="linkbtn lk" data-goto="economia">Economia, trabalho e renda</button>, <button class="linkbtn lk" data-goto="financas">Finanças da Prefeitura</button> e <button class="linkbtn lk" data-goto="mineracao">Mineração</button></span></div>
     </div>
     <div class="card" style="grid-column:1/-1">
       <h3>Sinais de diversificação</h3>
@@ -1137,46 +1138,31 @@
 </section>
 
 
-<section class="view" id="v-economia">
-  <h2>Economia e finanças</h2>
-  <p class="lead">A economia e o orçamento de Ouro Preto dependem da mineração. Esta página mostra de onde vem o dinheiro da Prefeitura, quanto dele é livre para investir e o peso de cada setor na economia, comparando com Mariana e Itabirito.</p>
-  <div class="tiles" id="ecoTiles"></div>
+<section class="view" id="v-financas">
+  <h2>Finanças da Prefeitura</h2>
+  <p class="lead">O orçamento de Ouro Preto depende da mineração. Esta página mostra de onde vem o dinheiro da Prefeitura, quanto dele é livre para investir, para onde vai e como a gestão se compara com a de Mariana, Itabirito e outros municípios. Para emprego, salários e o peso de cada setor, veja <button class="linkbtn lk" data-goto="economia">Economia, trabalho e renda</button>.</p>
+  <div class="tiles" id="finTiles"></div>
+  <h3 style="margin-top:28px;font-size:19px">De onde vem o dinheiro</h3>
   <div class="grid g2">
     <div class="card" style="grid-column:1/-1"><h3>De onde vem a receita da Prefeitura de Ouro Preto (% da receita corrente)</h3><p class="sub">Principais fontes. O ICMS repassado pelo Estado e o ISS acompanham o movimento da economia local; a CFEM vem diretamente da mineração.</p><div class="chart" id="cEcoComp"></div><div class="src"><span>SICONFI/DCA (Tesouro Nacional); PromoSAT-OP</span><button class="linkbtn" data-table="cEcoComp">Ver dados</button></div><div class="tablewrap" id="t-cEcoComp"></div></div>
-
-    <div class="card"><h3>Peso de cada setor na economia de Ouro Preto (% do valor adicionado)</h3><p class="sub">A indústria inclui a extração mineral.</p><div class="chart" id="cEcoVab"></div><div class="src"><span>IBGE, PIB dos Municípios</span><button class="linkbtn" data-table="cEcoVab">Ver dados</button></div><div class="tablewrap" id="t-cEcoVab"></div></div>
-
     <div class="card"><h3>CFEM na receita corrente (%)</h3><p class="sub">Quanto do orçamento corrente vem da compensação pela mineração.</p><div class="chart" id="cEcoCfem"></div><div class="src"><span>SICONFI/DCA (Tesouro Nacional)</span><button class="linkbtn" data-table="cEcoCfem">Ver dados</button></div><div class="tablewrap" id="t-cEcoCfem"></div></div>
-
-    <div class="card"><h3>Autonomia: tributos próprios na receita corrente (%)</h3><p class="sub">IPTU, ISS, ITBI, IRRF retido, taxas e contribuições arrecadados pelo próprio município.</p><div class="chart" id="cEcoAuto"></div><div class="src"><span>SICONFI/DCA (Tesouro Nacional)</span><button class="linkbtn" data-table="cEcoAuto">Ver dados</button></div><div class="tablewrap" id="t-cEcoAuto"></div></div>
-
-    <div class="card"><h3>Receitas de livre aplicação (% da receita corrente)</h3><p class="sub">Aproximação: tributos próprios, FPM, ICMS, IPVA e CFEM, descontada a parcela retida para o FUNDEB.</p><div class="chart" id="cEcoLivre"></div><div class="src"><span>SICONFI/DCA (Tesouro Nacional); método PromoSAT-OP</span><button class="linkbtn" data-table="cEcoLivre">Ver dados</button></div><div class="tablewrap" id="t-cEcoLivre"></div></div>
-
-    <div class="card"><h3>Poupança corrente (% da receita corrente líquida)</h3><p class="sub">O que sobra da receita corrente depois de pagar pessoal, custeio e juros: é a principal fonte própria para investir.</p><div class="chart" id="cEcoPoup"></div><div class="src"><span>SICONFI/DCA (Tesouro Nacional)</span><button class="linkbtn" data-table="cEcoPoup">Ver dados</button></div><div class="tablewrap" id="t-cEcoPoup"></div></div>
-
-    <div class="card"><h3>Investimento por habitante (R$ de 2025)</h3><p class="sub">Obras, equipamentos e instalações (despesa liquidada), corrigidos pelo IPCA.</p><div class="chart" id="cEcoInv"></div><div class="src"><span>SICONFI/DCA (Tesouro Nacional); IBGE (população e IPCA)</span><button class="linkbtn" data-table="cEcoInv">Ver dados</button></div><div class="tablewrap" id="t-cEcoInv"></div></div>
-
-    <div class="card"><h3>Despesa com pessoal (% da receita corrente líquida)</h3><p class="sub">Quanto mais alta, menos sobra para investir. É uma aproximação: não substitui o cálculo oficial da Lei de Responsabilidade Fiscal.</p><div class="chart" id="cEcoPes"></div><div class="src"><span>SICONFI/DCA (Tesouro Nacional)</span><button class="linkbtn" data-table="cEcoPes">Ver dados</button></div><div class="tablewrap" id="t-cEcoPes"></div></div>
-
+    <div class="card"><h3>CFEM por habitante (R$), 2015–2025</h3><div class="legend lg3"></div><div class="chart" id="cCfem"></div><div class="src"><span>Fonte: SICONFI/DCA e IBGE (população)</span><button class="linkbtn" data-table="cCfem">Ver dados</button></div><div class="tablewrap" id="t-cCfem"></div></div>
     <div class="card"><h3>Receita corrente por habitante (R$ de 2025)</h3><div class="chart" id="cEcoRc"></div><div class="src"><span>SICONFI/DCA (Tesouro Nacional); IBGE (população e IPCA)</span><button class="linkbtn" data-table="cEcoRc">Ver dados</button></div><div class="tablewrap" id="t-cEcoRc"></div></div>
-
+    <div class="card"><h3>Autonomia: tributos próprios na receita corrente (%)</h3><p class="sub">IPTU, ISS, ITBI, IRRF retido, taxas e contribuições arrecadados pelo próprio município.</p><div class="chart" id="cEcoAuto"></div><div class="src"><span>SICONFI/DCA (Tesouro Nacional)</span><button class="linkbtn" data-table="cEcoAuto">Ver dados</button></div><div class="tablewrap" id="t-cEcoAuto"></div></div>
+    <div class="card"><h3>Receitas de livre aplicação (% da receita corrente)</h3><p class="sub">Aproximação: tributos próprios, FPM, ICMS, IPVA e CFEM, descontada a parcela retida para o FUNDEB.</p><div class="chart" id="cEcoLivre"></div><div class="src"><span>SICONFI/DCA (Tesouro Nacional); método PromoSAT-OP</span><button class="linkbtn" data-table="cEcoLivre">Ver dados</button></div><div class="tablewrap" id="t-cEcoLivre"></div></div>
     <div class="card">
-      <h3>Como ler esta página</h3>
-      <ul class="pt-list" style="margin-bottom:0">
-        <li><b>Receitas vinculadas e livres:</b> recursos do FUNDEB, do SUS e de convênios têm destino obrigatório. Os de livre aplicação podem ir para onde a Prefeitura decidir, respeitados os mínimos constitucionais de 25% em educação e 15% em saúde.</li>
-        <li><b>CFEM:</b> a lei proíbe usá-la para pagar pessoal ou dívidas e recomenda aplicar pelo menos 20% em diversificação econômica e desenvolvimento científico e tecnológico (Lei nº 8.001/1990).</li>
-        <li><b>Valores reais:</b> corrigidos pelo IPCA de dezembro de cada ano para reais de 2025.</li>
-        <li><b>Atualização:</b> os dados do SICONFI e do IBGE são conferidos toda semana e os anos novos entram automaticamente.</li>
-      </ul>
-      <div class="src"><span><a href="dados/financas_publicas.csv">baixar dados (CSV)</a> · <a href="dados/vab_setores.csv">PIB por setor (CSV)</a></span></div>
+      <h3>2027: uma oportunidade</h3>
+      <p class="sub" style="font-size:14px;color:var(--text-primary)">A Lei nº 8.001/1990 recomenda aplicar pelo menos 20% da CFEM em diversificação econômica e desenvolvimento científico e tecnológico. Ouro Preto não publica a destinação da CFEM. Com a receita prevista para 2027, há espaço para investir em saneamento, recuperação de áreas degradadas, unidades de conservação e fiscalização.</p>
+      <div class="src"><span>Ver o capítulo 5 do relatório</span></div>
     </div>
   </div>
-  <div class="card gc" id="gestao" style="margin:16px 0">
-    <h3>Como a gestão se compara</h3>
-    <p class="sub" style="color:var(--text-primary);font-size:14.5px;line-height:1.55;margin-top:0">Duas avaliações oficiais ajudam a comparar a gestão de Ouro Preto com a de municípios vizinhos. No <b>Índice de Efetividade da Gestão Municipal (IEGM)</b> do Tribunal de Contas do Estado, Ouro Preto ficou com nota geral <b>C+ (0,51)</b>, acima de 95% dos municípios mineiros avaliados. Mas o <b>planejamento</b> segue na faixa mais baixa (C), ainda que acima da mediana mineira, a <b>gestão fiscal</b> caiu de B (0,72) para C+ (0,55), abaixo da mediana do estado, e a nota de <b>cidades protegidas</b> (defesa civil e riscos) é mediana, enquanto Mariana tem A. Na <b>capacidade de pagamento (Capag)</b> do Tesouro Nacional, Ouro Preto tem nota <b>C</b>: endividamento baixo (A), mas liquidez insuficiente (C). Com C, o município não pode tomar empréstimos com garantia da União, o que limita o financiamento das obras do passivo.</p>
-    <div class="tablewrap" style="display:block;overflow-x:auto"><table class="data gc-t"><thead><tr><th>Município</th><th>IEGM geral</th><th>Planejamento</th><th>Gestão fiscal</th><th>Meio ambiente</th><th>Cidades protegidas</th><th>Educação</th><th>Saúde</th><th>Governança de TI</th><th>Capag</th></tr></thead><tbody><tr class="gc-op"><td>Ouro Preto</td><td class="n gc-Cp">0,51 <b>C+</b></td><td class="n gc-C">0,29 <b>C</b></td><td class="n gc-Cp">0,55 <b>C+</b></td><td class="n gc-Cp">0,50 <b>C+</b></td><td class="n gc-C">0,46 <b>C</b></td><td class="n gc-B">0,65 <b>B</b></td><td class="n gc-Cp">0,54 <b>C+</b></td><td class="n gc-B">0,63 <b>B</b></td><td class="n"><b>C</b></td></tr><tr><td>Mariana</td><td class="n gc-C">0,47 <b>C</b></td><td class="n gc-C">0,36 <b>C</b></td><td class="n gc-Cp">0,59 <b>C+</b></td><td class="n gc-C">0,32 <b>C</b></td><td class="n gc-A">0,95 <b>A</b></td><td class="n gc-C">0,43 <b>C</b></td><td class="n gc-C">0,49 <b>C</b></td><td class="n gc-C">0,26 <b>C</b></td><td class="n"><b>A+</b></td></tr><tr><td>Itabirito</td><td class="n gc-C">0,49 <b>C</b></td><td class="n gc-C">0,29 <b>C</b></td><td class="n gc-Cp">0,57 <b>C+</b></td><td class="n gc-B">0,61 <b>B</b></td><td class="n gc-Cp">0,59 <b>C+</b></td><td class="n gc-C">0,45 <b>C</b></td><td class="n gc-C">0,49 <b>C</b></td><td class="n gc-B">0,72 <b>B</b></td><td class="n"><b>C</b></td></tr><tr><td>Congonhas</td><td class="n gc-C">0,47 <b>C</b></td><td class="n gc-C">0,18 <b>C</b></td><td class="n gc-Cp">0,58 <b>C+</b></td><td class="n gc-B">0,61 <b>B</b></td><td class="n gc-Cp">0,58 <b>C+</b></td><td class="n gc-C">0,49 <b>C</b></td><td class="n gc-Cp">0,54 <b>C+</b></td><td class="n gc-C">0,47 <b>C</b></td><td class="n"><b>A</b></td></tr><tr><td>Itabira</td><td class="n gc-Cp">0,50 <b>C+</b></td><td class="n gc-C">0,21 <b>C</b></td><td class="n gc-B">0,69 <b>B</b></td><td class="n gc-C">0,49 <b>C</b></td><td class="n gc-B">0,66 <b>B</b></td><td class="n gc-C">0,49 <b>C</b></td><td class="n gc-Cp">0,55 <b>C+</b></td><td class="n gc-B">0,66 <b>B</b></td><td class="n"><b>A</b></td></tr><tr><td>Ouro Branco</td><td class="n gc-C">0,45 <b>C</b></td><td class="n gc-C">0,14 <b>C</b></td><td class="n gc-B">0,62 <b>B</b></td><td class="n gc-C">0,31 <b>C</b></td><td class="n gc-B">0,64 <b>B</b></td><td class="n gc-C">0,49 <b>C</b></td><td class="n gc-Cp">0,54 <b>C+</b></td><td class="n gc-B">0,64 <b>B</b></td><td class="n"><b>C</b></td></tr><tr><td>João Monlevade</td><td class="n gc-C">0,48 <b>C</b></td><td class="n gc-C">0,18 <b>C</b></td><td class="n gc-B">0,66 <b>B</b></td><td class="n gc-Cp">0,54 <b>C+</b></td><td class="n gc-C">0,45 <b>C</b></td><td class="n gc-Cp">0,52 <b>C+</b></td><td class="n gc-Cp">0,54 <b>C+</b></td><td class="n gc-C">0,44 <b>C</b></td><td class="n"><b>n.d.</b></td></tr><tr class="gc-med"><td>Mediana de Minas Gerais</td><td class="n">0,42</td><td class="n">0,16</td><td class="n">0,62</td><td class="n">0,19</td><td class="n">0,45</td><td class="n">0,49</td><td class="n">0,54</td><td class="n">0,29</td><td class="n">—</td></tr></tbody></table></div>
-    <p class="sub">IEGM 2025 (exercício de referência informado pelo portal IEGM Brasil, do Instituto Rui Barbosa), 792 municípios mineiros avaliados. Faixas: A (90% ou mais da nota máxima), B+ (75% a 90%), B (60% a 75%), C+ (50% a 60%) e C (menos de 50%). O IEGM é calculado a partir de questionários respondidos pelas prefeituras e conferidos pelo Tribunal de Contas: mede estrutura e processos de gestão, não diretamente a qualidade dos serviços. Capag: Tesouro Nacional, ano-base 2025, posição de setembro de 2026; em Minas, 348 dos 853 municípios têm nota C.</p>
-    <div class="src"><span>Fontes: IRB/TCE-MG, IEGM Brasil (dados abertos); Secretaria do Tesouro Nacional, Capacidade de Pagamento de Municípios (Tesouro Transparente).</span></div>
+  <h3 style="margin-top:28px;font-size:19px">Para onde vai o dinheiro</h3>
+  <p class="sub" style="font-size:15px;color:var(--text-primary)">A receita da mineração (CFEM) cresce, mas o gasto com gestão ambiental de Ouro Preto ainda é uma fração do de Itabirito.</p>
+  <div class="grid g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))">
+    <div class="card"><h3>Despesa com pessoal (% da receita corrente líquida)</h3><p class="sub">Quanto mais alta, menos sobra para investir. É uma aproximação: não substitui o cálculo oficial da Lei de Responsabilidade Fiscal.</p><div class="chart" id="cEcoPes"></div><div class="src"><span>SICONFI/DCA (Tesouro Nacional)</span><button class="linkbtn" data-table="cEcoPes">Ver dados</button></div><div class="tablewrap" id="t-cEcoPes"></div></div>
+    <div class="card"><h3>Poupança corrente (% da receita corrente líquida)</h3><p class="sub">O que sobra da receita corrente depois de pagar pessoal, custeio e juros: é a principal fonte própria para investir.</p><div class="chart" id="cEcoPoup"></div><div class="src"><span>SICONFI/DCA (Tesouro Nacional)</span><button class="linkbtn" data-table="cEcoPoup">Ver dados</button></div><div class="tablewrap" id="t-cEcoPoup"></div></div>
+    <div class="card"><h3>Investimento por habitante (R$ de 2025)</h3><p class="sub">Obras, equipamentos e instalações (despesa liquidada), corrigidos pelo IPCA.</p><div class="chart" id="cEcoInv"></div><div class="src"><span>SICONFI/DCA (Tesouro Nacional); IBGE (população e IPCA)</span><button class="linkbtn" data-table="cEcoInv">Ver dados</button></div><div class="tablewrap" id="t-cEcoInv"></div></div>
+    <div class="card"><h3>Gasto com gestão ambiental por habitante (R$), 2015–2025</h3><div class="legend lg3"></div><div class="chart" id="cAmb"></div><div class="src"><span>Fonte: SICONFI/DCA e IBGE (população)</span><button class="linkbtn" data-table="cAmb">Ver dados</button></div><div class="tablewrap" id="t-cAmb"></div></div>
   </div>
   <div class="card gc" id="custos" style="margin:16px 0">
     <h3>Quanto custam a Câmara e a administração</h3>
@@ -1189,15 +1175,41 @@
     <p class="sub so-conv">A Câmara e a Prefeitura estão convidadas a comentar estes números. Respostas e correções serão publicadas aqui e no <button class="linkbtn lk" data-goto="correcoes">registro de correções</button>.</p>
     <div class="src"><span>Fontes: Secretaria do Tesouro Nacional, SICONFI, Declaração de Contas Anuais (Anexo I-E); IBGE, estimativas de população.</span></div>
   </div>
-  <div id="financas">
-  <div id="trabalho-renda">
-  <h3 style="margin-top:28px;font-size:19px">Trabalho e renda</h3>
-  <p class="sub" style="font-size:15px;color:var(--text-primary)">O emprego formal cresceu, mas o salário médio não: está praticamente parado há quase duas décadas. O PIB por habitante mede a riqueza que passa pelo município, não a renda de quem mora nele.</p>
-  <div class="tiles">
+  <div class="card gc" id="gestao" style="margin:16px 0">
+    <h3>Como a gestão se compara</h3>
+    <p class="sub" style="color:var(--text-primary);font-size:14.5px;line-height:1.55;margin-top:0">Duas avaliações oficiais ajudam a comparar a gestão de Ouro Preto com a de municípios vizinhos. No <b>Índice de Efetividade da Gestão Municipal (IEGM)</b> do Tribunal de Contas do Estado, Ouro Preto ficou com nota geral <b>C+ (0,51)</b>, acima de 95% dos municípios mineiros avaliados. Mas o <b>planejamento</b> segue na faixa mais baixa (C), ainda que acima da mediana mineira, a <b>gestão fiscal</b> caiu de B (0,72) para C+ (0,55), abaixo da mediana do estado, e a nota de <b>cidades protegidas</b> (defesa civil e riscos) é mediana, enquanto Mariana tem A. Na <b>capacidade de pagamento (Capag)</b> do Tesouro Nacional, Ouro Preto tem nota <b>C</b>: endividamento baixo (A), mas liquidez insuficiente (C). Com C, o município não pode tomar empréstimos com garantia da União, o que limita o financiamento das obras do passivo.</p>
+    <div class="tablewrap" style="display:block;overflow-x:auto"><table class="data gc-t"><thead><tr><th>Município</th><th>IEGM geral</th><th>Planejamento</th><th>Gestão fiscal</th><th>Meio ambiente</th><th>Cidades protegidas</th><th>Educação</th><th>Saúde</th><th>Governança de TI</th><th>Capag</th></tr></thead><tbody><tr class="gc-op"><td>Ouro Preto</td><td class="n gc-Cp">0,51 <b>C+</b></td><td class="n gc-C">0,29 <b>C</b></td><td class="n gc-Cp">0,55 <b>C+</b></td><td class="n gc-Cp">0,50 <b>C+</b></td><td class="n gc-C">0,46 <b>C</b></td><td class="n gc-B">0,65 <b>B</b></td><td class="n gc-Cp">0,54 <b>C+</b></td><td class="n gc-B">0,63 <b>B</b></td><td class="n"><b>C</b></td></tr><tr><td>Mariana</td><td class="n gc-C">0,47 <b>C</b></td><td class="n gc-C">0,36 <b>C</b></td><td class="n gc-Cp">0,59 <b>C+</b></td><td class="n gc-C">0,32 <b>C</b></td><td class="n gc-A">0,95 <b>A</b></td><td class="n gc-C">0,43 <b>C</b></td><td class="n gc-C">0,49 <b>C</b></td><td class="n gc-C">0,26 <b>C</b></td><td class="n"><b>A+</b></td></tr><tr><td>Itabirito</td><td class="n gc-C">0,49 <b>C</b></td><td class="n gc-C">0,29 <b>C</b></td><td class="n gc-Cp">0,57 <b>C+</b></td><td class="n gc-B">0,61 <b>B</b></td><td class="n gc-Cp">0,59 <b>C+</b></td><td class="n gc-C">0,45 <b>C</b></td><td class="n gc-C">0,49 <b>C</b></td><td class="n gc-B">0,72 <b>B</b></td><td class="n"><b>C</b></td></tr><tr><td>Congonhas</td><td class="n gc-C">0,47 <b>C</b></td><td class="n gc-C">0,18 <b>C</b></td><td class="n gc-Cp">0,58 <b>C+</b></td><td class="n gc-B">0,61 <b>B</b></td><td class="n gc-Cp">0,58 <b>C+</b></td><td class="n gc-C">0,49 <b>C</b></td><td class="n gc-Cp">0,54 <b>C+</b></td><td class="n gc-C">0,47 <b>C</b></td><td class="n"><b>A</b></td></tr><tr><td>Itabira</td><td class="n gc-Cp">0,50 <b>C+</b></td><td class="n gc-C">0,21 <b>C</b></td><td class="n gc-B">0,69 <b>B</b></td><td class="n gc-C">0,49 <b>C</b></td><td class="n gc-B">0,66 <b>B</b></td><td class="n gc-C">0,49 <b>C</b></td><td class="n gc-Cp">0,55 <b>C+</b></td><td class="n gc-B">0,66 <b>B</b></td><td class="n"><b>A</b></td></tr><tr><td>Ouro Branco</td><td class="n gc-C">0,45 <b>C</b></td><td class="n gc-C">0,14 <b>C</b></td><td class="n gc-B">0,62 <b>B</b></td><td class="n gc-C">0,31 <b>C</b></td><td class="n gc-B">0,64 <b>B</b></td><td class="n gc-C">0,49 <b>C</b></td><td class="n gc-Cp">0,54 <b>C+</b></td><td class="n gc-B">0,64 <b>B</b></td><td class="n"><b>C</b></td></tr><tr><td>João Monlevade</td><td class="n gc-C">0,48 <b>C</b></td><td class="n gc-C">0,18 <b>C</b></td><td class="n gc-B">0,66 <b>B</b></td><td class="n gc-Cp">0,54 <b>C+</b></td><td class="n gc-C">0,45 <b>C</b></td><td class="n gc-Cp">0,52 <b>C+</b></td><td class="n gc-Cp">0,54 <b>C+</b></td><td class="n gc-C">0,44 <b>C</b></td><td class="n"><b>n.d.</b></td></tr><tr class="gc-med"><td>Mediana de Minas Gerais</td><td class="n">0,42</td><td class="n">0,16</td><td class="n">0,62</td><td class="n">0,19</td><td class="n">0,45</td><td class="n">0,49</td><td class="n">0,54</td><td class="n">0,29</td><td class="n">—</td></tr></tbody></table></div>
+    <p class="sub">IEGM 2025 (exercício de referência informado pelo portal IEGM Brasil, do Instituto Rui Barbosa), 792 municípios mineiros avaliados. Faixas: A (90% ou mais da nota máxima), B+ (75% a 90%), B (60% a 75%), C+ (50% a 60%) e C (menos de 50%). O IEGM é calculado a partir de questionários respondidos pelas prefeituras e conferidos pelo Tribunal de Contas: mede estrutura e processos de gestão, não diretamente a qualidade dos serviços. Capag: Tesouro Nacional, ano-base 2025, posição de setembro de 2026; em Minas, 348 dos 853 municípios têm nota C.</p>
+    <div class="src"><span>Fontes: IRB/TCE-MG, IEGM Brasil (dados abertos); Secretaria do Tesouro Nacional, Capacidade de Pagamento de Municípios (Tesouro Transparente).</span></div>
+  </div>
+  <div class="card">
+      <h3>Como ler esta página</h3>
+      <ul class="pt-list" style="margin-bottom:0">
+        <li><b>Receitas vinculadas e livres:</b> recursos do FUNDEB, do SUS e de convênios têm destino obrigatório. Os de livre aplicação podem ir para onde a Prefeitura decidir, respeitados os mínimos constitucionais de 25% em educação e 15% em saúde.</li>
+        <li><b>CFEM:</b> a lei proíbe usá-la para pagar pessoal ou dívidas e recomenda aplicar pelo menos 20% em diversificação econômica e desenvolvimento científico e tecnológico (Lei nº 8.001/1990).</li>
+        <li><b>Valores reais:</b> corrigidos pelo IPCA de dezembro de cada ano para reais de 2025.</li>
+        <li><b>Atualização:</b> os dados do SICONFI são conferidos toda semana e os anos novos entram automaticamente.</li>
+      </ul>
+      <div class="src"><span><a href="dados/financas_publicas.csv">baixar dados (CSV)</a></span></div>
+    </div>
+</section>
+<section class="view" id="v-economia">
+  <h2>Economia, trabalho e renda</h2>
+  <p class="lead">A economia de Ouro Preto depende da mineração. Esta página mostra o peso de cada setor, como andam o emprego e a renda e quanto se ganha no trabalho formal, comparando com Mariana e Itabirito. Para o orçamento municipal, veja <button class="linkbtn lk" data-goto="financas">Finanças da Prefeitura</button>.</p>
+  <div class="tiles" id="ecoTiles">
     <div class="tile"><div class="v">3,2 SM</div><div class="l">de salário médio no emprego formal em 2023, menos que os 3,4 de 2006</div><div class="r">IBGE, Cadastro Central de Empresas</div></div>
     <div class="tile"><div class="v">25,8 mil</div><div class="l">empregos formais em 2023; eram 17,8 mil em 2010</div><div class="r">IBGE, Cadastro Central de Empresas</div></div>
     <div class="tile"><div class="v">5.436</div><div class="l">famílias recebem o Bolsa Família (7 por 100 habitantes), R$ 34,2 milhões em 2025</div><div class="r">MDS, 2025</div></div>
   </div>
+  <h3 style="margin-top:28px;font-size:19px">Do que vive a economia</h3>
+  <p class="sub" style="font-size:15px;color:var(--text-primary)">A dependência do emprego na indústria extrativa aumentou desde 2006.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Peso de cada setor na economia de Ouro Preto (% do valor adicionado)</h3><p class="sub">A indústria inclui a extração mineral.</p><div class="chart" id="cEcoVab"></div><div class="src"><span>IBGE, PIB dos Municípios · <a href="dados/vab_setores.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cEcoVab">Ver dados</button></div><div class="tablewrap" id="t-cEcoVab"></div></div>
+    <div class="card"><h3>Emprego na indústria extrativa (% do pessoal ocupado), 2006–2024</h3><div class="legend lg3"></div><div class="chart" id="cEmp"></div><div class="src"><span>Fonte: IBGE, Cadastro Central de Empresas</span><button class="linkbtn" data-table="cEmp">Ver dados</button></div><div class="tablewrap" id="t-cEmp"></div></div>
+  </div>
+  <div id="trabalho-renda">
+  <h3 style="margin-top:28px;font-size:19px">Trabalho e renda</h3>
+  <p class="sub" style="font-size:15px;color:var(--text-primary)">O emprego formal cresceu, mas o salário médio não: está praticamente parado há quase duas décadas. O PIB por habitante mede a riqueza que passa pelo município, não a renda de quem mora nele.</p>
   <div class="card" style="margin-bottom:16px"><h3>Trabalho e renda: antes e agora</h3><div id="cvTable" style="overflow-x:auto" tabindex="0" role="region" aria-label="Tabela: saúde, escola e renda"></div><p class="sub" style="margin-top:8px">O PIB por habitante saltou de R$ 42 mil (2019) para R$ 127 mil (2021) com o preço do minério e depois recuou: mede a riqueza que passa pelo município, não a renda de quem mora nele. Em termos reais, o PIB caiu 15% entre 2010–12 e 2021–23. O salário médio formal oscila entre 3,0 e 3,7 salários mínimos desde 2006.</p><div class="src"><span>IBGE Cidades@, Censo 2022, Cadastro Central de Empresas; PromoSAT-OP 2026, tabela 3.3</span></div></div>
   <div class="grid g2">
     <div class="card"><h3>Famílias no Bolsa Família por 100 habitantes, 2025</h3><div class="chart" id="cCvBolsa"></div><p class="sub">Pago por habitante: Ouro Preto R$ 439, Mariana R$ 699, Itabirito R$ 299. Em 2020, 22.817 ouro-pretanos, quase um terço da população, receberam o Auxílio Emergencial.</p><div class="src"><span>MDS; PromoSAT-OP 2026</span></div></div>
@@ -1205,10 +1217,12 @@
       <h3>Veja também</h3>
       <ul class="pt-list" style="margin-bottom:0">
         <li>Renda por cor ou raça e por sexo, e o índice de Gini, na aba <button class="linkbtn lk" data-goto="desigualdade">Desigualdade</button>.</li>
-        <li>O peso da mineração no emprego, mais abaixo nesta página.</li>
+        <li>O quanto a cidade depende da mineração, em <button class="linkbtn lk" data-goto="diversificacao">Diversificação econômica</button>.</li>
+        <li>O orçamento e os gastos da Prefeitura, em <button class="linkbtn lk" data-goto="financas">Finanças da Prefeitura</button>.</li>
         <li>O resumo de todas as dimensões em <button class="linkbtn lk" data-goto="qualidade">Qualidade de vida</button>.</li>
       </ul>
     </div>
+  </div>
   </div>
   <div id="salarios" style="margin-top:24px">
   <h3 style="margin-top:28px;font-size:19px">Quanto se ganha no trabalho formal: setor público e privado</h3>
@@ -1233,20 +1247,6 @@
       </ul>
       <p class="sub so-conv">Os empregadores e órgãos públicos estão convidados a comentar estes números. Respostas e correções serão publicadas aqui e no <button class="linkbtn lk" data-goto="correcoes">registro de correções</button>.</p>
       <div class="src"><span><a href="dados/salarios_rais.csv">RAIS agregada (CSV)</a> · <a href="dados/salarios_federais.csv">UFOP e IFMG pelo Portal da Transparência (CSV)</a> · método em scripts/gerar_salarios.py</span></div>
-    </div>
-  </div>
-  </div>
-  </div>
-  <h3 style="margin-top:28px;font-size:19px">Finanças municipais e emprego, comparadas com Mariana e Itabirito</h3>
-  <p class="sub" style="font-size:15px;color:var(--text-primary)">A receita da mineração (CFEM) cresce, mas o gasto com gestão ambiental de Ouro Preto ainda é uma fração do de Itabirito. A dependência do emprego na indústria extrativa também aumenta.</p>
-  <div class="grid g2">
-    <div class="card"><h3>Gasto com gestão ambiental por habitante (R$), 2015–2025</h3><div class="legend lg3"></div><div class="chart" id="cAmb"></div><div class="src"><span>Fonte: SICONFI/DCA e IBGE (população)</span><button class="linkbtn" data-table="cAmb">Ver dados</button></div><div class="tablewrap" id="t-cAmb"></div></div>
-    <div class="card"><h3>CFEM por habitante (R$), 2015–2025</h3><div class="legend lg3"></div><div class="chart" id="cCfem"></div><div class="src"><span>Fonte: SICONFI/DCA e IBGE (população)</span><button class="linkbtn" data-table="cCfem">Ver dados</button></div><div class="tablewrap" id="t-cCfem"></div></div>
-    <div class="card"><h3>Emprego na indústria extrativa (% do pessoal ocupado), 2006–2024</h3><div class="legend lg3"></div><div class="chart" id="cEmp"></div><div class="src"><span>Fonte: IBGE, Cadastro Central de Empresas</span><button class="linkbtn" data-table="cEmp">Ver dados</button></div><div class="tablewrap" id="t-cEmp"></div></div>
-    <div class="card">
-      <h3>2027: uma oportunidade</h3>
-      <p class="sub" style="font-size:14px;color:var(--text-primary)">A Lei nº 8.001/1990 recomenda aplicar pelo menos 20% da CFEM em diversificação econômica e desenvolvimento científico e tecnológico. Ouro Preto não publica a destinação da CFEM. Com a receita prevista para 2027, há espaço para investir em saneamento, recuperação de áreas degradadas, unidades de conservação e fiscalização.</p>
-      <div class="src"><span>Ver o capítulo 5 do relatório</span></div>
     </div>
   </div>
   </div>
@@ -1456,7 +1456,7 @@
         <li><b>Leis mais audaciosas:</b> criar distritos industriais e de serviços em áreas adequadas e fora das zonas de proteção; dar incentivos fiscais condicionados à ocupação regular do território e à geração de emprego fora da mineração; aprovar o fundo da CFEM, a atualização da planta de valores e instrumentos do Estatuto da Cidade contra a ocupação irregular, como o IPTU progressivo para terrenos ociosos em áreas com infraestrutura.</li>
       </ul>
     </div>
-    <div class="src"><span>PromoSAT-OP, a partir dos dados do <button class="linkbtn lk" data-goto="economia">tema Economia e finanças</button> (SICONFI/Tesouro Nacional). Os números de 2025 são da Declaração de Contas Anuais.</span></div>
+    <div class="src"><span>PromoSAT-OP, a partir dos dados do <button class="linkbtn lk" data-goto="financas">tema Finanças da Prefeitura</button> (SICONFI/Tesouro Nacional). Os números de 2025 são da Declaração de Contas Anuais.</span></div>
   </div>
 
   <div class="card so-atores" id="so-atores" style="margin-top:16px">
@@ -1690,7 +1690,7 @@
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/temas-cores.js?v=13"></script>
+<script src="js/temas-cores.js?v=14"></script>
 <script src="js/painel.js?v=17"></script>
 <script type="module">{const s=document.getElementById('v-mapa3d');let ok=false;const go=()=>{if(ok||!s.classList.contains('on'))return;ok=true;import('./js/maquete3d.js?v=13').then(m=>m.iniciar()).catch(e=>{const l=document.getElementById('m3Load');if(l)l.textContent='Não foi possível abrir a vista 3D neste navegador.';console.error(e);});};new MutationObserver(go).observe(s,{attributes:true,attributeFilter:['class']});go();}</script>
 <script src="js/mineracao.js"></script>
@@ -1706,17 +1706,17 @@
 <script src="js/destaque.js?v=6"></script>
 <script src="js/sobre-secoes.js?v=1"></script>
 <script src="js/contador.js?v=3"></script>
-<script src="js/glossario.js?v=11"></script>
+<script src="js/glossario.js?v=12"></script>
 <script src="js/temas2.js?v=1"></script>
 <script src="js/temas3.js?v=5"></script>
 <script src="js/solucoes.js?v=4"></script>
-<script src="js/economia.js?v=1"></script>
+<script src="js/economia.js?v=2"></script>
 <script src="js/salarios.js?v=6"></script>
 <script src="js/qualidade.js?v=4"></script>
 <script src="js/saude.js?v=5"></script>
 <script src="js/biofisico.js?v=10"></script>
 <script src="js/ar.js?v=1"></script>
-<script src="js/avaliacao.js?v=14"></script>
+<script src="js/avaliacao.js?v=15"></script>
 <script src="js/diversificacao.js?v=2"></script>
 <script src="js/iqa.js?v=1"></script>
 <script src="js/custos.js?v=3"></script>

@@ -1,4 +1,4 @@
-/* Tema Diversificação econômica: finanças públicas (SICONFI/DCA) e PIB por setor (IBGE). Atualiza sozinho com os CSVs. */
+/* Temas Finanças da Prefeitura e Economia, trabalho e renda: finanças públicas (SICONFI/DCA) e PIB por setor (IBGE). Atualiza sozinho com os CSVs. */
 (function(){
 var M=['Ouro Preto','Mariana','Itabirito'],COR={'Ouro Preto':'--s1','Mariana':'--s2','Itabirito':'--s3'};
 function num(v){return v===''||v==null?null:+v;}
@@ -32,12 +32,12 @@ function init(){if(!document.getElementById('v-economia'))return;
   var vs=[['Indústria (inclui mineração)','industria','--s1'],['Serviços','servicos','--s3'],['Administração pública','administracao_publica','--s2'],['Agropecuária','agropecuaria','--neutral']].map(function(k){return {name:k[0],color:k[2],values:vo.map(function(r){var t=+r.industria+ +r.servicos+ +r.administracao_publica+ +r.agropecuaria;return Math.round(+r[k[1]]/t*1000)/10;})};});
   if(va.length){lineChart('cEcoVab',{x:va,series:vs,directLabels:true,zero:true,yfmt:function(v){return nf(v,0)+'%';},tfmt:pct});seriesTable('cEcoVab',va,vs,function(v){return v==null?'–':pct(v);});}
   // destaques
-  var r0=row('Ouro Preto',ult),r1=row('Ouro Preto',ult-1),T=document.getElementById('ecoTiles');
+  var r0=row('Ouro Preto',ult),r1=row('Ouro Preto',ult-1),T=document.getElementById('finTiles'),TE=document.getElementById('ecoTiles');
   var ind=vs[0].values[vs[0].values.length-1],vaU=va[va.length-1];
   function t(v,l,r){return '<div class="tile"><div class="v">'+v+'</div><div class="l">'+l+'</div><div class="r">'+r+'</div></div>';}
   var cf=function(m){var r=row(m,ult);return r?nf(IND.cfem(r),1)+'%':'–';};
-  T.innerHTML=t(nf(ind,0)+'%','da economia de Ouro Preto vem da indústria, que inclui a mineração ('+vaU+')','IBGE, PIB dos Municípios')
-   +t(cf('Ouro Preto'),'da receita corrente da Prefeitura veio da CFEM em '+ult+'; em Mariana, '+cf('Mariana')+', e em Itabirito, '+cf('Itabirito'),'SICONFI/DCA')
+  if(TE)TE.insertAdjacentHTML('afterbegin',t(nf(ind,0)+'%','da economia de Ouro Preto vem da indústria, que inclui a mineração ('+vaU+')','IBGE, PIB dos Municípios'));
+  if(T)T.innerHTML=t(cf('Ouro Preto'),'da receita corrente da Prefeitura veio da CFEM em '+ult+'; em Mariana, '+cf('Mariana')+', e em Itabirito, '+cf('Itabirito'),'SICONFI/DCA')
    +t(nf(IND.poup(r0),1)+'%','da receita corrente líquida sobrou para investir em '+ult+' (poupança corrente); em '+(ult-1)+', '+nf(IND.poup(r1),1)+'%','SICONFI/DCA')
    +t('R$ '+nf(IND.inv(r0),0),'investidos por habitante em '+ult+'; em '+(ult-1)+', R$ '+nf(IND.inv(r1),0)+' (valores de '+ult+')','SICONFI/DCA; IBGE');
  });}
