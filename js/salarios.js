@@ -64,7 +64,7 @@ function altos(A){
  var tot=+T.de_10_mil_ou_mais,g=A.filter(function(r){return r.recorte==='grupo'&&r.de_10_mil_ou_mais!=='';}).sort(function(a,b){return b.de_10_mil_ou_mais-a.de_10_mil_ou_mais;});
  var mx=g.length?+g[0].de_10_mil_ou_mais:1;
  c.querySelector('.tiles').innerHTML=[['p90','10%'],['p95','5%'],['p99','1%']].map(function(p){return '<div class="tile"><div class="v">'+mil(+T[p[0]])+'</div><div class="l">ou mais: os '+p[1]+' mais altos</div><div class="r">MTE, RAIS '+T.ano+'</div></div>';}).join('');
- c.querySelector('.sl-fx').innerHTML='<table class="data"><thead><tr><th>Empregador ou setor</th><th style="text-align:right">Vínculos com R$ 10 mil ou mais</th><th style="text-align:right">Parte desses salários</th><th style="text-align:right">Parte dos vínculos do grupo</th></tr></thead><tbody>'+
+ c.querySelector('.sl-fx').innerHTML='<table class="data"><thead><tr><th>Empregador ou setor</th><th style="text-align:right">Vínculos de R$ 10 mil ou mais</th><th style="text-align:right">% do total</th><th style="text-align:right">% do grupo</th></tr></thead><tbody>'+
   g.map(function(r){var n=+r.de_10_mil_ou_mais;return '<tr><td>'+esc(r.categoria)+'</td><td class="n" style="background:color-mix(in srgb,var(--s1) '+Math.round(6+30*n/mx)+'%,transparent)">'+int(n)+'</td><td class="n">'+f1(n/tot*100)+'%</td><td class="n">'+f1(n/r.n*100)+'%</td></tr>';}).join('')+
   '<tr><td><b>Todos</b></td><td class="n"><b>'+int(tot)+'</b></td><td class="n">100%</td><td class="n">'+f1(tot/T.n*100)+'%</td></tr></tbody></table>';
  c.hidden=false;

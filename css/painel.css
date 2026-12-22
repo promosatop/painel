@@ -920,3 +920,4 @@ i.sl-mk{position:static;display:inline-block;margin:0 6px 0 2px;vertical-align:-
 @media(min-width:900px){#ec-geral>.grid{grid-template-columns:1fr 1fr}}
 #cmpPub th,#cmpPub td{text-align:left;padding:4px 18px 4px 0}
 @media(max-width:640px){.ec-nav{flex-wrap:wrap;gap:6px}.ec-nav button{font-size:13.5px;padding:7px 12px}}
+@media(max-width:640px){#slAltos .sl-fx table.data th,#slAltos .sl-fx table.data td{padding-left:6px;padding-right:6px;font-size:13px}#slAltos .sl-fx th{letter-spacing:0;text-transform:none}}
