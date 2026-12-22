@@ -154,6 +154,29 @@ else:
         if re.search(r"[\w.+-]+@[\w-]+\.[\w.]+|\(?\d{2}\)?\s?9?\d{4}-?\d{4}", texto):
             erro("relatos.csv", f"linha {i}: o resumo ou o encaminhamento parece conter e-mail ou telefone")
 
+# notícias do território: só título, veículo, data e link
+import json
+from datetime import date
+TEMAS_NOTICIAS = {"agua", "mineracao", "riscos", "vegetacao", "biodiversidade", "atrativos", "patrimonio", "urbanizacao", "energia", "ar", "economia", "populacao"}
+try:
+    vistos = set()
+    for i, item in enumerate(json.loads((DADOS / "noticias.json").read_text(encoding="utf-8"))["itens"], start=1):
+        if item["tema"] not in TEMAS_NOTICIAS:
+            erro("noticias.json", f"item {i}: tema desconhecido '{item['tema']}'")
+        if not item["noticias"]:
+            erro("noticias.json", f"item {i}: sem notícias")
+        for n in item["noticias"]:
+            if set(n) != {"titulo", "veiculo", "data", "url"} or not all(n.values()):
+                erro("noticias.json", f"item {i}: cada notícia deve ter só titulo, veiculo, data e url, todos preenchidos"); continue
+            date.fromisoformat(n["data"])
+            if not n["url"].startswith("https://"):
+                erro("noticias.json", f"item {i}: o link deve começar com https://")
+            if n["url"] in vistos:
+                erro("noticias.json", f"item {i}: link repetido ({n['url']})")
+            vistos.add(n["url"])
+except (OSError, ValueError, KeyError, TypeError) as e:
+    erro("noticias.json", f"arquivo ausente ou malformado ({e})")
+
 if erros:
     print("Problemas encontrados nos dados:\n")
     print("\n".join(" - " + e for e in erros))
