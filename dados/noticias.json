@@ -1,0 +1,138 @@
+{
+ "atualizado": "2026-12-22",
+ "itens": [
+  {
+   "tema": "agua",
+   "noticias": [
+    {
+     "titulo": "Moradores de Cachoeira do Campo fecham BR-356 em protesto por falta d’água",
+     "veiculo": "Jornal Geraes",
+     "data": "2026-12-22",
+     "url": "https://jornalgeraes.com.br/protesto-falta-dagua-em-cachoeira-do-campo/"
+    },
+    {
+     "titulo": "Após protesto na BR-356, Saneouro explica motivos da falta de água em Cachoeira do Campo",
+     "veiculo": "Radar Geral",
+     "data": "2026-12-22",
+     "url": "https://radargeral.com.br/br-356/apos-protesto-na-br-356-saneouro-explica-motivos-da-falta-de-agua-em-cachoeira-do-campo/"
+    }
+   ]
+  },
+  {
+   "tema": "agua",
+   "noticias": [
+    {
+     "titulo": "Alteração no contrato entre Saneouro e Prefeitura em 2023 suspendeu punições por metas de saneamento descumpridas em Ouro Preto",
+     "veiculo": "Mais Minas",
+     "data": "2026-12-22",
+     "url": "https://maisminas.com.br/noticias-de-ouro-preto/alteracao-no-contrato-entre-saneouro-e-prefeitura-em-2023-suspendeu-punicoes-por-metas-de-saneamento-descumpridas-em-ouro-preto/"
+    },
+    {
+     "titulo": "Prefeitura de Ouro Preto publica nota dizendo fiscalizar a Saneouro, mas omite que suspendeu punições à empresa em 2023",
+     "veiculo": "Mais Minas",
+     "data": "2026-12-22",
+     "url": "https://maisminas.com.br/noticias-de-ouro-preto/prefeitura-de-ouro-preto-publica-nota-dizendo-fiscalizar-a-saneouro-mas-omite-que-suspendeu-punicoes-a-empresa-em-2023/"
+    }
+   ]
+  },
+  {
+   "tema": "patrimonio",
+   "noticias": [
+    {
+     "titulo": "Igreja de São Francisco de Assis, em Ouro Preto, fecha por seis meses para obras de restauração; saiba o que será feito",
+     "veiculo": "Jornal Voz Ativa",
+     "data": "2026-12-22",
+     "url": "https://jornalvozativa.com/noticias/igreja-sao-francisco-de-assis-ouro-preto-fecha-restauracao/"
+    }
+   ]
+  },
+  {
+   "tema": "agua",
+   "noticias": [
+    {
+     "titulo": "MPF aciona a Justiça por superdosagem de produto químico na bacia do Rio Doce após desastre de Mariana (MG)",
+     "veiculo": "Jornal Voz Ativa",
+     "data": "2026-12-22",
+     "url": "https://jornalvozativa.com/noticias/mpf-acao-samarco-excesso-quimico-agua-pos-desastre-mariana/"
+    }
+   ]
+  },
+  {
+   "tema": "mineracao",
+   "noticias": [
+    {
+     "titulo": "Licença da Vale para descaracterização da barragem Doutor, em Antônio Pereira, será votada na quarta (23)",
+     "veiculo": "Mais Minas",
+     "data": "2026-12-21",
+     "url": "https://maisminas.com.br/noticias-de-ouro-preto/copam-vota-na-quarta-23-licenca-das-obras-de-descaracterizacao-da-barragem-doutor-em-antonio-pereira/"
+    }
+   ]
+  },
+  {
+   "tema": "riscos",
+   "noticias": [
+    {
+     "titulo": "Rua do Chá ganha nova estrutura para condução das águas da chuva em Lavras Novas",
+     "veiculo": "Prefeitura de Ouro Preto",
+     "data": "2026-12-21",
+     "url": "https://www.ouropreto.mg.gov.br/noticia/6002"
+    }
+   ]
+  },
+  {
+   "tema": "mineracao",
+   "noticias": [
+    {
+     "titulo": "Ouro Preto cobra R$ 60 milhões da Vale e denuncia pressão para desistir de ação na Inglaterra",
+     "veiculo": "Jornal Geraes",
+     "data": "2026-12-18",
+     "url": "https://jornalgeraes.com.br/ouro-preto-vale-mina-de-fabrica-pressao/"
+    }
+   ]
+  },
+  {
+   "tema": "mineracao",
+   "noticias": [
+    {
+     "titulo": "UFOP treina procuradores do MPF a monitorar a mineração, tendo o Botafogo como ponto de partida",
+     "veiculo": "Mais Minas",
+     "data": "2026-12-18",
+     "url": "https://maisminas.com.br/noticias-mg/ufop-treina-procuradores-do-mpf-a-monitorar-a-mineracao-tendo-o-botafogo-como-ponto-de-partida/"
+    }
+   ]
+  },
+  {
+   "tema": "energia",
+   "noticias": [
+    {
+     "titulo": "Plano de Ação Climática é oficializado em Ouro Preto",
+     "veiculo": "Jornal Geraes",
+     "data": "2026-12-18",
+     "url": "https://jornalgeraes.com.br/plano-de-acao-climatica-e-oficializado-em-ouro-preto/"
+    }
+   ]
+  },
+  {
+   "tema": "atrativos",
+   "noticias": [
+    {
+     "titulo": "Parque das Andorinhas atrai público de 57 cidades, seis países e movimenta mais de R$ 700 mil",
+     "veiculo": "Jornal Geraes",
+     "data": "2026-12-18",
+     "url": "https://jornalgeraes.com.br/arte-e-cultura-no-parque-das-andorinhas-ouro-preto/"
+    }
+   ]
+  },
+  {
+   "tema": "riscos",
+   "noticias": [
+    {
+     "titulo": "Ouro Preto: Morro da Forca recebe ordem de início e obra de R$ 26,6 milhões deve começar em 2027",
+     "veiculo": "Mais Minas",
+     "data": "2026-12-16",
+     "url": "https://maisminas.com.br/noticias-de-ouro-preto/ouro-preto-morro-da-forca-recebe-ordem-de-inicio-e-obra-de-r-266-milhoes-deve-comecar-em-2027/"
+    }
+   ]
+  }
+ ]
+}

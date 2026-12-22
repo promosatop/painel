@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="PromoSAT-OP">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/painel.css?v=105">
+<link rel="stylesheet" href="css/painel.css?v=106">
 <script type="importmap">{"imports":{"three":"./js/lib/three/three.module.js"}}</script>
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=2">
@@ -48,7 +48,7 @@
     <div class="tm" role="none">
       <button class="tm-btn" type="button" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" aria-controls="tmMenu" data-base="Temas">Temas <span aria-hidden="true">▾</span></button>
       <div class="tm-menu tm-mega" id="tmMenu" role="menu" hidden>
-        <div class="tm-top" role="presentation"><button role="menuitem" data-v="indicadores" aria-selected="false">Indicadores PER</button><span class="tm-topd">Os indicadores-chave de todos os temas, com metas e tendências</span><button role="menuitem" data-v="avaliacao" aria-selected="false">Avaliação integrada</button><span class="tm-topd">A sustentabilidade do território vista por várias metodologias</span></div>
+        <div class="tm-top" role="presentation"><button role="menuitem" data-v="indicadores" aria-selected="false">Indicadores PER</button><span class="tm-topd">Os indicadores-chave de todos os temas, com metas e tendências</span><button role="menuitem" data-v="avaliacao" aria-selected="false">Avaliação integrada</button><span class="tm-topd">A sustentabilidade do território vista por várias metodologias</span><button role="menuitem" data-v="noticias" aria-selected="false">Notícias do território</button><span class="tm-topd">O que a imprensa e os órgãos públicos publicaram, com os dados de cada tema</span></div>
         <div class="tm-col" role="presentation"><div class="tm-g" role="presentation">Natureza</div>
           <button role="menuitem" data-v="vegetacao" aria-selected="false">Vegetação</button>
           <button role="menuitem" data-v="biodiversidade" aria-selected="false">Flora e fauna</button>
@@ -123,6 +123,7 @@
     </div>
     <section class="dq" id="destaque" aria-label="Destaque do dia" aria-live="polite"></section>
   </div>
+  <section class="nt-ini" id="ntIni" aria-label="Notícias do território" hidden></section>
   <p class="pn-convite">Viu algo no território, como desmatamento, lixo, esgoto ou obra em área de risco? <button type="button" class="linkbtn lk" data-goto="participe">Conte para o PromoSAT-OP →</button> Os relatos verificados entram no mapa do painel.</p>
 
   <div class="card pn-res" id="tradeoff">
@@ -189,6 +190,16 @@
 </section>
 
 <!-- INDICADORES -->
+<section class="view" id="v-noticias">
+  <h2>Notícias do território</h2>
+  <p class="lead">O que a imprensa e os órgãos públicos publicaram sobre água, mineração, clima, patrimônio e outros temas socioambientais de Ouro Preto. Cada notícia leva ao texto original e aos dados do painel sobre o assunto.</p>
+  <div class="nt-fil" id="ntFil" role="group" aria-label="Filtrar por tema"></div>
+  <div id="ntLista"></div>
+  <div class="card">
+    <h3>Como as notícias são escolhidas</h3>
+    <p class="sub" style="margin:0">A equipe do PromoSAT-OP seleciona pelo tema e pelo território, não pela posição de quem publica. Quando há resposta da outra parte, ela aparece junto. Não entram crimes, disputas eleitorais, colunas de opinião nem conteúdo pago. A seleção não significa concordância com o conteúdo, que é de responsabilidade de cada veículo. Encontrou um erro ou um link quebrado? <button type="button" class="linkbtn lk" data-goto="correcoes" style="font-size:inherit">Avise a equipe</button>. <span id="ntAtu"></span></p>
+  </div>
+</section>
 <section class="view" id="v-indicadores">
   <h2>Indicadores do PromoSAT-OP</h2>
   <p class="lead">Os indicadores estão organizados em seis cadeias de causa e efeito, cada uma guiada por uma pergunta sobre Ouro Preto (por exemplo: <i>sobre o que a mineração avança, e os passivos estão sendo resolvidos?</i>). Em cada uma, a <b>pressão</b> mostra o que transforma o território, o <b>estado</b> mostra como ele está e a <b>resposta</b> mostra o que se faz a respeito. Cada indicador é avaliado em duas dimensões: a <b>situação</b> diante da referência e a <b>tendência</b> nos últimos 10 anos.</p>
@@ -1788,5 +1799,6 @@
 <script src="js/distritos.js?v=3"></script>
 <script src="js/bacias.js?v=4"></script>
 <script src="js/busca.js?v=1"></script>
+<script src="js/noticias.js?v=1"></script>
 </body>
 </html>
