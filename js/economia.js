@@ -43,3 +43,33 @@ function init(){if(!document.getElementById('v-economia'))return;
  });}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+/* Quantos trabalhadores há em cada setor: postos no município (IBGE, CEMPRE) e moradores ocupados (IBGE, Censo 2022). */
+(function(){
+var G=[['Mineração','B'],['Comércio e oficinas','G'],['Administração pública','O'],['Construção','F'],['Educação','P'],['Hotéis e restaurantes','I'],['Saúde e assistência','Q'],['Indústria (fábricas)','C'],['Finanças, imóveis e TI','JKL'],['Cultura e outros serviços','RS'],['Apoio a empresas','N'],['Transporte e correio','H'],['Serviços técnicos','M'],['Água, lixo e energia','DE'],['Agropecuária','A'],['Serviço doméstico','T']];
+function get(u){return fetch(u,{cache:'no-cache'}).then(function(r){return r.ok?r.text():'';}).then(function(t){return t?parseCSV(t):[];});}
+function soma(rs,secs,k){return rs.reduce(function(a,r){return a+(r.secao&&secs.indexOf(r.secao)>=0?+r[k]:0);},0);}
+function tot(rs,k){return rs.reduce(function(a,r){return a+ +r[k];},0);}
+function mil(v){return nf(v/1000,1)+' mil';}
+function init(){if(!document.getElementById('cTrab'))return;
+ Promise.all([get('dados/trabalhadores_setores.csv'),get('dados/trabalhadores_censo2022.csv')]).then(function(a){
+  var P=a[0],C=a[1];if(!P.length||!C.length)return;
+  var anos=[...new Set(P.map(function(r){return +r.ano;}))].sort(),ult=anos[anos.length-1];
+  var U=P.filter(function(r){return +r.ano===ult;}),T=tot(U,'pessoal_ocupado'),TC=tot(C,'moradores_ocupados'),TI=tot(C,'informais');
+  var pct=function(v,t){return nf(v/t*100,1)+'%';},desc=function(x,y){return y.v-x.v;};
+  // 1. postos de trabalho no município
+  var it=G.map(function(g){return {label:g[0],s:g[1],v:soma(U,g[1],'pessoal_ocupado'),e:soma(U,g[1],'assalariados')};}).filter(function(d){return d.v>0;}).sort(desc);
+  hbar('cTrab',{items:it,fmt:function(d){return nf(d.v,0);},tip:function(d){return '<b>'+d.label+', '+ult+'</b><br>'+nf(d.v,0)+' pessoas ('+pct(d.v,T)+' do total)<br>Empregados: '+nf(d.e,0)+'<br>Sócios e proprietários: '+nf(d.v-d.e,0);}});
+  TABLES['cTrab']=function(){return tableHTML(['Setor'].concat(anos,['% em '+ult,'Empregados em '+ult]),it.map(function(d){return [d.label].concat(anos.map(function(y){return nf(soma(P.filter(function(r){return +r.ano===y;}),d.s,'pessoal_ocupado'),0);}),[pct(d.v,T),nf(d.e,0)]);}).concat([['<b>Total</b>'].concat(anos.map(function(y){return nf(tot(P.filter(function(r){return +r.ano===y;}),'pessoal_ocupado'),0);}),['100%',nf(tot(U,'assalariados'),0)])]));};
+  // 2. moradores ocupados, com e sem registro
+  var item=function(l,v,i){return {label:l,v:v,i:i,parts:[{v:v-i,color:'--s1'},{v:i,color:'--s3'}]};};
+  var ic=G.map(function(g){return item(g[0],soma(C,g[1],'moradores_ocupados'),soma(C,g[1],'informais'));}).sort(desc);
+  var me=C.filter(function(r){return !r.secao;})[0];if(me)ic.push(item('Setor não identificado',+me.moradores_ocupados,+me.informais));
+  hbar('cTrabCenso',{items:ic,fmt:function(d){return nf(d.v,0);},tip:function(d){return '<b>'+d.label+', 2022</b><br>'+nf(d.v,0)+' moradores ('+pct(d.v,TC)+' do total)<br>Formais: '+nf(d.v-d.i,0)+'<br>Informais: '+nf(d.i,0)+' ('+nf(d.i/d.v*100,0)+'% do setor)';}});
+  TABLES['cTrabCenso']=function(){return tableHTML(['Setor','Moradores ocupados','% do total','Formais','Informais','Informais (% do setor)'],ic.concat([{label:'<b>Total</b>',v:TC,i:TI}]).map(function(d){return [d.label,nf(d.v,0),pct(d.v,TC),nf(d.v-d.i,0),nf(d.i,0),nf(d.i/d.v*100,0)+'%'];}));};
+  // textos
+  document.querySelectorAll('.tr-ano').forEach(function(e){e.textContent=ult;});
+  var n=function(d){return d.label.toLowerCase()+' ('+nf(d.v,0)+')';},idc=ic.filter(function(d){return d.label!=='Setor não identificado';});
+  document.getElementById('trabSint').innerHTML='Em '+ult+', <b>'+mil(T)+' pessoas</b> trabalhavam em empresas e órgãos públicos de Ouro Preto. Os maiores setores eram '+n(it[0])+', '+n(it[1])+', '+n(it[2])+' e '+n(it[3])+'. Quando se contam os moradores, inclusive os informais, a ordem muda: em 2022 eram <b>'+mil(TC)+' trabalhadores</b>, com '+n(idc[0])+', '+n(idc[1])+' e '+n(idc[2])+' à frente. Cerca de '+nf(TI/TC*100,0)+'% deles eram informais.';
+ });}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();

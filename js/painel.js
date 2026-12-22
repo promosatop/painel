@@ -49,7 +49,9 @@ function drawHbar(id){
   o.items.forEach((d,i)=>{const y=m.t+i*(bh+gap);
     const t=el('text',{x:m.l-10,y:y+bh/2+4,'text-anchor':'end','font-size':12.5,fill:css('--text-primary')},svg);t.textContent=d.label;
     const w=Math.max(X(d.v),2);
-    el('path',{d:`M${m.l},${y} h${Math.max(w-4,0)} q4,0 4,4 v${bh-8} q0,4 -4,4 h${-Math.max(w-4,0)} z`,fill:css(d.color||'--s1')},svg);
+    const bar=(x,w,cor)=>el('path',{d:`M${x},${y} h${Math.max(w-4,0)} q4,0 4,4 v${bh-8} q0,4 -4,4 h${-Math.max(w-4,0)} z`,fill:css(cor)},svg);
+    if(d.parts){const ps=d.parts.filter(p=>p.v>0);let x=m.l;ps.forEach((p,k)=>{const pw=X(p.v);if(k<ps.length-1)el('rect',{x,y,width:Math.max(pw-2,1),height:bh,fill:css(p.color)},svg);else bar(x,Math.max(pw,2),p.color);x+=pw;});}
+    else bar(m.l,w,d.color||'--s1');
     const v=el('text',{x:m.l+w+6,y:y+bh/2+4,'font-size':12.5,fill:css('--text-primary'),'font-weight':600,'font-variant-numeric':'tabular-nums'},svg);v.textContent=o.fmt(d);
     const hit=el('rect',{x:0,y:y-gap/2,width:W,height:bh+gap,fill:'transparent'},svg);
     hit.addEventListener('mousemove',e=>showTip(o.tip(d),e,host));hit.addEventListener('mouseleave',hideTip);

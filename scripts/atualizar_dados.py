@@ -11,7 +11,7 @@ substituídos automaticamente; se a fonte revisar um ano antigo, isso fica regis
 O resultado de cada fonte vai para dados/atualizacoes.csv, que a aba Sobre mostra.
 Dependências: shapely e pyproj (pip install shapely pyproj).
 """
-import csv, io, json, re, os, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request, zipfile
+import csv, functools, io, json, re, os, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request, zipfile
 from collections import Counter, defaultdict
 from datetime import datetime, timezone, timedelta
 
@@ -1899,9 +1899,10 @@ def _cempre_tabelas():
     return sorted(out, key=lambda m: int(m["periodicidade"]["inicio"]))
 
 
+@functools.lru_cache(maxsize=1)
 def _cempre_secoes():
-    """{(municipio, ano): {'po': {secao: v}, 'sal': {secao: v}, 'ul': {secao: v}}} com 'Total' entre as seções."""
-    dados = defaultdict(lambda: {"po": {}, "sal": {}, "ul": {}})
+    """{(municipio, ano): {'po': {secao: v}, 'as': {secao: v}, 'sal': {secao: v}, 'ul': {secao: v}}} com 'Total' entre as seções."""
+    dados = defaultdict(lambda: {"po": {}, "as": {}, "sal": {}, "ul": {}})
     for meta in _cempre_tabelas():
         tid = meta["id"]
         var = {}
@@ -1909,6 +1910,8 @@ def _cempre_secoes():
             n = norm(v["nome"])
             if n == "pessoal ocupado total":
                 var["po"] = v["id"]
+            elif n == "pessoal ocupado assalariado":
+                var["as"] = v["id"]
             elif n.startswith("salarios e outras remuneracoes") and "percentual" not in n:
                 var["sal"] = v["id"]
             elif n == "numero de unidades locais":
@@ -1931,6 +1934,27 @@ def _cempre_secoes():
                         except ValueError:
                             pass
     return dados
+
+
+def trabalhadores_setores():
+    """Pessoal ocupado por seção da CNAE em Ouro Preto. Só a série nova do CEMPRE (2022 em diante), que não é comparável à antiga."""
+    arq = "trabalhadores_setores.csv"
+    atual = ler(arq)
+    nomes = {r["secao"]: r["atividade"] for r in atual}
+    ultimo = max(int(r["ano"]) for r in atual)
+    novas, det = [], []
+    for (m, ano), d in sorted(_cempre_secoes().items()):
+        if m != "Ouro Preto" or ano <= ultimo or not d["po"].get("Total"):
+            continue
+        secs = [s for s in sorted(d["po"]) if s != "Total" and d["po"][s] > 0]
+        if sum(d["po"][s] for s in secs) != d["po"]["Total"] or any(s not in nomes or s not in d["as"] for s in secs):
+            raise ValueError(f"CEMPRE {ano}: seções não somam o total ou estão sob sigilo; conferir à mão")
+        novas += [{"municipio": m, "ano": ano, "secao": s, "atividade": nomes[s], "pessoal_ocupado": int(d["po"][s]),
+                   "assalariados": int(d["as"][s])} for s in secs]
+        det.append(f"{ano}: {int(d['po']['Total'])} pessoas")
+    if not novas:
+        return False, f"nada novo depois de {ultimo}"
+    return escrever(arq, list(atual[0]), atual + novas), "; ".join(det)
 
 
 def _comex_minerais():
@@ -2289,6 +2313,7 @@ FONTES = [
     ("Processos minerários da ANM (IDE-Sisema)", "mineracao_processos_anm_fase.csv", processos_anm),
     ("SICONFI/DCA (Tesouro) e estimativas de população (IBGE)", "financas_municipais.csv", financas),
     ("IBGE, Cadastro Central de Empresas", "emprego_industria_extrativa.csv", emprego),
+    ("IBGE, Cadastro Central de Empresas: trabalhadores por setor", "trabalhadores_setores.csv", trabalhadores_setores),
     ("SICONFI (receitas e despesas), IBGE (PIB por setor e IPCA)", "financas_publicas.csv", financas_publicas),
     ("CECAV/ICMBio, cavidades naturais (via IDE-Sisema)", "mapa_cavidades.json", cavidades),
     ("Igam, contaminação por tóxicos (via IDE-Sisema)", "contaminacao_toxicos_igam.csv", contaminacao_toxicos),

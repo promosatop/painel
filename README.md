@@ -71,7 +71,7 @@ Toda segunda-feira, às 6h17 (Brasília), o workflow **Atualizar dados** (`.gith
 
 - IDE-Sisema: barragens e processos minerários dentro do polígono oficial do município;
 - SICONFI/DCA (Tesouro Nacional) e estimativas de população do IBGE: gasto em gestão ambiental e CFEM por habitante;
-- IBGE, Cadastro Central de Empresas: emprego na indústria extrativa;
+- IBGE, Cadastro Central de Empresas: emprego na indústria extrativa e trabalhadores por setor;
 - Igam: Índice de Qualidade das Águas das estações no município; CECAV: cavidades naturais;
 - SICONFI/DCA: receitas por fonte e despesas por natureza dos três municípios (tema Diversificação econômica), com IPCA e PIB por setor do IBGE;
 
