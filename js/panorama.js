@@ -1,4 +1,4 @@
-/* Panorama: busca de endereço no topo e faixa "Agora em Ouro Preto" (dados ao vivo) */
+/* Panorama: faixa "Agora em Ouro Preto" (dados ao vivo) */
 (function(){
 function nf(v,d){return Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -24,8 +24,6 @@ function vivo(){if(feito)return;feito=true;
  .then(function(j){var lim=new Date();lim.setFullYear(lim.getFullYear()-1);var n=0,ha=0;(j.features||[]).forEach(function(f){var p=f.properties;if(new Date(p.detected_at)>=lim){n++;ha+=+p.area_ha||0;}});
   set('pnAlt',n?nf(n)+(n===1?' alerta':' alertas'):'Nenhum alerta',n?nf(ha,1)+' ha desmatados nos últimos 12 meses (MapBiomas Alerta)':'Nenhum alerta publicado nos últimos 12 meses');}).catch(function(){falha('pnAlt');});
 }
-function buscar(q){q=(q||'').trim();if(!q){document.getElementById('pnQ').focus();return;}location.hash='#mapa?q='+encodeURIComponent(q);}
-document.addEventListener('submit',function(e){if(e.target.id==='pnBusca'){e.preventDefault();buscar(document.getElementById('pnQ').value);}});
 document.addEventListener('click',function(e){if(e.target.closest('#pnFicha')){var i=document.getElementById('pnQ');window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){i.focus();},300);}});
 function check(){var s=document.getElementById('v-resumo');if(s&&s.classList.contains('on'))vivo();}
 window.addEventListener('load',function(){setTimeout(check,300);});window.addEventListener('hashchange',function(){setTimeout(check,100);});setInterval(check,2000);

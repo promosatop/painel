@@ -251,8 +251,9 @@ export async function iniciar(){
  const contornos=()=>{gLim.visible=chk('m3_limite'); gSub.visible=chk('m3_subbacias'); gRio.visible=chk('m3_rios');};
  const ro=$('m3Readout'); let job=0, fc=null, fcx=null, mask=null;
  async function paint(){ const my=++job; ro.textContent='Montando as camadas…';
-  const cores=chk('m3_uso')||chk('m3_urb');
-  await img('f_'+fundo+'.jpg'); for(const o of OV)if(chk('m3'+o.slice(1)))await img(o+'.png');
+  // o fundo e as camadas podem mudar enquanto as imagens baixam: guarda o que valia ao começar
+  const cores=chk('m3_uso')||chk('m3_urb'), sobre=OV.filter(o=>chk('m3'+o.slice(1)));
+  const fim=await img('f_'+fundo+'.jpg'); for(const o of sobre)await img(o+'.png');
   if(cores)await Promise.all(USO.map(data));
   if(my!==job)return;
   // fora da moldura das bacias, o mesmo relevo do entorno; dentro, o fundo escolhido
@@ -261,7 +262,7 @@ export async function iniciar(){
    const mb=await img('mascara_moldura.png'), mc=document.createElement('canvas'); mc.width=mb.width; mc.height=mb.height; const mcx=mc.getContext('2d',{willReadFrequently:true}); mcx.drawImage(mb,0,0);
    const md=mcx.getImageData(0,0,mc.width,mc.height); for(let k=0;k<md.data.length;k+=4){md.data[k+3]=md.data[k]>200?255:0;} mcx.putImageData(md,0,0); mask=mc;}
   tcx.drawImage(eim,(M.x0-E.x0)/100,(E.y1-M.y1)/100,(M.x1-M.x0)/100,(M.y1-M.y0)/100,0,0,tc.width,tc.height);
-  fcx.globalCompositeOperation='copy'; fcx.drawImage(cache['f_'+fundo+'.jpg'],0,0); fcx.globalCompositeOperation='destination-in'; fcx.drawImage(mask,0,0,fc.width,fc.height);
+  fcx.globalCompositeOperation='copy'; fcx.drawImage(fim,0,0); fcx.globalCompositeOperation='destination-in'; fcx.drawImage(mask,0,0,fc.width,fc.height);
   tcx.drawImage(fc,0,0);
   // satélite por cima do fundo, com a opacidade escolhida (dentro e no entorno)
   const sa=chk('m3Sat')?+$('m3SatOp').value/100:0;
@@ -278,7 +279,7 @@ export async function iniciar(){
     else if(U){const v=ua[k]; if(v&&en[v])c=col[v];}
     if(c){q[k]=c[0]; q[k+1]=c[1]; q[k+2]=c[2]; q[k+3]=Math.round(255*(0.78*w+0.12));}}
    vcx.putImageData(im,0,0);}
-  let temOv=cores; for(const o of OV)if(chk('m3'+o.slice(1))){vcx.drawImage(cache[o+'.png'],0,0); temOv=true;}
+  let temOv=cores; for(const o of sobre){vcx.drawImage(cache[o+'.png'],0,0); temOv=true;}
   contornos(); ovl.visible=temOv; vtx.needsUpdate=true; tick=0;
   tx.needsUpdate=true; mat.needsUpdate=true; if(ro.textContent==='Montando as camadas…')ro.textContent=matchMedia('(pointer:coarse)').matches?'Um dedo gira; dois dedos movem e aproximam. Toque no relevo para ver a altitude.':'Arraste para girar, clique com o botão direito e arraste para mover o mapa, role para aproximar. Clique no relevo para ver a altitude.';}
  const ul=$('m3Cls');
