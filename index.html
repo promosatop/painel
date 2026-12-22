@@ -963,7 +963,7 @@
   <div class="tiles">
     <div class="tile"><div class="v">66,8</div><div class="l">pontos no Índice de Progresso Social (0 a 100): 378º lugar entre 5.570 municípios, atrás de Ouro Branco e Congonhas</div><div class="r">IPS Brasil 2026</div></div>
     <div class="tile"><div class="v">10,2</div><div class="l">mortes de bebês por mil nascidos vivos (2023–2025); eram 15,0 em 2018–2020</div><div class="r">DATASUS, via IBGE · <button class="linkbtn lk" data-goto="saude">ver em Saúde</button></div></div>
-    <div class="tile"><div class="v">3,2 SM</div><div class="l">de salário médio no emprego formal em 2023, menos que os 3,4 de 2006</div><div class="r">IBGE, Cadastro Central de Empresas · <button class="linkbtn lk" data-goto="trabalho-renda">ver em Economia</button></div></div>
+    <div class="tile"><div class="v">3,2 SM</div><div class="l">de salário médio no emprego formal em 2023, menos que os 3,4 de 2006 (o IBGE mudou o método em 2022; comparação aproximada)</div><div class="r">IBGE, Cadastro Central de Empresas · <button class="linkbtn lk" data-goto="trabalho-renda">ver em Economia</button></div></div>
     <div class="tile"><div class="v">≈ 3.000</div><div class="l">pessoas vivem em áreas de risco geológico alto ou muito alto</div><div class="r">Serviço Geológico do Brasil, 2021</div></div>
   </div>
   <div class="card" style="margin-bottom:16px"><h3>O placar: o que melhorou, o que não</h3><div id="qvTable" style="overflow-x:auto" tabindex="0" role="region" aria-label="Placar da qualidade de vida"></div><div class="src"><span>Fontes indicadas em cada linha · <a href="dados/qualidade_vida.csv">baixar dados (CSV)</a> · detalhes em <button class="linkbtn lk" data-goto="saude">Saúde</button>, <button class="linkbtn lk" data-goto="seguranca">Segurança pública</button> e <button class="linkbtn lk" data-goto="energia">Energia e emissões</button></span></div></div>
@@ -1197,7 +1197,7 @@
   <h2>Economia, trabalho e renda</h2>
   <p class="lead">A economia de Ouro Preto depende da mineração. Esta página mostra o peso de cada setor, como andam o emprego e a renda e quanto se ganha no trabalho formal, comparando com Mariana e Itabirito. Para o orçamento municipal, veja <button class="linkbtn lk" data-goto="financas">Finanças da Prefeitura</button>.</p>
   <div class="tiles" id="ecoTiles">
-    <div class="tile"><div class="v">3,2 SM</div><div class="l">de salário médio no emprego formal em 2023, menos que os 3,4 de 2006</div><div class="r">IBGE, Cadastro Central de Empresas</div></div>
+    <div class="tile"><div class="v">3,2 SM</div><div class="l">de salário médio no emprego formal em 2023, menos que os 3,4 de 2006 (o IBGE mudou o método em 2022; comparação aproximada)</div><div class="r">IBGE, Cadastro Central de Empresas</div></div>
     <div class="tile"><div class="v">28,1 mil</div><div class="l">pessoas ocupadas em empresas e órgãos públicos em 2024; eram 23,7 mil em 2022</div><div class="r">IBGE, Cadastro Central de Empresas</div></div>
     <div class="tile"><div class="v">5.436</div><div class="l">famílias recebem o Bolsa Família (7 por 100 habitantes), R$ 34,2 milhões em 2025</div><div class="r">MDS, 2025</div></div>
   </div>
@@ -1205,7 +1205,7 @@
   <p class="sub" style="font-size:15px;color:var(--text-primary)">A dependência do emprego na indústria extrativa aumentou desde 2006.</p>
   <div class="grid g2">
     <div class="card"><h3>Peso de cada setor na economia de Ouro Preto (% do valor adicionado)</h3><p class="sub">A indústria inclui a extração mineral.</p><div class="chart" id="cEcoVab"></div><div class="src"><span>IBGE, PIB dos Municípios · <a href="dados/vab_setores.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cEcoVab">Ver dados</button></div><div class="tablewrap" id="t-cEcoVab"></div></div>
-    <div class="card"><h3>Emprego na indústria extrativa (% do pessoal ocupado), 2006–2024</h3><div class="legend lg3"></div><div class="chart" id="cEmp"></div><div class="src"><span>Fonte: IBGE, Cadastro Central de Empresas</span><button class="linkbtn" data-table="cEmp">Ver dados</button></div><div class="tablewrap" id="t-cEmp"></div></div>
+    <div class="card"><h3>Emprego na indústria extrativa (% do pessoal ocupado), 2006–2024</h3><div class="legend lg3"></div><div class="chart" id="cEmp"></div><p class="sub">O IBGE mudou o método em 2022 e iniciou uma nova série. Compare com cautela os anos até 2021 com os de 2022 em diante.</p><div class="src"><span>Fonte: IBGE, Cadastro Central de Empresas</span><button class="linkbtn" data-table="cEmp">Ver dados</button></div><div class="tablewrap" id="t-cEmp"></div></div>
   </div>
   <div id="trabalhadores">
   <h3 style="margin-top:28px;font-size:19px">Quantos trabalhadores há em cada setor</h3>
@@ -1226,7 +1226,7 @@
   <div id="trabalho-renda">
   <h3 style="margin-top:28px;font-size:19px">Trabalho e renda</h3>
   <p class="sub" style="font-size:15px;color:var(--text-primary)">O emprego formal cresceu, mas o salário médio não: está praticamente parado há quase duas décadas. O PIB por habitante mede a riqueza que passa pelo município, não a renda de quem mora nele.</p>
-  <div class="card" style="margin-bottom:16px"><h3>Trabalho e renda: antes e agora</h3><div id="cvTable" style="overflow-x:auto" tabindex="0" role="region" aria-label="Tabela: saúde, escola e renda"></div><p class="sub" style="margin-top:8px">O PIB por habitante saltou de R$ 42 mil (2019) para R$ 127 mil (2021) com o preço do minério e depois recuou: mede a riqueza que passa pelo município, não a renda de quem mora nele. Em termos reais, o PIB caiu 15% entre 2010–12 e 2021–23. O salário médio formal oscila entre 3,0 e 3,7 salários mínimos desde 2006.</p><div class="src"><span>IBGE Cidades@, Censo 2022, Cadastro Central de Empresas; PromoSAT-OP 2026, tabela 3.3</span></div></div>
+  <div class="card" style="margin-bottom:16px"><h3>Trabalho e renda: antes e agora</h3><div id="cvTable" style="overflow-x:auto" tabindex="0" role="region" aria-label="Tabela: saúde, escola e renda"></div><p class="sub" style="margin-top:8px">O PIB por habitante saltou de R$ 42 mil (2019) para R$ 127 mil (2021) com o preço do minério e depois recuou: mede a riqueza que passa pelo município, não a renda de quem mora nele. Em termos reais, o PIB caiu 15% entre 2010–12 e 2021–23. O salário médio formal oscila entre 3,0 e 3,7 salários mínimos desde 2006. O IBGE mudou o método do Cadastro Central de Empresas em 2022, por isso a comparação do salário com os anos anteriores é aproximada.</p><div class="src"><span>IBGE Cidades@, Censo 2022, Cadastro Central de Empresas; PromoSAT-OP 2026, tabela 3.3</span></div></div>
   <div class="grid g2">
     <div class="card"><h3>Famílias no Bolsa Família por 100 habitantes, 2025</h3><div class="chart" id="cCvBolsa"></div><p class="sub">Pago por habitante: Ouro Preto R$ 439, Mariana R$ 699, Itabirito R$ 299. Em 2020, 22.817 ouro-pretanos, quase um terço da população, receberam o Auxílio Emergencial.</p><div class="src"><span>MDS; PromoSAT-OP 2026</span></div></div>
     <div class="card">
