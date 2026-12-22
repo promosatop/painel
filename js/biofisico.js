@@ -25,7 +25,7 @@ function energia(){Promise.all([get('dados/energia_gd.csv'),get('dados/energia_g
   tiles+=tile(nf(+u.w_por_hab,0)+' W','de geração distribuída por habitante ao fim de '+u.ano+(ma&&it?'; Mariana tem '+nf(+ma.w_por_hab,0)+' W e Itabirito, '+nf(+it.w_por_hab,0)+' W':''),'ANEEL e IBGE');
   ler+='<li>A geração distribuída começou a crescer em Ouro Preto por volta de 2019. O ano com mais instalações foi '+pico.ano+', com '+nf(+pico.novas,0)+' novos sistemas'+(+pico.ano===2022?', na corrida para manter as regras antigas de compensação de energia antes da Lei nº 14.300/2022 valer':'')+'. Hoje há '+nf(+ua.instalacoes,0)+' sistemas conectados.</li>';
   if(ma&&it){var cmp=function(a,b,n){return (a>b*1.05?'mais que ':(a<b*0.95?'menos que ':'quase o mesmo que '))+n;};
-   ler+='<li>Por habitante, Ouro Preto tem '+cmp(+u.w_por_hab,+ma.w_por_hab,'Mariana')+' e '+cmp(+u.w_por_hab,+it.w_por_hab,'Itabirito')+'. A maior parte da potência está em residências; comércio e indústria vêm em seguida.</li>';}
+   ler+='<li>Por habitante, Ouro Preto tem '+cmp(+u.w_por_hab,+ma.w_por_hab,'Mariana')+' e '+cmp(+u.w_por_hab,+it.w_por_hab,'Itabirito')+'. As residências têm a maior fatia da potência, quase metade; comércio e indústria vêm em seguida.</li>';}
  }
  if(cl.length){var c=cl.filter(function(r){return r.classe.indexOf('fonte:')<0&&+r.kw>0;});
   hbar('cEnCls',{items:c.map(function(r){return {label:r.classe,v:+r.kw,n:+r.instalacoes};}),fmt:function(d){return nf(d.v,0)+' kW';},tip:function(d){return '<b>'+esc(d.label)+'</b><br>'+nf(d.v,1)+' kW · '+nf(d.n,0)+' instalações';}});
