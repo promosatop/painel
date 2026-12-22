@@ -11,7 +11,7 @@ substituídos automaticamente; se a fonte revisar um ano antigo, isso fica regis
 O resultado de cada fonte vai para dados/atualizacoes.csv, que a aba Sobre mostra.
 Dependências: shapely e pyproj (pip install shapely pyproj).
 """
-import csv, functools, io, json, re, os, signal, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request, zipfile
+import csv, functools, io, json, re, os, signal, socket, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request, zipfile
 from collections import Counter, defaultdict
 from datetime import datetime, timezone, timedelta
 
@@ -32,16 +32,38 @@ class TempoEsgotado(BaseException):
 LIMITE_FONTE = 8 * 60   # segundos por fonte
 LIMITE_TOTAL = 45 * 60  # depois disso, as fontes restantes ficam para a semana seguinte
 SEM_RESPOSTA = {}       # servidor -> erro; quem não respondeu uma vez não é esperado de novo nesta execução
+ALCANCADOS = set()      # servidores que aceitaram conexão nesta execução
 
 
 def _servidor(url):
     return urllib.parse.urlsplit(url).netloc
 
 
-def get(url, timeout=180, tentativas=3):
+def _confere_servidor(url):
+    """Na primeira consulta a cada servidor, vê em segundos se ele aceita conexão. Sem isso, um servidor
+    fora do ar segura cada fonte por minutos e as seguintes ficam sem tempo."""
     srv = _servidor(url)
+    if srv not in SEM_RESPOSTA and srv not in ALCANCADOS:
+        u = urllib.parse.urlsplit(url)
+        if not urllib.request.getproxies().get(u.scheme):  # atrás de proxy, a conexão direta não vale como teste
+            for i in range(3):
+                try:
+                    socket.create_connection((u.hostname, u.port or (443 if u.scheme == "https" else 80)), timeout=15).close()
+                    break
+                except OSError as e:
+                    if i == 2:
+                        SEM_RESPOSTA[srv] = f"não aceitou conexão: {e}"[:80]
+                    else:
+                        time.sleep(10)
+        if srv not in SEM_RESPOSTA:
+            ALCANCADOS.add(srv)
     if srv in SEM_RESPOSTA:
         raise ConnectionError(f"{srv} já falhou nesta execução ({SEM_RESPOSTA[srv]})")
+
+
+def get(url, timeout=180, tentativas=3):
+    srv = _servidor(url)
+    _confere_servidor(url)
     for i in range(tentativas):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
@@ -914,6 +936,7 @@ def overpass(q, tentativas=7):
     for i in range(tentativas):
         for u in OVERPASS:
             try:
+                _confere_servidor(u)
                 req = urllib.request.Request(u, data=urllib.parse.urlencode({"data": q}).encode(), headers=UA)
                 with urllib.request.urlopen(req, timeout=300) as r:
                     t = r.read().decode("utf-8")
@@ -1453,6 +1476,7 @@ def _tabnet(defi, sels, linha, coluna, incremento, arquivos, filtros):
                 campos.append((nome, v))
     campos += [("formato", "prn"), ("mostre", "Mostra")]
     corpo = urllib.parse.urlencode(campos, encoding="latin-1").encode("ascii")
+    _confere_servidor(TABNET)
     for i in range(3):
         try:
             req = urllib.request.Request(TABNET + "tabcgi.exe?" + defi, data=corpo, headers=UA)
