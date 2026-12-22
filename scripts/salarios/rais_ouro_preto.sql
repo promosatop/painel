@@ -4,7 +4,7 @@
 -- Uso: console.cloud.google.com/bigquery > colar > Executar > Salvar resultados > CSV
 --      Salvar como rais_salarios_agregado.csv em /10_Painel/salarios/ do projeto.
 -- Repositório: scripts/salarios/rais_ouro_preto.sql; depois rode scripts/gerar_salarios.py --rais.
--- Medida: remuneração de dezembro (R$ nominais) dos vínculos ativos em 31/12,
+-- Medida: remuneração média mensal no ano (R$ nominais) dos vínculos ativos em 31/12,
 --         com 30 h semanais ou mais (jornada comparável). Também por hora.
 --         O recorte professores_40h usa todas as jornadas, padronizadas a 40 h.
 
@@ -12,9 +12,9 @@ WITH base AS (
   SELECT
     CAST(ano AS INT64) AS ano,
     CASE id_municipio WHEN '3146107' THEN 'Ouro Preto' WHEN '3140001' THEN 'Mariana' WHEN '3131901' THEN 'Itabirito' END AS municipio,
-    SAFE_CAST(valor_remuneracao_dezembro AS FLOAT64) AS rem,
+    SAFE_CAST(valor_remuneracao_media AS FLOAT64) AS rem,
     SAFE_CAST(quantidade_horas_contratadas AS FLOAT64) AS horas,
-    CAST(natureza_juridica AS STRING) AS nj,
+    IFNULL(CAST(natureza_juridica AS STRING), '') AS nj,
     SUBSTR(CAST(cnae_2 AS STRING), 1, 2) AS div,
     SUBSTR(CAST(cbo_2002 AS STRING), 1, 4) AS cbo4,
     SUBSTR(CAST(cbo_2002 AS STRING), 1, 1) AS cbo1,

@@ -7,8 +7,8 @@ Entradas
      baixado aqui. Usado só para UFOP e IFMG (campus Ouro Preto).
 
 Saídas (sem nomes, CPF ou matrícula; grupos com menos de 10 pessoas são omitidos)
-  dados/salarios_rais.csv     mediana, P25, P75 e média por recorte (RAIS)
-  dados/salarios_altos.csv    percentis 90, 95 e 99 e vínculos por faixa a partir de R$ 10 mil (RAIS,
+  dados/salarios_rais.csv     mediana, P25, P75 e média por recorte (RAIS, remuneração média mensal no ano)
+  dados/salarios_altos.csv    percentis 90, 95 e 99 e vínculos de R$ 10 mil ou mais por grupo (RAIS,
                               consulta scripts/salarios/rais_altos_ouro_preto.sql, em --altos)
   dados/salarios_judiciario.csv juízes de primeiro grau do TJMG em todo o estado (DadosJusBr, em --tjmg)
   dados/salarios_federais.csv P10, P25, mediana, P75, P90 e média por carreira (docentes e
@@ -25,6 +25,7 @@ import pandas as pd
 AQUI = os.path.dirname(os.path.abspath(__file__))
 DADOS = os.path.join(AQUI, '..', 'dados')
 N_MIN = 10
+ANO_ALTOS = 2025  # o mesmo ano do filtro em rais_altos_ouro_preto.sql
 DOCENTES, TAES = 'Docentes', 'Técnicos-administrativos em educação'
 TJMG_URL = 'https://dadosjusbr-public.s3.amazonaws.com/tjmg/datapackage/tjmg-{}.zip'
 SIAPE_URL = 'https://dadosabertos-download.cgu.gov.br/PortalDaTransparencia/saida/servidores/{}_Servidores_SIAPE.zip'
@@ -43,10 +44,13 @@ def rais(caminho):
 
 def altos(caminho):
     t = pd.read_csv(caminho)
-    cont = t[t.recorte.eq('faixa')].valor.dropna()
+    t = t[t.medida.eq('media_ano') & t.recorte.isin(['total', 'grupo'])]
     # A consulta já omite as contagens pequenas; aqui só se confere antes de gravar
-    if (cont < 20).any():
+    if (t[['n', 'de_10_mil_ou_mais']].min() < 20).any():
         raise SystemExit('Há contagem abaixo de 20 vínculos: não publicar.')
+    t.insert(1, 'ano', ANO_ALTOS)
+    t = t[['recorte', 'ano', 'categoria', 'n', 'mediana', 'p90', 'p95', 'p99', 'de_10_mil_ou_mais']]
+    t['de_10_mil_ou_mais'] = t.de_10_mil_ou_mais.astype('Int64')
     t.to_csv(os.path.join(DADOS, 'salarios_altos.csv'), index=False)
     print('salarios_altos.csv:', len(t), 'linhas')
 

@@ -58,19 +58,15 @@ function tabela(id,head,rows){var t=document.getElementById(id);if(!t)return;
 function lt(r,lab){return [esc(lab),int(r.n),has(r,'p10')?brl(r.p10):'–',brl(r.p25),brl(r.mediana),brl(r.p75),has(r,'p90')?brl(r.p90):'–',brl(r.media)];}
 var HEAD=['Grupo','Vínculos','P10','P25','Mediana','P75','P90','Média'];
 function opc(u){return fetch(u,{cache:'no-cache'}).then(function(r){return r.ok?r.text():'';}).catch(function(){return '';});}
-/* Salários mais altos: percentis e vínculos por faixa e setor; célula vazia = menos de 20 vínculos */
+/* Salários mais altos: percentis e vínculos de R$ 10 mil ou mais por grupo */
 function altos(A){
- var c=document.getElementById('slAltos');if(!c||!A.length)return;
- var FX=['10 a 15 mil','15 a 20 mil','20 a 30 mil','30 mil ou mais'],v=function(r,cat,f){return A.filter(function(x){return x.recorte===r&&x.categoria===cat&&(f==null||x.faixa===f);})[0];};
- var t=[['P90','10%'],['P95','5%'],['P99','1%']].map(function(p){var x=v('percentil',p[0]);return x?'<div class="tile"><div class="v">'+mil(+x.valor)+'</div><div class="l">ou mais: os '+p[1]+' mais altos</div><div class="r">MTE, RAIS '+x.ano+'</div></div>':'';}).join('');
- var g=[];A.forEach(function(x){if(x.recorte==='faixa'&&g.indexOf(x.categoria)<0)g.push(x.categoria);});
- var n=function(k,f){var x=v('faixa',k,f);return x&&x.valor!==''&&x.valor!=null?+x.valor:null;};
- var soma=function(k){return FX.reduce(function(s,f){return s+(n(k,f)||0);},0);};
- g=g.filter(function(k){return soma(k)>0;}).sort(function(a,b){return soma(b)-soma(a);});
- var mx=Math.max.apply(null,g.map(function(k){return Math.max.apply(null,FX.map(function(f){return n(k,f)||0;}));}));
- c.querySelector('.tiles').innerHTML=t;
- c.querySelector('.sl-fx').innerHTML='<table class="data"><thead><tr><th>Vínculos por faixa (R$ por mês)</th>'+FX.map(function(f){return '<th style="text-align:right">'+f+'</th>';}).join('')+'</tr></thead><tbody>'+
-  g.map(function(k){return '<tr><td>'+esc(k)+'</td>'+FX.map(function(f){var x=n(k,f);return '<td class="n" style="background:color-mix(in srgb,var(--s1) '+(x?Math.round(6+30*x/mx):0)+'%,transparent)">'+(x==null?'<span class="sub">menos de 20</span>':int(x))+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';
+ var c=document.getElementById('slAltos'),T=A.filter(function(r){return r.recorte==='total';})[0];if(!c||!T)return;
+ var tot=+T.de_10_mil_ou_mais,g=A.filter(function(r){return r.recorte==='grupo'&&r.de_10_mil_ou_mais!=='';}).sort(function(a,b){return b.de_10_mil_ou_mais-a.de_10_mil_ou_mais;});
+ var mx=g.length?+g[0].de_10_mil_ou_mais:1;
+ c.querySelector('.tiles').innerHTML=[['p90','10%'],['p95','5%'],['p99','1%']].map(function(p){return '<div class="tile"><div class="v">'+mil(+T[p[0]])+'</div><div class="l">ou mais: os '+p[1]+' mais altos</div><div class="r">MTE, RAIS '+T.ano+'</div></div>';}).join('');
+ c.querySelector('.sl-fx').innerHTML='<table class="data"><thead><tr><th>Empregador ou setor</th><th style="text-align:right">Vínculos com R$ 10 mil ou mais</th><th style="text-align:right">Parte desses salários</th><th style="text-align:right">Parte dos vínculos do grupo</th></tr></thead><tbody>'+
+  g.map(function(r){var n=+r.de_10_mil_ou_mais;return '<tr><td>'+esc(r.categoria)+'</td><td class="n" style="background:color-mix(in srgb,var(--s1) '+Math.round(6+30*n/mx)+'%,transparent)">'+int(n)+'</td><td class="n">'+f1(n/tot*100)+'%</td><td class="n">'+f1(n/r.n*100)+'%</td></tr>';}).join('')+
+  '<tr><td><b>Todos</b></td><td class="n"><b>'+int(tot)+'</b></td><td class="n">100%</td><td class="n">'+f1(tot/T.n*100)+'%</td></tr></tbody></table>';
  c.hidden=false;
 }
 function go(){
@@ -106,7 +102,7 @@ function go(){
   tabela('t-slCargo',['Cargo','Setor','Vínculos','P25','Mediana','P75'],pares.reduce(function(a,p){[['Público',p.pub],['Privado',p.priv]].forEach(function(z){a.push([esc(p.label),z[0],int(z[1].n),brl(z[1].p25),brl(z[1].mediana),brl(z[1].p75)]);});return a;},[]));
   // ---- por empregador e setor
   var ifmg=F.filter(function(r){return r.orgao==='IFMG, campus Ouro Preto'&&r.cargo==='Todos os cargos';})[0];
-  var P=qa('grupo').filter(function(r){return !/^Privado/.test(r.categoria)&&!/Câmara|outros$/.test(r.categoria);}).map(function(r){return {label:NOMEPUB[r.categoria]||r.categoria,setor:'Público',r:r,tit:(NOMEPUB[r.categoria]||r.categoria)+' (RAIS, dez/'+ano+')'};});
+  var P=qa('grupo').filter(function(r){return !/^Privado/.test(r.categoria)&&!/Câmara|outros$/.test(r.categoria);}).map(function(r){return {label:NOMEPUB[r.categoria]||r.categoria,setor:'Público',r:r,tit:(NOMEPUB[r.categoria]||r.categoria)+' (RAIS, média de '+ano+')'};});
   if(ifmg)P.push({label:'IFMG, campus Ouro Preto*',setor:'Público',r:ifmg,tit:'IFMG, campus Ouro Preto (Portal da Transparência, '+ifmg.referencia.split('-').reverse().join('/')+')'});
   P.sort(function(x,y){return y.r.mediana-x.r.mediana;});
   var V=qa('grupo').filter(function(r){return /^Privado/.test(r.categoria);}).sort(function(x,y){return y.mediana-x.mediana;}).map(function(r){var l=r.categoria==='Privado sem fins lucrativos'?'Entidades sem fins lucrativos':r.categoria.replace(/^Privado: /,'');l=l.charAt(0).toUpperCase()+l.slice(1);return {label:l,setor:'Privado',r:r,tit:l+' (setor privado)'};});
