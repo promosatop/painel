@@ -15,10 +15,10 @@ function int(v){return Math.round(v).toLocaleString('pt-BR');}
 function f1(v){return v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function has(r,k){return r[k]!==''&&r[k]!=null&&!isNaN(r[k]);}
-function tipHTML(r,tit){return '<b>'+esc(tit)+'</b><br>Mediana: '+brl(r.mediana)+'<br>Metade do meio: '+brl(r.p25)+' a '+brl(r.p75)+
- (has(r,'p10')?'<br>8 em cada 10: '+brl(r.p10)+' a '+brl(r.p90):'')+'<br>Média: '+brl(r.media)+'<br>'+int(r.n)+' vínculos';}
+function tipHTML(r,tit,un){return '<b>'+esc(tit)+'</b><br>Mediana: '+brl(r.mediana)+'<br>Metade do meio: '+brl(r.p25)+' a '+brl(r.p75)+
+ (has(r,'p10')?'<br>8 em cada 10: '+brl(r.p10)+' a '+brl(r.p90):'')+'<br>Média: '+brl(r.media)+'<br>'+int(r.n)+' '+(un||'vínculos');}
 function hover(host,sel,get){Array.prototype.forEach.call(host.querySelectorAll(sel),function(el){var x=get(el);
- el.addEventListener('mousemove',function(e){if(typeof showTip==='function')showTip(tipHTML(x.r,x.tit),e,host);});
+ el.addEventListener('mousemove',function(e){if(typeof showTip==='function')showTip(tipHTML(x.r,x.tit,x.un),e,host);});
  el.addEventListener('mouseleave',function(){if(typeof hideTip==='function')hideTip();});});}
 function pct(v,mx){return (Math.min(v,mx)/mx*100).toFixed(2)+'%';}
 function span(a,b,mx){return 'left:'+pct(a,mx)+';width:'+((Math.min(b,mx)-Math.min(a,mx))/mx*100).toFixed(2)+'%';}
@@ -26,17 +26,18 @@ function eixo(mx){return '<div class="sl-row sl-ax"><div class="sl-lab"></div><d
 /* boxplots agrupados: grupos=[{titulo, itens:[{label,setor,r,tit}]}]; bigodes P10–P90, caixa P25–P75, traço na mediana */
 function boxplots(id,grupos,ref){
  var h=document.getElementById(id);if(!h)return;var all=[];grupos.forEach(function(g){all=all.concat(g.itens);});
- var mx=Math.max.apply(null,all.map(function(x){return has(x.r,'p90')?x.r.p90:x.r.p75;}).concat(ref?[ref.v]:[]))*1.04,s='',L=[];
+ var mx=Math.max.apply(null,all.map(function(x){return has(x.r,'p90')?x.r.p90:x.r.p75;}).concat(ref?[ref.v]:[],all.reduce(function(m,x){return m.concat((x.marcas||[]).map(function(k){return k.v;}));},[])))*1.04,s='',L=[];
  grupos.forEach(function(g){s+='<div class="sl-gt">'+esc(g.titulo)+'</div>';
   g.itens.forEach(function(x){var r=x.r,c='var('+COR[x.setor]+')';
    s+='<div class="sl-row sl-bx" data-i="'+L.length+'"><div class="sl-lab">'+esc(x.label)+'</div><div class="sl-tr">'+
     (ref?'<span class="sl-ref" style="left:'+pct(ref.v,mx)+'"></span>':'')+
     (has(r,'p10')?'<span class="sl-wk" style="'+span(r.p10,r.p90,mx)+'"></span><span class="sl-cap" style="left:'+pct(r.p10,mx)+'"></span><span class="sl-cap" style="left:'+pct(r.p90,mx)+'"></span>':'')+
     '<span class="sl-box" style="'+span(r.p25,r.p75,mx)+';border-color:'+c+';background:color-mix(in srgb,'+c+' 22%,var(--surface-1))"></span>'+
-    '<span class="sl-mdl" style="left:'+pct(r.mediana,mx)+';background:'+c+'"></span></div><div class="sl-v">'+mil(r.mediana)+'</div></div>';
+    '<span class="sl-mdl" style="left:'+pct(r.mediana,mx)+';background:'+c+'"></span>'+
+    (x.marcas||[]).map(function(k){return '<span class="sl-mk" style="left:'+pct(k.v,mx)+'"></span>';}).join('')+'</div><div class="sl-v">'+mil(r.mediana)+'</div></div>';
    L.push(x);});});
  h.innerHTML=s+eixo(mx)+(ref?'<p class="sub sl-refl"><i></i>'+esc(ref.t)+'</p>':'');
- hover(h,'.sl-bx',function(el){var x=L[+el.dataset.i];return {r:x.r,tit:x.tit||x.label};});
+ hover(h,'.sl-bx',function(el){var x=L[+el.dataset.i];return {r:x.r,tit:x.tit||x.label,un:x.un};});
 }
 /* halteres: pares=[{label,pub,priv}], medianas ligadas por uma linha */
 function halteres(id,pares){
@@ -56,10 +57,32 @@ function tabela(id,head,rows){var t=document.getElementById(id);if(!t)return;
   rows.map(function(r){return '<tr>'+r.map(function(c,i){return '<td'+(i?' class="n"':'')+'>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';}
 function lt(r,lab){return [esc(lab),int(r.n),has(r,'p10')?brl(r.p10):'–',brl(r.p25),brl(r.mediana),brl(r.p75),has(r,'p90')?brl(r.p90):'–',brl(r.media)];}
 var HEAD=['Grupo','Vínculos','P10','P25','Mediana','P75','P90','Média'];
+function opc(u){return fetch(u,{cache:'no-cache'}).then(function(r){return r.ok?r.text():'';}).catch(function(){return '';});}
+/* Salários mais altos: percentis e vínculos por faixa e setor; célula vazia = menos de 20 vínculos */
+function altos(A){
+ var c=document.getElementById('slAltos');if(!c||!A.length)return;
+ var FX=['10 a 15 mil','15 a 20 mil','20 a 30 mil','30 mil ou mais'],v=function(r,cat,f){return A.filter(function(x){return x.recorte===r&&x.categoria===cat&&(f==null||x.faixa===f);})[0];};
+ var t=[['P90','10%'],['P95','5%'],['P99','1%']].map(function(p){var x=v('percentil',p[0]);return x?'<div class="tile"><div class="v">'+mil(+x.valor)+'</div><div class="l">ou mais: os '+p[1]+' mais altos</div><div class="r">MTE, RAIS '+x.ano+'</div></div>':'';}).join('');
+ var g=[];A.forEach(function(x){if(x.recorte==='faixa'&&g.indexOf(x.categoria)<0)g.push(x.categoria);});
+ var n=function(k,f){var x=v('faixa',k,f);return x&&x.valor!==''&&x.valor!=null?+x.valor:null;};
+ var soma=function(k){return FX.reduce(function(s,f){return s+(n(k,f)||0);},0);};
+ g=g.filter(function(k){return soma(k)>0;}).sort(function(a,b){return soma(b)-soma(a);});
+ var mx=Math.max.apply(null,g.map(function(k){return Math.max.apply(null,FX.map(function(f){return n(k,f)||0;}));}));
+ c.querySelector('.tiles').innerHTML=t;
+ c.querySelector('.sl-fx').innerHTML='<table class="data"><thead><tr><th>Vínculos por faixa (R$ por mês)</th>'+FX.map(function(f){return '<th style="text-align:right">'+f+'</th>';}).join('')+'</tr></thead><tbody>'+
+  g.map(function(k){return '<tr><td>'+esc(k)+'</td>'+FX.map(function(f){var x=n(k,f);return '<td class="n" style="background:color-mix(in srgb,var(--s1) '+(x?Math.round(6+30*x/mx):0)+'%,transparent)">'+(x==null?'<span class="sub">menos de 20</span>':int(x))+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';
+ c.hidden=false;
+}
 function go(){
  if(typeof parseCSV!=='function')return setTimeout(go,150);
  Promise.all([fetch('dados/salarios_rais.csv',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text();}),
-   fetch('dados/salarios_federais.csv',{cache:'no-cache'}).then(function(r){return r.ok?r.text():'';}).catch(function(){return '';})]).then(function(a){var txt=a[0];
+   fetch('dados/salarios_federais.csv',{cache:'no-cache'}).then(function(r){return r.ok?r.text():'';}).catch(function(){return '';}),opc('dados/subsidios_municipais.csv'),opc('dados/salarios_altos.csv'),opc('dados/salarios_judiciario.csv')]).then(function(a){var txt=a[0];
+  var S=a[2]?parseCSV(a[2]).map(function(r){r.subsidio_lei=+r.subsidio_lei;return r;}):[];
+  if(a[3])altos(parseCSV(a[3]));
+  if(a[4]){var J=parseCSV(a[4]).map(function(r){['n','media','p10','p25','mediana','p75','p90'].forEach(function(k){r[k]=+r[k];});return r;});
+   document.getElementById('slJudCard').hidden=false;
+   boxplots('slJud',[{titulo:'Juízes de primeiro grau do TJMG, todo o estado, '+J[0].ano,itens:J.map(function(r){return {label:r.medida,setor:'Público',r:r,tit:'Juízes do TJMG: '+r.medida.toLowerCase(),un:'juízes'};})}]);
+   tabela('t-slJud',['Medida','Juízes'].concat(HEAD.slice(2)),J.map(function(r){return lt(r,r.medida);}));}
   var F=a[1]?parseCSV(a[1]).map(function(r){['n','media','p10','p25','mediana','p75','p90'].forEach(function(k){r[k]=r[k]===''?'':+r[k];});return r;}):[];
   var R=parseCSV(txt).map(function(r){['ano','n','media','p10','p25','mediana','p75','p90','mediana_hora'].forEach(function(k){if(k in r)r[k]=r[k]===''?'':+r[k];});return r;});
   var ano=Math.max.apply(null,R.map(function(r){return r.ano;}));
@@ -91,6 +114,9 @@ function go(){
   var CR=[];[['UFOP (todos os campi)','UFOP'],['IFMG, campus Ouro Preto','IFMG']].forEach(function(o){[['Docentes','docentes'],['Técnicos-administrativos em educação','TAEs']].forEach(function(c){
    var r=F.filter(function(x){return x.orgao===o[0]&&x.cargo===c[0];})[0];
    if(r)CR.push({label:o[1]+', '+c[1]+'*',setor:'Público',r:r,tit:o[0]+', '+c[0].toLowerCase()+' (Portal da Transparência, '+r.referencia.split('-').reverse().join('/')+')'});});});
+  // Subsídios fixados em lei (eleitos não entram na RAIS): marcas na linha da Prefeitura, por cargo e sem nomes
+  P.forEach(function(x){if(x.label==='Prefeitura e autarquias'&&S.length)x.marcas=S.map(function(s){return {v:s.subsidio_lei};});});
+  var sg=document.getElementById('slSub');if(sg&&S.length){sg.hidden=false;sg.querySelector('.sl-subv').textContent=S.map(function(s){return s.cargo.toLowerCase()+', '+brl(s.subsidio_lei);}).join('; ');}
   var GE=[{titulo:'Setor público',itens:P}];if(CR.length)GE.push({titulo:'UFOP e IFMG por carreira*',itens:CR});GE.push({titulo:'Setor privado',itens:V});
   boxplots('slEmp',GE);
   var CAM=qa('grupo').filter(function(r){return /Câmara/.test(r.categoria);}).map(function(r){return {label:'Câmara Municipal (a conferir)',r:r};});
