@@ -522,7 +522,7 @@ function fxCss(){var s=document.createElement('style');s.textContent=[
 '.wg-swlab{position:absolute;top:10px;pointer-events:auto;background:rgba(28,27,25,.85);color:#fff;border-radius:8px;padding:4px 8px;font-size:12px}',
 '.wg-swlab select{font:inherit;font-size:12px;margin-left:4px}.wg-swlab.a{left:54px}.wg-swlab.b{right:10px}.wg-swlab.c{top:auto;bottom:28px;left:10px;max-width:290px}',
 '@media (max-width:820px){.wg-fx{position:static;width:auto;max-height:none;margin-top:10px;box-shadow:none}.wg-swlab.a{left:50px}}',
-'@media print{body.wg-print *{visibility:hidden!important}body.wg-print #wgFicha,body.wg-print #wgFicha *{visibility:visible!important}body.wg-print #wgFicha{position:absolute!important;left:0;top:0;width:100%!important;max-height:none!important;overflow:visible!important;border:0;box-shadow:none;background:#fff;color:#000}body.wg-print .wg-fx-f,body.wg-print .wg-x{display:none!important}}'
+'#fxPr{display:none}@media print{@page{margin:14mm}body.wg-print>*{display:none!important}body.wg-print>#fxPr{--surface-1:#fff;--page:#fff;--ink:#1c1b19;--text-primary:#1c1b19;--text-secondary:#5f5b55;--border:#d8d5ce;--brand:#C2531B;--brand-ink:#a24414;display:block!important;position:static;width:auto;max-height:none;overflow:visible;border:0;box-shadow:none;background:#fff;color:#1c1b19;font-size:10pt;line-height:1.4;print-color-adjust:exact;-webkit-print-color-adjust:exact}#fxPr .wg-fx-h{position:static}#fxPr .wg-fx-h img{height:11mm}#fxPr .wg-fx-f,#fxPr .wg-x,#fxPr .cp-btn{display:none!important}#fxPr tr{break-inside:avoid}#fxPr h5{break-after:avoid}#fxPr a{color:inherit}#fxPr td td{padding-right:8px;width:auto}}'
 ].join('');document.head.appendChild(s);}
 /* --- renda e cor ou raça por setor censitário (Censo 2022), e o modo lado a lado --- */
 var CEN=null,CMP={on:false,m2:null};
@@ -605,12 +605,28 @@ function pmopData(){if(FX.pmop)return Promise.resolve(FX.pmop);return fetch('dad
 var SEC=[['s1','Onde fica'],['s2','Regras urbanísticas e patrimônio'],['s3','Natureza e água'],['s6','Saúde por perto'],['s4','Mineração, barragens e risco'],['s5','Licenças, fiscalizações e registros por perto'],['s7','O que a UFOP já estudou aqui']];
 function fxBox(){var b=document.getElementById('wgFicha');if(b)return b;b=document.createElement('div');b.id='wgFicha';b.className='wg-fx';b.setAttribute('role','region');b.setAttribute('aria-label','Ficha do lugar');
  document.querySelector('.wg-mapw').appendChild(b);window.L.DomEvent.disableScrollPropagation(b);window.L.DomEvent.disableClickPropagation(b);
- b.addEventListener('click',function(e){var t=e.target;if(t.closest('.wg-x'))fxClose();else if(t.id==='fxPrint')fxPrint();else if(t.id==='fxShare')copyLink(t);});return b;}
+ b.addEventListener('click',function(e){var t=e.target;if(t.closest('.wg-x'))fxClose();else if(t.id==='fxPrint')fxPrint();else if(t.closest('.cp-btn'))fxShare();});return b;}
 function fxClose(){var b=document.getElementById('wgFicha');if(b)b.remove();if(FX.mk){MAP.removeLayer(FX.mk);FX.mk=null;}FX.pt=null;FX.seq++;writeHash();}
-function fxPrint(){document.body.classList.add('wg-print');setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove('wg-print');},500);},50);}
+/* imprime uma cópia da ficha, fora do mapa: dentro dele, a impressão saía cortada ou em branco */
+function fxPrint(){var f=document.getElementById('wgFicha'),v=document.getElementById('fxPr');if(!f)return;if(v)v.remove();writeHash(true);
+ v=document.createElement('div');v.id='fxPr';v.className='wg-fx';v.innerHTML=f.innerHTML;Array.prototype.forEach.call(v.querySelectorAll('[id]'),function(e){e.removeAttribute('id');});
+ var l=new Image();l.alt='PromoSAT Ouro Preto';l.src='assets/icones-site/logo_impressao.png';v.querySelector('.wg-fx-h').appendChild(l);
+ var u=document.createElement('p');u.className='wg-fx-av';u.style.overflowWrap='anywhere';u.textContent='Ficha atualizada: '+location.href;v.appendChild(u);document.body.appendChild(v);
+ var t=document.title,vai=function(){if(!vai)return;vai=null;document.body.classList.add('wg-print');document.title='Ficha do Lugar'+(FX.label?': '+FX.label:'')+' | PromoSAT-OP';window.print();};
+ window.addEventListener('afterprint',function fim(){window.removeEventListener('afterprint',fim);document.body.classList.remove('wg-print');document.title=t;v.remove();});
+ l.onload=l.onerror=function(){if(vai)vai();};}
 function copyLink(bt){writeHash(true);var u=location.href,done=function(){var o=bt.textContent;bt.textContent='Link copiado!';setTimeout(function(){bt.textContent=o;},2200);};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,function(){fallbackCopy(u);done();});else{fallbackCopy(u);done();}}
 function fallbackCopy(u){var i=document.createElement('textarea');i.value=u;i.style.position='fixed';i.style.opacity='0';document.body.appendChild(i);i.select();try{document.execCommand('copy');}catch(e){}i.remove();}
+/* Compartilhar a ficha (js/compartilhar.js): a imagem leva só localização, altitude, zona, população e saúde; risco e mineração ficam na ficha, com o contexto deles */
+function fxUbs(n){return String(n).replace(/^Unidade B[aá]sica de Sa[uú]de/i,'UBS');}
+function fxShare(){writeHash(true);var im=FX.im,pt=FX.pt,nome=FX.label&&FX.label!=='Minha localização'?FX.label.split(' · ')[0].replace(/ \((?:posição )?aproximad[oa]\)$/,''):'Ponto no mapa';
+ COMPARTILHAR.abrir({nome:nome,url:location.href,pdf:fxPrint,aviso:'Quem receber o link verá o ponto exato no mapa.',
+  msg:'*'+nome+', Ouro Preto: o que dizem os dados públicos*\n\nOnde fica, regras urbanísticas, natureza, saúde por perto e mais, na Ficha do Lugar do PromoSAT-OP. Não é documento oficial.',
+  imagem:function(){var b=im.bai&&(!im.dis||fxSlug(im.dis)==='sede');return fetch(b?'dados/bairros_sede.json':'dados/distritos.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+   var L=b?d.bairros:d.distritos,q=fxSlug(b?im.bai:im.dis||'');
+   return {tipo:'Ficha do Lugar',nome:nome,sub:b?'Bairro '+(L.filter(function(x){return fxSlug(x.nome)===q;})[0]||{nome:im.bai}).nome+', Ouro Preto':!im.dis?'Ouro Preto':q==='sede'?'Sede de Ouro Preto':'Distrito de '+im.dis+', Ouro Preto',ponto:pt,areas:L.map(function(x){return {g:x.geo,on:fxSlug(x.nome)===q};}),
+    fatos:[im.alt,im.ubs,im.zona,im.set,im.urg].filter(Boolean).slice(0,4),fonte:'Dados públicos reunidos pelo PromoSAT-OP (UFOP). Não é documento oficial: para fins legais, consulte a Prefeitura.'};});}});}
 function S(id){return FX.sec[id];}
 /* ordem fixa das primeiras linhas de "Onde fica" (as fontes respondem em tempos diferentes); linha sem rótulo acompanha a anterior */
 var FXORD={'Município':1,'Distrito':2,'Bairro oficial (Prefeitura, 2021)':3,'Perfil do setor censitário (Censo 2022)':4};
@@ -623,11 +639,11 @@ function openFicha(la,lo,label,noFly,apx){
  var seq=++FX.seq;FX.pt=[+la,+lo];FX.label=label||'';
  if(FX.mk)MAP.removeLayer(FX.mk);FX.mk=window.L.marker(FX.pt,{icon:window.L.divIcon({className:'',html:'<div class="wg-pin"></div>',iconSize:[18,18],iconAnchor:[9,22]}),keyboard:false,zIndexOffset:1000}).addTo(MAP);
  MAP.closePopup();if(!noFly)MAP.setView(FX.pt,Math.max(MAP.getZoom(),16));
- var b=fxBox();FX.sec={};var h='<div class="wg-fx-h"><div><small>Ficha do lugar</small><h4 id="fxT">'+esc(label||'Ponto selecionado no mapa')+'</h4><div class="sub" style="font-size:12px">'+la.toFixed(5).replace('.',',')+' ; '+lo.toFixed(5).replace('.',',')+'</div></div><button class="wg-x" aria-label="Fechar a ficha">×</button></div>';
+ var b=fxBox();FX.sec={};FX.im={};var h='<div class="wg-fx-h"><div><small>Ficha do lugar</small><h4 id="fxT">'+esc(label||'Ponto selecionado no mapa')+'</h4><div class="sub" style="font-size:12px">'+la.toFixed(5).replace('.',',')+' ; '+lo.toFixed(5).replace('.',',')+'</div>'+COMPARTILHAR.botao()+'</div><button class="wg-x" aria-label="Fechar a ficha">×</button></div>';
  h+='<div class="wg-fx-of" role="note"><b>Não é um levantamento oficial.</b>Esta ficha reúne dados públicos para orientação. Informações oficiais sobre o que é permitido num imóvel ou terreno (zoneamento, parâmetros de construção, tombamento) só podem ser obtidas na Prefeitura de Ouro Preto, por meio de consulta prévia ou certidão.</div>';
  if(apx)h+='<div class="wg-fx-of" style="background:#fff8d6;border-color:#e0c96a;color:#4a3d00"><b>Posição aproximada.</b>Esta rua não tem coordenadas nos cadastros públicos, e o ponto foi colocado no centro do bairro. Clique no mapa no local exato e escolha "Abrir a Ficha do Lugar" para ver a ficha correta.</div>';
  SEC.forEach(function(s){FX.sec[s[0]]={rows:[],pend:0};h+='<section><h5>'+s[1]+'</h5><table id="fx-'+s[0]+'"></table></section>';});
- h+='<div class="wg-fx-f"><button class="wg-btn pri" id="fxPrint">Imprimir ou salvar em PDF</button><button class="wg-btn" id="fxShare">Copiar link desta ficha</button></div>'+
+ h+='<div class="wg-fx-f"><button class="wg-btn pri" id="fxPrint">Imprimir ou salvar em PDF</button></div>'+
   '<p class="wg-fx-av"><b>Aviso:</b> ficha gerada automaticamente em '+new Date().toLocaleDateString('pt-BR')+' pelo PromoSAT-OP (UFOP), um projeto de extensão universitária, com dados públicos da Prefeitura, do Sisema, da ANM, do IBGE e do MapBiomas. Não é documento oficial, não tem valor legal e pode conter erros, defasagens ou imprecisões de posição; as distâncias são aproximadas. O levantamento oficial só pode e deve ser feito pela Prefeitura de Ouro Preto (consulta prévia ou certidão de uso e ocupação do solo) e, conforme o caso, pelo Iphan, Iepha, Semad, IEF e ANM. Não use esta ficha para comprar, vender, parcelar ou construir sem essa consulta. Em emergência com barragem, ligue 199 (Defesa Civil) ou 193 (Bombeiros).</p>';
  b.innerHTML=h;b.scrollTop=0;anunciar('Ficha do lugar aberta: '+(label||'ponto selecionado no mapa'));var ft=document.getElementById('fxT');if(ft){ft.tabIndex=-1;if(!noFly||document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#wgRes,.wg-busca'))setTimeout(function(){try{ft.focus({preventScroll:window.innerWidth>820});}catch(e){}},60);}if(window.innerWidth<=820)setTimeout(function(){b.scrollIntoView({behavior:'smooth',block:'start'});},100);
  writeHash();
@@ -638,11 +654,12 @@ function openFicha(la,lo,label,noFly,apx){
  fxLocal(la,lo,live);fxRemote(la,lo,live);}
 function fxLocal(la,lo,live){
  if(!GEO._mr)GEO._mr=GEO.municipio.map(dec);var dentro=inRings(GEO._mr,la,lo);
- add('s1','Município',dentro?'Ouro Preto':'Fora do município de Ouro Preto: parte das informações abaixo não se aplica',dentro?'':'al');
- var dis=null;GEO.distritos.forEach(function(d){if(!d._r)d._r=d.p.map(dec);if(inRings(d._r,la,lo))dis=d.nome;});if(dis)add('s1','Distrito',esc(dis)+'<br><a href="#distritos?d='+fxSlug(dis)+'">Abrir a ficha do distrito →</a>');
+ FX.im.dis=null;add('s1','Município',dentro?'Ouro Preto':'Fora do município de Ouro Preto: parte das informações abaixo não se aplica',dentro?'':'al');
+ var dis=null;GEO.distritos.forEach(function(d){if(!d._r)d._r=d.p.map(dec);if(inRings(d._r,la,lo))dis=d.nome;});FX.im.dis=dis;if(dis)add('s1','Distrito',esc(dis)+'<br><a href="#distritos?d='+fxSlug(dis)+'">Abrir a ficha do distrito →</a>');
  if(window.CONHEC){pend('s7',1);window.CONHEC.ficha(la,lo,dis).then(function(rows){if(!live())return;rows.forEach(function(r){add('s7',r[0],r[1]);});pend('s7',-1);}).catch(function(){if(live()){add('s7','Trabalhos sobre este lugar','Não foi possível carregar a lista agora.');pend('s7',-1);}});}
  // zoneamento
  var zz=null;ZON.forEach(function(z){if(!z._r)z._r=flat(z.p.map(function(p){return p.map(dec);}));if(inRings(z._r,la,lo))zz=z.zona;});
+ if(zz)FX.im.zona=[zz,(ZNOME[zz]||'Zona urbana')+' (zoneamento de 2011)'];
  if(zz)add('s2','Zoneamento urbano (Lei Complementar nº 93/2011)','<b>'+esc(zz)+'</b>'+(ZNOME[zz]?' – '+ZNOME[zz]:'')+(zz==='ZPAM'?'<br><span class="sub">Zona de proteção ambiental: a ocupação é muito restrita. Confirme na Prefeitura antes de comprar, parcelar ou construir.</span>':zz==='ZPE'?'<br><span class="sub">Zona de proteção especial: parâmetros de ocupação mais rígidos. Consulte a Prefeitura e, no conjunto tombado, o Iphan.</span>':''),zz==='ZPAM'||zz==='ZPE'?'al':'');
  else if(dentro)add('s2','Zoneamento urbano (Lei Complementar nº 93/2011)','Fora das zonas do zoneamento urbano de 2011 (área rural ou sem zona definida). Parcelamento e construção dependem de consulta à Prefeitura.');
  // UC municipal
@@ -662,10 +679,10 @@ function fxLocal(la,lo,live){
  pend('s1',1);cenData().then(function(D){if(!live())return;var hit=null;D.g.features.some(function(f){if(!f._r)f._r=gjRings(f.geometry);if(inRings(f._r,la,lo)){hit=f;return true;}return false;});
   var r=hit?D.t[String(hit.properties.setor).replace(/P$/,'')]:null;
   if(r){if(!D.ref){var P=0,PN=0,W=[];for(var k in D.t){var x=D.t[k];if(isFinite(x.pn)){P+=x.p;PN+=x.p*x.pn;}if(isFinite(x.rm))W.push([x.rm,x.p]);}W.sort(function(a,b){return a[0]-b[0];});var tw=W.reduce(function(a,b){return a+b[1];},0),acc=0,med=NaN;for(var i=0;i<W.length;i++){acc+=W[i][1];if(acc>=tw/2){med=W[i][0];break;}}D.ref={pn:PN/P,rm:med};}
-   add('s1','Perfil do setor censitário (Censo 2022)',nfd(r.p)+' moradores<br>'+(isFinite(r.pn)?'<b>'+nfd(r.pn*100,0)+'%</b> pretos e pardos (município: '+nfd(D.ref.pn*100,0)+'%)':'cor ou raça: sem dado')+'<br>'+(isFinite(r.rm)?'Renda mediana do responsável: <b>R$ '+nfd(r.rm)+'</b> (município: R$ '+nfd(D.ref.rm)+')':'renda: sem dado')+'<br><span class="sub">Valores do setor como um todo, não de um domicílio. <a href="#desigualdade">Desigualdade em Ouro Preto</a></span>');}
+   if(r.p>0)FX.im.set=[nfd(r.p),'moradores no setor censitário, em 2022'];add('s1','Perfil do setor censitário (Censo 2022)',nfd(r.p)+' moradores<br>'+(isFinite(r.pn)?'<b>'+nfd(r.pn*100,0)+'%</b> pretos e pardos (município: '+nfd(D.ref.pn*100,0)+'%)':'cor ou raça: sem dado')+'<br>'+(isFinite(r.rm)?'Renda mediana do responsável: <b>R$ '+nfd(r.rm)+'</b> (município: R$ '+nfd(D.ref.rm)+')':'renda: sem dado')+'<br><span class="sub">Valores do setor como um todo, não de um domicílio. <a href="#desigualdade">Desigualdade em Ouro Preto</a></span>');}
   pend('s1',-1);}).catch(function(){if(live())pend('s1',-1);});
  pend('s1',1);pend('s2',1);pend('s4',1);pmopData().then(function(d){if(!live())return;var C=d.camadas,hit=function(k){return (C[k]||[]).filter(function(f){if(!f._r)f._r=gjRings(f.g);return inRings(f._r,la,lo);}).map(function(f){return f.nome;});};
-  var bai=hit('bai');if(bai.length)add('s1','Bairro oficial (Prefeitura, 2021)',esc(bai[0])+'<br><a href="#bairros?b='+fxSlug(bai[0])+'">Abrir a ficha do bairro →</a>');
+  var bai=hit('bai');FX.im.bai=bai[0]||null;if(bai.length)add('s1','Bairro oficial (Prefeitura, 2021)',esc(bai[0])+'<br><a href="#bairros?b='+fxSlug(bai[0])+'">Abrir a ficha do bairro →</a>');
   [['tfe','Tombamento federal (Iphan)','Dentro do perímetro tombado do conjunto de Ouro Preto. Obras, reformas e anúncios dependem de autorização do Iphan.'],['tes','Tombamento estadual (Iepha)',''],['tmu','Tombamento municipal','']].forEach(function(x){var h=hit(x[0]);
    add('s2',x[1],h.length?(x[2]?x[2]+'<br>':'')+'<ul>'+h.map(function(n){return '<li>'+esc(n)+'</li>';}).join('')+'</ul>'+(x[2]?'':'Intervenções dependem de autorização do órgão de patrimônio.'):'<span class="ok">Fora dos perímetros</span>',h.length?'al':'');});
   if(C.pmr){var GR={R1:'baixo',R2:'médio',R3:'alto',R4:'muito alto'},sr=C.pmr.filter(function(f){if(!f._r)f._r=gjRings(f.g);return inRings(f._r,la,lo);});
@@ -696,7 +713,7 @@ function fxLocal(la,lo,live){
  pend('s6',1);getGJ('sau','dados/mapa_saude.json').then(function(d){if(!live())return;
   var near=function(g){return (d.features||[]).filter(function(f){return f.properties.grupo===g;}).map(function(f){var p=ptOf(f);return p?{f:f,d:dm(la,lo,p[0],p[1])}:null;}).filter(Boolean).sort(function(a,b){return a.d-b.d;})[0];};
   var txt=function(c){var p=c.f.properties;return '<b>'+esc(p.nome)+'</b> ('+esc(p.tipo)+'), '+fdist(c.d)+' em linha reta'+(p.endereco?'<br><span class="sub">'+esc(p.endereco)+'</span>':'');};
-  var b=near('basica'),u=near('urgencia');if(b)add('s6','Atenção básica mais próxima',txt(b));if(u)add('s6','Hospital ou pronto atendimento mais próximo',txt(u));
+  var b=near('basica'),u=near('urgencia');if(b)FX.im.ubs=[fdist(b.d).replace('cerca de ',''),'em linha reta até a unidade de saúde: '+fxUbs(b.f.properties.nome)];if(u)FX.im.urg=[fdist(u.d).replace('cerca de ',''),'em linha reta até o atendimento de urgência: '+fxUbs(u.f.properties.nome)];if(b)add('s6','Atenção básica mais próxima',txt(b));if(u)add('s6','Hospital ou pronto atendimento mais próximo',txt(u));
   if(b||u)add('s6','','<span class="sub">Ligue a camada "Unidades de saúde do SUS" para ver todas. A unidade de referência de cada endereço é definida pela Secretaria de Saúde e pode não ser a mais próxima.</span>');
   pend('s6',-1);}).catch(function(){if(live())pend('s6',-1);});
  pend('s4',1);getGJ('min','dados/mapa_minas_historicas.json').then(function(d){if(!live())return;var c=(d.features||[]).map(function(f){var p=ptOf(f);return p?{f:f,d:dm(la,lo,p[0],p[1])}:null;}).filter(Boolean).sort(function(a,b){return a.d-b.d;})[0];
@@ -707,7 +724,7 @@ function fxRemote(la,lo,live){
  var V=['ide_1706_mg_processos_minerarios_pol','ide_2010_mg_unidades_conservacao_estaduais_pol','ide_2010_mg_unidades_conservacao_federais_pol','ide_2010_mg_reservas_particulares_patrimonio_natural_pol','ide_2401_mg_areas_prioritarias_conservacao_pol','ide_1903_mg_zas_pae_pol','ide_1903_mg_mancha_inundacao_pae_pol','ide_2304_mg_areas_embargadas_sisema_pol','ide_2105_mg_area_autorizada_intervencao_ambiental_ief_pol'];
  var falha=function(id,k){add(id,k,'O servidor do Sisema não respondeu agora. Tente de novo em alguns minutos.','pend');};
  pend('s1',1);gfiHtml(R,la,lo).then(function(o){if(!live())return;var g=function(k,f){var r=o[k]&&o[k][0];return r?r[f]:null;};
-  var el=g(R[1],'elev');if(el!=null&&el!=='')add('s1','Altitude','cerca de '+nfd(Math.round(parseFloat(el)))+' m (Topodata, 30 m)');
+  var el=g(R[1],'elev');if(el!=null&&el!=='')FX.im.alt=[nfd(Math.round(parseFloat(el)))+' m','de altitude aproximada'];if(el!=null&&el!=='')add('s1','Altitude','cerca de '+nfd(Math.round(parseFloat(el)))+' m (Topodata, 30 m)');
   var dc=g(R[2],'class_dec');if(dc)add('s1','Declividade do terreno',DECL[Math.round(parseFloat(dc))]||esc(dc),parseFloat(dc)>=5?'al':'');
   if(dc&&parseFloat(dc)>=5)add('s1','','Encostas acima de 45% (cerca de 24°) exigem cuidados especiais; acima de 100%, a ocupação é restrita por lei (Lei 12.651/2012, art. 4º, V; Lei 6.766/1979, art. 3º).');
   var mb=g(R[0],'GRAY_INDEX');if(mb!=null){var cl=Math.round(parseFloat(mb));if(cl)add('s1','Cobertura do solo (MapBiomas 2025)',esc(MBC[cl]||('classe '+cl)));}
