@@ -700,7 +700,7 @@ section.view>.grid{margin-top:20px}
 /* título visível no cabeçalho compacto */
 .top-row h1{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important;white-space:normal!important}
 .top-row h1 small{display:none!important}
-@media (min-width:1061px){
+@media (min-width:1340px){
  .top-row h1{order:0;flex:0 0 auto;min-width:0;max-width:200px;font-size:13px;font-weight:500;line-height:1.3;color:#d9d3c9;padding-left:16px;margin-left:-6px;border-left:1px solid rgba(255,255,255,.18)}
 }
 @media (max-width:1060px){
@@ -943,3 +943,15 @@ i.sl-mk{position:static;display:inline-block;margin:0 6px 0 2px;vertical-align:-
 @media (min-width:641px){.bg-btn{order:2;height:32px}}
 @media (max-width:640px){.bg-btn{order:1}}
 @media (min-width:641px) and (max-width:760px){nav.tabs>button,nav.tabs .tm-btn{padding:0 6px;font-size:13px}nav.tabs button.cta{padding:6px 10px;margin-left:4px}}
+/* entre o tablet e o monitor largo, o subtítulo sai da vista para o menu caber inteiro */
+@media (min-width:1061px) and (max-width:1339px){
+ .top-row h1{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+}
+/* faixa de tablet: o nome do tema encurta para o Participe! não sair da tela */
+@media (min-width:641px) and (max-width:899px){
+ header.top{gap:10px;padding:0 14px}
+ .top-row img.pm{height:28px}
+ nav.tabs>button,nav.tabs .tm-btn{padding:0 6px}
+ nav.tabs button.cta{padding:7px 11px;margin-left:4px}
+ nav.tabs .tm-btn[aria-controls="tmMenu"]{max-width:calc(100vw - 574px);overflow:hidden;text-overflow:ellipsis}
+}
