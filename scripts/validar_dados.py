@@ -22,6 +22,8 @@ ESPERADO = {
     "area_queimada.csv": (["municipio", "ano", "area_queimada_ha", "area_municipio_ha"], ["area_queimada_ha", "area_municipio_ha"]),
     "financas_municipais.csv": (["municipio", "ano", "gasto_gestao_ambiental_rs_hab", "cfem_rs_hab"], ["gasto_gestao_ambiental_rs_hab", "cfem_rs_hab"]),
     "emprego_industria_extrativa.csv": (["municipio", "ano", "pct_pessoal_ocupado"], ["pct_pessoal_ocupado"]),
+    "trabalhadores_setores.csv": (["municipio", "ano", "pessoal_ocupado", "assalariados"], ["pessoal_ocupado", "assalariados"]),
+    "trabalhadores_censo2022.csv": (["municipio", "moradores_ocupados", "informais"], ["moradores_ocupados", "informais"]),
     "expansao_urbana_zonas_2011_2022_2025.csv": (["zona", "urbanizada_2022_ha", "urbanizada_2025_ha", "ganho_bruto_ha", "perda_bruta_ha"],
                                                  ["urbanizada_2022_ha", "urbanizada_2025_ha", "ganho_bruto_ha", "perda_bruta_ha"]),
     "indicadores.csv": (["id", "cadeia", "indicador", "grupo", "camada", "referencia", "tipo_referencia", "situacao_atual", "situacao",
@@ -111,7 +113,7 @@ for arq, (cols, nao_neg) in ESPERADO.items():
     if "municipio" in linhas[0] and "ano" in linhas[0]:
         vistos = set()
         for i, l in enumerate(linhas, start=2):
-            k = (l["municipio"], l["ano"])
+            k = (l["municipio"], l["ano"]) + ((l["secao"],) if "secao" in l else ())
             if k in vistos:
                 erro(arq, f"linha {i}: município e ano repetidos {k}")
             vistos.add(k)
