@@ -41,7 +41,7 @@ function abrir(s,muda){
  if(muda){try{history.replaceState(null,'','#bairros?b='+sl);}catch(e){}}
  var neg=(b.preta+b.parda)/b.pessoas,negS=(S.preta+S.parda)/S.pessoas,mor=b.pessoas/b.dom_ocup,morS=S.pessoas/S.dom_ocup,vag=1-b.dom_ocup/b.dom_part,vagS=1-S.dom_ocup/S.dom_part,low=b.pessoas<300;
  var mapaUrl='#mapa?c='+b.centro[0]+','+b.centro[1]+',15&l=lim,bai,pmr,sau&b=Mapa%20claro';
- var h='<h3 class="bs-nome">'+esc(b.nome)+'</h3><p class="sub" style="font-size:14px">Bairro oficial da Prefeitura (2021), com '+nf(b.area_km2,2)+' km².'+(low?' <span class="bs-aviso">Poucos moradores: estimativas com baixa precisão</span>':'')+'</p>';
+ var h='<div class="cp-l"><h3 class="bs-nome">'+esc(b.nome)+'</h3>'+COMPARTILHAR.botao()+'</div><p class="sub" style="font-size:14px">Bairro oficial da Prefeitura (2021), com '+nf(b.area_km2,2)+' km².'+(low?' <span class="bs-aviso">Poucos moradores: estimativas com baixa precisão</span>':'')+'</p>';
  h+='<div class="tiles">'+[
   [nf(b.pessoas),'moradores no Censo 2022',(b.pessoas/S.pessoas<0.005?'menos de 1%':pc(b.pessoas/S.pessoas))+' da população da sede'],
   [nf(mor,1),'pessoas por domicílio ocupado','Sede: '+nf(morS,1)],
@@ -82,6 +82,7 @@ function abrir(s,muda){
   '<div class="src"><span>Repositório Institucional da UFOP e Biblioteca Digital de TCCs; seleção automática pelo PromoSAT-OP</span></div></div>');
  c.push('<div class="card bs-full bs-cta"><h3>Você mora em '+esc(b.nome)+'?</h3><p style="margin:4px 0 12px">Conte o que falta, o que melhorou e o que esta ficha deixou de fora. As mensagens são lidas todo mês pela equipe.</p><button class="pt-cta" type="button" data-goto="participe">O que falta no meu bairro? →</button></div>');
  $('bsFicha').innerHTML=h+'<div class="grid g2 bs-grid">'+c.join('')+'</div>';
+ $('bsFicha').querySelector('.cp-btn').onclick=function(){COMPARTILHAR.ficha('b',D,b);};
 }
 function check(){var s=$('v-bairros');if(!s||!s.classList.contains('on'))return;if(!feito){feito=1;init();}else if(D){var p=pedido();if(p&&p!==$('bsSel').value)abrir(p,0);}}
 document.addEventListener('click',function(){setTimeout(check,40);});

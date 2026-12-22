@@ -65,6 +65,10 @@ Métodos e limitações estão nos anexos do relatório.
 
 Coordenação: Alberto Fonseca (LiGA/UFOP). O PromoSAT teve apoio financeiro do CNPq (processo 311990/2021-5).
 
+## Fichas para compartilhar
+
+As pastas `b/` (bairros da Sede) e `d/` (distritos) guardam, para cada ficha, uma página curta com a prévia de link (`.html`), a imagem da prévia (`.jpg`) e o PDF. São geradas por `scripts/gerar_compartilhar.js`; rode o script de novo sempre que mudarem `dados/bairros_sede.json`, `dados/distritos.json`, `js/compartilhar.js` ou `scripts/compartilhar/ficha.html`. As imagens para Instagram são desenhadas no navegador. A fonte Inter (`assets/fontes/`) usa a licença SIL OFL 1.1.
+
 ## Atualização automática
 
 Toda segunda-feira, às 6h17 (Brasília), o workflow **Atualizar dados** (`.github/workflows/atualizar-dados.yml`) roda `scripts/atualizar_dados.py`, que consulta:

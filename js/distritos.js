@@ -45,7 +45,7 @@ function abrir(s,muda){
  var anos=Object.keys(b.pop).sort(),a0=anos[0],var0=b.pop['2022']/b.pop[a0]-1,varM=M.pop['2022']/M.pop[a0]-1;
  var mapaUrl='#mapa?c='+b.centro[0]+','+b.centro[1]+',12&l=lim,dis,sau,pmr,ucm&b=Mapa%20claro';
  var nome=b.sede?'Sede de Ouro Preto':b.nome,ond=b.sede?'na sede':'em '+b.nome;
- var h='<h3 class="bs-nome">'+esc(nome)+'</h3><p class="sub" style="font-size:14px">'+(b.sede?'Distrito-sede do município, com ':'Distrito de Ouro Preto, com ')+nf(b.area_km2)+' km². '+pc(b.urbana/b.pessoas)+' dos moradores vivem em área urbana, segundo o IBGE.'+(b.sede?' A sede também tem uma ficha para cada bairro: <button class="linkbtn lk" data-goto="bairros" style="font-size:inherit">Bairros da Sede →</button>':'')+(b.pessoas<300?' <span class="bs-aviso">Poucos moradores: leia os números com cautela</span>':'')+'</p>';
+ var h='<div class="cp-l"><h3 class="bs-nome">'+esc(nome)+'</h3>'+COMPARTILHAR.botao()+'</div><p class="sub" style="font-size:14px">'+(b.sede?'Distrito-sede do município, com ':'Distrito de Ouro Preto, com ')+nf(b.area_km2)+' km². '+pc(b.urbana/b.pessoas)+' dos moradores vivem em área urbana, segundo o IBGE.'+(b.sede?' A sede também tem uma ficha para cada bairro: <button class="linkbtn lk" data-goto="bairros" style="font-size:inherit">Bairros da Sede →</button>':'')+(b.pessoas<300?' <span class="bs-aviso">Poucos moradores: leia os números com cautela</span>':'')+'</p>';
  h+='<div class="tiles">'+[
   [nf(b.pessoas),'moradores no Censo 2022',(var0>=0?'+':'')+nf(var0*100)+'% desde '+a0+'; município: '+(varM>=0?'+':'')+nf(varM*100)+'%'],
   [nf(mor,1),'pessoas por domicílio ocupado','Município: '+nf(morM,1)],
@@ -93,6 +93,7 @@ function abrir(s,muda){
   '<div class="src"><span>Repositório Institucional da UFOP e Biblioteca Digital de TCCs; seleção automática pelo PromoSAT-OP</span></div></div>');
  c.push('<div class="card bs-full bs-cta"><h3>Você mora '+esc(ond)+'?</h3><p style="margin:4px 0 12px">Conte o que falta, o que melhorou e o que esta ficha deixou de fora. As mensagens são lidas todo mês pela equipe.</p><button class="pt-cta" type="button" data-goto="participe">'+(b.sede?'O que falta no meu bairro? →':'O que falta no meu distrito? →')+'</button></div>');
  $('dsFicha').innerHTML=h+'<div class="grid g2 bs-grid">'+c.join('')+'</div>';
+ $('dsFicha').querySelector('.cp-btn').onclick=function(){COMPARTILHAR.ficha('d',D,b);};
 }
 function check(){var s=$('v-distritos');if(!s||!s.classList.contains('on'))return;if(!feito){feito=1;init();}else if(D){var p=pedido();if(p&&p!==$('dsSel').value)abrir(p,0);}}
 document.addEventListener('click',function(){setTimeout(check,40);});
