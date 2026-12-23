@@ -60,7 +60,7 @@ function capitais(){return Promise.all([get('dados/financas_publicas.csv'),get('
  var sn=[{name:'Vegetação nativa',color:'--good',values:nat.map(function(v){return v-nat[0];})},{name:'Mineração',color:'--critical',values:mi.map(function(v){return v-mi[0];})}];
  lineChart('cCapNat',{x:ua,series:sn,directLabels:true,zero:false,yfmt:function(v){return (v>0?'+':'')+nf(v,0);},tfmt:function(v){return (v>0?'+':'')+nf(v,0)+' ha';}});
  seriesTable('cCapNat',ua,[{name:'Vegetação nativa (ha)',values:nat},{name:'Mineração (ha)',values:mi}],function(v){return nf(v,0);});
- var n0=nat[0],nU=nat[nat.length-1],y0=ua[0],yU=ua[ua.length-1],i15=ua.indexOf(2015),n15=i15>=0?nat[i15]:NaN,m0=mi[0],mU=mi[mi.length-1];
+ var n0=nat[0],nU=nat[nat.length-1],y0=ua[0],yU=ua[ua.length-1],i15=ua.indexOf(2015),n15=i15>=0?nat[i15]:NaN,m0=mi[0],yM=2022,mU=mi[ua.indexOf(yM)]; // mineração até 2022: o aumento de 2023 a 2025 não está confirmado
  var dop=D.filter(function(r){return r.municipio==='Ouro Preto';}),seen={};dop=dop.filter(function(r){if(seen[r.ano])return false;seen[r.ano]=1;return true;});
  var d0=dop[0],dU=dop[dop.length-1];
  var e4=O.filter(function(r){return r.municipio==='Ouro Preto'&&r.ods==='4';}),e40=e4[0],e4U=e4[e4.length-1],m4=O.find(function(r){return r.municipio==='Mediana de Minas Gerais'&&r.ods==='4';});
@@ -69,14 +69,14 @@ function capitais(){return Promise.all([get('dados/financas_publicas.csv'),get('
  document.getElementById('capTiles').innerHTML=
   tile(nf(rOP,0)+'%','da CFEM recebida de '+aO.a0+' a '+aO.a1+' voltou como investimento da Prefeitura, em valores corrigidos','SICONFI; cálculo PromoSAT-OP')+
   tile(nf(n0-nU,0)+' ha','de vegetação nativa perdidos de '+y0+' a '+yU+' ('+nf((n0-nU)/n0*100,1)+'%); '+nf(n15-nU,0)+' ha só desde 2015','MapBiomas')+
-  tile(nf(mU/m0,1).replace(',0','')+' vezes','maior a área de mineração em '+yU+' que em '+y0+' ('+nf(m0,0)+' para '+nf(mU,0)+' ha)','MapBiomas')+
+  tile(nf(mU/m0,1).replace(',0','')+' vezes','maior a área de mineração em '+yM+' que em '+y0+' ('+nf(m0,0)+' para '+nf(mU,0)+' ha)','MapBiomas')+
   tile(nf(+dU.indice,1),'pontos no índice de dependência da mineração em '+dU.ano+'; eram '+nf(+d0.indice,1)+' em '+d0.ano,'PromoSAT-OP');
  var pill=function(c,t){return '<span class="pt-sit '+c+'">'+t+'</span>';};
  var rows=[
   ['Capital produzido e financeiro','A renda mineral está virando investimento?','De '+aO.a0+' a '+aO.a1+', o investimento acumulado equivale a '+nf(rOP,0)+'% da CFEM recebida. '+muns.filter(function(m){return m!=='Ouro Preto';}).map(function(m){return m+': '+nf(razao[m]*100,0)+'%';}).join('; ')+'. O investimento cresceu muito a partir de 2022.',rOP>=100?pill('good','Atende'):rOP>=70?pill('warn','Perto do limite'):pill('serious','Não atende')],
   ['Capital econômico (diversificação)','A economia está ficando menos dependente da mineração?','O índice de dependência foi de '+nf(+d0.indice,1)+' ('+d0.ano+') para '+nf(+dU.indice,1)+' ('+dU.ano+'). Ouro Preto foi o único dos sete municípios comparados em que ele subiu.',+dU.indice>+d0.indice?pill('serious','Piorando'):pill('good','Melhorando')],
   ['Capital humano','A educação está melhorando?','A nota do ODS 4 (educação) no IDSC-BR foi de '+nf(+e40.pontuacao,1)+' ('+e40.edicao+') para '+nf(+e4U.pontuacao,1)+' ('+e4U.edicao+'), perto da mediana de Minas Gerais ('+nf(+m4.pontuacao,1)+').',+e4U.pontuacao>+e40.pontuacao?pill('good','Melhorando'):pill('serious','Piorando')],
-  ['Capital natural crítico','Os ambientes e as espécies que não podem ser substituídos estão sendo mantidos?','A vegetação nativa segue diminuindo ('+nf(n15-nU,0)+' ha a menos desde 2015) e a mineração ocupa '+nf(mU,0)+' ha. O município tem '+(FA.length||'–')+' plantas ameaçadas pela lista nacional de 2026 e '+(FE.length||'–')+' que só existem aqui.',nU<n15?pill('critical','Em perda'):pill('good','Estável')]];
+  ['Capital natural crítico','Os ambientes e as espécies que não podem ser substituídos estão sendo mantidos?','A vegetação nativa segue diminuindo ('+nf(n15-nU,0)+' ha a menos desde 2015) e a mineração ocupava '+nf(mU,0)+' ha em '+yM+'. O município tem '+(FA.length||'–')+' plantas ameaçadas pela lista nacional de 2026 e '+(FE.length||'–')+' que só existem aqui.',nU<n15?pill('critical','Em perda'):pill('good','Estável')]];
  document.getElementById('capVer').innerHTML='<table class="data"><thead><tr><th>Capital</th><th>Pergunta</th><th>O que os dados mostram</th><th>Leitura</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>';}).join('')+'</tbody></table>'+
   '<p class="sub" style="margin:10px 0 0"><b>Síntese:</b> pela sustentabilidade fraca, Ouro Preto está '+(rOP>=100?'reinvestindo a renda mineral':'perto de repor em investimento o que recebe pela mineração')+', melhor que Mariana e Itabirito, mas a economia não está se diversificando. Pela sustentabilidade forte, o território não atende: o capital natural crítico continua diminuindo, e nenhum investimento financeiro compensa a perda de campos rupestres, cangas e espécies endêmicas.</p>';
 });}
