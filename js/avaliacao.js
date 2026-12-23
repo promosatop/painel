@@ -149,7 +149,7 @@ function donut(){return Promise.all([get('dados/idsc_indicadores_ouro_preto.csv'
  soc('Educação','SDG4_17_JV_EM',function(v){return 1-v/100;},'Todos os jovens com ensino médio (PNE)',function(v){return 'Jovens de 18 e 19 anos com ensino médio completo: '+pc(v);});
  soc('Renda','SDG1_4_PBF',function(v){return v/100;},'Ninguém abaixo da linha de pobreza (ODS 1)',function(v){return 'Pessoas no Cadastro Único abaixo da linha de pobreza, mesmo com o Bolsa Família: '+pc(v);});
  soc('Trabalho','SDG8_3_T_DSC',function(v){return v/100;},'Pleno emprego (ODS 8)',function(v){return 'Desemprego: '+pc(v);});
- var p12=pv('12');SOC.push({n:'Moradia segura',s:3000/pop,txt:'Cerca de 3.000 pessoas em risco alto ou muito alto ('+nf(3000/pop*100,1)+'% da população)',ref:p12.referencia||''});
+ var p12=pv('12');nR=+((p12.situacao_atual||'').match(/^[\d.]+/)||['2.362'])[0].replace(/\./g,'');SOC.push({n:'Moradia segura',s:nR/pop,txt:nf(nR,0)+' pessoas em risco alto ou muito alto ('+nf(nR/pop*100,1)+'% da população)',ref:p12.referencia||''});
  soc('Energia','SDG7_2_ENRG',function(v){return 1-v/100;},'Todos os domicílios com energia elétrica',function(v){return 'Domicílios com energia elétrica: '+pc(v);});
  soc('Igualdade de gênero','SDG5_4_P_VRDR',function(v){return 1-v/50;},'Paridade: metade da Câmara formada por mulheres',function(v){return 'Vereadoras na Câmara Municipal: '+pc(v);});
  soc('Equidade racial','SDG10_6_RND_NGR',function(v){return 1-v;},'Mesma renda média entre pessoas negras e brancas',function(v){return 'Renda média de pessoas negras como fração da de pessoas brancas: '+nf(v,2);});

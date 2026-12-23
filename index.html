@@ -993,25 +993,38 @@
 <!-- RISCOS -->
 <section class="view" id="v-riscos">
   <h2>Riscos e desastres</h2>
-  <p class="lead">Encostas íngremes, chuvas concentradas no verão, barragens de rejeito e fogo na seca fazem de Ouro Preto um município exposto a desastres. Os levantamentos oficiais contam cerca de 3.000 pessoas em áreas de risco geológico alto ou muito alto.</p>
+  <p class="lead">Encostas íngremes, chuvas concentradas no verão, barragens de rejeito e fogo na seca fazem de Ouro Preto um município exposto a desastres. Pelo plano municipal, 2.362 pessoas vivem em setores de risco geológico alto ou muito alto.</p>
   <div class="tiles">
-    <div class="tile"><div class="v">≈ 3.000</div><div class="l">pessoas em áreas de risco geológico alto ou muito alto (882 domicílios)</div><div class="r">Serviço Geológico do Brasil, 2021</div></div>
+    <div class="tile"><div class="v">2.362</div><div class="l">pessoas em 129 setores de risco geológico alto ou muito alto</div><div class="r">Estimativa, Plano Municipal de Redução de Riscos, 2023</div></div>
     <div class="tile"><div class="v">184</div><div class="l">setores de risco médio a muito alto</div><div class="r">Plano Municipal de Redução de Riscos, 2023</div></div>
-    <div class="tile"><div class="v">12 de 20</div><div class="l">barragens cadastradas têm dano potencial alto</div><div class="r">Cadastro estadual, via IDE-Sisema</div></div>
+    <div class="tile"><div class="v" id="barEmN">4</div><div class="l">barragens em nível de emergência</div><div class="r">ANM, <span class="barEmD">2/12/2026</span></div></div>
     <div class="tile"><div class="v">2035</div><div class="l">fim previsto das obras nas barragens Forquilha I, II e III</div><div class="r">O prazo legal venceu em 2022</div></div>
   </div>
   <div class="grid g2">
     <div class="card">
       <h3>Deslizamentos e áreas de risco</h3>
-      <p class="sub" style="color:var(--text-primary)">O Serviço Geológico do Brasil contou, em 2021, 882 domicílios e cerca de 3.000 moradores em áreas de risco geológico alto ou muito alto, sobretudo de deslizamento. O Plano Municipal de Redução de Riscos (2023) delimitou 184 setores de risco médio a muito alto e recomenda remover moradores em três deles, como as 42 famílias do bairro Taquaral.</p>
-      <p class="sub">Os levantamentos usam métodos diferentes (IBGE e Cemaden em 2010, SGB em 2021, PMRR em 2023) e não formam uma série: não dá para dizer se o número de pessoas em risco aumentou ou diminuiu.</p>
-      <div class="src"><span>Fontes: SGB (2021); PMRR (2023)</span></div>
+      <p class="sub" style="color:var(--text-primary)">O Plano Municipal de Redução de Riscos (2023) delimitou 184 setores de risco médio a muito alto, com cerca de 3.858 moradores. Em 129 deles o risco é alto ou muito alto, com 2.362 moradores. O plano recomenda remover moradores em três deles, como as 42 famílias do bairro Taquaral.</p>
+      <p class="sub">O plano vistoriou áreas ocupadas da Sede, de Santa Rita, Amarantina e Cachoeira do Campo. O Serviço Geológico do Brasil havia estimado cerca de 3.000 pessoas em 2021, com base no Censo 2010. Os métodos são diferentes e não formam uma série: não dá para dizer se o número de pessoas em risco aumentou ou diminuiu.</p>
+      <div class="src"><span>Fontes: PMRR (2023), via IDE Ouro Preto; <a href="https://rigeo.sgb.gov.br/bitstream/doc/22239/3/diagnostico_risco_ouro_preto_mg.pdf" target="_blank" rel="noopener">SGB (2021)</a></span></div>
+    </div>
+    <div class="card">
+      <h3>Emergências recentes por deslizamento e chuva</h3>
+      <p class="sub">Decretos municipais de situação de emergência localizados no Diário Oficial. A lista pode não estar completa.</p>
+      <ul class="pt-list">
+        <li><b>Maio de 2026:</b> deslizamento na Rua Francisco Isaac, no Alto da Cruz, que derrubou parte da rua depois das chuvas de março. Vale por um ano. <a href="https://www.ouropreto.mg.gov.br/transparencia/diario-publicacoes/3930" target="_blank" rel="noopener">Decreto nº 9.246</a></li>
+        <li><b>Setembro de 2025:</b> encosta instável na Rua João Goulart, no Taquaral, antes do período chuvoso. <a href="https://www.ouropreto.mg.gov.br/transparencia/diario-publicacoes/3783" target="_blank" rel="noopener">Decreto nº 9.002</a></li>
+        <li><b>Novembro de 2024:</b> deslizamentos e inundações na sede e nos distritos, com destaque para o Jardim Boa Esperança. <a href="https://www.ouropreto.mg.gov.br/transparencia/diario-publicacoes/3581" target="_blank" rel="noopener">Decreto nº 8.587</a></li>
+        <li><b>Fevereiro de 2024:</b> deslizamentos e queda parcial de um muro de contenção no Caminho da Fábrica. <a href="https://www.ouropreto.mg.gov.br/transparencia/diario-publicacoes/3379" target="_blank" rel="noopener">Decreto nº 8.208</a></li>
+        <li><b>Janeiro de 2022:</b> deslizamentos, enxurradas e inundações depois de mais de 300 mm de chuva em poucos dias. <a href="https://www.ouropreto.mg.gov.br/transparencia/diario-publicacoes/2866" target="_blank" rel="noopener">Decreto nº 6.354</a></li>
+      </ul>
+      <div class="src"><span>Diário Oficial do Município de Ouro Preto; <a href="https://www.ouropreto.mg.gov.br/noticia/2314" target="_blank" rel="noopener">Prefeitura</a> (chuva de 2022)</span></div>
     </div>
     <div class="card">
       <h3>Barragens</h3>
+      <div id="barEm"></div>
       <div id="barResumo"></div>
       <p class="sub" style="color:var(--text-primary)">Entre as barragens alteadas a montante, Grupo (Vale) e Vigia (CSN) foram descaracterizadas em 2025 e 2026, e Doutor (Vale) foi reclassificada. As três Forquilha, da Vale, na Mina de Fábrica, seguem com obras até dezembro de 2035, treze anos depois do prazo da Lei estadual nº 23.291/2019. A população nas zonas de autossalvamento não é publicada.</p>
-      <div class="src"><span>Fontes: cadastro estadual de barragens (IDE-Sisema); PromoSAT-OP 2026</span><button class="linkbtn" data-goto="mineracao">Lista completa na aba Mineração →</button></div>
+      <div class="src"><span>Fontes: ANM, <a href="https://www.gov.br/anm/pt-br/assuntos/barragens/boletim-de-barragens-de-mineracao/boletim-mensal-novembro-2026.pdf" target="_blank" rel="noopener">boletim de novembro de 2026</a> (emergência); cadastro estadual de 2024 (IDE-Sisema); PromoSAT-OP 2026</span><button class="linkbtn" data-goto="mineracao">Lista completa na aba Mineração →</button></div>
     </div>
     <div class="card"><h3>Área queimada em Ouro Preto (ha), 1985–2025</h3><p class="sub">Média de 3.310 ha por ano desde 2015, sem tendência de queda; 2024 teve 7.562 ha queimados, um dos piores anos da série.</p><div class="chart" id="cRisFogo"></div><div class="src"><span>MapBiomas Fogo, Coleção 5.1</span><button class="linkbtn" data-table="cRisFogo">Ver dados</button></div><div class="tablewrap" id="t-cRisFogo"></div></div>
     <div class="card">
@@ -1042,7 +1055,7 @@
       <h3>Como ler</h3>
       <ul class="pt-list" style="margin-bottom:0">
         <li>Ouro Preto não está mal no país: o IPS o coloca entre os 7% mais bem pontuados. A questão é outra: o quanto a riqueza extraída do território se converte em melhora para quem vive nele. Cada linha do placar leva à página onde o indicador é detalhado.</li>
-        <li>A mortalidade infantil caiu e a escolarização subiu, mas as mortes prematuras por doenças crônicas aumentaram. Renda do trabalho e saneamento quase não saíram do lugar, e o risco geológico ainda atinge cerca de 3.000 pessoas. São justamente os pontos que mais dependem de investimento local.</li>
+        <li>A mortalidade infantil caiu e a escolarização subiu, mas as mortes prematuras por doenças crônicas aumentaram. Renda do trabalho e saneamento quase não saíram do lugar, e o risco geológico alto ou muito alto ainda atinge 2.362 pessoas. São justamente os pontos que mais dependem de investimento local.</li>
         <li>Vários indicadores só existem a cada Censo; a série do IPS municipal começou em 2024.</li>
       </ul>
       <div class="src"><span>Mais detalhes: <button class="linkbtn lk" data-goto="saude">Saúde</button> · <button class="linkbtn lk" data-goto="trabalho-renda">Trabalho e renda</button> · <button class="linkbtn lk" data-goto="condicoes">Educação (abaixo)</button> · <button class="linkbtn lk" data-goto="seguranca">Segurança</button> · <button class="linkbtn lk" data-goto="saneamento">Saneamento</button> · <button class="linkbtn lk" data-goto="riscos">Riscos</button></span></div>
@@ -1834,7 +1847,7 @@
 <script src="js/sobre-secoes.js?v=2"></script>
 <script src="js/contador.js?v=3"></script>
 <script src="js/glossario.js?v=15"></script>
-<script src="js/temas2.js?v=2"></script>
+<script src="js/temas2.js?v=3"></script>
 <script src="js/temas3.js?v=6"></script>
 <script src="js/solucoes.js?v=4"></script>
 <script src="js/economia.js?v=5"></script>
@@ -1844,7 +1857,7 @@
 <script src="js/saude.js?v=6"></script>
 <script src="js/biofisico.js?v=11"></script>
 <script src="js/ar.js?v=1"></script>
-<script src="js/avaliacao.js?v=15"></script>
+<script src="js/avaliacao.js?v=16"></script>
 <script src="js/diversificacao.js?v=2"></script>
 <script src="js/iqa.js?v=1"></script>
 <script src="js/custos.js?v=3"></script>
