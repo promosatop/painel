@@ -64,14 +64,14 @@ function bio(){Promise.all([get('dados/biodiversidade_resumo.csv'),get('dados/bi
   tiles+=tile(nf(g('Aves'),0),'espécies de aves registradas; '+nf(g('Mamíferos'),0)+' de mamíferos e '+nf(g('Anfíbios'),0)+' de anfíbios ('+nf(g('Total'),0)+' espécies de todos os grupos no GBIF)','GBIF');
  }
  if(am.length){var cat={CR:0,EN:0,VU:0};am.forEach(function(r){cat[r.categoria]++;});
-  if(FA.length)tiles+=tile(nf(FA.length,0),'plantas ameaçadas de extinção pela lista nacional de 2022. Pela Lista Vermelha da IUCN, que avaliou menos espécies, são '+nf(am.length,0)+' ameaçadas com registro no GBIF, entre plantas, animais e fungos','Portaria MMA nº 148/2022; GBIF e IUCN');
+  if(FA.length)tiles+=tile(nf(FA.length,0),'plantas ameaçadas de extinção pela lista nacional de 2026. Pela Lista Vermelha da IUCN, que avaliou menos espécies, são '+nf(am.length,0)+' ameaçadas com registro no GBIF, entre plantas, animais e fungos','Portaria GM/MMA nº 1.783/2026; GBIF e IUCN');
   else tiles+=tile(nf(am.length,0),'espécies ameaçadas pela Lista Vermelha da IUCN com registro no município ('+cat.CR+' criticamente em perigo, '+cat.EN+' em perigo, '+cat.VU+' vulneráveis)','GBIF e IUCN');
   if(FE.length)tiles+=tile(nf(FE.length,0),'plantas endêmicas, só conhecidas em Ouro Preto e em nenhum outro lugar do mundo','Echternacht e Ramos (2024)');
   var CN={CR:'Criticamente em perigo',EN:'Em perigo',VU:'Vulnerável'},ord={CR:0,EN:1,VU:2};
   am.sort(function(a,b){return ord[a.categoria]-ord[b.categoria]||a.especie.localeCompare(b.especie);});
   document.getElementById('bioAm').innerHTML='<table class="data"><thead><tr><th>Espécie</th><th>Nome popular</th><th>Grupo</th><th>Categoria (IUCN)</th><th class="n">Registros</th><th class="n">Último registro</th></tr></thead><tbody>'+am.map(function(r){return '<tr><td><i>'+esc(r.especie)+'</i></td><td>'+esc(r.nome_popular||'–')+'</td><td>'+grupo(r)+'</td><td>'+CN[r.categoria]+' ('+r.categoria+')</td><td class="n">'+nf(+r.registros,0)+'</td><td class="n">'+esc(r.ultimo_registro)+'</td></tr>';}).join('')+'</tbody></table>';
   var pl=am.filter(function(r){return r.reino==='Plantae';}).length;
-  ler+='<li>Das '+am.length+' espécies ameaçadas pela IUCN com registro no GBIF, '+pl+' são plantas e '+(am.length-pl)+' são animais ou fungos. Pela lista nacional de 2022, só as plantas ameaçadas já são '+(FA.length||'mais de cem')+'. Várias só ocorrem nos campos rupestres e cangas do Quadrilátero Ferrífero, ambientes disputados pela mineração e pela expansão urbana.</li>';
+  ler+='<li>Das '+am.length+' espécies ameaçadas pela IUCN com registro no GBIF, '+pl+' são plantas e '+(am.length-pl)+' são animais ou fungos. Pela lista nacional de 2026, só as plantas ameaçadas já são '+(FA.length||'mais de cem')+'. Várias só ocorrem nos campos rupestres e cangas do Quadrilátero Ferrífero, ambientes disputados pela mineração e pela expansão urbana.</li>';
  } else {var b=document.getElementById('bioAm');if(b)b.innerHTML='<p class="sub">Sem dados.</p>';}
  if(ra.length){var x=ra.filter(function(r){return +r.ano>=1990;});
   var s=[{name:'Registros',color:'--s2',values:x.map(function(r){return +r.registros;})}];
@@ -86,10 +86,10 @@ function bio(){Promise.all([get('dados/biodiversidade_resumo.csv'),get('dados/bi
 
 function flora(){Promise.all([get('dados/flora_levantamento_lista.csv'),get('dados/flora_levantamento_ameacadas.csv'),get('dados/flora_levantamento_endemicas_op.csv'),get('dados/flora_levantamento_familias.csv'),get('dados/flora_levantamento_exoticas.csv')]).then(function(R){
  var L=R[0],A=R[1],E=R[2],F=R[3],X=R[4];if(!L.length){var c=document.getElementById('floraLev');if(c)c.hidden=true;return;}
- var cat={CR:0,EN:0,VU:0};A.forEach(function(r){cat[r.categoria_mma2022]++;});
+ var cat={CR:0,EN:0,VU:0};A.forEach(function(r){cat[r.categoria_mma2026]++;});
  var mg=L.filter(function(r){return r.endemica_mg==='sim';}).length;
  document.getElementById('flTiles').innerHTML=tile(nf(L.length,0),'táxons de plantas vasculares nativas na lista preliminar (cerca de 31% das espécies de Minas Gerais)','Echternacht e Ramos (2024)')+
-  tile(nf(A.length,0),'espécies ameaçadas pela lista nacional de 2022: '+cat.CR+' criticamente em perigo, '+cat.EN+' em perigo e '+cat.VU+' vulneráveis','Portaria MMA nº 148/2022')+
+  tile(nf(A.length,0),'espécies ameaçadas pela lista nacional de 2026: '+cat.CR+' criticamente em perigo, '+cat.EN+' em perigo e '+cat.VU+' vulneráveis','Portaria GM/MMA nº 1.783/2026')+
   tile(nf(E.length,0),'espécies endêmicas do município, só conhecidas em Ouro Preto; ao todo, 410 espécies daqui só existem em Minas Gerais','Echternacht e Ramos (2024)')+
   tile('444','espécies exóticas registradas, que não são nativas do Brasil: plantas cultivadas e naturalizadas','Echternacht e Ramos (2024)');
  var top=F.slice(0,10);
@@ -97,17 +97,17 @@ function flora(){Promise.all([get('dados/flora_levantamento_lista.csv'),get('dad
  TABLES['cFlFam']=function(){return tableHTML(['Família','Espécies nativas'],F.map(function(r){return [r.familia,nf(+r.taxons,0)];}));};
  hbar('cFlCat',{items:[{label:'Criticamente em perigo (CR)',v:cat.CR,color:'--critical'},{label:'Em perigo (EN)',v:cat.EN,color:'--serious'},{label:'Vulnerável (VU)',v:cat.VU,color:'--warning'}],fmt:function(d){return nf(d.v,0);},tip:function(d){return '<b>'+esc(d.label)+'</b><br>'+nf(d.v,0)+' espécies';}});
  var CN={CR:'Criticamente em perigo',EN:'Em perigo',VU:'Vulnerável'};
- document.getElementById('flAm').innerHTML='<table class="data"><thead><tr><th>Espécie</th><th>Família</th><th>Categoria (lista nacional)</th><th>Endêmica de Ouro Preto</th></tr></thead><tbody>'+A.map(function(r){return '<tr><td><i>'+esc(r.especie)+'</i> <span class="sub">'+esc(r.autor)+'</span></td><td>'+esc(r.familia)+'</td><td>'+CN[r.categoria_mma2022]+' ('+r.categoria_mma2022+')</td><td>'+(r.endemica_ouro_preto?'sim':'')+'</td></tr>';}).join('')+'</tbody></table>';
- document.getElementById('flEn').innerHTML='<table class="data"><thead><tr><th>Espécie</th><th>Família</th><th>Categoria (lista nacional)</th></tr></thead><tbody>'+E.map(function(r){return '<tr><td><i>'+esc(r.especie)+'</i> <span class="sub">'+esc(r.autor)+'</span></td><td>'+esc(r.familia)+'</td><td>'+(r.categoria_mma2022?CN[r.categoria_mma2022]+' ('+r.categoria_mma2022+')':'não avaliada')+'</td></tr>';}).join('')+'</tbody></table>';
+ document.getElementById('flAm').innerHTML='<table class="data"><thead><tr><th>Espécie</th><th>Família</th><th>Categoria (lista nacional)</th><th>Endêmica de Ouro Preto</th></tr></thead><tbody>'+A.map(function(r){return '<tr><td><i>'+esc(r.especie)+'</i> <span class="sub">'+esc(r.autor)+'</span></td><td>'+esc(r.familia)+'</td><td>'+CN[r.categoria_mma2026]+' ('+r.categoria_mma2026+')</td><td>'+(r.endemica_ouro_preto?'sim':'')+'</td></tr>';}).join('')+'</tbody></table>';
+ document.getElementById('flEn').innerHTML='<table class="data"><thead><tr><th>Espécie</th><th>Família</th><th>Categoria (lista nacional)</th></tr></thead><tbody>'+E.map(function(r){return '<tr><td><i>'+esc(r.especie)+'</i> <span class="sub">'+esc(r.autor)+'</span></td><td>'+esc(r.familia)+'</td><td>'+(r.categoria_mma2026?CN[r.categoria_mma2026]+' ('+r.categoria_mma2026+')':'fora da lista')+'</td></tr>';}).join('')+'</tbody></table>';
 });}
 
 
 function faunaPmma(){get('dados/pmma_fauna.csv').then(function(R){var c=document.getElementById('faunaPmma');if(!R.length){if(c)c.hidden=true;return;}
  var GR=['Aves','Répteis e anfíbios','Mamíferos','Insetos','Peixes'],n={},en={};GR.forEach(function(g){n[g]=0;en[g]=0;});
  R.forEach(function(r){n[r.grupo]++;if(r.endemismo)en[r.grupo]++;});
- var AM=R.filter(function(r){return /^(CR|EN|VU|NT)$/.test(r.categoria_iucn)&&!/exótica/.test(r.nome_popular);});
- var ORD={CR:0,EN:1,VU:2,NT:3};AM.sort(function(a,b){return ORD[a.categoria_iucn]-ORD[b.categoria_iucn]||a.grupo.localeCompare(b.grupo);});
- var ame=AM.filter(function(r){return r.categoria_iucn!=='NT';}).length,qa=AM.length-ame,ent=R.filter(function(r){return r.endemismo;}).length;
+ var AM=R.filter(function(r){return (/^(CR|EN|VU|NT)$/.test(r.categoria_iucn)||r.categoria_mma2026)&&!/exótica/.test(r.nome_popular);});
+ var ORD={CR:0,EN:1,VU:2,NT:3,LC:4};AM.sort(function(a,b){return ORD[a.categoria_iucn]-ORD[b.categoria_iucn]||a.grupo.localeCompare(b.grupo);});
+ var ame=AM.filter(function(r){return /^(CR|EN|VU)$/.test(r.categoria_iucn);}).length,qa=AM.filter(function(r){return r.categoria_iucn==='NT';}).length,ent=R.filter(function(r){return r.endemismo;}).length;
  document.getElementById('fpTiles').innerHTML=tile('505','espécies de animais compiladas pelo plano: '+n['Aves']+' aves, '+n['Répteis e anfíbios']+' répteis e anfíbios, '+n['Mamíferos']+' mamíferos, '+n['Insetos']+' insetos e '+n['Peixes']+' peixes','PMMA (2024)')+
   tile(nf(ame,0),'espécies ameaçadas pela IUCN, como o tapiti, o tamanduá-bandeira e o pixoxó; outras '+qa+' estão quase ameaçadas, como o lobo-guará e o sauá','IUCN, compilada no PMMA')+
   tile(nf(ent,0),'espécies endêmicas, que só vivem na Mata Atlântica, no Cerrado ou nas serras do Espinhaço e de Minas Gerais','PMMA (2024)');
@@ -115,7 +115,7 @@ function faunaPmma(){get('dados/pmma_fauna.csv').then(function(R){var c=document
  hbar('cFpEn',{items:GR.filter(function(g){return en[g];}).map(function(g){return {label:g,v:en[g],color:'--s2'};}),fmt:function(d){return nf(d.v,0);},tip:function(d){return '<b>'+esc(d.label)+'</b><br>'+nf(d.v,0)+' endêmicas';}});
  var CN={CR:'Criticamente em perigo',EN:'Em perigo',VU:'Vulnerável',NT:'Quase ameaçada',DD:'Dados insuficientes',LC:'Pouco preocupante',NA:'Não avaliada'};
  function nome(r){return (r.nome_popular?esc(r.nome_popular.charAt(0).toUpperCase()+r.nome_popular.slice(1))+' · ':'')+'<i>'+esc(r.especie)+'</i>';}
- document.getElementById('fpAm').innerHTML='<table class="data"><thead><tr><th>Espécie</th><th>Grupo</th><th>Categoria (IUCN)</th><th>Endêmica de</th><th>Principais ameaças</th></tr></thead><tbody>'+AM.map(function(r){return '<tr><td>'+nome(r)+'</td><td>'+esc(r.grupo)+'</td><td>'+CN[r.categoria_iucn]+'</td><td>'+esc(r.endemismo||'–')+'</td><td>'+esc(r.tipos_ameaca||'–')+'</td></tr>';}).join('')+'</tbody></table>';
+ document.getElementById('fpAm').innerHTML='<table class="data"><thead><tr><th>Espécie</th><th>Grupo</th><th>Categoria (IUCN)</th><th>Lista nacional, 2026</th><th>Endêmica de</th><th>Principais ameaças</th></tr></thead><tbody>'+AM.map(function(r){return '<tr><td>'+nome(r)+'</td><td>'+esc(r.grupo)+'</td><td>'+CN[r.categoria_iucn]+'</td><td>'+(CN[r.categoria_mma2026]||'–')+'</td><td>'+esc(r.endemismo||'–')+'</td><td>'+esc(r.tipos_ameaca||'–')+'</td></tr>';}).join('')+'</tbody></table>';
  var fil=document.getElementById('fpFil'),lista=document.getElementById('fpLista'),cur='Todos';
  function draw(){var F=R.filter(function(r){return cur==='Todos'||r.grupo===cur;});lista.innerHTML='<table class="data"><thead><tr><th>Espécie</th><th>Grupo</th><th>Família</th><th>Categoria (IUCN)</th><th>Endêmica de</th></tr></thead><tbody>'+F.map(function(r){return '<tr><td>'+nome(r)+'</td><td>'+esc(r.grupo)+'</td><td>'+esc(r.familia||'–')+'</td><td>'+(CN[r.categoria_iucn]||esc(r.categoria_iucn))+'</td><td>'+esc(r.endemismo||'–')+'</td></tr>';}).join('')+'</tbody></table>';}
  fil.innerHTML=['Todos'].concat(GR).map(function(g){return '<button type="button" aria-pressed="'+(g===cur)+'" data-g="'+esc(g)+'">'+esc(g==='Todos'?'Todos ('+R.length+')':g+' ('+n[g]+')')+'</button>';}).join('');

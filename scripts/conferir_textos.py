@@ -148,6 +148,9 @@ def testes():
     t("Soluções", D, f"de {br(sum(int(r['indicacoes']) for r in ic))} indicações.")
     am = len(ler("flora_levantamento_ameacadas"))
     t("Flora e fauna", I, f"encontra {am} espécies ameaçadas")
+    op26 = [r["populacao"] for r in ler("seguranca") if r["local"] == "Ouro Preto" and r["ano"] == "2026"]
+    if op26:
+        t("População", I, f"A estimativa para 2026 é de {br(op26[0])}")
     return T
 
 

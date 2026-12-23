@@ -40,6 +40,11 @@ function cor(T){var box=document.getElementById('popCor');if(!box)return;
  fixInk(box);
  TABLES['popCor']=function(){return tableHTML(['Local e ano','Branca','Preta','Parda','Amarela','Indígena','Total'],T.map(function(r){return [r.local+', '+r.ano,nf(+r.branca,0),nf(+r.preta,0),nf(+r.parda,0),nf(+r.amarela,0),nf(+r.indigena,0),nf(+r.total,0)];}));};
 }
+function ideb(T){var t=document.getElementById('cvIdeb');if(!t)return;
+ var v=function(e,r,m,a){var x=T.find(function(l){return l.etapa===e&&l.rede===r&&l.municipio===m&&l.ano===a;});return x?nf(+x.ideb,1):'–';};
+ t.innerHTML='<table class="data"><thead><tr><th>Etapa e rede</th><th>Ouro Preto, 2019</th><th>Ouro Preto, 2023</th><th>Ouro Preto, 2025</th><th>Mariana, 2025</th><th>Itabirito, 2025</th></tr></thead><tbody>'+
+ [['Anos iniciais do fundamental','Municipal'],['Anos iniciais do fundamental','Estadual'],['Anos finais do fundamental','Municipal'],['Anos finais do fundamental','Estadual'],['Ensino médio','Estadual']].map(function(k){
+  return '<tr><td>'+k[0]+', rede '+k[1].toLowerCase()+'</td>'+[['Ouro Preto','2019'],['Ouro Preto','2023'],['Ouro Preto','2025'],['Mariana','2025'],['Itabirito','2025']].map(function(c,i){var x=v(k[0],k[1],c[0],c[1]);return '<td>'+(i===2?'<b>'+x+'</b>':x)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';}
 function cvTable(T){var t=document.getElementById('cvTable');if(!t)return;T=T.filter(function(r){return /Salário|Pessoas ocupadas|PIB/.test(r.indicador);});
  function f(v){v=+v;return v>=1000?nf(v,0):nf(v,1);}
  var ic={melhora:'<span style="color:var(--good-ink)">↗ melhora</span>',piora:'<span style="color:var(--critical-ink)">↘ piora</span>','ver nota':'<span style="color:var(--text-secondary)">ver nota</span>'};
@@ -79,6 +84,7 @@ function init(){
  get('dados/populacao_cor_raca.csv',cor);
  get('dados/populacao_distritos.csv',distritos);
  get('dados/condicoes_vida_op.csv',cvTable);
+ get('dados/ideb.csv',ideb);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
