@@ -22,7 +22,7 @@ const LEG={
  relevo:`<div class="m3-bar" style="background:linear-gradient(90deg,#ffffe9,#feeeb0,#fec663,#f28c3b,#c25f29,#7d462b)"></div><div class="m3-ends"><span>600 m</span><span>1.150 m</span><span>1.950 m</span></div>`,
  declividade:`<ul>${[['#edf8e9','Plano (0 a 3%)'],['#c7e9c0','Suave ondulado (3 a 8%)'],['#ffeda0','Ondulado (8 a 20%)'],['#fdae61','Forte ondulado (20 a 45%)'],['#d73027','Montanhoso (45 a 75%)'],['#67000d','Escarpado (acima de 75%)']].map(([c,t])=>`<li><span class="m3-sw" style="background:${c}"></span>${t}</li>`).join('')}</ul><p>Classes de relevo da Embrapa.</p>`,
  bacias:`<ul><li><span class="m3-sw" style="background:#78aad7"></span>Bacia do rio São Francisco (rio das Velhas)</li><li><span class="m3-sw" style="background:#78c8a0"></span>Bacia do rio Doce</li></ul><p>A chuva de um lado da divisa segue para o São Francisco; a do outro, para o rio Doce.</p>`,
- subbacias:`<p>As 28 sub-bacias (ottobacias do IGAM) da área mostrada, 23 delas no município, cada uma com uma cor e o nome no mapa. Clique no relevo para ver em qual você está. A ficha de cada uma está no tema <button class="linkbtn lk" type="button" data-goto="bacias">Bacias e água</button>.</p>`,
+ subbacias:`<p>As 28 sub-bacias (ottobacias do IGAM) da área mostrada, 23 delas no município, cada uma com uma cor e o nome no mapa. Clique no relevo para ver em qual você está. A ficha de cada uma está no tema <button class="linkbtn lk" type="button" data-goto="bacias">Rios e bacias</button>.</p>`,
  neutro:`<p>Só o sombreado do relevo, bom para ler as camadas por cima.</p>`
 };
 

@@ -14,6 +14,15 @@ var I={
  energia:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
  biodiversidade:'<path d="M12 20c-4-3-7-6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 4-3 7-7 10z"/><path d="M12 9v11"/>',
  ar:'<path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/>',
+ saude:'<path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.5A4 4 0 0 1 20 9c0 6-8 11-8 11z"/><path d="M12 9.5v5M9.5 12h5"/>',
+ seguranca:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ desigualdade:'<path d="M12 4v16M8 20h8M5 7l14-2"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 5l-3 7a3 3 0 0 0 6 0z"/>',
+ qualidade:'<circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.7 2.4 2.5 4 2.5s3-.8 4-2.5"/><path d="M9 9.5v.3M15 9.5v.3"/>',
+ diversificacao:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M16 3.2A9 9 0 0 1 20.8 8H16z"/>',
+ financas:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.1M18 12h.1"/>',
+ bairros:'<path d="M2 12l6-5 6 5"/><path d="M4 11v9h8v-9"/><path d="M13 8l3-3 6 5"/><path d="M20 9v11h-8"/>',
+ distritos:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ bacias:'<path d="M3 7c3-3 6 3 9 0s6 3 9 0"/><path d="M3 12c3-3 6 3 9 0s6 3 9 0"/><path d="M3 17c3-3 6 3 9 0s6 3 9 0"/>',
  marca:'<circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/>'};
 var T={
  agua:{c:'#1F6FB2',n:'Água e saneamento'},vegetacao:{c:'#2E7D32',n:'Vegetação e conservação'},atrativos:{c:'#0A787A',n:'Atrativos naturais'},
@@ -36,9 +45,9 @@ css+='.tm-menu .tc-agua{--tc:#6aa9e0}.tm-menu .tc-vegetacao{--tc:#6cc070}.tm-men
 css+='[data-theme="dark"] .tc-ar{--tc:#7fb0d0}[data-theme="dark"] .tc-energia{--tc:#e0b44a}[data-theme="dark"] .tc-biodiversidade{--tc:#7fcf7a}[data-theme="dark"] .tc-agua{--tc:#6aa9e0}[data-theme="dark"] .tc-vegetacao{--tc:#6cc070}[data-theme="dark"] .tc-atrativos{--tc:#4fc3c4}[data-theme="dark"] .tc-mineracao{--tc:#d79a5a}[data-theme="dark"] .tc-riscos{--tc:#ef7a5c}[data-theme="dark"] .tc-urbanizacao{--tc:#a98fd8}[data-theme="dark"] .tc-patrimonio{--tc:#d77897}[data-theme="dark"] .tc-populacao{--tc:#e077ac}[data-theme="dark"] .tc-economia{--tc:#e0a63a}[data-theme="dark"] .tc-participacao{--tc:#f08a55}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 function aplicar(){
- Object.keys(VIEW).forEach(function(v){var k=VIEW[v];
-  document.querySelectorAll('.tm [data-v="'+v+'"]').forEach(function(b){if(b.querySelector('.tc-ic'))return;b.classList.add('tc-'+k);b.insertAdjacentHTML('afterbegin',svg(k));b.querySelector('.tc-ic').style.color='var(--tc)';});
-  document.querySelectorAll('.in-t[data-goto="'+v+'"]').forEach(function(b){if(b.querySelector('.tc-ic'))return;b.classList.add('tc-'+k);b.insertAdjacentHTML('afterbegin',svg(k));});
-  var h=document.querySelector('#v-'+v+' > h2');if(h&&!h.classList.contains('tc-h')){h.classList.add('tc-h','tc-'+k);h.insertAdjacentHTML('afterbegin',svg(k));}});}
+ Object.keys(VIEW).forEach(function(v){var k=VIEW[v],ic=I[v]?v:k; // ícone próprio do tema, quando há; a cor é a do grupo visual
+  document.querySelectorAll('.tm [data-v="'+v+'"]').forEach(function(b){if(b.querySelector('.tc-ic'))return;b.classList.add('tc-'+k);b.insertAdjacentHTML('afterbegin',svg(ic));b.querySelector('.tc-ic').style.color='var(--tc)';});
+  document.querySelectorAll('.in-t[data-goto="'+v+'"]').forEach(function(b){if(b.querySelector('.tc-ic'))return;b.classList.add('tc-'+k);b.insertAdjacentHTML('afterbegin',svg(ic));});
+  var h=document.querySelector('#v-'+v+' > h2');if(h&&!h.classList.contains('tc-h')){h.classList.add('tc-h','tc-'+k);h.insertAdjacentHTML('afterbegin',svg(ic));}});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',aplicar);else aplicar();
 })();

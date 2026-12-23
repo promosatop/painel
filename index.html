@@ -18,7 +18,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fontes/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/painel.css?v=110">
+<link rel="stylesheet" href="css/painel.css?v=111">
 <script type="importmap">{"imports":{"three":"./js/lib/three/three.module.js"}}</script>
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=2">
@@ -42,54 +42,87 @@
     <button class="theme-btn" id="themeBtn" aria-label="Alternar tema claro ou escuro">Tema escuro</button>
   </div>
   <button class="bg-btn" id="bgBtn" type="button" aria-label="Buscar no painel" title="Buscar no painel" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav"><span class="nt-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="nt-lab">Seções:</span> <b id="ntCur">Início</b><span class="nt-car" aria-hidden="true">▾</span></button>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav"><span class="nt-ic" aria-hidden="true"><i></i><i></i><i></i></span><b>Menu</b></button>
   <nav class="tabs" id="mainNav" role="tablist" aria-label="Seções do painel">
     <button role="tab" data-v="resumo" aria-selected="true">Início</button>
-    <button role="tab" data-v="mapa" aria-selected="false">Mapa</button>
     <div class="tm" role="none">
-      <button class="tm-btn" type="button" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" aria-controls="tmMenu" data-base="Temas">Temas <span aria-hidden="true">▾</span></button>
+      <button class="tm-btn" type="button" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" aria-controls="pnMenu">Panorama <span aria-hidden="true">▾</span></button>
+      <div class="tm-menu tm-desc" id="pnMenu" role="menu" hidden>
+        <button role="menuitem" data-v="indicadores" data-n="Indicadores" aria-selected="false">Indicadores<small>Metas e tendências de todos os temas</small></button>
+        <button role="menuitem" data-v="avaliacao" data-n="Avaliação integrada" aria-selected="false">Avaliação integrada<small>A sustentabilidade vista por várias metodologias</small></button>
+        <button role="menuitem" data-v="noticias" data-n="Notícias do território" aria-selected="false">Notícias do território<small>O que a imprensa e os órgãos públicos publicaram</small></button>
+      </div>
+    </div>
+    <div class="tm" role="none">
+      <button class="tm-btn" type="button" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" aria-controls="mpMenu">Mapa <span aria-hidden="true">▾</span></button>
+      <div class="tm-menu" id="mpMenu" role="menu" hidden>
+        <button role="menuitem" data-v="mapa" aria-selected="false">Mapa 2D</button>
+        <button role="menuitem" data-v="mapa3d" aria-selected="false">Território em 3D</button>
+        <button role="menuitem" data-mapa="antes">Antes e depois por satélite</button>
+        <div class="tm-g" role="presentation">Mapas prontos</div>
+        <button role="menuitem" data-mapa="chuva">Chuva e alertas agora</button>
+        <button role="menuitem" data-mapa="cachoeiras">Cachoeiras e trilhas</button>
+        <button role="menuitem" data-mapa="mineracao">Mineração e barragens</button>
+        <button role="menuitem" data-mapa="natureza">Natureza protegida</button>
+        <button role="menuitem" data-mapa="bairros">O que os bairros pedem</button>
+        <button role="menuitem" data-mapa="renda">Renda e cor ou raça</button>
+      </div>
+    </div>
+    <div class="tm" role="none">
+      <button class="tm-btn" type="button" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" aria-controls="tmMenu">Temas <span aria-hidden="true">▾</span></button>
       <div class="tm-menu tm-mega" id="tmMenu" role="menu" hidden>
-        <div class="tm-top" role="presentation"><button role="menuitem" data-v="indicadores" aria-selected="false">Indicadores PER</button><span class="tm-topd">Os indicadores-chave de todos os temas, com metas e tendências</span><button role="menuitem" data-v="avaliacao" aria-selected="false">Avaliação integrada</button><span class="tm-topd">A sustentabilidade do território vista por várias metodologias</span><button role="menuitem" data-v="noticias" aria-selected="false">Notícias do território</button><span class="tm-topd">O que a imprensa e os órgãos públicos publicaram, com os dados de cada tema</span></div>
-        <div class="tm-col" role="presentation"><div class="tm-g" role="presentation">Natureza</div>
+        <div class="tm-col" role="presentation"><button type="button" class="tm-g" aria-expanded="false" disabled>Natureza</button>
           <button role="menuitem" data-v="vegetacao" aria-selected="false">Vegetação</button>
           <button role="menuitem" data-v="biodiversidade" aria-selected="false">Flora e fauna</button>
           <button role="menuitem" data-v="atrativos" aria-selected="false">Atrativos naturais</button>
-          <button role="menuitem" data-v="saneamento" aria-selected="false">Água e saneamento</button>
+          <button role="menuitem" data-v="saneamento" aria-selected="false">Saneamento e qualidade da água</button>
           <button role="menuitem" data-v="riscos" aria-selected="false">Riscos e desastres</button>
           <button role="menuitem" data-v="energia" aria-selected="false">Energia e emissões</button>
           <button role="menuitem" data-v="ar" aria-selected="false">Qualidade do ar</button>
         </div>
-        <div class="tm-col" role="presentation"><div class="tm-g" role="presentation">Território</div>
+        <div class="tm-col" role="presentation"><button type="button" class="tm-g" aria-expanded="false" disabled>Território</button>
           <button role="menuitem" data-v="bairros" aria-selected="false">Bairros da Sede</button>
           <button role="menuitem" data-v="distritos" aria-selected="false">Distritos</button>
-          <button role="menuitem" data-v="bacias" aria-selected="false">Bacias e água</button>
+          <button role="menuitem" data-v="bacias" aria-selected="false">Rios e bacias</button>
           <button role="menuitem" data-v="urbanizacao" aria-selected="false">Urbanização</button>
           <button role="menuitem" data-v="patrimonio" aria-selected="false">Patrimônio</button>
           <button role="menuitem" data-v="mineracao" aria-selected="false">Mineração</button>
         </div>
-        <div class="tm-col" role="presentation"><div class="tm-g" role="presentation">Sociedade e economia</div>
+        <div class="tm-col" role="presentation"><button type="button" class="tm-g" aria-expanded="false" disabled>Sociedade</button>
           <button role="menuitem" data-v="populacao" aria-selected="false">População</button>
           <button role="menuitem" data-v="desigualdade" aria-selected="false">Desigualdade</button>
           <button role="menuitem" data-v="qualidade" aria-selected="false">Qualidade de vida</button>
-          <button role="menuitem" data-v="diversificacao" aria-selected="false">Diversificação econômica</button>
           <button role="menuitem" data-v="saude" aria-selected="false">Saúde</button>
           <button role="menuitem" data-v="seguranca" aria-selected="false">Segurança pública</button>
+        </div>
+        <div class="tm-col" role="presentation"><button type="button" class="tm-g" aria-expanded="false" disabled>Economia</button>
           <button role="menuitem" data-v="economia" aria-selected="false">Economia, trabalho e renda</button>
+          <button role="menuitem" data-v="diversificacao" aria-selected="false">Diversificação econômica</button>
           <button role="menuitem" data-v="financas" aria-selected="false">Finanças da Prefeitura</button>
         </div>
       </div>
     </div>
-    <button role="tab" data-v="solucoes" aria-selected="false">Soluções</button>
     <div class="tm" role="none">
-      <button class="tm-btn" type="button" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" aria-controls="soMenu" data-base="Sobre">Sobre <span aria-hidden="true">▾</span></button>
+      <button class="tm-btn" type="button" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" aria-controls="slMenu">Soluções <span aria-hidden="true">▾</span></button>
+      <div class="tm-menu" id="slMenu" role="menu" hidden>
+        <button role="menuitem" data-v="solucoes" aria-selected="false">Visão geral</button>
+        <button role="menuitem" data-goto="so-prioridades">Por onde começar</button>
+        <button role="menuitem" data-goto="indCard">A voz dos bairros</button>
+        <button role="menuitem" data-goto="passivo">Quanto custa</button>
+        <button role="menuitem" data-goto="capacidade">Como financiar</button>
+        <button role="menuitem" data-goto="so-atores">Quem pode agir</button>
+        <button role="menuitem" data-goto="cu-lacunas">Agenda de pesquisa</button>
+        <button role="menuitem" data-goto="so-andamento">Em andamento</button>
+      </div>
+    </div>
+    <div class="tm" role="none">
+      <button class="tm-btn" type="button" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" aria-controls="soMenu">Sobre <span aria-hidden="true">▾</span></button>
       <div class="tm-menu" id="soMenu" role="menu" hidden>
-        <button role="menuitem" data-v="sb-projeto" aria-selected="false">O projeto</button>
         <button role="menuitem" data-v="relatorios" aria-selected="false">Relatórios</button>
+        <button role="menuitem" data-v="sb-projeto" aria-selected="false">O projeto</button>
         <button role="menuitem" data-v="sb-fontes" aria-selected="false">Fontes e métodos</button>
         <button role="menuitem" data-v="sb-confiabilidade" aria-selected="false">Limitações e correções</button>
         <button role="menuitem" data-v="glossario" aria-selected="false">Glossário</button>
-        <button role="menuitem" data-v="citar" aria-selected="false">Como citar e licenças</button>
-        <button role="menuitem" data-v="privacidade" aria-selected="false">Privacidade</button>
       </div>
     </div>
     <button role="tab" data-v="participe" aria-selected="false" class="cta">Participe!</button>
@@ -106,6 +139,7 @@
 <section class="view on" id="v-resumo">
   <div class="pn-hero">
    <div class="pn-foto">
+    <p class="pn-kick">Painel Socioambiental do Território Ouro-pretano</p>
     <h2>Observe a complexidade territorial de <em>Ouro Preto</em></h2>
     <p>A água, a serra, a mineração, os bairros, a renda e a saúde fazem parte do mesmo território. Aqui, o PromoSAT-OP seleciona e conecta dados, mapas, pesquisas e notícias para ajudar você a compreender como tudo isso se conecta.</p>
     <form class="pn-busca" id="pnBusca" role="search">
@@ -181,9 +215,10 @@
 
   <h3 class="pn-h">Explore o painel</h3>
   <div class="in-temas">
-    <div class="card in-tema"><h4>Natureza</h4><p>O que sustenta a vida no território e como está mudando</p><div><button type="button" class="in-t" data-goto="vegetacao">Vegetação</button><button type="button" class="in-t" data-goto="biodiversidade">Flora e fauna</button><button type="button" class="in-t" data-goto="atrativos">Atrativos naturais</button><button type="button" class="in-t" data-goto="saneamento">Água e saneamento</button><button type="button" class="in-t" data-goto="riscos">Riscos e desastres</button><button type="button" class="in-t" data-goto="energia">Energia e emissões</button><button type="button" class="in-t" data-goto="ar">Qualidade do ar</button></div></div>
-    <div class="card in-tema"><h4>Território</h4><p>Como a terra é ocupada e usada, e o que isso exige da natureza</p><div><button type="button" class="in-t" data-goto="bairros">Bairros da Sede</button><button type="button" class="in-t" data-goto="distritos">Distritos</button><button type="button" class="in-t" data-goto="bacias">Bacias e água</button><button type="button" class="in-t" data-goto="urbanizacao">Urbanização</button><button type="button" class="in-t" data-goto="patrimonio">Patrimônio</button><button type="button" class="in-t" data-goto="mineracao">Mineração</button></div></div>
-    <div class="card in-tema"><h4>Sociedade e economia</h4><p>Como vivem as pessoas e de onde vêm a renda e os recursos públicos</p><div><button type="button" class="in-t" data-goto="populacao">População</button><button type="button" class="in-t" data-goto="desigualdade">Desigualdade</button><button type="button" class="in-t" data-goto="qualidade">Qualidade de vida</button><button type="button" class="in-t" data-goto="diversificacao">Diversificação econômica</button><button type="button" class="in-t" data-goto="saude">Saúde</button><button type="button" class="in-t" data-goto="seguranca">Segurança pública</button><button type="button" class="in-t" data-goto="economia">Economia, trabalho e renda</button><button type="button" class="in-t" data-goto="financas">Finanças da Prefeitura</button></div></div>
+    <div class="card in-tema"><h4>Natureza</h4><p>O que sustenta a vida no território e como está mudando</p><div><button type="button" class="in-t" data-goto="vegetacao">Vegetação</button><button type="button" class="in-t" data-goto="biodiversidade">Flora e fauna</button><button type="button" class="in-t" data-goto="atrativos">Atrativos naturais</button><button type="button" class="in-t" data-goto="saneamento">Saneamento e qualidade da água</button><button type="button" class="in-t" data-goto="riscos">Riscos e desastres</button><button type="button" class="in-t" data-goto="energia">Energia e emissões</button><button type="button" class="in-t" data-goto="ar">Qualidade do ar</button></div></div>
+    <div class="card in-tema"><h4>Território</h4><p>Como a terra é ocupada e usada, e o que isso exige da natureza</p><div><button type="button" class="in-t" data-goto="bairros">Bairros da Sede</button><button type="button" class="in-t" data-goto="distritos">Distritos</button><button type="button" class="in-t" data-goto="bacias">Rios e bacias</button><button type="button" class="in-t" data-goto="urbanizacao">Urbanização</button><button type="button" class="in-t" data-goto="patrimonio">Patrimônio</button><button type="button" class="in-t" data-goto="mineracao">Mineração</button></div></div>
+    <div class="card in-tema"><h4>Sociedade</h4><p>Quem mora aqui e como vive</p><div><button type="button" class="in-t" data-goto="populacao">População</button><button type="button" class="in-t" data-goto="desigualdade">Desigualdade</button><button type="button" class="in-t" data-goto="qualidade">Qualidade de vida</button><button type="button" class="in-t" data-goto="saude">Saúde</button><button type="button" class="in-t" data-goto="seguranca">Segurança pública</button></div></div>
+    <div class="card in-tema"><h4>Economia</h4><p>De onde vêm a renda, o emprego e os recursos públicos</p><div><button type="button" class="in-t" data-goto="economia">Economia, trabalho e renda</button><button type="button" class="in-t" data-goto="diversificacao">Diversificação econômica</button><button type="button" class="in-t" data-goto="financas">Finanças da Prefeitura</button></div></div>
   </div>
   <div class="pn-tools">
     <button class="pn-tool" type="button" data-goto="indicadores"><svg class="pn-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-5"/><path d="M12 16V6"/><path d="M17 16v-8"/></svg><b>Indicadores</b><span>Como o município está e para onde vai</span></button>
@@ -551,7 +586,7 @@
 </section>
 
 <section class="view" id="v-bacias">
-  <h2>Bacias e água</h2>
+  <h2>Rios e bacias</h2>
   <p class="lead">De onde vem e para onde vai a água de Ouro Preto. As fichas das 23 sub-bacias mostram relevo, uso da terra e o estado das faixas de proteção de rios e nascentes. A aba Córregos da Sede dá nome e fonte aos pequenos córregos da cidade e estima onde eles correm cobertos. As outras abas mostram a área que drena para cada captação de abastecimento e para cada estação de qualidade da água, o caminho que a água faz a partir da Sede e de cada distrito, e como está o serviço de água e esgoto, segundo a agência reguladora e a concessionária. Os números valem para a bacia como um todo.</p>
   <div class="bq-abas" id="bqAbas" role="group" aria-label="Escolha a análise"></div>
   <div class="bq-top">
@@ -928,7 +963,7 @@
 
 <!-- SANEAMENTO -->
 <section class="view" id="v-saneamento">
-  <h2>Água e saneamento</h2>
+  <h2>Saneamento e qualidade da água</h2>
   <p class="lead">O saneamento está entre os indicadores mais distantes da meta no painel. Ouro Preto coleta o esgoto de sete em cada dez moradores, mas trata menos de 2% do que coleta: quase todo o esgoto da sede e dos distritos chega sem tratamento aos córregos das bacias do Rio das Velhas e do Rio Doce.</p>
   <div class="tiles">
     <div class="tile"><div class="v">1,2%</div><div class="l">do esgoto coletado é tratado (2025)</div><div class="r">Meta legal: 90% até 2033</div></div>
@@ -1082,7 +1117,7 @@
     <div class="card">
       <h3>Como ler</h3>
       <ul class="pt-list" style="margin-bottom:0" id="saLer"></ul>
-      <div class="src"><span>Leitura PromoSAT-OP · veja também <button class="linkbtn lk" data-goto="qualidade">Qualidade de vida</button> (resumo de todas as dimensões) e <button class="linkbtn lk" data-goto="saneamento">Água e saneamento</button></span></div>
+      <div class="src"><span>Leitura PromoSAT-OP · veja também <button class="linkbtn lk" data-goto="qualidade">Qualidade de vida</button> (resumo de todas as dimensões) e <button class="linkbtn lk" data-goto="saneamento">Saneamento e qualidade da água</button></span></div>
     </div>
     <div class="card">
       <h3>O que ainda não dá para medir</h3>
@@ -1400,7 +1435,7 @@
       </ul>
       <h3>Água e saneamento</h3>
       <ul class="m3-ovl" id="m3Agua"></ul>
-      <p class="m3-leg">Pontos da Prefeitura (IDE-OP): sistemas da Saneouro (2023) e estações do IQA do IGAM (2024). Clique num ponto para ver o nome e os dados. Mais no tema <button class="linkbtn lk" type="button" data-goto="bacias">Bacias e água</button>.</p>
+      <p class="m3-leg">Pontos da Prefeitura (IDE-OP): sistemas da Saneouro (2023) e estações do IQA do IGAM (2024). Clique num ponto para ver o nome e os dados. Mais no tema <button class="linkbtn lk" type="button" data-goto="bacias">Rios e bacias</button>.</p>
       <div id="m3Uso" hidden>
         <div class="m3-seg" role="group" aria-label="Ano do MapBiomas"><button type="button" id="m3y2025" aria-pressed="true">2025</button><button type="button" id="m3y1985" aria-pressed="false">1985</button></div>
         <div><button type="button" class="linkbtn lk" id="m3Todas">Todas</button> <button type="button" class="linkbtn lk" id="m3Nenhuma">Nenhuma</button></div>
@@ -1415,7 +1450,7 @@
         <p><b>Relevo:</b> GEM-15, modelo digital de terreno de 15 m (Google, CC BY 4.0), reamostrado para 60 m na maquete e 30 m nas imagens. Falhas pequenas (0,4%, sobretudo cavas de mineração) preenchidas com o Copernicus GLO-30 (ESA). O relevo em volta da área estudada (cerca de 30 km além do recorte), que aparece mais apagado, é só o Copernicus GLO-30 em células de 300 m, para dar contexto.</p>
         <p><b>Imagem de satélite (padrão):</b> CBERS-4A, câmera WPM, produto fundido de 2 m do Brazil Data Cube (INPE, CC BY 4.0), 4 cenas de 23 e 28 de julho de 2026, com as cores ajustadas ao Sentinel-2. Blocos de 16 e 8 m em toda a área e de 4 e 2 m dentro do município, carregados conforme a aproximação. No entorno, mosaico Sentinel-2 L2A (ESA, Copernicus), junho a agosto de 2026. Opacidade ajustável.</p>
         <p><b>Uso da terra e área urbanizada:</b> MapBiomas, via IDE-Sisema, 30 m, anos 1985 e 2025.</p>
-        <p><b>Córregos da Sede:</b> traçados no GEM-15 de 15 m; nomes da Prefeitura (PMRR e ZAP 2024, IDE-OP), do IGAM, da ANA e de fontes históricas (1809 e 1888), ou "a confirmar"; trechos cobertos estimados pela imagem de 2 m. Detalhes no tema <button class="linkbtn lk" type="button" data-goto="bacias">Bacias e água</button>, aba Córregos da Sede.</p>
+        <p><b>Córregos da Sede:</b> traçados no GEM-15 de 15 m; nomes da Prefeitura (PMRR e ZAP 2024, IDE-OP), do IGAM, da ANA e de fontes históricas (1809 e 1888), ou "a confirmar"; trechos cobertos estimados pela imagem de 2 m. Detalhes no tema <button class="linkbtn lk" type="button" data-goto="bacias">Rios e bacias</button>, aba Córregos da Sede.</p>
         <p><b>Rios e córregos:</b> traçados no GEM-15 de 15 m (Google, CC BY 4.0), pela direção do escoamento, a partir de 0,25 km² de área drenada; por isso seguem os fundos de vale do relevo e da imagem. Os nomes dos rios vêm do IGAM.</p>
         <p><b>Para onde vai a água:</b> a partir do ponto clicado, desce pelo relevo até o córrego mais próximo e segue a rede traçada pelo relevo até a borda do mapa. Os nomes do caminho vêm do IGAM e da ANA (só existem dentro do município). É uma estimativa para leitura do território.</p>
         <p><b>Unidades de conservação:</b> IDE-Sisema (IEF e ICMBio; recorte no município em 11/12/2026) e Prefeitura de Ouro Preto (UCs municipais, IDE-OP 2026). Só a parte de cada UC dentro do município.</p>
@@ -1777,18 +1812,18 @@
   </div>
 </section>
 </main>
-<footer><div class="ft-top"><a href="https://liga.ufop.br" target="_blank" rel="noopener"><img class="ft-liga-l" src="assets/logo_liga.png" alt="LiGA – Laboratório Interdisciplinar de Gestão Ambiental, UFOP"><img class="ft-liga-d" src="assets/logo_liga_branco.svg" alt=""></a><a href="https://www.instagram.com/observe.ouropreto/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg>@observe.ouropreto</a></div><p style="margin:0 0 6px"><b>Aviso:</b> o PromoSAT-OP é um projeto de extensão da UFOP. Os dados, mapas e fichas deste painel têm caráter informativo e educativo, não são documentos oficiais e não têm valor legal. Informações oficiais sobre uso e ocupação do solo, licenças e patrimônio devem ser obtidas junto à Prefeitura de Ouro Preto e aos órgãos competentes.</p>PromoSAT-OP · Programa de Monitoramento Socioambiental do Território Ouro-pretano · LiGA/UFOP · Apoio CNPq 311990/2021-5 · <span id="ftAtu">Dados atualizados em dezembro de 2026</span> · Dados: <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" target="_blank" rel="license noopener">CC BY 4.0</a> · Textos e metodologia: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt_BR" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a> · <button class="linkbtn lk" data-goto="citar">Como citar</button> · <button class="linkbtn lk" data-goto="correcoes">Correções</button> · <button class="linkbtn lk" data-goto="glossario">Glossário</button></footer>
+<footer><div class="ft-top"><a href="https://liga.ufop.br" target="_blank" rel="noopener"><img class="ft-liga-l" src="assets/logo_liga.png" alt="LiGA – Laboratório Interdisciplinar de Gestão Ambiental, UFOP"><img class="ft-liga-d" src="assets/logo_liga_branco.svg" alt=""></a><a href="https://www.instagram.com/observe.ouropreto/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg>@observe.ouropreto</a></div><p style="margin:0 0 6px"><b>Aviso:</b> o PromoSAT-OP é um projeto de extensão da UFOP. Os dados, mapas e fichas deste painel têm caráter informativo e educativo, não são documentos oficiais e não têm valor legal. Informações oficiais sobre uso e ocupação do solo, licenças e patrimônio devem ser obtidas junto à Prefeitura de Ouro Preto e aos órgãos competentes.</p>PromoSAT-OP · Programa de Monitoramento Socioambiental do Território Ouro-pretano · LiGA/UFOP · Apoio CNPq 311990/2021-5 · <span id="ftAtu">Dados atualizados em dezembro de 2026</span> · Dados: <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR" target="_blank" rel="license noopener">CC BY 4.0</a> · Textos e metodologia: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt_BR" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a> · <button class="linkbtn lk" data-goto="citar">Como citar e licenças</button> · <button class="linkbtn lk" data-goto="privacidade">Privacidade</button> · <button class="linkbtn lk" data-goto="correcoes">Correções</button> · <button class="linkbtn lk" data-goto="glossario">Glossário</button></footer>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/temas-cores.js?v=15"></script>
-<script src="js/painel.js?v=20"></script>
-<script type="module">{const s=document.getElementById('v-mapa3d');let ok=false;const go=()=>{if(ok||!s.classList.contains('on'))return;ok=true;import('./js/maquete3d.js?v=14').then(m=>m.iniciar()).catch(e=>{const l=document.getElementById('m3Load');if(l)l.textContent='Não foi possível abrir a vista 3D neste navegador.';console.error(e);});};new MutationObserver(go).observe(s,{attributes:true,attributeFilter:['class']});go();}</script>
+<script src="js/temas-cores.js?v=16"></script>
+<script src="js/painel.js?v=21"></script>
+<script type="module">{const s=document.getElementById('v-mapa3d');let ok=false;const go=()=>{if(ok||!s.classList.contains('on'))return;ok=true;import('./js/maquete3d.js?v=15').then(m=>m.iniciar()).catch(e=>{const l=document.getElementById('m3Load');if(l)l.textContent='Não foi possível abrir a vista 3D neste navegador.';console.error(e);});};new MutationObserver(go).observe(s,{attributes:true,attributeFilter:['class']});go();}</script>
 <script src="js/mineracao.js"></script>
 <script src="js/conhecimento.js?v=4"></script>
 <script src="js/relevo2d.js?v=1"></script>
 <script src="js/compartilhar.js?v=1"></script>
-<script src="js/webgis.js?v=85"></script>
+<script src="js/webgis.js?v=86"></script>
 <script src="js/participe.js?v=3"></script>
 <script src="js/sobre.js?v=23"></script>
 <script src="js/atrativos.js?v=10"></script>
@@ -1796,9 +1831,9 @@
 <script src="js/tramitacao.js?v=2"></script>
 <script src="js/panorama.js?v=7"></script>
 <script src="js/destaque.js?v=7"></script>
-<script src="js/sobre-secoes.js?v=1"></script>
+<script src="js/sobre-secoes.js?v=2"></script>
 <script src="js/contador.js?v=3"></script>
-<script src="js/glossario.js?v=14"></script>
+<script src="js/glossario.js?v=15"></script>
 <script src="js/temas2.js?v=2"></script>
 <script src="js/temas3.js?v=6"></script>
 <script src="js/solucoes.js?v=4"></script>
@@ -1817,9 +1852,9 @@
 <script src="js/indicacoes.js?v=1"></script>
 <script src="js/bairros.js?v=5"></script>
 <script src="js/distritos.js?v=4"></script>
-<script src="js/bacias.js?v=5"></script>
-<script src="js/busca.js?v=1"></script>
-<script src="js/noticias.js?v=2"></script>
+<script src="js/bacias.js?v=6"></script>
+<script src="js/busca.js?v=2"></script>
+<script src="js/noticias.js?v=3"></script>
 <script src="js/instagram.js?v=1"></script>
 <script src="js/leiaute.js?v=1"></script>
 </body>

@@ -22,7 +22,7 @@ function item(tipo,t,ctx,extra,ir,peso,corpo){return {nc:corpo?' '+nrm(corpo)+' 
 
 function montar(){
  if(IDX){indicadores();return;}IDX=[];var nomes={},visto={};
- document.querySelectorAll('nav.tabs [data-v]').forEach(function(b){var v=b.dataset.v,t=b.textContent.trim();if(nomes[v])return;nomes[v]=t;
+ document.querySelectorAll('nav.tabs [data-v]').forEach(function(b){var v=b.dataset.v,t=b.dataset.n||b.textContent.trim();if(nomes[v])return;nomes[v]=t;
   var sec=$('v-'+v),lead=sec&&sec.querySelector('.lead');
   IDX.push(item(b.closest('#soMenu')?'Sobre':'Tema',t,b.closest('#soMenu')?'Sobre o painel':'Página do painel',lead?lead.textContent:'',function(){var x=document.querySelector('nav.tabs [data-v="'+v+'"]');if(x)x.click();},6));});
  nomes.sobre='Sobre';nomes.avaliacao=nomes.avaliacao||'Avaliação';

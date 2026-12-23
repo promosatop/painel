@@ -3,7 +3,7 @@
    Cada item tem um tema e uma ou mais notícias sobre o mesmo assunto. */
 (function(){
 // tema da notícia -> aba do painel com os dados do assunto
-var TEMAS={agua:['saneamento','Água e saneamento'],mineracao:['mineracao','Mineração'],riscos:['riscos','Riscos e desastres'],vegetacao:['vegetacao','Vegetação'],biodiversidade:['biodiversidade','Flora e fauna'],
+var TEMAS={agua:['saneamento','Saneamento e qualidade da água'],mineracao:['mineracao','Mineração'],riscos:['riscos','Riscos e desastres'],vegetacao:['vegetacao','Vegetação'],biodiversidade:['biodiversidade','Flora e fauna'],
  atrativos:['atrativos','Atrativos naturais'],patrimonio:['patrimonio','Patrimônio'],urbanizacao:['urbanizacao','Urbanização'],energia:['energia','Energia e emissões'],ar:['ar','Qualidade do ar'],economia:['economia','Economia, trabalho e renda'],populacao:['populacao','População']};
 var MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 var IT=[],FIL='';

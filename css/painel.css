@@ -1129,3 +1129,43 @@ section.view>p a{color:var(--brand-ink)}
 @media(min-width:861px){.iqa-grid{width:100%}}
 .gx>.card{margin-top:0!important}
 .pt-sit a{color:inherit}
+
+/* ===== Menus (dez. 2026): barra fixa também no celular, grupos que abrem separadamente, caminho acima do título ===== */
+nav.tabs .tm-menu button{border-bottom:0}
+button.tm-g,nav.tabs .tm-menu button.tm-g{width:100%;border-radius:0;background:none;text-align:left;color:#a29d95;cursor:default;font-size:12px;letter-spacing:.08em;font-weight:650;padding:10px 12px 5px}
+.tm-desc small{display:block;margin-top:2px;font-size:13px;font-weight:400;color:#a29d95;white-space:normal}
+#mpMenu .tm-g{border-top:1px solid #3a3733;margin-top:4px;color:#a29d95}
+.trilha{margin:0 0 4px;font-size:14px;color:var(--text-secondary)}
+.trilha button{padding:4px 0;border:0;background:none;color:var(--brand-ink);font:inherit;font-weight:600;cursor:pointer}
+.trilha button:hover{text-decoration:underline}
+.pn-kick{display:none}
+:where(section.view) :where([id],.card,h3,h4){scroll-margin-top:68px}
+@media(min-width:641px){
+ .tm-menu{max-height:calc(100vh - 72px);overflow-y:auto}
+ .tm-mega:not([hidden]){grid-template-columns:repeat(4,auto);min-width:0}
+}
+@media(min-width:641px) and (max-width:1060px){.tm-mega:not([hidden]){grid-template-columns:repeat(2,auto);width:auto}}
+@media(min-width:641px) and (max-width:899px){nav.tabs .tm-btn[aria-controls="tmMenu"]{max-width:none}}
+@media(min-width:641px) and (max-width:760px){nav.tabs .tm-btn span{display:none}header.top{gap:6px;padding:0 10px}.top-row img.pm{height:24px}nav.tabs{gap:0}nav.tabs>button,nav.tabs .tm-btn{padding:0 5px}nav.tabs button.cta{padding:6px 9px}}
+.in-temas{grid-template-columns:1fr 1fr}
+@media(max-width:900px){.in-temas{grid-template-columns:1fr}}
+@media(max-width:640px){
+ header.top{position:sticky;top:0;z-index:1200;padding:8px 14px}
+ .top-row h1{position:absolute!important;width:1px!important;height:1px!important;padding:0;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+ #v-resumo .pn-foto .pn-kick{display:block;margin:0 0 6px;font-size:13px;line-height:1.4;font-weight:600;color:#fff;opacity:.9}
+ .nav-toggle{min-height:44px}
+ nav.tabs.open{max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain;flex-wrap:nowrap;padding:6px 0 12px}
+ nav.tabs>*{flex:none}
+ nav.tabs .tm-menu button{padding:10px 12px;min-height:44px;font-size:16px}
+ .tm-menu:not(.tm-mega){padding-left:12px}
+ .tm-mega:not([hidden]){display:block;padding:0 0 8px 12px}
+ .tm-mega .tm-col{display:block}
+ .tm-mega .tm-col button{width:100%}
+ nav.tabs .tm-menu button.tm-g{display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:16px;font-weight:600;letter-spacing:0;text-transform:none;border-bottom:1px solid #3a3733;margin:0;cursor:pointer}
+ button.tm-g::after{content:"";width:7px;height:7px;margin-right:4px;border:solid #b9b3a9;border-width:0 2px 2px 0;transform:rotate(45deg)}
+ .tm-col.ab>button.tm-g::after{transform:rotate(-135deg)}
+ .tm-col:not(.ab)>button:not(.tm-g){display:none}
+ .sb-nav{top:59px}
+}
+/* a subnavegação fixa de Soluções e Sobre não pode cobrir o título de destino */
+#v-solucoes .card,#v-solucoes [id],#v-sobre [id]{scroll-margin-top:128px}

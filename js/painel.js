@@ -185,21 +185,34 @@ function build(){
   document.querySelectorAll('.lg3').forEach(l=>l.innerHTML=MUN.map(m=>`<span><i style="background:var(${MV[m]})"></i>${m}</span>`).join(''));
 }
 function redrawVisible(){Object.keys(REG).forEach(id=>{const h=document.getElementById(id);if(h.offsetParent!==null){REG[id].type==='line'?drawLine(id):drawHbar(id);}});postHeight();}
-function openTab(v){if(!v)return;let alvo=null;if(!document.getElementById('v-'+v)){const el=document.getElementById(v),sec=el&&el.closest('section.view');if(!sec)return;alvo=el;if(window.recolher)recolher(el,true);v=sec.id.slice(2);}const vn=v==='mapa3d'?'mapa':v;document.querySelectorAll('nav.tabs button[data-v]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===vn));temasSync();navSync(vn);document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));redrawVisible();try{const qi=location.hash.indexOf('?'),qs=qi>0&&location.hash.slice(1,qi)===v?location.hash.slice(qi):'';history.replaceState(null,'','#'+(alvo?alvo.id:v)+qs);}catch(e){}if(alvo)setTimeout(()=>alvo.scrollIntoView({behavior:'smooth',block:'start'}),60);else window.scrollTo(0,0);}
+function openTab(v){if(!v)return;let alvo=null;if(!document.getElementById('v-'+v)){const el=document.getElementById(v),sec=el&&el.closest('section.view');if(!sec)return;alvo=el;if(window.recolher)recolher(el,true);v=sec.id.slice(2);}document.querySelectorAll('nav.tabs button[data-v]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));temasSync();navSync();document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));redrawVisible();try{const qi=location.hash.indexOf('?'),qs=qi>0&&location.hash.slice(1,qi)===v?location.hash.slice(qi):'';history.replaceState(null,'','#'+(alvo?alvo.id:v)+qs);}catch(e){}if(alvo)setTimeout(()=>alvo.scrollIntoView({behavior:'smooth',block:'start'}),60);else window.scrollTo(0,0);}
 document.querySelectorAll('nav.tabs button[data-v]').forEach(b=>b.addEventListener('click',()=>{temasClose();openTab(b.dataset.v);}));
 // ---- menu no celular ----
 var NT=document.querySelector('.nav-toggle'),NAV=document.getElementById('mainNav');
-function navSync(v){if(!NT)return;var bt=document.querySelector('nav.tabs button[data-v="'+v+'"]');if(bt)document.getElementById('ntCur').textContent=bt.textContent.trim();NAV.classList.remove('open');NT.setAttribute('aria-expanded','false');}
+function navSync(){if(!NT)return;NAV.classList.remove('open');NT.setAttribute('aria-expanded','false');}
 if(NT){NT.addEventListener('click',function(){var o=NAV.classList.toggle('open');NT.setAttribute('aria-expanded',o?'true':'false');});}
-// ---- menus suspensos (Temas, Sobre) ----
+// ---- menus suspensos (Panorama, Mapa, Temas, Soluções, Sobre) ----
 const MENUS=[...document.querySelectorAll('.tm')].map(t=>({b:t.querySelector('.tm-btn'),m:t.querySelector('.tm-menu')}));
 function temasClose(){MENUS.forEach(x=>{x.m.hidden=true;x.b.setAttribute('aria-expanded','false');});}
 function menuPos(x){if(window.innerWidth<=640)return;const r=x.b.getBoundingClientRect();x.m.style.left=Math.max(8,Math.min(r.left,window.innerWidth-x.m.offsetWidth-8))+'px';x.m.style.top=(r.bottom+2)+'px';}
-function menuOpen(x){temasClose();x.m.hidden=false;menuPos(x);x.b.setAttribute('aria-expanded','true');if(window.innerWidth>640)(x.m.querySelector('[aria-selected="true"]')||x.m.querySelector('button')).focus({preventScroll:true});}
-function temasSync(){MENUS.forEach(x=>{const sel=x.m.querySelector('button[aria-selected="true"]');x.b.classList.toggle('on',!!sel);x.b.firstChild.textContent=sel&&x.b.dataset.base==='Temas'?'Temas · '+sel.textContent+' ':x.b.dataset.base+' ';});}
+function menuOpen(x){temasClose();x.m.hidden=false;menuPos(x);x.b.setAttribute('aria-expanded','true');if(window.innerWidth>640)(x.m.querySelector('[aria-selected="true"]')||x.m.querySelector('button:not(.tm-g)')).focus({preventScroll:true});}
+function temasSync(){MENUS.forEach(x=>x.b.classList.toggle('on',!!x.m.querySelector('button[aria-selected="true"]')));gruposSync();}
+// no celular, cada grupo de Temas abre separadamente; no computador, o nome do grupo é só um título
+const GRP=[...document.querySelectorAll('#tmMenu .tm-g')];
+function grupoAbrir(g){GRP.forEach(o=>{const on=o===g;o.parentElement.classList.toggle('ab',on);o.setAttribute('aria-expanded',on?'true':'false');});}
+function gruposSync(){const cel=window.innerWidth<=640,sel=document.querySelector('#tmMenu [aria-selected="true"]');GRP.forEach(g=>{g.disabled=!cel;});grupoAbrir(sel?sel.closest('.tm-col').querySelector('.tm-g'):null);}
+GRP.forEach(g=>g.addEventListener('click',()=>grupoAbrir(g.getAttribute('aria-expanded')==='true'?null:g)));
+document.querySelectorAll('.tm-menu [data-mapa]').forEach(b=>b.addEventListener('click',()=>{temasClose();openTab('mapa');mapaPronto(b.dataset.mapa);}));
+document.querySelectorAll('.tm-menu [data-goto]').forEach(b=>b.addEventListener('click',temasClose));
+// caminho acima do título: de qual menu e grupo a página faz parte
+MENUS.forEach(x=>x.m.querySelectorAll('[data-v]').forEach(b=>{const h=document.querySelector('#v-'+b.dataset.v+'>h2');if(!h||b.dataset.v==='solucoes')return;
+  const c=b.closest('.tm-col'),p=document.createElement('p'),t=document.createElement('button');p.className='trilha';t.type='button';t.textContent=x.b.firstChild.textContent.trim();
+  t.addEventListener('click',e=>{e.stopPropagation();if(window.innerWidth<=640&&NT){NAV.classList.add('open');NT.setAttribute('aria-expanded','true');}menuOpen(x);});
+  p.append(t);if(c)p.append(' › '+c.querySelector('.tm-g').textContent);h.before(p);}));
+gruposSync();window.addEventListener('resize',()=>GRP.forEach(g=>{g.disabled=window.innerWidth>640;}));
 MENUS.forEach(x=>x.b.addEventListener('click',e=>{e.stopPropagation();x.m.hidden?menuOpen(x):temasClose();}));
 document.addEventListener('click',e=>{if(!e.target.closest('.tm'))temasClose();});
-document.addEventListener('keydown',e=>{const x=MENUS.find(x=>!x.m.hidden);if(!x)return;const it=[...x.m.querySelectorAll('button')],i=it.indexOf(document.activeElement);
+document.addEventListener('keydown',e=>{const x=MENUS.find(x=>!x.m.hidden);if(!x)return;const it=[...x.m.querySelectorAll('button')].filter(b=>!b.disabled&&b.offsetParent),i=it.indexOf(document.activeElement);
   if(e.key==='Escape'){temasClose();x.b.focus();}else if(e.key==='ArrowDown'){e.preventDefault();it[(i+1)%it.length].focus({preventScroll:true});}else if(e.key==='ArrowUp'){e.preventDefault();it[(i-1+it.length)%it.length].focus({preventScroll:true});}});
 window.addEventListener('resize',()=>{if(window.innerWidth>640)temasClose();});document.querySelector('nav.tabs').addEventListener('scroll',()=>{MENUS.forEach(x=>{if(!x.m.hidden)menuPos(x);});});
 const ALIAS={pressoes:'urbanizacao',vizinhos:'vegetacao'};
