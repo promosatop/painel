@@ -82,6 +82,7 @@ def tjmg(ano):
                   [('p10', .10), ('p25', .25), ('mediana', .50), ('p75', .75), ('p90', .90)]}})
     pd.DataFrame(L).round(2).to_csv(os.path.join(DADOS, 'salarios_judiciario.csv'), index=False)
     print('salarios_judiciario.csv:', len(m), 'juízes;', c.mes.nunique(), 'meses de', ano, '; 13.º em', int(c.d13.gt(0).sum()), 'contracheques')
+    return c.mes.nunique()
 
 
 def num(s):
