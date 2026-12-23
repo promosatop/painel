@@ -46,7 +46,7 @@ ESPERADO = {
     "mineracao_cfem_substancia.csv": (["ano", "titulos", "cfem_rs"], "todas"),
     "mineracao_processos_anm_fase.csv": (["processos", "area_ha", "pct_municipio"], "todas"),
     "mineracao_processos_anm_substancia.csv": (["processos"], "todas"),
-    "mineracao_barragens.csv": (["estrutura", "classe", "dano_potencial"], []),
+    "mineracao_barragens.csv": (["id_sigibar", "estrutura", "situacao"], []),
     "financas_publicas.csv": (["municipio", "ano", "receita_corrente"], ["receita_corrente", "populacao"]),
     "vab_setores.csv": (["municipio", "ano", "industria"], ["industria", "servicos"]),
     "recomendacoes.csv": (["ator", "recomendacao"], []),

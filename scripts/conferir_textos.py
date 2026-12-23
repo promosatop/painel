@@ -70,6 +70,7 @@ def testes():
     bar = ler("mineracao_barragens")
     altas = sum(r["dano_potencial"].lower().startswith("alto") for r in bar)
     t("Mineração", D, f"tem {len(bar)} barragens cadastradas, {altas} com dano potencial alto")
+    t("Mineração", I, f"{len(bar)}barragens no município, {altas} com dano potencial associado alto")
     t("Mineração", "dados/indicadores.csv", f"{altas} das {len(bar)} barragens do município têm dano potencial alto")
     fases = ler("mineracao_processos_anm_fase")
     t("Mineração", D, f"São {sum(int(r['processos']) for r in fases)} processos minerários abertos na ANM")

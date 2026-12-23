@@ -145,31 +145,53 @@ def municipio():
 
 
 # ------------------------------------------------------- 1. barragens (IDE)
+EMPRESAS_BAR = {"VALE S.A.": "Vale", "SAMARCO MINERACAO S.A.": "Samarco", "GERDAU ACOMINAS S/A": "Gerdau Açominas",
+                "FERRO + MINERACAO S.A.": "Ferro + Mineração", "ACTECH - ALUMINA CHEMICAL TECHNOLOGY LTDA.": "Actech",
+                "TOPAZIO IMPERIAL MINERACAO COMERCIO E INDUSTRIA LTDA": "Topázio Imperial"}
+
+
 def barragens():
+    """Cadastro estadual atual (SIGIBAR). Ele não informa classe nem dano potencial: esses dois campos vêm do
+    cadastro de 2024 e são mantidos pelo código da barragem; estrutura nova entra com os dois em branco."""
     from shapely.geometry import shape
     M = municipio()
     fs = wfs("ide_1901_mg_barragens_rejeitos_residuos_pto", bbox=M["bbox"])
-    if fs and "nome_estru" not in fs[0]["properties"]:
-        # Desde dez/2026 a camada traz outro cadastro (SIGIBAR), com outros campos e sem classe nem dano potencial.
-        n = sum(1 for f in fs if M["geo"].contains(shape(f["geometry"])))
-        return False, (f"o cadastro estadual mudou de formato e lista {n} barragens, sem o dano potencial; "
-                       f"o painel mantém as {len(ler('mineracao_barragens.csv'))} do cadastro de 2024")
-    linhas = []
+    if not fs or "id_sigibar" not in fs[0]["properties"]:
+        raise ValueError("a camada de barragens mudou de formato: arquivo mantido")
+    antigas = ler("mineracao_barragens.csv")
+    de2024 = {r["id_sigibar"]: r for r in antigas}
+    num = lambda v: (v or "").replace(".", "").replace(",", ".")
+    linhas, pontos = [], []
     for f in fs:
-        if not M["geo"].contains(shape(f["geometry"])):
+        g = shape(f["geometry"])
+        if not M["geo"].contains(g):
             continue
         p = f["properties"]
-        linhas.append({"estrutura": p.get("nome_estru"), "empreendedor": p.get("empreended"),
-                       "finalidade": p.get("finalidade"), "classe": p.get("classe"),
-                       "dano_potencial": (p.get("pda") or "").capitalize(),
-                       "metodo_alteamento": p.get("metodo_con"), "residuo": p.get("classifica"),
-                       "municipio_cadastro": p.get("municipio")})
-    antigas = ler("mineracao_barragens.csv")
+        cod = str(p["id_sigibar"])
+        velha = de2024.get(cod, {})
+        r = {"id_sigibar": cod, "estrutura": p["nome"].strip(),
+             "empreendedor": EMPRESAS_BAR.get(p["razao_soci"], (p["razao_soci"] or "").title()),
+             "finalidade": p["finalidade"], "situacao": p["situacao"], "metodo_alteamento": p["metodo_con"],
+             "dano_potencial": velha.get("dano_potencial", ""), "classe": velha.get("classe", ""),
+             "altura_m": num(p["altura"]), "volume_m3": num(p["volume_res"]), "residuo": p["classif_ab"]}
+        linhas.append(r)
+        e, n = M["T"](g.x, g.y)  # grade de 25 m do mapa (a mesma origem de gerar_distritos.py)
+        pontos.append({"x": round((e - 611417.6557) / 25), "y": round((7770041.8566 - n) / 25), "nome": r["estrutura"],
+                       "emp": r["empreendedor"], "sit": r["situacao"], "pda": r["dano_potencial"], "classe": r["classe"],
+                       "met": r["metodo_alteamento"], "fin": r["finalidade"]})
     if not 5 <= len(linhas) <= 3 * max(len(antigas), 10):
         raise ValueError(f"{len(linhas)} barragens no município: número fora do esperado, arquivo mantido")
-    linhas.sort(key=lambda r: [antigas.index(a) for a in antigas if a["estrutura"] == r["estrutura"]] or [999])
-    mudou = escrever("mineracao_barragens.csv", list(linhas[0].keys()), linhas)
-    return mudou, f"{len(linhas)} barragens dentro do município (antes: {len(antigas)})"
+    ordem = sorted(range(len(linhas)), key=lambda k: int(linhas[k]["id_sigibar"]))
+    mudou = escrever("mineracao_barragens.csv", list(linhas[0]), [linhas[k] for k in ordem])
+    caminho = os.path.join(DADOS, "mapa_mineracao.json")
+    with open(caminho, encoding="utf-8") as f:
+        mapa = json.load(f)
+    if mapa["barragens"] != [pontos[k] for k in ordem]:
+        mapa["barragens"] = [pontos[k] for k in ordem]
+        with open(caminho, "w", encoding="utf-8", newline="") as f:
+            json.dump(mapa, f, ensure_ascii=False, separators=(",", ":"))
+        mudou = True
+    return mudou, f"{len(linhas)} barragens dentro do município (antes: {len(antigas)}); dano potencial e classe de 2024"
 
 
 # ------------------------------------------- 2. processos minerários (ANM via IDE)

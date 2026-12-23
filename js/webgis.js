@@ -96,7 +96,7 @@ var GRUPOS=[
   {id:'bin',n:'Bens inventariados',k:'pmop',pl:'pmop:ide_pclt_op_bens_inventariados_fg_2024_pto',src:'Fundação Gorceix para a Prefeitura (2024), via IDE Ouro Preto, ao vivo'}]},
  {t:'Mineração e licenças',sec:'Território',tm:'mineracao',c:[
   {id:'ada',n:'ADAs do licenciamento, por tipologia',k:'geo',src:'SLA/Semad; PromoSAT'},
-  {id:'bar',n:'Barragens (cadastro 2024)',k:'geo',src:'Feam, via IDE-Sisema'},
+  {id:'bar',n:'Barragens (cadastro estadual)',k:'geo',src:'Feam, via IDE-Sisema'},
   {id:'anm',n:'Processos minerários (ANM)',w:'ide_1706_mg_processos_minerarios_pol',o:.55,src:'ANM, via IDE-Sisema'},
   {id:'lic',n:'Licenças emitidas (SLA)',w:'ide_2101_mg_empreendimentos_licenciados_pto',src:'Semad, via IDE-Sisema'},
   {id:'sup',n:'Supressão de vegetação autorizada (IEF)',w:'ide_2105_mg_area_autorizada_intervencao_ambiental_ief_pol',src:'IEF, via IDE-Sisema'},
@@ -198,7 +198,7 @@ function geoLayer(L){
  if(L.id==='ada'){var g2=window.L.layerGroup();M.ada.forEach(function(a){var p=window.L.polygon(a[6].map(dec),{color:GCOR[a[0]],weight:1,fillColor:GCOR[a[0]],fillOpacity:.75});
    p.bindPopup('<div class="wg-pop"><h5>ADA · '+esc(M.grupos[a[0]])+'</h5><table><tr><td>Processo SLA</td><td>'+esc(a[1])+'</td></tr><tr><td>Atividade</td><td>'+esc(M.cods[a[2]])+' – '+esc(M.descs[a[2]])+'</td></tr><tr><td>Empreendedor</td><td>'+esc(M.emps[a[3]])+'</td></tr><tr><td>Ano</td><td>'+(a[4]||'–')+'</td></tr><tr><td>Área no município</td><td>'+String(a[5]).replace('.',',')+' ha</td></tr></table></div>');p.addTo(g2);});return g2;}
  if(L.id==='bar'){var g3=window.L.layerGroup();M.barragens.forEach(function(b){var alto=b.pda==='Alto';var m=window.L.circleMarker(ll(b.x,b.y),{radius:6,color:'#1c1b19',weight:2,fillColor:alto?'#1c1b19':'#ffffff',fillOpacity:1});
-   m.bindPopup('<div class="wg-pop"><h5>'+esc(b.nome)+'</h5><table><tr><td>Empreendedor</td><td>'+esc(b.emp)+'</td></tr><tr><td>Finalidade</td><td>'+esc(b.fin)+'</td></tr><tr><td>Dano potencial associado</td><td>'+esc(b.pda)+'</td></tr><tr><td>Classe</td><td>'+esc(b.classe)+'</td></tr><tr><td>Método construtivo</td><td>'+esc(b.met)+'</td></tr></table></div>');m.addTo(g3);});return g3;}
+   m.bindPopup('<div class="wg-pop"><h5>'+esc(b.nome)+'</h5><table><tr><td>Empreendedor</td><td>'+esc(b.emp)+'</td></tr><tr><td>Finalidade</td><td>'+esc(b.fin)+'</td></tr><tr><td>Situação</td><td>'+esc(b.sit)+'</td></tr><tr><td>Dano potencial associado (2024)</td><td>'+esc(b.pda||'não informado')+'</td></tr><tr><td>Classe (2024)</td><td>'+esc(b.classe||'não informada')+'</td></tr><tr><td>Método construtivo</td><td>'+esc(b.met)+'</td></tr></table></div>');m.addTo(g3);});return g3;}
 }
 function zonLayer(L){var g=window.L.layerGroup();ZON.forEach(function(z){var c=ZCOR[z.zona]||'#999';z.p.forEach(function(poly){var p=window.L.polygon(poly.map(dec),{color:c,weight:1,fillColor:c,fillOpacity:L.op||.55});
   p.bindPopup('<div class="wg-pop"><h5>'+esc(z.zona)+(ZNOME[z.zona]?' · '+ZNOME[z.zona]:'')+'</h5><table><tr><td>Área total da zona</td><td>'+z.ha.toLocaleString('pt-BR')+' ha</td></tr><tr><td>Fonte</td><td>Lei Complementar municipal nº 93/2011 (zoneamento), Prefeitura de Ouro Preto (IDE-OP)</td></tr></table></div>');p.addTo(g);});});return g;}
@@ -391,7 +391,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 function legend(){
  var h='';
  if(ACTIVE.ada){h+='<b>ADAs por tipologia</b>';GEO.grupos.forEach(function(g,i){h+='<div><span class="wg-sw" style="background:'+GCOR[i]+'"></span>'+esc(g)+'</div>';});}
- if(ACTIVE.bar)h+='<b>Barragens</b><div><span class="wg-sw" style="background:#1c1b19;border-radius:50%"></span>Dano potencial alto</div><div><span class="wg-sw" style="background:#fff;border:2px solid #1c1b19;border-radius:50%"></span>Outras</div>';
+ if(ACTIVE.bar)h+='<b>Barragens</b><div><span class="wg-sw" style="background:#1c1b19;border-radius:50%"></span>Dano potencial alto (2024)</div><div><span class="wg-sw" style="background:#fff;border:2px solid #1c1b19;border-radius:50%"></span>Outras</div>';
  if(ACTIVE.bac)h+='<b>Sub-bacias hidrográficas</b><div>'+(LIVE.bac||'')+' sub-bacias e interbacias (ottobacias de nível 7); clique para ver o nome</div><div class="sub" style="font-size:12px">Fonte: ANA (BHO 2017), via IDE-Sisema; agrupamento PromoSAT</div>';
  if(ACTIVE.iqa)h+='<b>Qualidade da água (IQA)</b>'+[['Bom','#0e8a6f'],['Médio','#e0a21b'],['Ruim','#d9622b']].map(function(x){return '<div><span class="wg-sw" style="background:'+x[1]+';border-radius:50%"></span>'+x[0]+'</div>';}).join('')+'<div class="sub" style="font-size:12px">Classe no último ano medido. Fonte: Igam</div>';
  if(ACTIVE.sau)h+='<b>Unidades de saúde do SUS</b>'+[['#0e8a6f','Atenção básica'],['#b42324','Hospital ou pronto atendimento'],['#4E6BDB','Serviço especializado']].map(function(x){return '<div><span class="wg-sw" style="background:'+x[0]+';border-radius:50%"></span>'+x[1]+'</div>';}).join('')+'<div class="sub" style="font-size:12px">Clique para ver o nome e o endereço. Fonte: CNES, Ministério da Saúde</div>';
@@ -671,7 +671,7 @@ function fxLocal(la,lo,live){
  FX.ucm=ucm;
  // barragens
  var bs=GEO.barragens.map(function(b){var p=ll(b.x,b.y);return {b:b,d:dm(la,lo,p[0],p[1])};}).sort(function(a,b){return a.d-b.d;});
- if(bs.length){var n=bs[0];add('s4','Barragem mais próxima','<b>'+esc(n.b.nome)+'</b> ('+esc(n.b.emp)+'), '+fdist(n.d)+'. Dano potencial associado: '+esc(n.b.pda||'não informado')+'.',n.d<3000&&n.b.pda==='Alto'?'al':'');
+ if(bs.length){var n=bs[0];add('s4','Barragem mais próxima','<b>'+esc(n.b.nome)+'</b> ('+esc(n.b.emp)+'), '+fdist(n.d)+'. Situação: '+esc((n.b.sit||'não informada').toLowerCase())+'. Dano potencial associado, em 2024: '+esc((n.b.pda||'não informado').toLowerCase())+'.',n.d<3000&&n.b.pda==='Alto'?'al':'');
   var n5=bs.filter(function(x){return x.d<=5000;}).length;if(n5>1)add('s4','Barragens a até 5 km',nfd(n5)+' estruturas no cadastro estadual');}
  // ADAs
  var ada=GEO.ada.filter(function(a){return a[6].some(function(r){var c=dec(r);for(var i=0;i<c.length;i+=3)if(dm(la,lo,c[i][0],c[i][1])<1000)return true;return false;});});
