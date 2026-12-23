@@ -15,7 +15,7 @@ function init(){
   if(!R.length){box.innerHTML='<p class="sub">Nenhuma correção registrada até o momento.</p>';return;}
   R.sort(function(a,b){return b.data.localeCompare(a.data);});
   box.innerHTML='<table class="data cor"><thead><tr><th>Data</th><th>Onde e o que mudou</th><th>Antes → depois</th></tr></thead><tbody>'+R.map(function(r){
-   var tp=r.tipo||'correção';return '<tr><td style="white-space:nowrap">'+dbr(r.data)+'<div class="sub" style="margin-top:3px;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em">'+esc(tp)+'</div></td><td><b>'+esc(r.onde)+'</b><br>'+esc(r.o_que_mudou)+'<div class="sub" style="margin-top:3px">'+esc(r.motivo)+'</div></td><td><span class="cor-antes">'+esc(r.antes)+'</span><br>→ '+esc(r.depois)+'</td></tr>';}).join('')+'</tbody></table>';})
+   var tp=r.tipo||'correção';return '<tr><td style="white-space:nowrap">'+dbr(r.data)+'<div class="sub" style="margin-top:3px;font-size:12px;text-transform:uppercase;letter-spacing:.03em">'+esc(tp)+'</div></td><td><b>'+esc(r.onde)+'</b><br>'+esc(r.o_que_mudou)+'<div class="sub" style="margin-top:3px">'+esc(r.motivo)+'</div></td><td><span class="cor-antes">'+esc(r.antes)+'</span><br>→ '+esc(r.depois)+'</td></tr>';}).join('')+'</tbody></table>';})
  .catch(function(){box.innerHTML='<p class="sub">Não foi possível carregar o registro. <a href="dados/correcoes.csv">Abrir o CSV</a>.</p>';});}
 function atualizacoes(){
  fetch('dados/atualizacoes.csv',{cache:'no-cache'}).then(function(r){return r.ok?r.text():'';}).then(function(t){if(!t||!window.parseCSV)return;

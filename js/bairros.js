@@ -81,8 +81,8 @@ function abrir(s,muda){
   (b.ufop.length?'<ul class="bs-l">'+b.ufop.slice(0,8).map(function(t){return '<li><a href="'+urlUfop(t.fonte,t.handle)+'" target="_blank" rel="noopener">'+esc(t.titulo)+'</a> <span class="sub">('+esc(TIPO[t.tipo]||'')+', '+esc(t.ano)+')</span></li>';}).join('')+'</ul>':'')+
   '<div class="src"><span>Repositório Institucional da UFOP e Biblioteca Digital de TCCs; seleção automática pelo PromoSAT-OP</span></div></div>');
  c.push('<div class="card bs-full bs-cta"><h3>Você mora em '+esc(b.nome)+'?</h3><p style="margin:4px 0 12px">Conte o que falta, o que melhorou e o que esta ficha deixou de fora. As mensagens são lidas todo mês pela equipe.</p><button class="pt-cta" type="button" data-goto="participe">O que falta no meu bairro? →</button></div>');
- $('bsFicha').innerHTML=h+'<div class="grid g2 bs-grid">'+c.join('')+'</div>';
- $('bsFicha').querySelector('.cp-btn').onclick=function(){COMPARTILHAR.ficha('b',D,b);};
+ $('bsTopo').innerHTML=h;$('bsFicha').innerHTML='<div class="grid g2 bs-grid">'+c.join('')+'</div>';
+ $('bsTopo').querySelector('.cp-btn').onclick=function(){COMPARTILHAR.ficha('b',D,b);};
 }
 function check(){var s=$('v-bairros');if(!s||!s.classList.contains('on'))return;if(!feito){feito=1;init();}else if(D){var p=pedido();if(p&&p!==$('bsSel').value)abrir(p,0);}}
 document.addEventListener('click',function(){setTimeout(check,40);});
