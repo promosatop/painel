@@ -47,14 +47,13 @@ def testes():
     uso = {int(r["ano"]): {k: float(v) for k, v in r.items() if v} for r in ler("uso_solo_ouro_preto")}
     ini, fim = min(uso), max(uso)
     nat = "vegetacao_nativa_ha"
-    perda, mina = uso[ini][nat] - uso[fim][nat], uso[fim]["mineracao_ha"]
+    perda = uso[ini][nat] - uso[fim][nat]
     t("Vegetação", I, f"{br(perda)} ha perdidos desde {ini}", f"{br(perda)} hade vegetação nativa perdidos desde {ini}")
     t("Vegetação", D, f"perdeu {br(perda / 1000, 1)} mil hectares de vegetação nativa",
       f"De {br(uso[ini]['silvicultura_ha'])} hectares em {ini} para {br(uso[fim]['silvicultura_ha'])} em {fim}",
       f"caiu de {br(uso[ini]['formacao_florestal_ha'])} para {br(uso[fim]['formacao_florestal_ha'])} hectares")
-    t("Mineração", I, f"de {br(uso[2022]['mineracao_ha'])} ha em 2022 para {br(mina)} ha em {fim}",
-      f"área minerada cresceu {br((mina / uso[2022]['mineracao_ha'] - 1) * 100)}% só entre 2022 e {fim}")
-    t("Mineração", D, f"Eram {br(uso[ini]['mineracao_ha'])} hectares em {ini} e são {br(mina)} em {fim}")
+    t("Mineração", I, f"de cerca de {br(round(uso[ini]['mineracao_ha'], -2))} ha em {ini} para cerca de {br(round(uso[2022]['mineracao_ha'], -2))} ha em 2022")
+    t("Mineração", D, f"Eram {br(uso[ini]['mineracao_ha'])} hectares em {ini} e {br(uso[2022]['mineracao_ha'])} em 2022")
     t("Urbanização", D, f"De {br(uso[ini]['urbano_ha'])} para {br(uso[fim]['urbano_ha'])} hectares")
     t("Água", D, f"ocupavam {br(uso[ini]['agua_ha'])} hectares em {ini} e {br(uso[fim]['agua_ha'])} em {fim}")
     zonas = {r["zona"]: float(r["ganho_bruto_ha"]) for r in ler("expansao_urbana_zonas_2011_2022_2025")}
