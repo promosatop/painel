@@ -10,7 +10,7 @@ function mostrar(k,foco){var g=grupos();if(!g.length)return;
 var MV={projeto:'sb-projeto',fontes:'sb-fontes',confiabilidade:'sb-confiabilidade',glossario:'glossario',citar:'citar',privacidade:'privacidade'};
 function menuSync(){setTimeout(function(){var sec=document.getElementById('v-sobre');if(!sec||!sec.classList.contains('on'))return;var vis=document.querySelector('#v-sobre .sb-grp:not([hidden])');if(!vis)return;var v=MV[vis.dataset.sb];
  document.querySelectorAll('#soMenu [data-v]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.v===v?'true':'false');});
- var bt=document.querySelector('.tm-btn[aria-controls="soMenu"]');if(bt){bt.classList.add('on');}var cur=document.getElementById('ntCur');if(cur)cur.textContent='Sobre';},80);}
+ var bt=document.querySelector('.tm-btn[aria-controls="soMenu"]');if(bt){bt.classList.add('on');}},80);}
 function abrirPara(id){if(!id)return false;var el=document.getElementById(id);if(!el)return false;var g=el.closest&&el.closest('#v-sobre .sb-grp');
  if(!g&&id.indexOf('sb-')===0)g=el;if(g){mostrar(g.dataset.sb);return true;}return false;}
 function doHash(){var h=location.hash.slice(1).split('?')[0];abrirPara(h);menuSync();}

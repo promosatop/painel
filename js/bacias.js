@@ -1,4 +1,4 @@
-/* Tema Bacias e água (Temas › Território). Dados: dados/bacias_agua.json, gerado por scripts/bacias_agua/.
+/* Tema Rios e bacias (Temas › Território). Dados: dados/bacias_agua.json, gerado por scripts/bacias_agua/.
    Abas: sub-bacias, córregos da Sede (dados/corregos_sede.json, scripts/corregos_sede/), de onde vem a água (captações),
    qualidade da água (IQA), para onde vai a água e serviço de água e esgoto.
    Link direto: #bacias?a=sub|cor|cap|iqa|cam|srv */
