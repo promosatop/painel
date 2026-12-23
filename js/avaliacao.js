@@ -76,7 +76,7 @@ function capitais(){return Promise.all([get('dados/financas_publicas.csv'),get('
   ['Capital produzido e financeiro','A renda mineral está virando investimento?','De '+aO.a0+' a '+aO.a1+', o investimento acumulado equivale a '+nf(rOP,0)+'% da CFEM recebida. '+muns.filter(function(m){return m!=='Ouro Preto';}).map(function(m){return m+': '+nf(razao[m]*100,0)+'%';}).join('; ')+'. O investimento cresceu muito a partir de 2022.',rOP>=100?pill('good','Atende'):rOP>=70?pill('warn','Perto do limite'):pill('serious','Não atende')],
   ['Capital econômico (diversificação)','A economia está ficando menos dependente da mineração?','O índice de dependência foi de '+nf(+d0.indice,1)+' ('+d0.ano+') para '+nf(+dU.indice,1)+' ('+dU.ano+'). Ouro Preto foi o único dos sete municípios comparados em que ele subiu.',+dU.indice>+d0.indice?pill('serious','Piorando'):pill('good','Melhorando')],
   ['Capital humano','A educação está melhorando?','A nota do ODS 4 (educação) no IDSC-BR foi de '+nf(+e40.pontuacao,1)+' ('+e40.edicao+') para '+nf(+e4U.pontuacao,1)+' ('+e4U.edicao+'), perto da mediana de Minas Gerais ('+nf(+m4.pontuacao,1)+').',+e4U.pontuacao>+e40.pontuacao?pill('good','Melhorando'):pill('serious','Piorando')],
-  ['Capital natural crítico','Os ambientes e as espécies que não podem ser substituídos estão sendo mantidos?','A vegetação nativa segue diminuindo ('+nf(n15-nU,0)+' ha a menos desde 2015) e a mineração ocupa '+nf(mU,0)+' ha. O município tem '+(FA.length||'–')+' plantas ameaçadas pela lista nacional de 2022 e '+(FE.length||'–')+' que só existem aqui.',nU<n15?pill('critical','Em perda'):pill('good','Estável')]];
+  ['Capital natural crítico','Os ambientes e as espécies que não podem ser substituídos estão sendo mantidos?','A vegetação nativa segue diminuindo ('+nf(n15-nU,0)+' ha a menos desde 2015) e a mineração ocupa '+nf(mU,0)+' ha. O município tem '+(FA.length||'–')+' plantas ameaçadas pela lista nacional de 2026 e '+(FE.length||'–')+' que só existem aqui.',nU<n15?pill('critical','Em perda'):pill('good','Estável')]];
  document.getElementById('capVer').innerHTML='<table class="data"><thead><tr><th>Capital</th><th>Pergunta</th><th>O que os dados mostram</th><th>Leitura</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>';}).join('')+'</tbody></table>'+
   '<p class="sub" style="margin:10px 0 0"><b>Síntese:</b> pela sustentabilidade fraca, Ouro Preto está '+(rOP>=100?'reinvestindo a renda mineral':'perto de repor em investimento o que recebe pela mineração')+', melhor que Mariana e Itabirito, mas a economia não está se diversificando. Pela sustentabilidade forte, o território não atende: o capital natural crítico continua diminuindo, e nenhum investimento financeiro compensa a perda de campos rupestres, cangas e espécies endêmicas.</p>';
 });}
@@ -134,18 +134,20 @@ function matriz(capP,dnP){Promise.all([get('dados/idsc_ods.csv'),get('dados/indi
 });}
 
 var DNS={};
-function donut(){return Promise.all([get('dados/idsc_indicadores_ouro_preto.csv'),get('dados/indicadores.csv'),get('dados/emissoes_seeg.csv'),get('dados/financas_publicas.csv')]).then(function(R){
- var I=R[0],P=R[1],E=R[2],F=R[3];var box=document.getElementById('dnBox');if(!box||!I.length||!P.length)return;
+function donut(){return Promise.all([get('dados/idsc_indicadores_ouro_preto.csv'),get('dados/indicadores.csv'),get('dados/emissoes_seeg.csv'),get('dados/financas_publicas.csv'),get('dados/saneamento.csv')]).then(function(R){
+ var I=R[0],P=R[1],E=R[2],F=R[3],W=R[4];var box=document.getElementById('dnBox');if(!box||!I.length||!P.length)return;
  var iv=function(c){var r=I.find(function(x){return x.codigo===c;});return r&&r.valor!==''?{v:+r.valor,ano:r.ano}:null;};
  var pv=function(id){return P.find(function(x){return x.id===id;})||{};};
  var pop=F.filter(function(r){return r.municipio==='Ouro Preto';}).pop();pop=pop?+pop.populacao:77914;
  var pc=function(v){return nf(v,(v<10||(v>=99&&v<100))?1:0)+'%';};
+ // saneamento: ano mais recente do SINISA (o IDSC usa edições anteriores)
+ var sv=function(ini){var r=W.filter(function(x){return x.indicador.indexOf(ini)===0&&x['Ouro Preto']!=='';}).sort(function(a,b){return b.ano-a.ano;})[0];return r?{v:+r['Ouro Preto'],ano:r.ano}:null;};
  var SOC=[], ECO=[];
- var soc=function(n,cod,fn,piso,fmt){var x=iv(cod);if(!x)return;SOC.push({n:n,s:Math.max(0,fn(x.v)),txt:fmt(x.v)+' ('+x.ano+')',ref:piso});};
+ var soc=function(n,cod,fn,piso,fmt){var x=typeof cod==='string'?iv(cod):cod;if(!x)return;SOC.push({n:n,s:Math.max(0,fn(x.v)),txt:fmt(x.v)+' ('+x.ano+')',ref:piso});};
  var p21=pv('21');SOC.push({n:'Saúde',s:p21.situacao==='na_referencia'?0:0.1,txt:'Mortalidade infantil: '+(p21.situacao_atual||''),ref:p21.referencia||''});
  soc('Alimentação','SDG2_3_DSNT_INF',function(v){return v/100;},'Nenhuma criança desnutrida',function(v){return 'Desnutrição infantil: '+pc(v);});
- soc('Água','SDG6_6_SERV_AG',function(v){return 1-v/100;},'Toda a população com água (Lei nº 14.026/2020: 99% até 2033)',function(v){return 'População com abastecimento de água: '+pc(v);});
- soc('Esgotamento','SDG6_7_ESG_SAN',function(v){return 1-v/100;},'Toda a população com esgoto coletado (90% até 2033)',function(v){return 'População atendida com esgotamento: '+pc(v);});
+ soc('Água',sv('População total com rede de água'),function(v){return 1-v/100;},'Toda a população com água (Lei nº 14.026/2020: 99% até 2033)',function(v){return 'População com abastecimento de água: '+pc(v);});
+ soc('Esgotamento',sv('População total com rede coletora de esgoto'),function(v){return 1-v/100;},'Toda a população com esgoto coletado (90% até 2033)',function(v){return 'População com coleta de esgoto: '+pc(v);});
  soc('Educação','SDG4_17_JV_EM',function(v){return 1-v/100;},'Todos os jovens com ensino médio (PNE)',function(v){return 'Jovens de 18 e 19 anos com ensino médio completo: '+pc(v);});
  soc('Renda','SDG1_4_PBF',function(v){return v/100;},'Ninguém abaixo da linha de pobreza (ODS 1)',function(v){return 'Pessoas no Cadastro Único abaixo da linha de pobreza, mesmo com o Bolsa Família: '+pc(v);});
  soc('Trabalho','SDG8_3_T_DSC',function(v){return v/100;},'Pleno emprego (ODS 8)',function(v){return 'Desemprego: '+pc(v);});
@@ -159,8 +161,8 @@ function donut(){return Promise.all([get('dados/idsc_indicadores_ouro_preto.csv'
  var LV={distante:1,proximo:0.25,na_referencia:0};
  var eco=function(n,id,o){var r=pv(id);if(!r.id)return;ECO.push({n:n,o:o!==undefined?o:(LV[r.situacao]||0),txt:r.situacao_atual,ref:r.referencia});};
  eco('Desmatamento','1');eco('Campos rupestres','29');eco('Mineração','32');eco('Solo urbano','10');eco('Rios (IQA)','16');
- var e15=pv('15');ECO.push({n:'Esgoto nos rios',o:98.1/10-1,txt:e15.situacao_atual,ref:e15.referencia});
- var e17=pv('17');ECO.push({n:'Perdas de água',o:39.3/25-1,txt:e17.situacao_atual,ref:e17.referencia});
+ var e15=pv('15'),tr=sv('Esgoto tratado sobre o esgoto coletado');if(tr)ECO.push({n:'Esgoto nos rios',o:(100-tr.v)/10-1,txt:e15.situacao_atual,ref:e15.referencia});
+ var e17=pv('17'),pe=sv('Perdas totais na distribuição');if(pe)ECO.push({n:'Perdas de água',o:pe.v/25-1,txt:e17.situacao_atual,ref:e17.referencia});
  var rr=iv('SDG12_3_RSUREC');if(rr)ECO.push({n:'Resíduos',o:(100-rr.v)/40-1,txt:'Só '+pc(rr.v)+' do lixo coletado seletivamente é recuperado ('+rr.ano+')',ref:'Recuperar 60% dos resíduos (meta do IDSC-BR), ou seja, no máximo 40% sem recuperação'});
  eco('Contaminação tóxica','37');eco('Queimadas','2');
  SOC.forEach(function(e){DNS[e.n]={v:e.s<0.02?1:e.s<0.15?0:-1,t:e.n+' '+(e.s<0.02?'acima do piso':'abaixo do piso')};});
