@@ -3,15 +3,17 @@
 var LUG=['Ouro Preto','Mariana','Itabirito','Minas Gerais','Brasil'];
 var COR={'Ouro Preto':'--s1','Mariana':'--s2','Itabirito':'--s3','Minas Gerais':'--muted','Brasil':'--muted'};
 function f1(v){return nf(v,1).replace(/,0$/,'')+'%';}
-function san(T){
+function san(todos){
+ var ult=Math.max.apply(null,todos.map(function(r){return +r.ano;})),T=todos.filter(function(r){return +r.ano===ult;}),ant={};
+ todos.forEach(function(r){if(+r.ano===ult-1)ant[r.indicador]=r;});
  var by={};T.forEach(function(r){by[r.indicador]=r;});
  function bars(id,ind,tipNote){var r=by[ind];
   hbar(id,{items:LUG.map(function(l){return {label:l,v:+r[l],color:l==='Ouro Preto'?'--s1':'--axis'};}),fmt:function(d){return f1(d.v);},tip:function(d){return '<b>'+d.label+'</b><br>'+ind.replace(' (%)','')+': <b>'+f1(d.v)+'</b>'+(tipNote||'');}});}
  bars('cSanTrat','Esgoto tratado sobre o esgoto coletado (%)');
  bars('cSanPerdas','Perdas totais na distribuição (%)');
  var t=document.getElementById('sanTable');
- t.innerHTML='<thead><tr><th>Indicador (2024)</th>'+LUG.map(function(l){return '<th style="text-align:right">'+l+'</th>';}).join('')+'</tr></thead><tbody>'+T.map(function(r){
-  return '<tr><td>'+r.indicador.replace(' (%)','')+'</td>'+LUG.map(function(l){return '<td class="n"'+(l==='Ouro Preto'?' style="font-weight:650"':'')+'>'+f1(+r[l])+'</td>';}).join('')+'</tr>';}).join('')+'</tbody>';
+ t.innerHTML='<thead><tr><th>Indicador ('+ult+')</th>'+LUG.map(function(l){return '<th style="text-align:right">'+l+'</th>';}).join('')+'<th style="text-align:right">Ouro Preto em '+(ult-1)+'</th></tr></thead><tbody>'+T.map(function(r){
+  return '<tr><td>'+r.indicador.replace(' (%)','')+'</td>'+LUG.map(function(l){return '<td class="n"'+(l==='Ouro Preto'?' style="font-weight:650"':'')+'>'+f1(+r[l])+'</td>';}).join('')+'<td class="n">'+(ant[r.indicador]?f1(+ant[r.indicador]['Ouro Preto']):'–')+'</td></tr>';}).join('')+'</tbody>';
 }
 function agua(){if(typeof U==='undefined'||!U)return false;
  lineChart('cSanAgua',{x:U.anos,zero:true,series:[{name:'Rios e lagos',values:U.agua,color:'--s3'}],ref:{v:941,label:'1985–1990: 941 ha'},unit:'ha'});
@@ -24,7 +26,7 @@ function barragens(B){var box=document.getElementById('barResumo');if(!box)retur
  var n=B.length,alto=0,mont=0,rej=0;B.forEach(function(b){if(/alto/i.test(b.dano_potencial))alto++;if(/montante/i.test(b.metodo_alteamento))mont++;if(/rejeitos de minera/i.test(b.finalidade))rej++;});
  box.innerHTML='<table class="data"><tbody><tr><td>Barragens no cadastro estadual</td><td class="n"><b>'+n+'</b></td></tr><tr><td>De rejeitos de mineração</td><td class="n">'+rej+'</td></tr><tr><td>Com dano potencial associado alto</td><td class="n">'+alto+'</td></tr><tr><td>Alteadas a montante, o método das barragens que romperam em Mariana e Brumadinho</td><td class="n">'+mont+'</td></tr></tbody></table>';}
 function init(){
- fetch('dados/saneamento_2024.csv',{cache:'no-cache'}).then(function(r){return r.text();}).then(function(t){san(parseCSV(t));});
+ fetch('dados/saneamento.csv',{cache:'no-cache'}).then(function(r){return r.text();}).then(function(t){san(parseCSV(t));});
  fetch('dados/mineracao_barragens.csv',{cache:'no-cache'}).then(function(r){return r.text();}).then(function(t){barragens(parseCSV(t));});
  var tries=0;(function wait(){var ok1=agua(),ok2=fogo();if((!ok1||!ok2)&&tries++<60)setTimeout(wait,250);})();
 }
