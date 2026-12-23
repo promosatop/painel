@@ -24,8 +24,9 @@ function init(){if(!document.getElementById('v-economia'))return;
    var s=serie(IND[c[1]]);lineChart(c[0],{x:anos,series:s,directLabels:true,zero:c[1]!=='poup',yfmt:c[2]===pct?function(v){return nf(v,0)+'%';}:function(v){return nf(v,0);},tfmt:c[2]});seriesTable(c[0],anos,s,function(v){return v==null?'–':c[2](v);});});
   // composição OP
   var op=anos.map(function(y){return row('Ouro Preto',y);});
-  var comp=[['ISS','iss','--s1'],['ICMS (cota-parte)','icms','--s2'],['CFEM','cfem','--critical'],['FPM','fpm','--s3'],['FUNDEB e SUS','fundeb+sus','--neutral']].map(function(k){
+  var comp=[['ISS','iss','--s1'],['ICMS (cota-parte)','icms','--s2'],['CFEM','cfem','--ink'],['FPM','fpm','--s3'],['FUNDEB e SUS','fundeb+sus','--neutral']].map(function(k){
    return {name:k[0],color:k[2],values:op.map(function(r){if(!r)return null;var v=k[1].split('+').reduce(function(a,c){return a+(num(r[c])||0);},0);return Math.round(v/num(r.receita_corrente)*1000)/10;})};});
+  comp.forEach(function(s){var v=s.values.filter(function(x){return x!=null;}).pop();s.lab=s.name.replace(' (cota-parte)','')+' '+pct(v);});
   lineChart('cEcoComp',{x:anos,series:comp,directLabels:true,zero:true,yfmt:function(v){return nf(v,0)+'%';},tfmt:pct});seriesTable('cEcoComp',anos,comp,function(v){return v==null?'–':pct(v);});
   // VAB OP
   var vo=V.filter(function(r){return r.municipio==='Ouro Preto';}),va=vo.map(function(r){return +r.ano;});

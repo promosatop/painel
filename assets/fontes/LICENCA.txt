@@ -88,3 +88,7 @@ CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR
 OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT
 SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
 
+
+Source Serif 4: Copyright 2014-2023 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+Licenciada sob a SIL Open Font License, versão 1.1: https://openfontlicense.org
+Arquivos desta pasta: subconjunto latino das variantes Semibold (600) normal e itálica, em WOFF2.
