@@ -32,7 +32,7 @@ function saude(){get('dados/saude.csv').then(function(T){var D=idx(T);if(!T.leng
   tile(nf(u.t,0),'mortes prematuras por doenças crônicas por 100 mil pessoas de 30 a 69 anos ('+lab(u.a,3)+'; '+nf(c/3,0)+' por ano), '+comp(u.t,mg)+' Minas ('+nf(mg,0)+')','DATASUS/SIM')+
   tile(nf(drc,0),'internações de moradores por doenças ligadas ao saneamento inadequado em '+lab(dr.a,3)+': '+nf(dr.t,1)+' por 10 mil habitantes ao ano; em Minas, '+nf(drmg,1),'DATASUS/SIH')+
   tile('10,2','mortes de bebês por mil nascidos vivos (2023–2025), abaixo da meta estadual de 11,1; eram 15,0 em 2018–2020','DATASUS, via IBGE')+
-  tile('98,1%','do esgoto coletado vai sem tratamento para os rios, um risco permanente para a saúde','SINISA · <button class="linkbtn lk" data-goto="saneamento">Saneamento</button>');
+  tile('98,8%','do esgoto coletado vai sem tratamento para os rios, um risco permanente para a saúde','SINISA · <button class="linkbtn lk" data-goto="saneamento">Saneamento</button>');
  var meta=ini?ini*2/3:null;
  document.getElementById('saLer').innerHTML=
   '<li>As mortes prematuras por doenças crônicas estão em '+nf(u.t,0)+' por 100 mil em '+lab(u.a,3)+(ini?', '+(u.t>ini*1.05?'mais que as ':(u.t<ini*.95?'menos que as ':'perto das '))+nf(ini,0)+' de 2013–2015. Para cumprir a meta dos ODS (um terço a menos que em 2015), a taxa teria de chegar a cerca de '+nf(meta,0)+' até 2030':'')+'. O pico de 2021 e 2022 coincide com a pandemia, que matou muitas pessoas com doenças crônicas e atrasou diagnósticos e tratamentos.</li>'+
