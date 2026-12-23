@@ -60,7 +60,7 @@ function capitais(){return Promise.all([get('dados/financas_publicas.csv'),get('
  var sn=[{name:'Vegetação nativa',color:'--good',values:nat.map(function(v){return v-nat[0];})},{name:'Mineração',color:'--critical',values:mi.map(function(v){return v-mi[0];})}];
  lineChart('cCapNat',{x:ua,series:sn,directLabels:true,zero:false,yfmt:function(v){return (v>0?'+':'')+nf(v,0);},tfmt:function(v){return (v>0?'+':'')+nf(v,0)+' ha';}});
  seriesTable('cCapNat',ua,[{name:'Vegetação nativa (ha)',values:nat},{name:'Mineração (ha)',values:mi}],function(v){return nf(v,0);});
- var n0=nat[0],nU=nat[nat.length-1],y0=ua[0],yU=ua[ua.length-1],i15=ua.indexOf(2015),n15=i15>=0?nat[i15]:NaN,m0=mi[0],yM=2022,mU=mi[ua.indexOf(yM)]; // mineração até 2022: o aumento de 2023 a 2025 não está confirmado
+ var n0=nat[0],nU=nat[nat.length-1],y0=ua[0],yU=ua[ua.length-1],i15=ua.indexOf(2015),n15=i15>=0?nat[i15]:NaN,yM=2022,mU=mi[ua.indexOf(yM)],yI=1986,mI=mi[ua.indexOf(yI)]; // mineração de 1986 a 2022: 1985 parece subestimado e o aumento de 2023 a 2025 não está confirmado
  var dop=D.filter(function(r){return r.municipio==='Ouro Preto';}),seen={};dop=dop.filter(function(r){if(seen[r.ano])return false;seen[r.ano]=1;return true;});
  var d0=dop[0],dU=dop[dop.length-1];
  var e4=O.filter(function(r){return r.municipio==='Ouro Preto'&&r.ods==='4';}),e40=e4[0],e4U=e4[e4.length-1],m4=O.find(function(r){return r.municipio==='Mediana de Minas Gerais'&&r.ods==='4';});
@@ -69,7 +69,7 @@ function capitais(){return Promise.all([get('dados/financas_publicas.csv'),get('
  document.getElementById('capTiles').innerHTML=
   tile(nf(rOP,0)+'%','da CFEM recebida de '+aO.a0+' a '+aO.a1+' voltou como investimento da Prefeitura, em valores corrigidos','SICONFI; cálculo PromoSAT-OP')+
   tile(nf(n0-nU,0)+' ha','de vegetação nativa perdidos de '+y0+' a '+yU+' ('+nf((n0-nU)/n0*100,1)+'%); '+nf(n15-nU,0)+' ha só desde 2015','MapBiomas')+
-  tile(nf(mU/m0,1).replace(',0','')+' vezes','maior a área de mineração em '+yM+' que em '+y0+' ('+nf(m0,0)+' para '+nf(mU,0)+' ha)','MapBiomas')+
+  tile('+'+nf((mU/mI-1)*100,0)+'%','de área de mineração em '+yM+', em relação a '+yI+' ('+nf(mI,0)+' para '+nf(mU,0)+' ha)','MapBiomas')+
   tile(nf(+dU.indice,1),'pontos no índice de dependência da mineração em '+dU.ano+'; eram '+nf(+d0.indice,1)+' em '+d0.ano,'PromoSAT-OP');
  var pill=function(c,t){return '<span class="pt-sit '+c+'">'+t+'</span>';};
  var rows=[

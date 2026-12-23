@@ -13,7 +13,7 @@ function init(){if(!document.getElementById('v-qualidade'))return;
  Promise.all([get('dados/uso_solo_ouro_preto.csv'),get('dados/vab_setores.csv'),get('dados/ipca_dezembro.csv')]).then(function(a){
   var U={},V={},I={};a[0].forEach(function(r){U[+r.ano]=r;});a[2].forEach(function(r){I[+r.ano]=+r.indice_dezembro;});
   a[1].filter(function(r){return r.municipio==='Ouro Preto';}).forEach(function(r){V[+r.ano]=(+r.agropecuaria)+(+r.industria)+(+r.servicos)+(+r.administracao_publica);});
-  var anos=Object.keys(U).map(Number).sort();
+  var anos=Object.keys(U).map(Number).filter(function(y){return y>=1986;}).sort(); // 1985 parece subestimado na mineração
   function idx(fn){var b=fn(anos[0]);return anos.map(function(y){return Math.round(fn(y)/b*1000)/10;});}
   var s=[{name:'Minerada',color:'--critical',values:idx(function(y){return +U[y].mineracao_ha;})},
          {name:'Urbanizada',color:'--s1',values:idx(function(y){return +U[y].urbano_ha;})},
