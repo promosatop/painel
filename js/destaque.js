@@ -7,8 +7,8 @@ var OR='#C2531B',VE='#2E7D32',AZ='#1F6FB2',MI='#9A5B1E',RI='#B83A1E',PA='#8E2B4A
 var D=[
  {t:'vegetacao',h:'Ouro Preto perdeu 6,3 mil hectares de vegetação nativa em 40 anos',p:'Equivale a uns 9 mil campos de futebol. A queda acelerou: 2,2 mil hectares sumiram só entre 2020 e 2025.',
   v:{k:'line',u:'mil ha',d:[[1985,94.5],[1990,93.4],[1995,92.5],[2000,92.1],[2005,92.2],[2010,91.6],[2015,92.0],[2020,90.3],[2025,88.1]],c:VE},f:'MapBiomas, 1985–2025',go:'vegetacao'},
- {t:'mineracao',h:'A área de mineração quase dobrou entre 1985 e 2022',p:'Eram 2.385 hectares em 1985 e 4.463 em 2022, pelo mapeamento de satélite do MapBiomas.',
-  v:{k:'line',u:'mil ha',d:[[1985,2.4],[1990,3.7],[1995,4.2],[2000,4.4],[2005,4.2],[2010,4.4],[2015,4.1],[2020,4.3],[2022,4.5]],c:MI},f:'MapBiomas, 1985–2022',go:'mineracao'},
+ {t:'mineracao',h:'A área de mineração cresceu cerca de 50% entre 1986 e 2022',p:'Eram 2.982 hectares em 1986 e 4.463 em 2022, pelo mapeamento de satélite do MapBiomas.',
+  v:{k:'line',u:'mil ha',d:[[1986,3.0],[1990,3.7],[1995,4.2],[2000,4.4],[2005,4.2],[2010,4.4],[2015,4.1],[2020,4.3],[2022,4.5]],c:MI},f:'MapBiomas, 1986–2022',go:'mineracao'},
  {t:'vegetacao',h:'A silvicultura (eucalipto e pinus) quadruplicou',p:'De 1.347 hectares em 1985 para 5.494 em 2025. O salto maior foi entre 2005 e 2015.',
   v:{k:'line',u:'mil ha',d:[[1985,1.3],[1990,1.4],[1995,1.6],[2000,1.8],[2005,2.1],[2010,3.6],[2015,5.0],[2020,5.5],[2025,5.5]],c:VE},f:'MapBiomas, 1985–2025',go:'vegetacao'},
  {t:'urbanizacao',h:'A mancha urbana dobrou desde 1985',p:'De 965 para 2.018 hectares. Entre 2010 e 2022, a cidade consumiu solo três vezes mais depressa do que a população cresceu.',

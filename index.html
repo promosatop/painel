@@ -173,7 +173,7 @@
       <div class="to-grid">
       <div class="to-col to-perde"><h4>O que piorou</h4><ul>
         <li><b>Vegetação nativa</b>: 6.335 ha perdidos desde 1985, cerca de 1 hectare por dia desde 2015</li>
-        <li><b>Mineração</b>: a área minerada quase dobrou entre 1985 e 2022</li>
+        <li><b>Mineração</b>: a área minerada cresceu cerca de 50% entre 1986 e 2022</li>
         <li><b>Água dos rios</b>: das 5 estações do Igam com série longa, 3 tinham qualidade boa em 2015–2019; em 2024, só 1</li>
         <li><b>Ocupação fora do planejado</b>: 43% da nova área urbanizada entre 2022 e 2025 surgiu fora do zoneamento ou na Zona de Proteção Ambiental <button class="linkbtn lk" data-goto="urbanizacao">ver por zona →</button></li>
         <li><b>Economia</b>: o PIB real caiu 15% entre 2010–12 e 2021–23</li>
@@ -385,7 +385,7 @@
   <div class="grid g2">
     <div class="card" id="k-cCapInv"><h3>Ouro Preto: CFEM recebida e investimento da Prefeitura</h3><p class="sub">Milhões de reais de 2025 (corrigidos pelo IPCA). O investimento inclui obras, equipamentos e outros gastos de capital pagos com todas as receitas, não só com a CFEM.</p><div class="chart" id="cCapInv"></div><div class="src"><span>SICONFI/Tesouro Nacional (receita de CFEM e despesas de investimento) · IBGE (IPCA) · <a href="dados/financas_publicas.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-tbl="cCapInv">Ver dados</button></div></div>
     <div class="card" id="k-cCapRazao"><h3>Quanto da CFEM voltou como investimento</h3><p class="sub">Investimento acumulado dividido pela CFEM acumulada no período, em valores corrigidos. Acima de 100%, o município investe mais do que recebe de compensação pela mineração.</p><div class="chart" id="cCapRazao"></div><div class="src"><span>SICONFI/Tesouro Nacional · cálculo PromoSAT-OP</span><button class="linkbtn" data-tbl="cCapRazao">Ver dados</button></div></div>
-    <div class="card" id="k-cCapNat" style="grid-column:1/-1"><h3>Capital natural: o que mudou desde 1985</h3><p class="sub">Variação acumulada em relação a 1985, em hectares. A vegetação nativa inclui florestas, campos e afloramentos rochosos. Os valores absolutos estão em "Ver dados". A partir de 2023, leia a linha da mineração com cautela: o aumento ainda não está confirmado.</p><div class="chart" id="cCapNat"></div><div class="src"><span>MapBiomas, Coleção 11 · <a href="dados/uso_solo_ouro_preto.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-tbl="cCapNat">Ver dados</button></div></div>
+    <div class="card" id="k-cCapNat" style="grid-column:1/-1"><h3>Capital natural: o que mudou desde 1985</h3><p class="sub">Variação acumulada em relação a 1985, em hectares. A vegetação nativa inclui florestas, campos e afloramentos rochosos. Os valores absolutos estão em "Ver dados". Na mineração, o valor de 1985 parece subestimado, o que aumenta a variação. A partir de 2023, leia a linha da mineração com cautela: o aumento ainda não está confirmado.</p><div class="chart" id="cCapNat"></div><div class="src"><span>MapBiomas, Coleção 11 · <a href="dados/uso_solo_ouro_preto.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-tbl="cCapNat">Ver dados</button></div></div>
     <div class="card" style="grid-column:1/-1">
       <h3>Veredito por capital</h3>
       <div id="capVer" style="overflow:auto"><p class="sub">Carregando…</p></div>
@@ -912,7 +912,7 @@
 </section>
 <section class="view" id="v-mineracao">
   <h2>Mineração</h2>
-  <p class="lead">A área minerada quase dobrou em 37 anos: passou de cerca de 2.400 ha em 1985 para cerca de 4.500 ha em 2022. As áreas diretamente afetadas (ADAs) declaradas no licenciamento estadual mostram onde a mineração avança: nove em cada dez hectares das ADAs de mineração estão em Miguel Burnier e Antônio Pereira. Processos minerários da ANM, em alguma fase, cobrem 86% do município.</p>
+  <p class="lead">A área minerada cresceu cerca de 50% em 36 anos: passou de cerca de 3.000 ha em 1986 para cerca de 4.500 ha em 2022. As áreas diretamente afetadas (ADAs) declaradas no licenciamento estadual mostram onde a mineração avança: nove em cada dez hectares das ADAs de mineração estão em Miguel Burnier e Antônio Pereira. Processos minerários da ANM, em alguma fase, cobrem 86% do município.</p>
   <div id="mErr" class="note" style="display:none;border-left-color:var(--critical)">Não foi possível carregar os dados de mineração.</div>
   <div class="tiles">
     <div class="tile"><div class="v">2,9%</div><div class="l">do município em ADAs de mineração declaradas no SLA (3.581 ha, 66 processos, 2020–2026)</div><div class="r">Fonte: SLA/Semad; cálculos do PromoSAT</div></div>
@@ -928,7 +928,7 @@
     <div class="src"><span>Fonte: SLA/Semad (ADAs preliminares, sem validação pública; polígonos repetidos contados uma vez; linha de transmissão 2186/2023 excluída); IDE-Sisema (barragens); FJP/IDE-OP (distritos). Geometrias simplificadas para exibição.</span></div>
   </div>
   <div class="grid g2" style="margin-bottom:16px">
-    <div class="card fig1"><p class="fig-h">A área minerada quase dobrou entre 1985 e 2022</p><h3>Área minerada, 1985–2025</h3><p class="sub">Hectares. O aumento de 2022 a 2025 no gráfico ainda não está confirmado: numa conferência preliminar do PromoSAT-OP com imagens de satélite, em Miguel Burnier, menos da metade dos pontos marcados como mina nova era de fato mina nova. Quase 80% do aumento municipal vem desse distrito.</p><div class="chart" id="cMin"></div><div class="src"><span>Fonte: MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cMin">Ver dados</button></div><div class="tablewrap" id="t-cMin"></div></div>
+    <div class="card fig1"><p class="fig-h">A área minerada cresceu cerca de 50% entre 1986 e 2022</p><h3>Área minerada, 1985–2025</h3><p class="sub">Hectares. O aumento de 2022 a 2025 no gráfico ainda não está confirmado: numa conferência preliminar do PromoSAT-OP com imagens de satélite, em Miguel Burnier, menos da metade dos pontos marcados como mina nova era de fato mina nova. Quase 80% do aumento municipal vem desse distrito. O valor de 1985, primeiro ano da série, parece subestimado; por isso, a comparação parte de 1986.</p><div class="chart" id="cMin"></div><div class="src"><span>Fonte: MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cMin">Ver dados</button></div><div class="tablewrap" id="t-cMin"></div></div>
     <div class="card"><h3>Área de ADAs por tipologia</h3><p class="sub">Hectares, sem sobreposição dentro de cada tipologia.</p><div class="chart" id="mTip"></div><div class="src"><span>Fonte: SLA/Semad; cálculos do PromoSAT</span><button class="linkbtn" data-table="mTip">Ver dados</button></div><div class="tablewrap" id="t-mTip"></div></div>
     <div class="card"><h3>ADAs de mineração por distrito</h3><p class="sub">% da área de cada distrito.</p><div class="chart" id="mDis"></div><div class="src"><span>Fonte: SLA/Semad; FJP/IDE-OP (2023)</span><button class="linkbtn" data-table="mDis">Ver dados</button></div><div class="tablewrap" id="t-mDis"></div></div>
     <div class="card"><h3>Área minerada: Ouro Preto, Mariana e Itabirito (ha), 1985–2025</h3><p class="sub">Em Ouro Preto, o aumento a partir de 2023 ainda não está confirmado. Mariana e Itabirito não foram conferidos.</p><div class="legend lg3"></div><div class="chart" id="cVizMin"></div><div class="src"><span>MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cVizMin">Ver dados</button></div><div class="tablewrap" id="t-cVizMin"></div></div>
@@ -1049,7 +1049,7 @@
   </div>
   <div class="card" style="margin-bottom:16px"><h3>O placar: o que melhorou, o que não</h3><div id="qvTable" style="overflow-x:auto" tabindex="0" role="region" aria-label="Placar da qualidade de vida"></div><div class="src"><span>Fontes indicadas em cada linha · <a href="dados/qualidade_vida.csv">baixar dados (CSV)</a> · detalhes em <button class="linkbtn lk" data-goto="saude">Saúde</button>, <button class="linkbtn lk" data-goto="seguranca">Segurança pública</button> e <button class="linkbtn lk" data-goto="energia">Energia e emissões</button></span></div></div>
   <div class="grid g2">
-    <div class="card fig1"><p class="fig-h">Mineração e cidade cresceram, enquanto a vegetação encolheu</p><h3>Como o território mudou desde 1985 (índice, 1985 = 100)</h3><p class="sub">A área urbanizada dobrou, a minerada quase dobrou até 2022 e a vegetação nativa encolheu. A partir de 2023, leia a linha da mineração com cautela: o aumento ainda não está confirmado. São mudanças difíceis de reverter, e os ganhos sociais da tabela acima não cresceram no mesmo ritmo.</p><div class="chart" id="cQvIdx"></div><div class="src"><span>MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cQvIdx">Ver dados</button></div><div class="tablewrap" id="t-cQvIdx"></div></div>
+    <div class="card fig1"><p class="fig-h">Mineração e cidade cresceram, enquanto a vegetação encolheu</p><h3>Como o território mudou desde 1986 (índice, 1986 = 100)</h3><p class="sub">A área urbanizada dobrou, a minerada cresceu cerca de 50% até 2022 e a vegetação nativa encolheu. A partir de 2023, leia a linha da mineração com cautela: o aumento ainda não está confirmado. São mudanças difíceis de reverter, e os ganhos sociais da tabela acima não cresceram no mesmo ritmo.</p><div class="chart" id="cQvIdx"></div><div class="src"><span>MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cQvIdx">Ver dados</button></div><div class="tablewrap" id="t-cQvIdx"></div></div>
     <div class="card"><h3>Índice de Progresso Social 2026, municípios da região</h3><p class="sub">O IPS mede resultados sociais e ambientais, sem usar renda: necessidades básicas, fundamentos do bem-estar e oportunidades.</p><div class="chart" id="cQvIps"></div><div class="src"><span>IPS Brasil 2026 (Imazon, Fundação Avina, Amazônia 2030 e Social Progress Imperative), conforme divulgado pela Rádio Itatiaia em 1º/6/2026</span></div></div>
     <div class="card">
       <h3>Como ler</h3>
@@ -1488,7 +1488,7 @@
     <p style="margin:0 0 12px">A <button type="button" class="linkbtn lk" data-goto="avaliacao">avaliação integrada</button> olha Ouro Preto por até cinco lentes com fundamentos diferentes: metas dos ODS, tendências dos indicadores, capitais e riqueza mineral, comparação com municípios parecidos e pisos sociais e tetos ecológicos. Quando todas apontam o mesmo problema, a prioridade não depende do método escolhido. Pela <button type="button" class="linkbtn lk" data-goto="mxBox">matriz de convergência</button>, três temas estão nessa situação:</p>
     <div class="so-pri-g">
       <article class="so-pri-c"><span class="pt-sit critical">Robusto</span><h4>Água e saneamento</h4><p>Esgoto sem tratamento, perdas de água e rios degradados. A drenagem, que é da Prefeitura, custa ao menos R$ 23 milhões e não tem plano nem programa orçamentário próprio.</p><div class="so-pri-b"><button type="button" class="pn-btn" data-so-tema="saneamento" data-so-nome="Água e saneamento">Ver as recomendações</button><button type="button" class="linkbtn lk" data-goto="saneamento">Ver o tema →</button></div></article>
-      <article class="so-pri-c"><span class="pt-sit critical">Robusto</span><h4>Mineração e passivos</h4><p>A área de mineração quase dobrou entre 1985 e 2022, os impactos se somam em Miguel Burnier, Antônio Pereira e na Serra do Botafogo, e as barragens a montante ainda esperam descaracterização.</p><div class="so-pri-b"><button type="button" class="pn-btn" data-so-tema="mineracao" data-so-nome="Mineração e passivos">Ver as recomendações</button><button type="button" class="linkbtn lk" data-goto="mineracao">Ver o tema →</button></div></article>
+      <article class="so-pri-c"><span class="pt-sit critical">Robusto</span><h4>Mineração e passivos</h4><p>A área de mineração cresceu cerca de 50% entre 1986 e 2022, os impactos se somam em Miguel Burnier, Antônio Pereira e na Serra do Botafogo, e as barragens a montante ainda esperam descaracterização.</p><div class="so-pri-b"><button type="button" class="pn-btn" data-so-tema="mineracao" data-so-nome="Mineração e passivos">Ver as recomendações</button><button type="button" class="linkbtn lk" data-goto="mineracao">Ver o tema →</button></div></article>
       <article class="so-pri-c"><span class="pt-sit critical">Robusto</span><h4>Resíduos e consumo</h4><p>O aterro da Rancharia está interditado e o lixo viaja para outro município. Falta uma solução permanente, como um aterro consorciado com os vizinhos.</p><div class="so-pri-b"><button type="button" class="pn-btn" data-so-tema="residuos" data-so-nome="Resíduos e consumo">Ver as recomendações</button><button type="button" class="linkbtn lk" data-goto="passivo">Ver o custo →</button></div></article>
     </div>
     <p class="so-pri-mais"><b>Também pedem atenção</b>, porque a maioria das lentes aponta problema: <button type="button" class="linkbtn lk" data-so-tema="cidade" data-so-nome="Cidade, moradia e riscos">cidade, moradia e riscos</button> (ocupação de encostas e obras de contenção sem orçamento), <button type="button" class="linkbtn lk" data-goto="desigualdade">pobreza e desigualdade</button>, <button type="button" class="linkbtn lk" data-goto="plano-clima">clima e emissões</button> e <button type="button" class="linkbtn lk" data-so-tema="vegetacao" data-so-nome="Vegetação e capital natural">vegetação e capital natural</button>, em que as lentes divergem. O ponto forte é a <button type="button" class="linkbtn lk" data-goto="saude">saúde</button>.</p>
@@ -1843,7 +1843,7 @@
 <script src="js/app.js?v=2"></script>
 <script src="js/tramitacao.js?v=2"></script>
 <script src="js/panorama.js?v=7"></script>
-<script src="js/destaque.js?v=10"></script>
+<script src="js/destaque.js?v=11"></script>
 <script src="js/sobre-secoes.js?v=2"></script>
 <script src="js/contador.js?v=3"></script>
 <script src="js/glossario.js?v=15"></script>
@@ -1853,18 +1853,18 @@
 <script src="js/economia.js?v=5"></script>
 <script src="js/salarios.js?v=10"></script>
 <script src="js/economia-secoes.js?v=1"></script>
-<script src="js/qualidade.js?v=4"></script>
+<script src="js/qualidade.js?v=5"></script>
 <script src="js/saude.js?v=6"></script>
 <script src="js/biofisico.js?v=13"></script>
 <script src="js/ar.js?v=3"></script>
-<script src="js/avaliacao.js?v=19"></script>
+<script src="js/avaliacao.js?v=20"></script>
 <script src="js/diversificacao.js?v=2"></script>
 <script src="js/iqa.js?v=1"></script>
 <script src="js/custos.js?v=3"></script>
 <script src="js/desigualdade.js?v=2"></script>
 <script src="js/indicacoes.js?v=1"></script>
 <script src="js/bairros.js?v=5"></script>
-<script src="js/distritos.js?v=5"></script>
+<script src="js/distritos.js?v=6"></script>
 <script src="js/bacias.js?v=6"></script>
 <script src="js/busca.js?v=2"></script>
 <script src="js/noticias.js?v=3"></script>
