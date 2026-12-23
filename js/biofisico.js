@@ -64,14 +64,14 @@ function bio(){Promise.all([get('dados/biodiversidade_resumo.csv'),get('dados/bi
   tiles+=tile(nf(g('Aves'),0),'espécies de aves registradas; '+nf(g('Mamíferos'),0)+' de mamíferos e '+nf(g('Anfíbios'),0)+' de anfíbios ('+nf(g('Total'),0)+' espécies de todos os grupos no GBIF)','GBIF');
  }
  if(am.length){var cat={CR:0,EN:0,VU:0};am.forEach(function(r){cat[r.categoria]++;});
-  if(FA.length)tiles+=tile(nf(FA.length,0),'plantas ameaçadas de extinção pela lista nacional. Pela Lista Vermelha da IUCN, que avaliou menos espécies, são '+nf(am.length,0)+' ameaçadas com registro no GBIF, entre plantas, animais e fungos','Portaria MMA nº 148/2022; GBIF e IUCN');
+  if(FA.length)tiles+=tile(nf(FA.length,0),'plantas ameaçadas de extinção pela lista nacional de 2022. Pela Lista Vermelha da IUCN, que avaliou menos espécies, são '+nf(am.length,0)+' ameaçadas com registro no GBIF, entre plantas, animais e fungos','Portaria MMA nº 148/2022; GBIF e IUCN');
   else tiles+=tile(nf(am.length,0),'espécies ameaçadas pela Lista Vermelha da IUCN com registro no município ('+cat.CR+' criticamente em perigo, '+cat.EN+' em perigo, '+cat.VU+' vulneráveis)','GBIF e IUCN');
   if(FE.length)tiles+=tile(nf(FE.length,0),'plantas endêmicas, só conhecidas em Ouro Preto e em nenhum outro lugar do mundo','Echternacht e Ramos (2024)');
   var CN={CR:'Criticamente em perigo',EN:'Em perigo',VU:'Vulnerável'},ord={CR:0,EN:1,VU:2};
   am.sort(function(a,b){return ord[a.categoria]-ord[b.categoria]||a.especie.localeCompare(b.especie);});
   document.getElementById('bioAm').innerHTML='<table class="data"><thead><tr><th>Espécie</th><th>Nome popular</th><th>Grupo</th><th>Categoria (IUCN)</th><th class="n">Registros</th><th class="n">Último registro</th></tr></thead><tbody>'+am.map(function(r){return '<tr><td><i>'+esc(r.especie)+'</i></td><td>'+esc(r.nome_popular||'–')+'</td><td>'+grupo(r)+'</td><td>'+CN[r.categoria]+' ('+r.categoria+')</td><td class="n">'+nf(+r.registros,0)+'</td><td class="n">'+esc(r.ultimo_registro)+'</td></tr>';}).join('')+'</tbody></table>';
   var pl=am.filter(function(r){return r.reino==='Plantae';}).length;
-  ler+='<li>Das '+am.length+' espécies ameaçadas pela IUCN com registro no GBIF, '+pl+' são plantas e '+(am.length-pl)+' são animais ou fungos. Pela lista nacional, só as plantas ameaçadas já são '+(FA.length||'mais de cem')+'. Várias só ocorrem nos campos rupestres e cangas do Quadrilátero Ferrífero, ambientes disputados pela mineração e pela expansão urbana.</li>';
+  ler+='<li>Das '+am.length+' espécies ameaçadas pela IUCN com registro no GBIF, '+pl+' são plantas e '+(am.length-pl)+' são animais ou fungos. Pela lista nacional de 2022, só as plantas ameaçadas já são '+(FA.length||'mais de cem')+'. Várias só ocorrem nos campos rupestres e cangas do Quadrilátero Ferrífero, ambientes disputados pela mineração e pela expansão urbana.</li>';
  } else {var b=document.getElementById('bioAm');if(b)b.innerHTML='<p class="sub">Sem dados.</p>';}
  if(ra.length){var x=ra.filter(function(r){return +r.ano>=1990;});
   var s=[{name:'Registros',color:'--s2',values:x.map(function(r){return +r.registros;})}];
@@ -89,7 +89,7 @@ function flora(){Promise.all([get('dados/flora_levantamento_lista.csv'),get('dad
  var cat={CR:0,EN:0,VU:0};A.forEach(function(r){cat[r.categoria_mma2022]++;});
  var mg=L.filter(function(r){return r.endemica_mg==='sim';}).length;
  document.getElementById('flTiles').innerHTML=tile(nf(L.length,0),'táxons de plantas vasculares nativas na lista preliminar (cerca de 31% das espécies de Minas Gerais)','Echternacht e Ramos (2024)')+
-  tile(nf(A.length,0),'espécies ameaçadas pela lista nacional: '+cat.CR+' criticamente em perigo, '+cat.EN+' em perigo e '+cat.VU+' vulneráveis','Portaria MMA nº 148/2022')+
+  tile(nf(A.length,0),'espécies ameaçadas pela lista nacional de 2022: '+cat.CR+' criticamente em perigo, '+cat.EN+' em perigo e '+cat.VU+' vulneráveis','Portaria MMA nº 148/2022')+
   tile(nf(E.length,0),'espécies endêmicas do município, só conhecidas em Ouro Preto; ao todo, 410 espécies daqui só existem em Minas Gerais','Echternacht e Ramos (2024)')+
   tile('444','espécies exóticas registradas, que não são nativas do Brasil: plantas cultivadas e naturalizadas','Echternacht e Ramos (2024)');
  var top=F.slice(0,10);

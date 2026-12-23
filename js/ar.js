@@ -11,7 +11,7 @@ function ar(){
   var mm={};d.forEach(function(r){var m=+r.mes;mm[m]=mm[m]||[0,0];mm[m][0]+=(+r.pm25_media)*(+r.dias);mm[m][1]+=+r.dias;});
   var pico=1,pv=0;Object.keys(mm).forEach(function(m){var v=mm[m][0]/mm[m][1];if(v>pv){pv=v;pico=+m;}});
   document.getElementById('arTiles').innerHTML=
-   tile('0','estações públicas de monitoramento da qualidade do ar no município; a rede estadual cobre 15 municípios mineiros','Feam')+
+   tile('1','estação de qualidade do ar no município, no Mota (Miguel Burnier); não mede partículas finas','Semad, rede de qualidade do ar (IDE-Sisema)')+
    tile(nf(med,1)+' µg/m³','de partículas finas (PM2,5) em média em 2023–2025, segundo modelo; a referência anual da OMS é 5 µg/m³','Copernicus (CAMS)')+
    tile(String(a24),'dias acima da referência diária da OMS (15 µg/m³) em 2024, ano de muitas queimadas; foram '+a23+' em 2023 e '+a25+' em 2025','Copernicus (CAMS)')+
    tile(MES[pico-1].replace(/^./,function(c){return c.toUpperCase();}),'é o mês com o ar mais carregado, em média, no fim da estação seca','Copernicus (CAMS)');

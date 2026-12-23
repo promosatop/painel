@@ -2501,6 +2501,18 @@ FONTES += [
     ("Receita Federal, Grandes Números do IRPF: lucros na renda declarada", "imposto_renda.csv", imposto_renda),
 ]
 
+
+def textos_fixos():
+    """Números escritos à mão nas páginas: avisa quando deixam de bater com os dados atualizados."""
+    import conferir_textos
+    n, faltam = conferir_textos.conferir()
+    if faltam:
+        raise ValueError(f"{len(faltam)} de {n} trechos não batem com os dados: " + "; ".join(faltam))
+    return False, f"{n} trechos batem com os dados"
+
+
+FONTES += [("Números escritos nos textos do painel", "../index.html", textos_fixos)]
+
 # CFEM por substância: o servidor da ANM derruba o download a partir do GitHub Actions
 # (conexão reiniciada). A função cfem() fica disponível para rodar à mão:
 #   python scripts/atualizar_dados.py cfem
