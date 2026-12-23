@@ -103,6 +103,8 @@ function go(){
   // ---- por empregador e setor
   var ifmg=F.filter(function(r){return r.orgao==='IFMG, campus Ouro Preto'&&r.cargo==='Todos os cargos';})[0];
   var P=qa('grupo').filter(function(r){return !/^Privado/.test(r.categoria)&&!/Câmara|outros$/.test(r.categoria);}).map(function(r){return {label:NOMEPUB[r.categoria]||r.categoria,setor:'Público',r:r,tit:(NOMEPUB[r.categoria]||r.categoria)+' (RAIS, média de '+ano+')'};});
+  if(ifmg){var mr=ifmg.referencia.split('-'),mt=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][mr[1]-1]+' de '+mr[0];
+   document.querySelectorAll('.sl-siape').forEach(function(e){e.textContent=mt;});}
   if(ifmg)P.push({label:'IFMG, campus Ouro Preto*',setor:'Público',r:ifmg,tit:'IFMG, campus Ouro Preto (Portal da Transparência, '+ifmg.referencia.split('-').reverse().join('/')+')'});
   P.sort(function(x,y){return y.r.mediana-x.r.mediana;});
   var V=qa('grupo').filter(function(r){return /^Privado/.test(r.categoria);}).sort(function(x,y){return y.mediana-x.mediana;}).map(function(r){var l=r.categoria==='Privado sem fins lucrativos'?'Entidades sem fins lucrativos':r.categoria.replace(/^Privado: /,'');l=l.charAt(0).toUpperCase()+l.slice(1);return {label:l,setor:'Privado',r:r,tit:l+' (setor privado)'};});

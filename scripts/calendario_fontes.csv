@@ -1,0 +1,14 @@
+base,arquivos,edicao_no_painel,conferir_a_partir_de,quando_costuma_sair,onde_ver,como_atualizar
+Saneamento (SINISA),dados/saneamento_2024.csv,SINISA 2025 (ano de referência 2024),2026-12-28,Anual; a edição de 2026 já foi publicada,https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa,"À mão: tabelas por município; rever também o indicador e os textos de Água"
+CFEM por substância (ANM),dados/mineracao_cfem_substancia.csv,2025,2027-01-18,Contínuo; o ano fecha em janeiro,https://app.anm.gov.br/dadosabertos/ARRECADACAO/CFEM_Arrecadacao.csv,python scripts/atualizar_dados.py cfem (em computador fora do GitHub)
+Indicações da Câmara (SIGLA),dados/indicacoes_bairros.csv,2021 a 2026,2027-01-18,Contínuo; conferir a cada três meses,https://sistemasigla.com.br,python scripts/atualizar_dados.py indicacoes (em computador fora do GitHub)
+Fiscalizações ambientais (Semad/Feam),dados/mineracao_fiscalizacoes.csv,2025,2027-02-15,Anual,https://idesisema.meioambiente.mg.gov.br,À mão
+Imposto de renda por município (Receita),dados/imposto_renda.csv,Ano-calendário 2024,2027-03-15,Março,https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/estudos/imposto-de-renda/estudos-por-ano,A rotina baixa e retém; rever o texto em Salários e aceitar imposto_renda
+Juízes do TJMG (DadosJusBr),dados/salarios_judiciario.csv,2025,2027-02-15,Contínuo; o ano fecha em janeiro,https://dadosjusbr.org,A rotina baixa e retém; rever o texto em Salários e aceitar salarios_judiciario
+Salários da RAIS,"dados/salarios_rais.csv, dados/salarios_altos.csv",Ano-base 2025,2027-05-17,Maio; a Base dos Dados pode demorar mais,https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/rais,"Consultas de scripts/salarios no BigQuery, rodadas pela equipe; depois gerar_salarios.py --rais e --altos"
+Índice de Progresso Social,dados/ips_2026.csv,IPS Brasil 2026,2027-05-24,Maio,https://ipsbrasil.org.br,À mão
+Área queimada (MapBiomas Fogo),dados/area_queimada.csv,Coleção 5.1,2027-07-19,Julho,https://brasil.mapbiomas.org/mapbiomas-fogo/,À mão
+"Uso do solo, desmatamento e paisagem (MapBiomas)","dados/uso_solo_ouro_preto.csv, dados/fluxos_vegetacao_ouro_preto.csv, dados/vizinhos_uso_solo.csv, dados/paisagem_mapbiomas_ouro_preto.csv",Coleção 11,2027-08-16,Agosto,https://brasil.mapbiomas.org,À mão; rever também as fichas de bairros e distritos e os mapas de APP
+Emissões (SEEG),dados/emissoes_seeg.csv,Até 2025,2027-10-25,Outubro; os dados por município podem sair depois,https://plataforma.seeg.eco.br,À mão
+Comparação com 72 municípios (CEMPRE e Censo),dados/comparacao_municipios.csv,CEMPRE 2024 e Censo 2022,2027-07-05,Meio do ano,https://sidra.ibge.gov.br/pesquisa/cempre,python scripts/gerar_comparacao_municipios.py
+Subsídios da Prefeitura,dados/subsidios_municipais.csv,Lei 1.522/2024,2027-05-10,Depois do acordo coletivo anual,https://www.ouropreto.mg.gov.br/transparencia,À mão

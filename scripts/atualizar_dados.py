@@ -7,6 +7,7 @@ Cada fonte é tratada de forma independente. Um arquivo da pasta dados/ só é r
 quando a consulta deu certo E o resultado passou nas conferências. Séries históricas
 curadas (finanças, emprego, CFEM) só recebem anos novos: valores antigos nunca são
 substituídos automaticamente; se a fonte revisar um ano antigo, isso fica registrado.
+Nas demais fontes, a trava (scripts/trava.py) compara o antes e o depois e segura mudanças suspeitas.
 
 O resultado de cada fonte vai para dados/atualizacoes.csv, que a aba Sobre mostra.
 Dependências: shapely e pyproj (pip install shapely pyproj).
@@ -14,6 +15,8 @@ Dependências: shapely e pyproj (pip install shapely pyproj).
 import csv, functools, io, json, re, os, signal, socket, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request, zipfile
 from collections import Counter, defaultdict
 from datetime import datetime, timezone, timedelta
+
+import trava
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DADOS = os.path.join(RAIZ, "dados")
@@ -2411,6 +2414,93 @@ FONTES = [
     ("MapBiomas (via IDE-Sisema): uso do solo em grade para o mapa", "uso_solo.json", uso_solo),
     ("IDSC-BR (Instituto Cidades Sustentáveis): desenvolvimento sustentável por ODS", "idsc_geral.csv", idsc),
 ]
+# ------------------------------------------------- salários e renda (CGU, DadosJusBr, Receita Federal)
+def salarios_federais():
+    """UFOP e IFMG no Portal da Transparência: baixa o mês mais novo só quando ele ainda não está no painel."""
+    import gerar_salarios as gs
+    atual = max(r["referencia"] for r in ler("salarios_federais.csv"))
+    a, m = map(int, atual.split("-"))
+    novo = None
+    while (a, m) < (HOJE.year, HOJE.month):
+        a, m = (a, m + 1) if m < 12 else (a + 1, 1)
+        try:
+            urllib.request.urlopen(urllib.request.Request(gs.SIAPE_URL.format(f"{a}{m:02d}"), headers=UA, method="HEAD"), timeout=60).close()
+            novo = f"{a}{m:02d}"
+        except urllib.error.HTTPError as e:
+            if e.code not in (403, 404):
+                raise
+    if not novo:
+        return False, f"nenhum mês novo depois de {atual}"
+    gs.siape(novo)
+    return True, f"referência {max(r['referencia'] for r in ler('salarios_federais.csv'))} (antes: {atual})"
+
+
+def salarios_judiciario():
+    """Juízes de primeiro grau do TJMG (DadosJusBr): um ano novo, depois de encerrado e com os 12 meses."""
+    import gerar_salarios as gs
+    prox = max(int(r["ano"]) for r in ler("salarios_judiciario.csv")) + 1
+    if prox >= HOJE.year:
+        return False, f"o ano de {prox} ainda não terminou"
+    meses = gs.tjmg(prox)
+    if meses < 12:
+        raise ValueError(f"{prox} tem só {meses} meses no DadosJusBr")
+    return True, f"ano de {prox}"
+
+
+IRPF = "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/estudos/imposto-de-renda/estudos-por-ano"
+
+
+def imposto_renda():
+    """Grandes Números do IRPF, Tabela 13 (município de residência): lucros e dividendos na renda declarada.
+    Heranças e doações ficam fora da renda, porque um único caso distorce o total do município."""
+    import openpyxl
+    linhas = ler("imposto_renda.csv")
+    ult = max(int(r["ano_calendario"]) for r in linhas)
+    pag = re.findall(r'href="([^"]*/grandes-numeros-do-irpf-2008-a-\d{4})"', get(IRPF).decode("utf-8", "replace"), re.I)
+    if not pag:
+        raise ValueError("a página da Receita mudou: índice dos Grandes Números não encontrado")
+    achados = {}
+    for u, ano in re.findall(r'href="([^"]*ano-calendario-(\d{4})-tabelas[^"/]*)/view"', get(pag[0]).decode("utf-8", "replace")):
+        achados[int(ano)] = u
+    if not achados:
+        raise ValueError("a página da Receita mudou: nenhuma planilha de tabelas encontrada")
+    novos = sorted(a for a in achados if a > ult)
+    for ano in novos:
+        wb = openpyxl.load_workbook(io.BytesIO(get(achados[ano], timeout=300)), read_only=True, data_only=True)
+        it = wb["Tab13"].iter_rows(values_only=True)
+        if "município de residência" not in str(next(it)[0]):
+            raise ValueError(f"a Tabela 13 de {ano} mudou de assunto")
+        cab = list(next(it))
+        soma = {"Ouro Preto": Counter(), "Minas Gerais": Counter()}
+        campos = ["qtde_contribuintes", "rendimento_tributavel_total", "rend_sujeitos_a_tribut_exclusiva", "rend_isentos_e_nao_tributaveis",
+                  "rend_isentos_transf_heranca", "rend_isentos_lucros_dividendos", "rend_isentos_socio_me_simples"]
+        pos, desc = {c: cab.index(c) for c in campos}, cab.index("descricao")
+        for r in it:
+            d = str(r[desc])
+            if d.endswith(" - MG"):
+                for c in campos:
+                    soma["Minas Gerais"][c] += r[pos[c]] or 0
+                    if d == "Ouro Preto - MG":
+                        soma["Ouro Preto"][c] += r[pos[c]] or 0
+        for nome, cod in (("Ouro Preto", 3146107), ("Minas Gerais", 31)):
+            s = soma[nome]
+            if not s["qtde_contribuintes"]:
+                raise ValueError(f"{nome} não encontrado na Tabela 13 de {ano}")
+            renda = s[campos[1]] + s[campos[2]] + s[campos[3]] - s[campos[4]]
+            luc, soc = s[campos[5]], s[campos[6]]
+            linhas.append({"cod_ibge": cod, "nome": nome, "ano_calendario": ano, "declarantes": int(s[campos[0]]),
+                           "renda_declarada_sem_herancas": round(renda), "lucros_dividendos": round(luc),
+                           "rendimento_socio_simples": round(soc), "lucros_pct": round((luc + soc) / renda * 100, 1)})
+    escrever("imposto_renda.csv", list(linhas[0]), linhas)
+    return bool(novos), f"ano-calendário {max(achados)} é o mais novo da Receita; " + (f"incluído: {novos}" if novos else "nada novo")
+
+
+FONTES += [
+    ("CGU, Portal da Transparência: salários da UFOP e do IFMG", "salarios_federais.csv", salarios_federais),
+    ("DadosJusBr (CNJ): salários dos juízes de primeiro grau do TJMG", "salarios_judiciario.csv", salarios_judiciario),
+    ("Receita Federal, Grandes Números do IRPF: lucros na renda declarada", "imposto_renda.csv", imposto_renda),
+]
+
 # CFEM por substância: o servidor da ANM derruba o download a partir do GitHub Actions
 # (conexão reiniciada). A função cfem() fica disponível para rodar à mão:
 #   python scripts/atualizar_dados.py cfem
@@ -2432,8 +2522,49 @@ def com_limite(fn, segundos):
         signal.signal(signal.SIGALRM, antes)
 
 
+def rodar(fonte, arq, fn, limite=None, aceita=False):
+    """Roda uma fonte com a trava: se falhar no meio, nada fica pela metade; se a mudança for suspeita,
+    os arquivos voltam ao que estava publicado e a fonte fica "retida" (ver trava.py)."""
+    antes = trava.fotografar()
+    try:
+        _, det = com_limite(fn, limite) if limite else fn()
+    except (Exception, SystemExit) as e:
+        trava.restaurar(antes, trava.mudancas(antes, trava.fotografar()))
+        return registra(fonte, arq, "falhou", f"{type(e).__name__}: {e}"[:400])
+    except TempoEsgotado:
+        trava.restaurar(antes, trava.mudancas(antes, trava.fotografar()))
+        return registra(fonte, arq, "falhou", f"interrompida: passou de {LIMITE_FONTE // 60} minutos")
+    depois = trava.fotografar()
+    # mesmas linhas em outra ordem não são dado novo
+    trava.restaurar(antes, [p for p in trava.mudancas(antes, depois) if p.endswith(".csv") and p in antes and p in depois
+                            and trava.so_ordem(antes[p], depois[p])])
+    depois = trava.fotografar()
+    mudou = trava.mudancas(antes, depois)
+    motivos = [] if aceita else trava.conferir(antes, depois)
+    if motivos:
+        trava.restaurar(antes, mudou)
+        nome = fn.__name__
+        return registra(fonte, arq, "retido", (f"[{nome}] " + "; ".join(motivos))[:700])
+    registra(fonte, arq, "atualizado" if mudou else ("ok" if arq.startswith("(") else "sem novidade"), det)
+
+
+def tendencias():
+    """Tendência dos indicadores (protocolo 1.0), recalculada com os dados da semana."""
+    import avaliar_tendencias
+    det = avaliar_tendencias.main()
+    return True, f"{sum(1 for d in det.values() if d['tendencia'] != 'sem_serie')} indicadores com série testados"
+
+
 def main():
-    so = set(sys.argv[1:])
+    """Argumentos: nomes das funções a rodar (vazio = todas). --aceitar nome1 nome2: roda só essas fontes e
+    publica o resultado mesmo que a trava o segure; usar depois de conferir o que foi retido."""
+    args = sys.argv[1:]
+    corte = args.index("--aceitar") if "--aceitar" in args else len(args)
+    aceitas = set(args[corte + 1:])
+    so = set(args[:corte]) | aceitas
+    conhecidas = {x[2].__name__ for x in FONTES + FONTES_MANUAIS}
+    if so - conhecidas:
+        sys.exit(f"Função desconhecida: {', '.join(sorted(so - conhecidas))}. Opções: {', '.join(sorted(conhecidas))}")
     inicio = time.monotonic()
     for fonte, arq, fn in FONTES + [x for x in FONTES_MANUAIS if x[2].__name__ in so]:
         if so and fn.__name__ not in so:
@@ -2442,30 +2573,20 @@ def main():
         if not so and resta < 60:
             registra(fonte, arq, "falhou", "não consultada: a rotina chegou ao limite de tempo")
             continue
-        try:
-            mudou, det = fn() if so else com_limite(fn, min(LIMITE_FONTE, resta))
-            registra(fonte, arq, "atualizado" if mudou else ("ok" if arq.startswith("(") else "sem novidade"), det)
-        except Exception as e:
-            registra(fonte, arq, "falhou", f"{type(e).__name__}: {e}"[:400])
-        except TempoEsgotado:
-            registra(fonte, arq, "falhou", f"interrompida: passou de {LIMITE_FONTE // 60} minutos")
-    if not so:
-        # tendência dos indicadores (protocolo 1.0), recalculada com os dados da semana
-        try:
-            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-            import avaliar_tendencias
-            antes = (avaliar_tendencias.D / "indicadores.csv").read_text(encoding="utf-8")
-            det = avaliar_tendencias.main()
-            depois = (avaliar_tendencias.D / "indicadores.csv").read_text(encoding="utf-8")
-            n = sum(1 for d in det.values() if d["tendencia"] != "sem_serie")
-            registra("Tendência dos indicadores (Mann-Kendall)", "tendencias_indicadores.csv",
-                     "atualizado" if antes != depois else "sem novidade", f"{n} indicadores com série testados")
-        except Exception as e:
-            registra("Tendência dos indicadores (Mann-Kendall)", "tendencias_indicadores.csv", "falhou", f"{type(e).__name__}: {e}"[:400])
-        escrever("atualizacoes.csv", ["fonte", "arquivo", "status", "detalhe", "verificado_em"], LOG)
-    falhas = [l for l in LOG if l["status"] == "falhou"]
+        rodar(fonte, arq, fn, None if so else min(LIMITE_FONTE, resta), fn.__name__ in aceitas)
+    rodar("Tendência dos indicadores (Mann-Kendall)", "tendencias_indicadores.csv", tendencias)
+    registro = LOG
+    if so:  # execução parcial: troca só as linhas das fontes consultadas agora
+        novas = {l["fonte"]: l for l in LOG}
+        registro = [novas.pop(l["fonte"], l) for l in ler("atualizacoes.csv")] + list(novas.values())
+    escrever("atualizacoes.csv", ["fonte", "arquivo", "status", "detalhe", "verificado_em"], registro)
+    # link externo fora do ar aparece no registro, mas não abre aviso: quase sempre volta sozinho
+    graves = [l for l in LOG if l["status"] == "retido" or (l["status"] == "falhou" and not l["arquivo"].startswith("("))]
     with open(os.environ.get("GITHUB_OUTPUT", os.devnull), "a") as f:
-        f.write(f"falhas={len(falhas)}\n")
+        f.write(f"graves={len(graves)}\n")
+    if graves:
+        with open(os.path.join(RAIZ, "aviso.md"), "w", encoding="utf-8") as f:
+            f.write("\n".join(f"- **{l['status']}**: {l['fonte']} (`{l['arquivo']}`). {l['detalhe']}" for l in graves) + "\n")
 
 
 if __name__ == "__main__":

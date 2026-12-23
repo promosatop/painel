@@ -1,3 +1,6 @@
 relatos_mestre*.csv
 testar-local.bat
 testar-local.ps1
+aviso.md
+corpo.md
+__pycache__/
