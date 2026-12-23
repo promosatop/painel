@@ -23,8 +23,8 @@ function fogo(){if(typeof D==='undefined'||!D||!D.fogo)return false;
  lineChart('cRisFogo',{x:a,zero:true,series:[{name:'Área queimada',values:v,color:'--s1'}],ref:{v:3900,label:'Média 1985–2014: 3.900 ha'},unit:'ha'});
  seriesTable('cRisFogo',a,[{name:'Área queimada (ha)',values:v}]);return true;}
 function barragens(B){var box=document.getElementById('barResumo');if(!box)return;
- var n=B.length,alto=0,mont=0,rej=0;B.forEach(function(b){if(/alto/i.test(b.dano_potencial))alto++;if(/montante/i.test(b.metodo_alteamento))mont++;if(/rejeitos de minera/i.test(b.finalidade))rej++;});
- box.innerHTML='<table class="data"><tbody><tr><td>Barragens no cadastro estadual de 2024</td><td class="n"><b>'+n+'</b></td></tr><tr><td>De rejeitos de mineração</td><td class="n">'+rej+'</td></tr><tr><td>Com dano potencial associado alto</td><td class="n">'+alto+'</td></tr><tr><td>Alteadas a montante, o método das barragens que romperam em Mariana e Brumadinho</td><td class="n">'+mont+'</td></tr></tbody></table>';}
+ var n=B.length,alto=0,mont=0,rej=0,des=0;B.forEach(function(b){if(/alto/i.test(b.dano_potencial))alto++;if(/montante/i.test(b.metodo_alteamento))mont++;if(/rejeitos de minera/i.test(b.finalidade))rej++;if(/descaracteriza/i.test(b.situacao))des++;});
+ box.innerHTML='<table class="data"><tbody><tr><td>Barragens no cadastro estadual atual</td><td class="n"><b>'+n+'</b></td></tr><tr><td>De rejeitos de mineração</td><td class="n">'+rej+'</td></tr><tr><td>Com dano potencial associado alto, na classificação de 2024</td><td class="n">'+alto+'</td></tr><tr><td>Em descaracterização</td><td class="n">'+des+'</td></tr><tr><td>Alteadas a montante, o método das barragens que romperam em Mariana e Brumadinho</td><td class="n">'+mont+'</td></tr></tbody></table>';}
 // nível de emergência declarado à ANM, com a data do boletim; é um retrato, não um alerta
 function emergencia(E){var box=document.getElementById('barEm');if(!box||!E.length)return;
  var d=E[0].referencia.split('-'),data=(+d[2])+'/'+(+d[1])+'/'+d[0];

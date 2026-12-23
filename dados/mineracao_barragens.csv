@@ -1,21 +1,18 @@
-estrutura,empreendedor,finalidade,classe,dano_potencial,metodo_alteamento,residuo,municipio_cadastro
-Barragem dos alemaes,Gerdau acominas,Barragem de rejeitos de mineracao,B,Alto,jusante,Residuos classe II B - inertes,Ouro Preto
-Barragem do Margazao,Hindalco do brasil industria e comercio de alumina,Barragem de rejeitos de industria,B,Alto,jusante,Residuos classe II A - nao inertes,Ouro Preto
-Dique 1010,Samarco mineracao,Barragem de contencao de sedimentos,B,Alto,linhadecen,Residuos classe II B - inertes,Ouro Preto
-Barragem Forquilha III,Vale,Barragem de rejeitos de mineracao,B,Alto,montante,Residuos classe II B - inertes,Ouro Preto
-Barragem Forquilha V,Vale,Barragem de rejeitos de mineracao,B,Alto,etapa unic,Residuos classe II B - inertes,Ouro Preto
-Doutor,Vale,Barragem de rejeitos de mineracao,B,Alto,montante,Residuos classe II A - não inertes,Ouro Preto
-Mina de Timbopeba,Vale,Barragem de rejeitos de mineracao,B,Alto,etapa unic,Residuos classe II A - nao inertes,Timbopeba
-Forquilha IV,Vale,Barragem de rejeitos de mineracao,A,Alto,linhadecen,Residuos classe II B - inertes,Ouro Preto
-Barragem Forquilha I,Vale,Barragem de rejeitos de mineracao,A,Alto,montante,Residuos classe II A - inertes,Ouro Preto
-Barragem Forquilha II,Vale,Barragem de rejeitos de mineracao,A,Alto,montante,Residuos classe II A - inertes,Ouro Preto
-Area IX,Vale,Barragem de rejeitos de mineracao,B,Alto,montante,Residuos classe II B - inertes,Ouro Preto
-Barragem Grupo,Vale,Barragem de rejeitos de mineracao,A,Alto,montante,Residuos classe II B - inertes,Ouro Preto
-Dique B2,Samarco mineracao,Barragem de contencao de sedimentos,E,Baixo,etapa unic,Residuos classe II B - inertes,Mariana
-Dique B3,Samarco mineracao,Barragem de contencao de sedimentos,E,Baixo,etapa unic,Residuos classe II B - inertes,Mariana
-Dique da Portaria,Vale,Barragem de contencao de sedimentos,E,Baixo,etapa unic,Residuos classe II B - inertes,Mariana
-Dique de Contencao de Sedimentos do Josino,Ferro=mineracao,Barragem de contencao de sedimentos,C,Medio,jusante,Residuos classe II B - inertes,Ouro Preto
-Barragem baias da UTM 2,Gerdau acominas,Barragem de contencao de sedimentos,B,Medio,etapa unic,Residuos classe II B - inertes,Ouro Branco
-Novo Dique dos Macacos,Samarco mineracao,Barragem de contencao de sedimentos,C,Medio,etapa unic,Residuos classe II B - inertes,Mariana
-Agua fria,Topazio imperial mineracao comercio e industria,Barragem de rejeitos de mineracao,C,Medio,montante,Nao se aplica,Ouro Preto
-Dique de Pedra,Vale,Barragem de rejeitos de mineracao,C,Medio,etapa unic,Residuos classe II A - nao inertes,Ouro Preto
+id_sigibar,estrutura,empreendedor,finalidade,situacao,metodo_alteamento,dano_potencial,classe,altura_m,volume_m3,residuo
+11,Água Fria,Topázio Imperial,Barragem de rejeitos de mineração,Desativada,Montante,Médio,C,35.00,2100000.00,Resíduos classe II A – Não inertes
+113,Baias da UTM 2,Gerdau Açominas,Barragem de contenção de sedimentos na mineração,Em Operação,Etapa Única,Médio,B,25.00,23270.22,Resíduos classe II B – Inertes
+131,Barragem do Marzagão,Actech,Barragem de resíduos industriais,Desativada,Jusante,Alto,B,58.00,4670000.00,Resíduos classe II A – Não inertes
+282,Barragem de Contenção de Sedimentos do Josino,Ferro + Mineração,Barragem de contenção de sedimentos na mineração,Em Operação,Jusante,Médio,C,9.40,52440.00,Resíduos classe II B – Inertes
+311,Forquilha I,Vale,Barragem de rejeitos de mineração,Em Descaracterização,Montante,Alto,A,98.80,12763176.54,Resíduos classe II A – Não inertes
+315,Doutor,Vale,Barragem de rejeitos de mineração,Em Descaracterização,Montante,Alto,B,82.88,29377356.91,Resíduos classe II A – Não inertes
+316,Forquilha II,Vale,Barragem de rejeitos de mineração,Em Descaracterização,Montante,Alto,A,97.80,22778397.90,Resíduos classe II A – Não inertes
+321,Forquilha III,Vale,Barragem de rejeitos de mineração,Em Descaracterização,Montante,Alto,B,77.00,19476113.00,Resíduos classe II A – Não inertes
+322,Novo Dique dos Macacos,Samarco,Barragem de contenção de sedimentos na mineração,Em Operação,Etapa Única,Médio,C,18.05,234891.00,Resíduos classe II B – Inertes
+323,Dique B2,Samarco,Barragem de contenção de sedimentos na mineração,Em Operação,Etapa Única,Baixo,E,11.20,8000.00,Resíduos classe II B – Inertes
+324,Dique B3,Samarco,Barragem de contenção de sedimentos na mineração,Em Operação,Etapa Única,Baixo,E,10.00,12000.00,Resíduos classe II B – Inertes
+335,Timbopeba,Vale,Barragem de rejeitos de mineração,Em Operação,Etapa Única,Alto,B,71.75,24858204.22,Resíduos classe II A – Não inertes
+362,Barragem dos Alemães,Gerdau Açominas,Barragem de rejeitos de mineração,Desativada,Jusante,Alto,B,61.00,3415000.00,Resíduos classe II B – Inertes
+369,Forquilha IV,Vale,Barragem de rejeitos de mineração,Desativada,Linha de Centro,Alto,A,105.93,4112295.06,Resíduos classe II A – Não inertes
+371,Forquilha V,Vale,Barragem de rejeitos de mineração,Desativada,Etapa Única,Alto,B,100.39,2400000.00,Resíduos classe II B – Inertes
+373,Área IX,Vale,Barragem de rejeitos de mineração,Em Descaracterização,Etapa Única,Alto,B,27.40,1821383.00,Resíduos classe II B – Inertes
+512,Dique de Pedra,Vale,Barragem de rejeitos de mineração,Desativada,Etapa Única,Médio,C,21.35,498670.00,Resíduos classe II A – Não inertes

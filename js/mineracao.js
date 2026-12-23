@@ -18,11 +18,11 @@
     M.ada.forEach(r=>{const a={g:r[0],proc:r[1],cod:M.cods[r[2]],desc:M.descs[r[2]],emp:M.emps[r[3]],ano:r[4],ha:r[5],p:r[6]};if(hide.has(a.g))return;const p=el('path',{d:path(a.p),fill:css(GCOR[a.g]),'fill-opacity':a.g===5?.45:.85,stroke:css(GCOR[a.g]),'stroke-width':2.5},svg);p.style.cursor='pointer';
                       p.addEventListener('mousemove',e=>showTip(`<b>${M.grupos[a.g]}</b><br>${a.cod} · ${a.desc}<br>Processo SLA ${a.proc}${a.ano?' · '+a.ano:''}<br>${a.emp}<br>ADA no município: <b>${nf(a.ha,1)} ha</b>`,e,host));p.addEventListener('mouseleave',hideTip);});
     if(!hide.has('b'))M.barragens.forEach(b=>{const s=28,alto=b.pda==='Alto';const t=el('path',{d:`M${b.x},${b.y-s}L${b.x+s},${b.y+s*.8}L${b.x-s},${b.y+s*.8}Z`,fill:alto?css('--text-primary'):css('--surface-1'),stroke:css('--text-primary'),'stroke-width':5},svg);t.style.cursor='pointer';
-                                              t.addEventListener('mousemove',e=>showTip(`<b>${b.nome}</b><br>${b.emp}<br>${b.fin}<br>Dano potencial associado: <b>${b.pda}</b> · Classe ${b.classe}`,e,host));t.addEventListener('mouseleave',hideTip);});
+                                              t.addEventListener('mousemove',e=>showTip(`<b>${b.nome}</b><br>${b.emp}<br>${b.fin}<br>Situação: <b>${b.sit}</b><br>Dano potencial associado (2024): <b>${b.pda||'não informado'}</b>${b.classe?' · Classe '+b.classe:''}`,e,host));t.addEventListener('mouseleave',hideTip);});
   }
   function legend(){
     const l=document.getElementById('mLeg');
-    l.innerHTML=M.grupos.map((g,i)=>`<label style="cursor:pointer"><input type="checkbox" data-g="${i}" ${hide.has(i)?'':'checked'} style="margin-right:4px"><i style="background:var(${GCOR[i]});height:10px;width:10px;border-radius:2px"></i>${g}</label>`).join('')+`<label style="cursor:pointer"><input type="checkbox" data-g="b" ${hide.has('b')?'':'checked'} style="margin-right:4px">▲ Barragens (preenchido: dano potencial alto)</label>`;
+    l.innerHTML=M.grupos.map((g,i)=>`<label style="cursor:pointer"><input type="checkbox" data-g="${i}" ${hide.has(i)?'':'checked'} style="margin-right:4px"><i style="background:var(${GCOR[i]});height:10px;width:10px;border-radius:2px"></i>${g}</label>`).join('')+`<label style="cursor:pointer"><input type="checkbox" data-g="b" ${hide.has('b')?'':'checked'} style="margin-right:4px">▲ Barragens (preenchido: dano potencial alto em 2024)</label>`;
     l.querySelectorAll('input').forEach(c=>c.onchange=()=>{const k=c.dataset.g==='b'?'b':+c.dataset.g;c.checked?hide.delete(k):hide.add(k);drawMap();});
   }
   async function load(){
@@ -43,7 +43,7 @@
     lineChart('mCfem',{x:anos,zero:true,directLabels:true,series:[{name:'Total',values:tot,color:'--s1'},{name:'Minério de ferro',values:fer,color:'--critical'}],yfmt:v=>'R$ '+nf(v,0)+' mi',tfmt:v=>'R$ '+nf(v,1)+' mi',ylw:70});
     const subs=[...new Set(T.cfem.map(r=>r.substancia))];
     TABLES['mCfem']=()=>tableHTML(['Ano',...subs],anos.map(a=>[a,...subs.map(s=>{const r=T.cfem.find(x=>+x.ano===a&&x.substancia===s);return r?'R$ '+nf(n(r,'cfem_rs'),0):'–';})]));
-    document.getElementById('mBar').innerHTML=tableHTML(['Estrutura','Empreendedor','Finalidade','Dano potencial','Classe','Método de alteamento'],T.bar.map(r=>[r.estrutura,r.empreendedor,r.finalidade,r.dano_potencial,r.classe,r.metodo_alteamento]));
+    document.getElementById('mBar').innerHTML=tableHTML(['Estrutura','Empreendedor','Finalidade','Situação','Dano potencial (2024)','Classe (2024)','Método de alteamento'],T.bar.map(r=>[r.estrutura,r.empreendedor,r.finalidade,r.situacao,r.dano_potencial||'–',r.classe||'–',r.metodo_alteamento]));
     document.getElementById('mAp').innerHTML=tableHTML(['Camada','Área protegida','Sobreposição (ha)'],T.ap.map(r=>[r.camada,r.area_protegida,nf(n(r,'area_ha'),1)]));
     const fa=T.fis.map(r=>+r.ano);
     lineChart('mFis',{x:fa,zero:true,directLabels:true,series:[{name:'Mineração',values:T.fis.map(r=>n(r,'mineracao')),color:'--critical'}],unit:'fiscalizações'});

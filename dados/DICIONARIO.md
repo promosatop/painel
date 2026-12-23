@@ -9,6 +9,7 @@ Todos os arquivos estão em CSV (UTF-8, separados por vírgula, ponto como separ
 | `fluxos_vegetacao_ouro_preto.csv` | `ano`; `desmatamento_bruto_ha` (perda de vegetação primária + secundária no ano); `recuperacao_secundaria_ha` (ganho de vegetação secundária) | MapBiomas, Coleção 11 |
 | `vizinhos_uso_solo.csv` | `municipio`, `ano`; `vegetacao_nativa_pct` (% da área do município); `mineracao_ha` | MapBiomas, Coleção 11 |
 | `area_queimada.csv` | `municipio`, `ano`; `area_queimada_ha`; `area_municipio_ha` (para calcular a porcentagem) | MapBiomas Fogo, Coleção 5.1 |
+| `mineracao_barragens.csv` | Barragens dentro do município no cadastro estadual atual: código, nome, empreendedor, finalidade, situação, método de alteamento, altura (m), volume (m³) e resíduo. `dano_potencial` e `classe` são do cadastro de 2024, porque o atual não os informa | Feam, via IDE-Sisema |
 | `barragens_emergencia.csv` | Barragens de Ouro Preto em nível de emergência: barragem, empresa, nível (1 a 3) e data de referência | ANM, boletim mensal de barragens de mineração |
 | `financas_municipais.csv` | `municipio`, `ano`; `gasto_gestao_ambiental_rs_hab` (despesa na função Gestão Ambiental por habitante); `cfem_rs_hab` (receita de CFEM por habitante) | SICONFI (Declaração de Contas Anuais); IBGE (população) |
 | `emprego_industria_extrativa.csv` | `municipio`, `ano`; `pct_pessoal_ocupado` (% do pessoal ocupado em indústrias extrativas) | IBGE, Cadastro Central de Empresas |
