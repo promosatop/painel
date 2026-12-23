@@ -12,3 +12,4 @@ Salários da RAIS,"dados/salarios_rais.csv, dados/salarios_altos.csv",Ano-base 2
 Emissões (SEEG),dados/emissoes_seeg.csv,Até 2025,2027-10-25,Outubro; os dados por município podem sair depois,https://plataforma.seeg.eco.br,À mão
 Comparação com 72 municípios (CEMPRE e Censo),dados/comparacao_municipios.csv,CEMPRE 2024 e Censo 2022,2027-07-05,Meio do ano,https://sidra.ibge.gov.br/pesquisa/cempre,python scripts/gerar_comparacao_municipios.py
 Subsídios da Prefeitura,dados/subsidios_municipais.csv,Lei 1.522/2024,2027-05-10,Depois do acordo coletivo anual,https://www.ouropreto.mg.gov.br/transparencia,À mão
+Barragens em nível de emergência (ANM),dados/barragens_emergencia.csv,Boletim de novembro de 2026 (2/12/2026),2027-01-11,Todo mês,https://www.gov.br/anm/pt-br/assuntos/barragens/boletim-de-barragens-de-mineracao,"À mão: tabela de barragens em alerta ou emergência, linhas de Ouro Preto; trocar também o link do boletim no tema Riscos e desastres"

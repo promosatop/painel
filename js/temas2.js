@@ -24,8 +24,15 @@ function fogo(){if(typeof D==='undefined'||!D||!D.fogo)return false;
  seriesTable('cRisFogo',a,[{name:'Área queimada (ha)',values:v}]);return true;}
 function barragens(B){var box=document.getElementById('barResumo');if(!box)return;
  var n=B.length,alto=0,mont=0,rej=0;B.forEach(function(b){if(/alto/i.test(b.dano_potencial))alto++;if(/montante/i.test(b.metodo_alteamento))mont++;if(/rejeitos de minera/i.test(b.finalidade))rej++;});
- box.innerHTML='<table class="data"><tbody><tr><td>Barragens no cadastro estadual</td><td class="n"><b>'+n+'</b></td></tr><tr><td>De rejeitos de mineração</td><td class="n">'+rej+'</td></tr><tr><td>Com dano potencial associado alto</td><td class="n">'+alto+'</td></tr><tr><td>Alteadas a montante, o método das barragens que romperam em Mariana e Brumadinho</td><td class="n">'+mont+'</td></tr></tbody></table>';}
+ box.innerHTML='<table class="data"><tbody><tr><td>Barragens no cadastro estadual de 2024</td><td class="n"><b>'+n+'</b></td></tr><tr><td>De rejeitos de mineração</td><td class="n">'+rej+'</td></tr><tr><td>Com dano potencial associado alto</td><td class="n">'+alto+'</td></tr><tr><td>Alteadas a montante, o método das barragens que romperam em Mariana e Brumadinho</td><td class="n">'+mont+'</td></tr></tbody></table>';}
+// nível de emergência declarado à ANM, com a data do boletim; é um retrato, não um alerta
+function emergencia(E){var box=document.getElementById('barEm');if(!box||!E.length)return;
+ var d=E[0].referencia.split('-'),data=(+d[2])+'/'+(+d[1])+'/'+d[0];
+ document.getElementById('barEmN').textContent=E.length;document.querySelectorAll('.barEmD').forEach(function(e){e.textContent=data;});
+ box.innerHTML='<table class="data"><thead><tr><th>Em nível de emergência em '+data+'</th><th class="n">Nível</th></tr></thead><tbody>'+E.map(function(b){return '<tr><td>'+b.barragem+' ('+b.empresa+')</td><td class="n"><b>'+b.nivel+'</b></td></tr>';}).join('')+'</tbody></table>'+
+  '<p class="sub">A escala vai de 1 a 3; no nível 3, a ruptura é iminente ou está ocorrendo. Os níveis mudam ao longo do ano. Em caso de sirene ou ordem de evacuação, siga a Defesa Civil (199).</p>';}
 function init(){
+ fetch('dados/barragens_emergencia.csv',{cache:'no-cache'}).then(function(r){return r.text();}).then(function(t){emergencia(parseCSV(t));});
  fetch('dados/saneamento.csv',{cache:'no-cache'}).then(function(r){return r.text();}).then(function(t){san(parseCSV(t));});
  fetch('dados/mineracao_barragens.csv',{cache:'no-cache'}).then(function(r){return r.text();}).then(function(t){barragens(parseCSV(t));});
  var tries=0;(function wait(){var ok1=agua(),ok2=fogo();if((!ok1||!ok2)&&tries++<60)setTimeout(wait,250);})();
