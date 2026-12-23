@@ -2,9 +2,9 @@ name: Conferir dados
 
 on:
   push:
-    paths: ["dados/**", "scripts/validar_dados.py", "scripts/trava.py", "scripts/testar_trava.py", ".github/workflows/validar-dados.yml"]
+    paths: ["dados/**", "index.html", "js/**", "scripts/validar_dados.py", "scripts/conferir_textos.py", "scripts/trava.py", "scripts/testar_trava.py", ".github/workflows/validar-dados.yml"]
   pull_request:
-    paths: ["dados/**", "scripts/trava.py", "scripts/testar_trava.py"]
+    paths: ["dados/**", "index.html", "js/**", "scripts/conferir_textos.py", "scripts/trava.py", "scripts/testar_trava.py"]
   workflow_dispatch:
 
 permissions:
@@ -20,5 +20,7 @@ jobs:
           python-version: "3.12"
       - name: Conferir os arquivos da pasta dados/
         run: python scripts/validar_dados.py
+      - name: Conferir os números escritos nos textos
+        run: python scripts/conferir_textos.py
       - name: Testar a trava da atualização automática
         run: python scripts/testar_trava.py
