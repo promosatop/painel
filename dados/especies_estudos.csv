@@ -1,0 +1,27 @@
+especie,nome_popular,grupo,categoria,nova_no_painel,n_processos,fonte
+Sphaenorhynchus canga,Perereca-da-canga,Anfíbios,CR,sim,1,3858/2022 EIA 9.2 p. 224; 3858/2022 parecer p. 99
+Leopardus guttulus,Gato-do-mato-pequeno,Mamíferos,EN,sim,6,567/2021 parecer p. 78; 2581/2020 EIA p. 441; 88/2023 EIA vol. 3 p. 60; 2695/2022 EIA vol. III p. 189; 9793/2025 EIA vol. III p. 283; 55497/2025 EIA p. 388
+Trinomys moojeni,Rato-de-espinho,Mamíferos,EN,sim,2,3189/2022 EIA vol. VII p. 203; 4224/2022 EIA p. 215
+Chrysocyon brachyurus,Lobo-guará,Mamíferos,VU,não,9,567/2021 parecer p. 78; 2581/2020 EIA p. 441; 88/2023 EIA vol. 3 p. 60; 1471/2023 EIA vol. 3 p. 105; 199/2023 EIA p. 283; 1687/2023 EIA p. 235; 100/2025 EIA vol. II p. 653; 2695/2022 EIA vol. III p. 189; 9793/2025 EIA vol. III p. 283
+Myrmecophaga tridactyla,Tamanduá-bandeira,Mamíferos,VU,não,3,88/2023 EIA vol. 3 p. 60; 1471/2023 EIA vol. 3 p. 97; 199/2023 EIA p. 284
+Herpailurus yagouaroundi,Gato-mourisco,Mamíferos,VU,não,1,9793/2025 EIA vol. III p. 283
+Callicebus nigrifrons,Guigó,Mamíferos,VU,não,2,2581/2020 EIA p. 441; 199/2023 EIA p. 280
+Scytalopus iraiensis,Macuquinho-da-várzea,Aves,EN,não,3,88/2023 EIA vol. 3 p. 55; 3858/2022 EIA 9.2 p. 263; 3189/2022 EIA vol. VII p. 277
+Urubitinga coronata,Águia-cinzenta,Aves,EN,sim,3,88/2023 EIA vol. 3 p. 55; 26255/2026 EIA vol. II p. 66; 3189/2022 EIA vol. VII p. 277
+Sporophila frontalis,Pixoxó,Aves,VU,não,3,88/2023 EIA vol. 3 p. 55; 3858/2022 EIA 9.2 p. 263; 3189/2022 EIA vol. VII p. 277
+Sporophila falcirostris,Cigarrinha-do-sul,Aves,VU,sim,2,3858/2022 EIA 9.2 p. 263; 3189/2022 EIA vol. VII p. 277
+Coryphaspiza melanotis,Tico-tico-de-máscara-negra,Aves,VU,não,2,88/2023 EIA vol. 3 p. 55; 3955/2022 EIA vol. III p. 189
+Amadonastur lacernulatus,Gavião-pombo-pequeno,Aves,VU,sim,1,3858/2022 EIA 9.2 p. 263
+Toulicia stans,,Plantas,CR,sim,1,3953/2024 RIMA p. 51; 3953/2024 parecer p. 100
+Aspidosperma parvifolium,Pau-pereira,Plantas,EN,sim,3,3953/2024 RIMA p. 51; 88/2023 parecer p. 34; 100/2025 EIA vol. II p. 425
+Euplassa semicostata,Carvalho-brasileiro,Plantas,EN,sim,1,100/2025 EIA vol. II p. 425
+Cedrela fissilis,Cedro-rosa,Plantas,EN,não,4,88/2023 EIA vol. 3 p. 43; 2639/2024 parecer p. 6; 4514/2024 RCA p. 160; 100/2025 EIA vol. II p. 425
+Dicksonia sellowiana,Samambaiaçu,Plantas,EN,não,1,100/2025 EIA vol. II p. 425
+Cattleya caulescens,Orquídea,Plantas,EN,não,1,1687/2023 parecer p. 15
+Vriesea minarum,Bromélia,Plantas,EN,não,1,1687/2023 parecer p. 15
+Anemopaegma arvense,Catuaba,Plantas,EN,não,1,3953/2024 RIMA p. 51; 3953/2024 parecer p. 100
+Stephanopodium engleri,,Plantas,EN,não,1,3953/2024 RIMA p. 51; 3953/2024 parecer p. 100
+Dalbergia nigra,Jacarandá-da-bahia,Plantas,VU,não,3,128/2024 parecer p. 55; 199/2023 EIA p. 166; 3953/2024 RIMA p. 51
+Xylopia brasiliensis,Casca-de-barata,Plantas,VU,não,1,88/2023 parecer p. 34
+Apuleia leiocarpa,Garapa,Plantas,VU,não,1,100/2025 EIA vol. II p. 425
+Diplusodon villosissimus,,Plantas,VU,não,1,3953/2024 RIMA p. 51; 3953/2024 parecer p. 100

@@ -9,6 +9,8 @@ var I={
  riscos:'<path d="M12 4l9.5 16h-19z"/><path d="M12 10v4.5"/><path d="M12 17.2v.3"/>',
  urbanizacao:'<path d="M3 21h18"/><path d="M5 21V10l5-3v14"/><path d="M10 21V4h7v17"/><path d="M17 21v-9h3v9"/>',
  patrimonio:'<path d="M3 10l9-6 9 6z"/><path d="M5 21h14"/><path d="M7 10v11M12 10v11M17 10v11"/>',
+ arqueologia:'<path d="M4 21h16"/><path d="M6 21V9l3-3v15"/><path d="M18 21v-8l-3-3v11"/><path d="M9 13h6"/>',
+ espeleologia:'<path d="M2 20h20"/><path d="M3 20C3 10 7 4 12 4s9 6 9 16"/><path d="M8 20c0-5 1.5-8 4-8s4 3 4 8"/>',
  populacao:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M16 5.5a2.5 2.5 0 0 1 0 5"/><path d="M17 14c2.5.5 4 2.5 4 6"/>',
  economia:'<path d="M4 20V13M10 20V9M16 20V5"/><path d="M2 20h20"/>',
  participacao:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
@@ -28,10 +30,10 @@ var I={
 var T={
  agua:{c:'#1F6FB2',n:'Água e saneamento'},vegetacao:{c:'#2E7D32',n:'Vegetação e conservação'},atrativos:{c:'#0A787A',n:'Atrativos naturais'},
  mineracao:{c:'#9A5B1E',n:'Mineração'},licenciamento:{c:'#4A5A8C',n:'Licenciamento ambiental'},riscos:{c:'#B83A1E',n:'Riscos e desastres'},urbanizacao:{c:'#6A4C9C',n:'Urbanização e território'},
- patrimonio:{c:'#8E2B4A',n:'Patrimônio cultural'},populacao:{c:'#A8326E',n:'População e desigualdade'},economia:{c:'#946000',n:'Economia e finanças'},
+ patrimonio:{c:'#8E2B4A',n:'Patrimônio cultural'},arqueologia:{c:'#8A5A2B',n:'Arqueologia'},espeleologia:{c:'#5B3A8C',n:'Espeleologia'},populacao:{c:'#A8326E',n:'População e desigualdade'},economia:{c:'#946000',n:'Economia e finanças'},
  participacao:{c:'#C2531B',n:'Participação'},energia:{c:'#8A5F00',n:'Energia e emissões'},biodiversidade:{c:'#3C7A3A',n:'Flora e fauna'},ar:{c:'#3E6E8E',n:'Qualidade do ar'}};
 /* aba do site -> tema visual */
-var VIEW={bairros:'urbanizacao',distritos:'urbanizacao',bacias:'agua',saneamento:'agua',vegetacao:'vegetacao',biodiversidade:'biodiversidade',energia:'energia',ar:'ar',atrativos:'atrativos',mineracao:'mineracao',licenciamento:'licenciamento',riscos:'riscos',urbanizacao:'urbanizacao',patrimonio:'patrimonio',
+var VIEW={bairros:'urbanizacao',distritos:'urbanizacao',bacias:'agua',saneamento:'agua',vegetacao:'vegetacao',biodiversidade:'biodiversidade',energia:'energia',ar:'ar',atrativos:'atrativos',mineracao:'mineracao',licenciamento:'licenciamento',riscos:'riscos',urbanizacao:'urbanizacao',patrimonio:'patrimonio',arqueologia:'arqueologia',espeleologia:'espeleologia',
  populacao:'populacao',desigualdade:'populacao',qualidade:'populacao',saude:'populacao',seguranca:'populacao',economia:'economia',financas:'economia',diversificacao:'economia',participe:'participacao'};
 function svg(k,cls){return '<svg class="'+(cls||'tc-ic')+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(I[k]||I.marca)+'</svg>';}
 window.PSAT_TEMAS={T:T,svg:svg,VIEW:VIEW};
@@ -42,6 +44,7 @@ var css='.tc-ic{width:1.05em;height:1.05em;vertical-align:-.15em;flex:none}'
  +'details.wg-g>summary>span{display:flex;align-items:center}';
 Object.keys(T).forEach(function(k){css+='.tc-'+k+'{--tc:'+T[k].c+'}';});
 /* no tema escuro, clareia as cores para manter contraste */
+css+='.tm-menu .tc-arqueologia{--tc:#c99a68}.tm-menu .tc-espeleologia{--tc:#b79ae6}[data-theme="dark"] .tc-arqueologia{--tc:#c99a68}[data-theme="dark"] .tc-espeleologia{--tc:#b79ae6}';
 css+='.tm-menu .tc-agua{--tc:#6aa9e0}.tm-menu .tc-vegetacao{--tc:#6cc070}.tm-menu .tc-atrativos{--tc:#4fc3c4}.tm-menu .tc-mineracao{--tc:#d79a5a}.tm-menu .tc-riscos{--tc:#ef7a5c}.tm-menu .tc-urbanizacao{--tc:#a98fd8}.tm-menu .tc-patrimonio{--tc:#d77897}.tm-menu .tc-populacao{--tc:#e077ac}.tm-menu .tc-economia{--tc:#e0a63a}.tm-menu .tc-energia{--tc:#e0b44a}.tm-menu .tc-biodiversidade{--tc:#7fcf7a}.tm-menu .tc-ar{--tc:#7fb0d0}.tm-menu .tc-participacao{--tc:#f08a55}';
 css+='[data-theme="dark"] .tc-ar{--tc:#7fb0d0}[data-theme="dark"] .tc-energia{--tc:#e0b44a}[data-theme="dark"] .tc-biodiversidade{--tc:#7fcf7a}[data-theme="dark"] .tc-agua{--tc:#6aa9e0}[data-theme="dark"] .tc-vegetacao{--tc:#6cc070}[data-theme="dark"] .tc-atrativos{--tc:#4fc3c4}[data-theme="dark"] .tc-mineracao{--tc:#d79a5a}[data-theme="dark"] .tc-riscos{--tc:#ef7a5c}[data-theme="dark"] .tc-urbanizacao{--tc:#a98fd8}[data-theme="dark"] .tc-patrimonio{--tc:#d77897}[data-theme="dark"] .tc-populacao{--tc:#e077ac}[data-theme="dark"] .tc-economia{--tc:#e0a63a}[data-theme="dark"] .tc-participacao{--tc:#f08a55}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
