@@ -38,7 +38,7 @@ function distrito(D,b){
 function carregar(){
  if(pronto)return pronto;
  var f=window.FontFace?Promise.all([['regular','400'],['bold','700']].map(function(x){return new FontFace('Inter Ficha','url(assets/fontes/inter-'+x[0]+'.woff2)',{weight:x[1]}).load().then(function(t){document.fonts.add(t);});})).catch(function(){}):Promise.resolve();
- var l=new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i);};i.onerror=no;i.src='assets/logo_promosat_branco.png';});
+ var l=new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i);};i.onerror=no;i.src='assets/logo_promosat_branco.svg';});
  pronto=Promise.all([l,f]).then(function(r){return r[0];});pronto.catch(function(){pronto=null;});return pronto;
 }
 function letra(c,px,forte,cor){c.font=(forte?'700 ':'400 ')+px+'px '+FONTE;c.fillStyle=cor||'#fff';if('letterSpacing' in c)c.letterSpacing=(forte&&px>40?-px*0.035:0).toFixed(1)+'px';}
