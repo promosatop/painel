@@ -650,7 +650,7 @@ function fxClose(){var b=document.getElementById('wgFicha');if(b)b.remove();if(F
 /* imprime uma cópia da ficha, fora do mapa: dentro dele, a impressão saía cortada ou em branco */
 function fxPrint(){var f=document.getElementById('wgFicha'),v=document.getElementById('fxPr');if(!f)return;if(v)v.remove();writeHash(true);
  v=document.createElement('div');v.id='fxPr';v.className='wg-fx';v.innerHTML=f.innerHTML;Array.prototype.forEach.call(v.querySelectorAll('[id]'),function(e){e.removeAttribute('id');});
- var l=new Image();l.alt='PromoSAT Ouro Preto';l.src='assets/icones-site/logo_impressao.png';v.querySelector('.wg-fx-h').appendChild(l);
+ var l=new Image();l.alt='PromoSAT Ouro Preto';l.src='assets/logo_promosat_escuro.svg';v.querySelector('.wg-fx-h').appendChild(l);
  var u=document.createElement('p');u.className='wg-fx-av';u.style.overflowWrap='anywhere';u.textContent='Ficha atualizada: '+location.href;v.appendChild(u);document.body.appendChild(v);
  var t=document.title,vai=function(){if(!vai)return;vai=null;document.body.classList.add('wg-print');document.title='Ficha do Lugar'+(FX.label?': '+FX.label:'')+' | PromoSAT-OP';window.print();};
  window.addEventListener('afterprint',function fim(){window.removeEventListener('afterprint',fim);document.body.classList.remove('wg-print');document.title=t;v.remove();});

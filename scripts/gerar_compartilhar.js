@@ -5,7 +5,7 @@
    Sem nomes, gera todas. Para se algum PDF não couber em duas páginas. */
 const fs=require('fs'),path=require('path'),http=require('http'),{chromium}=require('playwright'),QR=require('qrcode');
 const RAIZ=path.join(__dirname,'..'),SITE='https://promosatop.ufop.br/',so=process.argv.slice(2);
-const TIPOS={html:'text/html',js:'text/javascript',json:'application/json',png:'image/png',woff2:'font/woff2'};
+const TIPOS={svg:'image/svg+xml',html:'text/html',js:'text/javascript',json:'application/json',png:'image/png',woff2:'font/woff2'};
 const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const srv=http.createServer((q,r)=>{const f=path.join(RAIZ,path.normalize(decodeURIComponent(q.url.split('?')[0])));fs.readFile(f,(e,d)=>{r.writeHead(e?404:200,{'Content-Type':TIPOS[f.split('.').pop()]||'application/octet-stream'});r.end(d);});});
 function qr(t){const m=QR.create(t,{errorCorrectionLevel:'M'}).modules,n=m.size;let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(m.get(y,x))d+=`M${x},${y}h1v1h-1z`;return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path fill="#1c1b19" d="${d}"/></svg>`;}
