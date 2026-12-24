@@ -125,7 +125,7 @@ cam:function(){var b=bbox(D.limite.coordinates);D.cam.forEach(function(c){bbox(c
  $('bqLado').innerHTML='<h3 class="bq-t">Para onde vai a água de cada lugar</h3><p class="sub">O caminho que a água (e o esgoto) faz a partir da Sede e de cada distrito. '+nd+' dos '+D.cam.length+' lugares escoam para o rio Doce, e os demais para o rio das Velhas e o São Francisco: o divisor de águas atravessa o município.</p>'+
  '<label for="bqSel" class="sub">Escolha o lugar</label><select id="bqSel">'+D.cam.map(function(x,i){return '<option value="'+i+'"'+(i===sel?' selected':'')+'>'+esc(x.n)+'</option>';}).join('')+'</select>'+
  '<h3 class="bq-t">'+esc(c.n)+'</h3><div class="bq-seq">'+c.seq.map(function(s){return '<span>'+esc(s)+'</span>';}).join('<em>›</em>')+'</div><p class="sub" style="margin-top:8px">No mapa: '+f1(c.km)+' km de percurso até a borda do recorte.</p>'+
- '<p class="bq-nota">Menos de 2% do esgoto coletado no município é tratado (SINISA 2026, dados de 2025). O que sai de cada lugar segue este caminho.</p>';
+ '<p class="bq-nota">Menos de 2% do esgoto coletado no município é tratado (SINISA 2026, dados de 2025). O que sai de cada lugar segue este caminho.</p><p><button type="button" class="linkbtn lk" data-gota>Soltar uma gota no 3D e seguir o caminho →</button></p>';
  $('bqSel').onchange=function(e){sel=+e.target.value;render();};}};
 function render(){if(svg)svg.setAttribute('viewBox','0 0 600 540');[].forEach.call($('bqAbas').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.a===tab);});var bm=$('baMed');if(bm)bm.hidden=tab!=='iqa';T[tab]();}
 function abrir(a,hist){if(!T[a])a='sub';if(a!==tab){tab=a;sel=0;corU=-1;}render();

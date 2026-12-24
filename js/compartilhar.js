@@ -2,7 +2,8 @@
    As imagens de story e feed são desenhadas no navegador na hora do pedido; as prévias de link (1200 x 630) e os PDFs
    de bairros e distritos ficam em b/ e d/, gerados por scripts/gerar_compartilhar.js com este mesmo desenho.
    COMPARTILHAR.abrir({nome, frase, url, msg, pdf, imagem, aviso}):
-     pdf: endereço do arquivo ou função; imagem: função que devolve (ou promete) os dados de desenhar(). */
+     pdf: endereço do arquivo ou função; imagem: função que devolve (ou promete) os dados de desenhar().
+     Sem pdf, a opção não aparece. Nos dados, desenho(c,x,y,w,h) troca o mapa de áreas por outro desenho. */
 (function(){
 var SITE='https://promosatop.ufop.br/',FD='#1c1b19',FONTE='"Inter Ficha",Inter,system-ui,sans-serif',pronto=null,dlg=null,op=null,seq=0,urls=[];
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -46,6 +47,7 @@ function caber(c,t,w,max,min){for(var p=max;p>=min;p-=4){letra(c,p,true);if(c.me
  if(L.length===2){var P=t.split(' '),melhor=1e9;P.forEach(function(_,i){if(!i)return;var q=[P.slice(0,i).join(' '),P.slice(i).join(' ')],m=Math.max(c.measureText(q[0]).width,c.measureText(q[1]).width);if(m<melhor){melhor=m;L=q;}});}
  if(L.length>2){L=L.slice(0,2);while(L[1].length>1&&c.measureText(L[1]+'…').width>w)L[1]=L[1].slice(0,-1);L[1]=L[1].trim()+'…';}return {px:min,l:L};}
 function mapa(c,I,x,y,w,h){
+ if(I.desenho){I.desenho(c,x,y,w,h);return;}
  var k=Math.cos(-20.39*Math.PI/180),x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
  I.areas.forEach(function(a){a.g.forEach(function(r){r.forEach(function(p){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);});});});
  var s=Math.min(w/((x1-x0)*k),h/(y1-y0)),ox=x+(w-(x1-x0)*k*s)/2,oy=y+(h-(y1-y0)*s)/2,X=function(p){return ox+(p[0]-x0)*k*s;},Y=function(p){return oy+(y1-p[1])*s;};
@@ -106,7 +108,7 @@ function menu(){
  dlg.innerHTML=cab('Compartilhar: '+esc(op.nome))+(op.aviso?'<p class="cp-av">'+esc(op.aviso)+'</p>':'')+
   it('a target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(op.msg+'\n\n'+op.url)+'"',sv('<path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/>'),'WhatsApp','Mensagem pronta, com o link da ficha')+
   it('button type="button" data-cp="ig"',sv('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>'),'Imagem para Instagram','Story ou feed, para salvar e postar')+
-  it(typeof op.pdf==='string'?'a target="_blank" rel="noopener" href="'+esc(op.pdf)+'"':'button type="button" data-cp="pdf"',sv('<path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6"/>'),'Ficha em PDF',typeof op.pdf==='string'?'2 páginas, para imprimir ou enviar':'Abre a impressão: escolha "Salvar como PDF"')+
+  (!op.pdf?'':it(typeof op.pdf==='string'?'a target="_blank" rel="noopener" href="'+esc(op.pdf)+'"':'button type="button" data-cp="pdf"',sv('<path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6"/>'),'Ficha em PDF',typeof op.pdf==='string'?'2 páginas, para imprimir ou enviar':'Abre a impressão: escolha "Salvar como PDF"'))+
   it('button type="button" data-cp="link"',sv('<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>'),'Copiar link','Para colar no story ou onde quiser');
 }
 function imagens(){

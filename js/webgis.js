@@ -805,6 +805,7 @@ function cnefeBusca(d,q){var c=q.replace(/\D/g,'');if(/^\s*\d{5}-?\d{3}\s*$/.tes
  lg=lg&&res.length&&need.every(function(w){return has(res[0].r.k,w);});var st=res.slice(0,8-locs.length).map(function(x){var pts=x.r[2],pt;if(num!=null){var com=pts.filter(function(p){return p[0]>0;});pt=(com.length?com:pts).reduce(function(a,b){return Math.abs(b[0]-num)<Math.abs(a[0]-num)?b:a;});}else pt=pts[Math.floor(pts.length/2)];
   var ll2=cxy(pt[1],pt[2]),nome=bonito(x.r[0]);return {la:ll2[0],lo:ll2[1],t:nome+(num!=null?', '+num:''),s:bonito(x.r[1])+(num!=null&&pt[0]!==num?' · posição do nº '+(pt[0]||'s/n')+', o mais próximo no cadastro':'')};});
  return lg?st.concat(locs):locs.concat(st);}
+window.PSBusca={dados:cnefeData,cadastro:cnefeBusca}; // usada também pela Máquina do tempo (js/tempo.js)
 function fxMostra(ok,res,fonte){if(ok.length===1){res.innerHTML=ok[0].apx?'<p class="sub" style="font-size:12px">'+esc(ok[0].s)+'</p>':'';openFicha(ok[0].la,ok[0].lo,ok[0].t,false,!!ok[0].apx);return;}
  res.innerHTML=ok.map(function(x,i){return '<button class="wg-btn" data-i="'+i+'"><b>'+esc(x.t)+'</b>'+(x.s?'<br><span class="sub">'+esc(x.s)+'</span>':'')+'</button>';}).join('')+'<p class="sub" style="font-size:12px;margin:4px 0 0">Endereços: '+fonte+'</p>';
  res.onclick=function(e){var b=e.target.closest('button[data-i]');if(!b)return;var x=ok[+b.dataset.i];openFicha(x.la,x.lo,x.apx?x.t:x.t+(x.s?' · '+x.s.split(' · ')[0]:''),false,!!x.apx);};}
