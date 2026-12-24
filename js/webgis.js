@@ -45,6 +45,24 @@ var GRUPOS=[
   {id:'bai',n:'Bairros oficiais (PMOP 2021)',k:'pmop',src:'Prefeitura de Ouro Preto, SMDUH (2021), ao vivo do webGIS municipal'},
   {id:'set',n:'Setores censitários (Censo 2022)',k:'gj',url:'dados/mapa_setores_censitarios.json',src:'IBGE, Censo 2022, via IDE-Sisema'},
   {id:'mask',n:'Esmaecer fora do município',k:'geo',on:true}]},
+ {t:'Relevo',sec:'Território',tm:'urbanizacao',c:[
+  {id:'mde',n:'Altitude e relevo sombreado (Topodata 30 m)',k:'img',o:.8,src:'Topodata/INPE (30 m), via IDE-Sisema; relevo sombreado PromoSAT'},
+  {id:'dec',n:'Declividade (classes Embrapa)',w:'ide_0201_mg_decliv_topodata',o:.6,src:'Topodata/INPE, via IDE-Sisema'}]},
+ {t:'Riscos e desastres',sec:'Território',tm:'riscos',c:[
+  {id:'des',n:'Suscetibilidade a deslizamentos (SGB/CPRM, 2024)',k:'des',o:.6,src:'Serviço Geológico do Brasil (SGB/CPRM), 2024, via webGIS da Prefeitura'},
+  {id:'pmr',n:'Setores de risco geológico (PMRR)',k:'pmop',pl:'pmop:ide_sgri_op_set_risco_pmrr_2024_pol',nota:'184 setores com moradias em risco, mapeados em vistorias de 2020 a 2023 na Sede e em Santa Rita, Amarantina e Cachoeira do Campo. Grau R2 médio, R3 alto, R4 muito alto. Em chuva forte, Defesa Civil: 199.',src:'Prefeitura de Ouro Preto, Plano Municipal de Redução de Risco (PMRR, 2023), camada da IDE Ouro Preto, ao vivo'},
+ {id:'zas',n:'Zonas de autossalvamento (PAE de barragens)',w:'ide_1903_mg_zas_pae_pol',o:.5,src:'Feam, via IDE-Sisema'},
+  {id:'inu',n:'Manchas de inundação (PAE de barragens)',w:'ide_1903_mg_mancha_inundacao_pae_pol',o:.5,src:'Feam, via IDE-Sisema'}]},
+ {t:'Mineração e licenças',sec:'Território',tm:'mineracao',c:[
+  {id:'ada',n:'ADAs do licenciamento, por tipologia',k:'geo',src:'SLA/Semad (dez/2026); PromoSAT'},
+  {id:'ads',n:'ADAs do licenciamento, por situação',k:'geo',src:'SLA/Semad (dez/2026); PromoSAT'},
+  {id:'med',n:'Medições de água e ar dos estudos do licenciamento',k:'gj',url:'dados/mapa_medicoes_estudos.json',src:'Estudos entregues pelas empresas ao SLA/Semad, leitura do PromoSAT-OP'},
+  {id:'bar',n:'Barragens (cadastro estadual)',k:'geo',src:'Feam, via IDE-Sisema'},
+  {id:'anm',n:'Processos minerários (ANM)',w:'ide_1706_mg_processos_minerarios_pol',o:.55,src:'ANM, via IDE-Sisema'},
+  {id:'lic',n:'Licenças emitidas (SLA)',w:'ide_2101_mg_empreendimentos_licenciados_pto',src:'Semad, via IDE-Sisema'},
+  {id:'sup',n:'Supressão de vegetação autorizada (IEF)',w:'ide_2105_mg_area_autorizada_intervencao_ambiental_ief_pol',src:'IEF, via IDE-Sisema'},
+  {id:'emb',n:'Áreas embargadas',w:'ide_2304_mg_areas_embargadas_sisema_pol',src:'Sisema, via IDE-Sisema'},
+  {id:'fis',n:'Fiscalizações (2015–2025)',w:'ide_2301_mg_legado_sisfis_pto',src:'Semad, via IDE-Sisema'}]},
  {t:'Conservação e vegetação',sec:'Natureza',tm:'vegetacao',c:[
   {id:'uce',n:'Unidades de conservação estaduais',w:'ide_2010_mg_unidades_conservacao_estaduais_pol',o:.6,src:'IEF, via IDE-Sisema'},
   {id:'ucf',n:'Unidades de conservação federais',w:'ide_2010_mg_unidades_conservacao_federais_pol',o:.6,src:'ICMBio, via IDE-Sisema'},
@@ -63,10 +81,6 @@ var GRUPOS=[
   {id:'ap8',n:'APPs que tinham vegetação nativa em 2008 e não têm mais',k:'apg',png:'dados/app_convertida_pos2008.png',o:.9,src:'Cruzamento PromoSAT-OP: APPs e MapBiomas 2008 e 2025'},
   {id:'rl',n:'Reservas legais declaradas no CAR (2023)',k:'pmop',pl:'pmop:ide_ramb_op_reserva_legal_sicar_2023_pol',cor:'#2e7d32',src:'SiCAR, via webGIS da Prefeitura (2023); autodeclaratório'},
   {id:'crc',n:'Imóveis rurais com APP a recompor declarada no CAR',w:'ide_210602_mg_imoveis_recomp_apps_declarado_car_pol',o:.6,src:'SiCAR/Semad, via IDE-Sisema; autodeclaratório'}]},
- {t:'Atrativos naturais',sec:'Natureza',tm:'atrativos',c:[
-  {id:'cac',n:'Cachoeiras e poços de banho',k:'atr',src:'OpenStreetMap; balneabilidade: UFOP e Prefeitura (2022)'},
-  {id:'tri',n:'Trilhas e caminhos',k:'atr',src:'OpenStreetMap (colaborativo)'},
-  {id:'mir',n:'Mirantes, picos e grutas',k:'atr',src:'OpenStreetMap (colaborativo)'}]},
  {t:'Água',sec:'Natureza',tm:'agua',c:[
   {id:'iqa',n:'Qualidade da água (IQA, Igam)',k:'gj',url:'dados/mapa_estacoes_iqa.json',src:'Igam, via IDE-Sisema; atualizado toda semana'},
   {id:'rv',n:'Rios e córregos traçados pelo relevo (15 m)',k:'rv',src:'PromoSAT-OP, a partir do modelo de terreno GEM-15 (15 m); nomes: Igam e ANA'},
@@ -74,40 +88,29 @@ var GRUPOS=[
   {id:'nas',n:'Nascentes',w:'ide_210604_mg_analise_car_nasc_pto',src:'CAR, via IDE-Sisema'},
   {id:'out',n:'Outorgas de uso da água',w:'ide_2103_mg_outorgas_uso_recursos_hidricos_pto',src:'Igam, via IDE-Sisema'},
   {id:'con',n:'Áreas contaminadas e reabilitadas',w:'ide_1902_mg_areas_contaminadas_reabilitadas_pto',src:'Feam, via IDE-Sisema'}]},
- {t:'Riscos e desastres',sec:'Natureza',tm:'riscos',c:[
-  {id:'des',n:'Suscetibilidade a deslizamentos (SGB/CPRM, 2024)',k:'des',o:.6,src:'Serviço Geológico do Brasil (SGB/CPRM), 2024, via webGIS da Prefeitura'},
-  {id:'pmr',n:'Setores de risco geológico (PMRR)',k:'pmop',pl:'pmop:ide_sgri_op_set_risco_pmrr_2024_pol',nota:'184 setores com moradias em risco, mapeados em vistorias de 2020 a 2023 na Sede e em Santa Rita, Amarantina e Cachoeira do Campo. Grau R2 médio, R3 alto, R4 muito alto. Em chuva forte, Defesa Civil: 199.',src:'Prefeitura de Ouro Preto, Plano Municipal de Redução de Risco (PMRR, 2023), camada da IDE Ouro Preto, ao vivo'},
- {id:'zas',n:'Zonas de autossalvamento (PAE de barragens)',w:'ide_1903_mg_zas_pae_pol',o:.5,src:'Feam, via IDE-Sisema'},
-  {id:'inu',n:'Manchas de inundação (PAE de barragens)',w:'ide_1903_mg_mancha_inundacao_pae_pol',o:.5,src:'Feam, via IDE-Sisema'}]},
+ {t:'Atrativos naturais',sec:'Natureza',tm:'atrativos',c:[
+  {id:'cac',n:'Cachoeiras e poços de banho',k:'atr',src:'OpenStreetMap; balneabilidade: UFOP e Prefeitura (2022)'},
+  {id:'tri',n:'Trilhas e caminhos',k:'atr',src:'OpenStreetMap (colaborativo)'},
+  {id:'mir',n:'Mirantes, picos e grutas',k:'atr',src:'OpenStreetMap (colaborativo)'}]},
  {t:'Monitoramento ao vivo',sec:'Natureza',tm:'riscos',c:[
   {id:'alt',n:'Alertas de desmatamento validados (MapBiomas Alerta, 2019 em diante)',k:'alt',src:'MapBiomas Alerta, ao vivo'},
   {id:'fog',n:'Focos de calor (INPE)',k:'fog',per:'ano',src:'Programa Queimadas/INPE, ao vivo'},
   {id:'chu',n:'Chuva nas últimas 24 h e alertas (Cemaden e Inmet)',k:'chu',src:'Cemaden e Inmet, ao vivo'}]},
- {t:'Serviços públicos',sec:'Território',tm:'populacao',c:[
-  {id:'sau',n:'Unidades de saúde do SUS',k:'gj',url:'dados/mapa_saude.json',src:'CNES, Ministério da Saúde; atualizado toda semana'}]},
- {t:'Relevo',sec:'Território',tm:'urbanizacao',c:[
-  {id:'mde',n:'Altitude e relevo sombreado (Topodata 30 m)',k:'img',o:.8,src:'Topodata/INPE (30 m), via IDE-Sisema; relevo sombreado PromoSAT'},
-  {id:'dec',n:'Declividade (classes Embrapa)',w:'ide_0201_mg_decliv_topodata',o:.6,src:'Topodata/INPE, via IDE-Sisema'}]},
- {t:'Patrimônio cultural',sec:'Território',tm:'patrimonio',c:[
+ {t:'Patrimônio cultural',sec:'Cultura e Sociedade',tm:'patrimonio',c:[
   {id:'tfe',n:'Perímetro tombado pelo Iphan (federal)',k:'pmop',pl:'pmop:ide_rvpd_lim_tombamento_fed_iphan_2026_pol',cor:'#9a2f8a',src:'Iphan, via IDE Ouro Preto (2026), ao vivo'},
   {id:'tes',n:'Perímetro tombado pelo Iepha (estadual)',k:'pmop',pl:'pmop:ide_rvpd_lim_tombamento_est_iepha_2026_pol',cor:'#1f6fb2',dash:true,src:'Iepha-MG, via IDE Ouro Preto (2026), ao vivo'},
   {id:'tmu',n:'Perímetros tombados pelo município',k:'pmop',pl:'pmop:ide_rvpd_lim_tombamento_mun_pmop_2026_pol',cor:'#c2531b',dash:true,src:'Prefeitura de Ouro Preto (2026), ao vivo'},
   {id:'btr',n:'Bens tombados e registrados',k:'pmop',pl:'pmop:ide_pclt_op_reg_tomb_fg_2023_pto',src:'Fundação Gorceix para a Prefeitura (2023), via IDE Ouro Preto, ao vivo'},
   {id:'min',n:'Minas e estruturas históricas da mineração',k:'gj',url:'dados/mapa_minas_historicas.json',src:'Levantamento do PromoSAT (2013–2020), com base em Takano (2016), Ferreira (2017), Barbosa (2018–2020), Cota (2014) e outros'},
+  {id:'mvi',n:'Minas abertas à visita e modelos 3D',k:'gj',url:'dados/mapa_minas_visita.json',src:'Prefeitura de Ouro Preto (portal de turismo) e sites das minas, dez/2026; posição: PromoSAT e IDE Ouro Preto; modelos 3D: Sketchfab, com autoria em cada um'},
+  {id:'sit',n:'Sítios arqueológicos do Iphan, por distrito',k:'gj',url:'dados/arqueologia.json',src:'Iphan (SICG), dez/2026; contagem do PromoSAT por distrito, sem a posição dos sítios'},
   {id:'bin',n:'Bens inventariados',k:'pmop',pl:'pmop:ide_pclt_op_bens_inventariados_fg_2024_pto',src:'Fundação Gorceix para a Prefeitura (2024), via IDE Ouro Preto, ao vivo'}]},
- {t:'Mineração e licenças',sec:'Território',tm:'mineracao',c:[
-  {id:'ada',n:'ADAs do licenciamento, por tipologia',k:'geo',src:'SLA/Semad (dez/2026); PromoSAT'},
-  {id:'ads',n:'ADAs do licenciamento, por situação',k:'geo',src:'SLA/Semad (dez/2026); PromoSAT'},
-  {id:'bar',n:'Barragens (cadastro estadual)',k:'geo',src:'Feam, via IDE-Sisema'},
-  {id:'anm',n:'Processos minerários (ANM)',w:'ide_1706_mg_processos_minerarios_pol',o:.55,src:'ANM, via IDE-Sisema'},
-  {id:'lic',n:'Licenças emitidas (SLA)',w:'ide_2101_mg_empreendimentos_licenciados_pto',src:'Semad, via IDE-Sisema'},
-  {id:'sup',n:'Supressão de vegetação autorizada (IEF)',w:'ide_2105_mg_area_autorizada_intervencao_ambiental_ief_pol',src:'IEF, via IDE-Sisema'},
-  {id:'emb',n:'Áreas embargadas',w:'ide_2304_mg_areas_embargadas_sisema_pol',src:'Sisema, via IDE-Sisema'},
-  {id:'fis',n:'Fiscalizações (2015–2025)',w:'ide_2301_mg_legado_sisfis_pto',src:'Semad, via IDE-Sisema'}]},
- {t:'População e renda (Censo 2022)',sec:'Sociedade e economia',tm:'populacao',c:[
+ {t:'População e renda (Censo 2022)',sec:'Cultura e Sociedade',tm:'populacao',c:[
   {id:'ren',n:'Renda mediana do responsável pelo domicílio',k:'cen',src:'IBGE, Censo 2022, agregados por setores (rendimento do responsável)'},
   {id:'neg',n:'Pessoas pretas e pardas (% dos moradores)',k:'cen',src:'IBGE, Censo 2022, agregados por setores (cor ou raça)'},
   {id:'ind',n:'O que os bairros pedem (indicações da Câmara)',k:'ind',src:'Câmara Municipal de Ouro Preto (SIGLA), indicações de 2021 a 2026; classificação PromoSAT-OP'}]},
+ {t:'Serviços públicos',sec:'Cultura e Sociedade',tm:'populacao',c:[
+  {id:'sau',n:'Unidades de saúde do SUS',k:'gj',url:'dados/mapa_saude.json',src:'CNES, Ministério da Saúde; atualizado toda semana'}]},
  {t:'Pesquisa da UFOP',tm:'participacao',c:[
   {id:'ufp',n:'O que a UFOP já estudou (teses, dissertações e TCCs)',k:'ufp',src:'Repositório Institucional e Biblioteca Digital de TCCs da UFOP; localização pelo PromoSAT-OP (aproximada)'}]},
  {t:'Participação',tm:'participacao',c:[
@@ -241,6 +244,7 @@ function fogLayer(L){var g=window.L.featureGroup();LIVE.fog='';var per=L.per||'a
   return g;}
 var GJ={};
 var BCOR=['#1f77b4','#2a9d8f','#e76f51','#8e5ea2','#e9c46a','#3a86ff','#d62828','#6a994e','#bc6c25','#118ab2','#ef476f','#06d6a0'];
+var MEDC={'água':'#1f6fb2','ar':'#6b5b95'},SITF=[[20,.7,'mais de 20'],[5,.5,'6 a 20'],[1,.32,'2 a 5'],[0,.16,'1']];
 var MINC={'Boca de mina':'#7a4e1d','Poço (sarilho)':'#c23b22','Ruína':'#6b6b6b'};
 function gjLayer(L){var g=window.L.featureGroup();
  function draw(d){
@@ -255,9 +259,16 @@ function gjLayer(L){var g=window.L.featureGroup();
   else if(L.id==='min'){window.L.geoJSON(d,{pointToLayer:function(f,ll){return window.L.circleMarker(ll,{radius:5,color:'#ffffff',weight:1.2,fillColor:MINC[f.properties.tipo]||'#7a4e1d',fillOpacity:.95,bubblingMouseEvents:false});},
     onEachFeature:function(f,l){var p=f.properties,row=function(k,v){return v?'<tr><td>'+k+'</td><td>'+esc(v)+'</td></tr>':'';};
      l.bindPopup('<div class="wg-pop"><h5>'+esc(p.nome||p.tipo)+'</h5><div class="sub">'+esc(p.tipo)+'</div><table>'+row('Uso atual',p.uso)+row('Acesso aberto',p.acesso==='SIM'?'sim':p.acesso==='NAO'?'não':'')+row('Em área urbana',p.area_urbana==='SIM'?'sim':p.area_urbana==='NAO'?'não':'')+row('Profundidade',p.profundidade_m?p.profundidade_m+' m':'')+row('Geologia',p.geologia)+row('Grau de risco no levantamento',p.risco?p.risco+' (escala de 1 a 6)':'')+row('Levantamento',p.levantamento)+row('Fonte',p.fonte)+'</table>'+(p.descricao?'<p style="margin:6px 0 0">'+esc(p.descricao)+'</p>':'')+'</div>',{maxWidth:320});}}).addTo(g);}
+  else if(L.id==='mvi'){window.L.geoJSON(d,{pointToLayer:function(f,ll){var p=f.properties;return window.L.circleMarker(ll,{radius:8,color:p.visita?'#ffffff':'#8a5a2b',weight:2,fillColor:p.visita?'#8a5a2b':'#ffffff',fillOpacity:1,bubblingMouseEvents:false});},
+    onEachFeature:function(f,l){var p=f.properties,row=function(k,v){return v?'<tr><td>'+k+'</td><td>'+esc(v)+'</td></tr>':'';},a=function(u,t){return u?'<a class="wg-btn" href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>':'';};
+     l.bindPopup('<div class="wg-pop"><h5>'+esc(p.nome)+'</h5><div class="sub">'+(p.visita?'Mina aberta à visita':'Só o modelo 3D: não está na lista de minas abertas à visita')+'</div><p style="margin:6px 0">'+esc(p.ver)+'</p><table>'+row('Endereço',p.endereco)+row('Contato',p.contato)+row('Horário',p.horario)+row('Modelo 3D',p.modelo?p.autor+', CC BY 4.0':'')+'</table><div class="wg-ext">'+(p.modelo?'<button type="button" class="wg-btn" data-m3="'+esc(p.modelo)+'" data-n="'+esc(p.nome)+'">Abrir o modelo 3D</button>':'')+a(p.site,'Site da mina')+a(p.pagina,'Página da Prefeitura')+'</div>'+(p.aproximado?'<div class="sub" style="font-size:12px">Posição aproximada, pela rua.</div>':'')+(p.visita?'<div class="sub" style="font-size:12px">Consulta de 24/12/2026. Ligue antes de ir.</div>':'')+'</div>',{maxWidth:Math.min(320,MAP.getSize().x-90)});}}).addTo(g);}
+  else if(L.id==='med'){window.L.geoJSON(d,{pointToLayer:function(f,ll){var p=f.properties;return window.L.circleMarker(ll,{radius:p.fora?8:6.5,color:p.fora?'#b42324':'#ffffff',weight:p.fora?3:1.6,fillColor:MEDC[p.tema],fillOpacity:.95,bubblingMouseEvents:false});},
+    onEachFeature:function(f,l){var p=f.properties;l.bindPopup('<div class="wg-pop"><h5>'+esc(p.local)+'</h5><div class="sub">Medições de '+esc(p.tema)+(p.distrito?', '+esc(p.distrito):'')+'</div><table><tr><th>O que</th><th>Quando</th><th>Valor</th><th>Limite citado</th></tr>'+p.medidas.map(function(m){return '<tr><td>'+esc(m[0])+'</td><td>'+esc(m[1])+'</td><td>'+(m[5]?'<b style="color:#b42324">▲ ':'')+esc(m[2]+' '+m[3])+(m[5]?'</b>':'')+'</td><td>'+esc(m[4]||'–')+'</td></tr>';}).join('')+'</table><div class="sub" style="font-size:12px;margin-top:4px">▲ fora do limite citado no estudo. Medição contratada pela empresa, em campanha curta; não aponta a causa. Processo '+esc(p.processo)+' (busque o número no SLA); posição na p. '+esc(p.pagina_da_posicao)+' do PDF'+(p.aproximado?', arredondada aqui em cerca de 500 m por ser casa ou sítio':'')+'.</div></div>',{maxWidth:Math.min(360,MAP.getSize().x-90),maxHeight:320});}}).addTo(g);}
+  else if(L.id==='sit'){var SN={};d.dist.forEach(function(x){SN[x.n]=x.s;});GEO.distritos.forEach(function(x){var n=SN[x.nome]||0,o=0;SITF.some(function(r){if(n>r[0]){o=r[1];return true;}});if(!x._r)x._r=x.p.map(dec);
+    window.L.polygon(x._r,{color:'#8a5a2b',weight:1.2,fillColor:'#8a5a2b',fillOpacity:o,bubblingMouseEvents:false}).bindPopup('<div class="wg-pop"><h5>'+esc(x.nome)+'</h5><p style="margin:4px 0">'+(n?nfd(n)+(n===1?' sítio arqueológico':' sítios arqueológicos')+' no cadastro do Iphan.':'Nenhum sítio no cadastro do Iphan, o que pode indicar falta de pesquisa.')+'</p><a href="#arqueologia">Ver a lista no tema Arqueologia →</a></div>').addTo(g);});}
   else{window.L.geoJSON(d,{style:{color:'#6d597a',weight:.8,fillColor:'#b5838d',fillOpacity:.06},
     onEachFeature:function(f,l){var p=f.properties;l.bindPopup('<div class="wg-pop"><h5>Setor censitário '+esc(p.setor)+'</h5><table><tr><td>Distrito</td><td>'+esc(p.distrito)+'</td></tr><tr><td>Pessoas (2022)</td><td>'+nfd(p.pessoas)+'</td></tr><tr><td>Domicílios</td><td>'+nfd(p.domicilios)+'</td></tr><tr><td>Moradores por domicílio</td><td>'+nfd(p.moradores_por_domicilio,1)+'</td></tr><tr><td>Área</td><td>'+nfd(p.area_km2,2)+' km²</td></tr></table></div>');l.options.bubblingMouseEvents=false;}}).addTo(g);}
-  LIVE[L.id]=(d.features||[]).length;legend();}
+  LIVE[L.id]=(d.features||d.sit||[]).length;legend();}
  if(GJ[L.id])draw(GJ[L.id]);else fetch(L.url,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){GJ[L.id]=d;draw(d);}).catch(function(){LIVE[L.id]='Dados ainda não disponíveis.';legend();});
  return g;}
 /* Bairros oficiais: imagem única do GeoServer da Prefeitura (sem CORS para dados vetoriais), com estilo e rótulos via SLD. */
@@ -399,6 +410,9 @@ function legend(){
  if(ACTIVE.iqa)h+='<b>Qualidade da água (IQA)</b>'+[['Bom','#0e8a6f'],['Médio','#e0a21b'],['Ruim','#d9622b']].map(function(x){return '<div><span class="wg-sw" style="background:'+x[1]+';border-radius:50%"></span>'+x[0]+'</div>';}).join('')+'<div class="sub" style="font-size:12px">Classe no último ano medido. Fonte: Igam</div>';
  if(ACTIVE.sau)h+='<b>Unidades de saúde do SUS</b>'+[['#0e8a6f','Atenção básica'],['#b42324','Hospital ou pronto atendimento'],['#4E6BDB','Serviço especializado']].map(function(x){return '<div><span class="wg-sw" style="background:'+x[0]+';border-radius:50%"></span>'+x[1]+'</div>';}).join('')+'<div class="sub" style="font-size:12px">Clique para ver o nome e o endereço. Fonte: CNES, Ministério da Saúde</div>';
  if(ACTIVE.cav)h+='<b>Cavidades naturais</b><div><span class="wg-sw" style="background:#5b3a8c;border-radius:50%"></span>'+(typeof LIVE.cav==='number'?nfd(LIVE.cav)+' cavidades registradas no CANIE':esc(LIVE.cav||''))+'; clique para ver o registro</div><div class="sub" style="font-size:12px">Fonte: CECAV/ICMBio, via IDE-Sisema</div>';
+ if(ACTIVE.mvi)h+='<b>Minas abertas à visita e modelos 3D</b><div><span class="wg-sw" style="background:#8a5a2b;border-radius:50%"></span>Mina aberta à visita</div><div><span class="wg-sw" style="background:#fff;border:2px solid #8a5a2b;box-sizing:border-box;border-radius:50%"></span>Só modelo 3D</div>';
+ if(ACTIVE.sit)h+='<b>Sítios arqueológicos por distrito</b>'+SITF.map(function(r){return '<div><span class="wg-sw" style="background:rgba(138,90,43,'+r[1]+')"></span>'+r[2]+'</div>';}).join('')+'<div class="sub" style="font-size:12px">Sem a posição dos sítios, para não facilitar saques e danos.</div>';
+ if(ACTIVE.med)h+='<b>Medições dos estudos</b><div><span class="wg-sw" style="background:'+MEDC['água']+';border-radius:50%"></span>Água</div><div><span class="wg-sw" style="background:'+MEDC.ar+';border-radius:50%"></span>Ar</div><div><span class="wg-sw" style="border:3px solid #b42324;box-sizing:border-box;border-radius:50%"></span>Alguma medida fora do limite citado</div>';
  if(ACTIVE.min)h+='<b>Minas e estruturas históricas</b>'+Object.keys(MINC).map(function(k){return '<div><span class="wg-sw" style="background:'+MINC[k]+';border-radius:50%"></span>'+k+'</div>';}).join('')+'<div class="sub" style="font-size:12px">'+(typeof LIVE.min==='number'?nfd(LIVE.min)+' pontos levantados pelo PromoSAT e por trabalhos acadêmicos (2011–2020). ':esc(LIVE.min||''))+'Poços e bocas de mina abertos são perigosos: não se aproxime sem orientação.</div>';
  ['ren','neg'].forEach(function(k){if(ACTIVE[k])h+=cenLeg(k);});
  if(ACTIVE.ind)h+='<b>O que os bairros pedem</b><div>'+(LIVE.ind||'')+'</div><div><span class="wg-sw" style="background:#e07b39;border-radius:50%"></span>círculo maior = mais indicações; clique para ver os temas</div><div class="sub" style="font-size:12px">Indicações da Câmara Municipal, 2021 a 2026, localizadas pelo bairro, distrito ou rua citados no texto. Fonte: SIGLA/CMOP; classificação PromoSAT-OP</div>';
