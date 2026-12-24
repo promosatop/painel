@@ -73,5 +73,5 @@ function gravura(t,w,h,passo){const[c,x]=tela(w,h),k0=[M.W,0,M.H,0];for(let r=0;
   x.beginPath();x.moveTo(X(a),y(a));for(let k=a+1;k<i;k++)x.lineTo(X(k),y(k));x.lineTo(X(i-1),y(i-1)+40*e);x.lineTo(X(a),y(a)+40*e);x.closePath();x.globalCompositeOperation='destination-out';x.fill();x.globalCompositeOperation='source-over';
   x.strokeStyle=t==='e'?'#e9dfcd':'#241c17';for(let k=a+2;k<i;k+=2){const g=(Z[r*M.W+k-2]-Z[r*M.W+k])/120;x.lineWidth=e*Math.max(.35,Math.min(1.8,.65+g*2.4));x.beginPath();x.moveTo(X(k-2),y(k-2));x.lineTo(X(k),y(k));x.stroke();}}}
  x.strokeStyle=t==='e'?'#6fb4e8':'#1f6fb2';R.c.forEach((g,n)=>{if(!n)return;x.lineWidth=e*[0,.9,1.9,3.2][n];x.beginPath();for(const l of g){let a=l[0],b=l[1],on=false;for(let k=0;k<l.length;k+=2){if(k){a+=l[k];b+=l[k+1];}const i=Math.round(a/M.res),r=Math.round(b/M.res);if(i<0||r<0||i>=M.W||r>=M.H||!MASC[r*M.W+i]){on=false;continue;}const p=[X(a/M.res),Y(b/M.res,Z[r*M.W+i])];on?x.lineTo(...p):x.moveTo(...p);on=true;}}x.stroke();});return c;}
-return{carregar,serra,agua,minas,mata,gravura,patrimonio,bairros,mineracao};
+return{_:{tela,utm,bmp,pix,vista,folhas,rios,limite,trilha,camadas,sede,get M(){return M},get L(){return L},get MASC(){return MASC}},carregar,serra,agua,minas,mata,gravura,patrimonio,bairros,mineracao};
 })();

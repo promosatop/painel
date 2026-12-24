@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fontes/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/painel.css?v=117">
-<link rel="stylesheet" href="css/identidade.css?v=2">
+<link rel="stylesheet" href="css/identidade.css?v=3">
 <script type="importmap">{"imports":{"three":"./js/lib/three/three.module.js"}}</script>
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=2">
@@ -573,7 +573,7 @@
 
 <!-- URBANIZACAO -->
 <section class="view" id="v-bairros">
-  <div class="id-topo id-bairros"><div class="id-carta">
+  <div class="id-topo id-mapa id-bairros"><div class="id-carta">
     <h2>Bairros da Sede</h2>
     <p class="id-q">De que bairros é feita a cidade?</p>
     <p class="id-leg">Os 40 bairros oficiais da Sede. As cores servem só para separar um do outro. Limites: Prefeitura de Ouro Preto, SMDUH (2021).</p>
@@ -596,7 +596,11 @@
 </section>
 
 <section class="view" id="v-distritos">
-  <h2>Distritos</h2>
+  <div class="id-topo id-cor id-distritos"><div class="id-carta">
+    <h2>Distritos</h2>
+    <p class="id-q">De quantos lugares é feito Ouro Preto?</p>
+    <p class="id-leg">Os 13 distritos, com a Sede. As cores servem só para separar um do outro. Limites: FJP e Prefeitura (IDE-OP, 2023).</p>
+  </div></div>
   <p class="lead">Uma ficha para cada um dos 13 distritos de Ouro Preto, a sede incluída: quantos moradores tem e como a população mudou desde 1991, serviços de saúde, cobertura do solo, natureza protegida, patrimônio, atrativos, o que o distrito pede à Prefeitura e o que a UFOP já estudou ali. Cada número tem fonte e data. As fichas comparam cada distrito com o município, nunca os distritos entre si. A sede também tem uma ficha para cada bairro, no tema <button class="linkbtn lk" data-goto="bairros" style="font-size:inherit">Bairros da Sede</button>.</p>
   <div class="bs-top">
     <div class="bs-esc"><label for="dsSel">Escolha o distrito</label><select id="dsSel" aria-describedby="dsDica"></select><p class="sub" id="dsDica" style="margin-top:8px">Ou clique no mapa. O endereço da página muda com o distrito, para você compartilhar a ficha.</p><div id="dsTopo" class="bs-topo"></div></div>
@@ -660,7 +664,12 @@
 </section>
 
 <section class="view" id="v-urbanizacao">
-  <h2>Urbanização</h2>
+  <div class="id-topo id-mapa id-urbanizacao"><div class="id-carta">
+    <h2>Urbanização</h2>
+    <p class="id-q">Para onde a cidade cresce?</p>
+    <ul class="id-cores"><li><i style="background:#fff1d6;outline:1px solid #b9a58a"></i><span>Área urbanizada em 1985</span></li><li><i style="background:#f0702c"></i><span>Passou a ser urbanizada até 2025</span></li></ul>
+    <p class="id-leg">Trecho com a Sede, à direita, e, em telas largas, Cachoeira do Campo, à esquerda. Fonte: MapBiomas, mapas anuais de 30 m.</p>
+  </div></div>
   <p class="lead">A área urbanizada cresce sobretudo fora das zonas onde o zoneamento de 2011 previa o adensamento: entre 2022 e 2025, só 3% da nova área urbanizada ficou nas zonas de adensamento, e um terço surgiu fora do zoneamento.</p>
   <div class="card fig1" style="margin-bottom:16px"><p class="fig-h">A área urbanizada mais que dobrou desde 1985</p><h3>Área urbanizada, 1985–2025</h3><p class="sub">Hectares</p><div class="chart" id="cUrb"></div><div class="src"><span>Fonte: MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cUrb">Ver dados</button></div><div class="tablewrap" id="t-cUrb"></div></div>
   <div class="card">
@@ -675,7 +684,12 @@
 
 <!-- LICENCIAMENTO -->
 <section class="view" id="v-licenciamento">
-  <h2>Licenciamento Ambiental Estadual</h2>
+  <div class="id-topo id-cor id-licenciamento"><div class="id-carta">
+    <h2>Licenciamento Ambiental Estadual</h2>
+    <p class="id-q">O que foi pedido ao Estado?</p>
+    <ul class="id-cores"><li><i style="background:#ffd27a"></i><span>Com licença concedida</span></li><li><i style="background:#ff7a3c"></i><span>Em análise</span></li><li><i style="background:#a9b4d6"></i><span>Negada, arquivada ou em outra situação</span></li></ul>
+    <p class="id-leg">Áreas declaradas pelas empresas (ADAs). Não provam ocupação do terreno. Fonte: SLA/Semad, consulta de 24/12/2026.</p>
+  </div></div>
   <p class="lead">O que o Estado de Minas Gerais já licenciou em Ouro Preto, o que negou e o que ainda está em análise. Cada área no mapa é a que a própria empresa declarou que vai ocupar ou alterar: a área diretamente afetada (ADA). Ela não prova que o terreno já foi ocupado.</p>
   <div class="tiles" id="licTiles"><p class="sub">Carregando…</p></div>
   <div class="card" style="margin-bottom:16px">
@@ -715,7 +729,7 @@
 
 <!-- MINERACAO -->
 <section class="view" id="v-patrimonio">
-  <div class="id-topo id-patrimonio"><div class="id-carta">
+  <div class="id-topo id-mapa id-patrimonio"><div class="id-carta">
     <h2>Patrimônio</h2>
     <p class="id-q">O que Ouro Preto guarda?</p>
     <p class="id-leg">Cada ponto claro é um endereço da Sede, e juntos eles desenham as ruas. A linha laranja é o perímetro tombado pelo Iphan. Fontes: IBGE (CNEFE 2022) e Prefeitura (IDE-OP).</p>
@@ -823,7 +837,11 @@
 </section>
 
 <section class="view" id="v-espeleologia">
-<h2>Espeleologia</h2>
+<div class="id-topo id-cor id-espeleologia"><div class="id-carta">
+    <h2>Espeleologia</h2>
+    <p class="id-q">O que a rocha esconde?</p>
+    <p class="id-leg">Cada ponto é uma das 474 cavidades naturais do cadastro nacional. Os pontos também mostram onde mais se procurou. Fonte: CECAV/ICMBio (CANIE).</p>
+  </div></div>
 <p class="lead">As cavernas, grutas, lapas e abrigos que a natureza formou na rocha. Minas antigas, abertas por pessoas, ficam no tema <button class="linkbtn lk" data-goto="arqueologia">Arqueologia →</button></p>
 <div class="tiles"><div class="tile"><div class="v">474</div><div class="l">cavidades naturais no cadastro nacional (CANIE)</div></div><div class="tile"><div class="v">72%</div><div class="l">delas em Antônio Pereira</div></div><div class="tile"><div class="v">430</div><div class="l">dentro de áreas com processo minerário na ANM</div></div><div class="tile"><div class="v">329</div><div class="l">em áreas já em fase de lavra</div></div></div>
 <div class="card arq-c"><h3>Cavidades por distrito</h3><p class="sub">Quanto mais forte a cor, mais cavidades cadastradas. Escolha um distrito.</p>
@@ -840,7 +858,11 @@
 </section>
 
 <section class="view" id="v-energia">
-  <h2>Energia e emissões</h2>
+  <div class="id-topo id-cor id-energia"><div class="id-carta">
+    <h2>Energia e emissões</h2>
+    <p class="id-q">Quanto sol vira energia?</p>
+    <p class="id-leg">Cada disco é a potência solar instalada até o fim de um ano, e a área cresce com ela: 0,4 MW em 2019 e 10,1 MW em 2025. Fonte: ANEEL, geração distribuída.</p>
+  </div></div>
   <p class="lead">Como Ouro Preto produz energia e quanto contribui para o aquecimento global. A geração solar em telhados cresce rápido e mostra uma transição que já está em curso nas casas e empresas. As emissões de gases de efeito estufa, estimadas pelo SEEG, mostram de onde vem o impacto climático do município, base para o novo <button class="linkbtn lk" data-goto="plano-clima">Plano de Ação Climática</button>.</p>
   <div class="tiles" id="enTiles"></div>
   <div class="grid g2">
@@ -870,7 +892,11 @@
 </section>
 
 <section class="view" id="v-ar">
-  <h2>Qualidade do ar</h2>
+  <div class="id-topo id-cor id-ar"><div class="id-carta">
+    <h2>Qualidade do ar</h2>
+    <p class="id-q">Que ar se respira aqui?</p>
+    <p class="id-leg">Partículas finas (PM2,5), média de cada mês desde setembro de 2022. O pico é setembro de 2024. A linha tracejada é a referência diária da OMS. É estimativa de modelo, não medição local. Fonte: Copernicus (CAMS).</p>
+  </div></div>
   <p class="lead">Não encontramos registro de estação pública de qualidade do ar em Ouro Preto. O cadastro do Estado lista uma única estação no município, no Mota, distrito de Miguel Burnier, ao lado de áreas de mineração, e não informa quem a opera; um <a href="#licenciamento">estudo do licenciamento</a> diz que ela é da Vale. Na sede e em Antônio Pereira, o cadastro não traz nenhuma. Em Antônio Pereira, a <a href="https://vale.com/documents/d/guest/rel_trimestral_doutor_2025-11" target="_blank" rel="noopener">Vale informa medir em dois pontos</a> (relatório de agosto a outubro de 2025), mas não localizamos a série de dados aberta ao público. O que as mineradoras e indústrias medem por exigência do licenciamento não é divulgado de forma acessível: está em PDFs dos processos, e reunimos abaixo uma primeira parte. O que mais se sabe do resto do município vem de estudos acadêmicos pontuais e de estimativas por modelo, que mostram o ar da região, mas não a poeira de cada bairro.</p>
   <div class="tiles" id="arTiles"></div>
   <div class="grid g2">
@@ -921,7 +947,11 @@
 
 
 <section class="view" id="v-biodiversidade">
-  <h2>Flora e fauna</h2>
+  <div class="id-topo id-cor id-biodiversidade"><div class="id-carta">
+    <h2>Flora e fauna</h2>
+    <p class="id-q">O que floresce nesta serra?</p>
+    <p class="id-leg">Cada pétala é uma das 14 famílias de plantas com mais espécies e variedades no município, e a área acompanha esse número: 490 em Asteraceae, a das margaridas. A flor é só desenho. Fonte: levantamento da flora (Echternacht e Ramos, 2024).</p>
+  </div></div>
   <p class="lead">Ouro Preto fica no Quadrilátero Ferrífero, entre a Mata Atlântica e o Cerrado, com campos rupestres e cangas que abrigam espécies que só existem aqui. Esta página reúne os registros de plantas, animais e fungos feitos no município e reunidos na plataforma internacional GBIF, a partir de coleções de museus, herbários, pesquisas e observações de cidadãos, e o levantamento da flora feito nos herbários para o Plano Municipal da Mata Atlântica (Echternacht e Ramos, 2024).</p>
   <div class="tiles" id="bioTiles"></div>
   <div class="grid g2">
@@ -1010,7 +1040,12 @@
 </section>
 
 <section class="view" id="v-atrativos">
-  <h2>Atrativos naturais</h2>
+  <div class="id-topo id-cor id-atrativos"><div class="id-carta">
+    <h2>Atrativos naturais</h2>
+    <p class="id-q">Aonde a natureza leva?</p>
+    <ul class="id-cores"><li><i style="background:#bff0f2"></i><span>Cachoeiras e poços</span></li><li><i style="background:#ffd27a"></i><span>Mirantes</span></li><li><i style="background:#ff8a4c"></i><span>Picos e gruta</span></li></ul>
+    <p class="id-leg">Linhas claras são rios; as tracejadas, trilhas. Fontes: OpenStreetMap e estudo de balneabilidade da UFOP (2022).</p>
+  </div></div>
   <p class="lead">Ouro Preto não é só o centro histórico. O município tem dois parques abertos à visitação, a nascente do Rio das Velhas, dezenas de cachoeiras, poços, mirantes e trilhas, muitos deles nos distritos, como Lavras Novas, São Bartolomeu e Santo Antônio do Salto. Aqui você encontra todos eles num só lugar, com o tipo de acesso, a qualidade da água para banho e dicas para visitar com segurança.</p>
   <div id="atAlerta" class="wg-alerta" role="status" hidden style="background:#fff8d6;border:1px solid #e0c96a;color:#3d3200;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:13px"></div>
   <div class="tiles">
@@ -1079,7 +1114,7 @@
   </div>
 </section>
 <section class="view" id="v-mineracao">
-  <div class="id-topo id-ferro"><div class="id-carta">
+  <div class="id-topo id-cor id-ferro"><div class="id-carta">
     <h2>Mineração</h2>
     <p class="id-q">Onde a mineração avançou?</p>
     <ul class="id-cores"><li><i class="m1"></i>Área minerada em 1986</li><li><i class="m2"></i>Passou a ser minerada até 2022</li></ul>
@@ -1136,7 +1171,12 @@
 
 <!-- SANEAMENTO -->
 <section class="view" id="v-saneamento">
-  <h2>Saneamento e qualidade da água</h2>
+  <div class="id-topo id-cor id-saneamento"><div class="id-carta">
+    <h2>Saneamento e qualidade da água</h2>
+    <p class="id-q">Para onde vai o esgoto?</p>
+    <ul class="id-cores"><li><i style="background:#7fe6ea"></i><span>1 tem o esgoto coletado e tratado</span></li><li><i style="background:#c98a4e"></i><span>71 têm coleta, sem tratamento</span></li><li><i style="background:transparent;outline:2px solid #fdf4e0"></i><span>28 não têm rede coletora</span></li></ul>
+    <p class="id-leg">Cada gota é 1 em cada 100 moradores, em conta aproximada. Fonte: SINISA, ano de referência 2025.</p>
+  </div></div>
   <p class="lead">O saneamento está entre os indicadores mais distantes da meta no painel. Ouro Preto coleta o esgoto de sete em cada dez moradores, mas trata menos de 2% do que coleta: quase todo o esgoto da sede e dos distritos chega sem tratamento aos córregos das bacias do Rio das Velhas e do Rio Doce.</p>
   <div class="tiles">
     <div class="tile"><div class="v">1,2%</div><div class="l">do esgoto coletado é tratado (2025)</div><div class="r">Meta legal: 90% até 2033</div></div>
@@ -1165,7 +1205,12 @@
 
 <!-- RISCOS -->
 <section class="view" id="v-riscos">
-  <h2>Riscos e desastres</h2>
+  <div class="id-topo id-mapa id-riscos"><div class="id-carta">
+    <h2>Riscos e desastres</h2>
+    <p class="id-q">Onde a encosta pede cuidado?</p>
+    <ul class="id-cores"><li><i style="background:#ffd27a;outline:1px solid #b9a58a"></i><span>Risco médio</span></li><li><i style="background:#ff8f2e"></i><span>Risco alto</span></li><li><i style="background:#f0281e"></i><span>Risco muito alto</span></li></ul>
+    <p class="id-leg">Trecho da Sede; os pontos claros são endereços. É um retrato de 2023, não um alerta. Fontes: Plano Municipal de Redução de Riscos (2023) e IBGE (CNEFE 2022).</p>
+  </div></div>
   <p class="lead">Encostas íngremes, chuvas concentradas no verão, barragens de rejeito e fogo na seca fazem de Ouro Preto um município exposto a desastres. Pelo plano municipal, 2.362 pessoas vivem em setores de risco geológico alto ou muito alto.</p>
   <div class="tiles">
     <div class="tile"><div class="v">2.362</div><div class="l">pessoas em 129 setores de risco geológico alto ou muito alto</div><div class="r">Estimativa, Plano Municipal de Redução de Riscos, 2023</div></div>
@@ -1212,7 +1257,12 @@
 </section>
 
 <section class="view" id="v-qualidade">
-  <h2>Qualidade de vida</h2>
+  <div class="id-topo id-cor id-qualidade"><div class="id-carta">
+    <h2>Qualidade de vida</h2>
+    <p class="id-q">A vida melhorou?</p>
+    <ul class="id-cores"><li><i style="background:#8abf6a"></i><span>7 melhoraram</span></li><li><i style="background:#f3e3c0"></i><span>3 ficaram estáveis</span></li><li><i style="background:#e0603a"></i><span>2 pioraram</span></li></ul>
+    <p class="id-leg">Cada folha é um dos 12 indicadores que têm comparação no tempo. Os períodos variam, e a tabela abaixo traz cada um com a sua fonte.</p>
+  </div></div>
   <p class="lead">Qualidade de vida não é só renda: é viver com saúde, estudar, ter casa segura com saneamento, trabalho digno e um ambiente saudável. Esta página reúne os melhores indicadores disponíveis para Ouro Preto e pergunta se a transformação do território tem se convertido em vida melhor para quem mora nele.</p>
   <div class="tiles">
     <div class="tile"><div class="v">66,8</div><div class="l">pontos no Índice de Progresso Social (0 a 100): 378º lugar entre 5.570 municípios, atrás de Ouro Branco e Congonhas</div><div class="r">IPS Brasil 2026</div></div>
@@ -1258,7 +1308,12 @@
 </section>
 
 <section class="view" id="v-diversificacao">
-  <h2>Diversificação econômica</h2>
+  <div class="id-topo id-cor id-diversificacao"><div class="id-carta">
+    <h2>Diversificação econômica</h2>
+    <p class="id-q">Quanto dependemos do minério?</p>
+    <ul class="id-cores"><li><i style="background:#ffd27a"></i><span>Nas exportações</span></li><li><i style="background:#ef8a3c"></i><span>Nos salários do emprego formal</span></li><li><i style="background:#e4572a"></i><span>Na receita da Prefeitura (CFEM)</span></li></ul>
+    <p class="id-leg">A parte colorida de cada anel é o peso da mineração em 2024. Fontes: Comex Stat, IBGE (CEMPRE) e SICONFI.</p>
+  </div></div>
   <p class="lead">Quanto Ouro Preto depende da mineração? A pergunta é antiga na cidade, mas a resposta costuma se apoiar num número só, o emprego no setor. Este tema propõe um <b>índice de dependência da mineração</b> com quatro dimensões (as contas da Prefeitura, a renda do trabalho, as exportações e a concentração do emprego) e compara Ouro Preto com outros municípios mineradores do Quadrilátero Ferrífero. O objetivo é dar ao debate sobre diversificação, conduzido pelo <a href="https://www.ouropreto.mg.gov.br/transparencia/conselho/0471" target="_blank" rel="noopener">Conselho Municipal de Desenvolvimento Econômico e Sustentável (CONDES)</a> e pelo <a href="https://pade.com.br/" target="_blank" rel="noopener">Plano de Apoio à Diversificação Econômica (PADE)</a>, uma régua comum e atualizada.</p>
   <div class="tiles" id="dvTiles"></div>
   <div class="grid g2">
@@ -1291,7 +1346,11 @@
 </section>
 
 <section class="view" id="v-saude">
-  <h2>Saúde</h2>
+  <div class="id-topo id-cor id-saude"><div class="id-carta">
+    <h2>Saúde</h2>
+    <p class="id-q">Onde está o cuidado?</p>
+    <p class="id-leg">Cada cruz é uma unidade de saúde do mapa do painel. O círculo marca 2 km em linha reta, e o caminho real é maior. Fonte: CNES.</p>
+  </div></div>
   <p class="lead">Saúde também é questão territorial: depende de saneamento, de moradia segura, de ar e água limpos e do acesso a serviços. Esta página reúne indicadores de saúde com dados públicos do SUS (DATASUS), comparando Ouro Preto com Mariana, Itabirito e Minas Gerais. Como o município é pequeno, alguns casos a mais ou a menos mudam muito as taxas de um ano; por isso usamos médias de 3 anos.</p>
   <div class="tiles" id="saTiles"></div>
   <div class="grid g2">
@@ -1318,7 +1377,12 @@
 </section>
 
 <section class="view" id="v-seguranca">
-  <h2>Segurança pública</h2>
+  <div class="id-topo id-cor id-seguranca"><div class="id-carta">
+    <h2>Segurança pública</h2>
+    <p class="id-q">O que mudou na violência?</p>
+    <ul class="id-cores"><li><i style="background:#e2643a"></i><span>87 em 2025</span></li><li><i style="background:transparent;outline:2px solid #fdf4e0"></i><span>116 a menos que em 2019, quando eram 203</span></li></ul>
+    <p class="id-leg">Crimes violentos registrados por 100 mil habitantes, no município inteiro. A posição dos pontos é só desenho e não indica lugares. Fonte: Sejusp-MG.</p>
+  </div></div>
   <p class="lead">A violência também se distribui de forma desigual no território e afeta a qualidade de vida, o turismo e o uso dos espaços públicos. Esta página reúne os registros oficiais da Secretaria de Justiça e Segurança Pública de Minas (Sejusp) e da Polícia Civil, e os óbitos registrados no SUS, comparando Ouro Preto com Mariana, Itabirito e Minas Gerais. Os números são do município como um todo: o painel não mostra crimes por bairro, para não estigmatizar lugares e pessoas.</p>
   <div class="tiles" id="sgTiles"></div>
   <div class="grid g2">
@@ -1345,7 +1409,12 @@
 </section>
 
 <section class="view" id="v-populacao">
-  <h2>População</h2>
+  <div class="id-topo id-cor id-populacao"><div class="id-carta">
+    <h2>População</h2>
+    <p class="id-q">Quem mora em Ouro Preto?</p>
+    <ul class="id-cores"><li><i style="background:#f3c15e"></i><span>Até 14 anos</span></li><li><i style="background:#e27a44"></i><span>De 15 a 64 anos</span></li><li><i style="background:#ecd3b4"></i><span>65 anos ou mais</span></li></ul>
+    <p class="id-leg">Cada folha é uma faixa de cinco anos de idade, das crianças, embaixo, aos mais velhos, no alto. A largura é o número de moradores. Fonte: IBGE, Censo 2022.</p>
+  </div></div>
   <p class="lead">Ouro Preto cresce devagar, envelhece mais rápido que os vizinhos e é majoritariamente negra. Saber quem mora no território, e onde, ajuda a ler quem sente os efeitos da mineração, da expansão urbana e dos riscos.</p>
   <div class="tiles">
     <div class="tile"><div class="v">74.821</div><div class="l">moradores em 2022, 6,5% a mais que em 2010; Mariana cresceu 13,2% e Itabirito, 17,4%. A estimativa para 2026 é de 78.210</div><div class="r">IBGE, Censo 2022 e Estimativas da População 2026</div></div>
@@ -1374,7 +1443,12 @@
 
 
 <section class="view" id="v-desigualdade">
-  <h2>Desigualdade</h2>
+  <div class="id-topo id-cor id-desigualdade"><div class="id-carta">
+    <h2>Desigualdade</h2>
+    <p class="id-q">Quem ganha quanto?</p>
+    <ul class="id-cores"><li><i style="background:#d0326a"></i><span>Mais moradores negros no setor</span></li><li><i style="background:#ffe0a0"></i><span>Menos moradores negros no setor</span></li></ul>
+    <p class="id-leg">Cada tira é um dos 192 setores do Censo com dados, do menor ao maior rendimento mediano do responsável pelo domicílio. Fonte: IBGE, Censo 2022.</p>
+  </div></div>
   <p class="lead">Renda, cor ou raça e sexo dizem muito sobre quem ganha e quem perde com as mudanças do território. Esta página mostra quão desigual é a renda em Ouro Preto, como ela se distribui pela cidade e quem mora nas áreas mais expostas a deslizamentos, barragens e mineração.</p>
   <div class="card gc" id="desA" style="margin:12px 0">
     <h3>Quão desigual é a renda</h3>
@@ -1393,7 +1467,11 @@
 
 
 <section class="view" id="v-financas">
-  <h2>Finanças da Prefeitura</h2>
+  <div class="id-topo id-cor id-financas"><div class="id-carta">
+    <h2>Finanças da Prefeitura</h2>
+    <p class="id-q">De onde vem o dinheiro?</p>
+    <p class="id-leg">Parte de cada fonte na receita corrente da Prefeitura, de 2015 a 2025, em camadas. Em amarelo vivo, a CFEM, paga pela mineração. Fonte: SICONFI (Tesouro Nacional).</p>
+  </div></div>
   <p class="lead">O orçamento de Ouro Preto depende da mineração. Esta página mostra de onde vem o dinheiro da Prefeitura, quanto dele é livre para investir, para onde vai e como a gestão se compara com a de Mariana, Itabirito e outros municípios. Para emprego, salários e o peso de cada setor, veja <button class="linkbtn lk" data-goto="economia">Economia, trabalho e renda</button>.</p>
   <div class="tiles" id="finTiles"></div>
   <h3 style="margin-top:28px;font-size:18px">De onde vem o dinheiro</h3>
@@ -1448,7 +1526,11 @@
     </div>
 </section>
 <section class="view" id="v-economia">
-  <h2>Economia, trabalho e renda</h2>
+  <div class="id-topo id-cor id-economia"><div class="id-carta">
+    <h2>Economia, trabalho e renda</h2>
+    <p class="id-q">De que trabalho vive a cidade?</p>
+    <p class="id-leg">Cada folha é um setor, e a área é a parte das 28 mil pessoas ocupadas em empresas e órgãos públicos em 2024. Fonte: IBGE, Cadastro Central de Empresas.</p>
+  </div></div>
   <p class="lead">A economia de Ouro Preto depende da mineração. Esta página mostra o peso de cada setor, como andam o emprego e a renda e quanto se ganha no trabalho formal, comparando com Mariana e Itabirito. Para o orçamento municipal, veja <button class="linkbtn lk" data-goto="financas">Finanças da Prefeitura</button>.</p>
   <div class="ec-topo"></div>
   <nav class="sb-nav ec-nav" aria-label="Seções de Economia, trabalho e renda" role="tablist"><button type="button" role="tab" data-ec="geral" aria-controls="ec-geral" aria-selected="true">Visão geral</button><button type="button" role="tab" data-ec="setores" aria-controls="ec-setores" aria-selected="false">Setores e empregos</button><button type="button" role="tab" data-ec="renda" aria-controls="ec-renda" aria-selected="false">Trabalho e renda</button><button type="button" role="tab" data-ec="salarios" aria-controls="ec-salarios" aria-selected="false">Salários</button></nav>
