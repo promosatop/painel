@@ -45,7 +45,7 @@ Os dados e análises podem conter equívocos e pequenas divergências em relaç�
         width="100%" height="950" style="border:0" loading="lazy"></iframe>
 ```
 
-Para abrir direto numa aba, acrescente ao endereço `#indicadores`, `#vegetacao`, `#urbanizacao`, `#mineracao`, `#licenciamento`, `#arqueologia`, `#espeleologia`, `#saneamento`, `#riscos`, `#populacao`, `#condicoes` (renda, educação e saúde), `#economia` (economia, trabalho e renda), `#solucoes`, `#mapa` (mapa interativo), `#participe` (relatos da população), `#vizinhos`, `#financas` (finanças da Prefeitura), `#relatorios` ou `#sobre`.
+Para abrir direto numa aba, acrescente ao endereço `#indicadores`, `#vegetacao`, `#urbanizacao`, `#mineracao`, `#licenciamento`, `#arqueologia`, `#espeleologia`, `#saneamento`, `#riscos`, `#populacao`, `#condicoes` (renda, educação e saúde), `#economia` (economia, trabalho e renda), `#solucoes`, `#mapa` (mapa interativo), `#tempo` (máquina do tempo; `#tempo?c=lat,lon&r=2&a=2025`), `#mapa3d?gota=lat,lon` (siga a gota), `#participe` (relatos da população), `#vizinhos`, `#financas` (finanças da Prefeitura), `#relatorios` ou `#sobre`.
 
 ## Fontes
 
@@ -88,3 +88,7 @@ Toda segunda-feira, às 6h17 (Brasília), o workflow **Atualizar dados** (`.gith
 **Bases atualizadas à mão**: `scripts/calendario_fontes.csv` diz qual edição está no painel, quando procurar a próxima, onde e como atualizar. As datas são estimativas pelo mês em que cada fonte costuma sair.
 
 Séries históricas só recebem anos novos; revisões de anos antigos nas fontes ficam registradas em `dados/atualizacoes.csv`, mas não são aplicadas sem conferência. Cada arquivo só é reescrito se a consulta funcionou e passou nas conferências; em seguida roda `scripts/validar_dados.py`. Se alguma fonte falhar ou ficar retida, ou se a rotina parar no meio, o workflow abre (ou comenta) a issue "Atualização automática: fonte com falha"; links externos fora do ar só aparecem no registro. A CFEM por substância (ANM) fica de fora porque o servidor da ANM derruba o download feito pelo GitHub; rode à mão com `python scripts/atualizar_dados.py cfem`. Para rodar na hora: Actions > Atualizar dados > Run workflow. Localmente: `pip install shapely pyproj && python scripts/atualizar_dados.py`.
+
+## Máquina do tempo e Siga a gota
+
+Os mapas anuais da Máquina do tempo ficam em `assets/tempo/` (4 MB) e não entram na rotina semanal. Quando sair um ano novo do MapBiomas e `dados/uso_solo.json` já estiver nele, rode `python scripts/gerar_maquina_tempo.py` (precisa de numpy, pillow e pyproj) e revise as datas nos textos da vista `#tempo`. O mapa pequeno de Siga a gota vem de `scripts/gota/gerar_mar.py`.

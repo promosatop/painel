@@ -203,6 +203,7 @@ function grupoAbrir(g){GRP.forEach(o=>{const on=o===g;o.parentElement.classList.
 function gruposSync(){const cel=window.innerWidth<=640,sel=document.querySelector('#tmMenu [aria-selected="true"]');GRP.forEach(g=>{g.disabled=!cel;});grupoAbrir(sel?sel.closest('.tm-col').querySelector('.tm-g'):null);}
 GRP.forEach(g=>g.addEventListener('click',()=>grupoAbrir(g.getAttribute('aria-expanded')==='true'?null:g)));
 document.querySelectorAll('.tm-menu [data-mapa]').forEach(b=>b.addEventListener('click',()=>{temasClose();openTab('mapa');mapaPronto(b.dataset.mapa);}));
+document.addEventListener('click',e=>{if(e.target.closest('[data-gota]')){temasClose();location.hash='#mapa3d?gota=1';}});
 document.querySelectorAll('.tm-menu [data-goto]').forEach(b=>b.addEventListener('click',temasClose));
 // caminho acima do título: de qual menu e grupo a página faz parte
 MENUS.forEach(x=>x.m.querySelectorAll('[data-v]').forEach(b=>{const h=document.querySelector('#v-'+b.dataset.v+'>h2,#v-'+b.dataset.v+' .id-topo h2');if(!h||b.dataset.v==='solucoes')return;
