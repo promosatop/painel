@@ -18,7 +18,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fontes/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/painel.css?v=112">
+<link rel="stylesheet" href="css/painel.css?v=113">
 <script type="importmap">{"imports":{"three":"./js/lib/three/three.module.js"}}</script>
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=2">
@@ -86,6 +86,8 @@
           <button role="menuitem" data-v="bacias" aria-selected="false">Rios e bacias</button>
           <button role="menuitem" data-v="urbanizacao" aria-selected="false">Urbanização</button>
           <button role="menuitem" data-v="patrimonio" aria-selected="false">Patrimônio</button>
+          <button role="menuitem" data-v="arqueologia" aria-selected="false">Arqueologia</button>
+          <button role="menuitem" data-v="espeleologia" aria-selected="false">Espeleologia</button>
           <button role="menuitem" data-v="mineracao" aria-selected="false">Mineração</button>
           <button role="menuitem" data-v="licenciamento" aria-selected="false">Licenciamento ambiental</button>
         </div>
@@ -217,7 +219,7 @@
   <h3 class="pn-h">Explore o painel</h3>
   <div class="in-temas">
     <div class="card in-tema"><h4>Natureza</h4><p>O que sustenta a vida no território e como está mudando</p><div><button type="button" class="in-t" data-goto="vegetacao">Vegetação</button><button type="button" class="in-t" data-goto="biodiversidade">Flora e fauna</button><button type="button" class="in-t" data-goto="atrativos">Atrativos naturais</button><button type="button" class="in-t" data-goto="saneamento">Saneamento e qualidade da água</button><button type="button" class="in-t" data-goto="riscos">Riscos e desastres</button><button type="button" class="in-t" data-goto="energia">Energia e emissões</button><button type="button" class="in-t" data-goto="ar">Qualidade do ar</button></div></div>
-    <div class="card in-tema"><h4>Território</h4><p>Como a terra é ocupada e usada, e o que isso exige da natureza</p><div><button type="button" class="in-t" data-goto="bairros">Bairros da Sede</button><button type="button" class="in-t" data-goto="distritos">Distritos</button><button type="button" class="in-t" data-goto="bacias">Rios e bacias</button><button type="button" class="in-t" data-goto="urbanizacao">Urbanização</button><button type="button" class="in-t" data-goto="patrimonio">Patrimônio</button><button type="button" class="in-t" data-goto="mineracao">Mineração</button><button type="button" class="in-t" data-goto="licenciamento">Licenciamento ambiental</button></div></div>
+    <div class="card in-tema"><h4>Território</h4><p>Como a terra é ocupada e usada, e o que isso exige da natureza</p><div><button type="button" class="in-t" data-goto="bairros">Bairros da Sede</button><button type="button" class="in-t" data-goto="distritos">Distritos</button><button type="button" class="in-t" data-goto="bacias">Rios e bacias</button><button type="button" class="in-t" data-goto="urbanizacao">Urbanização</button><button type="button" class="in-t" data-goto="patrimonio">Patrimônio</button><button type="button" class="in-t" data-goto="arqueologia">Arqueologia</button><button type="button" class="in-t" data-goto="espeleologia">Espeleologia</button><button type="button" class="in-t" data-goto="mineracao">Mineração</button><button type="button" class="in-t" data-goto="licenciamento">Licenciamento ambiental</button></div></div>
     <div class="card in-tema"><h4>Sociedade</h4><p>Quem mora aqui e como vive</p><div><button type="button" class="in-t" data-goto="populacao">População</button><button type="button" class="in-t" data-goto="desigualdade">Desigualdade</button><button type="button" class="in-t" data-goto="qualidade">Qualidade de vida</button><button type="button" class="in-t" data-goto="saude">Saúde</button><button type="button" class="in-t" data-goto="seguranca">Segurança pública</button></div></div>
     <div class="card in-tema"><h4>Economia</h4><p>De onde vêm a renda, o emprego e os recursos públicos</p><div><button type="button" class="in-t" data-goto="economia">Economia, trabalho e renda</button><button type="button" class="in-t" data-goto="diversificacao">Diversificação econômica</button><button type="button" class="in-t" data-goto="financas">Finanças da Prefeitura</button></div></div>
   </div>
@@ -733,10 +735,54 @@
     </div>
     <div class="card" style="grid-column:1/-1">
       <h3>No mapa</h3>
-      <p style="margin:0 0 10px;line-height:1.55">O grupo <b>Patrimônio cultural</b> do Mapa interativo mostra, ao vivo da base da Prefeitura, os perímetros tombados pelo Iphan, pelo Iepha e pelo município, além dos bens tombados, registrados e inventariados, e as 244 bocas de mina, poços (sarilhos) e ruínas da mineração do ouro levantadas pelo PromoSAT. No grupo Conservação e vegetação estão as 474 cavidades naturais registradas pelo CECAV. Os setores internos da Portaria nº 312 (APE, AP, APARQ e POE) e o mapa da zona núcleo e da zona de amortecimento da Portaria nº 333 ainda não estão publicados como camada aberta; entram no painel assim que forem disponibilizados.</p>
+      <p style="margin:0 0 10px;line-height:1.55">O grupo <b>Patrimônio cultural</b> do Mapa interativo mostra, ao vivo da base da Prefeitura, os perímetros tombados pelo Iphan, pelo Iepha e pelo município, além dos bens tombados, registrados e inventariados, e as 244 bocas de mina, poços (sarilhos) e ruínas da mineração do ouro levantadas pelo PromoSAT (tema <button class="linkbtn lk" data-goto="arqueologia">Arqueologia</button>). No grupo Conservação e vegetação estão as 474 cavidades naturais registradas pelo CECAV (tema <button class="linkbtn lk" data-goto="espeleologia">Espeleologia</button>). Os setores internos da Portaria nº 312 (APE, AP, APARQ e POE) e o mapa da zona núcleo e da zona de amortecimento da Portaria nº 333 ainda não estão publicados como camada aberta; entram no painel assim que forem disponibilizados.</p>
       <button class="pt-cta" style="border:0;cursor:pointer" data-goto="mapa">Abrir o mapa →</button>
     </div>
   </div>
+</section>
+
+<!-- ARQUEOLOGIA E ESPELEOLOGIA -->
+<section class="view" id="v-arqueologia">
+<h2>Arqueologia</h2>
+<p class="lead">O que as pessoas deixaram: minas de ouro antigas, ruínas, aquedutos, caminhos e vestígios de povos pré-coloniais.</p>
+<div class="tiles"><div class="tile"><div class="v">244</div><div class="l">minas, poços e ruínas da mineração do ouro na Sede, levantados pelo PromoSAT</div></div><div class="tile"><div class="v">82</div><div class="l">sítios arqueológicos de Ouro Preto no cadastro do Iphan</div></div><div class="tile"><div class="v">56</div><div class="l">dos sítios em Miguel Burnier e Antônio Pereira</div></div><div class="tile"><div class="v">8</div><div class="l">sítios com vestígios pré-coloniais, dois deles também históricos</div></div></div>
+<div class="card arq-c"><h3>As minas antigas de ouro</h3><p class="arq-p">O PromoSAT reuniu 170 bocas de mina, 42 poços (sarilhos) e 32 ruínas da mineração do ouro na Sede. As minas e os poços foram abertos por pessoas, em grande parte no período colonial e com trabalho escravizado. Por isso são arqueologia, e não cavernas.</p>
+<h4 style="margin:12px 0 4px">Como são usadas as 170 bocas de mina</h4><div id="arqUso"></div>
+<p class="sub arq-s">Fonte: levantamento do PromoSAT, com visitas de 2011 a 2020 e base em trabalhos acadêmicos. O uso pode ter mudado. <a href="#mapa?c=-20.3856,-43.5045,13&l=lim,dis,mask,min">Ver as 244 estruturas no Mapa interativo →</a> Minas e poços abertos são perigosos: não entre sem guia.</p></div>
+<div class="card arq-c"><h3>Sítios por distrito</h3><p class="sub">Quanto mais forte a cor, mais sítios cadastrados. Escolha um distrito para ver a lista.</p>
+<div class="lic-map"><svg class="arq-m" id="arqMapa" role="group" aria-label="Mapa de sítios arqueológicos por distrito"></svg><div id="arqInfo" aria-live="polite"></div></div>
+<p class="sub arq-s">Mapa por distrito, sem a posição dos sítios, para não facilitar saques e danos. As 244 estruturas do PromoSAT são outro levantamento e não entram neste mapa. Um dos sítios de Miguel Burnier tem o ponto logo fora do limite municipal. Fonte: Iphan, camada de sítios do SICG, consulta de 24/12/2026 · <a href="dados/arqueologia.json">baixar dados (JSON)</a></p></div>
+<div class="grid g2 arq-g">
+<div class="card arq-c"><h3>O que são os sítios do Iphan</h3><p class="sub">Número de sítios por tipo.</p><div id="arqTipo"></div><p class="sub arq-s">A classificação é nossa e preliminar, a partir do nome e da descrição no cadastro. Em 14 sítios o cadastro não permite dizer o tipo. Um abrigo natural só entra aqui quando guarda vestígio humano, como cerâmica.</p></div>
+<div class="card arq-c"><h3>Quando entraram no cadastro</h3><p class="sub">Número de sítios por ano de cadastro no SICG.</p><div id="arqAno"></div><p class="sub arq-s">É o ano do cadastro no sistema atual, não o da descoberta. Alguns sítios já eram conhecidos antes, como as Ruínas da Fazenda Tesoureiro, com registro de 2011.</p></div>
+</div>
+<div class="card arq-c"><h3>Mais sítios onde se procurou mais</h3><p class="arq-p">Dois distritos de mineração reúnem 68% dos sítios. Isso não prova que eles tenham mais arqueologia que os outros: a lei exige pesquisa arqueológica para licenciar grandes obras, e boa parte dos sítios de lá veio desses levantamentos. São Bartolomeu, Santa Rita de Ouro Preto e Santo Antônio do Salto não têm nenhum sítio no cadastro, o que pode indicar falta de pesquisa.</p><p class="arq-p">O caso da Sede é parecido. O cadastro tem 7 sítios, enquanto o levantamento do PromoSAT tem 244 estruturas da mineração do ouro ali.</p></div>
+<div class="card arq-c"><h3>O que os estudos de licenciamento contam</h3><p class="sub">Casos em que a obra encontrou, desviou ou retirou vestígios.</p><table class="data arq-t"><thead><tr><th>Onde</th><th>O que aconteceu</th><th>Processo e página</th></tr></thead><tbody id="arqCas"></tbody></table>
+<p class="sub arq-s">"Resgate" é a retirada e o estudo dos vestígios antes da obra, com autorização do Iphan. As páginas são as do arquivo PDF. Os processos podem ser consultados no <a href="https://ecosistemas.meioambiente.mg.gov.br/sla-ui/#/acesso-visitante" target="_blank" rel="noopener">SLA</a>, pelo número.</p></div>
+<div class="card arq-c"><h3>O que a UFOP já estudou</h3><table class="data arq-t"><thead><tr><th>Lugar ou tema</th><th>O que o trabalho traz</th><th>Trabalho</th></tr></thead><tbody id="arqUf"></tbody></table>
+<p class="sub arq-s">Fonte: Repositório Institucional e Biblioteca Digital de Trabalhos de Conclusão de Curso da UFOP. Autores não são citados aqui, como no restante do painel.</p></div>
+
+<div class="card arq-c"><h3>Como ler e o que falta</h3><ul class="pt-list" style="margin-bottom:0">
+<li><b>Fonte paga pela empresa:</b> os estudos são contratados por quem pede a licença. Pareceres do Estado aparecem quando confirmam ou corrigem o dado.</li>
+<li><b>Período dos sítios:</b> a classificação em histórico ou pré-colonial vem de um estudo de 2026 que consultou o cadastro (processo 2186/2023, vol. 2, p. 770 a 772). Para o Capão do Lana, cadastrado depois, usamos a descrição do Iphan. O Iphan descreve como mineração de ouro o sítio Fazenda Romão I, que o estudo traz como pré-colonial.</li>
+<li><b>Cavernas e grutas naturais</b> ficam no tema <button class="linkbtn lk" data-goto="espeleologia">Espeleologia →</button></li>
+<li><b>Fora do cadastro:</b> estudos citam abrigos com pintura rupestre e cerâmica que não localizamos entre os 82 sítios.</li>
+</ul></div>
+</section>
+
+<section class="view" id="v-espeleologia">
+<h2>Espeleologia</h2>
+<p class="lead">As cavernas, grutas, lapas e abrigos que a natureza formou na rocha. Minas antigas, abertas por pessoas, ficam no tema <button class="linkbtn lk" data-goto="arqueologia">Arqueologia →</button></p>
+<div class="tiles"><div class="tile"><div class="v">474</div><div class="l">cavidades naturais no cadastro nacional (CANIE)</div></div><div class="tile"><div class="v">72%</div><div class="l">delas em Antônio Pereira</div></div><div class="tile"><div class="v">430</div><div class="l">dentro de áreas com processo minerário na ANM</div></div><div class="tile"><div class="v">329</div><div class="l">em áreas já em fase de lavra</div></div></div>
+<div class="card arq-c"><h3>Cavidades por distrito</h3><p class="sub">Quanto mais forte a cor, mais cavidades cadastradas. Escolha um distrito.</p>
+<div class="lic-map"><svg class="arq-m" id="espMapa" role="group" aria-label="Mapa de cavidades naturais por distrito"></svg><div id="espInfo" aria-live="polite"></div></div>
+<p class="sub arq-s">Fonte: CECAV/ICMBio (CANIE), via IDE-Sisema, e ANM. Parte das cavidades foi cadastrada em estudos de mineração, então o número também mostra onde mais se procurou. <a href="#mapa?c=-20.39673,-43.66753,10.75&l=lim,dis,mask,cav">Ver as cavidades no Mapa interativo →</a></p></div>
+<div class="card arq-c"><h3>O que os estudos encontraram perto das minas</h3><p class="sub">O cadastro nacional diz quantas cavidades existem. Os estudos de licenciamento acrescentam a relevância de cada grupo e o que a obra prevê.</p>
+<table class="data arq-t"><thead><tr><th>Área</th><th>Cavidades</th><th>Relevância e impacto</th><th>Processo e página</th></tr></thead><tbody id="espEst"></tbody></table>
+<p class="sub arq-s">Não some as linhas: as áreas se sobrepõem e a mesma cavidade aparece em mais de um estudo. A relevância é a proposta no estudo e pode mudar na análise do Estado.</p></div>
+<div class="card arq-c"><h3>As 63 cavernas da área de Miguel Burnier</h3><p class="sub">Número de cavernas por relevância proposta em 2019.</p><div id="espRel"></div><p class="sub arq-s">Fonte: processo 30656/2025, prospecção espeleológica, p. 44.</p></div>
+
+<div class="card arq-c"><h3>O que a UFOP já estudou</h3><table class="data arq-t"><thead><tr><th>Lugar ou tema</th><th>O que o trabalho traz</th><th>Trabalho</th></tr></thead><tbody id="espUf"></tbody></table><p class="sub arq-s">Fonte: Biblioteca Digital de Trabalhos de Conclusão de Curso da UFOP.</p></div>
 </section>
 
 <section class="view" id="v-energia">
@@ -870,6 +916,14 @@
       </details>
       <p class="sub" style="margin-top:10px"><b>Como ler.</b> A classificação de ameaça é a da IUCN, que é global. Uma espécie "pouco preocupante" no mundo pode estar rara em Ouro Preto. Pela <a href="https://dados.mma.gov.br/dataset/especies-ameacadas" target="_blank" rel="noopener">lista nacional de 2026</a> (Portaria MMA nº 1.704), seis espécies do plano estão ameaçadas: o gato-do-mato-pequeno, em perigo, e o lobo-guará, o gato-mourisco, o tamanduá-bandeira, o sauá e o pixoxó, vulneráveis. A carpa, classificada como vulnerável na IUCN, é exótica aqui e foi deixada de fora da tabela de ameaçadas. Pequenas diferenças entre os totais do texto do plano e das tabelas foram mantidas como estão.</p>
       <div class="src"><span>Prefeitura de Ouro Preto/SEMMADS e IEF. <a href="https://www.ouropreto.mg.gov.br/static/ANEXO-PMMA.pdf" target="_blank" rel="noopener"><i>Plano Municipal de Conservação e Recuperação da Mata Atlântica (PMMA) de Ouro Preto</i></a>, 2024; aprovado pelo CODEMA em 28/03/2025, Anexos IV a VIII · <a href="dados/pmma_fauna.csv">baixar a lista (CSV)</a></span></div>
+    </div>
+    <div class="card" id="espEstudos" style="grid-column:1/-1">
+      <h3>Espécies ameaçadas citadas nos estudos do licenciamento</h3>
+      <p class="sub"><span id="eeN"></span> As empresas precisam levantar plantas e animais para pedir a licença. A categoria é a da lista nacional de 2026. "Nova no painel" indica espécie que não está nas outras listas desta página.</p>
+      <div class="lic-ctl"><select id="eeF" aria-label="Filtrar as espécies dos estudos"></select></div>
+      <div class="lic-scroll" tabindex="0" role="region" aria-label="Espécies ameaçadas citadas nos estudos"><table class="data arq-t"><thead><tr><th>Espécie</th><th>Grupo</th><th>Categoria</th><th class="n">Processos</th><th>Onde está escrito</th></tr></thead><tbody id="eeT"></tbody></table></div>
+      <p class="sub" style="margin:10px 0 0">Os registros são da área de estudo de cada empresa, que pode ser regional e passar do limite do município, sobretudo nos processos 3858/2022 e 4224/2022, que abrangem Mariana. Não é um levantamento completo. As coordenadas dos registros não são publicadas.</p>
+      <div class="src"><span>Estudos do licenciamento (SLA/Semad), leitura do PromoSAT-OP; lista nacional: Ministério do Meio Ambiente, 2026 · <a href="dados/especies_estudos.csv">baixar dados (CSV)</a></span><button class="linkbtn lk" data-goto="licenciamento">Tema Licenciamento ambiental →</button></div>
     </div>
     <div class="card" id="uteisPmma" style="grid-column:1/-1">
       <h3>Plantas que servem para quê</h3>
@@ -1889,11 +1943,12 @@
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/temas-cores.js?v=17"></script>
+<script src="js/temas-cores.js?v=18"></script>
 <script src="js/painel.js?v=21"></script>
 <script type="module">{const s=document.getElementById('v-mapa3d');let ok=false;const go=()=>{if(ok||!s.classList.contains('on'))return;ok=true;import('./js/maquete3d.js?v=15').then(m=>m.iniciar()).catch(e=>{const l=document.getElementById('m3Load');if(l)l.textContent='Não foi possível abrir a vista 3D neste navegador.';console.error(e);});};new MutationObserver(go).observe(s,{attributes:true,attributeFilter:['class']});go();}</script>
 <script src="js/mineracao.js?v=3"></script>
 <script src="js/licenciamento.js?v=1"></script>
+<script src="js/arqueologia.js?v=1"></script>
 <script src="js/medicoes.js?v=1"></script>
 <script src="js/conhecimento.js?v=4"></script>
 <script src="js/relevo2d.js?v=1"></script>

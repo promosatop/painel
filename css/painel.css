@@ -1195,3 +1195,18 @@ button.tm-g,nav.tabs .tm-menu button.tm-g{width:100%;border-radius:0;background:
 #arEstudos h4{margin:14px 0 2px}#arEstudos>.grid>div>h4:first-child{margin-top:0}
 @media(max-width:820px){.lic-map{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.lic-row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.6em}}
+
+/* Arqueologia, Espeleologia e espécies dos estudos */
+#v-arqueologia{--arq:#8a5a2b}#v-espeleologia{--arq:#5b3a8c}
+:root[data-theme="dark"] #v-arqueologia{--arq:#c08a52}:root[data-theme="dark"] #v-espeleologia{--arq:#a98be0}
+.arq-c{margin-bottom:16px}.arq-g>.arq-c{margin-bottom:0}.arq-g{margin-bottom:16px}
+.arq-p{margin:0 0 10px;line-height:1.55;max-width:76ch}.arq-s{margin:12px 0 0}
+.arq-c .lic-bar i{background:var(--arq)}
+.arq-m{width:100%;height:auto;display:block;background:var(--page);border-radius:12px}
+.arq-m path{stroke:var(--axis);stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer}
+.arq-m path.on{stroke:var(--text-primary);stroke-width:3}.arq-m path:focus-visible{outline:none;stroke:var(--brand-ink);stroke-width:4}
+.arq-m text{fill:var(--text-primary);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--surface-1);stroke-width:3px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#arqInfo ul{max-height:420px;overflow:auto;padding-left:18px;margin:0}#arqInfo li{margin:6px 0}
+table.arq-t{font-size:14px}table.arq-t td{line-height:1.45}
+.arq-n{display:inline-block;border:1px solid var(--brand-ink);color:var(--brand-ink);border-radius:6px;padding:0 6px;font-size:12px;white-space:nowrap}
+@media(max-width:640px){table.arq-t thead{display:none}table.arq-t tr{display:block;padding:10px 0;border-bottom:1px solid var(--grid)}table.arq-t td,table.arq-t td.n{display:flow-root;border:0;padding:3px 0 3px 8.5em;text-align:left}table.arq-t td::before{content:attr(data-l);float:left;width:8em;margin-left:-8.5em;color:var(--text-secondary)}}
