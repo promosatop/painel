@@ -1,4 +1,4 @@
-/* Temas Arqueologia e Espeleologia (Temas › Território) e quadro de espécies dos estudos em Flora e fauna.
+/* Temas Arqueologia e Espeleologia (Temas › Cultura e Sociedade e Temas › Natureza) e quadro de espécies dos estudos em Flora e fauna.
    Dados: dados/arqueologia.json (dist: distrito, contorno, s = sítios do Iphan, c = cavidades do CANIE; sit: nome, distrito, tipo, período, ano do cadastro) e dados/especies_estudos.csv.
    Sítios, cavidades e espécies aparecem só por distrito ou área, nunca com a posição. */
 (function(){
@@ -73,6 +73,11 @@ function abre(v,alvo,carrega,monta){var s=$('v-'+v);if(!s)return;
  if(window.MutationObserver)new MutationObserver(ver).observe(s,{attributes:true,attributeFilter:['class']});
  window.addEventListener('load',function(){setTimeout(ver,200);});}
 function base(){return D?Promise.resolve():busca('dados/arqueologia.json','json').then(function(j){D=j;});}
+/* Modelos 3D: o visualizador do Sketchfab só é carregado depois do clique e sai da página ao fechar. */
+function modelo(id,nome){var d=document.createElement('dialog');d.className='m3-d';d.setAttribute('aria-label','Modelo 3D: '+nome);
+ d.innerHTML='<div><b>'+esc(nome)+'</b><span><a href="https://sketchfab.com/3d-models/'+esc(id)+'" target="_blank" rel="noopener">Ver no Sketchfab</a> <button type="button" class="wg-btn">Fechar</button></span></div><iframe title="Modelo 3D: '+esc(nome)+'" src="https://sketchfab.com/models/'+esc(id)+'/embed?autostart=1&amp;dnt=1" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>';
+ (document.querySelector('.viz-root')||document.body).appendChild(d);d.querySelector('button').addEventListener('click',function(){d.close();});d.addEventListener('click',function(e){if(e.target===d)d.close();});d.addEventListener('close',function(){d.remove();});d.showModal();}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-m3]');if(b)modelo(b.getAttribute('data-m3'),b.getAttribute('data-n'));});
 abre('arqueologia','arqInfo',base,arqueologia);
 abre('espeleologia','espInfo',base,espeleologia);
 abre('biodiversidade','eeN',function(){return busca('dados/especies_estudos.csv','text').then(function(t){ESP=csv(t);});},especies);
