@@ -143,4 +143,5 @@ function init(){
 function check(){var s=$('v-tempo');if(!s)return;if(!s.classList.contains('on')){if(relogio)parar();return;}if(!feito){feito=1;init();return;}if(!MAPA||!IX)return;MAPA.invalidateSize();var p=pedido();if(p)ir(p.l,p.r,p.a);else link();}
 window.addEventListener('hashchange',function(){setTimeout(check,60);});
 var v=$('v-tempo');if(v)new MutationObserver(check).observe(v,{attributes:true,attributeFilter:['class']});
+check(); // a página pode já estar aberta quando este arquivo chega (link direto)
 })();
