@@ -690,7 +690,7 @@ section.view>.grid{margin-top:20px}
 :root[data-theme="dark"] .ft-top .ft-liga-l{display:none}:root[data-theme="dark"] .ft-top .ft-liga-d{display:block}
 /* ===== Prévia (?novo): fundo branco quente ===== */
 :root:not([data-theme="dark"]) .card,:root:not([data-theme="dark"]) .pn-card,:root:not([data-theme="dark"]) .pn-tool,:root:not([data-theme="dark"]) .tile{box-shadow:0 1px 2px rgba(20,24,28,.06)}
-:root:not([data-theme="dark"]) .pn-big,:root:not([data-theme="dark"]) .card .tile,:root:not([data-theme="dark"]) .card .so-item,:root:not([data-theme="dark"]) .so-pri-c,:root:not([data-theme="dark"]) .to-col,:root:not([data-theme="dark"]) .so-duo>div,:root:not([data-theme="dark"]) .so-cap-grid>div{background:#f2f3f3}
+:root:not([data-theme="dark"]) .pn-big,:root:not([data-theme="dark"]) .card .tile,:root:not([data-theme="dark"]) .card .so-item,:root:not([data-theme="dark"]) .so-pri-c,:root:not([data-theme="dark"]) .to-col,:root:not([data-theme="dark"]) .so-duo>div,:root:not([data-theme="dark"]) .so-cap-grid>div{background:var(--id-quadro)}
 @media (max-width:1060px) and (min-width:641px){
  header.top{gap:12px;padding:0 16px}
  nav.tabs>button,nav.tabs .tm-btn{padding:0 9px;font-size:14px}
@@ -722,7 +722,7 @@ section.view>.grid{margin-top:20px}
 }
 
 /* tema escuro: caixas internas */
-:root[data-theme="dark"] .pn-big,:root[data-theme="dark"] .card .tile,:root[data-theme="dark"] .card .so-item,:root[data-theme="dark"] .so-pri-c,:root[data-theme="dark"] .to-col,:root[data-theme="dark"] .so-duo>div,:root[data-theme="dark"] .so-cap-grid>div,:root[data-theme="dark"] .so-cam{background:#252321}
+:root[data-theme="dark"] .pn-big,:root[data-theme="dark"] .card .tile,:root[data-theme="dark"] .card .so-item,:root[data-theme="dark"] .so-pri-c,:root[data-theme="dark"] .to-col,:root[data-theme="dark"] .so-duo>div,:root[data-theme="dark"] .so-cap-grid>div,:root[data-theme="dark"] .so-cam{background:var(--id-quadro)}
 .lt-f svg{color:var(--brand);flex:none}
 :root[data-theme="dark"] .lt-ic{filter:invert(1)}
 /* Sobre (e barras de seções): sem bordas */
@@ -1036,20 +1036,9 @@ h2 .gl{text-decoration:none}
 
 /* Abertura do Início: foto de borda a borda */
 #v-resumo .pn-hero{padding:0}
-.pn-foto{position:relative;margin:-20px calc(50% - 50vw) 0;padding:72px calc(50vw - 50%) 72px;color:#fff;background:#2a1f26}
-.pn-foto::before{content:"";position:absolute;inset:0 0 0 34%;background:url(../assets/abertura-itacolomi.webp) 50% 80%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.18) 12%,rgba(0,0,0,.62) 30%,rgba(0,0,0,.9) 44%,#000 60%);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.18) 12%,rgba(0,0,0,.62) 30%,rgba(0,0,0,.9) 44%,#000 60%)}
-.pn-foto::after{content:"";position:absolute;inset:auto 0 0;height:110px;background:linear-gradient(0deg,rgba(24,17,20,.75),transparent)}
-.pn-foto>*{position:relative;z-index:1}
-#v-resumo .pn-foto h2{font:600 46px/1.1 var(--serifa);max-width:640px;margin:0 0 14px;letter-spacing:-.015em}
-.pn-foto h2 em{color:#ff9d5c}
-#v-resumo .pn-foto>p{color:#f1ebe6;font-size:16px;line-height:1.55;max-width:620px;margin:0 0 20px}
 .pn-foto .pn-busca{max-width:640px;z-index:3}
 .pn-foto .pn-busca input{border-color:transparent}
-#v-resumo .pn-foto>p.pn-nota{color:#ddd4ce;font-size:13px;line-height:1.45;margin:10px 0 0}
-.pn-foto .gl{text-decoration-color:#ff9d5c}
-#v-resumo .pn-foto>p.pn-cred{margin:12px 0 0;font-size:12px;color:#cfc5be}
 .pn-cred a{color:inherit}
-.pn-hero .in-ent{position:relative;z-index:2;margin-top:-34px}
 .in-ent button{border:0;box-shadow:0 4px 16px rgba(30,20,15,.12)}
 .in-ent button:hover{box-shadow:0 6px 20px rgba(30,20,15,.2)}
 
@@ -1109,9 +1098,7 @@ h2 .gl{text-decoration:none}
  .ind-table tr.ind-main:not(.ab) td.small:not([data-l="Tendência"]),.ind-table tr.ind-main:not(.ab) .tend-t{display:none}
 }
 @media(max-width:1100px){#v-resumo .pn-tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:1100px) and (min-width:641px){.pn-foto::before{left:46%}}
 @media(max-width:860px){#v-resumo .pn-tools{grid-template-columns:1fr 1fr}}
-@media(max-width:860px) and (min-width:641px){.pn-foto::before{left:30%;opacity:.5}}
 @media(max-width:640px){
  /* cabeçalho em uma linha, também nos temas de nome longo */
  .top-row img.pm{height:27px;flex:none}
@@ -1120,10 +1107,6 @@ h2 .gl{text-decoration:none}
  .nav-toggle b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
  .nt-ic{flex:none}.nav-toggle .nt-car{display:none}.nav-toggle{padding:7px 10px;gap:7px}
  section.view>h2,.fig-h{font-size:22px}
- .pn-foto{margin-top:-14px;padding-top:150px;padding-bottom:56px}
- .pn-foto::before{inset:0 0 auto;height:262px;background-image:url(../assets/abertura-itacolomi-cel.webp);background-position:50% 50%;-webkit-mask-image:linear-gradient(0deg,transparent,#000 60%);mask-image:linear-gradient(0deg,transparent,#000 60%)}
- .pn-foto::after{display:none}
- #v-resumo .pn-foto h2{font-size:30px}
  .pn-foto .pn-busca{flex-wrap:nowrap}.pn-foto .pn-busca input{min-width:0}
  .pn-hero .in-ent{gap:10px}.in-ent span{display:none}
  .in-tema>div{display:grid;grid-template-columns:1fr 1fr}.in-tema p{display:none}

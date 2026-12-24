@@ -205,7 +205,7 @@ GRP.forEach(g=>g.addEventListener('click',()=>grupoAbrir(g.getAttribute('aria-ex
 document.querySelectorAll('.tm-menu [data-mapa]').forEach(b=>b.addEventListener('click',()=>{temasClose();openTab('mapa');mapaPronto(b.dataset.mapa);}));
 document.querySelectorAll('.tm-menu [data-goto]').forEach(b=>b.addEventListener('click',temasClose));
 // caminho acima do título: de qual menu e grupo a página faz parte
-MENUS.forEach(x=>x.m.querySelectorAll('[data-v]').forEach(b=>{const h=document.querySelector('#v-'+b.dataset.v+'>h2');if(!h||b.dataset.v==='solucoes')return;
+MENUS.forEach(x=>x.m.querySelectorAll('[data-v]').forEach(b=>{const h=document.querySelector('#v-'+b.dataset.v+'>h2,#v-'+b.dataset.v+' .id-topo h2');if(!h||b.dataset.v==='solucoes')return;
   const c=b.closest('.tm-col'),p=document.createElement('p'),t=document.createElement('button');p.className='trilha';t.type='button';t.textContent=x.b.firstChild.textContent.trim();
   t.addEventListener('click',e=>{e.stopPropagation();if(window.innerWidth<=640&&NT){NAV.classList.add('open');NT.setAttribute('aria-expanded','true');}menuOpen(x);});
   p.append(t);if(c)p.append(' › '+c.querySelector('.tm-g').textContent);h.before(p);}));

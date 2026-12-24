@@ -18,7 +18,8 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fontes/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/painel.css?v=115">
+<link rel="stylesheet" href="css/painel.css?v=116">
+<link rel="stylesheet" href="css/identidade.css?v=1">
 <script type="importmap">{"imports":{"three":"./js/lib/three/three.module.js"}}</script>
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=2">
@@ -142,18 +143,25 @@
 <section class="view on" id="v-resumo">
   <div class="pn-hero">
    <div class="pn-foto">
+    <div class="pn-carta">
     <p class="pn-kick">Painel Socioambiental do Território Ouro-pretano</p>
     <h2>Observe <em>Ouro Preto</em> no&nbsp;espaço&nbsp;e&nbsp;no&nbsp;tempo</h2>
     <p>A água, a serra, a mineração, os bairros, a renda e a saúde fazem parte do mesmo território. Aqui, o PromoSAT-OP seleciona e conecta dados, mapas, pesquisas e notícias para ajudar você a compreender como tudo isso se relaciona.</p>
     <form class="pn-busca" id="pnBusca" role="search">
       <label class="vh" for="pnQ">Endereço, bairro, tema ou indicador</label>
-      <input type="search" id="pnQ" placeholder="Endereço, bairro ou assunto (ex.: Rua São José, 120; salários)" autocomplete="off">
+      <input type="search" id="pnQ" placeholder="Endereço, bairro ou assunto" autocomplete="off">
       <button type="submit" class="pn-btn">Buscar</button>
       <div class="bg-lista" id="pnSug" aria-label="Resultados da busca" hidden></div>
     </form>
     <p class="pn-nota">Busque um assunto para ir ao tema ou ao gráfico, ou um endereço para abrir a ficha do lugar no mapa. A ficha mostra zoneamento, tombamento, APP, unidades de conservação e risco no ponto escolhido. É informativa: não substitui a consulta oficial à Prefeitura.</p>
-    <p class="pn-cred">Pico do Itacolomi visto de Ouro Preto. Foto: <a href="https://commons.wikimedia.org/wiki/File:Pico_do_Itacolomi_visto_de_Ouro_Preto.jpg" target="_blank" rel="noopener">Osvaldo Vasconcelos</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt-br" target="_blank" rel="noopener">CC BY-SA 3.0</a>, recortada</p>
+    </div>
+    <p class="pn-cred">O relevo de Ouro Preto e arredores em folhas de papel: cada cor é uma faixa de altitude, das mais baixas (escuras) às mais altas (claras). A linha branca é o limite do município. Dados: GEM-15 (Google, CC BY 4.0).</p>
    </div>
+    <div class="id-tres" role="group" aria-label="Três temas para começar">
+      <button type="button" class="id-pl id-agua" data-goto="bacias"><span><small>Rios e bacias</small><b>Para onde corre a água?</b></span></button>
+      <button type="button" class="id-pl id-mata" data-goto="vegetacao"><span><small>Vegetação</small><b>O que mudou na mata?</b></span></button>
+      <button type="button" class="id-pl id-minas" data-goto="arqueologia"><span><small>Arqueologia</small><b>O que o ouro deixou?</b></span></button>
+    </div>
     <div class="in-ent" role="group" aria-label="Por onde começar">
       <button type="button" id="pnFicha"><b>Consultar um endereço</b><span>Zoneamento, patrimônio, APP e risco no lugar</span></button>
       <button type="button" data-goto="bairros"><b>Conhecer um bairro</b><span>As fichas dos 40 bairros da sede</span></button>
@@ -475,8 +483,19 @@
 
 <!-- VEGETACAO -->
 <section class="view" id="v-vegetacao">
-  <h2>Vegetação nativa</h2>
+  <div class="id-topo id-mata"><div class="id-carta">
+    <h2>Vegetação nativa</h2>
+    <p class="id-q">O que mudou na mata?</p>
+    <ul class="id-cores"><li><i class="f"></i>Floresta e cerrado em 2025</li><li><i class="c"></i>Campos e afloramentos rochosos em 2025</li><li><i class="p"></i>Era vegetação nativa em 1985 e não é mais</li><li><i class="n"></i>Já não era vegetação nativa em 1985</li></ul>
+    <p class="id-leg">Fonte: MapBiomas, Coleção 11.</p>
+  </div></div>
   <p class="lead">A vegetação nativa cobre 70,8% do município, mas vem diminuindo, e a perda acelerou depois de 2018. O desmatamento bruto cresce e a recuperação para vegetação secundária cai: em 2018–2024, recuperou-se só meio hectare para cada hectare desmatado.</p>
+  <div class="id-prancha" id="idAneis" hidden>
+    <div class="id-arte" id="idAneisArte"></div>
+    <div><h3>Quanto se perdeu a cada ano?</h3>
+      <p class="id-ler" id="idAneisLer"></p>
+      <p class="src">Desmatamento bruto. Fonte: MapBiomas, Coleção 11. O contorno irregular é só desenho.</p></div>
+  </div>
   <div class="grid g2">
     <div class="card fig1">
       <p class="fig-h">A vegetação nativa está encolhendo, e mais depressa desde 2018</p>
@@ -589,12 +608,22 @@
 </section>
 
 <section class="view" id="v-bacias">
-  <h2>Rios e bacias</h2>
+  <div class="id-topo id-agua"><div class="id-carta">
+    <h2>Rios e bacias</h2>
+    <p class="id-q">Para onde corre a água?</p>
+    <p class="id-leg">Os rios e córregos traçados pelo relevo. A linha laranja é o limite do município. Dados: GEM-15 (Google, CC BY 4.0).</p>
+  </div></div>
   <p class="lead">De onde vem e para onde vai a água de Ouro Preto. As fichas das 23 sub-bacias mostram relevo, uso da terra e o estado das faixas de proteção de rios e nascentes. A aba Córregos da Sede dá nome e fonte aos pequenos córregos da cidade e estima onde eles correm cobertos. As outras abas mostram a área que drena para cada captação de abastecimento e para cada estação de qualidade da água, o caminho que a água faz a partir da Sede e de cada distrito, e como está o serviço de água e esgoto, segundo a agência reguladora e a concessionária. Os números valem para a bacia como um todo.</p>
   <div class="bq-abas" id="bqAbas" role="group" aria-label="Escolha a análise"></div>
   <div class="bq-top">
     <div class="card bq-mapa"><svg id="bqMapa" viewBox="0 0 600 540" role="group" aria-label="Mapa de Ouro Preto com rios e bacias"></svg><p class="sub" id="bqLeg"></p><div class="src"><span>Rios e bacias: IGAM (2021); limite: FJP/IDE-OP (2023)</span></div></div>
     <div class="card bq-lado" id="bqLado"><p class="sub">Carregando…</p></div>
+  </div>
+  <div class="id-prancha">
+    <div class="id-arte id-gravura" role="img" aria-label="Relevo do município desenhado em linhas, com os rios em azul descendo pelos vales"></div>
+    <div><h3>Por que a água corre para onde corre?</h3>
+      <p class="id-ler"><b>Como ler o desenho.</b> Cada linha preta corta o município de oeste a leste e sobe e desce com o terreno. Em azul, os rios e córregos seguem pelos vales. O traço engrossa nas encostas mais íngremes voltadas para leste.</p>
+      <p class="src">Altura exagerada. Dados: GEM-15 (Google, CC BY 4.0).</p></div>
   </div>
   <div class="card" id="baMed" hidden style="margin-bottom:16px">
     <h3>Medições que estavam nos estudos do licenciamento</h3>
@@ -743,7 +772,11 @@
 
 <!-- ARQUEOLOGIA E ESPELEOLOGIA -->
 <section class="view" id="v-arqueologia">
-<h2>Arqueologia</h2>
+<div class="id-topo id-minas"><div class="id-carta">
+    <h2>Arqueologia</h2>
+    <p class="id-q">O que o ouro deixou?</p>
+    <p class="id-leg">Cada ponto é uma mina, um poço ou uma ruína da mineração do ouro na Sede. Fonte: Plataforma Minas Antigas, tese da UFOP (2021).</p>
+  </div></div>
 <p class="lead">O que as pessoas deixaram: minas de ouro antigas, ruínas, aquedutos, caminhos e vestígios de povos pré-coloniais.</p>
 <div class="tiles"><div class="tile"><div class="v">244</div><div class="l">minas, poços e ruínas da mineração do ouro na Sede, cadastrados em tese da UFOP (2021)</div></div><div class="tile"><div class="v">82</div><div class="l">sítios arqueológicos de Ouro Preto no cadastro do Iphan</div></div><div class="tile"><div class="v">56</div><div class="l">dos sítios em Miguel Burnier e Antônio Pereira</div></div><div class="tile"><div class="v">8</div><div class="l">sítios com vestígios pré-coloniais, dois deles também históricos</div></div></div>
 <div class="card arq-c"><h3>As minas antigas de ouro</h3><p class="arq-p">A Plataforma Minas Antigas, criada numa <a href="https://repositorio.ufop.br/handle/123456789/13899" target="_blank" rel="noopener">tese de doutorado da UFOP (2021)</a>, reúne 170 bocas de mina, 42 poços (sarilhos) e 32 ruínas da mineração do ouro na Sede. As minas e os poços foram abertos por pessoas, em grande parte no período colonial e com trabalho escravizado. Por isso são arqueologia, e não cavernas.</p>
@@ -1986,8 +2019,8 @@
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/temas-cores.js?v=18"></script>
-<script src="js/painel.js?v=21"></script>
+<script src="js/temas-cores.js?v=19"></script>
+<script src="js/painel.js?v=22"></script>
 <script type="module">{const s=document.getElementById('v-mapa3d');let ok=false;const go=()=>{if(ok||!s.classList.contains('on'))return;ok=true;import('./js/maquete3d.js?v=15').then(m=>m.iniciar()).catch(e=>{const l=document.getElementById('m3Load');if(l)l.textContent='Não foi possível abrir a vista 3D neste navegador.';console.error(e);});};new MutationObserver(go).observe(s,{attributes:true,attributeFilter:['class']});go();}</script>
 <script src="js/mineracao.js?v=3"></script>
 <script src="js/licenciamento.js?v=1"></script>
@@ -2030,5 +2063,6 @@
 <script src="js/noticias.js?v=3"></script>
 <script src="js/instagram.js?v=1"></script>
 <script src="js/leiaute.js?v=1"></script>
+<script src="js/identidade.js?v=1"></script>
 </body>
 </html>

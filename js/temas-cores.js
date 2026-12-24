@@ -52,6 +52,6 @@ function aplicar(){
  Object.keys(VIEW).forEach(function(v){var k=VIEW[v],ic=I[v]?v:k; // ícone próprio do tema, quando há; a cor é a do grupo visual
   document.querySelectorAll('.tm [data-v="'+v+'"]').forEach(function(b){if(b.querySelector('.tc-ic'))return;b.classList.add('tc-'+k);b.insertAdjacentHTML('afterbegin',svg(ic));b.querySelector('.tc-ic').style.color='var(--tc)';});
   document.querySelectorAll('.in-t[data-goto="'+v+'"]').forEach(function(b){if(b.querySelector('.tc-ic'))return;b.classList.add('tc-'+k);b.insertAdjacentHTML('afterbegin',svg(ic));});
-  var h=document.querySelector('#v-'+v+' > h2');if(h&&!h.classList.contains('tc-h')){h.classList.add('tc-h','tc-'+k);h.insertAdjacentHTML('afterbegin',svg(ic));}});}
+  var h=document.querySelector('#v-'+v+' > h2, #v-'+v+' .id-topo h2');if(h&&!h.classList.contains('tc-h')){h.classList.add('tc-h','tc-'+k);h.insertAdjacentHTML('afterbegin',svg(ic));}});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',aplicar);else aplicar();
 })();
