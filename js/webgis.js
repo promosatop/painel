@@ -101,7 +101,7 @@ var GRUPOS=[
   {id:'tes',n:'Perímetro tombado pelo Iepha (estadual)',k:'pmop',pl:'pmop:ide_rvpd_lim_tombamento_est_iepha_2026_pol',cor:'#1f6fb2',dash:true,src:'Iepha-MG, via IDE Ouro Preto (2026), ao vivo'},
   {id:'tmu',n:'Perímetros tombados pelo município',k:'pmop',pl:'pmop:ide_rvpd_lim_tombamento_mun_pmop_2026_pol',cor:'#c2531b',dash:true,src:'Prefeitura de Ouro Preto (2026), ao vivo'},
   {id:'btr',n:'Bens tombados e registrados',k:'pmop',pl:'pmop:ide_pclt_op_reg_tomb_fg_2023_pto',src:'Fundação Gorceix para a Prefeitura (2023), via IDE Ouro Preto, ao vivo'},
-  {id:'min',n:'Minas e estruturas históricas da mineração',k:'gj',url:'dados/mapa_minas_historicas.json',src:'Levantamento do PromoSAT (2013–2020), com base em Takano (2016), Ferreira (2017), Barbosa (2018–2020), Cota (2014) e outros'},
+  {id:'min',n:'Minas e estruturas históricas da mineração',k:'gj',url:'dados/mapa_minas_historicas.json',src:'Levantamento do PromoSAT (2011–2020), com base em Takano (2016), Ferreira (2017), Barbosa (2018–2020), Cota (2014) e outros'},
   {id:'mvi',n:'Minas abertas à visita e modelos 3D',k:'gj',url:'dados/mapa_minas_visita.json',src:'Prefeitura de Ouro Preto (portal de turismo) e sites das minas, dez/2026; posição: PromoSAT e IDE Ouro Preto; modelos 3D: Sketchfab, com autoria em cada um'},
   {id:'sit',n:'Sítios arqueológicos do Iphan, por distrito',k:'gj',url:'dados/arqueologia.json',src:'Iphan (SICG), dez/2026; contagem do PromoSAT por distrito, sem a posição dos sítios'},
   {id:'bin',n:'Bens inventariados',k:'pmop',pl:'pmop:ide_pclt_op_bens_inventariados_fg_2024_pto',src:'Fundação Gorceix para a Prefeitura (2024), via IDE Ouro Preto, ao vivo'}]},
