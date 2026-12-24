@@ -85,17 +85,19 @@ export async function iniciar(){
  const cam=new THREE.PerspectiveCamera(35,1,0.1,2000);
  // céu e névoa no horizonte (acompanham o tema claro/escuro)
  const fog=new THREE.Fog(0xdfe7ee,95,240); scene.fog=fog;
- const sky=document.createElement('canvas'); sky.width=2; sky.height=256; const skx=sky.getContext('2d'); const skyT=new THREE.CanvasTexture(sky); skyT.colorSpace=THREE.SRGBColorSpace; scene.background=skyT;
+ const sky=document.createElement('canvas'); sky.width=2; sky.height=512; const skx=sky.getContext('2d'); const skyT=new THREE.CanvasTexture(sky); skyT.colorSpace=THREE.SRGBColorSpace; 
+ const ceu=new THREE.Mesh(new THREE.SphereGeometry(900,24,48),new THREE.MeshBasicMaterial({map:skyT,side:THREE.BackSide,fog:false,depthWrite:false})); ceu.renderOrder=-10; scene.add(ceu); // cúpula: o horizonte fica no meio da textura e acompanha a câmera
  const tema=()=>{const c=(getComputedStyle(view).backgroundColor.match(/\d+/g)||[255,255,255]).slice(0,3).map(Number), dark=c[0]+c[1]+c[2]<300;
-  const top=dark?'#141a22':'#8fb3d6', hor=dark?'#2a323b':'#dfe7ee'; const gr=skx.createLinearGradient(0,0,0,256); gr.addColorStop(0,top); gr.addColorStop(.62,hor); gr.addColorStop(1,hor); skx.fillStyle=gr; skx.fillRect(0,0,2,256); skyT.needsUpdate=true; fog.color.set(hor);};
+  const top=dark?'#141a22':'#6f9fce', hor=dark?'#2a323b':'#f0e2cf'; const gr=skx.createLinearGradient(0,0,0,512); gr.addColorStop(0,top); gr.addColorStop(.45,top); gr.addColorStop(.497,hor); gr.addColorStop(1,hor); skx.fillStyle=gr; skx.fillRect(0,0,2,512); skyT.needsUpdate=true; fog.color.set(hor);};
  tema(); new MutationObserver(tema).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
- scene.add(new THREE.HemisphereLight(0xffffff,0x8a7a66,1.6)); const sun=new THREE.DirectionalLight(0xffffff,1.3); sun.position.set(-40,60,-30); scene.add(sun);
+ // sol baixo a noroeste, luz levemente quente: destaca as serras
+ scene.add(new THREE.HemisphereLight(0xffffff,0x8a7a66,1.35)); const sun=new THREE.DirectionalLight(0xffe6c4,2.3); sun.position.set(-60,40,-34); scene.add(sun);
  const mat=new THREE.MeshLambertMaterial({color:0xffffff});
  const grp=new THREE.Group(); scene.add(grp);
  const terr=new THREE.Mesh(g,mat); grp.add(terr);
  const oc=document.createElement('canvas'), ocx=oc.getContext('2d'); oc.width=1; oc.height=1; ocx.fillStyle='#7d8571'; ocx.fillRect(0,0,1,1);
  const etx=new THREE.CanvasTexture(oc); etx.colorSpace=THREE.SRGBColorSpace; etx.anisotropy=ren.capabilities.getMaxAnisotropy();
- const chao=new THREE.Mesh(new THREE.PlaneGeometry(4000,4000),new THREE.MeshLambertMaterial({color:0xa9b48f})); chao.rotation.x=-Math.PI/2; chao.position.y=(E.zmin-30-base)*km; grp.add(chao);
+ const chao=new THREE.Mesh(new THREE.PlaneGeometry(4000,4000),new THREE.MeshLambertMaterial({color:0x55614a})); chao.rotation.x=-Math.PI/2; chao.position.y=(E.zmin-30-base)*km; grp.add(chao);
  const outer=new THREE.Mesh(eg,new THREE.MeshLambertMaterial({map:etx,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2})); grp.add(outer);
  const ctl=new OrbitControls(cam,ren.domElement); ctl.enableDamping=true; ctl.maxPolarAngle=Math.PI*0.47; ctl.minDistance=1; ctl.maxDistance=210;
  ctl.screenSpacePanning=false; ctl.enablePan=true; ctl.panSpeed=0.8; ctl.zoomToCursor=true;
@@ -103,7 +105,7 @@ export async function iniciar(){
  ctl.addEventListener('change',()=>{const t=ctl.target, cx=Math.min(lim[1],Math.max(lim[0],t.x)), cz=Math.min(lim[3],Math.max(lim[2],t.z)); if(cx!==t.x||cz!==t.z){cam.position.x+=cx-t.x; cam.position.z+=cz-t.z; t.x=cx; t.z=cz;} t.y=Math.max(0,t.y);});
  const home=()=>{const f=Math.min(1.9,Math.max(1,1.25/(cam.aspect||1))); cam.position.set(-10*f,66*f,82*f); ctl.target.set(0,0.4,2); ctl.update();};
  const topv=()=>{cam.position.set(0,95,0.01); ctl.target.set(0,0,0); ctl.update();};
- $('m3Reset').onclick=home; $('m3Top').onclick=topv;
+ $('m3Top').onclick=topv;
  // voo suave da câmera até um ponto (atalho para os distritos)
  let voo=null; const voar=(X,Y,dd)=>{const zz=zMesh(X,Y)*ex, a=50*Math.PI/180, t=new THREE.Vector3(wx(X),zz,wz(Y)), az=ctl.getAzimuthalAngle();
   voo={t0:performance.now(),p0:cam.position.clone(),g0:ctl.target.clone(),g1:t,p1:new THREE.Vector3(t.x+dd*Math.sin(a)*Math.sin(az),zz+dd*Math.cos(a),t.z+dd*Math.sin(a)*Math.cos(az))};};
@@ -117,9 +119,9 @@ export async function iniciar(){
   const sc=$('m3Scale'); sc.firstChild.style.width=px+'px'; sc.lastChild.textContent=n<1?Math.round(n*1000)+' m':n.toLocaleString('pt-BR')+' km';};
  const bussola=()=>{$('m3CompS').style.transform=`rotate(${ctl.getAzimuthalAngle()*180/Math.PI}deg)`;};
  // celular: tela cheia (sem a API de tela cheia, que o iPhone não tem) e camadas em gaveta sobre o mapa
- const m3=view.parentElement, mob=matchMedia('(max-width:860px)'); let cheiaAntes=false;
- const cheia=on=>{m3.classList.toggle('m3-full',on); $('m3Full').setAttribute('aria-pressed',on); $('m3Full').setAttribute('aria-label',on?'Sair da tela cheia':'Tela cheia'); $('m3Full').title=on?'Sair da tela cheia':'Tela cheia'; document.documentElement.style.overflow=on?'hidden':''; if(!on)gaveta(false);};
- const gaveta=on=>{if(on===m3.classList.contains('m3-sheet'))return; if(on){cheiaAntes=m3.classList.contains('m3-full'); cheia(true);} m3.classList.toggle('m3-sheet',on); $('m3Lay').setAttribute('aria-expanded',on); if(!on&&!cheiaAntes&&m3.classList.contains('m3-full'))cheia(false); if(on)$('m3SheetX').focus({preventScroll:true});};
+ const m3=view.parentElement, mob=matchMedia('(max-width:860px)');
+ const cheia=on=>{m3.classList.toggle('m3-full',on); $('m3Full').setAttribute('aria-pressed',on); $('m3Full').setAttribute('aria-label',on?'Mostrar o menu do painel':'Tela cheia, sem o menu do painel'); $('m3Full').title=$('m3Full').getAttribute('aria-label'); document.body.classList.toggle('m3-fullb',on); if(!on)gaveta(false);};
+ const gaveta=on=>{if(on===m3.classList.contains('m3-sheet'))return; m3.classList.toggle('m3-sheet',on); $('m3Lay').setAttribute('aria-expanded',on); if(on)$('m3SheetX').focus({preventScroll:true});};
  $('m3Full').onclick=()=>cheia(!m3.classList.contains('m3-full')); $('m3Lay').onclick=()=>gaveta(true); $('m3SheetX').onclick=()=>{gaveta(false); $('m3Lay').focus({preventScroll:true});};
  addEventListener('keydown',e=>{if(e.key!=='Escape')return; if(m3.classList.contains('m3-sheet'))gaveta(false); else if(m3.classList.contains('m3-full'))cheia(false);});
  mob.addEventListener('change',()=>{if(!mob.matches)gaveta(false);});
@@ -250,6 +252,7 @@ export async function iniciar(){
  const ucDe=(X,Y)=>!UCS||!chk('m3_ucs')?'':UCS.filter(u=>u.g.some(r=>dentroPol(X,Y,r))).map(u=>` · ${u.n} (UC ${u.e==='RPPN'?'particular, RPPN':u.e}${u.gr?', '+u.gr.toLowerCase():''})`).join('');
  const contornos=()=>{gLim.visible=chk('m3_limite'); gSub.visible=chk('m3_subbacias'); gRio.visible=chk('m3_rios');};
  const ro=$('m3Readout'); let job=0, fc=null, fcx=null, mask=null;
+ let pronto=false, abre=false;
  async function paint(){ const my=++job; ro.textContent='Montando as camadas…';
   // o fundo e as camadas podem mudar enquanto as imagens baixam: guarda o que valia ao começar
   const cores=chk('m3_uso')||chk('m3_urb'), sobre=OV.filter(o=>chk('m3'+o.slice(1)));
@@ -281,7 +284,8 @@ export async function iniciar(){
    vcx.putImageData(im,0,0);}
   let temOv=cores; for(const o of sobre){vcx.drawImage(cache[o+'.png'],0,0); temOv=true;}
   contornos(); ovl.visible=temOv; vtx.needsUpdate=true; tick=0;
-  tx.needsUpdate=true; mat.needsUpdate=true; if(ro.textContent==='Montando as camadas…')ro.textContent=matchMedia('(pointer:coarse)').matches?'Um dedo gira; dois dedos movem e aproximam. Toque no relevo para ver a altitude.':'Arraste para girar, clique com o botão direito e arraste para mover o mapa, role para aproximar. Clique no relevo para ver a altitude.';}
+  tx.needsUpdate=true; mat.needsUpdate=true; if(!pronto){pronto=true; const l=$('m3Load'); if(l)l.remove(); if(abre)abertura();}
+  if(ro.textContent==='Montando as camadas…')ro.textContent=matchMedia('(pointer:coarse)').matches?'Um dedo gira; dois dedos movem e aproximam. Toque no relevo para ver a altitude.':'Arraste para girar, clique com o botão direito e arraste para mover o mapa, role para aproximar. Clique no relevo para ver a altitude.';}
  const ul=$('m3Cls');
  ul.innerHTML=CL.map((c,i)=>`<li><label><input type="checkbox" id="m3c${i}" checked><span class="m3-sw" style="background:${c.c}"></span><span class="m3-n"></span><span class="m3-km" id="m3k${i}"></span></label></li>`).join('');
  CL.forEach((c,i)=>{ul.children[i].querySelector('.m3-n').textContent=c.n;});
@@ -399,15 +403,24 @@ export async function iniciar(){
  const GOTA=criarGota({THREE,cam,ctl,view,scene,M,wx,wz,zM,altBase:base,ex:()=>ex,caminho:caminhoAgua,trilha,limpaTrilha:limpaAg,agua:AG,ll2utm,utm2ll,lugares:DST,limite:LIMV,dentroPol,enquadrar});
  const size=()=>{const w=view.clientWidth,h=view.clientHeight; if(!w||!h)return; ren.setSize(w,h,false); linMats.forEach(m=>m.resolution.set(w,h)); cam.aspect=w/h; cam.updateProjectionMatrix();};
  new ResizeObserver(size).observe(view); size(); home();
- setFundo('declividade'); $('m3Load').remove();
+ setFundo('declividade'); setTimeout(()=>{const l=$('m3Load'); if(l)l.remove();},9000); // sai quando as camadas ficam prontas (paint); 9 s é o limite
  const v3=new THREE.Vector3();
  const sec=$('v-mapa3d');
+ // abertura: na primeira visita, a câmera desce do alto até uma vista oblíqua da serra e gira devagar até o primeiro toque
+ const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const vistaSerra=()=>cam.aspect<1?{g:new THREE.Vector3(3,0.5,2),p:new THREE.Vector3(27,74,102)}:{g:new THREE.Vector3(3,0.6,0),p:new THREE.Vector3(23,17,50).multiplyScalar(Math.max(1,1.3/cam.aspect))};
+ $('m3Reset').onclick=()=>{const o=vistaSerra(); voo={t0:performance.now(),ms:calmo?1:1400,p0:cam.position.clone(),g0:ctl.target.clone(),g1:o.g,p1:o.p};};
+ const pedeAbertura=()=>{if(pronto)abertura(); else abre=true;};
+ const paraGiro=()=>{ctl.autoRotate=false;};
+ function abertura(){abre=false; const o=vistaSerra(); if(calmo){cam.position.copy(o.p); ctl.target.copy(o.g); ctl.update(); return;}
+  home(); voo={t0:performance.now()+500,ms:4200,p0:cam.position.clone(),g0:ctl.target.clone(),g1:o.g,p1:o.p}; ctl.autoRotateSpeed=-0.35; ctl.autoRotate=true; setTimeout(paraGiro,45000);}
+ for(const e of ['pointerdown','wheel','keydown'])view.addEventListener(e,()=>{abre=false; if(ctl.autoRotate){paraGiro(); voo=null; ctl.enableDamping=true;}},{capture:true,passive:true});
  // troca 2D <-> 3D: mesmo centro e escala (window.PSVista é escrito pelo mapa 2D e por esta vista)
  const tg=Math.tan(cam.fov*Math.PI/360); let v2t=0;
  const pub3d=()=>{ if(!sec.classList.contains('on'))return; const t=ctl.target, X=M.x0+(t.x+Wk/2)/km, Y=M.y1-(t.z+Hk/2)/km, [lat,lon]=utm2ll(X,Y);
   const H=2*cam.position.distanceTo(t)*tg*1000, h=(window.PSVista&&window.PSVista.h)||Math.round(innerHeight*0.7);
   window.PSVista={src:'3d',t:Date.now(),lat,lng:lon,z:Math.log2(156543.03*Math.cos(lat*Math.PI/180)*h/H),h};};
- const aplica2d=()=>{ const v=window.PSVista; if(!v||v.src!=='2d'||v.t<=v2t)return; v2t=v.t;
+ const aplica2d=()=>{ const v=window.PSVista; if(!v||v.src!=='2d'||v.t<=v2t){if(!v2t){v2t=1; pedeAbertura();} return;} const pri=!v2t; v2t=v.t; if(pri&&v.z<11.8){pedeAbertura(); return;}
   let [X,Y]=ll2utm(v.lat,v.lng); X=Math.min(E.x1-500,Math.max(E.x0+500,X)); Y=Math.min(E.y1-500,Math.max(E.y0+500,Y));
   const i=Math.round((X-M.x0)/M.res), j=Math.round((M.y1-Y)/M.res), zz=(i>=0&&j>=0&&i<M.W&&j<M.H)?zat(i,j):ezat(X,Y);
   const H=156543.03*Math.cos(v.lat*Math.PI/180)/2**v.z*(v.h||600), d=Math.min(190,Math.max(1.2,H/1000/(2*tg))), a=30*Math.PI/180;
@@ -438,12 +451,13 @@ export async function iniciar(){
  new MutationObserver(()=>{if(sec.classList.contains('on')){if(!aplicaLink())aplica2d(); pedidoCor();}}).observe(sec,{attributes:true,attributeFilter:['class']}); if(!aplicaLink())aplica2d(); pedidoCor();
  addEventListener('hashchange',()=>{if(sec.classList.contains('on'))aplicaLink();});
  ren.setAnimationLoop(()=>{ if(!sec.classList.contains('on'))return; // parado quando a vista está fechada
-  if(voo){const u=Math.min(1,(performance.now()-voo.t0)/(voo.ms||700)), e=u<.5?2*u*u:1-(-2*u+2)**2/2; ctl.enableDamping=false; cam.position.lerpVectors(voo.p0,voo.p1,e); ctl.target.lerpVectors(voo.g0,voo.g1,e); if(u>=1){voo=null; queueMicrotask(()=>{ctl.enableDamping=true;});}}
+  if(voo){const u=Math.min(1,Math.max(0,performance.now()-voo.t0)/(voo.ms||700)), e=u<.5?2*u*u:1-(-2*u+2)**2/2; ctl.enableDamping=false; cam.position.lerpVectors(voo.p0,voo.p1,e); ctl.target.lerpVectors(voo.g0,voo.g1,e); if(u>=1){voo=null; queueMicrotask(()=>{ctl.enableDamping=true;});}}
   if(GOTA.ativa()){voo=null; GOTA.quadro();}
   ctl.update(); GOTA.posicionar(); bussola(); escala(); const dd=cam.position.distanceTo(ctl.target);
   if(fundo==='declividade'&&!d15Pedida&&dd<70)carregaD15().catch(e=>console.warn(e));
   if(d15){d15.visible=fundo==='declividade'; if(d15U)d15U.sa.value=satA();}
-  { const f=view.clientWidth<600?0.6:1; rioC[0].forEach(o=>o.visible=dd<45*f); rioC[1].forEach(o=>o.visible=dd<(f<1?200:110)); } // córregos pequenos aparecem ao aproximar ctl.maxPolarAngle=Math.min(Math.PI*0.47,Math.asin(Math.min(1,85/dd))); fog.near=Math.max(60,dd*0.9); fog.far=Math.max(200,dd*2.3);
+  { const f=view.clientWidth<600?0.6:1; rioC[0].forEach(o=>o.visible=dd<45*f); rioC[1].forEach(o=>o.visible=dd<(f<1?100:58)); } // córregos pequenos aparecem ao aproximar
+  fog.near=Math.max(48,dd*0.85); fog.far=Math.max(118,dd*1.75); ceu.position.copy(cam.position);
   const tn=performance.now(); if(tn-tick>250){tick=tn; escolher();} ren.render(scene,cam);
   if(agOn.size){const w=ren.domElement.clientWidth,h=ren.domElement.clientHeight;
    for(const o of pins){if(!agOn.has(o.c))continue; v3.copy(o.v); v3.y*=ex; v3.project(cam); const vis=v3.z<1&&Math.abs(v3.x)<1.02&&Math.abs(v3.y)<1.02;
