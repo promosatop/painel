@@ -60,7 +60,7 @@ var D=[
  {t:'patrimonio',h:'9 em cada 10 cavernas de Ouro Preto estão em áreas de processos minerários',p:'Das 474 cavidades naturais cadastradas, 430 ficam dentro de processos da ANM, e 329 em áreas já em fase de lavra.',
   v:{k:'bars',u:'cavidades',d:[['Cadastradas',474,'#8a8378'],['Em processos da ANM',430,MI],['Em fase de lavra',329,RI]]},f:'CECAV/ICMBio (CANIE) e ANM, cruzamento do PromoSAT-OP',href:M+'cav,anm'},
  {t:'patrimonio',h:'244 minas e estruturas históricas da mineração',p:'Bocas de mina, galerias e outras marcas de três séculos de mineração do ouro, várias delas dentro da área urbana. Algumas viraram atração turística.',
-  v:{k:'big',n:'244',s:'minas e estruturas históricas'},f:'Levantamento de Cota (2014)',href:M.replace('10.75','13').replace('-20.39673,-43.66753','-20.3856,-43.5045')+'min'},
+  v:{k:'big',n:'244',s:'minas e estruturas históricas'},f:'Plataforma Minas Antigas, tese da UFOP (2021)',href:M.replace('10.75','13').replace('-20.39673,-43.66753','-20.3856,-43.5045')+'min'},
  {t:'patrimonio',h:'Veja o que é tombado perto de você',p:'Os perímetros de tombamento do Iphan, do Iepha e do município, sobre a imagem de satélite.',
   v:{k:'img',src:'assets/destaques/patrimonio.jpg',alt:'Imagem de satélite do centro de Ouro Preto com os perímetros de tombamento'},f:'Prefeitura (IDE-OP), Iphan e Iepha',href:'#mapa?c=-20.3860,-43.5040,14.3&l=lim,dis,mask,tfe,tes,tmu&b=Sat%C3%A9lite'},
  {t:'mineracao',h:'Antônio Pereira, 2014 e 2026',p:'Compare imagens de satélite de 12 anos atrás com as de hoje, em qualquer ponto do município.',
