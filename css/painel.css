@@ -1169,3 +1169,29 @@ button.tm-g,nav.tabs .tm-menu button.tm-g{width:100%;border-radius:0;background:
 }
 /* a subnavegação fixa de Soluções e Sobre não pode cobrir o título de destino */
 #v-solucoes .card,#v-solucoes [id],#v-sobre [id]{scroll-margin-top:128px}
+/* Licenciamento Ambiental Estadual e medições dos estudos */
+.viz-root{--lic-q:#5f5b55;--lic-land:#f4f1ea}
+:root[data-theme="dark"] .viz-root{--lic-q:#cfc9bf;--lic-land:#26241f}
+.lic-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.lic-ctl button,.lic-ctl select{font:inherit;font-size:14px;min-height:40px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);border-radius:10px;padding:6px 12px;cursor:pointer;max-width:100%}
+.lic-ctl button[aria-pressed=false]{opacity:.55;text-decoration:line-through}
+.lic-sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.lic-map{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:18px}
+#licMapa{width:100%;height:auto;display:block;background:var(--page);border-radius:12px;touch-action:pan-y}
+#licMapa path,#licMapa circle{vector-effect:non-scaling-stroke;cursor:pointer}
+.lic-d{fill:var(--lic-land);stroke:var(--axis);stroke-width:1}#licMapa .lic-d{cursor:zoom-in}
+.lic-a{fill-opacity:.55;fill-rule:evenodd;stroke-width:1.2}.lic-p{stroke:var(--surface-1);stroke-width:1.5}
+#licMapa .on{stroke:var(--text-primary)!important;stroke-width:3}
+#licMapa text{fill:var(--text-primary);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--lic-land);stroke-width:3px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#licInfo{font-size:14px}#licInfo h3{font-size:17px;margin:0 0 8px}
+#licInfo dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0 0 10px}#licInfo dt{color:var(--text-secondary)}#licInfo dd{margin:0}
+.lic-det summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--brand-ink);font-size:14px}
+.lic-scroll{overflow:auto;max-height:480px}.lic-scroll.tudo{max-height:none}.lic-x{color:var(--critical-ink);white-space:nowrap}
+.lic-leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin:0 0 8px}
+.lic-row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.lic-row>span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.lic-bar{display:flex;gap:2px;height:18px}.lic-bar i{display:block}.lic-bar i:last-child{border-radius:0 4px 4px 0}
+.lic-trk{position:relative;height:14px;background:var(--grid);border-radius:0 4px 4px 0}.lic-trk i{display:block;height:100%;background:var(--s3);border-radius:0 4px 4px 0}.lic-trk u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text-primary)}
+#arEstudos h4{margin:14px 0 2px}#arEstudos>.grid>div>h4:first-child{margin-top:0}
+@media(max-width:820px){.lic-map{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.lic-row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.6em}}

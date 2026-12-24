@@ -127,7 +127,7 @@ cam:function(){var b=bbox(D.limite.coordinates);D.cam.forEach(function(c){bbox(c
  '<h3 class="bq-t">'+esc(c.n)+'</h3><div class="bq-seq">'+c.seq.map(function(s){return '<span>'+esc(s)+'</span>';}).join('<em>›</em>')+'</div><p class="sub" style="margin-top:8px">No mapa: '+f1(c.km)+' km de percurso até a borda do recorte.</p>'+
  '<p class="bq-nota">Menos de 2% do esgoto coletado no município é tratado (SINISA 2026, dados de 2025). O que sai de cada lugar segue este caminho.</p>';
  $('bqSel').onchange=function(e){sel=+e.target.value;render();};}};
-function render(){if(svg)svg.setAttribute('viewBox','0 0 600 540');[].forEach.call($('bqAbas').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.a===tab);});T[tab]();}
+function render(){if(svg)svg.setAttribute('viewBox','0 0 600 540');[].forEach.call($('bqAbas').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.a===tab);});var bm=$('baMed');if(bm)bm.hidden=tab!=='iqa';T[tab]();}
 function abrir(a,hist){if(!T[a])a='sub';if(a!==tab){tab=a;sel=0;corU=-1;}render();
  if(hist)try{history.replaceState(null,'','#bacias?a='+a);}catch(e){}}
 function init(){svg=$('bqMapa');

@@ -18,7 +18,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fontes/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/painel.css?v=111">
+<link rel="stylesheet" href="css/painel.css?v=112">
 <script type="importmap">{"imports":{"three":"./js/lib/three/three.module.js"}}</script>
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=2">
@@ -87,6 +87,7 @@
           <button role="menuitem" data-v="urbanizacao" aria-selected="false">Urbanização</button>
           <button role="menuitem" data-v="patrimonio" aria-selected="false">Patrimônio</button>
           <button role="menuitem" data-v="mineracao" aria-selected="false">Mineração</button>
+          <button role="menuitem" data-v="licenciamento" aria-selected="false">Licenciamento ambiental</button>
         </div>
         <div class="tm-col" role="presentation"><button type="button" class="tm-g" aria-expanded="false" disabled>Sociedade</button>
           <button role="menuitem" data-v="populacao" aria-selected="false">População</button>
@@ -216,7 +217,7 @@
   <h3 class="pn-h">Explore o painel</h3>
   <div class="in-temas">
     <div class="card in-tema"><h4>Natureza</h4><p>O que sustenta a vida no território e como está mudando</p><div><button type="button" class="in-t" data-goto="vegetacao">Vegetação</button><button type="button" class="in-t" data-goto="biodiversidade">Flora e fauna</button><button type="button" class="in-t" data-goto="atrativos">Atrativos naturais</button><button type="button" class="in-t" data-goto="saneamento">Saneamento e qualidade da água</button><button type="button" class="in-t" data-goto="riscos">Riscos e desastres</button><button type="button" class="in-t" data-goto="energia">Energia e emissões</button><button type="button" class="in-t" data-goto="ar">Qualidade do ar</button></div></div>
-    <div class="card in-tema"><h4>Território</h4><p>Como a terra é ocupada e usada, e o que isso exige da natureza</p><div><button type="button" class="in-t" data-goto="bairros">Bairros da Sede</button><button type="button" class="in-t" data-goto="distritos">Distritos</button><button type="button" class="in-t" data-goto="bacias">Rios e bacias</button><button type="button" class="in-t" data-goto="urbanizacao">Urbanização</button><button type="button" class="in-t" data-goto="patrimonio">Patrimônio</button><button type="button" class="in-t" data-goto="mineracao">Mineração</button></div></div>
+    <div class="card in-tema"><h4>Território</h4><p>Como a terra é ocupada e usada, e o que isso exige da natureza</p><div><button type="button" class="in-t" data-goto="bairros">Bairros da Sede</button><button type="button" class="in-t" data-goto="distritos">Distritos</button><button type="button" class="in-t" data-goto="bacias">Rios e bacias</button><button type="button" class="in-t" data-goto="urbanizacao">Urbanização</button><button type="button" class="in-t" data-goto="patrimonio">Patrimônio</button><button type="button" class="in-t" data-goto="mineracao">Mineração</button><button type="button" class="in-t" data-goto="licenciamento">Licenciamento ambiental</button></div></div>
     <div class="card in-tema"><h4>Sociedade</h4><p>Quem mora aqui e como vive</p><div><button type="button" class="in-t" data-goto="populacao">População</button><button type="button" class="in-t" data-goto="desigualdade">Desigualdade</button><button type="button" class="in-t" data-goto="qualidade">Qualidade de vida</button><button type="button" class="in-t" data-goto="saude">Saúde</button><button type="button" class="in-t" data-goto="seguranca">Segurança pública</button></div></div>
     <div class="card in-tema"><h4>Economia</h4><p>De onde vêm a renda, o emprego e os recursos públicos</p><div><button type="button" class="in-t" data-goto="economia">Economia, trabalho e renda</button><button type="button" class="in-t" data-goto="diversificacao">Diversificação econômica</button><button type="button" class="in-t" data-goto="financas">Finanças da Prefeitura</button></div></div>
   </div>
@@ -593,6 +594,18 @@
     <div class="card bq-mapa"><svg id="bqMapa" viewBox="0 0 600 540" role="group" aria-label="Mapa de Ouro Preto com rios e bacias"></svg><p class="sub" id="bqLeg"></p><div class="src"><span>Rios e bacias: IGAM (2021); limite: FJP/IDE-OP (2023)</span></div></div>
     <div class="card bq-lado" id="bqLado"><p class="sub">Carregando…</p></div>
   </div>
+  <div class="card" id="baMed" hidden style="margin-bottom:16px">
+    <h3>Medições que estavam nos estudos do licenciamento</h3>
+    <p class="sub" id="baResumo"></p>
+    <div class="lic-scroll" id="baEstudos" tabindex="0" role="region" aria-label="Medições de água dos estudos do licenciamento"><p class="sub">Carregando…</p></div>
+    <p class="sub" style="margin:10px 0 0"><b class="lic-x">▲</b> fora do limite da classe do rio citada no estudo (DN Copam/CERH 8/2022). E. coli em NMP/100 mL; turbidez em UNT; os demais em mg/L, exceto pH. "&lt;" quer dizer abaixo do que o laboratório consegue medir; "–", não medido ou medido com outro indicador.</p>
+    <ul class="pt-list" style="margin:10px 0 0">
+      <li><b>Fora do limite não aponta o culpado:</b> ferro, manganês e água mais ácida também vêm das rochas da região. Várias coletas são anteriores ao projeto e mostram a situação de antes.</li>
+      <li><b>Captação de Antônio Pereira:</b> é a água bruta do córrego, antes do tratamento. Não diz como ela chega à torneira.</li>
+      <li><b>Quem mediu:</b> laboratórios contratados pelas empresas, em campanhas curtas.</li>
+    </ul>
+    <div class="src"><span>Estudos do licenciamento (SLA/Semad), leitura do PromoSAT-OP. Os links levam à busca do SLA: procure pelo número do processo · <a href="dados/medicoes_estudos.csv">baixar dados, com documento e página (CSV)</a></span><button class="linkbtn lk" data-goto="licenciamento">Tema Licenciamento ambiental →</button></div>
+  </div>
   <details class="card bs-met"><summary>Como foi calculado e seus limites</summary>
     <ul class="bs-l">
       <li><b>Relevo:</b> GEM-15, modelo digital de terreno de 15 m (Google, 2022–2024, CC BY 4.0), agregado a 30 m para calcular a drenagem. As falhas (cavas de mineração e bordas) foram preenchidas com o Copernicus GLO-30 (ESA).</li>
@@ -619,6 +632,46 @@
     <div class="chart" id="cZonas"></div>
     <div class="src"><span>Fonte: cálculos do PromoSAT com MapBiomas (10 m, 2022 e 2025) e zoneamento oficial de 2011 (IDE-OP). Não usa o zoneamento consolidado de 2024, que não é oficial.</span><button class="linkbtn" data-table="cZonas">Ver dados</button></div>
     <div class="tablewrap" id="t-cZonas"></div>
+  </div>
+</section>
+
+<!-- LICENCIAMENTO -->
+<section class="view" id="v-licenciamento">
+  <h2>Licenciamento Ambiental Estadual</h2>
+  <p class="lead">O que o Estado de Minas Gerais já licenciou em Ouro Preto, o que negou e o que ainda está em análise. Cada área no mapa é a que a própria empresa declarou que vai ocupar ou alterar: a área diretamente afetada (ADA). Ela não prova que o terreno já foi ocupado.</p>
+  <div class="tiles" id="licTiles"><p class="sub">Carregando…</p></div>
+  <div class="card" style="margin-bottom:16px">
+    <h3>Onde estão as áreas do licenciamento</h3>
+    <p class="sub">Clique em um distrito para aproximar e em uma área para ver o processo. Os pontos marcam as áreas pequenas.</p>
+    <div class="lic-ctl" id="licCtl"></div>
+    <div class="lic-map"><svg id="licMapa" role="img" aria-label="Mapa das áreas do licenciamento por situação; a lista completa está logo abaixo"></svg><div id="licInfo" aria-live="polite"></div></div>
+    <p class="sub" id="licCnt" style="margin:10px 0 0"></p>
+    <details class="lic-det"><summary>Ver a lista dos processos no mapa</summary><div class="lic-scroll" tabindex="0" role="region" aria-label="Lista dos processos no mapa"><table class="data"><thead><tr><th>Processo</th><th>Empreendedor</th><th>Situação</th><th>Distrito</th><th class="n">ADA (ha)</th></tr></thead><tbody id="licLista"></tbody></table></div></details>
+    <div class="src"><span>SLA/Semad e IDE-Sisema, consulta de 24/12/2026; limites distritais: FJP/IDE-OP (2023) · <a href="dados/licenciamento.json">baixar dados (JSON)</a></span><button class="linkbtn lk" data-goto="mineracao">Só as áreas de mineração, no tema Mineração →</button></div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <h3>Projetos em análise</h3>
+    <p class="sub" id="licPsub"></p>
+    <div class="lic-scroll tudo" tabindex="0" role="region" aria-label="Projetos em análise"><table class="data"><thead><tr><th>Processo</th><th>Empreendedor</th><th>O que é</th><th>Distrito</th><th class="n">ADA no município (ha)</th></tr></thead><tbody id="licProj"></tbody></table></div>
+    <p class="sub" style="margin:10px 0 0">A soma não é área nova de mineração. O segundo maior pedido trata de desmontar barragens, e parte dos terrenos já está alterada. Um pedido pode mudar ou ser negado.</p>
+    <div class="src"><span>SLA/Semad, consulta de 24/12/2026; descrições resumidas dos estudos pelo PromoSAT-OP</span></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Decisões do Estado por ano</h3><p class="sub">Número de decisões sobre pedidos em Ouro Preto.</p><div class="lic-leg" id="licL1"></div><div id="licAno"></div><div class="src"><span>Semad/Feam, consulta de decisões, 24/12/2026. Um empreendimento pode ter várias decisões. "Suspensa ou cancelada" é a situação atual de uma licença já concedida.</span></div></div>
+    <div class="card"><h3>Decisões por tipo de atividade</h3><p class="sub">Grupos da norma estadual (DN Copam 217/2017), de 2016 a 2026.</p><div class="lic-leg" id="licL2"></div><div id="licAti"></div><div class="src"><span id="licNd"></span></div></div>
+    <div class="card"><h3>Área licenciada e em análise, por distrito</h3><p class="sub">Hectares de ADA, sem contar duas vezes o que se sobrepõe. "Só em análise" é a parte dos pedidos fora das áreas já licenciadas.</p><div class="lic-leg" id="licL3"></div><div id="licDis"></div><div class="src"><span>SLA/Semad; cálculos do PromoSAT. Licenças anteriores ao SLA não entram: por isso as minas antigas aparecem só em parte.</span></div></div>
+    <div class="card"><h3>Quanto tempo leva uma decisão</h3><p class="sub">Dias entre o primeiro documento enviado e a decisão. Metade dos casos levou menos que o valor indicado.</p><div id="licTem"></div><div class="src"><span>Estimativa do PromoSAT, não é dado oficial. Conta deferimentos, indeferimentos e arquivamentos. Ficaram fora os processos refeitos em ano posterior, em que a data do primeiro envio não aparece.</span></div></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Como ler e o que falta</h3>
+    <ul class="pt-list" style="margin-bottom:0">
+      <li><b>Cobertura:</b> são 151 processos do SLA, o sistema em uso desde 2019. Vêm de uma coleta de 24/12/2026 (124 processos) e, para os demais, do levantamento anterior do PromoSAT. Licenças mais antigas entram só na contagem de decisões.</li>
+      <li><b>Situação não localizada:</b> em 16 processos não encontramos a decisão publicada nem a confirmação de que seguem em análise.</li>
+      <li><b>Contorno aproximado:</b> oito processos de atividades não minerárias aparecem só como ponto e não entram nas somas por distrito, porque o desenho que temos não tem precisão. O maior deles, da Vale, declara 185 ha.</li>
+      <li><b>Atividade:</b> é a principal do processo, pelo código da norma estadual. Por isso o pedido de desmontar barragens da Mina de Fábrica aparece em "Outras atividades". Em quatro processos sem código publicado, o grupo veio dos estudos.</li>
+      <li><b>Dados pessoais:</b> nomes de pessoas físicas não aparecem aqui, mas a página do Estado, aberta pelo link, mostra o titular.</li>
+      <li><b>Os estudos também trazem medições.</b> Veja as de <button class="linkbtn lk" data-goto="ar">qualidade do ar →</button> e as de <a href="#bacias?a=iqa">qualidade da água →</a></li>
+    </ul>
   </div>
 </section>
 
@@ -718,7 +771,7 @@
 
 <section class="view" id="v-ar">
   <h2>Qualidade do ar</h2>
-  <p class="lead">Não encontramos registro de estação pública de qualidade do ar em Ouro Preto. O cadastro do Estado lista uma única estação no município, no Mota, distrito de Miguel Burnier, ao lado de áreas de mineração, e não informa quem a opera. Na sede e em Antônio Pereira, o cadastro não traz nenhuma. Em Antônio Pereira, a <a href="https://vale.com/documents/d/guest/rel_trimestral_doutor_2025-11" target="_blank" rel="noopener">Vale informa medir em dois pontos</a> (relatório de agosto a outubro de 2025), mas não localizamos a série de dados aberta ao público. O que as mineradoras e indústrias medem por exigência do licenciamento não é divulgado de forma acessível. O que se sabe do resto do município vem de estudos acadêmicos pontuais e de estimativas por modelo, que mostram o ar da região, mas não a poeira de cada bairro.</p>
+  <p class="lead">Não encontramos registro de estação pública de qualidade do ar em Ouro Preto. O cadastro do Estado lista uma única estação no município, no Mota, distrito de Miguel Burnier, ao lado de áreas de mineração, e não informa quem a opera; um <a href="#licenciamento">estudo do licenciamento</a> diz que ela é da Vale. Na sede e em Antônio Pereira, o cadastro não traz nenhuma. Em Antônio Pereira, a <a href="https://vale.com/documents/d/guest/rel_trimestral_doutor_2025-11" target="_blank" rel="noopener">Vale informa medir em dois pontos</a> (relatório de agosto a outubro de 2025), mas não localizamos a série de dados aberta ao público. O que as mineradoras e indústrias medem por exigência do licenciamento não é divulgado de forma acessível: está em PDFs dos processos, e reunimos abaixo uma primeira parte. O que mais se sabe do resto do município vem de estudos acadêmicos pontuais e de estimativas por modelo, que mostram o ar da região, mas não a poeira de cada bairro.</p>
   <div class="tiles" id="arTiles"></div>
   <div class="grid g2">
     <div class="card fig1">
@@ -751,11 +804,17 @@
     <div class="card">
       <h3>O que falta</h3>
       <ul class="pt-list" style="margin-bottom:0">
-        <li><b>Uma rede pública que cubra o município.</b> A <a href="https://feam.br/dados-do-monitoramento-cont%C3%ADnuo-da-qualidade-do-ar" target="_blank" rel="noopener">Feam publica dados de 21 municípios mineiros</a>, entre eles Ouro Preto, com atualização de janeiro de 2024. A estação do Mota, instalada em 2017, não tem o operador informado no cadastro e mede partículas maiores (PM10 e PTS), mas não as finas (PM2,5). Congonhas tem seis estações. Lá, a rede foi viabilizada por um termo de compromisso com as mineradoras, o Ministério Público, a Feam e o município.</li>
+        <li><b>Uma rede pública que cubra o município.</b> A <a href="https://feam.br/dados-do-monitoramento-cont%C3%ADnuo-da-qualidade-do-ar" target="_blank" rel="noopener">Feam publica dados de 21 municípios mineiros</a>, entre eles Ouro Preto, com atualização de janeiro de 2024. A estação do Mota, instalada em 2017, é da Vale, segundo estudo da própria empresa (o cadastro não informa o operador), e mede partículas maiores (PM10 e PTS), mas não as finas (PM2,5). Congonhas tem seis estações. Lá, a rede foi viabilizada por um termo de compromisso com as mineradoras, o Ministério Público, a Feam e o município.</li>
         <li><b>Dados das empresas acessíveis.</b> O monitoramento exigido no licenciamento poderia ser publicado de forma contínua, como os boletins da Feam.</li>
         <li><b>Medições públicas onde há queixa,</b> começando por Antônio Pereira, onde hoje só conhecemos as da própria Vale.</li>
       </ul>
       <div class="src"><span>Feam; Semad, rede de qualidade do ar (IDE-Sisema); Vale (nov/2025); Agência Minas (2019); MPMG</span></div>
+    </div>
+    <div class="card" style="grid-column:1/-1">
+      <h3>Medições que estavam nos estudos do licenciamento</h3>
+      <p class="sub">Valores tirados dos estudos que as empresas entregaram ao Estado. Foram medidos por laboratórios contratados por elas, em campanhas curtas (menos no Mota), e não substituem uma rede pública.</p>
+      <div id="arEstudos"><p class="sub">Carregando…</p></div>
+      <div class="src"><span>Estudos do licenciamento (SLA/Semad), leitura do PromoSAT-OP · <a href="dados/medicoes_estudos.csv">baixar dados, com documento e página (CSV)</a></span><button class="linkbtn lk" data-goto="licenciamento">Tema Licenciamento ambiental →</button></div>
     </div>
   </div>
 </section>
@@ -913,20 +972,20 @@
 </section>
 <section class="view" id="v-mineracao">
   <h2>Mineração</h2>
-  <p class="lead">A área minerada cresceu cerca de 50% em 36 anos: passou de cerca de 3.000 ha em 1986 para cerca de 4.500 ha em 2022. As áreas diretamente afetadas (ADAs) declaradas no licenciamento estadual mostram onde a mineração avança: nove em cada dez hectares das ADAs de mineração estão em Miguel Burnier e Antônio Pereira. Processos minerários da ANM, em alguma fase, cobrem 86% do município.</p>
+  <p class="lead">A área minerada cresceu cerca de 50% em 36 anos: passou de cerca de 3.000 ha em 1986 para cerca de 4.500 ha em 2022. As áreas diretamente afetadas (ADAs) declaradas no licenciamento estadual mostram onde a mineração avança: nove em cada dez hectares das ADAs de mineração estão em Miguel Burnier e Antônio Pereira. O tema <a href="#licenciamento">Licenciamento ambiental</a> mostra a situação de cada pedido. Processos minerários da ANM, em alguma fase, cobrem 86% do município.</p>
   <div id="mErr" class="note" style="display:none;border-left-color:var(--critical)">Não foi possível carregar os dados de mineração.</div>
   <div class="tiles">
-    <div class="tile"><div class="v">2,9%</div><div class="l">do município em ADAs de mineração declaradas no SLA (3.581 ha, 66 processos, 2020–2026)</div><div class="r">Fonte: SLA/Semad; cálculos do PromoSAT</div></div>
-    <div class="tile"><div class="v">12,7%</div><div class="l">do distrito de Miguel Burnier em ADAs de mineração (6,9% de Antônio Pereira)</div><div class="r">Limites distritais: FJP/IDE-OP (2023)</div></div>
+    <div class="tile"><div class="v">2,8%</div><div class="l">do município em ADAs de mineração declaradas no SLA (3.433 ha, 66 processos, 2019–2026), das quais 1.432 ha com licença concedida</div><div class="r">Fonte: SLA/Semad; cálculos do PromoSAT</div></div>
+    <div class="tile"><div class="v">12,2%</div><div class="l">do distrito de Miguel Burnier em ADAs de mineração (6,5% de Antônio Pereira)</div><div class="r">Limites distritais: FJP/IDE-OP (2023)</div></div>
     <div class="tile"><div class="v">17</div><div class="l">barragens no município, 10 com dano potencial associado alto na classificação de 2024</div><div class="r">Fonte: cadastro estadual de barragens (IDE-Sisema)</div></div>
     <div class="tile"><div class="v">R&#36; 174 mi</div><div class="l">de CFEM recolhida em Ouro Preto em 2025, 99% do minério de ferro</div><div class="r">Fonte: ANM, Maiores Arrecadadores</div></div>
   </div>
   <div class="card" style="margin-bottom:16px">
-    <h3>ADAs do licenciamento ambiental por tipologia, 2020–2026</h3>
-    <p class="sub">Áreas diretamente afetadas declaradas pelos empreendedores no Sistema de Licenciamento Ambiental (SLA), agrupadas pelos códigos de mineração da DN Copam 217/2017 (listagem A). Desmarque uma categoria para ocultá-la. Passe o mouse sobre um polígono ou barragem para ver os detalhes.</p>
+    <h3>ADAs do licenciamento ambiental por tipologia, 2019–2026</h3>
+    <p class="sub">Áreas diretamente afetadas declaradas pelos empreendedores no Sistema de Licenciamento Ambiental (SLA), agrupadas pelos códigos de mineração da DN Copam 217/2017 (listagem A). Entram pedidos em qualquer situação: concedidos, em análise e negados. Desmarque uma categoria para ocultá-la. Passe o mouse sobre um polígono ou barragem para ver os detalhes.</p>
     <div class="legend" id="mLeg"></div>
     <div class="chart" id="mMapa" style="max-width:820px;margin:0 auto"></div>
-    <div class="src"><span>Fonte: SLA/Semad (ADAs preliminares, sem validação pública; polígonos repetidos contados uma vez; linha de transmissão 2186/2023 excluída); IDE-Sisema (barragens); FJP/IDE-OP (distritos). Geometrias simplificadas para exibição.</span></div>
+    <div class="src"><span>Fonte: SLA/Semad, consulta de 24/12/2026, completada com o levantamento anterior do PromoSAT (ADAs declaradas, sem validação pública; sobreposições contadas uma vez; oito processos não minerários sem contorno preciso ficam fora); IDE-Sisema (barragens); FJP/IDE-OP (distritos). Geometrias simplificadas para exibição.</span></div>
   </div>
   <div class="grid g2" style="margin-bottom:16px">
     <div class="card fig1"><p class="fig-h">A área minerada cresceu cerca de 50% entre 1986 e 2022</p><h3>Área minerada, 1985–2025</h3><p class="sub">Hectares. O aumento de 2022 a 2025 no gráfico ainda não está confirmado: numa conferência preliminar do PromoSAT-OP com imagens de satélite, em Miguel Burnier, menos da metade dos pontos marcados como mina nova era de fato mina nova. Quase 80% do aumento municipal vem desse distrito. O valor de 1985, primeiro ano da série, parece subestimado; por isso, a comparação parte de 1986.</p><div class="chart" id="cMin"></div><div class="src"><span>Fonte: MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cMin">Ver dados</button></div><div class="tablewrap" id="t-cMin"></div></div>
@@ -1775,7 +1834,7 @@
       <p class="sub">O que cada parte do painel ainda não consegue mostrar, e por quê. Revisado em 16 de dezembro de 2026. Viu outra limitação? <button class="linkbtn lk" data-goto="correcoes">Avise a equipe</button>.</p>
       <div class="lim-grid">
         <div class="lim-g"><h4>Satélite e mapa interativo</h4><ul class="pt-list"><li><b>Mapas de satélite:</b> o MapBiomas revisa toda a série histórica a cada nova coleção. Os números deste painel (Coleção 11) não devem ser comparados diretamente com os da edição de 2022. <button class="linkbtn" data-goto="vegetacao">ver →</button></li><li><b>Imagens antigas:</b> no modo "antes e depois", as datas das imagens históricas são aproximadas: cada mosaico junta cenas de datas próximas. <button class="linkbtn" data-goto="mapa">ver →</button></li><li><b>Camadas de terceiros:</b> vêm ao vivo dos servidores de cada instituição e podem sair do ar ou mudar sem aviso. O CAR é autodeclaratório, e a balneabilidade é do estudo de 2022. <span class="lim-fz">O que estamos fazendo: A conferência automática de toda segunda-feira testa essas fontes e avisa quando alguma para de responder.</span> <button class="linkbtn" data-goto="mapa">ver →</button></li><li><b>Ficha do lugar:</b> é informativa, não substitui a consulta oficial à Prefeitura e usa o zoneamento de 2011, o oficial em vigor. A busca de endereços pode errar a posição em ruas sem numeração. <button class="linkbtn" data-goto="mapa">ver →</button></li><li><b>Unidades de saúde:</b> as coordenadas do CNES para Ouro Preto são imprecisas; o painel usa posições conferidas no CNEFE 2022, e uma unidade nova sem posição confiável só aparece no mapa depois de conferida. <button class="linkbtn" data-goto="mapa">ver →</button></li><li><b>Conhecimento da UFOP:</b> a lista de teses, dissertações e TCCs é uma foto de 16/12/2026, sem atualização automática; os temas e lugares foram atribuídos por palavras-chave no título, nos assuntos e no resumo e podem conter erros, e os trabalhos aparecem sem nomes de autores. <button class="linkbtn" data-goto="cu-lacunas">ver →</button></li></ul></div>
-        <div class="lim-g"><h4>Licenciamento e mineração</h4><ul class="pt-list"><li><b>Áreas do licenciamento (ADAs):</b> são polígonos declarados no SLA, ainda sem validação pública; sobreposições foram contadas uma vez. <button class="linkbtn" data-goto="mineracao">ver →</button></li><li><b>Processos minerários:</b> ter um processo na ANM não significa ter mina em operação: a lavra depende também do licenciamento ambiental. <button class="linkbtn" data-goto="mineracao">ver →</button></li></ul></div>
+        <div class="lim-g"><h4>Licenciamento e mineração</h4><ul class="pt-list"><li><b>Áreas do licenciamento (ADAs):</b> são polígonos declarados no SLA, ainda sem validação pública; sobreposições foram contadas uma vez. Incluem pedidos concedidos, em análise e negados, e não provam que a área foi ocupada. <button class="linkbtn" data-goto="licenciamento">ver →</button></li><li><b>Processos minerários:</b> ter um processo na ANM não significa ter mina em operação: a lavra depende também do licenciamento ambiental. <button class="linkbtn" data-goto="mineracao">ver →</button></li></ul></div>
         <div class="lim-g"><h4>Sociedade e desigualdade</h4><ul class="pt-list"><li><b>Renda e cor ou raça:</b> vêm da amostra do Censo 2022, e a renda publicada por setor é a do responsável pelo domicílio, não a renda per capita. Em setores com poucos moradores, os valores oscilam mais. <button class="linkbtn" data-goto="desigualdade">ver →</button></li><li><b>Outros indicadores sociais:</b> o Gini e a renda já são de 2022, calculados pelo PromoSAT-OP, mas o IDHM municipal mais recente ainda é de 2010. O Cadastro Único estava fora do ar nesta edição. <button class="linkbtn" data-goto="populacao">ver →</button></li><li><b>Saneamento:</b> os dados do SINISA são declarados pelo prestador e cobrem só dois anos de referência (2024 e 2025). <button class="linkbtn" data-goto="saneamento">ver →</button></li></ul></div>
         <div class="lim-g"><h4>Finanças públicas e participação</h4><ul class="pt-list"><li><b>Custos da Câmara e da administração:</b> a comparação depende de como cada município classifica as despesas na contabilidade, e os 55 municípios de comparação foram escolhidos só pelo porte (50 a 150 mil habitantes). <button class="linkbtn" data-goto="custos">ver →</button></li><li><b>O que os bairros pedem:</b> os temas são classificados por palavras-chave, e 726 das 2.706 indicações não puderam ser localizadas num bairro ou distrito. O número de pedidos reflete também a atuação dos vereadores, não só a necessidade de cada lugar. A coleta é manual, porque o sistema da Câmara não aceita consultas automáticas. <button class="linkbtn" data-goto="indCard">ver →</button></li><li><b>Relatos da população:</b> só aparecem depois da triagem mensal e indicam um problema relatado, não uma infração comprovada. <button class="linkbtn" data-goto="participe">ver →</button></li></ul></div>
         <div class="lim-g"><h4>Dados ao vivo</h4><ul class="pt-list"><li><b>Chuva:</b> pluviômetros do Cemaden às vezes param de transmitir; o painel mostra quantos estavam ativos. <button class="linkbtn" data-goto="riscos">ver →</button></li><li><b>Desmatamento e fogo:</b> os alertas do MapBiomas só aparecem depois de validados, com semanas de atraso. Os focos de calor vêm de um único satélite de referência e não captam fogo pequeno ou sob nuvens. <button class="linkbtn" data-goto="riscos">ver →</button></li></ul></div>
@@ -1830,21 +1889,23 @@
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/temas-cores.js?v=16"></script>
+<script src="js/temas-cores.js?v=17"></script>
 <script src="js/painel.js?v=21"></script>
 <script type="module">{const s=document.getElementById('v-mapa3d');let ok=false;const go=()=>{if(ok||!s.classList.contains('on'))return;ok=true;import('./js/maquete3d.js?v=15').then(m=>m.iniciar()).catch(e=>{const l=document.getElementById('m3Load');if(l)l.textContent='Não foi possível abrir a vista 3D neste navegador.';console.error(e);});};new MutationObserver(go).observe(s,{attributes:true,attributeFilter:['class']});go();}</script>
-<script src="js/mineracao.js?v=2"></script>
+<script src="js/mineracao.js?v=3"></script>
+<script src="js/licenciamento.js?v=1"></script>
+<script src="js/medicoes.js?v=1"></script>
 <script src="js/conhecimento.js?v=4"></script>
 <script src="js/relevo2d.js?v=1"></script>
 <script src="js/compartilhar.js?v=1"></script>
-<script src="js/webgis.js?v=87"></script>
+<script src="js/webgis.js?v=88"></script>
 <script src="js/participe.js?v=3"></script>
 <script src="js/sobre.js?v=23"></script>
 <script src="js/atrativos.js?v=10"></script>
 <script src="js/app.js?v=2"></script>
 <script src="js/tramitacao.js?v=2"></script>
 <script src="js/panorama.js?v=7"></script>
-<script src="js/destaque.js?v=11"></script>
+<script src="js/destaque.js?v=12"></script>
 <script src="js/sobre-secoes.js?v=2"></script>
 <script src="js/contador.js?v=3"></script>
 <script src="js/glossario.js?v=15"></script>
@@ -1857,7 +1918,7 @@
 <script src="js/qualidade.js?v=5"></script>
 <script src="js/saude.js?v=6"></script>
 <script src="js/biofisico.js?v=13"></script>
-<script src="js/ar.js?v=3"></script>
+<script src="js/ar.js?v=4"></script>
 <script src="js/avaliacao.js?v=20"></script>
 <script src="js/diversificacao.js?v=2"></script>
 <script src="js/iqa.js?v=1"></script>
@@ -1866,7 +1927,7 @@
 <script src="js/indicacoes.js?v=1"></script>
 <script src="js/bairros.js?v=5"></script>
 <script src="js/distritos.js?v=6"></script>
-<script src="js/bacias.js?v=6"></script>
+<script src="js/bacias.js?v=7"></script>
 <script src="js/busca.js?v=2"></script>
 <script src="js/noticias.js?v=3"></script>
 <script src="js/instagram.js?v=1"></script>
