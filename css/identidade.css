@@ -39,13 +39,32 @@ section.view .id-topo h2{font:600 18px/1.3 var(--serifa);margin:6px 0 10px}
 .id-leg{font-size:13px;line-height:1.45;margin:0;color:var(--text-secondary)}
 .id-topo.id-mata{min-height:520px;align-items:center;padding-top:0;background:var(--id-verde) url(../assets/identidade/mata-claro.webp) calc(50% + 330px) 50%/auto 94% no-repeat}
 [data-theme="dark"] .id-topo.id-mata{background-image:url(../assets/identidade/mata-escuro.webp)}
-.id-topo.id-ferro{min-height:520px;align-items:center;padding-top:0;background:#1f1e20 url(../assets/identidade/mineracao-claro.webp) calc(50% + 330px) 50%/auto 94% no-repeat}
+.id-topo.id-cor{min-height:520px;align-items:center;padding-top:0;background:calc(50% + 330px) 50%/auto 94% no-repeat}
+.id-topo.id-ferro{background-color:#1f1e20;background-image:url(../assets/identidade/mineracao-claro.webp)}
+.id-topo.id-distritos{background-color:#1d4a57;background-image:url(../assets/identidade/distritos.webp)}[data-theme="dark"] .id-topo.id-distritos{background-color:#0d242b}
+.id-topo.id-licenciamento{background-color:#141d38;background-image:url(../assets/identidade/licenciamento.webp)}[data-theme="dark"] .id-topo.id-licenciamento{background-color:#0a0f1f}
+.id-topo.id-espeleologia{background-color:#1d1230;background-image:url(../assets/identidade/espeleologia.webp)}[data-theme="dark"] .id-topo.id-espeleologia{background-color:#0f0919}
+.id-topo.id-energia{background-color:#1c2b52;background-image:url(../assets/identidade/energia.webp)}[data-theme="dark"] .id-topo.id-energia{background-color:#0d1530}
+.id-topo.id-ar{background-color:#23495c;background-image:url(../assets/identidade/ar.webp)}[data-theme="dark"] .id-topo.id-ar{background-color:#0f252f}
+.id-topo.id-biodiversidade{background-color:#24452f;background-image:url(../assets/identidade/biodiversidade.webp)}[data-theme="dark"] .id-topo.id-biodiversidade{background-color:#10231a}
+.id-topo.id-atrativos{background-color:#082c2f;background-image:url(../assets/identidade/atrativos.webp)}[data-theme="dark"] .id-topo.id-atrativos{background-color:#051a1c}
+.id-topo.id-saneamento{background-color:#0f3c4b;background-image:url(../assets/identidade/saneamento.webp)}[data-theme="dark"] .id-topo.id-saneamento{background-color:#081f28}
+.id-topo.id-qualidade{background-color:#1d4a46;background-image:url(../assets/identidade/qualidade.webp)}[data-theme="dark"] .id-topo.id-qualidade{background-color:#0c2523}
+.id-topo.id-diversificacao{background-color:#33230f;background-image:url(../assets/identidade/diversificacao.webp)}[data-theme="dark"] .id-topo.id-diversificacao{background-color:#1a1108}
+.id-topo.id-saude{background-color:#380f24;background-image:url(../assets/identidade/saude.webp)}[data-theme="dark"] .id-topo.id-saude{background-color:#1f0814}
+.id-topo.id-seguranca{background-color:#282d55;background-image:url(../assets/identidade/seguranca.webp)}[data-theme="dark"] .id-topo.id-seguranca{background-color:#13162c}
+.id-topo.id-populacao{background-color:#6a1f4a;background-image:url(../assets/identidade/populacao.webp)}[data-theme="dark"] .id-topo.id-populacao{background-color:#330e24}
+.id-topo.id-desigualdade{background-color:#33163b;background-image:url(../assets/identidade/desigualdade.webp)}[data-theme="dark"] .id-topo.id-desigualdade{background-color:#1a0a1f}
+.id-topo.id-financas{background-color:#40330b;background-image:url(../assets/identidade/financas.webp)}[data-theme="dark"] .id-topo.id-financas{background-color:#1f1805}
+.id-topo.id-economia{background-color:#4a2a0c;background-image:url(../assets/identidade/economia.webp)}[data-theme="dark"] .id-topo.id-economia{background-color:#241405}
 [data-theme="dark"] .id-topo.id-ferro{background-color:#0e0d0f;background-image:url(../assets/identidade/mineracao-escuro.webp)}
-.id-topo.id-patrimonio,.id-topo.id-bairros{min-height:max(500px,min(36vw,660px))}
+.id-topo.id-mapa{min-height:max(500px,min(36vw,660px))}
 .id-topo.id-patrimonio{background-image:url(../assets/identidade/patrimonio-claro.webp)}.id-topo.id-bairros{background-image:url(../assets/identidade/bairros-claro.webp)}
 [data-theme="dark"] .id-topo.id-patrimonio{background-image:url(../assets/identidade/patrimonio-escuro.webp)}[data-theme="dark"] .id-topo.id-bairros{background-image:url(../assets/identidade/bairros-escuro.webp)}
-.id-mata .id-carta,.id-ferro .id-carta{background:none;padding:0}:is(.id-mata,.id-ferro) :is(.id-carta,.trilha,.trilha button,.id-leg),:is(.id-mata,.id-ferro) .id-carta{color:#fdf4e0}
-section.view :is(.id-mata,.id-ferro) h2.tc-h .tc-ic{color:#fdf4e0;background:rgba(253,244,224,.16)}
+.id-topo.id-urbanizacao{background-image:url(../assets/identidade/urbanizacao-claro.webp)}[data-theme="dark"] .id-topo.id-urbanizacao{background-image:url(../assets/identidade/urbanizacao-escuro.webp)}
+.id-topo.id-riscos{background-image:url(../assets/identidade/riscos-claro.webp)}[data-theme="dark"] .id-topo.id-riscos{background-image:url(../assets/identidade/riscos-escuro.webp)}
+.id-mata .id-carta,.id-cor .id-carta{background:none;padding:0}:is(.id-mata,.id-cor) :is(.id-carta,.trilha,.trilha button,.id-leg),:is(.id-mata,.id-cor) .id-carta{color:#fdf4e0}
+section.view :is(.id-mata,.id-cor) h2.tc-h .tc-ic{color:#fdf4e0;background:rgba(253,244,224,.16)}
 .id-cores{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:7px;font-size:14px}.id-cores li{display:flex;gap:9px;align-items:center}
 .id-cores i{width:24px;height:14px;flex:none}.id-cores .m1{background:#ffd27a}.id-cores .m2{background:#ef5a1f}.id-cores .f{background:var(--id-f)}.id-cores .c{background:var(--id-c)}.id-cores .p{background:var(--id-p)}.id-cores .n{background:var(--id-n);outline:1px solid #8a9a88}
 /* gravuras dentro das páginas */
@@ -62,8 +81,8 @@ section.view :is(.id-mata,.id-ferro) h2.tc-h .tc-ic{color:#fdf4e0;background:rgb
 :root:not([data-theme="dark"]) .viz-root{--id-quadro:#f7ecd8}:root[data-theme="dark"] .viz-root{--id-quadro:#2c1f1a}
 /* cartões mais retos, como folhas */
 .card,.tile,.in-ent button,.pn-tool,.dq,.nt-ini,.ig-ini,.pn-agora .pn-card,.pn-big{border-radius:4px}
-.id-ferro .id-carta{width:430px}
-@media(max-width:1000px){#v-resumo .pn-foto>p.pn-cred{position:static;width:auto;margin:0 calc(50% - 50vw);padding:10px 24px}.id-topo:is(.id-mata,.id-ferro){background-position:calc(100% + 10px) 50%;background-size:auto 66%}:is(.id-mata,.id-ferro) .id-carta{width:360px}.id-q{font-size:36px}}
+.id-cor .id-carta{width:430px}
+@media(max-width:1000px){#v-resumo .pn-foto>p.pn-cred{position:static;width:auto;margin:0 calc(50% - 50vw);padding:10px 24px}.id-topo:is(.id-mata,.id-cor){background-position:calc(100% - 14px) 50%;background-size:auto 66%}.id-topo.id-urbanizacao{background-position:100% 50%}:is(.id-mata,.id-cor) .id-carta{width:360px}.id-q{font-size:36px}}
 @media(max-width:640px){
  .pn-foto{margin-top:-14px;padding-top:230px;background-image:var(--id-serra-cel);background-size:100% 262px;background-size:auto 270px;background-position:50% 0;background-color:var(--page)}
  .pn-foto .pn-kick{display:block}#v-resumo .pn-carta>p.pn-kick{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--text-secondary)}
@@ -72,9 +91,9 @@ section.view :is(.id-mata,.id-ferro) h2.tc-h .tc-ic{color:#fdf4e0;background:rgb
  #v-resumo .pn-foto>p.pn-cred{position:static;width:auto;padding:10px 18px 16px;color:var(--text-secondary);background:none}
  .id-tres{grid-template-columns:1fr}.id-pl{height:210px}.id-pl.id-mata{background-size:auto 150%;background-position:50% 35%}
  .id-topo{margin-top:-14px;padding-top:190px;min-height:0;background-size:auto 215px!important;background-position:50% 0!important}
- .id-topo.id-minas{background-position:72% 0!important}.id-topo:is(.id-patrimonio,.id-bairros){min-height:0;background-position:74% 0!important}
+ .id-topo.id-minas{background-position:72% 0!important}.id-topo.id-mapa{min-height:0;background-position:74% 0!important}.id-topo.id-ar{background-size:auto 300px!important}.id-topo:is(.id-urbanizacao,.id-riscos){background-position:100% 0!important}
  .id-carta{width:100%;padding:16px 18px 4px}.id-q{font-size:30px}
- .id-topo:is(.id-mata,.id-ferro){min-height:0;padding-top:350px;padding-bottom:16px;background-size:auto 330px!important;background-position:50% 12px!important}:is(.id-mata,.id-ferro) .id-carta{width:100%;padding:0 18px}
- .id-topo:not(.id-mata,.id-ferro){background-color:var(--page)}
+ .id-topo:is(.id-mata,.id-cor){min-height:0;padding-top:350px;padding-bottom:16px;background-size:auto 330px!important;background-position:50% 12px!important}:is(.id-mata,.id-cor) .id-carta{width:100%;padding:0 18px}
+ .id-topo:not(.id-mata,.id-cor){background-color:var(--page)}
  .id-prancha{grid-template-columns:1fr;gap:16px;margin:18px 0}.id-prancha h3{font-size:24px}
 }

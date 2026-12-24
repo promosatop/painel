@@ -2,9 +2,11 @@
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
 const raiz=path.join(__dirname,'../..'),sai=path.join(raiz,'assets/identidade');
 (async()=>{const b=await chromium.launch(),p=await b.newPage();p.on('console',m=>console.log(' ',m.text()));
-await p.goto('http://localhost:8123/scripts/identidade/base.html');await p.addScriptTag({path:path.join(__dirname,'desenho.js')});
+await p.goto('http://localhost:8123/scripts/identidade/base.html');for(const a of['desenho.js','temas.js'])await p.addScriptTag({path:path.join(__dirname,a)});
 const so=process.argv.slice(2); // opcional: só estes desenhos, por exemplo: gerar.js mineracao bairros
-const r=await p.evaluate(async so=>{const D=DESENHO;await D.carregar();const o={},quer=n=>!so.length||so.includes(n);const g=(n,c,q)=>{if(c.dataset.n)console.log(n,c.dataset.n);o[n]=c.toDataURL('image/webp',q);};
+const r=await p.evaluate(async so=>{const D=DESENHO;await D.carregar();for(const u of['source-serif-4-latin-600-normal.woff2']){const f=new FontFace('Source Serif 4',`url(/assets/fontes/${u})`,{weight:'600'});await f.load();document.fonts.add(f);}const o={},quer=n=>!so.length||so.includes(n);for(const n in TEMAS.um)if(quer(n))o[n]=(await TEMAS.um[n]()).toDataURL('image/webp',.82);
+for(const n in TEMAS.dois)if(quer(n))for(const t of['c','e'])o[n+(t==='c'?'-claro':'-escuro')]=(await TEMAS.dois[n](t)).toDataURL('image/webp',.78);
+const g=(n,c,q)=>{if(c.dataset.n)console.log(n,c.dataset.n);o[n]=c.toDataURL('image/webp',q);};
 for(const t of['c','e']){const s=t==='c'?'claro':'escuro';
  if(quer('patrimonio'))g('patrimonio-'+s,await D.patrimonio(t,.7,.5,17,2400,860),.78);
  if(quer('bairros'))g('bairros-'+s,await D.bairros(t,.7,.5,17,2400,860),.8);
