@@ -7,6 +7,7 @@ Ao reescrever uma frase conferida aqui, ajuste também o teste. Sai com código 
 """
 import csv
 import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -54,6 +55,13 @@ def testes():
       f"caiu de {br(uso[ini]['formacao_florestal_ha'])} para {br(uso[fim]['formacao_florestal_ha'])} hectares")
     t("Mineração", I, f"de cerca de {br(round(uso[1986]['mineracao_ha'], -2))} ha em 1986 para cerca de {br(round(uso[2022]['mineracao_ha'], -2))} ha em 2022")
     t("Mineração", D, f"Eram {br(uso[1986]['mineracao_ha'])} hectares em 1986 e {br(uso[2022]['mineracao_ha'])} em 2022")
+    # áreas do licenciamento (ADAs)
+    lic = json.loads((RAIZ / "dados/licenciamento.json").read_text(encoding="utf-8"))
+    ada = {r["distrito"]: r for r in ler("mineracao_ada_distritos")}
+    mb, ap = (float(ada[d]["pct_ada_mineracao"]) for d in ("Miguel Burnier", "Antônio Pereira"))
+    t("Mineração", I, f"({br(lic['un']['min'])} ha, 66 processos, 2019–2026)", f"{br(mb, 1)}%do distrito de Miguel Burnier em ADAs de mineração ({br(ap, 1)}% de Antônio Pereira)")
+    t("Mineração", D, f"['Miguel Burnier',{mb},MI],['Antônio Pereira',{ap},MI]")
+    t("Licenciamento", I, f"são {len(lic['proc'])} processos do SLA", f"em {sum(p['s'] == '?' for p in lic['proc'])} processos não encontramos a decisão")
     t("Urbanização", D, f"De {br(uso[ini]['urbano_ha'])} para {br(uso[fim]['urbano_ha'])} hectares")
     t("Água", D, f"ocupavam {br(uso[ini]['agua_ha'])} hectares em {ini} e {br(uso[fim]['agua_ha'])} em {fim}")
     zonas = {r["zona"]: float(r["ganho_bruto_ha"]) for r in ler("expansao_urbana_zonas_2011_2022_2025")}

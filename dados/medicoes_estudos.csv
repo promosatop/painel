@@ -1,0 +1,258 @@
+tema,local,distrito,curso_dagua,parametro,periodo,valor,unidade,limite_citado,fora_do_limite,processo,documento,pagina_pdf,observacao
+ar,Estação Mota,Miguel Burnier,,"PTS, média geométrica",2021,"64,6",µg/m³,80,não,9793/2025,EIA_Integrado_MinadeFabrica_Volume II_Rev01_nov.pdf,38,341 médias diárias; 0 dias acima de 240
+ar,Estação Mota,Miguel Burnier,,"PM10, média aritmética",2021,"37,5",µg/m³,40,não,9793/2025,EIA_Integrado_MinadeFabrica_Volume II_Rev01_nov.pdf,38,348 médias diárias; 3 dias acima de 120
+ar,Estação Mota,Miguel Burnier,,"PTS, média geométrica",01/01 a 09/10/2022,"53,9",µg/m³,80,não,9793/2025,EIA_Integrado_MinadeFabrica_Volume II_Rev01_nov.pdf,38,215 médias diárias; 0 dias acima de 240
+ar,Estação Mota,Miguel Burnier,,"PM10, média aritmética",01/01 a 09/10/2022,"33,5",µg/m³,40,não,9793/2025,EIA_Integrado_MinadeFabrica_Volume II_Rev01_nov.pdf,38,201 médias diárias; 0 dias acima de 120
+ar,Estação Mota,Miguel Burnier,,"PTS, média geométrica",01/01 a 09/10/2023,"40,6",µg/m³,80,não,9793/2025,EIA_Integrado_MinadeFabrica_Volume II_Rev01_nov.pdf,38,269 médias diárias; 0 dias acima de 240
+ar,Estação Mota,Miguel Burnier,,"PM10, média aritmética",01/01 a 09/10/2023,"35,6",µg/m³,40,não,9793/2025,EIA_Integrado_MinadeFabrica_Volume II_Rev01_nov.pdf,38,264 médias diárias; 0 dias acima de 120
+ar,"Pedreira Irmãos Machado, sítio ao sul da pedreira",Amarantina,,"PTS, máxima de 24 h",2025,"117,53",µg/m³,240,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,10 amostras de 24 h
+ar,"Pedreira Irmãos Machado, sítio ao sul da pedreira",Amarantina,,"PTS, média das amostras",2025,"44,2",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,10 amostras de 24 h
+ar,"Pedreira Irmãos Machado, sítio ao sul da pedreira",Amarantina,,"PM10, máxima de 24 h",2025,"44,85",µg/m³,100,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,10 amostras de 24 h
+ar,"Pedreira Irmãos Machado, sítio ao sul da pedreira",Amarantina,,"PM10, média das amostras",2025,"22,7",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,10 amostras de 24 h
+ar,"Pedreira Irmãos Machado, sítio ao sul da pedreira",Amarantina,,"PTS, máxima de 24 h",jan. a abr. 2026,"91,84",µg/m³,240,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,4 amostras de 24 h
+ar,"Pedreira Irmãos Machado, sítio ao sul da pedreira",Amarantina,,"PTS, média das amostras",jan. a abr. 2026,"40,2",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,4 amostras de 24 h
+ar,"Pedreira Irmãos Machado, sítio ao sul da pedreira",Amarantina,,"PM10, máxima de 24 h",jan. a abr. 2026,"37,20",µg/m³,100,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,4 amostras de 24 h
+ar,"Pedreira Irmãos Machado, sítio ao sul da pedreira",Amarantina,,"PM10, média das amostras",jan. a abr. 2026,"18,2",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,4 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua Ponte de Pedra",Amarantina,,"PTS, máxima de 24 h",2025,"149,85",µg/m³,240,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,10 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua Ponte de Pedra",Amarantina,,"PTS, média das amostras",2025,"74,6",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,10 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua Ponte de Pedra",Amarantina,,"PM10, máxima de 24 h",2025,"71,58",µg/m³,100,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,10 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua Ponte de Pedra",Amarantina,,"PM10, média das amostras",2025,"44,2",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,10 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua Ponte de Pedra",Amarantina,,"PTS, máxima de 24 h",jan. a abr. 2026,"152,97",µg/m³,240,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,4 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua Ponte de Pedra",Amarantina,,"PTS, média das amostras",jan. a abr. 2026,"59,3",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,4 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua Ponte de Pedra",Amarantina,,"PM10, máxima de 24 h",jan. a abr. 2026,"46,60",µg/m³,100,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,4 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua Ponte de Pedra",Amarantina,,"PM10, média das amostras",jan. a abr. 2026,"13,1",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,4 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Condomínio Paragem do Tripuí",Amarantina,,"PTS, máxima de 24 h",2025,"109,10",µg/m³,240,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,45 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Condomínio Paragem do Tripuí",Amarantina,,"PTS, média das amostras",2025,"54,3",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,45 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Condomínio Paragem do Tripuí",Amarantina,,"PM10, máxima de 24 h",2025,"69,33",µg/m³,100,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,39 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Condomínio Paragem do Tripuí",Amarantina,,"PM10, média das amostras",2025,"29,3",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,39 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Condomínio Paragem do Tripuí",Amarantina,,"PTS, máxima de 24 h",jan. a abr. 2026,"194,77",µg/m³,240,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,14 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Condomínio Paragem do Tripuí",Amarantina,,"PTS, média das amostras",jan. a abr. 2026,"81,5",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,14 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Condomínio Paragem do Tripuí",Amarantina,,"PM10, máxima de 24 h",jan. a abr. 2026,"33,03",µg/m³,100,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,14 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Condomínio Paragem do Tripuí",Amarantina,,"PM10, média das amostras",jan. a abr. 2026,"19,4",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,14 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua do Barreiro",Amarantina,,"PTS, máxima de 24 h",2025,"90,57",µg/m³,240,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,10 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua do Barreiro",Amarantina,,"PTS, média das amostras",2025,"34,5",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,10 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua do Barreiro",Amarantina,,"PM10, máxima de 24 h",2025,"49,05",µg/m³,100,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,10 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua do Barreiro",Amarantina,,"PM10, média das amostras",2025,"18,2",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,10 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua do Barreiro",Amarantina,,"PTS, máxima de 24 h",jan. a abr. 2026,"24,95",µg/m³,240,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,4 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua do Barreiro",Amarantina,,"PTS, média das amostras",jan. a abr. 2026,"14,6",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,4 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua do Barreiro",Amarantina,,"PM10, máxima de 24 h",jan. a abr. 2026,"17,64",µg/m³,100,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,4 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua do Barreiro",Amarantina,,"PM10, média das amostras",jan. a abr. 2026,"9,3",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,4 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua Nossa Senhora Aparecida",Amarantina,,"PTS, máxima de 24 h",2025,"69,45",µg/m³,240,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,39 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua Nossa Senhora Aparecida",Amarantina,,"PTS, média das amostras",2025,"38,4",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,39 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua Nossa Senhora Aparecida",Amarantina,,"PM10, máxima de 24 h",2025,"58,52",µg/m³,100,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,39 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua Nossa Senhora Aparecida",Amarantina,,"PM10, média das amostras",2025,"26,0",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,39 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua Nossa Senhora Aparecida",Amarantina,,"PTS, máxima de 24 h",jan. a abr. 2026,"129,18",µg/m³,240,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,14 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua Nossa Senhora Aparecida",Amarantina,,"PTS, média das amostras",jan. a abr. 2026,"59,2",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,14 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua Nossa Senhora Aparecida",Amarantina,,"PM10, máxima de 24 h",jan. a abr. 2026,"62,66",µg/m³,100,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,14 amostras de 24 h
+ar,"Pedreira Irmãos Machado, Rua Nossa Senhora Aparecida",Amarantina,,"PM10, média das amostras",jan. a abr. 2026,"21,2",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,14 amostras de 24 h
+ar,"Pedreira Irmãos Machado, residência vizinha",Amarantina,,"PTS, máxima de 24 h",2025,"87,80",µg/m³,240,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,10 amostras de 24 h
+ar,"Pedreira Irmãos Machado, residência vizinha",Amarantina,,"PTS, média das amostras",2025,"39,0",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,10 amostras de 24 h
+ar,"Pedreira Irmãos Machado, residência vizinha",Amarantina,,"PM10, máxima de 24 h",2025,"37,94",µg/m³,100,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,10 amostras de 24 h
+ar,"Pedreira Irmãos Machado, residência vizinha",Amarantina,,"PM10, média das amostras",2025,"22,8",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,10 amostras de 24 h
+ar,"Pedreira Irmãos Machado, residência vizinha",Amarantina,,"PTS, máxima de 24 h",jan. a abr. 2026,"42,51",µg/m³,240,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,4 amostras de 24 h
+ar,"Pedreira Irmãos Machado, residência vizinha",Amarantina,,"PTS, média das amostras",jan. a abr. 2026,"24,5",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,4 amostras de 24 h
+ar,"Pedreira Irmãos Machado, residência vizinha",Amarantina,,"PM10, máxima de 24 h",jan. a abr. 2026,"12,93",µg/m³,100,não,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,4 amostras de 24 h
+ar,"Pedreira Irmãos Machado, residência vizinha",Amarantina,,"PM10, média das amostras",jan. a abr. 2026,"11,1",µg/m³,,,55497/2025,6-Estudo de Impacto Ambiental-EIA.pdf,157,4 amostras de 24 h
+ar,"Projeto Três Porteiras, QAR01 (residências rurais)",Sede,,"PTS, 24 h",mar. 2023,"154,50",µg/m³,240,não,19811/2025,EIA_PTP_Vol_II_Tomo1_FN.pdf,45,O estudo traz datas diferentes para a 1ª campanha
+ar,"Projeto Três Porteiras, QAR01 (residências rurais)",Sede,,"PM10, 24 h",mar. 2023,"76,98",µg/m³,120,não,19811/2025,EIA_PTP_Vol_II_Tomo1_FN.pdf,45,
+ar,"Projeto Três Porteiras, QAR01 (residências rurais)",Sede,,"PTS, 24 h",jul. 2023,"84,40",µg/m³,240,não,19811/2025,EIA_PTP_Vol_II_Tomo1_FN.pdf,45,
+ar,"Projeto Três Porteiras, QAR01 (residências rurais)",Sede,,"PM10, 24 h",jul. 2023,"35,62",µg/m³,120,não,19811/2025,EIA_PTP_Vol_II_Tomo1_FN.pdf,45,
+ar,"Projeto Três Porteiras, QAR02 (residências rurais)",Sede,,"PTS, 24 h",mar. 2023,"24,90",µg/m³,240,não,19811/2025,EIA_PTP_Vol_II_Tomo1_FN.pdf,45,O estudo traz datas diferentes para a 1ª campanha
+ar,"Projeto Três Porteiras, QAR02 (residências rurais)",Sede,,"PM10, 24 h",mar. 2023,"10,74",µg/m³,120,não,19811/2025,EIA_PTP_Vol_II_Tomo1_FN.pdf,45,
+ar,"Projeto Três Porteiras, QAR02 (residências rurais)",Sede,,"PTS, 24 h",jul. 2023,"21,60",µg/m³,240,não,19811/2025,EIA_PTP_Vol_II_Tomo1_FN.pdf,45,
+ar,"Projeto Três Porteiras, QAR02 (residências rurais)",Sede,,"PM10, 24 h",jul. 2023,"15,02",µg/m³,120,não,19811/2025,EIA_PTP_Vol_II_Tomo1_FN.pdf,45,
+ar,"Bemil, comunidade Morais e Funil",,,"PTS, 24 h",06/10/2020,"67,87",µg/m³,240,não,42055/2025,GB_EXP_BEMIL_EIA_VOLUME_6.1.pdf,559,"Nome do ponto como no laudo; nos laudos, as coordenadas dos dois pontos aparecem trocadas"
+ar,"Bemil, comunidade Bocaina",,,"PTS, 24 h",06/10/2020,"29,58",µg/m³,240,não,42055/2025,GB_EXP_BEMIL_EIA_VOLUME_6.1.pdf,560,"Nome do ponto como no laudo; nos laudos, as coordenadas dos dois pontos aparecem trocadas"
+ar,"Bemil, comunidade Morais e Funil",,,"PTS, 24 h",04/11/2020,"30,28",µg/m³,240,não,42055/2025,GB_EXP_BEMIL_EIA_VOLUME_6.1.pdf,575,"Nome do ponto como no laudo; nos laudos, as coordenadas dos dois pontos aparecem trocadas"
+ar,"Bemil, comunidade Bocaina",,,"PTS, 24 h",04/11/2020,"25,04",µg/m³,240,não,42055/2025,GB_EXP_BEMIL_EIA_VOLUME_6.1.pdf,576,"Nome do ponto como no laudo; nos laudos, as coordenadas dos dois pontos aparecem trocadas"
+ar,"Bemil, comunidade Morais e Funil",,,"PTS, 24 h",06/12/2020,"34,84",µg/m³,240,não,42055/2025,GB_EXP_BEMIL_EIA_VOLUME_6.1.pdf,591,"Nome do ponto como no laudo; nos laudos, as coordenadas dos dois pontos aparecem trocadas"
+ar,"Bemil, comunidade Bocaina",,,"PTS, 24 h",06/12/2020,"18,29",µg/m³,240,não,42055/2025,GB_EXP_BEMIL_EIA_VOLUME_6.1.pdf,592,"Nome do ponto como no laudo; nos laudos, as coordenadas dos dois pontos aparecem trocadas"
+ar,"Bemil, comunidade Bocaina",,,"PTS, 24 h",06/01/2021,"150,38",µg/m³,240,não,42055/2025,GB_EXP_BEMIL_EIA_VOLUME_6.1.pdf,999,"Nome do ponto como no laudo; nos laudos, as coordenadas dos dois pontos aparecem trocadas"
+ar,"Bemil, comunidade Morais e Funil",,,"PTS, 24 h",06/01/2021,"64,41",µg/m³,240,não,42055/2025,GB_EXP_BEMIL_EIA_VOLUME_6.1.pdf,1000,"Nome do ponto como no laudo; nos laudos, as coordenadas dos dois pontos aparecem trocadas"
+ar,"Bemil, comunidade Bocaina",,,"PTS, 24 h",03/02/2021,"97,88",µg/m³,240,não,42055/2025,GB_EXP_BEMIL_EIA_VOLUME_6.2_.pdf,15,"Nome do ponto como no laudo; nos laudos, as coordenadas dos dois pontos aparecem trocadas"
+ar,"Bemil, comunidade Morais e Funil",,,"PTS, 24 h",03/02/2021,"15,57",µg/m³,240,não,42055/2025,GB_EXP_BEMIL_EIA_VOLUME_6.2_.pdf,16,"Nome do ponto como no laudo; nos laudos, as coordenadas dos dois pontos aparecem trocadas"
+ar,"Bemil, comunidade Bocaina",,,"PTS, 24 h",03/03/2021,"141,93",µg/m³,240,não,42055/2025,GB_EXP_BEMIL_EIA_VOLUME_6.2_.pdf,31,"Nome do ponto como no laudo; nos laudos, as coordenadas dos dois pontos aparecem trocadas"
+ar,"Bemil, comunidade Morais e Funil",,,"PTS, 24 h",03/03/2021,"44,99",µg/m³,240,não,42055/2025,GB_EXP_BEMIL_EIA_VOLUME_6.2_.pdf,32,"Nome do ponto como no laudo; nos laudos, as coordenadas dos dois pontos aparecem trocadas"
+ar,"Bemil, comunidade Bocaina",,,"PTS, 24 h",07/04/2021,"7,66",µg/m³,240,não,42055/2025,GB_EXP_BEMIL_EIA_VOLUME_6.2_.pdf,45,"Nome do ponto como no laudo; nos laudos, as coordenadas dos dois pontos aparecem trocadas"
+ar,"Bemil, comunidade Morais e Funil",,,"PTS, 24 h",07/04/2021,"32,14",µg/m³,240,não,42055/2025,GB_EXP_BEMIL_EIA_VOLUME_6.2_.pdf,46,"Nome do ponto como no laudo; nos laudos, as coordenadas dos dois pontos aparecem trocadas"
+ar,"Bemil, comunidade Bocaina",,,"PTS, 24 h",05/05/2021,"110,85",µg/m³,240,não,42055/2025,GB_EXP_BEMIL_EIA_VOLUME_6.2_.pdf,60,"Nome do ponto como no laudo; nos laudos, as coordenadas dos dois pontos aparecem trocadas"
+ar,"Bemil, comunidade Morais e Funil",,,"PTS, 24 h",05/05/2021,"54,34",µg/m³,240,não,42055/2025,GB_EXP_BEMIL_EIA_VOLUME_6.2_.pdf,61,"Nome do ponto como no laudo; nos laudos, as coordenadas dos dois pontos aparecem trocadas"
+ar,"Bemil, comunidade Bocaina",,,"PTS, 24 h",17/06/2021,"91,16",µg/m³,240,não,42055/2025,GB_EXP_BEMIL_EIA_VOLUME_6.2_.pdf,75,"Nome do ponto como no laudo; nos laudos, as coordenadas dos dois pontos aparecem trocadas"
+ar,"Bemil, comunidade Morais e Funil",,,"PTS, 24 h",17/06/2021,"79,52",µg/m³,240,não,42055/2025,GB_EXP_BEMIL_EIA_VOLUME_6.2_.pdf,76,"Nome do ponto como no laudo; nos laudos, as coordenadas dos dois pontos aparecem trocadas"
+água,Captação de Antônio Pereira,Antônio Pereira,Córrego Água Suja,E. coli,set. 2024,"64,4",NMP/100 mL,máx. 1000,não,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,179,
+água,Captação de Antônio Pereira,Antônio Pereira,Córrego Água Suja,DBO,set. 2024,"<2,0",mg/L,máx. 5,não,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,179,
+água,Captação de Antônio Pereira,Antônio Pereira,Córrego Água Suja,Oxigênio,set. 2024,"6,3",mg/L,mín. 5,não,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,179,
+água,Captação de Antônio Pereira,Antônio Pereira,Córrego Água Suja,Turbidez,set. 2024,"1,15",UNT,máx. 100,não,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,179,
+água,Captação de Antônio Pereira,Antônio Pereira,Córrego Água Suja,pH,set. 2024,"6,73",,6 a 9,não,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,179,
+água,Captação de Antônio Pereira,Antônio Pereira,Córrego Água Suja,Ferro solúvel,set. 2024,"0,53",mg/L,"máx. 0,3",sim,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,179,
+água,Captação de Antônio Pereira,Antônio Pereira,Córrego Água Suja,Manganês total,set. 2024,"0,06",mg/L,"máx. 0,1",não,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,179,
+água,Captação de Antônio Pereira,Antônio Pereira,Córrego Água Suja,E. coli,out. 2024,"435,2",NMP/100 mL,máx. 1000,não,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,180,
+água,Captação de Antônio Pereira,Antônio Pereira,Córrego Água Suja,DBO,out. 2024,"< 2,00",mg/L,máx. 5,não,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,180,
+água,Captação de Antônio Pereira,Antônio Pereira,Córrego Água Suja,Oxigênio,out. 2024,"8,30",mg/L,mín. 5,não,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,180,
+água,Captação de Antônio Pereira,Antônio Pereira,Córrego Água Suja,Turbidez,out. 2024,"4,13",UNT,máx. 100,não,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,180,
+água,Captação de Antônio Pereira,Antônio Pereira,Córrego Água Suja,pH,out. 2024,"6,94",,6 a 9,não,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,180,
+água,Captação de Antônio Pereira,Antônio Pereira,Córrego Água Suja,Ferro solúvel,out. 2024,"0,59",mg/L,"máx. 0,3",sim,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,180,
+água,Captação de Antônio Pereira,Antônio Pereira,Córrego Água Suja,Manganês total,out. 2024,"0,13",mg/L,"máx. 0,1",sim,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,180,
+água,"Córrego Água Suja, ponto ASP02",Antônio Pereira,Córrego Água Suja,E. coli,set. 2024,"3,1",NMP/100 mL,máx. 200,não,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,179,
+água,"Córrego Água Suja, ponto ASP02",Antônio Pereira,Córrego Água Suja,DBO,set. 2024,"<2,0",mg/L,máx. 3,não,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,179,
+água,"Córrego Água Suja, ponto ASP02",Antônio Pereira,Córrego Água Suja,Oxigênio,set. 2024,"9,7",mg/L,mín. 6,não,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,179,
+água,"Córrego Água Suja, ponto ASP02",Antônio Pereira,Córrego Água Suja,Turbidez,set. 2024,"<0,70",UNT,máx. 40,não,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,179,
+água,"Córrego Água Suja, ponto ASP02",Antônio Pereira,Córrego Água Suja,pH,set. 2024,"4,55",,6 a 9,sim,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,179,
+água,"Córrego Água Suja, ponto ASP02",Antônio Pereira,Córrego Água Suja,Ferro solúvel,set. 2024,"0,49",mg/L,"máx. 0,3",sim,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,179,
+água,"Córrego Água Suja, ponto ASP02",Antônio Pereira,Córrego Água Suja,Manganês total,set. 2024,"<0,05",mg/L,"máx. 0,1",não,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,179,
+água,"Córrego Água Suja, ponto ASP02",Antônio Pereira,Córrego Água Suja,E. coli,out. 2024,"6,3",NMP/100 mL,máx. 200,não,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,180; 181,
+água,"Córrego Água Suja, ponto ASP02",Antônio Pereira,Córrego Água Suja,DBO,out. 2024,"< 2,00",mg/L,máx. 3,não,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,180; 181,
+água,"Córrego Água Suja, ponto ASP02",Antônio Pereira,Córrego Água Suja,Oxigênio,out. 2024,"8,10",mg/L,mín. 6,não,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,180; 181,
+água,"Córrego Água Suja, ponto ASP02",Antônio Pereira,Córrego Água Suja,Turbidez,out. 2024,"0,77",UNT,máx. 40,não,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,180; 181,
+água,"Córrego Água Suja, ponto ASP02",Antônio Pereira,Córrego Água Suja,pH,out. 2024,"5,31",,6 a 9,sim,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,180; 181,
+água,"Córrego Água Suja, ponto ASP02",Antônio Pereira,Córrego Água Suja,Ferro solúvel,out. 2024,"0,56",mg/L,"máx. 0,3",sim,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,180; 181,
+água,"Córrego Água Suja, ponto ASP02",Antônio Pereira,Córrego Água Suja,Manganês total,out. 2024,"< 0,05",mg/L,"máx. 0,1",não,294/2025,7.1.EIA_Projeto_Walls_VOL_II_1.pdf,180; 181,
+água,"Ribeirão Funil, ponto ASP02",Sede,Ribeirão Funil,E. coli,mar. 2023,"11,00",NMP/100 mL,máx. 1000,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,303,
+água,"Ribeirão Funil, ponto ASP02",Sede,Ribeirão Funil,DBO,mar. 2023,"6,00",mg/L,máx. 5,sim,19811/2025,EIA_PTP_Vol_III_FN.pdf,303,
+água,"Ribeirão Funil, ponto ASP02",Sede,Ribeirão Funil,Oxigênio,mar. 2023,"7,70",mg/L,mín. 5,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,303,
+água,"Ribeirão Funil, ponto ASP02",Sede,Ribeirão Funil,Turbidez,mar. 2023,"1,00",UNT,máx. 100,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,303,
+água,"Ribeirão Funil, ponto ASP02",Sede,Ribeirão Funil,pH,mar. 2023,"7,43",,6 a 9,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,303,
+água,"Ribeirão Funil, ponto ASP02",Sede,Ribeirão Funil,Ferro solúvel,mar. 2023,"< 0,01",mg/L,"máx. 0,3",não,19811/2025,EIA_PTP_Vol_III_FN.pdf,303,
+água,"Ribeirão Funil, ponto ASP02",Sede,Ribeirão Funil,Manganês total,mar. 2023,"0,559",mg/L,"máx. 0,1",sim,19811/2025,EIA_PTP_Vol_III_FN.pdf,303,
+água,"Ribeirão Funil, ponto ASP03",Sede,Ribeirão Funil,E. coli,mar. 2023,"46,00",NMP/100 mL,máx. 1000,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,303,
+água,"Ribeirão Funil, ponto ASP03",Sede,Ribeirão Funil,DBO,mar. 2023,"10,00",mg/L,máx. 5,sim,19811/2025,EIA_PTP_Vol_III_FN.pdf,303,
+água,"Ribeirão Funil, ponto ASP03",Sede,Ribeirão Funil,Oxigênio,mar. 2023,"7,70",mg/L,mín. 5,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,303,
+água,"Ribeirão Funil, ponto ASP03",Sede,Ribeirão Funil,Turbidez,mar. 2023,"1,20",UNT,máx. 100,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,303,
+água,"Ribeirão Funil, ponto ASP03",Sede,Ribeirão Funil,pH,mar. 2023,"8,10",,6 a 9,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,303,
+água,"Ribeirão Funil, ponto ASP03",Sede,Ribeirão Funil,Ferro solúvel,mar. 2023,"< 0,01",mg/L,"máx. 0,3",não,19811/2025,EIA_PTP_Vol_III_FN.pdf,303,
+água,"Ribeirão Funil, ponto ASP03",Sede,Ribeirão Funil,Manganês total,mar. 2023,"0,265",mg/L,"máx. 0,1",sim,19811/2025,EIA_PTP_Vol_III_FN.pdf,303,
+água,"Ribeirão Funil, ponto ASP01",Sede,Ribeirão Funil,E. coli,jun. 2023,"49,00",NMP/100 mL,máx. 1000,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,304,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Ribeirão Funil, ponto ASP01",Sede,Ribeirão Funil,DBO,jun. 2023,"< 3,00",mg/L,máx. 5,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,304,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Ribeirão Funil, ponto ASP01",Sede,Ribeirão Funil,Oxigênio,jun. 2023,"9,10",mg/L,mín. 5,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,304,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Ribeirão Funil, ponto ASP01",Sede,Ribeirão Funil,Turbidez,jun. 2023,"0,80",UNT,máx. 100,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,304,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Ribeirão Funil, ponto ASP01",Sede,Ribeirão Funil,pH,jun. 2023,"7,23",,6 a 9,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,304,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Ribeirão Funil, ponto ASP01",Sede,Ribeirão Funil,Ferro solúvel,jun. 2023,"< 0,010",mg/L,"máx. 0,3",não,19811/2025,EIA_PTP_Vol_III_FN.pdf,304,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Ribeirão Funil, ponto ASP01",Sede,Ribeirão Funil,Manganês total,jun. 2023,"< 0,003",mg/L,"máx. 0,1",não,19811/2025,EIA_PTP_Vol_III_FN.pdf,304,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Ribeirão Funil, ponto ASP02",Sede,Ribeirão Funil,E. coli,jun. 2023,"5,00",NMP/100 mL,máx. 1000,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,304,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Ribeirão Funil, ponto ASP02",Sede,Ribeirão Funil,DBO,jun. 2023,"< 3,00",mg/L,máx. 5,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,304,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Ribeirão Funil, ponto ASP02",Sede,Ribeirão Funil,Oxigênio,jun. 2023,"9,40",mg/L,mín. 5,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,304,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Ribeirão Funil, ponto ASP02",Sede,Ribeirão Funil,Turbidez,jun. 2023,"0,80",UNT,máx. 100,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,304,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Ribeirão Funil, ponto ASP02",Sede,Ribeirão Funil,pH,jun. 2023,"7,31",,6 a 9,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,304,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Ribeirão Funil, ponto ASP02",Sede,Ribeirão Funil,Ferro solúvel,jun. 2023,"< 0,010",mg/L,"máx. 0,3",não,19811/2025,EIA_PTP_Vol_III_FN.pdf,304,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Ribeirão Funil, ponto ASP02",Sede,Ribeirão Funil,Manganês total,jun. 2023,"< 0,003",mg/L,"máx. 0,1",não,19811/2025,EIA_PTP_Vol_III_FN.pdf,304,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Ribeirão Funil, ponto ASP03",Sede,Ribeirão Funil,E. coli,jun. 2023,"2,00",NMP/100 mL,máx. 1000,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,304,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Ribeirão Funil, ponto ASP03",Sede,Ribeirão Funil,DBO,jun. 2023,"5,00",mg/L,máx. 5,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,304,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Ribeirão Funil, ponto ASP03",Sede,Ribeirão Funil,Oxigênio,jun. 2023,"8,90",mg/L,mín. 5,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,304,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Ribeirão Funil, ponto ASP03",Sede,Ribeirão Funil,Turbidez,jun. 2023,"0,70",UNT,máx. 100,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,304,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Ribeirão Funil, ponto ASP03",Sede,Ribeirão Funil,pH,jun. 2023,"7,19",,6 a 9,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,304,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Ribeirão Funil, ponto ASP03",Sede,Ribeirão Funil,Ferro solúvel,jun. 2023,"< 0,010",mg/L,"máx. 0,3",não,19811/2025,EIA_PTP_Vol_III_FN.pdf,304,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Ribeirão Funil, ponto ASP03",Sede,Ribeirão Funil,Manganês total,jun. 2023,"< 0,003",mg/L,"máx. 0,1",não,19811/2025,EIA_PTP_Vol_III_FN.pdf,304,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Córrego Botafogo, ponto ASP05",Sede,Córrego Botafogo,E. coli,mar. 2023,"13,00",NMP/100 mL,máx. 200,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,310,
+água,"Córrego Botafogo, ponto ASP05",Sede,Córrego Botafogo,DBO,mar. 2023,"6,00",mg/L,máx. 3,sim,19811/2025,EIA_PTP_Vol_III_FN.pdf,310,
+água,"Córrego Botafogo, ponto ASP05",Sede,Córrego Botafogo,Oxigênio,mar. 2023,"7,90",mg/L,mín. 6,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,310,
+água,"Córrego Botafogo, ponto ASP05",Sede,Córrego Botafogo,Turbidez,mar. 2023,"1,00",UNT,máx. 40,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,310,
+água,"Córrego Botafogo, ponto ASP05",Sede,Córrego Botafogo,pH,mar. 2023,"8,43",,6 a 9,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,310,
+água,"Córrego Botafogo, ponto ASP05",Sede,Córrego Botafogo,Ferro solúvel,mar. 2023,"< 0,01",mg/L,"máx. 0,3",não,19811/2025,EIA_PTP_Vol_III_FN.pdf,310,
+água,"Córrego Botafogo, ponto ASP05",Sede,Córrego Botafogo,Manganês total,mar. 2023,"0,756",mg/L,"máx. 0,1",sim,19811/2025,EIA_PTP_Vol_III_FN.pdf,310,
+água,"Córrego Botafogo, ponto ASP06",Sede,Córrego Botafogo,E. coli,mar. 2023,"350,00",NMP/100 mL,máx. 200,sim,19811/2025,EIA_PTP_Vol_III_FN.pdf,310,
+água,"Córrego Botafogo, ponto ASP06",Sede,Córrego Botafogo,DBO,mar. 2023,"5,00",mg/L,máx. 3,sim,19811/2025,EIA_PTP_Vol_III_FN.pdf,310,
+água,"Córrego Botafogo, ponto ASP06",Sede,Córrego Botafogo,Oxigênio,mar. 2023,"7,30",mg/L,mín. 6,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,310,
+água,"Córrego Botafogo, ponto ASP06",Sede,Córrego Botafogo,Turbidez,mar. 2023,"1,00",UNT,máx. 40,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,310,
+água,"Córrego Botafogo, ponto ASP06",Sede,Córrego Botafogo,pH,mar. 2023,"8,21",,6 a 9,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,310,
+água,"Córrego Botafogo, ponto ASP06",Sede,Córrego Botafogo,Ferro solúvel,mar. 2023,"< 0,01",mg/L,"máx. 0,3",não,19811/2025,EIA_PTP_Vol_III_FN.pdf,310,
+água,"Córrego Botafogo, ponto ASP06",Sede,Córrego Botafogo,Manganês total,mar. 2023,"0,284",mg/L,"máx. 0,1",sim,19811/2025,EIA_PTP_Vol_III_FN.pdf,310,
+água,"Córrego Botafogo, ponto ASP05",Sede,Córrego Botafogo,E. coli,jun. 2023,"< 1,80",NMP/100 mL,máx. 200,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,310; 311,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Córrego Botafogo, ponto ASP05",Sede,Córrego Botafogo,DBO,jun. 2023,"< 3,00",mg/L,máx. 3,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,310; 311,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Córrego Botafogo, ponto ASP05",Sede,Córrego Botafogo,Oxigênio,jun. 2023,"7,80",mg/L,mín. 6,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,310; 311,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Córrego Botafogo, ponto ASP05",Sede,Córrego Botafogo,Turbidez,jun. 2023,"0,90",UNT,máx. 40,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,310; 311,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Córrego Botafogo, ponto ASP05",Sede,Córrego Botafogo,pH,jun. 2023,"7,10",,6 a 9,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,310; 311,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Córrego Botafogo, ponto ASP05",Sede,Córrego Botafogo,Ferro solúvel,jun. 2023,"< 0,01",mg/L,"máx. 0,3",não,19811/2025,EIA_PTP_Vol_III_FN.pdf,310; 311,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Córrego Botafogo, ponto ASP05",Sede,Córrego Botafogo,Manganês total,jun. 2023,"< 0,003",mg/L,"máx. 0,1",não,19811/2025,EIA_PTP_Vol_III_FN.pdf,310; 311,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Córrego Botafogo, ponto ASP06",Sede,Córrego Botafogo,E. coli,jun. 2023,"920,00",NMP/100 mL,máx. 200,sim,19811/2025,EIA_PTP_Vol_III_FN.pdf,310; 311,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Córrego Botafogo, ponto ASP06",Sede,Córrego Botafogo,DBO,jun. 2023,"< 3,00",mg/L,máx. 3,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,310; 311,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Córrego Botafogo, ponto ASP06",Sede,Córrego Botafogo,Oxigênio,jun. 2023,"11,40",mg/L,mín. 6,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,310; 311,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Córrego Botafogo, ponto ASP06",Sede,Córrego Botafogo,Turbidez,jun. 2023,"1,10",UNT,máx. 40,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,310; 311,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Córrego Botafogo, ponto ASP06",Sede,Córrego Botafogo,pH,jun. 2023,"7,12",,6 a 9,não,19811/2025,EIA_PTP_Vol_III_FN.pdf,310; 311,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Córrego Botafogo, ponto ASP06",Sede,Córrego Botafogo,Ferro solúvel,jun. 2023,"< 0,01",mg/L,"máx. 0,3",não,19811/2025,EIA_PTP_Vol_III_FN.pdf,310; 311,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Córrego Botafogo, ponto ASP06",Sede,Córrego Botafogo,Manganês total,jun. 2023,"< 0,003",mg/L,"máx. 0,1",não,19811/2025,EIA_PTP_Vol_III_FN.pdf,310; 311,"No mesmo laudo de junho, coliformes totais acima de 1.600.000 destoam da E. coli baixa"
+água,"Ribeirão Funil, a montante da HG",Sede,Ribeirão Funil,DBO,out. 2023,"<2,0",mg/L,máx. 5,não,128/2024,EIA_HG MINERAÇÃO.pdf,177,"Ponto com presença de animal na coleta, segundo o laudo"
+água,"Ribeirão Funil, a montante da HG",Sede,Ribeirão Funil,Oxigênio,out. 2023,"7,49",mg/L,mín. 5,não,128/2024,EIA_HG MINERAÇÃO.pdf,177,"Ponto com presença de animal na coleta, segundo o laudo"
+água,"Ribeirão Funil, a montante da HG",Sede,Ribeirão Funil,Turbidez,out. 2023,"0,3",UNT,máx. 100,não,128/2024,EIA_HG MINERAÇÃO.pdf,177,"Ponto com presença de animal na coleta, segundo o laudo"
+água,"Ribeirão Funil, a montante da HG",Sede,Ribeirão Funil,pH,out. 2023,"4,52",,6 a 9,sim,128/2024,EIA_HG MINERAÇÃO.pdf,177,"Ponto com presença de animal na coleta, segundo o laudo"
+água,"Ribeirão Funil, a montante da HG",Sede,Ribeirão Funil,Ferro solúvel,out. 2023,"0,27",mg/L,"máx. 0,3",não,128/2024,EIA_HG MINERAÇÃO.pdf,177,"Ponto com presença de animal na coleta, segundo o laudo"
+água,"Ribeirão Funil, a montante da HG",Sede,Ribeirão Funil,Manganês total,out. 2023,"0,05",mg/L,"máx. 0,1",não,128/2024,EIA_HG MINERAÇÃO.pdf,177,"Ponto com presença de animal na coleta, segundo o laudo"
+água,"Ribeirão Funil, a jusante da HG",Sede,Ribeirão Funil,DBO,out. 2023,"<2,0",mg/L,máx. 5,não,128/2024,EIA_HG MINERAÇÃO.pdf,178,"O laudo indica turbidez abaixo de 0,1"
+água,"Ribeirão Funil, a jusante da HG",Sede,Ribeirão Funil,Oxigênio,out. 2023,"6,86",mg/L,mín. 5,não,128/2024,EIA_HG MINERAÇÃO.pdf,178,"O laudo indica turbidez abaixo de 0,1"
+água,"Ribeirão Funil, a jusante da HG",Sede,Ribeirão Funil,Turbidez,out. 2023,"0,1",UNT,máx. 100,não,128/2024,EIA_HG MINERAÇÃO.pdf,178,"O laudo indica turbidez abaixo de 0,1"
+água,"Ribeirão Funil, a jusante da HG",Sede,Ribeirão Funil,pH,out. 2023,"7,93",,6 a 9,não,128/2024,EIA_HG MINERAÇÃO.pdf,178,"O laudo indica turbidez abaixo de 0,1"
+água,"Ribeirão Funil, a jusante da HG",Sede,Ribeirão Funil,Ferro solúvel,out. 2023,"0,03",mg/L,"máx. 0,3",não,128/2024,EIA_HG MINERAÇÃO.pdf,178,"O laudo indica turbidez abaixo de 0,1"
+água,"Ribeirão Funil, a jusante da HG",Sede,Ribeirão Funil,Manganês total,out. 2023,"0,02",mg/L,"máx. 0,1",não,128/2024,EIA_HG MINERAÇÃO.pdf,178,"O laudo indica turbidez abaixo de 0,1"
+água,"Rio Maracujá, a montante da Arjon",Amarantina,Rio Maracujá,E. coli,jul. 2024,2987,NMP/100 mL,máx. 1000,sim,2639/2024,RCA_vfinalatualizado.pdf,114,
+água,"Rio Maracujá, a montante da Arjon",Amarantina,Rio Maracujá,DBO,jul. 2024,<2,mg/L,máx. 5,não,2639/2024,RCA_vfinalatualizado.pdf,114,
+água,"Rio Maracujá, a montante da Arjon",Amarantina,Rio Maracujá,Oxigênio,jul. 2024,"5,6",mg/L,mín. 5,não,2639/2024,RCA_vfinalatualizado.pdf,114,
+água,"Rio Maracujá, a montante da Arjon",Amarantina,Rio Maracujá,Turbidez,jul. 2024,7,UNT,máx. 100,não,2639/2024,RCA_vfinalatualizado.pdf,114,
+água,"Rio Maracujá, a montante da Arjon",Amarantina,Rio Maracujá,pH,jul. 2024,"6,8",,6 a 9,não,2639/2024,RCA_vfinalatualizado.pdf,114,
+água,"Rio Maracujá, a montante da Arjon",Amarantina,Rio Maracujá,Ferro solúvel,jul. 2024,"0,27",mg/L,"máx. 0,3",não,2639/2024,RCA_vfinalatualizado.pdf,114,
+água,"Rio Maracujá, a montante da Arjon",Amarantina,Rio Maracujá,Manganês total,jul. 2024,"0,84",mg/L,"máx. 0,1",sim,2639/2024,RCA_vfinalatualizado.pdf,114,
+água,"Rio Maracujá, a jusante da Arjon",Amarantina,Rio Maracujá,E. coli,jul. 2024,4160,NMP/100 mL,máx. 1000,sim,2639/2024,RCA_vfinalatualizado.pdf,114,
+água,"Rio Maracujá, a jusante da Arjon",Amarantina,Rio Maracujá,DBO,jul. 2024,<2,mg/L,máx. 5,não,2639/2024,RCA_vfinalatualizado.pdf,114,
+água,"Rio Maracujá, a jusante da Arjon",Amarantina,Rio Maracujá,Oxigênio,jul. 2024,"5,5",mg/L,mín. 5,não,2639/2024,RCA_vfinalatualizado.pdf,114,
+água,"Rio Maracujá, a jusante da Arjon",Amarantina,Rio Maracujá,Turbidez,jul. 2024,9,UNT,máx. 100,não,2639/2024,RCA_vfinalatualizado.pdf,114,
+água,"Rio Maracujá, a jusante da Arjon",Amarantina,Rio Maracujá,pH,jul. 2024,"6,8",,6 a 9,não,2639/2024,RCA_vfinalatualizado.pdf,114,
+água,"Rio Maracujá, a jusante da Arjon",Amarantina,Rio Maracujá,Ferro solúvel,jul. 2024,"0,92",mg/L,"máx. 0,3",sim,2639/2024,RCA_vfinalatualizado.pdf,114,
+água,"Rio Maracujá, a jusante da Arjon",Amarantina,Rio Maracujá,Manganês total,jul. 2024,"0,46",mg/L,"máx. 0,1",sim,2639/2024,RCA_vfinalatualizado.pdf,114,
+água,"Ferro+, PM01, barragem Josino",Miguel Burnier,,DBO,set. 2023,"2,1000",mg/L,máx. 5,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM01, barragem Josino",Miguel Burnier,,Oxigênio,set. 2023,"7,6000",mg/L,mín. 5,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM01, barragem Josino",Miguel Burnier,,Turbidez,set. 2023,"24,0000",UNT,máx. 100,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM01, barragem Josino",Miguel Burnier,,pH,set. 2023,"4,8700",,6 a 9,sim,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM01, barragem Josino",Miguel Burnier,,Ferro solúvel,set. 2023,"0,0146",mg/L,"máx. 0,3",não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM01, barragem Josino",Miguel Burnier,,Manganês total,set. 2023,"0,0842",mg/L,"máx. 0,1",não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM01, barragem Josino",Miguel Burnier,,DBO,jan. 2024,"2,20000",mg/L,máx. 5,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM01, barragem Josino",Miguel Burnier,,Oxigênio,jan. 2024,"7,00000",mg/L,mín. 5,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM01, barragem Josino",Miguel Burnier,,Turbidez,jan. 2024,"100,00000",UNT,máx. 100,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM01, barragem Josino",Miguel Burnier,,pH,jan. 2024,"7,50000",,6 a 9,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM01, barragem Josino",Miguel Burnier,,Ferro solúvel,jan. 2024,"0,03350",mg/L,"máx. 0,3",não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM01, barragem Josino",Miguel Burnier,,Manganês total,jan. 2024,"0,18400",mg/L,"máx. 0,1",sim,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM03, pilha Leste",Miguel Burnier,,DBO,set. 2023,"2,1000",mg/L,máx. 5,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM03, pilha Leste",Miguel Burnier,,Oxigênio,set. 2023,"5,5000",mg/L,mín. 5,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM03, pilha Leste",Miguel Burnier,,Turbidez,set. 2023,"0,2000",UNT,máx. 100,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM03, pilha Leste",Miguel Burnier,,pH,set. 2023,"6,0300",,6 a 9,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM03, pilha Leste",Miguel Burnier,,Ferro solúvel,set. 2023,"0,0293",mg/L,"máx. 0,3",não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM03, pilha Leste",Miguel Burnier,,Manganês total,set. 2023,"0,0228",mg/L,"máx. 0,1",não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM03, pilha Leste",Miguel Burnier,,DBO,jan. 2024,"2,10000",mg/L,máx. 5,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM03, pilha Leste",Miguel Burnier,,Oxigênio,jan. 2024,"7,10000",mg/L,mín. 5,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM03, pilha Leste",Miguel Burnier,,Turbidez,jan. 2024,"2,10000",UNT,máx. 100,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM03, pilha Leste",Miguel Burnier,,pH,jan. 2024,"6,47000",,6 a 9,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM03, pilha Leste",Miguel Burnier,,Ferro solúvel,jan. 2024,"0,15000",mg/L,"máx. 0,3",não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM03, pilha Leste",Miguel Burnier,,Manganês total,jan. 2024,"0,08920",mg/L,"máx. 0,1",não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM04, captação no córrego da Ponciana",Miguel Burnier,Córrego da Ponciana,DBO,set. 2023,"2,10000",mg/L,máx. 5,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM04, captação no córrego da Ponciana",Miguel Burnier,Córrego da Ponciana,Oxigênio,set. 2023,"7,10000",mg/L,mín. 5,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM04, captação no córrego da Ponciana",Miguel Burnier,Córrego da Ponciana,Turbidez,set. 2023,"0,60000",UNT,máx. 100,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM04, captação no córrego da Ponciana",Miguel Burnier,Córrego da Ponciana,pH,set. 2023,"6,70000",,6 a 9,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM04, captação no córrego da Ponciana",Miguel Burnier,Córrego da Ponciana,Ferro solúvel,set. 2023,"0,0731",mg/L,"máx. 0,3",não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM04, captação no córrego da Ponciana",Miguel Burnier,Córrego da Ponciana,Manganês total,set. 2023,"0,0224",mg/L,"máx. 0,1",não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM04, captação no córrego da Ponciana",Miguel Burnier,Córrego da Ponciana,DBO,jan. 2024,"2,2000",mg/L,máx. 5,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM04, captação no córrego da Ponciana",Miguel Burnier,Córrego da Ponciana,Oxigênio,jan. 2024,"6,3000",mg/L,mín. 5,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM04, captação no córrego da Ponciana",Miguel Burnier,Córrego da Ponciana,Turbidez,jan. 2024,"2,2000",UNT,máx. 100,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM04, captação no córrego da Ponciana",Miguel Burnier,Córrego da Ponciana,pH,jan. 2024,"6,4900",,6 a 9,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM04, captação no córrego da Ponciana",Miguel Burnier,Córrego da Ponciana,Ferro solúvel,jan. 2024,"0,1310",mg/L,"máx. 0,3",não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM04, captação no córrego da Ponciana",Miguel Burnier,Córrego da Ponciana,Manganês total,jan. 2024,"0,0441",mg/L,"máx. 0,1",não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM05, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,DBO,set. 2023,"2,20000",mg/L,máx. 5,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM05, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,Oxigênio,set. 2023,"7,60000",mg/L,mín. 5,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM05, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,Turbidez,set. 2023,"0,85000",UNT,máx. 100,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM05, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,pH,set. 2023,"6,32000",,6 a 9,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM05, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,Ferro solúvel,set. 2023,"0,0269",mg/L,"máx. 0,3",não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM05, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,Manganês total,set. 2023,"0,00712",mg/L,"máx. 0,1",não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM05, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,DBO,jan. 2024,"2,20000",mg/L,máx. 5,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM05, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,Oxigênio,jan. 2024,"6,80000",mg/L,mín. 5,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM05, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,Turbidez,jan. 2024,"2,90000",UNT,máx. 100,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM05, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,pH,jan. 2024,"5,60000",,6 a 9,sim,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM05, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,Ferro solúvel,jan. 2024,"0,17600",mg/L,"máx. 0,3",não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM05, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,Manganês total,jan. 2024,"0,02300",mg/L,"máx. 0,1",não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM06, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,DBO,set. 2023,"2,10000",mg/L,máx. 5,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM06, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,Oxigênio,set. 2023,"7,40000",mg/L,mín. 5,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM06, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,Turbidez,set. 2023,"0,55000",UNT,máx. 100,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM06, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,pH,set. 2023,"6,17000",,6 a 9,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM06, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,Ferro solúvel,set. 2023,"0,02920",mg/L,"máx. 0,3",não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM06, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,Manganês total,set. 2023,"0,0094",mg/L,"máx. 0,1",não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,280,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM06, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,DBO,jan. 2024,"2,2000",mg/L,máx. 5,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM06, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,Oxigênio,jan. 2024,"7,7000",mg/L,mín. 5,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM06, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,Turbidez,jan. 2024,"3,2000",UNT,máx. 100,não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM06, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,pH,jan. 2024,"5,6500",,6 a 9,sim,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM06, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,Ferro solúvel,jan. 2024,"0,1190",mg/L,"máx. 0,3",não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
+água,"Ferro+, PM06, afluente do córrego dos Cordeiros",Miguel Burnier,Córrego dos Cordeiros,Manganês total,jan. 2024,"0,0195",mg/L,"máx. 0,1",não,100/2025,1. Expansão_Fase_3_EIA_Vol II_FN.pdf,281,O estudo chama o parâmetro de ferro dissolvido
