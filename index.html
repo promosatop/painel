@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fontes/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/painel.css?v=117">
-<link rel="stylesheet" href="css/identidade.css?v=1">
+<link rel="stylesheet" href="css/identidade.css?v=2">
 <script type="importmap">{"imports":{"three":"./js/lib/three/three.module.js"}}</script>
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=2">
@@ -573,7 +573,11 @@
 
 <!-- URBANIZACAO -->
 <section class="view" id="v-bairros">
-  <h2>Bairros da Sede</h2>
+  <div class="id-topo id-bairros"><div class="id-carta">
+    <h2>Bairros da Sede</h2>
+    <p class="id-q">De que bairros é feita a cidade?</p>
+    <p class="id-leg">Os 40 bairros oficiais da Sede. As cores servem só para separar um do outro. Limites: Prefeitura de Ouro Preto, SMDUH (2021).</p>
+  </div></div>
   <p class="lead">Uma ficha para cada um dos 40 bairros oficiais da sede de Ouro Preto: quem mora, serviços de saúde, como a cobertura do solo mudou, patrimônio, o que o bairro pede à Prefeitura e o que a UFOP já estudou ali. Cada número tem fonte e data. As fichas comparam cada bairro com a sede, nunca os bairros entre si. Os distritos têm fichas próprias, no tema <button class="linkbtn lk" data-goto="distritos">Distritos</button>.</p>
   <div class="bs-top">
     <div class="bs-esc"><label for="bsSel">Escolha o bairro</label><select id="bsSel" aria-describedby="bsDica"></select><p class="sub" id="bsDica" style="margin-top:8px">Ou clique no mapa. O endereço da página muda com o bairro, para você compartilhar a ficha.</p><div id="bsTopo" class="bs-topo"></div></div>
@@ -711,7 +715,11 @@
 
 <!-- MINERACAO -->
 <section class="view" id="v-patrimonio">
-  <h2>Patrimônio</h2>
+  <div class="id-topo id-patrimonio"><div class="id-carta">
+    <h2>Patrimônio</h2>
+    <p class="id-q">O que Ouro Preto guarda?</p>
+    <p class="id-leg">Cada ponto claro é um endereço da Sede, e juntos eles desenham as ruas. A linha laranja é o perímetro tombado pelo Iphan. Fontes: IBGE (CNEFE 2022) e Prefeitura (IDE-OP).</p>
+  </div></div>
   <p class="lead">Ouro Preto foi declarada Monumento Nacional em 1933, tombada pelo então Sphan em 1938 e, em 1980, tornou-se o primeiro sítio brasileiro inscrito na Lista do Patrimônio Mundial da Unesco. Por isso, quem constrói ou reforma no centro histórico responde a mais de uma esfera de governo ao mesmo tempo: é a dupla jurisdição, que na prática chega a ser tripla.</p>
   <div class="tiles">
     <div class="tile"><div class="v">3</div><div class="l">esferas com perímetros de tombamento no município: Iphan (federal), Iepha (estadual) e Prefeitura</div><div class="r"><button class="linkbtn lk" data-goto="mapa">Ver no mapa →</button></div></div>
@@ -1071,7 +1079,12 @@
   </div>
 </section>
 <section class="view" id="v-mineracao">
-  <h2>Mineração</h2>
+  <div class="id-topo id-ferro"><div class="id-carta">
+    <h2>Mineração</h2>
+    <p class="id-q">Onde a mineração avançou?</p>
+    <ul class="id-cores"><li><i class="m1"></i>Área minerada em 1986</li><li><i class="m2"></i>Passou a ser minerada até 2022</li></ul>
+    <p class="id-leg">Fonte: MapBiomas, mapas anuais de 30 m. O mapa vai até 2022 porque o salto de 2023 a 2025 é menos seguro.</p>
+  </div></div>
   <p class="lead">A área minerada cresceu cerca de 50% em 36 anos: passou de cerca de 3.000 ha em 1986 para cerca de 4.500 ha em 2022. As áreas diretamente afetadas (ADAs) declaradas no licenciamento estadual mostram onde a mineração avança: nove em cada dez hectares das ADAs de mineração estão em Miguel Burnier e Antônio Pereira. O tema <a href="#licenciamento">Licenciamento ambiental</a> mostra a situação de cada pedido. Processos minerários da ANM, em alguma fase, cobrem 86% do município.</p>
   <div id="mErr" class="note" style="display:none;border-left-color:var(--critical)">Não foi possível carregar os dados de mineração.</div>
   <div class="tiles">
