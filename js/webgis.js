@@ -610,8 +610,20 @@ var PRESETS={
  renda:{t:'Renda e cor ou raça, lado a lado',l:'lim,dis,ren',b:'Mapa claro',cmp:1,d:'Renda mediana do responsável pelo domicílio e porcentagem de pessoas pretas e pardas, setor por setor (Censo 2022).'},
  bairros:{t:'O que os bairros pedem',l:'lim,dis,mask,ind',b:'Mapa claro',d:'Indicações da Câmara Municipal à Prefeitura desde 2021, por bairro da sede e por distrito, com os temas mais pedidos.'},
  natureza:{t:'Natureza protegida',l:'lim,dis,mask,uce,ucf,ucm,rppn,apd',b:'Satélite',d:'Unidades de conservação e áreas de preservação permanente (APPs) sem vegetação nativa.'}};
+/* atalhos sobre o mapa: abrem os mapas prontos; tocar de novo volta à vista inicial */
+var ATALHOS=[['antes','Antes e depois','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 3v18"/><path d="M6.5 12h2M15.5 12h2"/>'],['cachoeiras','Cachoeiras','atrativos'],['natureza','Natureza protegida','vegetacao'],['mineracao','Mineração','mineracao'],
+ ['chuva','Chuva agora','<path d="M7 15a4 4 0 0 1 .5-8A5 5 0 0 1 17 8.5a3.3 3.3 0 0 1 0 6.5"/><path d="M8.5 18l-1 2.5M12.5 17l-1.5 4M16.5 18l-1 2.5"/>'],['bairros','Pedidos dos bairros','participacao'],['gota','Siga a gota','agua']];
+function atalhoAtivo(){if(SW.on)return 'antes';if(CMP.on)return '';var s=Object.keys(ACTIVE).sort().join(),r='';ATALHOS.forEach(function(a){var P=PRESETS[a[0]];if(P&&P.l.split(',').sort().join()===s)r=a[0];});return r;}
+function atalhoSync(){var k=atalhoAtivo();document.querySelectorAll('#wgAt button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.at===k);});}
+function atalhosInit(){var d=document.createElement('div'),TC=window.PSAT_TEMAS;d.id='wgAt';d.className='wg-at';d.setAttribute('role','group');d.setAttribute('aria-label','Atalhos do mapa');
+ d.innerHTML=ATALHOS.map(function(a){return '<button type="button" data-at="'+a[0]+'"'+(a[0]==='gota'?'':' aria-pressed="false"')+'>'+(a[2].charAt(0)==='<'?'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+a[2]+'</svg>':TC?TC.svg(a[2]):'')+'<span>'+a[1]+'</span></button>';}).join('');
+ document.querySelector('.wg-mapw').appendChild(d);window.L.DomEvent.disableClickPropagation(d);window.L.DomEvent.disableScrollPropagation(d);
+ d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.dataset.at;b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+  if(k==='gota'){location.hash='#mapa3d?gota=1';return;}
+  if(k===atalhoAtivo())location.hash='#mapa?c='+vistaMun()+'&l=lim,dis,mask&b='+encodeURIComponent('Satélite');else window.mapaPronto(k);});atalhoSync();}
+function vistaMun(){var b=window.L.polygon(GEO.municipio.map(dec)).getBounds(),z=MAP.getBoundsZoom(b,false,window.L.point(24,24)),c=b.getCenter();return z<10.75?c.lat.toFixed(5)+','+c.lng.toFixed(5)+','+z:'-20.39673,-43.66753,10.75';}
 function preset(k){var P=PRESETS[k];if(!P)return;var d=document.getElementById('wgPd');if(d)d.textContent=P.d;
- location.hash='#mapa?c='+(P.cmp?'-20.39300,-43.51500,13':'-20.39673,-43.66753,10.75')+'&l='+P.l+'&b='+encodeURIComponent(P.b)+(P.cmp?'&cmp=1':'');if(!P.cmp&&CMP.on)cmpSet(false);
+ location.hash='#mapa?c='+(P.cmp?'-20.39300,-43.51500,13':vistaMun())+'&l='+P.l+'&b='+encodeURIComponent(P.b)+(P.cmp?'&cmp=1':'');if(!P.cmp&&CMP.on)cmpSet(false);
  if(window.innerWidth<=820)setTimeout(function(){document.getElementById('wgMap').scrollIntoView({behavior:'smooth',block:'start'});},150);}
 // atalhos do menu Mapa: os mapas prontos e a comparação de imagens de satélite
 window.mapaPronto=function(k){if(k==='antes'){if(CMP.on)cmpSet(false);location.hash='#mapa?c=-20.39673,-43.55000,12&l=lim&s=e2014-2026';}else preset(k);};
@@ -879,7 +891,7 @@ function writeHash(now){if(!MAP)return;clearTimeout(WH);var go=function(){if(loc
   var ls=[];GRUPOS.forEach(function(g){g.c.forEach(function(L){if(ACTIVE[L.id])ls.push(L.id+(L.ano&&L.ano!==2025?'.'+L.ano:''));});});p.push('l='+ls.join(','));
   for(var n in BASES)if(BASES[n]===CURBASE&&n!=='Ruas')p.push('b='+encodeURIComponent(n));
   if(SW.on)p.push('s='+(SW.src==='esri'?'e':'')+SW.a+'-'+SW.b);if(FX.pt)p.push('f='+FX.pt[0].toFixed(5)+','+FX.pt[1].toFixed(5));if(CMP.on)p.push('cmp=1');
-  var h='#mapa?'+p.join('&');FX.lastHash=h;try{history.replaceState(null,'',h);}catch(e){}};if(now)go();else WH=setTimeout(go,400);}
+  var h='#mapa?'+p.join('&');FX.lastHash=h;try{history.replaceState(null,'',h);}catch(e){}atalhoSync();};if(now)go();else WH=setTimeout(go,400);}
 function readHash(){var h=location.hash;if(h===FX.lastHash)return;var i=h.indexOf('?');if(i<0||h.slice(1,i)!=='mapa')return;var q={};h.slice(i+1).split('&').forEach(function(kv){var a=kv.split('=');q[a[0]]=decodeURIComponent(a[1]||'');});
  if(q.l!=null){var want={};q.l.split(',').filter(Boolean).forEach(function(x){var a=x.split('.');want[a[0]]=a[1]?+a[1]:true;});
   GRUPOS.forEach(function(g){g.c.forEach(function(L){var on=!!want[L.id];if(L.ano&&typeof want[L.id]==='number'){L.ano=want[L.id];var s=document.querySelector('[data-ano="'+L.id+'"]');if(s)s.value=L.ano;}
@@ -903,7 +915,7 @@ function fxInit(){fxCss();
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.wg-fxbtn');if(b)openFicha(+b.dataset.la,+b.dataset.lo,'');var g=e.target.closest&&e.target.closest('.wg-agbtn');if(g)aguaVai(+g.dataset.la,+g.dataset.lo,g);});
  MAP.on('moveend zoomend',function(){writeHash();vistaPub();});MAP.on('move zoom resize viewreset',swClip);
  var fab=document.createElement('button');fab.type='button';fab.id='wgFab';fab.setAttribute('aria-controls','wgSide');fab.setAttribute('aria-expanded','false');document.querySelector('.wg-mapw').appendChild(fab);fab.addEventListener('click',function(){drawer(true);});
- sideSync();LOADED_UI=true;msInit();ferrInit();
+ sideSync();LOADED_UI=true;msInit();ferrInit();atalhosInit();
  var rs=document.getElementById('wgRes');if(rs)rs.setAttribute('aria-live','polite');
  document.addEventListener('keydown',function(e){if(e.key!=='Escape'||!document.getElementById('v-mapa').classList.contains('on'))return;var sd=document.getElementById('wgSide');
   if(sd&&sd.classList.contains('open')){drawer(false);return;}if(document.querySelector('.leaflet-popup')){MAP.closePopup();return;}if(FX.pt){fxClose();anunciar('Ficha do lugar fechada');document.getElementById('wgMap').focus();return;}if(AG.box){agLimpa();return;}if(FULL)telaCheia(false);});
