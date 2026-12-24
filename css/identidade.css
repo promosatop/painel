@@ -1,0 +1,74 @@
+/* Identidade visual (dez/2026): papel recortado na abertura e no topo dos temas; gravura dentro das páginas.
+   Imagens geradas com os dados do painel por scripts/identidade/. */
+.viz-root{--page:#fbf3e4;--surface-1:#fffdf8;--grid:#eadfca;--ink:#2a1512;--text-primary:#2a1512;--text-secondary:#665247;--border:rgba(66,32,16,.14);
+ --id-serra:url(../assets/identidade/serra-claro.webp);--id-serra-cel:url(../assets/identidade/serra-cel-claro.webp);--id-gravura:url(../assets/identidade/gravura-claro.webp);
+ --id-verde:#123524;--id-f:#2c7850;--id-c:#a3b268;--id-p:#e05420;--id-n:#f3e7cd}
+:root[data-theme="dark"] .viz-root{--page:#140d0b;--surface-1:#201613;--grid:#3a2a24;--ink:#f6e8d0;--text-primary:#f6e8d0;--text-secondary:#b9a493;--border:rgba(246,232,208,.13);
+ --id-serra:url(../assets/identidade/serra-escuro.webp);--id-serra-cel:url(../assets/identidade/serra-cel-escuro.webp);--id-gravura:url(../assets/identidade/gravura-escuro.webp);
+ --id-verde:#0a1f16;--id-f:#26704a;--id-c:#8e9e5c;--id-p:#f07030;--id-n:#181411}
+/* abertura */
+.pn-foto{position:relative;margin:-20px calc(50% - 50vw) 0;padding:120px calc(50vw - 50%) 0;background:#8f301a var(--id-serra) 50% 40%/cover no-repeat}
+.pn-carta{width:530px;max-width:100%;padding:32px 34px 26px;background:var(--page);box-shadow:8px -4px 24px rgba(20,6,2,.38);position:relative;z-index:3}
+#v-resumo .pn-carta h2{font:600 46px/1.06 var(--serifa);letter-spacing:-.015em;margin:0 0 14px}
+.pn-carta h2 em{color:var(--brand)}
+#v-resumo .pn-carta>p{font-size:16px;line-height:1.5;margin:0 0 18px;color:var(--text-primary)}
+#v-resumo .pn-carta>p.pn-nota{font-size:13px;line-height:1.45;margin:10px 0 0;color:var(--text-secondary)}
+.pn-foto .pn-busca input{border-color:#b79f86;border-radius:4px}.pn-foto .pn-btn{border-radius:4px}
+:root[data-theme="dark"] .pn-foto .pn-busca input{border-color:#6b5548}
+#v-resumo .pn-foto>p.pn-cred{position:absolute;right:20px;bottom:16px;width:330px;margin:0;padding:9px 12px;background:var(--page);color:var(--text-primary);font-size:12px;line-height:1.45}
+/* três temas em cor */
+.id-tres{display:grid;grid-template-columns:1.25fr 1fr 1fr;margin:0 calc(50% - 50vw)}
+.id-pl{position:relative;height:320px;border:0;padding:0;font:inherit;text-align:left;cursor:pointer;background-size:cover;background-position:50% 50%;background-repeat:no-repeat;color:var(--text-primary)}
+.id-pl span{position:absolute;left:0;bottom:0;padding:12px 20px 12px;background:var(--page);transition:padding .18s}
+.id-pl small{display:block;font-size:13px;color:var(--text-secondary)}.id-pl b{font:600 22px/1.2 var(--serifa)}.id-pl b::after{content:" →";color:var(--brand)}
+.id-pl:hover span{padding-bottom:20px}.id-pl:focus-visible{outline:3px solid var(--brand);outline-offset:-6px}
+.id-pl.id-agua{background-image:url(../assets/identidade/agua-mini-claro.webp)}
+.id-pl.id-mata{background:var(--id-verde) url(../assets/identidade/mata-mini-claro.webp) 60% 40%/auto 118% no-repeat}
+.id-pl.id-minas{background-image:url(../assets/identidade/minas-mini-claro.webp)}
+[data-theme="dark"] .id-pl.id-agua{background-image:url(../assets/identidade/agua-mini-escuro.webp)}
+[data-theme="dark"] .id-pl.id-mata{background-image:url(../assets/identidade/mata-mini-escuro.webp)}
+[data-theme="dark"] .id-pl.id-minas{background-image:url(../assets/identidade/minas-mini-escuro.webp)}
+.pn-hero .in-ent{margin-top:16px}
+/* topo dos temas */
+.id-topo{margin:-20px calc(50% - 50vw) 20px;padding:90px calc(50vw - 50%) 0;min-height:430px;display:flex;align-items:flex-end;background-size:cover;background-position:50% 50%;background-repeat:no-repeat}
+.id-topo.id-agua{background-image:url(../assets/identidade/agua-claro.webp)}.id-topo.id-minas{background-image:url(../assets/identidade/minas-claro.webp)}
+[data-theme="dark"] .id-topo.id-agua{background-image:url(../assets/identidade/agua-escuro.webp)}[data-theme="dark"] .id-topo.id-minas{background-image:url(../assets/identidade/minas-escuro.webp)}
+.id-carta{width:560px;max-width:100%;padding:20px 34px 22px 28px;background:var(--page)}
+section.view .id-topo h2{font:600 18px/1.3 var(--serifa);margin:6px 0 10px}
+.id-q{font:600 40px/1.06 var(--serifa);letter-spacing:-.015em;margin:0 0 12px}
+.id-leg{font-size:13px;line-height:1.45;margin:0;color:var(--text-secondary)}
+.id-topo.id-mata{min-height:520px;align-items:center;padding-top:0;background:var(--id-verde) url(../assets/identidade/mata-claro.webp) calc(50% + 330px) 50%/auto 94% no-repeat}
+[data-theme="dark"] .id-topo.id-mata{background-image:url(../assets/identidade/mata-escuro.webp)}
+.id-mata .id-carta{background:none;padding:0}.id-mata .id-carta,.id-mata .trilha,.id-mata .trilha button,.id-mata .id-leg{color:#fdf4e0}
+section.view .id-mata h2.tc-h .tc-ic{color:#fdf4e0;background:rgba(253,244,224,.16)}
+.id-cores{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:7px;font-size:14px}.id-cores li{display:flex;gap:9px;align-items:center}
+.id-cores i{width:24px;height:14px;flex:none}.id-cores .f{background:var(--id-f)}.id-cores .c{background:var(--id-c)}.id-cores .p{background:var(--id-p)}.id-cores .n{background:var(--id-n);outline:1px solid #8a9a88}
+/* gravuras dentro das páginas */
+.id-prancha{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;margin:24px 0;padding:22px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.id-prancha[hidden]{display:none}
+.id-prancha h3{font:600 30px/1.15 var(--serifa);margin:0 0 12px}
+.id-ler{font-size:16px;line-height:1.55;margin:0 0 12px;max-width:520px}.id-prancha .src{font-size:13px;color:var(--text-secondary);margin:0}
+.id-gravura{aspect-ratio:1500/1210;background:var(--id-gravura) 50% 50%/contain no-repeat}
+#idAneisArte svg{display:block;width:100%;max-width:440px;height:auto;margin:auto}
+#idAneisArte path{fill:color-mix(in srgb,#a44414 var(--f),#c9c4a0);stroke:#241c17;stroke-width:.9}#idAneisArte path:hover{fill:#f3c14b}
+[data-theme="dark"] #idAneisArte path{fill:color-mix(in srgb,#e2682a var(--f),#4a4436);stroke:#140d0b}
+#idAneisArte .m{fill:#2f5a3a}[data-theme="dark"] #idAneisArte .m{fill:#4f9a62}
+/* quadros dentro dos cartões: tom de papel no lugar do cinza */
+:root:not([data-theme="dark"]) .viz-root{--id-quadro:#f7ecd8}:root[data-theme="dark"] .viz-root{--id-quadro:#2c1f1a}
+/* cartões mais retos, como folhas */
+.card,.tile,.in-ent button,.pn-tool,.dq,.nt-ini,.ig-ini,.pn-agora .pn-card,.pn-big{border-radius:4px}
+@media(max-width:1000px){#v-resumo .pn-foto>p.pn-cred{position:static;width:auto;margin:0 calc(50% - 50vw);padding:10px 24px}.id-topo.id-mata{background-position:calc(100% + 60px) 50%;background-size:auto 78%}.id-mata .id-carta{width:360px}.id-q{font-size:36px}}
+@media(max-width:640px){
+ .pn-foto{margin-top:-14px;padding-top:230px;background-image:var(--id-serra-cel);background-size:100% 262px;background-size:auto 270px;background-position:50% 0;background-color:var(--page)}
+ .pn-foto .pn-kick{display:block}#v-resumo .pn-carta>p.pn-kick{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--text-secondary)}
+ .pn-carta{width:auto;padding:20px 18px 6px;box-shadow:0 -6px 18px rgba(20,6,2,.35);margin:0}
+ #v-resumo .pn-carta h2{font-size:32px}
+ #v-resumo .pn-foto>p.pn-cred{position:static;width:auto;padding:10px 18px 16px;color:var(--text-secondary);background:none}
+ .id-tres{grid-template-columns:1fr}.id-pl{height:210px}.id-pl.id-mata{background-size:auto 150%;background-position:50% 35%}
+ .id-topo{margin-top:-14px;padding-top:190px;min-height:0;background-size:auto 215px!important;background-position:50% 0!important}
+ .id-topo.id-minas{background-position:72% 0!important}
+ .id-carta{width:100%;padding:16px 18px 4px}.id-q{font-size:30px}
+ .id-topo.id-mata{padding-top:350px;padding-bottom:16px;background-size:auto 330px!important;background-position:50% 12px!important}.id-mata .id-carta{width:100%;padding:0 18px}
+ .id-topo:not(.id-mata){background-color:var(--page)}
+ .id-prancha{grid-template-columns:1fr;gap:16px;margin:18px 0}.id-prancha h3{font-size:24px}
+}
