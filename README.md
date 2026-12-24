@@ -51,6 +51,7 @@ Para abrir direto numa aba, acrescente ao endereço `#indicadores`, `#vegetacao`
 
 MapBiomas (Coleção 11; Fogo, Coleção 5.1; mapas de 10 m), IBGE, SINISA/SNIS, SICONFI, DataSUS, IDE-Sisema,
 IDE Ouro Preto (zoneamento de 2011 e unidades de conservação municipais) e Plano Municipal de Saneamento Básico (PLAMSAB 2025).
+A lista completa está em Sobre > Fontes e métodos, no painel (`index.html`, `#sb-fontes`). Ao usar uma fonte nova, acrescente-a ali e os termos técnicos em `js/glossario.js`.
 Métodos e limitações estão nos anexos do relatório.
 
 ## Licenças e citação
