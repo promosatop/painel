@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="css/temas-partes.css?v=2">
 <link rel="stylesheet" href="css/clima.css?v=4">
 <link rel="stylesheet" href="css/identidade.css?v=6">
-<link rel="stylesheet" href="css/mapa-cheio.css?v=7">
+<link rel="stylesheet" href="css/mapa-cheio.css?v=8">
 <script type="importmap">{"imports":{"three":"./js/lib/three/three.module.js"}}</script>
 <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=3">
@@ -2271,6 +2271,7 @@
       <div class="mp-f mp-2d" id="wgBases"></div>
       <div class="mp-f mp-3d" id="m3Fundo">
         <button type="button" data-k="satelite" aria-pressed="true">Satélite</button>
+        <button type="button" data-k="ruas" aria-pressed="false">Ruas</button>
         <button type="button" data-k="relevo" aria-pressed="false">Altitude</button>
         <button type="button" data-k="declividade" aria-pressed="false">Declividade</button>
         <button type="button" data-k="bacias" aria-pressed="false">Bacias</button>
@@ -2287,6 +2288,7 @@
         <div class="m3-note">
         <p><b>Relevo:</b> GEM-15, modelo digital de terreno de 15 m (Google, CC BY 4.0), reamostrado para 60 m na maquete e 30 m nas imagens. Falhas pequenas (0,4%, sobretudo cavas de mineração) preenchidas com o Copernicus GLO-30 (ESA). O relevo em volta da área estudada (cerca de 30 km além do recorte), que aparece mais apagado, é só o Copernicus GLO-30 em células de 300 m, para dar contexto.</p>
         <p><b>Imagem de satélite (padrão):</b> CBERS-4A, câmera WPM, produto fundido de 2 m do Brazil Data Cube (INPE, CC BY 4.0), 4 cenas de 23 e 28 de julho de 2026, com as cores ajustadas ao Sentinel-2. Blocos de 16 e 8 m em toda a área e de 4 e 2 m dentro do município, carregados conforme a aproximação. De perto, entra por cima a imagem World Imagery (Esri, Vantor), de cerca de 0,5 m, pedida ao vivo. No entorno, mosaico Sentinel-2 L2A (ESA, Copernicus), junho a agosto de 2026. Opacidade ajustável acima.</p>
+        <p><b>Ruas:</b> OpenStreetMap, © colaboradores (ODbL), pedido ao vivo.</p>
         <p><b>Uso da terra e área urbanizada:</b> MapBiomas, via IDE-Sisema, 30 m, anos 1985 e 2025.</p>
         <p><b>Córregos da Sede:</b> traçados no GEM-15 de 15 m; nomes da Prefeitura (PMRR e ZAP 2024, IDE-OP), do IGAM, da ANA e de fontes históricas (1809 e 1888), ou "a confirmar"; trechos cobertos estimados pela imagem de 2 m. Detalhes no tema <button class="linkbtn lk" type="button" data-goto="bacias">Rios e bacias</button>, aba Córregos da Sede.</p>
         <p><b>Rios e córregos:</b> traçados no GEM-15 de 15 m (Google, CC BY 4.0), pela direção do escoamento, a partir de 0,25 km² de área drenada; por isso seguem os fundos de vale do relevo e da imagem. Os nomes dos rios vêm do IGAM.</p>
@@ -2761,7 +2763,7 @@
 
 <script src="js/temas-cores.js?v=21"></script>
 <script src="js/painel.js?v=26"></script>
-<script type="module">{const s=document.getElementById('v-mapa3d');let ok=false;const go=()=>{if(ok||!s.classList.contains('on'))return;ok=true;import('./js/maquete3d.js?v=19').then(m=>m.iniciar()).catch(e=>{const l=document.getElementById('m3Load');if(l)l.textContent='Não foi possível abrir a vista 3D neste navegador.';console.error(e);});};new MutationObserver(go).observe(s,{attributes:true,attributeFilter:['class']});go();}</script>
+<script type="module">{const s=document.getElementById('v-mapa3d');let ok=false;const go=()=>{if(ok||!s.classList.contains('on'))return;ok=true;import('./js/maquete3d.js?v=20').then(m=>m.iniciar()).catch(e=>{const l=document.getElementById('m3Load');if(l)l.textContent='Não foi possível abrir a vista 3D neste navegador.';console.error(e);});};new MutationObserver(go).observe(s,{attributes:true,attributeFilter:['class']});go();}</script>
 <script src="js/mineracao.js?v=3"></script>
 <script src="js/licenciamento.js?v=1"></script>
 <script src="js/arqueologia.js?v=2"></script>
