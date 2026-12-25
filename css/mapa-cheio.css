@@ -2,7 +2,7 @@
    --topo (altura do menu) vem de js/mapa-cheio.js. O botão de tela cheia do mapa esconde também o menu. */
 @media screen{
 body.mc-aberto{overflow:hidden}
-#v-mapa.on,#v-mapa3d.on{position:fixed;top:var(--topo,56px);left:0;right:0;bottom:0;margin:0;padding:0;display:grid;overflow:hidden;background:var(--surface-1);animation:none}
+#v-mapa.on,#v-mapa3d.on{position:fixed;top:var(--topo,56px);left:0;right:0;bottom:0;margin:0;padding:0;display:grid;overflow:hidden;overflow:clip;background:var(--surface-1);animation:none}
 body.wg-fullb #v-mapa.on,body.m3-fullb #v-mapa3d.on{top:0;z-index:1300}
 #v-mapa .wg,#v-mapa3d .m3{display:contents}
 #v-mapa .wg-mapw,#v-mapa3d .m3-view{grid-area:map;height:100%;min-height:0;min-width:0}
