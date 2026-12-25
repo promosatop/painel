@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="css/temas-partes.css?v=2">
 <link rel="stylesheet" href="css/clima.css?v=4">
 <link rel="stylesheet" href="css/identidade.css?v=6">
-<link rel="stylesheet" href="css/mapa-cheio.css?v=5">
+<link rel="stylesheet" href="css/mapa-cheio.css?v=6">
 <script type="importmap">{"imports":{"three":"./js/lib/three/three.module.js"}}</script>
 <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=3">
@@ -2234,19 +2234,82 @@
 
 <!-- VIZINHOS -->
 <section class="view" id="v-mapa">
-  <div class="wg-top"><h2>Mapa<span class="mc-l"> interativo do território</span></h2><div class="m3-seg" role="group" aria-label="Tipo de vista"><button type="button" aria-pressed="true">2D</button><button type="button" aria-pressed="false" data-goto="mapa3d">3D</button></div><button type="button" class="linkbtn lk" id="wgHelpBtn" aria-expanded="false" aria-controls="wgHelp">Como usar</button></div>
+  <aside class="mp" id="mpP" aria-label="Painel do mapa">
+    <div class="wg-top"><h2>Mapa</h2><div class="m3-seg" role="group" aria-label="Tipo de vista"><button type="button" id="mp2d" aria-pressed="true" data-goto="mapa">2D</button><button type="button" id="mp3d" aria-pressed="false" data-goto="mapa3d">3D</button></div><button type="button" class="linkbtn lk" id="wgHelpBtn" aria-expanded="false" aria-controls="wgHelp">Como usar</button></div>
+    <div id="mpAviso"></div>
+    <div class="wg-start" id="wgStart"></div>
+    <div class="mp-rol" id="mpRol">
+      <div class="mp-dh"><b>Camadas e fundo</b><button type="button" class="wg-btn" id="wgSideX">Fechar</button></div>
+      <div id="wgSide"></div>
+      <div class="mp-3d" id="m3Side">
+        <details class="mp-s"><summary><span>Só no 3D</span><small class="mp-n" id="m3SoN"></small></summary>
+          <ul class="m3-ovl" id="m3Ovl">
+            <li><label><input type="checkbox" id="m3_nomes"><span class="m3-ln" style="border-color:#1f5faf;border-style:dotted"></span>Nomes dos rios e córregos</label></li>
+            <li><label><input type="checkbox" id="m3_cor"><span class="m3-ln" style="border-color:#3fb6ff"></span>Córregos da Sede, com nome e fonte (vermelho: provavelmente coberto, estimativa)</label></li>
+            <li><label><input type="checkbox" id="m3_divisor"><span class="m3-ln" style="border-color:#141e3c"></span>Divisor de águas e área que drena para o município (contorno branco)</label></li>
+            <li><label><input type="checkbox" id="m3_ucs"><span class="m3-ln" style="border-color:#3ccf5a;box-shadow:0 0 0 1px #0b2410"></span>Contorno e nome das unidades de conservação</label></li>
+            <li><label><input type="checkbox" id="m3_urb"><span class="m3-sw" style="background:linear-gradient(90deg,#7a1410 50%,#f2992e 50%)"></span>Áreas urbanizadas: em 1985 (vinho) e novas até 2025 (laranja)</label></li>
+            <li><label><input type="checkbox" id="m3_uso"><span class="m3-sw" style="background:linear-gradient(90deg,#1f8d49 33%,#d6bc74 33% 66%,#9c0027 66%)"></span>Uso da terra por classe, 1985 e 2025 (MapBiomas)</label></li>
+            <li hidden><input type="checkbox" id="m3_rios" checked><input type="checkbox" id="m3_limite" checked><input type="checkbox" id="m3_subbacias"></li>
+          </ul>
+          <div id="m3Uso" hidden>
+        <div class="m3-seg" role="group" aria-label="Ano do MapBiomas"><button type="button" id="m3y2025" aria-pressed="true">2025</button><button type="button" id="m3y1985" aria-pressed="false">1985</button></div>
+        <div><button type="button" class="linkbtn lk" id="m3Todas">Todas</button> <button type="button" class="linkbtn lk" id="m3Nenhuma">Nenhuma</button></div>
+        <ul class="m3-cls" id="m3Cls"></ul>
+        <p class="m3-leg">Área no município em cada ano. Grade de 30 m, classes agrupadas como nos temas do painel.</p>
+      </div>
+          <p class="m3-leg" id="m3Dica"></p>
+          <h4 class="mp-g">Água e saneamento</h4>
+          <ul class="m3-ovl" id="m3Agua"></ul>
+          <p class="m3-leg">Pontos da Prefeitura (IDE-OP): sistemas da Saneouro (2023) e estações do IQA do IGAM (2024). Clique num ponto para ver o nome e os dados. Mais no tema <button class="linkbtn lk" type="button" data-goto="bacias">Rios e bacias</button>.</p>
+        </details>
+      </div>
+      <h3 class="mp-h">Fundo</h3>
+      <div class="mp-f mp-2d" id="wgBases"></div>
+      <div class="mp-f mp-3d" id="m3Fundo">
+        <button type="button" data-k="satelite" aria-pressed="true">Satélite</button>
+        <button type="button" data-k="relevo" aria-pressed="false">Altitude</button>
+        <button type="button" data-k="declividade" aria-pressed="false">Declividade</button>
+        <button type="button" data-k="bacias" aria-pressed="false">Bacias</button>
+        <button type="button" data-k="subbacias" aria-pressed="false">Sub-bacias</button>
+        <button type="button" data-k="neutro" aria-pressed="false">Relevo cinza</button>
+      </div>
+      <div class="m3-leg mp-3d" id="m3Leg"></div>
+      <details class="mp-s mp-3d"><summary><span>Ajustes do 3D e fontes</span></summary>
+        <h4 class="mp-g"><label for="m3Ex">Exagero vertical</label></h4>
+        <div class="m3-row"><input id="m3Ex" type="range" min="1" max="3" step="0.1" value="1.5"><span id="m3Exv">1,5×</span></div>
+        <p class="m3-leg">Em 1× as alturas estão na mesma escala das distâncias. O exagero ajuda a ler a serra, mas deixa as encostas mais íngremes do que são.</p>
+        <h4 class="mp-g">Satélite sobre o fundo</h4>
+        <div class="m3-sat"><label><input type="checkbox" id="m3Sat" checked> Mostrar</label><input type="range" id="m3SatOp" min="0" max="100" step="5" value="90" aria-label="Opacidade da imagem de satélite"><output id="m3SatV">90%</output></div>
+        <div class="m3-note">
+        <p><b>Relevo:</b> GEM-15, modelo digital de terreno de 15 m (Google, CC BY 4.0), reamostrado para 60 m na maquete e 30 m nas imagens. Falhas pequenas (0,4%, sobretudo cavas de mineração) preenchidas com o Copernicus GLO-30 (ESA). O relevo em volta da área estudada (cerca de 30 km além do recorte), que aparece mais apagado, é só o Copernicus GLO-30 em células de 300 m, para dar contexto.</p>
+        <p><b>Imagem de satélite (padrão):</b> CBERS-4A, câmera WPM, produto fundido de 2 m do Brazil Data Cube (INPE, CC BY 4.0), 4 cenas de 23 e 28 de julho de 2026, com as cores ajustadas ao Sentinel-2. Blocos de 16 e 8 m em toda a área e de 4 e 2 m dentro do município, carregados conforme a aproximação. No entorno, mosaico Sentinel-2 L2A (ESA, Copernicus), junho a agosto de 2026. Opacidade ajustável acima.</p>
+        <p><b>Uso da terra e área urbanizada:</b> MapBiomas, via IDE-Sisema, 30 m, anos 1985 e 2025.</p>
+        <p><b>Córregos da Sede:</b> traçados no GEM-15 de 15 m; nomes da Prefeitura (PMRR e ZAP 2024, IDE-OP), do IGAM, da ANA e de fontes históricas (1809 e 1888), ou "a confirmar"; trechos cobertos estimados pela imagem de 2 m. Detalhes no tema <button class="linkbtn lk" type="button" data-goto="bacias">Rios e bacias</button>, aba Córregos da Sede.</p>
+        <p><b>Rios e córregos:</b> traçados no GEM-15 de 15 m (Google, CC BY 4.0), pela direção do escoamento, a partir de 0,25 km² de área drenada; por isso seguem os fundos de vale do relevo e da imagem. Os nomes dos rios vêm do IGAM.</p>
+        <p><b>Siga a gota:</b> a partir do ponto escolhido, a água desce pelo relevo até o córrego mais próximo e segue a rede traçada pelo relevo até a borda do mapa. Os nomes do caminho vêm do IGAM e da ANA (só existem dentro do município). É uma estimativa para leitura do território: não considera canalizações, represas nem a água que evapora ou infiltra. O mapa pequeno, da borda até o mar, usa um traçado simplificado (Natural Earth).</p>
+        <p><b>Unidades de conservação:</b> IDE-Sisema (IEF e ICMBio; recorte no município em 11/12/2026) e Prefeitura de Ouro Preto (UCs municipais, IDE-OP 2026). Só a parte de cada UC dentro do município.</p>
+        <p><b>Bacias:</b> base ottocodificada IGAM 2021 (Portaria Igam nº 67/2021, CC BY 4.0), via IDE-Sisema. <b>Limite municipal:</b> FJP 2023, via IDE-OP (Prefeitura).</p>
+        <p><b>Recortes:</b> contorno branco = município mais toda a área que drena para ele (1.593 km²); área esmaecida = bacias vizinhas que recebem a água que sai de Ouro Preto.</p>
+        <p><b>Limite de uso:</b> serve para leitura do território e das bacias. Não serve para análises na escala do lote ou da rua.</p>
+        <p><b>Camadas do 2D sobre o relevo:</b> as mesmas fontes indicadas em cada camada. Imagens do Estado (IDE-Sisema) são pedidas ao servidor quando a camada é ligada.</p>
+      </div>
+      </details>
+    </div>
+  </aside>
   <div class="wg-help" id="wgHelp" hidden>
     <button type="button" class="wg-help-x" id="wgHelpX" aria-label="Fechar instruções">×</button>
     <ul>
+      <li><b>2D e 3D são o mesmo mapa:</b> as camadas ligadas, a ordem e a opacidade passam de um para o outro. No 3D, algumas camadas não aparecem; o painel avisa quais.</li>
       <li><b>O que vale num lugar:</b> busque um endereço, use "Onde estou" ou clique num ponto e escolha "Abrir a Ficha do Lugar". A ficha mostra zoneamento, tombamento, unidades de conservação, áreas de preservação, mineração, barragens e licenças por perto, pronta para imprimir ou compartilhar. É informativa: o que vale legalmente para um imóvel só a Prefeitura pode informar, por consulta prévia ou certidão.</li>
-      <li><b>Camadas:</b> ligue e desligue limites, mineração, conservação, água, risco e população, ou escolha um tema pronto. Clique nas feições para ver seus atributos.</li>
+      <li><b>Camadas:</b> use os atalhos sobre o mapa, digite o nome na busca ou abra um grupo em "Adicionar camada". Em "No mapa agora" ficam a legenda, a opacidade e a ordem de cada camada ligada. Clique nas feições para ver seus atributos.</li>
       <li><b>Antes e depois:</b> compare imagens de satélite de 2014 a 2026 com a cortina.</li>
       <li><b>Medir:</b> use a régua para medir distâncias (com o perfil do terreno) e áreas, e ver o que há dentro de uma área.</li>
       <li><b>Botões do mapa:</b> tela cheia (esconde também o menu do painel), "Onde estou", copiar o link da vista e "Ir para" a Sede ou um distrito. Ao clicar num ponto, "Para onde vai a água daqui?" mostra o caminho da água pelo relevo.</li>
       <li><b>Fontes:</b> algumas camadas são geradas pelo PromoSAT-OP a partir de bases públicas; as marcadas "via IDE-Sisema" vêm ao vivo do Sistema Estadual de Meio Ambiente e podem demorar a aparecer.</li>
     </ul>
   </div>
-  <div class="wg"><aside class="wg-side" id="wgSide"></aside><div class="wg-mapw"><div id="wgMap" role="region" aria-label="Mapa interativo de Ouro Preto"></div><div class="wg-leg" id="wgLeg"></div></div></div>
+  <div class="wg"><div class="wg-mapw"><div id="wgMap" role="region" aria-label="Mapa interativo de Ouro Preto"></div><div class="wg-leg" id="wgLeg"></div></div></div>
 </section>
 <section class="view" id="v-tempo">
   <h2>Máquina do tempo</h2>
@@ -2288,73 +2351,19 @@
     </ul>
     <div class="src"><span>MapBiomas, mapas anuais de 30 m, via IDE-Sisema; classes agrupadas e áreas calculadas pelo PromoSAT-OP. Endereços: IBGE (CNEFE 2022) e OpenStreetMap</span></div></div>
 </section>
-<section class="view" id="v-mapa3d">
-  <div class="wg-top"><h2>O território em 3D</h2><div class="m3-seg" role="group" aria-label="Tipo de vista"><button type="button" aria-pressed="false" data-goto="mapa">2D</button><button type="button" aria-pressed="true">3D</button></div></div>
+<section class="view" id="v-mapa3d" aria-label="O território em 3D">
   <div class="m3">
     <div class="m3-view" id="m3View">
       <div class="m3-load" id="m3Load">Carregando o relevo… <span id="m3Prog"></span></div>
       <canvas id="m3Canvas" aria-label="Maquete 3D do território; arraste para girar, role para aproximar"></canvas>
       <div class="m3-labels" id="m3Labels"></div><div class="m3-pins" id="m3Pins"></div>
-      <div class="m3-tools"><button id="m3Gota" type="button" aria-pressed="false" title="Siga a gota" aria-label="Siga a gota"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3s-6.5 7-6.5 11.5a6.5 6.5 0 0 0 13 0C18.5 10 12 3 12 3z"/></svg><span>Siga a gota</span></button><button id="m3Reset" type="button" title="Vista inicial" aria-label="Vista inicial"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.5V20h12V9.5"/></svg><span>Vista inicial</span></button><button id="m3Top" type="button" title="Vista de cima" aria-label="Vista de cima"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span>Vista de cima</span></button><button id="m3Tg" type="button" aria-pressed="true" title="Rótulos" aria-label="Rótulos"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h11M4 17h14"/></svg><span>Rótulos</span></button><button id="m3Full" type="button" aria-pressed="false" title="Tela cheia, sem o menu do painel" aria-label="Tela cheia, sem o menu do painel"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Tela cheia</span></button><button id="m3PerfB" type="button" aria-pressed="false" title="Perfil do terreno entre dois pontos" aria-label="Perfil do terreno entre dois pontos"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l5-8 4 4 4-7 5 11z"/></svg><span>Perfil</span></button><button id="m3Link" type="button" title="Copiar o link desta vista" aria-label="Copiar o link desta vista"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1-1"/></svg><span>Link</span></button><label class="m3-ir" title="Ir para um distrito"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Ir para…</span><select id="m3Ir" aria-label="Ir para um distrito"><option value="">Ir para…</option></select></label></div>
-      <button id="m3Lay" class="m3-laybtn" type="button" aria-expanded="false" aria-controls="m3Side"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Camadas</span></button>
+      <div class="m3-tools"><button id="m3Gota" type="button" aria-pressed="false" title="Siga a gota" aria-label="Siga a gota"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3s-6.5 7-6.5 11.5a6.5 6.5 0 0 0 13 0C18.5 10 12 3 12 3z"/></svg><span>Siga a gota</span></button><button id="m3Reset" type="button" title="Vista inicial" aria-label="Vista inicial"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.5V20h12V9.5"/></svg><span>Vista inicial</span></button><button id="m3Top" type="button" title="Vista de cima" aria-label="Vista de cima"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span>Vista de cima</span></button><button id="m3Tg" type="button" aria-pressed="true" title="Rótulos" aria-label="Rótulos"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h11M4 17h14"/></svg><span>Rótulos</span></button><button id="m3Full" type="button" aria-pressed="false" title="Tela cheia, sem o menu do painel" aria-label="Tela cheia, sem o menu do painel"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Tela cheia</span></button><button id="m3Gps" type="button" title="Onde estou" aria-label="Onde estou"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>Onde estou</span></button><button id="m3PerfB" type="button" aria-pressed="false" title="Perfil do terreno entre dois pontos" aria-label="Perfil do terreno entre dois pontos"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l5-8 4 4 4-7 5 11z"/></svg><span>Perfil</span></button><button id="m3Link" type="button" title="Copiar o link desta vista" aria-label="Copiar o link desta vista"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1-1"/></svg><span>Link</span></button><label class="m3-ir" title="Ir para um distrito"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Ir para…</span><select id="m3Ir" aria-label="Ir para um distrito"><option value="">Ir para…</option></select></label></div>
       <details class="m3-fleg" id="m3FLeg"><summary><span id="m3FLegT">Legenda</span></summary><div id="m3FLegB"></div></details>
       <div class="m3-perf" id="m3Perf" hidden><div class="m3-perfh"><b>Perfil do terreno</b><button type="button" id="m3PerfX" aria-label="Fechar o perfil">×</button></div><svg id="m3PerfS" viewBox="0 0 400 120" preserveAspectRatio="none" role="img" aria-label="Gráfico do perfil do terreno"></svg><div class="m3-perfe"><span id="m3PerfA">A</span><span id="m3PerfBz">B</span></div><p id="m3PerfT"></p></div>
+      <div class="m3-inf" id="m3Inf" role="region" aria-label="Dados do ponto" hidden></div>
       <div class="m3-nav"><div class="m3-scale" id="m3Scale" aria-hidden="true"><b></b><span></span></div><button type="button" class="m3-comp" id="m3Comp" title="Norte para cima" aria-label="Girar o mapa com o norte para cima"><svg id="m3CompS" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2.5l4.2 9.5H7.8z" fill="#c2531b"/><path d="M12 21.5L7.8 12h8.4z" fill="currentColor" opacity=".45"/></svg><span class="m3-n">N</span></button></div>
       <div class="m3-readout" id="m3RoBox"><div class="m3-rot"><span id="m3Readout">Arraste para girar, role ou faça pinça para aproximar. Clique no relevo para ver a altitude.</span><div class="m3-acts" id="m3Acts" hidden><button type="button" id="m3Agua2">Soltar uma gota aqui</button><button type="button" id="m3Fx">Ficha do Lugar →</button></div></div><button type="button" id="m3RoX" class="m3-rox" aria-label="Fechar esta mensagem" title="Fechar">×</button></div>
     </div>
-    <aside class="m3-side" id="m3Side">
-      <div class="m3-shead"><b>Camadas</b><button type="button" id="m3SheetX" aria-label="Fechar as camadas">Fechar</button></div>
-      <p class="m3-sub">Maquete digital do município e das bacias que o cercam.</p>
-      <h3>Imagem de satélite</h3>
-      <div class="m3-sat"><label><input type="checkbox" id="m3Sat" checked> Mostrar</label><input type="range" id="m3SatOp" min="0" max="100" step="5" value="90" aria-label="Opacidade da imagem de satélite"><output id="m3SatV">90%</output></div>
-      <p class="m3-note">CBERS-4A, câmera WPM (INPE), julho de 2026, pixel de 2 m. A imagem fica mais nítida conforme você aproxima. No entorno, Sentinel-2 (ESA). Diminua a opacidade para ver o fundo escolhido abaixo.</p>
-      <h3>Fundo</h3>
-      <div class="m3-lay" id="m3Fundo">
-        <button type="button" data-k="relevo" aria-pressed="false">Altitude</button>
-        <button type="button" data-k="declividade" aria-pressed="true">Declividade</button>
-        <button type="button" data-k="bacias" aria-pressed="false">Bacias: São Francisco e Doce</button>
-        <button type="button" data-k="subbacias" aria-pressed="false">Sub-bacias</button>
-        <button type="button" data-k="neutro" aria-pressed="false">Relevo neutro (cinza)</button>
-      </div>
-      <div class="m3-leg" id="m3Leg"></div>
-      <h3>Camadas por cima</h3>
-      <ul class="m3-ovl" id="m3Ovl">
-        <li><label><input type="checkbox" id="m3_rios" checked><span class="m3-ln" style="border-color:#2b93ff;box-shadow:0 0 0 1px #0a2a47"></span>Rios e córregos (traçados pelo relevo de 15 m; mais grossos conforme a área drenada)</label></li>
-        <li><label><input type="checkbox" id="m3_nomes"><span class="m3-ln" style="border-color:#1f5faf;border-style:dotted"></span>Nomes dos rios e córregos</label></li>
-        <li><label><input type="checkbox" id="m3_cor"><span class="m3-ln" style="border-color:#3fb6ff"></span>Córregos da Sede, com nome e fonte (vermelho: provavelmente coberto, estimativa)</label></li>
-        <li><label><input type="checkbox" id="m3_subbacias"><span class="m3-ln" style="border-color:#fff;box-shadow:0 0 0 1px #14202b"></span>Contorno e nome das sub-bacias</label></li>
-        <li><label><input type="checkbox" id="m3_divisor"><span class="m3-ln" style="border-color:#141e3c"></span>Divisor de águas e área que drena para o município (contorno branco)</label></li>
-        <li><label><input type="checkbox" id="m3_limite" checked><span class="m3-ln" style="border-color:#ffd21f"></span>Limite de Ouro Preto</label></li>
-        <li><label><input type="checkbox" id="m3_ucs"><span class="m3-ln" style="border-color:#3ccf5a;box-shadow:0 0 0 1px #0b2410"></span>Unidades de conservação (federais, estaduais, municipais e RPPNs)</label></li>
-        <li><label><input type="checkbox" id="m3_urb"><span class="m3-sw" style="background:linear-gradient(90deg,#7a1410 50%,#f2992e 50%)"></span>Áreas urbanizadas: em 1985 (vinho) e novas até 2025 (laranja)</label></li>
-        <li><label><input type="checkbox" id="m3_uso"><span class="m3-sw" style="background:linear-gradient(90deg,#1f8d49 33%,#d6bc74 33% 66%,#9c0027 66%)"></span>Uso da terra (MapBiomas)</label></li>
-      </ul>
-      <h3>Água e saneamento</h3>
-      <ul class="m3-ovl" id="m3Agua"></ul>
-      <p class="m3-leg">Pontos da Prefeitura (IDE-OP): sistemas da Saneouro (2023) e estações do IQA do IGAM (2024). Clique num ponto para ver o nome e os dados. Mais no tema <button class="linkbtn lk" type="button" data-goto="bacias">Rios e bacias</button>.</p>
-      <div id="m3Uso" hidden>
-        <div class="m3-seg" role="group" aria-label="Ano do MapBiomas"><button type="button" id="m3y2025" aria-pressed="true">2025</button><button type="button" id="m3y1985" aria-pressed="false">1985</button></div>
-        <div><button type="button" class="linkbtn lk" id="m3Todas">Todas</button> <button type="button" class="linkbtn lk" id="m3Nenhuma">Nenhuma</button></div>
-        <ul class="m3-cls" id="m3Cls"></ul>
-        <p class="m3-leg">Área no município em cada ano. Grade de 30 m, classes agrupadas como nos temas do painel.</p>
-      </div>
-      <p class="m3-leg" id="m3Dica"></p>
-      <h3><label for="m3Ex">Exagero vertical</label></h3>
-      <div class="m3-row"><input id="m3Ex" type="range" min="1" max="3" step="0.1" value="1.5"><span id="m3Exv">1,5×</span></div>
-      <p class="m3-leg">Em 1× as alturas estão na mesma escala das distâncias. O exagero ajuda a ler a serra, mas deixa as encostas mais íngremes do que são.</p>
-      <div class="m3-note">
-        <p><b>Relevo:</b> GEM-15, modelo digital de terreno de 15 m (Google, CC BY 4.0), reamostrado para 60 m na maquete e 30 m nas imagens. Falhas pequenas (0,4%, sobretudo cavas de mineração) preenchidas com o Copernicus GLO-30 (ESA). O relevo em volta da área estudada (cerca de 30 km além do recorte), que aparece mais apagado, é só o Copernicus GLO-30 em células de 300 m, para dar contexto.</p>
-        <p><b>Imagem de satélite (padrão):</b> CBERS-4A, câmera WPM, produto fundido de 2 m do Brazil Data Cube (INPE, CC BY 4.0), 4 cenas de 23 e 28 de julho de 2026, com as cores ajustadas ao Sentinel-2. Blocos de 16 e 8 m em toda a área e de 4 e 2 m dentro do município, carregados conforme a aproximação. No entorno, mosaico Sentinel-2 L2A (ESA, Copernicus), junho a agosto de 2026. Opacidade ajustável.</p>
-        <p><b>Uso da terra e área urbanizada:</b> MapBiomas, via IDE-Sisema, 30 m, anos 1985 e 2025.</p>
-        <p><b>Córregos da Sede:</b> traçados no GEM-15 de 15 m; nomes da Prefeitura (PMRR e ZAP 2024, IDE-OP), do IGAM, da ANA e de fontes históricas (1809 e 1888), ou "a confirmar"; trechos cobertos estimados pela imagem de 2 m. Detalhes no tema <button class="linkbtn lk" type="button" data-goto="bacias">Rios e bacias</button>, aba Córregos da Sede.</p>
-        <p><b>Rios e córregos:</b> traçados no GEM-15 de 15 m (Google, CC BY 4.0), pela direção do escoamento, a partir de 0,25 km² de área drenada; por isso seguem os fundos de vale do relevo e da imagem. Os nomes dos rios vêm do IGAM.</p>
-        <p><b>Siga a gota:</b> a partir do ponto escolhido, a água desce pelo relevo até o córrego mais próximo e segue a rede traçada pelo relevo até a borda do mapa. Os nomes do caminho vêm do IGAM e da ANA (só existem dentro do município). É uma estimativa para leitura do território: não considera canalizações, represas nem a água que evapora ou infiltra. O mapa pequeno, da borda até o mar, usa um traçado simplificado (Natural Earth).</p>
-        <p><b>Unidades de conservação:</b> IDE-Sisema (IEF e ICMBio; recorte no município em 11/12/2026) e Prefeitura de Ouro Preto (UCs municipais, IDE-OP 2026). Só a parte de cada UC dentro do município.</p>
-        <p><b>Bacias:</b> base ottocodificada IGAM 2021 (Portaria Igam nº 67/2021, CC BY 4.0), via IDE-Sisema. <b>Limite municipal:</b> FJP 2023, via IDE-OP (Prefeitura).</p>
-        <p><b>Recortes:</b> contorno branco = município mais toda a área que drena para ele (1.593 km²); área esmaecida = bacias vizinhas que recebem a água que sai de Ouro Preto.</p>
-        <p><b>Limite de uso:</b> serve para leitura do território e das bacias. Não serve para análises na escala do lote ou da rua.</p>
-      </div>
-    </aside>
   </div>
 </section>
 
@@ -2748,7 +2757,7 @@
 
 <script src="js/temas-cores.js?v=21"></script>
 <script src="js/painel.js?v=26"></script>
-<script type="module">{const s=document.getElementById('v-mapa3d');let ok=false;const go=()=>{if(ok||!s.classList.contains('on'))return;ok=true;import('./js/maquete3d.js?v=17').then(m=>m.iniciar()).catch(e=>{const l=document.getElementById('m3Load');if(l)l.textContent='Não foi possível abrir a vista 3D neste navegador.';console.error(e);});};new MutationObserver(go).observe(s,{attributes:true,attributeFilter:['class']});go();}</script>
+<script type="module">{const s=document.getElementById('v-mapa3d');let ok=false;const go=()=>{if(ok||!s.classList.contains('on'))return;ok=true;import('./js/maquete3d.js?v=18').then(m=>m.iniciar()).catch(e=>{const l=document.getElementById('m3Load');if(l)l.textContent='Não foi possível abrir a vista 3D neste navegador.';console.error(e);});};new MutationObserver(go).observe(s,{attributes:true,attributeFilter:['class']});go();}</script>
 <script src="js/mineracao.js?v=3"></script>
 <script src="js/licenciamento.js?v=1"></script>
 <script src="js/arqueologia.js?v=2"></script>
@@ -2756,8 +2765,8 @@
 <script src="js/conhecimento.js?v=4"></script>
 <script src="js/relevo2d.js?v=1"></script>
 <script src="js/compartilhar.js?v=3"></script>
-<script src="js/mapa-cheio.js?v=1"></script>
-<script src="js/webgis.js?v=98"></script>
+<script src="js/mapa-cheio.js?v=2"></script>
+<script src="js/webgis.js?v=99"></script>
 <script src="js/participe.js?v=3"></script>
 <script src="js/sobre.js?v=23"></script>
 <script src="js/atrativos.js?v=10"></script>

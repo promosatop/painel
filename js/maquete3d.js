@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import {OrbitControls} from './lib/three/OrbitControls.js';
 import {criarGota} from './gota3d.js?v=1';
+import {criarEspelho} from './camadas3d.js?v=1';
 import {Line2} from './lib/three/lines/Line2.js';
 import {LineGeometry} from './lib/three/lines/LineGeometry.js';
 import {LineMaterial} from './lib/three/lines/LineMaterial.js';
@@ -40,7 +41,7 @@ const utm2ll=(x,y)=>{const Mm=(y-10000000)/UK0, mu=Mm/(UA*(1-UE2/4-3*UE2**2/64-5
  const lon=UL0+(D-(1+2*T1+C1)*D**3/6+(5-2*C1+28*T1-3*C1*C1+8*UEP+24*T1*T1)*D**5/120)/Math.cos(p1); return [lat*180/Math.PI, lon*180/Math.PI];};
 
 export async function iniciar(){
- const view=$('m3View'), prog=$('m3Prog'); let linkAt=-1e9;
+ const view=$('m3View'), prog=$('m3Prog'), sec=$('v-mapa3d'); let linkAt=-1e9;
  const M=await (await fetch(P+'meta.json?v=2')).json();
  const L=await (await fetch(P+'rotulos.json?v=3')).json();
  const CL=await (await fetch(P+'uso_classes.json')).json();
@@ -118,18 +119,16 @@ export async function iniciar(){
   const alvo=kmpx*90, n=NICE.reduce((b,v)=>v<=alvo?v:b,NICE[0]), px=Math.round(n/kmpx), k=n+'|'+px; if(k===escK)return; escK=k;
   const sc=$('m3Scale'); sc.firstChild.style.width=px+'px'; sc.lastChild.textContent=n<1?Math.round(n*1000)+' m':n.toLocaleString('pt-BR')+' km';};
  const bussola=()=>{$('m3CompS').style.transform=`rotate(${ctl.getAzimuthalAngle()*180/Math.PI}deg)`;};
- // celular: tela cheia (sem a API de tela cheia, que o iPhone não tem) e camadas em gaveta sobre o mapa
- const m3=view.parentElement, mob=matchMedia('(max-width:860px)');
- const cheia=on=>{m3.classList.toggle('m3-full',on); $('m3Full').setAttribute('aria-pressed',on); $('m3Full').setAttribute('aria-label',on?'Mostrar o menu do painel':'Tela cheia, sem o menu do painel'); $('m3Full').title=$('m3Full').getAttribute('aria-label'); document.body.classList.toggle('m3-fullb',on); if(!on)gaveta(false);};
- const gaveta=on=>{if(on===m3.classList.contains('m3-sheet'))return; m3.classList.toggle('m3-sheet',on); $('m3Lay').setAttribute('aria-expanded',on); if(on)$('m3SheetX').focus({preventScroll:true});};
- $('m3Full').onclick=()=>cheia(!m3.classList.contains('m3-full')); $('m3Lay').onclick=()=>gaveta(true); $('m3SheetX').onclick=()=>{gaveta(false); $('m3Lay').focus({preventScroll:true});};
- addEventListener('keydown',e=>{if(e.key!=='Escape')return; if(m3.classList.contains('m3-sheet'))gaveta(false); else if(m3.classList.contains('m3-full'))cheia(false);});
- mob.addEventListener('change',()=>{if(!mob.matches)gaveta(false);});
+ // tela cheia sem a API de tela cheia, que o iPhone não tem
+ const m3=view.parentElement;
+ const cheia=on=>{m3.classList.toggle('m3-full',on); $('m3Full').setAttribute('aria-pressed',on); $('m3Full').setAttribute('aria-label',on?'Mostrar o menu do painel':'Tela cheia, sem o menu do painel'); $('m3Full').title=$('m3Full').getAttribute('aria-label'); document.body.classList.toggle('m3-fullb',on);};
+ $('m3Full').onclick=()=>cheia(!m3.classList.contains('m3-full'));
+ addEventListener('keydown',e=>{if(e.key!=='Escape')return; if(m3.classList.contains('m3-full')&&!$('mpRol').classList.contains('open'))cheia(false);});
  $('m3RoX').onclick=()=>{$('m3RoBox').hidden=true;};
  new MutationObserver(()=>{$('m3RoBox').hidden=false;}).observe($('m3Readout'),{childList:true,characterData:true,subtree:true});
 
  // composição das imagens: fundo + camadas por cima
- const on=CL.map(()=>true); let ano='2025', fundo='relevo';
+ const on=CL.map(()=>true); let ano='2025', fundo='neutro';
  const cache={}, dataCache={};
  const img=async u=>cache[u]||(cache[u]=await createImageBitmap(await (await fetch(P+u)).blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'}));
  const data=async u=>{ if(dataCache[u])return dataCache[u]; const b=await img(u); const c=document.createElement('canvas'); c.width=b.width; c.height=b.height; const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(b,0,0); return dataCache[u]=x.getImageData(0,0,b.width,b.height).data;};
@@ -295,16 +294,20 @@ export async function iniciar(){
  $('m3Todas').onclick=()=>setAll(true); $('m3Nenhuma').onclick=()=>setAll(false);
  const setAno=a=>{ano=a; $('m3y2025').setAttribute('aria-pressed',a==='2025'); $('m3y1985').setAttribute('aria-pressed',a==='1985'); kms(); paint();};
  $('m3y2025').onclick=()=>setAno('2025'); $('m3y1985').onclick=()=>setAno('1985');
- const dica=()=>{$('m3Dica').textContent=(chk('m3_uso')||chk('m3_urb'))&&fundo!=='neutro'?'Dica: com o fundo "Relevo neutro" as cores do MapBiomas ficam mais fáceis de ler.':'';};
- const fleg=()=>{const [t,h]=FLEG[fundo], o=[chk('m3_limite')&&ln('#ffd21f','Limite de Ouro Preto','box-shadow:0 1px 0 #1a1405'),(chk('m3_subbacias')||fundo==='subbacias')&&ln('#fff','Sub-bacias','box-shadow:0 0 0 1px #14202b'),chk('m3_rios')&&ln('#2b93ff','Rios','box-shadow:0 0 0 1px #0a2a47'),chk('m3_ucs')&&ln('#3ccf5a','Unidades de conservação','box-shadow:0 0 0 1px #0b2410'),chk('m3_cor')&&ln('#2fa8ff','Córregos com nome')+ln('#ff2d2d','Provavelmente cobertos')].filter(Boolean).join('');
-  $('m3FLegT').textContent=t; $('m3FLegB').innerHTML=h+(o?(h?'<hr>':'')+'<ul>'+o+'</ul>':'');};
+ const dica=()=>{$('m3Dica').textContent=(chk('m3_uso')||chk('m3_urb'))&&(fundo!=='neutro'||satCobre())?'Dica: com o fundo "Relevo cinza" as cores do MapBiomas ficam mais fáceis de ler.':'';};
+ const fleg=()=>{const [t,h]=satCobre()?['Legenda','']:FLEG[fundo], n=$('m3Ovl').querySelectorAll('li:not([hidden]) input:checked').length+$('m3Agua').querySelectorAll('input:checked').length; $('m3SoN').textContent=n?n+' ligada'+(n>1?'s':''):''; const o=[chk('m3_limite')&&ln('#ffd21f','Limite de Ouro Preto','box-shadow:0 1px 0 #1a1405'),(chk('m3_subbacias')||fundo==='subbacias')&&ln('#fff','Sub-bacias','box-shadow:0 0 0 1px #14202b'),chk('m3_rios')&&ln('#2b93ff','Rios','box-shadow:0 0 0 1px #0a2a47'),chk('m3_ucs')&&ln('#3ccf5a','Unidades de conservação','box-shadow:0 0 0 1px #0b2410'),chk('m3_cor')&&ln('#2fa8ff','Córregos com nome')+ln('#ff2d2d','Provavelmente cobertos')].filter(Boolean).join('');
+  $('m3FLeg').hidden=satCobre()&&!n; $('m3FLegT').textContent=t; $('m3FLegB').innerHTML=h+(o?(h?'<hr>':'')+'<ul>'+o+'</ul>':'');};
  if(matchMedia('(max-width:860px)').matches)$('m3FLeg').open=false;
- const setFundo=k=>{fundo=k; document.querySelectorAll('#m3Fundo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k)); $('m3Leg').innerHTML=LEG[k]; dica(); fleg(); paint();};
- $('m3Fundo').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; setFundo(b.dataset.k);});
- let satT=0; $('m3SatOp').addEventListener('input',e=>{$('m3SatV').textContent=e.target.value+'%'; if(!chk('m3Sat'))$('m3Sat').checked=true; clearTimeout(satT); satT=setTimeout(paint,60);});
- $('m3Sat').addEventListener('change',paint);
+ // o satélite é um fundo como os outros; por baixo dele fica o relevo cinza, mais leve que a declividade. A mistura dos dois está em "Ajustes do 3D"
+ const satCobre=()=>satA()>=.6;
+ const marcaFundo=()=>{const k=satCobre()?'satelite':fundo; document.querySelectorAll('#m3Fundo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k)); $('m3Leg').innerHTML=satCobre()?'':LEG[fundo]; dica(); fleg();};
+ const setFundo=k=>{fundo=k; marcaFundo(); paint();};
+ const setSat=v=>{$('m3Sat').checked=v>0; if(v>0)$('m3SatOp').value=v; $('m3SatV').textContent=$('m3SatOp').value+'%';};
+ $('m3Fundo').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; if(b.dataset.k==='satelite'){setSat(90); setFundo('neutro');} else{setSat(0); setFundo(b.dataset.k);}});
+ let satT=0; $('m3SatOp').addEventListener('input',e=>{$('m3SatV').textContent=e.target.value+'%'; if(!chk('m3Sat'))$('m3Sat').checked=true; marcaFundo(); clearTimeout(satT); satT=setTimeout(paint,60);});
+ $('m3Sat').addEventListener('change',()=>{marcaFundo(); paint();});
  $('m3Ovl').addEventListener('change',fleg);
- $('m3Ovl').addEventListener('change',e=>{ if(e.target.id==='m3_cor'){corregos(e.target.checked); return;} if(e.target.id==='m3_ucs'){ucs(e.target.checked); return;} if(e.target.id==='m3_uso'){$('m3Uso').hidden=!e.target.checked; if(e.target.checked&&fundo==='relevo'){setFundo('neutro');return;}} dica(); paint();});
+ $('m3Ovl').addEventListener('change',e=>{ if(e.target.id==='m3_cor'){corregos(e.target.checked); return;} if(e.target.id==='m3_ucs'){ucs(e.target.checked); return;} if(e.target.id==='m3_uso'){$('m3Uso').hidden=!e.target.checked; } dica(); paint();});
  let ex=1.5; const setEx=v=>{ex=v; grp.scale.y=v; $('m3Exv').textContent=v.toFixed(1).replace('.',',')+'×';};
  $('m3Ex').addEventListener('input',e=>setEx(+e.target.value)); setEx(1.5);
 
@@ -354,7 +357,7 @@ export async function iniciar(){
    d.title=n; d.setAttribute('aria-label',n); d.onclick=()=>{ro.textContent=`${c.nome.replace(/ \(.*\)$/,'')}: ${n}${det?' · '+det:''}`;}; pinBox.appendChild(d);
    const dentro=X>M.x0&&X<M.x1&&Y>M.y0&&Y<M.y1; pins.push({d,c:c.id,v:new THREE.Vector3(wx(X),(dentro?zMesh(X,Y):(ezat(X,Y)-base)*km)+0.015,wz(Y))});}});
  const agOn=new Set();
- $('m3Agua').addEventListener('change',e=>{const k=e.target.dataset.ag; if(!k)return; e.target.checked?agOn.add(k):agOn.delete(k);
+ $('m3Agua').addEventListener('change',e=>{const k=e.target.dataset.ag; if(!k)return; e.target.checked?agOn.add(k):agOn.delete(k); fleg();
   pins.forEach(o=>{if(o.c===k)o.d.hidden=!e.target.checked;});
   if(e.target.checked)ro.textContent='Clique num ponto para ver o nome e os dados. Fonte: '+AG.fontes+'.';});
  $('m3Tg').onclick=()=>{showL=!showL; $('m3Tg').setAttribute('aria-pressed',showL); box.style.display=showL?'':'none';};
@@ -388,11 +391,24 @@ export async function iniciar(){
   if(hit.object===outer){const X=E.x0+hit.uv.x*E.W*E.res, Y=E.y1-(1-hit.uv.y)*E.H*E.res; ro.textContent=`Fora da área estudada. Altitude: cerca de ${Math.round(ezat(X,Y)).toLocaleString('pt-BR')} m (Copernicus, células de 300 m)`; return;}
   if(GOTA.esperando()){GOTA.soltar(M.x0+hit.uv.x*(M.W-1)*M.res,M.y1-(1-hit.uv.y)*(M.H-1)*M.res); return;}
   const i=Math.round(hit.uv.x*(M.W-1)), j=Math.round((1-hit.uv.y)*(M.H-1));
+  if(!perfOn)ESP.clique(e.clientX-rc.left,e.clientY-rc.top,M.x0+hit.uv.x*(M.W-1)*M.res,M.y1-(1-hit.uv.y)*(M.H-1)*M.res);
   if(perfOn){const P2=[M.x0+hit.uv.x*(M.W-1)*M.res, M.y1-(1-hit.uv.y)*(M.H-1)*M.res];
    if(!pA){pA=P2; pfMarca(P2[0],P2[1],'A'); ro.textContent='Perfil do terreno: agora toque no ponto final (B).';}
    else{pfMarca(P2[0],P2[1],'B'); perfil(pA,P2); perfModo(false); $('m3PerfB').setAttribute('aria-pressed',false); ro.textContent='Perfil pronto. Para medir outro, toque de novo no botão do perfil.';}
    return;}
   const sb=subDe(M.x0+i*M.res,M.y1-j*M.res), Xc=M.x0+hit.uv.x*(M.W-1)*M.res, Yc=M.y1-(1-hit.uv.y)*(M.H-1)*M.res; ro.textContent=`Altitude neste ponto: cerca de ${Math.round(zat(i,j)).toLocaleString('pt-BR')} m (GEM-15, média em células de 60 m)`+(sb?` · ${sb}`:'')+corPerto(Xc,Yc)+ucDe(Xc,Yc); acao=[Xc,Yc];});
+ // camadas do painel único (js/webgis.js) aplicadas sobre o relevo: ver js/camadas3d.js
+ const ESP=criarEspelho({THREE,g,grp,ren,cam,ctl,view,M,Wm:(M.W-1)*M.res,Hm:(M.H-1)*M.res,wx,wz,zM,ex:()=>ex,ll2utm,utm2ll,dentroPol,aviso:t=>{ro.textContent=t;}});
+ const PARES=[['lim','m3_limite'],['rv','m3_rios'],['bac','m3_subbacias']]; let pend=null, estreou=false;
+ const espelha=()=>{const P2=window.PSMapa; if(!P2)return; if(pend){const f=pend; pend=null; f(P2);} PARES.forEach(([a,b])=>{$(b).checked=P2.tem(a);}); contornos(); fleg(); if(sec.classList.contains('on'))ESP.refaz();};
+ const noPronto=f=>{if(window.PSMapa){f(window.PSMapa); espelha();} else pend=f;};
+ document.addEventListener('pscamadas',espelha);
+ // ir a um endereço, ponto ou distrito escolhido na busca
+ let alvo=null; const marcaAlvo=(X,Y,t)=>{if(!alvo){const d=document.createElement('div'); d.className='m3-lb m3-sede m3-alvo'; box.appendChild(d); alvo={d,k:'alvo',p:-2,v:new THREE.Vector3()}; lab.unshift(alvo);} alvo.d.textContent=t; alvo.w=0; alvo.v.set(wx(X),zM(X,Y)+0.03,wz(Y));};
+ document.addEventListener('psvai',e=>{const q=e.detail; if(q.distrito){const o=DST.find(x=>q.distrito==='Sede'?x.k==='sede':x.n===q.distrito); if(o){voar(o.x,o.y,o.k==='sede'?10:12); ro.textContent=o.n+'.'; return;}}
+  const [X,Y]=ll2utm(q.la,q.lo); if(!(X>M.x0&&X<M.x1&&Y>M.y0&&Y<M.y1)){ro.textContent='Este ponto fica fora da área do mapa.'; return;}
+  paraGiro(); voar(X,Y,q.distrito?12:3.5); marcaAlvo(X,Y,q.nome||q.distrito||'Ponto escolhido'); ro.textContent=(q.nome||'Ponto escolhido')+`. Altitude: cerca de ${Math.round(zb(X,Y)).toLocaleString('pt-BR')} m.`; acao=[X,Y];});
+ $('m3Gps').onclick=()=>{if(window.PSMapa)window.PSMapa.onde($('m3Gps'));};
  // ações do ponto clicado: Ficha do Lugar (no 2D) e caminho da água
  let acao=null, pto=null; new MutationObserver(()=>{$('m3Acts').hidden=!acao; pto=acao; acao=null;}).observe(ro,{childList:true,characterData:true,subtree:true});
  $('m3Fx').onclick=()=>{if(!pto)return; const [la,lo]=utm2ll(pto[0],pto[1]); location.hash=`#mapa?c=${la.toFixed(5)},${lo.toFixed(5)},16&f=${la.toFixed(5)},${lo.toFixed(5)}`;};
@@ -403,10 +419,9 @@ export async function iniciar(){
  const GOTA=criarGota({THREE,cam,ctl,view,scene,M,wx,wz,zM,altBase:base,ex:()=>ex,caminho:caminhoAgua,trilha,limpaTrilha:limpaAg,agua:AG,ll2utm,utm2ll,lugares:DST,limite:LIMV,dentroPol,enquadrar});
  const size=()=>{const w=view.clientWidth,h=view.clientHeight; if(!w||!h)return; ren.setSize(w,h,false); linMats.forEach(m=>m.resolution.set(w,h)); cam.aspect=w/h; cam.updateProjectionMatrix();};
  new ResizeObserver(size).observe(view); size(); home();
- setFundo('declividade'); setTimeout(()=>{const l=$('m3Load'); if(l)l.remove();},9000); // sai quando as camadas ficam prontas (paint); 9 s é o limite
+ setFundo('neutro'); setTimeout(()=>{const l=$('m3Load'); if(l)l.remove();},9000); // sai quando as camadas ficam prontas (paint); 9 s é o limite
  const v3=new THREE.Vector3();
- const sec=$('v-mapa3d');
- // abertura: na primeira visita, a câmera desce do alto até uma vista oblíqua da serra e gira devagar até o primeiro toque
+  // abertura: na primeira visita, a câmera desce do alto até uma vista oblíqua da serra e gira devagar até o primeiro toque
  const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const vistaSerra=()=>cam.aspect<1?{g:new THREE.Vector3(3,0.5,2),p:new THREE.Vector3(27,74,102)}:{g:new THREE.Vector3(3,0.6,0),p:new THREE.Vector3(23,17,50).multiplyScalar(Math.max(1,1.3/cam.aspect))};
  $('m3Reset').onclick=()=>{const o=vistaSerra(); voo={t0:performance.now(),ms:calmo?1:1400,p0:cam.position.clone(),g0:ctl.target.clone(),g1:o.g,p1:o.p};};
@@ -432,7 +447,7 @@ export async function iniciar(){
  const OVL=[...$('m3Ovl').querySelectorAll('input[id^="m3_"]')];
  $('m3Link').onclick=async()=>{const t=ctl.target, p=cam.position, sa=chk('m3Sat')?$('m3SatOp').value:'0';
   const ls=OVL.filter(i=>i.checked).map(i=>i.id.slice(3)).concat([...$('m3Agua').querySelectorAll('input:checked')].map(i=>'a.'+i.dataset.ag));
-  const h=`#mapa3d?v=${[t.x,t.y,t.z,p.x,p.y,p.z].map(n=>n.toFixed(2)).join(',')}&f=${fundo}&s=${sa}&l=${ls.join(',')}&e=${ex.toFixed(1)}`;
+  const h=`#mapa3d?v=${[t.x,t.y,t.z,p.x,p.y,p.z].map(n=>n.toFixed(2)).join(',')}&f=${fundo}&s=${sa}&l=${ls.join(',')}&e=${ex.toFixed(1)}`+(window.PSMapa?'&m='+(PSMapa.tem('dis')?['dis']:[]).concat(PSMapa.ativas().filter(o=>o.id!=='rv'&&o.id!=='bac').map(o=>o.id+(o.L.ano&&o.L.ano!==2025?'~'+o.L.ano:'')+(o.vis<1?'.'+Math.round(o.vis*100):''))).join(','):'');
   try{history.replaceState(null,'',h);}catch(e){} const url=location.origin+location.pathname+h;
   try{await navigator.clipboard.writeText(url); ro.textContent='Link desta vista copiado. Quem abrir o link verá o mesmo ângulo e as mesmas camadas.';}
   catch(e){ro.textContent='Copie o link desta vista: '+url;}};
@@ -443,12 +458,17 @@ export async function iniciar(){
   const v=q.v.split(',').map(Number); if(v.length!==6||!v.every(isFinite))return false;
   if(q.l!=null){const L2=new Set(q.l.split(',').filter(Boolean));
    OVL.forEach(inp=>{const on=L2.has(inp.id.slice(3)); if(inp.checked!==on){inp.checked=on; inp.dispatchEvent(new Event('change',{bubbles:true}));}});
-   $('m3Agua').querySelectorAll('input[data-ag]').forEach(inp=>{const on=L2.has('a.'+inp.dataset.ag); if(inp.checked!==on){inp.checked=on; inp.dispatchEvent(new Event('change',{bubbles:true}));}});}
-  if(q.s!=null&&isFinite(+q.s)){const sv=Math.max(0,Math.min(100,+q.s)); $('m3Sat').checked=sv>0; if(sv>0){$('m3SatOp').value=sv; $('m3SatV').textContent=sv+'%';}}
+   $('m3Agua').querySelectorAll('input[data-ag]').forEach(inp=>{const on=L2.has('a.'+inp.dataset.ag); if(inp.checked!==on){inp.checked=on; inp.dispatchEvent(new Event('change',{bubbles:true}));}});
+   const quer=(q.m||'dis').split(',').filter(Boolean).map(x=>{const a=x.split('.'), b=a[0].split('~'); return {id:b[0],ano:+b[1]||0,v:+a[1]||100};});
+   estreou=true; noPronto(P2=>{const ids=quer.map(o=>o.id); P2.ativas().forEach(o=>{if(!ids.includes(o.id))P2.liga(o.id,false);}); P2.liga('dis',ids.includes('dis')); PARES.forEach(([a,b])=>P2.liga(a,L2.has(b.slice(3))));
+    quer.forEach(o=>{if(o.id==='dis')return; if(o.ano)P2.ano(o.id,o.ano); P2.liga(o.id,true); if(o.v<100)P2.opacidade(o.id,o.v);}); P2.ordem([...ids.filter(k=>k!=='dis'),...P2.ativas().map(o=>o.id).filter(k=>!ids.includes(k))]);});}
+  if(q.s!=null&&isFinite(+q.s)){const sv=Math.max(0,Math.min(100,+q.s)); setSat(sv);}
   if(q.e&&isFinite(+q.e)){const e=Math.max(1,Math.min(3,+q.e)); $('m3Ex').value=e; setEx(e);}
-  if(q.f&&FLEG[q.f])setFundo(q.f); else paint();
+  setFundo(q.f&&FLEG[q.f]&&!(q.f==='declividade'&&satCobre())?q.f:fundo);
   ctl.target.set(v[0],v[1],v[2]); cam.position.set(v[3],v[4],v[5]); ctl.update(); return true;};
  new MutationObserver(()=>{if(sec.classList.contains('on')){if(!aplicaLink())aplica2d(); pedidoCor();}}).observe(sec,{attributes:true,attributeFilter:['class']}); if(!aplicaLink())aplica2d(); pedidoCor();
+ // primeira visita direta ao 3D: rios ligados; vindo do 2D, valem as camadas que já estavam lá
+ if(!estreou&&!(window.PSMapa&&!window.PSMapa.inicio3d))noPronto(P2=>P2.liga('rv',true)); espelha();
  addEventListener('hashchange',()=>{if(sec.classList.contains('on'))aplicaLink();});
  ren.setAnimationLoop(()=>{ if(!sec.classList.contains('on'))return; // parado quando a vista está fechada
   if(voo){const u=Math.min(1,Math.max(0,performance.now()-voo.t0)/(voo.ms||700)), e=u<.5?2*u*u:1-(-2*u+2)**2/2; ctl.enableDamping=false; cam.position.lerpVectors(voo.p0,voo.p1,e); ctl.target.lerpVectors(voo.g0,voo.g1,e); if(u>=1){voo=null; queueMicrotask(()=>{ctl.enableDamping=true;});}}
@@ -458,12 +478,12 @@ export async function iniciar(){
   if(d15){d15.visible=fundo==='declividade'; if(d15U)d15U.sa.value=satA();}
   { const f=view.clientWidth<600?0.6:1; rioC[0].forEach(o=>o.visible=dd<45*f); rioC[1].forEach(o=>o.visible=dd<(f<1?100:58)); } // córregos pequenos aparecem ao aproximar
   fog.near=Math.max(48,dd*0.85); fog.far=Math.max(118,dd*1.75); ceu.position.copy(cam.position);
-  const tn=performance.now(); if(tn-tick>250){tick=tn; escolher();} ren.render(scene,cam);
+  const tn=performance.now(); if(tn-tick>250){tick=tn; escolher(); ESP.quadro(dd);} ren.render(scene,cam);
   if(agOn.size){const w=ren.domElement.clientWidth,h=ren.domElement.clientHeight;
    for(const o of pins){if(!agOn.has(o.c))continue; v3.copy(o.v); v3.y*=ex; v3.project(cam); const vis=v3.z<1&&Math.abs(v3.x)<1.02&&Math.abs(v3.y)<1.02;
     o.d.style.display=vis?'':'none'; if(vis){o.d.style.left=((v3.x+1)/2*w)+'px'; o.d.style.top=((1-v3.y)/2*h)+'px';}}}
   if(showL){const w=ren.domElement.clientWidth,h=ren.domElement.clientHeight, vr=view.getBoundingClientRect(), taken=[], peq=w<600;
-   for(const el of [view.querySelector('.m3-tools'),$('m3RoBox'),$('m3Lay'),$('m3FLeg'),view.querySelector('.m3-nav'),$('m3Perf'),view.querySelector('.m3-gt')]){const r=el.getBoundingClientRect(); if(r.width)taken.push([r.left-vr.left-4,r.top-vr.top-4,r.right-vr.left+4,r.bottom-vr.top+4]);}
+   for(const el of [view.querySelector('.m3-tools'),$('m3RoBox'),$('wgAt'),$('wgFab'),$('wgStart'),$('m3FLeg'),view.querySelector('.m3-nav'),$('m3Perf'),view.querySelector('.m3-gt')]){if(!el)continue; const r=el.getBoundingClientRect(); if(r.width)taken.push([r.left-vr.left-4,r.top-vr.top-4,r.right-vr.left+4,r.bottom-vr.top+4]);}
    const vS=fundo==='subbacias'||chk('m3_subbacias'), vR=chk('m3_nomes'), vC=chk('m3_cor');
    for(const o of lab){v3.copy(o.v); v3.y*=ex; v3.project(cam); let vis=(o.k!=='sub'||(vS&&(fundo==='subbacias'||cam.position.distanceTo(o.v)<75)))&&(o.k!=='rio'||vR)&&(o.k!=='cor'||(vC&&cam.position.distanceTo(o.v)<25))&&(o.k!=='pf'||true)&&(o.k!=='uc'||(gUc.visible&&cam.position.distanceTo(o.v)<70))&&cam.position.distanceTo(o.v)<(peq&&o.p>=2?60:300)&&v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05;
     if(vis&&(!o.w||o.pq!==peq)){o.d.style.display=''; o.w=o.d.offsetWidth||120; o.hh=o.d.offsetHeight||22; o.pq=peq;}
