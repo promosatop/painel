@@ -32,9 +32,13 @@ function graficos(){
   TABLES.clUr=function(){return tableHTML(['Hora'].concat(S.map(function(s){return s.name+' (%)';})),hs.map(function(h){return [h+'h'].concat(S.map(function(s){return nf(s.values[h],0);}));}));};
  }).catch(falha('clUr'));
  get('clima_ouro_branco_mes.csv').then(function(T){
+  var mx=Math.max.apply(null,T.map(function(r){return +r.maxima_media_c;})),C=[['maxima_media_c','b-barro'],['minima_media_c','b-azul']];
+  $('clTemp').innerHTML='<div class="legend b1-lg"><span><i class="b-barro"></i>Média das máximas</span><span><i class="b-azul"></i>Média das mínimas</span></div><div class="cl-tp" role="img" aria-label="'+T.map(function(r){return MES[r.mes-1]+': máxima '+nf(+r.maxima_media_c,1)+', mínima '+nf(+r.minima_media_c,1);}).join('; ')+'">'+T.map(function(r){
+   return '<div class="m"><div class="p">'+C.map(function(c){return '<span class="b" style="--v:'+(r[c[0]]/mx).toFixed(4)+'"><i class="'+c[1]+'"></i><em>'+nf(+r[c[0]],1)+'</em></span>';}).join('')+'</div><b>'+MES[r.mes-1]+'</b></div>';}).join('')+'</div>';
+  TABLES.clTemp=function(){return TABLES.clAmp();};
   hbar('clAmp',{items:T.map(function(r){return {label:MES[r.mes-1],v:+r.diferenca_media_c,color:+r.mes>=7&&+r.mes<=9?'--s1':'--axis',r:r};}),fmt:function(d){return nf(d.v,1);},tip:function(d){return '<b>'+d.label+'</b><br>de '+nf(+d.r.minima_media_c,1)+' a '+nf(+d.r.maxima_media_c,1)+' °C';}});
   TABLES.clAmp=function(){return tableHTML(['Mês','Mínima média (°C)','Máxima média (°C)','Diferença (°C)','Dias medidos'],T.map(function(r){return [MES[r.mes-1],nf(+r.minima_media_c,1),nf(+r.maxima_media_c,1),nf(+r.diferenca_media_c,1),r.dias];}));};
- }).catch(falha('clAmp'));}
+ }).catch(function(e){falha('clAmp')(e);falha('clTemp')(e);});}
 
 var PARTES={'cl-neblina':animacao,'cl-casa':corte,'cl-numeros':graficos};
 function ver(){if(!V.classList.contains('on'))return;Object.keys(PARTES).forEach(function(id){if(!feito[id]&&!$(id).hidden){feito[id]=1;PARTES[id]();}});}
