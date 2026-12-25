@@ -184,6 +184,11 @@ def testes():
     op26 = [r["populacao"] for r in ler("seguranca") if r["local"] == "Ouro Preto" and r["ano"] == "2026"]
     if op26:
         t("População", I, f"A estimativa para 2026 é de {br(op26[0])}")
+    # setores de risco do PMRR (camada da Prefeitura, atualizada pela rotina semanal)
+    pmr = [s["r"] for s in json.loads((RAIZ / "dados/mapa_pmop_ficha.json").read_text(encoding="utf-8"))["camadas"]["pmr"]]
+    altos = sum(r in ("R3", "R4") for r in pmr)
+    t("Riscos", I, f"pessoas em {altos} setores de risco geológico alto ou muito alto", f"{len(pmr)}setores de risco médio a muito alto",
+      f"Em {br(10 * altos / len(pmr))} de cada 10 setores, o risco é alto ou muito alto")
     return T
 
 

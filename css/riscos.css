@@ -1,0 +1,29 @@
+/* Tema Riscos e desastres (js/riscos.js) */
+.ri-tel{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin:0 0 14px;padding:12px 16px;border-radius:12px;background:#8f1d14;color:#fff}
+.ri-tel p{margin:0;flex:1 1 280px;font-size:16px;line-height:1.4}.ri-tel div{display:flex;flex-wrap:wrap;gap:8px}
+.ri-tel a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:10px;background:#fff;color:#5e120b;font-size:14px;text-decoration:none}.ri-tel a b{font-size:16px}
+.ri-tel a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#v-riscos .ec-grp>.card{margin:0 0 16px}#v-riscos .ri-par>.card{margin:0}
+.ri-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px;align-items:start}
+.ri-esc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.ri-esc input,.ri-esc select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);min-width:0}
+.ri-esc input{flex:1 1 220px}.ri-esc select{flex:0 1 240px}.ri-esc button{min-height:44px;background:#a8430f}
+.ri-esc :focus-visible,#riOp button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+#riOp{display:flex;flex-wrap:wrap;gap:6px}#riOp:not(:empty){margin:0 0 12px}#riOp p{margin:0;width:100%;font-size:14px}
+#riOp button{font:inherit;font-size:14px;min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);cursor:pointer;text-align:left}#riOp button small{display:block;font-size:13px;color:var(--text-secondary)}
+.ri-gr{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
+#riMapa{height:480px;border-radius:12px;overflow:hidden;isolation:isolate;background:var(--page)}.ri-lg{margin:10px 0 0}
+#riTxt h4{font:600 22px/1.2 var(--serifa);margin:0 0 10px}#riTxt p{margin:0 0 10px}#riTxt ul{margin:0 0 10px;padding-left:18px}
+.ri-sel{display:inline-block;padding:3px 10px;border-radius:6px;font-weight:650;font-size:14px;color:#2a1512}
+.ri-q{display:grid;grid-template-columns:repeat(23,minmax(0,1fr));gap:3px;margin:0 0 14px}.ri-q i{aspect-ratio:1;border-radius:2px}
+.ri-g{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:2px 10px;padding:8px 0;border-top:1px solid var(--grid)}.ri-g>b{font:600 22px/1.1 var(--serifa);grid-row:1/3}.ri-g span{font-size:14px;line-height:1.45}
+.ri-g span:first-of-type{font-weight:650;display:flex;align-items:center;gap:6px}.ri-g span i{width:12px;height:12px;border-radius:3px;flex:none}
+.ri-t{display:grid;grid-template-columns:64px minmax(0,1fr) 2.6em;gap:0 12px;align-items:center;padding:9px 0;border-top:1px solid var(--grid)}.ri-t svg{width:64px;height:44px;grid-row:1/3}
+.ri-t p{margin:0;font-size:14px;line-height:1.4}.ri-t>b{font:600 22px/1 var(--serifa);text-align:right}.ri-t div{grid-column:2/4;height:6px;margin-top:5px;border-radius:3px;background:var(--grid)}.ri-t div i{display:block;height:100%;border-radius:3px;background:#c2531a}
+.ri-sin{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}.ri-sin svg{display:block;width:100%;height:auto;border-radius:12px}
+.ri-sin ol{list-style:none;margin:0;padding:0;counter-reset:s}.ri-sin li{counter-increment:s;display:flex;gap:12px;align-items:center;padding:8px 0;font-size:16px;line-height:1.35}
+.ri-sin li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:#8f1d14;color:#fff;font-weight:700;font-size:14px;line-height:28px;text-align:center}
+.ri-pas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.ri-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.ri-pas h4,.ri-duo h4{font:600 18px/1.2 var(--serifa);margin:0 0 8px;padding-top:10px;border-top:3px solid #c2531a}.ri-duo>div:first-child h4{border-color:#0E8A6F}.ri-duo>div:last-child h4{border-color:#c0261b}
+.ri-pas ul,.ri-duo ul{margin:0;padding-left:18px}.ri-pas li,.ri-duo li{margin:0 0 7px;line-height:1.45}
+@media(max-width:860px){.ri-par,.ri-gr,.ri-sin,.ri-pas,.ri-duo{grid-template-columns:minmax(0,1fr)}.ri-gr,.ri-sin,.ri-pas,.ri-duo{gap:18px}#riMapa{height:56vh;height:56svh}.ri-tel a{flex:1 1 auto;justify-content:center}.ri-esc select{flex:1 1 100%}}
