@@ -1,5 +1,5 @@
 /* Menu dentro dos temas e barras de 100% (js/temas-partes.js); desenhos do tema Saneamento (js/saneamento.js) */
-.mt-topo{scroll-margin-top:60px}.mt-grp[hidden]{display:none}.mt-grp>.card{margin-bottom:16px}.mt-grp>.grid{margin-bottom:16px}
+.mt-topo{scroll-margin-top:60px}.mt-grp[hidden]{display:none}.mt-grp{scroll-margin-top:124px}.mt-grp>.card{margin-bottom:16px}.mt-grp>.grid{margin-bottom:16px}
 .mt-grp h3.fig-h{font-size:26px;margin:0 0 6px}.mt-grp .fig-h+.sub{font-size:14px}
 :root{--b-azul:#2b6a94;--b-verde:#2f7d62;--b-ocre:#e0ae4a;--b-barro:#b04a22;--b-cinza:#d3cec4;--b-roxo:#6f4f8c}
 .b-azul{background:var(--b-azul)}.b-verde{background:var(--b-verde)}.b-barro{background:var(--b-barro)}.b-roxo{background:var(--b-roxo)}

@@ -18,10 +18,10 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fontes/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/painel.css?v=120">
+<link rel="stylesheet" href="css/painel.css?v=121">
 <link rel="stylesheet" href="css/riscos.css?v=1">
 <link rel="stylesheet" href="css/patrimonio.css?v=1">
-<link rel="stylesheet" href="css/temas-partes.css?v=1">
+<link rel="stylesheet" href="css/temas-partes.css?v=2">
 <link rel="stylesheet" href="css/clima.css?v=4">
 <link rel="stylesheet" href="css/identidade.css?v=6">
 <link rel="stylesheet" href="css/mapa-cheio.css?v=5">
@@ -69,11 +69,16 @@
       </div>
     </div>
     <div class="tm" role="none">
-      <button class="tm-btn" type="button" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" aria-controls="pnMenu">Panorama <span aria-hidden="true">▾</span></button>
-      <div class="tm-menu tm-desc" id="pnMenu" role="menu" hidden>
-        <button role="menuitem" data-v="indicadores" data-n="Indicadores" aria-selected="false">Indicadores<small>Metas e tendências de todos os temas</small></button>
-        <button role="menuitem" data-v="avaliacao" data-n="Avaliação integrada" aria-selected="false">Avaliação integrada<small>A sustentabilidade vista por várias metodologias</small></button>
-        <button role="menuitem" data-v="noticias" data-n="Notícias do território" aria-selected="false">Notícias do território<small>O que a imprensa e os órgãos públicos publicaram</small></button>
+      <button class="tm-btn" type="button" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" aria-controls="anMenu">Análises <span aria-hidden="true">▾</span></button>
+      <div class="tm-menu tm-desc" id="anMenu" role="menu" hidden>
+        <button role="menuitem" data-v="analises" data-n="Visão geral das análises" aria-selected="false">Visão geral<small>O que as análises mostram em conjunto</small></button>
+        <button role="menuitem" data-v="indicadores" data-n="Indicadores" aria-selected="false">Indicadores<small>Situação e tendência em todos os temas</small></button>
+        <button role="menuitem" data-v="avaliacao" data-n="Avaliação integrada" aria-selected="false">Avaliação integrada<small>Onde cinco metodologias concordam ou divergem</small></button>
+        <div class="tm-g" role="presentation">As lentes da avaliação</div>
+        <button role="menuitem" data-goto="av-ods">Metas dos ODS</button>
+        <button role="menuitem" data-goto="av-riqueza">Riqueza mineral</button>
+        <button role="menuitem" data-goto="av-vizinhos">Municípios parecidos</button>
+        <button role="menuitem" data-goto="av-donut">Pisos sociais e tetos ecológicos</button>
       </div>
     </div>
     <div class="tm" role="none">
@@ -127,6 +132,7 @@
         <button role="menuitem" data-goto="so-andamento">Em andamento</button>
       </div>
     </div>
+    <button role="tab" data-v="noticias" data-n="Notícias do território" aria-selected="false">Notícias</button>
     <div class="tm" role="none">
       <button class="tm-btn" type="button" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" aria-controls="soMenu">Sobre <span aria-hidden="true">▾</span></button>
       <div class="tm-menu" id="soMenu" role="menu" hidden>
@@ -238,7 +244,7 @@
     <div class="card in-tema"><h4>Economia</h4><p>De onde vêm a renda, o emprego e os recursos públicos</p><div><button type="button" class="in-t" data-goto="economia">Economia, trabalho e renda</button><button type="button" class="in-t" data-goto="diversificacao">Diversificação econômica</button><button type="button" class="in-t" data-goto="financas">Finanças da Prefeitura</button></div></div>
   </div>
   <div class="pn-tools">
-    <button class="pn-tool" type="button" data-goto="indicadores"><svg class="pn-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-5"/><path d="M12 16V6"/><path d="M17 16v-8"/></svg><b>Indicadores</b><span>Como o município está e para onde vai</span></button>
+    <button class="pn-tool" type="button" data-goto="analises"><svg class="pn-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-5"/><path d="M12 16V6"/><path d="M17 16v-8"/></svg><b>Análises</b><span>Indicadores, avaliação integrada e cruzamentos entre temas</span></button>
     <button class="pn-tool" type="button" data-goto="mapa"><svg class="pn-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4z"/><path d="M9 4v13M15 6.5v13"/></svg><b>Mapa interativo</b><span>Mais de 40 camadas, chuva e alertas ao vivo e o antes e depois por satélite</span></button>
     <button class="pn-tool" type="button" data-goto="mapa3d"><svg class="pn-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18 9 8l4 6 3-4 5 8z"/><path d="M3 18h18"/></svg><b>O território em 3D</b><span>Relevo, rios, bacias e uso da terra numa maquete que gira</span></button>
     <button class="pn-tool" type="button" data-goto="solucoes"><svg class="pn-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><b>Soluções</b><span>Por onde começar, quanto custa e quem pode agir</span></button>
@@ -256,7 +262,7 @@
   </div>
 </section>
 
-<!-- INDICADORES -->
+<!-- NOTÍCIAS -->
 <section class="view" id="v-noticias">
   <h2>Notícias do território</h2>
   <p class="lead">O que a imprensa e os órgãos públicos publicaram sobre água, mineração, clima, patrimônio e outros temas socioambientais de Ouro Preto. Cada notícia leva ao texto original e aos dados do painel sobre o assunto.</p>
@@ -267,6 +273,36 @@
     <p class="sub" style="margin:0">A equipe do PromoSAT-OP seleciona pelo tema e pelo território, não pela posição de quem publica. Quando há resposta da outra parte, ela aparece junto. Não entram crimes, disputas eleitorais, colunas de opinião nem conteúdo pago. A seleção não significa concordância com o conteúdo, que é de responsabilidade de cada veículo. Encontrou um erro ou um link quebrado? <button type="button" class="linkbtn lk" data-goto="correcoes" style="font-size:inherit">Avise a equipe</button>. <span id="ntAtu"></span></p>
   </div>
 </section>
+<!-- ANÁLISES -->
+<section class="view" id="v-analises">
+  <h2>Análises do território</h2>
+  <p class="lead">Cada tema do painel mostra uma parte de Ouro Preto. As análises juntam as partes: avaliam o município como um todo e cruzam dados de temas diferentes.</p>
+  <div class="card an-mx">
+    <h3 class="fig-h">Onde as metodologias concordam</h3>
+    <p class="sub">A avaliação integrada olha cada tema por até cinco lentes. Quando elas chegam à mesma conclusão, o resultado não depende do método escolhido.</p>
+    <div id="anMx"><p class="sub">Carregando…</p></div>
+    <div class="src"><span>Matriz de convergência do PromoSAT-OP, calculada com os dados do painel</span><button type="button" class="linkbtn" data-goto="mxBox">Ver a matriz completa →</button></div>
+  </div>
+  <h3 class="pn-h">O município como um todo</h3>
+  <div class="an-g">
+    <button type="button" class="an-c" data-goto="indicadores"><small>Indicadores</small><b>O que está melhorando e o que está piorando?</b><span id="anInd"></span></button>
+    <button type="button" class="an-c" data-goto="av-ods"><small>Metas dos ODS</small><b>Ouro Preto cumpre as metas de desenvolvimento sustentável?</b><span id="anOds"></span></button>
+    <button type="button" class="an-c" data-goto="av-riqueza"><small>Riqueza mineral</small><b>A renda da mineração vira outro tipo de riqueza?</b><span id="anCap"></span></button>
+    <button type="button" class="an-c" data-goto="av-vizinhos"><small>Municípios parecidos</small><b>Estamos melhor ou pior que outros municípios mineradores?</b><span id="anViz"></span></button>
+    <button type="button" class="an-c" data-goto="av-donut"><small>Pisos sociais e tetos ecológicos</small><b>O território está num espaço seguro e justo?</b><span id="anDn"></span></button>
+  </div>
+  <h3 class="pn-h">Cruzamentos entre temas</h3>
+  <div class="card an-l">
+      <button type="button" class="an-x" data-goto="urb-onde"><b>Para onde a cidade cresceu desde a lei de 2011?</b><span>Área urbanizada, zoneamento e inclinação do terreno</span><small>Urbanização</small></button>
+      <button type="button" class="an-x" data-goto="appCard"><b>Quanto das áreas de preservação permanente ainda tem vegetação nativa?</b><span>APPs mapeadas e cobertura do solo</span><small>Vegetação</small></button>
+      <button type="button" class="an-x" data-goto="mi-protegidas"><b>Onde a mineração se sobrepõe a áreas protegidas?</b><span>Licenciamento, processos minerários, unidades de conservação e zoneamento</span><small>Mineração</small></button>
+      <button type="button" class="an-x" data-goto="pat-encostas"><b>Quantos setores de risco ficam na área tombada?</b><span>Risco geológico e perímetro do Iphan</span><small>Patrimônio</small></button>
+      <button type="button" class="an-x" data-goto="diversificacao"><b>Quanto Ouro Preto depende da mineração?</b><span>Contas da Prefeitura, salários, exportações e emprego</span><small>Diversificação econômica</small></button>
+      <button type="button" class="an-x" data-goto="qualidade"><b>A transformação do território melhorou a vida de quem mora nele?</b><span>Uso da terra, saúde, educação, renda e segurança</span><small>Qualidade de vida</small></button>
+  </div>
+</section>
+
+<!-- INDICADORES -->
 <section class="view" id="v-indicadores">
   <h2>Indicadores do PromoSAT-OP</h2>
   <p class="lead">Os indicadores estão organizados em seis cadeias de causa e efeito, cada uma guiada por uma pergunta sobre Ouro Preto (por exemplo: <i>sobre o que a mineração avança, e os passivos estão sendo resolvidos?</i>). Em cada uma, a <b>pressão</b> mostra o que transforma o território, o <b>estado</b> mostra como ele está e a <b>resposta</b> mostra o que se faz a respeito. Cada indicador é avaliado em duas dimensões: a <b>situação</b> diante da referência e a <b>tendência</b> nos últimos 10 anos.</p>
@@ -333,27 +369,25 @@
     <div class="src"><span>Fontes: Prefeitura de Ouro Preto; <a href="https://pade.com.br/">pade.com.br</a>; Itatiaia Ouro Preto; Agência Minas.</span></div>
   </div>
   </div>
-  <div class="card rc" style="margin-top:16px">
-    <h3>Indicadores comparados com Mariana e Itabirito</h3>
-      <div style="overflow-x:auto"><table class="data" id="vizTable"></table></div>
-      <div class="src"><span>Fonte: PromoSAT-OP 2026, com MapBiomas e IBGE</span></div>
-  </div>
+  <p class="sub" style="margin:16px 0 0">A comparação com Mariana e Itabirito está em <button type="button" class="linkbtn lk" data-goto="av-vizinhos">Municípios parecidos</button>.</p>
 </section>
 
-<!-- PARTICIPE -->
+<!-- AVALIAÇÃO INTEGRADA -->
 <section class="view" id="v-avaliacao">
   <h2>Avaliação integrada da sustentabilidade</h2>
   <p class="lead">Não existe consenso sobre como medir a sustentabilidade de um município, e qualquer índice único depende de escolhas (o que medir, que metas usar, quanto pesa cada tema) que ainda não foram discutidas com a população. Por isso, o PromoSAT-OP faz uma <b>triangulação</b>: olha o território por várias metodologias, com fundamentos diferentes, e destaca onde elas chegam à mesma conclusão. Uma conclusão que aparece em várias lentes é robusta; uma que depende de uma só vira pergunta para o debate público.</p>
+  <div class="mt-topo"></div><nav class="sb-nav ec-nav mt-nav" role="tablist" aria-label="Partes da avaliação integrada"><button type="button" role="tab" id="t-av-sintese" data-mt="av-sintese" aria-controls="av-sintese" aria-selected="true">Onde as lentes concordam</button><button type="button" role="tab" id="t-av-ods" data-mt="av-ods" aria-controls="av-ods" aria-selected="false">Metas dos ODS</button><button type="button" role="tab" id="t-av-riqueza" data-mt="av-riqueza" aria-controls="av-riqueza" aria-selected="false">Riqueza mineral</button><button type="button" role="tab" id="t-av-vizinhos" data-mt="av-vizinhos" aria-controls="av-vizinhos" aria-selected="false">Municípios parecidos</button><button type="button" role="tab" id="t-av-donut" data-mt="av-donut" aria-controls="av-donut" aria-selected="false">Pisos e tetos</button></nav>
+  <div class="mt-grp" id="av-sintese" role="tabpanel" aria-labelledby="t-av-sintese">
   <div class="card" style="margin:12px 0 16px">
     <h3>As lentes da avaliação</h3>
     <ul class="pt-list" style="margin-bottom:0">
-      <li><b>1. Distância às metas dos ODS</b> (IDSC-BR): Ouro Preto cumpre o que o país se comprometeu a cumprir? <span class="pt-sit good">disponível abaixo</span></li>
-      <li><b>2. Direção das tendências</b> (teste de Mann-Kendall nos indicadores do painel): o que está melhorando e o que está piorando? <span class="pt-sit good">disponível em <button class="linkbtn lk" data-goto="indicadores">Indicadores</button></span></li>
-      <li><b>3. Capitais e riqueza mineral</b>: a renda da mineração está virando outro tipo de riqueza, e o capital natural crítico (campos rupestres, cangas, espécies endêmicas, nascentes) está protegido? <span class="pt-sit good">disponível abaixo</span></li>
-      <li><b>4. Comparação com municípios parecidos</b>: estamos melhor ou pior que os vizinhos mineradores? Usa a posição de Ouro Preto entre os sete municípios mineradores no IDSC-BR, que também aparece em temas como <button class="linkbtn lk" data-goto="diversificacao">Diversificação econômica</button>. <span class="pt-sit good">na matriz abaixo</span></li>
-      <li><b>5. Pisos sociais e tetos ecológicos</b> (a "economia donut" adaptada à cidade): estamos num espaço seguro e justo? <span class="pt-sit good">disponível abaixo</span></li>
+      <li><b>1. Distância às metas dos ODS</b> (IDSC-BR): Ouro Preto cumpre o que o país se comprometeu a cumprir? <button type="button" class="linkbtn lk" data-goto="av-ods">Ver a lente →</button></li>
+      <li><b>2. Direção das tendências</b> (teste de Mann-Kendall nos indicadores do painel): o que está melhorando e o que está piorando? <button type="button" class="linkbtn lk" data-goto="indicadores">Ver os indicadores →</button></li>
+      <li><b>3. Capitais e riqueza mineral</b>: a renda da mineração está virando outro tipo de riqueza, e o capital natural crítico (campos rupestres, cangas, espécies endêmicas, nascentes) está protegido? <button type="button" class="linkbtn lk" data-goto="av-riqueza">Ver a lente →</button></li>
+      <li><b>4. Comparação com municípios parecidos</b>: estamos melhor ou pior que os vizinhos mineradores? Usa a posição de Ouro Preto entre os sete municípios mineradores no IDSC-BR, que também aparece em temas como <button class="linkbtn lk" data-goto="diversificacao">Diversificação econômica</button>. <button type="button" class="linkbtn lk" data-goto="av-vizinhos">Ver a lente →</button></li>
+      <li><b>5. Pisos sociais e tetos ecológicos</b> (a "economia donut" adaptada à cidade): estamos num espaço seguro e justo? <button type="button" class="linkbtn lk" data-goto="av-donut">Ver a lente →</button></li>
     </ul>
-    <p class="sub" style="margin:10px 0 0">As cinco lentes estão reunidas na matriz de convergência abaixo. O detalhe de cada uma vem mais adiante nesta página.</p>
+    <p class="sub" style="margin:10px 0 0">As cinco lentes estão reunidas na matriz de convergência abaixo.</p>
   </div>
   <div class="card" style="margin:0 0 16px">
     <h3>Matriz de convergência</h3>
@@ -371,12 +405,13 @@
       </ul>
     </details>
   </div>
-  <h3 style="margin:18px 0 8px">Lente 1 · Distância às metas dos ODS (IDSC-BR)</h3>
+  </div>
+  <div class="mt-grp" id="av-ods" role="tabpanel" aria-labelledby="t-av-ods" hidden>
+  <h3 class="fig-h">Lente 1 · Distância às metas dos ODS (IDSC-BR)</h3>
   <p class="sub" style="margin:0 0 10px">O Índice de Desenvolvimento Sustentável das Cidades, do Instituto Cidades Sustentáveis, mede os 5.570 municípios com 100 indicadores, agrupados nos 17 Objetivos de Desenvolvimento Sustentável, com notas de 0 a 100. Segue a metodologia da Rede de Soluções para o Desenvolvimento Sustentável (SDSN) da ONU. As metas são, em geral, o desempenho dos melhores municípios ou os compromissos da Agenda 2030.</p>
   <div class="tiles" id="avTiles"></div>
   <div class="grid g2" id="avIdsc">
     <div class="card" id="k-cAvGeral"><h3>Pontuação geral por edição</h3><p class="sub">Ouro Preto e as medianas de Minas Gerais e do Brasil (os municípios de comparação estão em "Ver dados"). As edições mudam indicadores e metas, então a comparação entre anos é aproximada.</p><div class="chart" id="cAvGeral"></div><div class="src"><span>IDSC-BR, Instituto Cidades Sustentáveis, SDSN e Cebrap · <a href="dados/idsc_geral.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-tbl="cAvGeral">Ver dados</button></div></div>
-    <div class="card" id="k-cAvRank"><h3>Os sete municípios na edição mais recente</h3><p class="sub">Pontuação geral de 0 a 100. Nível médio: de 50 a 59,99; alto: de 60 a 79,99.</p><div class="chart" id="cAvRank"></div><div class="src"><span>IDSC-BR · <a href="dados/idsc_geral.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-tbl="cAvRank">Ver dados</button></div></div>
     <div class="card" id="k-cAvOds" style="grid-column:1/-1"><h3>Ouro Preto em cada ODS, comparado à mediana de Minas Gerais</h3><p class="sub">Verde: na mediana estadual ou acima; laranja: abaixo. O ODS 14 (vida na água) não aparece porque trata de oceanos e não se aplica a municípios do interior.</p><div class="chart" id="cAvOds"></div><div class="src"><span>IDSC-BR · <a href="dados/idsc_ods.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-tbl="cAvOds">Ver dados</button></div></div>
     <div class="card" style="grid-column:1/-1">
       <h3>Os 100 indicadores de Ouro Preto</h3>
@@ -397,7 +432,9 @@
       </ul>
     </div>
   </div>
-  <h3 style="margin:22px 0 8px">Lente 3 · Capitais e riqueza mineral</h3>
+  </div>
+  <div class="mt-grp" id="av-riqueza" role="tabpanel" aria-labelledby="t-av-riqueza" hidden>
+  <h3 class="fig-h">Lente 3 · Capitais e riqueza mineral</h3>
   <p class="sub" style="margin:0 0 10px">Um território que vive de um recurso que se esgota só é sustentável se transforma a renda desse recurso em outras formas de riqueza que durem depois da mina: infraestrutura, educação, uma economia mais diversa. É a chamada <b>regra de Hartwick</b> (sustentabilidade "fraca"). A versão "forte" acrescenta que parte do capital natural é crítica e não pode ser trocada por dinheiro: campos rupestres, cangas, nascentes e espécies que só existem aqui precisam ser mantidos.</p>
   <div class="tiles" id="capTiles"></div>
   <div class="grid g2">
@@ -417,7 +454,27 @@
       </ul>
     </div>
   </div>
-  <h3 style="margin:22px 0 8px">Lente 5 · Pisos sociais e tetos ecológicos (o donut)</h3>
+  </div>
+  <div class="mt-grp" id="av-vizinhos" role="tabpanel" aria-labelledby="t-av-vizinhos" hidden>
+  <h3 class="fig-h">Lente 4 · Comparação com municípios parecidos</h3>
+  <p class="sub" style="margin:0 0 10px">Ouro Preto é comparado com outros municípios mineradores da região, que vivem pressões parecidas. Na matriz de convergência, esta lente usa a posição entre os sete municípios em cada ODS.</p>
+  <div class="grid g2">
+    <div class="card" id="k-cAvRank"><h3>Os sete municípios no IDSC-BR, edição mais recente</h3><p class="sub">Pontuação geral de 0 a 100. Nível médio: de 50 a 59,99; alto: de 60 a 79,99.</p><div class="chart" id="cAvRank"></div><div class="src"><span>IDSC-BR · <a href="dados/idsc_geral.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-tbl="cAvRank">Ver dados</button></div></div>
+    <div class="card">
+      <h3>Indicadores comparados com Mariana e Itabirito</h3>
+      <div style="overflow-x:auto"><table class="data" id="vizTable"></table></div>
+      <div class="src"><span>Fonte: PromoSAT-OP 2026, com MapBiomas e IBGE</span></div>
+    </div>
+  </div>
+  <div class="card"><h3>Outras comparações no painel</h3><ul class="pt-list" style="margin-bottom:0">
+    <li><button type="button" class="linkbtn lk" data-goto="diversificacao">Dependência da mineração</button>, em sete municípios</li>
+    <li><button type="button" class="linkbtn lk" data-goto="fi-compara">Gestão e finanças da Prefeitura</button>, com municípios vizinhos</li>
+    <li><button type="button" class="linkbtn lk" data-goto="cVizVeg">Vegetação nativa e queimadas</button>, com Mariana e Itabirito</li>
+    <li><button type="button" class="linkbtn lk" data-goto="cQvIps">Índice de Progresso Social</button>, com municípios da região</li>
+  </ul></div>
+  </div>
+  <div class="mt-grp" id="av-donut" role="tabpanel" aria-labelledby="t-av-donut" hidden>
+  <h3 class="fig-h">Lente 5 · Pisos sociais e tetos ecológicos (o donut)</h3>
   <p class="sub" style="margin:0 0 10px">Inspirada na "economia donut", de Kate Raworth, adaptada a cidades pela metodologia <i>City Portrait</i> (Thriving Cities Initiative e Doughnut Economics Action Lab). O anel verde é o espaço seguro e justo: por dentro, ninguém deve ficar abaixo dos <b>pisos sociais</b>; por fora, o território não deve ultrapassar os <b>tetos ecológicos</b>. As cunhas vermelhas para dentro mostram quanto falta para o piso; as de fora, quanto o teto é ultrapassado. Os pisos e tetos vêm de leis, metas nacionais e compromissos já assumidos, para não depender de escolhas do PromoSAT-OP.</p>
   <div class="grid g2">
     <div class="card" style="grid-column:1/-1"><h3>O donut de Ouro Preto</h3><div id="dnBox" style="max-width:600px;margin:0 auto"><p class="sub">Carregando…</p></div><p class="sub" style="margin:6px 0 0">Anel verde: o espaço seguro e justo. Números (1 a 11): tetos ecológicos. Letras (A a K): pisos sociais. Veja a correspondência nas tabelas.</p></div>
@@ -434,8 +491,10 @@
       </ul>
     </div>
   </div>
+  </div>
 </section>
 
+<!-- PARTICIPE -->
 <section class="view" id="v-participe">
   <h2>Participe do monitoramento</h2>
   <p class="lead">Quem vive em Ouro Preto vê primeiro o que muda no território. Envie ao PromoSAT-OP relatos de problemas ambientais, sugestões e correções de dados. Os relatos são triados todo mês; os verificados entram no mapa do painel, e o andamento de cada um fica público nesta página.</p>
@@ -1437,7 +1496,7 @@
   <div class="mt-grp" id="mi-agua" role="tabpanel" aria-labelledby="t-mi-agua" hidden>
   <div class="grid g2">
     <div class="card"><h3>Água outorgada para a mineração</h3><p class="sub">Vazão máxima outorgada a empresas de mineração, por modo de uso (m³/h). A mineração detém 84% da vazão outorgada no município.</p><div class="chart" id="mOut"></div><div class="src"><span>Fonte: Igam, outorgas de direito de uso de recursos hídricos (IDE-Sisema)</span><button class="linkbtn" data-table="mOut">Ver dados</button></div><div class="tablewrap" id="t-mOut"></div></div>
-    <div class="card"><h3>Mineração em áreas protegidas</h3><p class="sub">Sobreposição, em hectares, com a Zona de Proteção Ambiental (ZPAM) e com unidades de conservação.</p><div style="overflow-x:auto" id="mAp"></div><div class="src"><span>Fonte: SLA/Semad; ANM; IDE-Sisema (UCs); zoneamento oficial de 2011, LC nº 93/2011 (IDE-OP)</span></div></div>
+    <div class="card" id="mi-protegidas"><h3>Mineração em áreas protegidas</h3><p class="sub">Sobreposição, em hectares, com a Zona de Proteção Ambiental (ZPAM) e com unidades de conservação.</p><div style="overflow-x:auto" id="mAp"></div><div class="src"><span>Fonte: SLA/Semad; ANM; IDE-Sisema (UCs); zoneamento oficial de 2011, LC nº 93/2011 (IDE-OP)</span></div></div>
   </div>
   </div>
   <div class="mt-grp" id="mi-fisc" role="tabpanel" aria-labelledby="t-mi-fisc" hidden>
@@ -2688,7 +2747,7 @@
 </div>
 
 <script src="js/temas-cores.js?v=21"></script>
-<script src="js/painel.js?v=24"></script>
+<script src="js/painel.js?v=25"></script>
 <script type="module">{const s=document.getElementById('v-mapa3d');let ok=false;const go=()=>{if(ok||!s.classList.contains('on'))return;ok=true;import('./js/maquete3d.js?v=17').then(m=>m.iniciar()).catch(e=>{const l=document.getElementById('m3Load');if(l)l.textContent='Não foi possível abrir a vista 3D neste navegador.';console.error(e);});};new MutationObserver(go).observe(s,{attributes:true,attributeFilter:['class']});go();}</script>
 <script src="js/mineracao.js?v=3"></script>
 <script src="js/licenciamento.js?v=1"></script>
@@ -2719,7 +2778,7 @@
 <script src="js/saude.js?v=7"></script>
 <script src="js/biofisico.js?v=13"></script>
 <script src="js/ar.js?v=4"></script>
-<script src="js/avaliacao.js?v=21"></script>
+<script src="js/avaliacao.js?v=22"></script>
 <script src="js/diversificacao.js?v=2"></script>
 <script src="js/iqa.js?v=1"></script>
 <script src="js/custos.js?v=3"></script>
@@ -2736,7 +2795,7 @@
 <script src="js/riscos.js?v=1"></script>
 <script src="js/bacias.js?v=8"></script>
 <script src="js/tempo.js?v=2"></script>
-<script src="js/busca.js?v=3"></script>
+<script src="js/busca.js?v=4"></script>
 <script src="js/noticias.js?v=3"></script>
 <script src="js/instagram.js?v=1"></script>
 <script src="js/leiaute.js?v=1"></script>

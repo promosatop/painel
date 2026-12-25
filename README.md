@@ -31,7 +31,7 @@ saneamento, finanças municipais e comparação com Mariana e Itabirito.
 
 Os indicadores (camada, notas, referência, situação e tendência) estão em `dados/indicadores.csv`; as fichas metodológicas, em `dados/fichas_indicadores.csv`. A tendência é recalculada toda semana por `scripts/avaliar_tendencias.py`. O método está em [METODOLOGIA_INDICADORES.md](METODOLOGIA_INDICADORES.md).
 A avaliação usa um destes códigos: `afastando`, `distante`, `proximo`, `na_referencia` ou `sem_dados`.
-Os quatro números de destaque da aba "Panorama" e os textos de introdução estão em `index.html`.
+Os números de destaque do Início e os textos de introdução estão em `index.html`.
 
 ## Encontrou um erro?
 

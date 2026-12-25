@@ -1,8 +1,10 @@
-/* Avaliação integrada: triangulação de lentes. Lente 1: distância às metas dos ODS (IDSC-BR). */
+/* Avaliação integrada: triangulação de lentes. Também preenche a página Análises (#analises) com os mesmos resultados. */
 (function(){
 function get(u){return fetch(u,{cache:'no-cache'}).then(function(r){return r.ok?r.text():'';}).then(function(t){return t?parseCSV(t):[];});}
 function tile(v,l,r){return '<div class="tile"><div class="v">'+v+'</div><div class="l">'+l+'</div><div class="r">'+r+'</div></div>';}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+// resultado resumido na página Análises
+function achado(id,t){var e=document.getElementById(id);if(e)e.innerHTML=t;}
 function nivel(v){return v>=80?'muito alto':v>=60?'alto':v>=50?'médio':v>=40?'baixo':'muito baixo';}
 var COR={'Ouro Preto':'--s1','Mariana':'--s3','Itabirito':'--s2','Congonhas':'--cor-o','Ouro Branco':'--cor-p','Nova Lima':'--cor-b','Itabira':'--cor-d','Mediana de Minas Gerais':'--neutral','Mediana do Brasil':'--axis'};
 var SIT={'meta atingida':['good','Meta atingida'],'desafios permanecem':['warn','Desafios permanecem'],'desafios significativos':['serious','Desafios significativos'],'grandes desafios':['critical','Grandes desafios']};
@@ -29,6 +31,8 @@ function idsc(){Promise.all([get('dados/idsc_geral.csv'),get('dados/idsc_ods.csv
  var mm={};om.forEach(function(r){mm[r.ods]=+r.pontuacao;});
  hbar('cAvOds',{items:oe.map(function(r){var m=mm[r.ods];return {label:'ODS '+r.ods+' · '+r.ods_nome,v:+r.pontuacao,m:m,color:(+r.pontuacao>=m?'--good':'--serious')};}),fmt:function(d){return nf(d.v,0);},tip:function(d){return '<b>'+esc(d.label)+'</b><br>Ouro Preto: '+nf(d.v,1)+'<br>Mediana de Minas Gerais: '+nf(d.m,1);}});
  TABLES['cAvOds']=function(){return tableHTML(['ODS','Ouro Preto','Mediana de MG'],oe.map(function(r){return ['ODS '+r.ods+' · '+r.ods_nome,nf(+r.pontuacao,1),nf(mm[r.ods],1)];}));};
+ achado('anOds','Atinge a meta em '+nf(cont['meta atingida']||0,0)+' dos '+I.length+' indicadores e tem '+nf(cont['grandes desafios']||0,0)+' em "grandes desafios". Nota geral: '+nf(+opU.pontuacao,1)+' de 100.');
+ achado('anViz','Entre os sete municípios mineradores comparados, está em '+(rk.findIndex(function(r){return r.municipio==='Ouro Preto';})+1)+'º lugar no índice das metas dos ODS.');
  var acima=oe.filter(function(r){return +r.pontuacao>=mm[r.ods];}).length;
  var nm=function(r){return 'no ODS '+r.ods+' ('+r.ods_nome.toLowerCase()+', '+nf(+r.pontuacao,0)+' pontos)';};
  var lista=function(a){return a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:a.join('');};
@@ -66,6 +70,7 @@ function capitais(){return Promise.all([get('dados/financas_publicas.csv'),get('
  var e4=O.filter(function(r){return r.municipio==='Ouro Preto'&&r.ods==='4';}),e40=e4[0],e4U=e4[e4.length-1],m4=O.find(function(r){return r.municipio==='Mediana de Minas Gerais'&&r.ods==='4';});
  var rOP=razao['Ouro Preto']*100,aO=acc['Ouro Preto'];
  CAP={reinv:rOP,reinvTxt:nf(rOP,0)+'% da CFEM voltou como investimento',div:+dU.indice>+d0.indice?-1:1,divTxt:'dependência de '+nf(+d0.indice,1)+' para '+nf(+dU.indice,1),hum:+e4U.pontuacao>+e40.pontuacao?1:-1,humTxt:'ODS 4 de '+nf(+e40.pontuacao,0)+' para '+nf(+e4U.pontuacao,0),nat:nU<n15?-1:1,natTxt:nf(n15-nU,0)+' ha de vegetação nativa perdidos desde 2015'};
+ achado('anCap','O investimento da Prefeitura equivale a '+nf(rOP,0)+'% da CFEM recebida de '+aO.a0+' a '+aO.a1+'. A dependência da mineração '+(+dU.indice>+d0.indice?'aumentou':'diminuiu')+' e a vegetação nativa '+(nU<n15?'encolheu':'não encolheu')+'.');
  document.getElementById('capTiles').innerHTML=
   tile(nf(rOP,0)+'%','da CFEM recebida de '+aO.a0+' a '+aO.a1+' voltou como investimento da Prefeitura, em valores corrigidos','SICONFI; cálculo PromoSAT-OP')+
   tile(nf(n0-nU,0)+' ha','de vegetação nativa perdidos de '+y0+' a '+yU+' ('+nf((n0-nU)/n0*100,1)+'%); '+nf(n15-nU,0)+' ha só desde 2015','MapBiomas')+
@@ -96,6 +101,14 @@ var TEMAS=[
  {t:'Patrimônio cultural',ods:[],ind:['26'],cap:null,go:'patrimonio'}];
 var VCLS={1:['good','Bom'],0:['warn','Atenção'],'-1':['critical','Ruim']};
 function vcell(v,txt){if(v===null||v===undefined)return '<td class="mx-n">–</td>';var c=VCLS[v];return '<td><span class="pt-sit '+c[0]+'">'+c[1]+'</span><small>'+txt+'</small></td>';}
+// quadro da página Análises: os temas em três grupos, com o resultado de cada lente
+var LN=['Metas dos ODS','Indicadores e tendências','Riqueza mineral','Municípios parecidos','Pisos e tetos'],SIM={1:'+',0:'~','-1':'−'};
+function resumo(rows){var G=[['Concordam que há problema',function(r){return r.conv[2]==='Prioridade';}],['Divergem ou concordam em parte',function(r){return r.vv.length>1&&r.conv[2]!=='Prioridade'&&r.conv[2]!=='Ponto forte';}],['Concordam que vai bem',function(r){return r.conv[2]==='Ponto forte';}]],so=rows.filter(function(r){return r.vv.length<2;});
+ achado('anMx','<div class="an-3">'+G.map(function(g){var l=rows.filter(g[1]);return '<div><h4>'+g[0]+'</h4>'+(l.length?l.map(function(r){
+   var n=r.T.go?'<button type="button" class="linkbtn lk" data-goto="'+r.T.go+'">'+r.T.t+'</button>':'<span>'+r.T.t+'</span>';
+   return '<div class="an-t">'+n+'<span class="an-d" role="img" aria-label="'+r.L.map(function(x,k){return LN[k]+': '+(x?VCLS[x[0]][1].toLowerCase():'sem dado');}).join('; ')+'">'+r.L.map(function(x,k){return '<i class="'+(x?VCLS[x[0]][0]:'nd')+'" title="'+LN[k]+': '+(x?VCLS[x[0]][1]:'sem dado')+'">'+(x?SIM[x[0]]:'')+'</i>';}).join('')+'</span></div>';}).join(''):'<p class="sub">Nenhum tema.</p>')+'</div>';}).join('')+'</div>'+
+  '<p class="an-k"><span><i class="critical">−</i>Ruim</span><span><i class="warn">~</i>Atenção</span><span><i class="good">+</i>Bom</span><span><i class="nd"></i>Sem dado</span></p>'+
+  '<p class="sub">Cada quadrado é uma lente, sempre nesta ordem: '+LN.join(', ').toLowerCase().replace('ods','ODS').replace(/, ([^,]*)$/,' e $1')+'.'+(so.length?' Avaliado por uma lente só, sem comparação possível: '+so.map(function(r){return r.T.t.toLowerCase();}).join(', ')+'.':'')+'</p>');}
 function matriz(capP,dnP){Promise.all([get('dados/idsc_ods.csv'),get('dados/indicadores.csv'),capP,dnP]).then(function(R){
  var O=R[0],IND=R[1];var box=document.getElementById('mxBox');if(!box||!O.length)return;
  var ed=Math.max.apply(null,O.map(function(r){return +r.edicao;}));
@@ -125,7 +138,7 @@ function matriz(capP,dnP){Promise.all([get('dados/idsc_ods.csv'),get('dados/indi
   return {T:T,L:L,conv:conv,vv:vv};});
  var h='<table class="data mx"><thead><tr><th>Tema</th><th>1 · Metas dos ODS<br><span class="sub">IDSC-BR, Ouro Preto e mediana de MG</span></th><th>2 · Indicadores e tendências<br><span class="sub">referência e Mann-Kendall</span></th><th>3 · Capitais<br><span class="sub">riqueza mineral</span></th><th>4 · Municípios parecidos<br><span class="sub">posição entre os 7</span></th><th>5 · Donut<br><span class="sub">pisos e tetos</span></th><th>Convergência</th></tr></thead><tbody>'+
   rows.map(function(r){return '<tr><td><b>'+(r.T.go?'<button class="linkbtn lk" data-goto="'+r.T.go+'">'+r.T.t+'</button>':r.T.t)+'</b></td>'+r.L.map(function(x){return x?vcell(x[0],x[1]):'<td class="mx-n">–</td>';}).join('')+'<td><span class="pt-sit '+r.conv[0]+'">'+r.conv[1]+'</span><small>'+r.conv[2]+'</small></td></tr>';}).join('')+'</tbody></table>';
- box.innerHTML=h;
+ box.innerHTML=h;resumo(rows);
  var pri=rows.filter(function(r){return r.conv[2]==='Prioridade';}).map(function(r){return r.T.t.toLowerCase();}),mai=rows.filter(function(r){return /Maioria aponta problema/.test(r.conv[2]);}).map(function(r){return r.T.t.toLowerCase();}),div=rows.filter(function(r){return r.conv[1]==='Divergem';}).map(function(r){return r.T.t.toLowerCase();}),forte=rows.filter(function(r){return r.conv[2]==='Ponto forte';}).map(function(r){return r.T.t.toLowerCase();});
  var lista=function(a){return a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:(a[0]||'nenhum');};
  document.getElementById('mxSint').innerHTML='<li><b>Onde as lentes concordam que há problema:</b> '+lista(pri)+'. São conclusões que não dependem da metodologia escolhida.</li>'+
@@ -187,12 +200,14 @@ function donut(){return Promise.all([get('dados/idsc_indicadores_ouro_preto.csv'
  var sit=function(x,lim){return x<=0?'<span class="pt-sit good">dentro</span>':x<lim?'<span class="pt-sit warn">perto</span>':'<span class="pt-sit critical">longe</span>';};
  document.getElementById('dnTab').innerHTML='<h4 style="margin:0 0 6px">Tetos ecológicos (fora do anel)</h4><table class="data"><thead><tr><th></th><th>Dimensão</th><th>Ouro Preto</th><th>Teto usado</th><th>Situação</th></tr></thead><tbody>'+ECO.map(function(e,k){return row(k+1,e,'',e.o<=0?'<span class="pt-sit good">dentro do teto</span>':e.o<0.5?'<span class="pt-sit warn">ultrapassa pouco</span>':'<span class="pt-sit critical">ultrapassa</span>');}).join('')+'</tbody></table>'+
   '<h4 style="margin:14px 0 6px">Pisos sociais (dentro do anel)</h4><table class="data"><thead><tr><th></th><th>Dimensão</th><th>Ouro Preto</th><th>Piso usado</th><th>Situação</th></tr></thead><tbody>'+SOC.map(function(e,k){return row(String.fromCharCode(65+k),e,'',e.s<0.02?'<span class="pt-sit good">acima do piso</span>':e.s<0.15?'<span class="pt-sit warn">um pouco abaixo</span>':'<span class="pt-sit critical">abaixo do piso</span>');}).join('')+'</tbody></table>';
+ achado('anDn',ult+' dos '+ECO.length+' tetos ecológicos estão ultrapassados, e '+ins+' dos '+SOC.length+' pisos sociais ainda não alcançam toda a população.');
  document.getElementById('dnLer').innerHTML='<li><b>'+ult+' dos '+ECO.length+' tetos ecológicos</b> estão ultrapassados, quase todos ligados à conversão de vegetação nativa, à mineração, ao esgoto e às emissões. Os únicos dentro do teto são '+ECO.filter(function(e){return e.o<=0;}).map(function(e){return e.n.toLowerCase();}).join(' e ')+'.</li>'+
   '<li><b>'+ins+' dos '+SOC.length+' pisos sociais</b> ainda não são alcançados por toda a população. Os maiores déficits estão em '+SOC.slice().sort(function(a,b){return b.s-a.s;}).slice(0,3).map(function(e){return e.n.toLowerCase();}).join(', ').replace(/, ([^,]*)$/,' e $1')+'.</li>'+
   '<li>O território, portanto, está fora do espaço seguro e justo pelos dois lados: ultrapassa limites ecológicos sem ter garantido o mínimo social para todos. Isso reforça a leitura da lente de capitais: a riqueza mineral ainda não se converteu nem em proteção da natureza nem em pisos sociais completos.</li>';
 });}
 var feito=false;
-function check(){var s=document.getElementById('v-avaliacao');if(s&&s.classList.contains('on')&&!feito){feito=true;idsc();matriz(capitais(),donut());}}
-var v=document.getElementById('v-avaliacao');if(v&&window.MutationObserver)new MutationObserver(check).observe(v,{attributes:true,attributeFilter:['class']});
+var VS=['v-avaliacao','v-analises'].map(function(i){return document.getElementById(i);}).filter(Boolean);
+function check(){if(!feito&&VS.some(function(s){return s.classList.contains('on');})){feito=true;idsc();matriz(capitais(),donut());}}
+if(window.MutationObserver)VS.forEach(function(v){new MutationObserver(check).observe(v,{attributes:true,attributeFilter:['class']});});
 check();
 })();
