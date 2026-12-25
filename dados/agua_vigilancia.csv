@@ -1,0 +1,68 @@
+ano,tipo,sistema,amostras_ecoli,com_ecoli,analises_cloro,cloro_abaixo_0_2,analises_turbidez,turbidez_acima_5
+2023,rede,Antônio Pereira,6,0,6,2,6,0
+2023,rede,Bocaina,2,0,4,1,4,1
+2023,rede,Cachoeira do Campo,31,0,31,1,44,1
+2023,rede,Chapada,6,0,1,0,4,0
+2023,rede,Engenheiro Correia,0,0,4,0,4,0
+2023,rede,Itacolomi (Sede),40,1,40,3,45,3
+2023,rede,Jardim Botânico (Sede),48,0,45,2,53,0
+2023,rede,Lavras Novas,10,0,11,0,18,6
+2023,rede,Rodrigo Silva,2,0,5,2,5,1
+2023,rede,Santa Rita de Ouro Preto,11,0,13,0,13,3
+2023,rede,Santo Antônio do Salto,6,0,6,0,6,1
+2023,rede,Serra do Siqueira,0,0,3,0,3,3
+2023,rede,Soares,3,0,0,0,2,0
+2023,rede,São Bartolomeu,0,0,5,0,5,0
+2024,fonte individual,,22,15,0,0,13,1
+2024,rede,Amarantina,11,0,15,0,15,0
+2024,rede,Antônio Pereira,16,0,17,0,17,3
+2024,rede,Bocaina,3,0,9,1,9,3
+2024,rede,Cachoeira do Campo,25,0,25,0,25,0
+2024,rede,Chapada,4,0,4,0,4,0
+2024,rede,Itacolomi (Sede),9,0,22,0,22,1
+2024,rede,Jardim Botânico (Sede),39,0,51,1,51,0
+2024,rede,Lavras Novas,12,0,20,0,20,3
+2024,rede,Miguel Burnier,3,0,3,0,3,0
+2024,rede,Mota,5,0,8,0,8,1
+2024,rede,Rodrigo Silva,2,0,7,0,7,0
+2024,rede,Santa Rita de Ouro Preto,14,1,14,3,14,0
+2024,rede,Santo Antônio do Salto,14,1,14,1,14,5
+2024,rede,Serra do Siqueira,7,0,13,0,13,1
+2024,rede,Soares,6,0,6,0,6,1
+2024,rede,São Bartolomeu,4,0,3,1,3,0
+2025,fonte individual,,38,24,0,0,39,6
+2025,rede,Amarantina,18,0,27,0,27,0
+2025,rede,Antônio Pereira,5,0,15,0,15,0
+2025,rede,Bocaina,6,0,15,0,15,0
+2025,rede,Cachoeira do Campo,18,0,70,0,70,0
+2025,rede,Chapada,1,0,12,0,12,0
+2025,rede,Engenheiro Correia,3,0,3,0,3,0
+2025,rede,Itacolomi (Sede),33,0,118,3,119,9
+2025,rede,Jardim Botânico (Sede),41,1,144,7,144,0
+2025,rede,Lavras Novas,3,0,22,0,22,0
+2025,rede,Miguel Burnier,6,0,6,0,6,0
+2025,rede,Mota,5,0,5,0,5,0
+2025,rede,Rodrigo Silva,7,0,20,0,20,0
+2025,rede,Santa Rita de Ouro Preto,12,0,23,1,23,1
+2025,rede,Santo Antônio do Salto,2,0,12,2,12,2
+2025,rede,Serra do Siqueira,4,0,14,0,14,0
+2025,rede,Soares,3,0,3,0,3,0
+2025,rede,São Bartolomeu,7,0,10,0,10,0
+2026,fonte individual,,15,8,0,0,19,1
+2026,rede,Amarantina,24,0,43,5,43,0
+2026,rede,Antônio Pereira,15,0,36,4,36,0
+2026,rede,Bocaina,4,0,8,1,8,2
+2026,rede,Cachoeira do Campo,32,1,114,1,114,4
+2026,rede,Chapada,4,0,10,0,10,1
+2026,rede,Engenheiro Correia,3,0,3,1,3,0
+2026,rede,Itacolomi (Sede),31,0,137,10,137,1
+2026,rede,Jardim Botânico (Sede),9,0,122,1,121,0
+2026,rede,Lavras Novas,17,0,28,0,28,0
+2026,rede,Miguel Burnier,6,0,6,0,6,0
+2026,rede,Mota,5,2,7,2,7,1
+2026,rede,Rodrigo Silva,6,0,12,0,12,0
+2026,rede,Santa Rita de Ouro Preto,5,0,23,1,23,0
+2026,rede,Santo Antônio do Salto,6,0,13,0,13,5
+2026,rede,Serra do Siqueira,3,0,9,1,9,8
+2026,rede,Soares,3,0,11,1,11,10
+2026,rede,São Bartolomeu,5,0,10,2,10,0

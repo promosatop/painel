@@ -1,0 +1,27 @@
+/* Menu dentro dos temas e barras de 100% (js/temas-partes.js); desenhos do tema Saneamento (js/saneamento.js) */
+.mt-topo{scroll-margin-top:60px}.mt-grp[hidden]{display:none}.mt-grp>.card{margin-bottom:16px}.mt-grp>.grid{margin-bottom:16px}
+.mt-grp h3.fig-h{font-size:26px;margin:0 0 6px}.mt-grp .fig-h+.sub{font-size:14px}
+:root{--b-azul:#2b6a94;--b-verde:#2f7d62;--b-ocre:#e0ae4a;--b-barro:#b04a22;--b-cinza:#d3cec4;--b-roxo:#6f4f8c}
+.b-azul{background:var(--b-azul)}.b-verde{background:var(--b-verde)}.b-barro{background:var(--b-barro)}.b-roxo{background:var(--b-roxo)}
+.b-ocre{background:var(--b-ocre)}.b-cinza{background:var(--b-cinza)}
+.b1{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px;align-items:center;margin:6px 0;font-size:14px}
+.b1-n{text-align:right;line-height:1.2}.b1-f{font-weight:600;margin-top:12px;padding-top:12px;border-top:1px solid var(--grid)}
+.b1-b{display:flex;gap:2px;height:24px}.b1-b span{color:#fff;font-size:12.5px;font-weight:600;line-height:24px;text-align:center;overflow:hidden;min-width:1px}
+.b1-b .b-ocre,.b1-b .b-cinza{color:#1c1b19}.b1-lg{margin:12px 0}
+/* água: cem gotas */
+.sn-gt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin:18px 0 6px}
+.sn-gt h4{font:600 18px/1.25 var(--serifa);margin:0 0 4px}.sn-gt p{margin:0 0 12px}
+.sn-gt .g{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;max-width:440px}
+.sn-gt i{aspect-ratio:1;border-radius:0 50% 50% 50%;transform:rotate(45deg) scale(.8);background:#7fb4d0}.sn-gt i.x{background:var(--b-barro)}
+/* lixo: caminho em três passos */
+.sn-cm{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.sn-cm li{position:relative;border-top:3px solid var(--b-barro);padding-top:12px}
+.sn-cm li:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:-17px;font-size:20px;color:var(--b-barro)}
+.sn-cm b{display:block;font:600 26px/1.15 var(--serifa)}.sn-cm p{margin:6px 0 0}
+.sn-q{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;max-width:560px;margin:12px 0 8px}.sn-q i{aspect-ratio:1;background:var(--b-cinza)}
+.sn-q i.b-verde{background:var(--b-verde)}.sn-q i.b-ocre{background:var(--b-ocre)}
+#snMapa{height:420px}
+@media(max-width:640px){.b1{grid-template-columns:minmax(0,1fr);gap:2px;margin:10px 0}.b1-n{text-align:left}
+ .sn-gt,.sn-cm{grid-template-columns:minmax(0,1fr);gap:22px}.sn-cm li:not(:last-child)::after{content:none}#snMapa{height:56svh}}
+:root[data-theme="dark"]{--b-azul:#4a8fbd;--b-verde:#3f9676;--b-barro:#cc6238;--b-cinza:#57534d;--b-roxo:#9274b3}
+:root[data-theme="dark"] .b1-b .b-cinza{color:#fff}
