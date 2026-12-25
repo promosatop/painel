@@ -1,0 +1,24 @@
+/* Tema Clima (js/clima.js) e animação da neblina (js/neblina3d.js) */
+.nb{position:relative;margin:0 0 14px}
+.nb-v{position:relative;height:min(74vh,680px);min-height:520px;overflow:hidden;background:#17384c url(../assets/clima3d/quadro.webp) 50% 50%/cover}
+.nb.ok .nb-v{background-image:none}.nb-v canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}.nb-v canvas:active{cursor:grabbing}
+.nb-l{position:absolute;left:16px;top:12px;margin:0;color:#fff;font-size:14px;background:rgba(12,24,36,.7);padding:5px 10px}.nb.ok .nb-l,.nb.sem .nb-l{display:none}
+.nb-r{position:absolute;left:0;top:0;color:#fff;font:600 14px/1.2 var(--serifa);text-shadow:0 0 3px #000,0 1px 8px #000;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none;padding-bottom:12px}
+.nb-r::after{content:"";position:absolute;left:50%;bottom:0;width:1.5px;height:10px;background:#fff}.nb-r.on{opacity:1}
+.nb-c{position:absolute;left:20px;bottom:20px;width:400px;background:var(--surface-1);color:var(--text-primary);padding:18px 22px 14px;box-shadow:0 10px 30px rgba(8,16,28,.35)}
+.nb-q{margin:0 0 4px;font-size:14px;color:var(--text-secondary)}section.view .nb-t{font:600 22px/1.2 var(--serifa);margin:0 0 8px;color:inherit}.nb-x{margin:0 0 14px;font-size:16px;line-height:1.45}
+.nb-g{display:flex;gap:10px;align-items:center}.nb-g .linkbtn{margin-left:auto;min-height:40px}.nb-g [disabled]{opacity:.4;cursor:default}
+.nb-b{display:flex;gap:4px;margin-top:8px}.nb-b button{flex:1;height:24px;border:0;background:none;padding:10px 0;cursor:pointer}.nb-b button::before{content:"";display:block;height:4px;background:var(--grid)}.nb-b button[aria-current]::before{background:var(--text-primary)}
+.nb.sem .nb-g,.nb.sem .nb-b,.nb:not(.ok) .nb-g{display:none}
+.nb-n{font-size:14px;max-width:80ch;margin:0 0 8px}
+.cl-corte{position:relative;margin:14px 0 18px;background:#1c3047}.cl-corte svg{display:block;width:100%;height:300px}
+.cl-te{fill:#a8623a}.cl-ne{fill:#eef2f4;opacity:.55}
+.cl-n{position:absolute;color:#fff;font:600 14px/1.2 var(--serifa);white-space:nowrap;margin-top:-16px;transform:translate(-50%,-100%);text-shadow:0 0 4px #0b1620}
+.cl-i{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff;color:#1c1b19;font:600 14px/26px system-ui,sans-serif;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.cl-lug{list-style:none;counter-reset:l;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.cl-fo,.cl-fo a{font-size:13px;color:var(--text-secondary)}
+.cl-lug li{counter-increment:l}.cl-lug b{font:600 18px/1.25 var(--serifa)}.cl-lug b::before{content:counter(l) ". "}.cl-lug p{margin:4px 0 0}
+#v-clima .grid.g2>.card>p:not(.fig-h,.sub){margin:0 0 10px}#v-clima .grid.g2 .fig-h{font-size:22px}.cl-fo{margin:-6px 0 16px}.cl-av p{margin:0}
+@media(max-width:760px){.nb-v{height:58svh;min-height:340px}.nb-c{position:static;width:auto;box-shadow:none;padding:16px 0 4px;background:none}.nb-c [aria-live]{min-height:236px}
+ .cl-lug{grid-template-columns:minmax(0,1fr);gap:14px}.cl-corte svg{height:220px}.cl-n{font-size:12px}}
+#cl-casa .card>.fig-h{font-size:26px;margin:0 0 6px}

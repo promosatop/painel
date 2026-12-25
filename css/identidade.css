@@ -45,6 +45,7 @@ section.view .id-topo h2{font:600 18px/1.3 var(--serifa);margin:6px 0 10px}
 .id-topo.id-licenciamento{background-color:#141d38;background-image:url(../assets/identidade/licenciamento.webp)}[data-theme="dark"] .id-topo.id-licenciamento{background-color:#0a0f1f}
 .id-topo.id-espeleologia{background-color:#1d1230;background-image:url(../assets/identidade/espeleologia.webp)}[data-theme="dark"] .id-topo.id-espeleologia{background-color:#0f0919}
 .id-topo.id-energia{background-color:#1c2b52;background-image:url(../assets/identidade/energia.webp)}[data-theme="dark"] .id-topo.id-energia{background-color:#0d1530}
+.id-topo.id-clima{background-color:#17384c;background-image:url(../assets/identidade/clima.webp)}[data-theme="dark"] .id-topo.id-clima{background-color:#0b1c28}
 .id-topo.id-ar{background-color:#23495c;background-image:url(../assets/identidade/ar.webp)}[data-theme="dark"] .id-topo.id-ar{background-color:#0f252f}
 .id-topo.id-biodiversidade{background-color:#24452f;background-image:url(../assets/identidade/biodiversidade.webp)}[data-theme="dark"] .id-topo.id-biodiversidade{background-color:#10231a}
 .id-topo.id-atrativos{background-color:#082c2f;background-image:url(../assets/identidade/atrativos.webp)}[data-theme="dark"] .id-topo.id-atrativos{background-color:#051a1c}
