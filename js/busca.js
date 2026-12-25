@@ -42,6 +42,7 @@ function indicadores(){if(TEMIND||typeof IND==='undefined'||!IND.length)return;T
  IND.forEach(function(r){IDX.push(item('Indicador',r.indicador,r.cadeia,r.grupo+' '+r.fonte,function(){gotoInd(r);},3));});}
 // abre a aba, a seção interna e os blocos recolhidos onde o título está, e leva até ele
 function mostrar(v,h){openTab(v);
+ var m=h.closest('.mt-grp'),mb=m&&document.querySelector('.mt-nav [data-mt="'+m.id+'"]');if(mb)mb.click();
  var g=h.closest('.ec-grp,.sb-grp');if(g){var b=document.querySelector(g.classList.contains('ec-grp')?'.ec-nav [data-ec="'+g.id.slice(3)+'"]':'#v-sobre .sb-nav [data-sb="'+g.dataset.sb+'"]');if(b)b.click();}
  for(var d=h.closest('details');d;d=d.parentElement&&d.parentElement.closest('details'))d.open=true;
  var alvo=h.closest('.card')||h;if(alvo.offsetHeight>innerHeight*.8)alvo=h;
