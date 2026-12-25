@@ -559,7 +559,7 @@ function fxCss(){var s=document.createElement('style');s.textContent=[
 '.wg-swui input[type=range]::-webkit-slider-runnable-track{background:transparent}.wg-swui input[type=range]::-moz-range-track{background:transparent}',
 '.wg-swlab{position:absolute;top:10px;pointer-events:auto;background:rgba(28,27,25,.85);color:#fff;border-radius:8px;padding:4px 8px;font-size:12px}',
 '.wg-swlab select{font:inherit;font-size:12px;margin-left:4px}.wg-swlab.a{left:54px}.wg-swlab.b{right:10px}.wg-swlab.c{top:auto;bottom:28px;left:10px;max-width:290px}',
-'@media (max-width:820px){.wg-fx{position:static;width:auto;max-height:none;margin-top:10px;box-shadow:none}.wg-swlab.a{left:50px}}',
+'@media (max-width:820px){.wg-fx{left:0;right:0;top:auto;bottom:0;width:auto;height:62%;max-height:none;z-index:1050;border-width:1px 0 0;border-radius:16px 16px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.3);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.wg-swlab.a{left:50px}}',
 '#fxPr{display:none}@media print{@page{margin:14mm}body.wg-print>*{display:none!important}body.wg-print>#fxPr{--surface-1:#fff;--page:#fff;--ink:#1c1b19;--text-primary:#1c1b19;--text-secondary:#5f5b55;--border:#d8d5ce;--brand:#C2531B;--brand-ink:#a24414;display:block!important;position:static;width:auto;max-height:none;overflow:visible;border:0;box-shadow:none;background:#fff;color:#1c1b19;font-size:10pt;line-height:1.4;print-color-adjust:exact;-webkit-print-color-adjust:exact}#fxPr .wg-fx-h{position:static}#fxPr .wg-fx-h img{height:11mm}#fxPr .wg-fx-f,#fxPr .wg-x,#fxPr .cp-btn{display:none!important}#fxPr tr{break-inside:avoid}#fxPr h5{break-after:avoid}#fxPr a{color:inherit}#fxPr td td{padding-right:8px;width:auto}}'
 ].join('');document.head.appendChild(s);}
 /* --- renda e cor ou raça por setor censitário (Censo 2022), e o modo lado a lado --- */
@@ -675,6 +675,8 @@ function add(id,k,v,cls){var R=S(id).rows,o=k?(FXORD[k]||9):(R.length?R[R.length
 function pend(id,n){S(id).pend+=n;draw(id);}
 function draw(id){var s=S(id),el=document.getElementById('fx-'+id);if(!el)return;var h=s.rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+(r[2]?'<span class="'+r[2]+'">'+r[1]+'</span>':r[1])+'</td></tr>';}).join('');
  if(s.pend>0)h+='<tr><td></td><td class="pend">Consultando as fontes…</td></tr>';el.innerHTML=h;}
+/* no celular a ficha é uma gaveta sobre a parte de baixo do mapa: sobe o ponto para a faixa que continua à vista */
+function ficaVisivel(b){if(window.innerWidth>820||!FX.pt)return;var y=MAP.latLngToContainerPoint(FX.pt).y,H=MAP.getSize().y,vis=H-b.offsetHeight,cima=70;if(y>vis-12||y<cima)MAP.panBy([0,y-(cima+vis)/2],{animate:false});}
 function openFicha(la,lo,label,noFly,apx){
  var seq=++FX.seq;FX.pt=[+la,+lo];FX.label=label||'';
  if(FX.mk)MAP.removeLayer(FX.mk);FX.mk=window.L.marker(FX.pt,{icon:window.L.divIcon({className:'',html:'<div class="wg-pin"></div>',iconSize:[18,18],iconAnchor:[9,22]}),keyboard:false,zIndexOffset:1000}).addTo(MAP);
@@ -685,7 +687,7 @@ function openFicha(la,lo,label,noFly,apx){
  SEC.forEach(function(s){FX.sec[s[0]]={rows:[],pend:0};h+='<section><h5>'+s[1]+'</h5><table id="fx-'+s[0]+'"></table></section>';});
  h+='<div class="wg-fx-f"><button class="wg-btn pri" id="fxPrint">Imprimir ou salvar em PDF</button></div>'+
   '<p class="wg-fx-av"><b>Aviso:</b> ficha gerada automaticamente em '+new Date().toLocaleDateString('pt-BR')+' pelo PromoSAT-OP (UFOP), um projeto de extensão universitária, com dados públicos da Prefeitura, do Sisema, da ANM, do IBGE e do MapBiomas. Não é documento oficial, não tem valor legal e pode conter erros, defasagens ou imprecisões de posição; as distâncias são aproximadas. O levantamento oficial só pode e deve ser feito pela Prefeitura de Ouro Preto (consulta prévia ou certidão de uso e ocupação do solo) e, conforme o caso, pelo Iphan, Iepha, Semad, IEF e ANM. Não use esta ficha para comprar, vender, parcelar ou construir sem essa consulta. Em emergência com barragem, ligue 199 (Defesa Civil) ou 193 (Bombeiros).</p>';
- b.innerHTML=h;b.scrollTop=0;anunciar('Ficha do lugar aberta: '+(label||'ponto selecionado no mapa'));var ft=document.getElementById('fxT');if(ft){ft.tabIndex=-1;if(!noFly||document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#wgRes,.wg-busca'))setTimeout(function(){try{ft.focus({preventScroll:window.innerWidth>820});}catch(e){}},60);}if(window.innerWidth<=820)setTimeout(function(){b.scrollIntoView({behavior:'smooth',block:'start'});},100);
+ b.innerHTML=h;b.scrollTop=0;anunciar('Ficha do lugar aberta: '+(label||'ponto selecionado no mapa'));var ft=document.getElementById('fxT');if(ft){ft.tabIndex=-1;if(!noFly||document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#wgRes,.wg-busca'))setTimeout(function(){try{ft.focus({preventScroll:window.innerWidth>820});}catch(e){}},60);}ficaVisivel(b);
  writeHash();
  var live=function(){return seq===FX.seq;};
  // título pelo endereço aproximado
