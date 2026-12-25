@@ -19,6 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fontes/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/painel.css?v=118">
+<link rel="stylesheet" href="css/riscos.css?v=1">
 <link rel="stylesheet" href="css/identidade.css?v=3">
 <link rel="stylesheet" href="css/mapa-cheio.css?v=3">
 <script type="importmap">{"imports":{"three":"./js/lib/three/three.module.js"}}</script>
@@ -1243,21 +1244,89 @@
     <ul class="id-cores"><li><i style="background:#ffd27a;outline:1px solid #b9a58a"></i><span>Risco médio</span></li><li><i style="background:#ff8f2e"></i><span>Risco alto</span></li><li><i style="background:#f0281e"></i><span>Risco muito alto</span></li></ul>
     <p class="id-leg">Trecho da Sede; os pontos claros são endereços. É um retrato de 2023, não um alerta. Fontes: Plano Municipal de Redução de Riscos (2023) e IBGE (CNEFE 2022).</p>
   </div></div>
-  <p class="lead">Encostas íngremes, chuvas concentradas no verão, barragens de rejeito e fogo na seca fazem de Ouro Preto um município exposto a desastres. Pelo plano municipal, 2.362 pessoas vivem em setores de risco geológico alto ou muito alto.</p>
+  <p class="lead">Encostas íngremes, chuvas concentradas no verão, barragens de rejeito e fogo na seca fazem de Ouro Preto um município exposto a desastres. Pelo plano municipal, 2.362 pessoas vivem em setores de risco geológico alto ou muito alto. Veja onde eles ficam e o que fazer para se proteger.</p>
+  <div class="ri-tel" role="note"><p><b>Perigo agora?</b> Saia de casa primeiro e ligue depois. A ligação para o 199 e o 193 é gratuita.</p><div><a href="tel:199"><b>199</b> Defesa Civil</a><a href="tel:193"><b>193</b> Bombeiros</a><a href="tel:+553135593121"><b>(31) 3559-3121</b> Defesa Civil de Ouro Preto</a></div></div>
+  <div class="ec-topo"></div>
+  <nav class="sb-nav ec-nav" aria-label="Partes do tema Riscos e desastres" role="tablist"><button type="button" role="tab" id="ri-t-zonas" data-ec="zonas" aria-controls="ri-zonas" aria-selected="true">Zonas de risco</button><button type="button" role="tab" id="ri-t-morador" data-ec="morador" aria-controls="ri-morador" aria-selected="false" tabindex="-1">Para quem mora em encosta</button><button type="button" role="tab" id="ri-t-emergencias" data-ec="emergencias" aria-controls="ri-emergencias" aria-selected="false" tabindex="-1">Emergências e obras</button><button type="button" role="tab" id="ri-t-barragens" data-ec="barragens" aria-controls="ri-barragens" aria-selected="false" tabindex="-1">Barragens</button><button type="button" role="tab" id="ri-t-fogo" data-ec="fogo" aria-controls="ri-fogo" aria-selected="false" tabindex="-1">Fogo</button></nav>
+  <div class="ec-grp" id="ri-zonas" role="tabpanel" aria-labelledby="ri-t-zonas">
   <div class="tiles">
     <div class="tile"><div class="v">2.362</div><div class="l">pessoas em 129 setores de risco geológico alto ou muito alto</div><div class="r">Estimativa, Plano Municipal de Redução de Riscos, 2023</div></div>
     <div class="tile"><div class="v">184</div><div class="l">setores de risco médio a muito alto</div><div class="r">Plano Municipal de Redução de Riscos, 2023</div></div>
-    <div class="tile"><div class="v" id="barEmN">4</div><div class="l">barragens em nível de emergência</div><div class="r">ANM, <span class="barEmD">2/12/2026</span></div></div>
-    <div class="tile"><div class="v">2035</div><div class="l">fim previsto das obras nas barragens Forquilha I, II e III</div><div class="r">O prazo legal venceu em 2022</div></div>
   </div>
-  <div class="grid g2">
-    <div class="card">
-      <h3>Deslizamentos e áreas de risco</h3>
-      <p class="sub" style="color:var(--text-primary)">O Plano Municipal de Redução de Riscos (2023) delimitou 184 setores de risco médio a muito alto, com cerca de 3.858 moradores. Em 129 deles o risco é alto ou muito alto, com 2.362 moradores. O plano recomenda remover moradores em três deles, como as 42 famílias do bairro Taquaral.</p>
-      <p class="sub">O plano vistoriou áreas ocupadas da Sede, de Santa Rita, Amarantina e Cachoeira do Campo. O Serviço Geológico do Brasil havia estimado cerca de 3.000 pessoas em 2021, com base no Censo 2010. Os métodos são diferentes e não formam uma série: não dá para dizer se o número de pessoas em risco aumentou ou diminuiu.</p>
-      <div class="src"><span>Fontes: PMRR (2023), via IDE Ouro Preto; <a href="https://rigeo.sgb.gov.br/bitstream/doc/22239/3/diagnostico_risco_ouro_preto_mg.pdf" target="_blank" rel="noopener">SGB (2021)</a></span></div>
+  <div class="card" id="ris-mapa">
+    <h3 class="fig-h">Há setor de risco mapeado perto de você?</h3>
+    <p class="sub">Escreva o nome da rua ou o CEP, escolha um bairro ou distrito, ou toque em um setor do mapa.</p>
+    <form class="ri-esc" id="riForm" role="search"><label class="vh" for="riQ">Rua ou CEP em Ouro Preto</label><input type="search" id="riQ" placeholder="Rua ou CEP" autocomplete="off"><button type="submit" class="pn-btn">Procurar</button><label class="vh" for="riSel">Bairro ou distrito</label><select id="riSel"><option value="">Bairro ou distrito</option></select></form>
+    <div id="riOp" aria-live="polite"></div>
+    <div class="ri-gr"><div><div id="riMapa" role="region" aria-label="Mapa dos setores de risco geológico"></div><div class="legend ri-lg"><span><i style="background:#ffd27a"></i>Risco médio (R2)</span><span><i style="background:#ff8f2e"></i>Risco alto (R3)</span><span><i style="background:#f0281e"></i>Risco muito alto (R4)</span></div></div><div id="riTxt" aria-live="polite"><p class="sub">Carregando…</p></div></div>
+    <p class="pt-warn"><b>Estar fora dos setores não é garantia de segurança.</b> O plano vistoriou só áreas ocupadas da Sede, de Santa Rita, Amarantina e Cachoeira do Campo, entre 2020 e 2023. O terreno e as construções podem ter mudado depois. Na dúvida, peça uma vistoria à Defesa Civil.</p>
+    <div class="src"><span>Fontes: Prefeitura de Ouro Preto, <a href="https://www.ouropreto.mg.gov.br/seguranca/pmrr" target="_blank" rel="noopener">Plano Municipal de Redução de Riscos (PMRR, 2023)</a>, setores publicados em 2024 na IDE Ouro Preto; endereços do IBGE (CNEFE 2022)</span><button class="linkbtn" data-table="riSet">Ver dados</button></div><div class="tablewrap" id="t-riSet"></div>
+  </div>
+  <div class="ri-par">
+  <div class="card" id="ris-graus">
+    <h3 class="fig-h">Em 7 de cada 10 setores, o risco é alto ou muito alto</h3>
+    <p class="sub">Cada quadrado é um dos <span class="riN">184</span> setores mapeados.</p>
+    <div id="riGraus"></div>
+    <p class="sub" style="margin:14px 0 0">Nos setores de risco alto ou muito alto vivem cerca de 2.362 pessoas; nos de risco médio, cerca de 1.496. São estimativas do plano. O Serviço Geológico do Brasil calculou cerca de 3.000 pessoas em 2021, com outro método e o Censo 2010: a diferença não mostra se o risco aumentou ou diminuiu.</p>
+    <div class="src"><span>Fontes: PMRR (2023), via IDE Ouro Preto; graus conforme o <a href="https://www.gov.br/cidades/pt-br/acesso-a-informacao/convenios-e-transferencias/repasses-e-transferencias-de-recursos-financeiros/acordos/acordos-de-adesao-municipios-pmrr/CartilhaSetoresdeRisco.pdf" target="_blank" rel="noopener">Ministério das Cidades</a>; <a href="https://rigeo.sgb.gov.br/bitstream/doc/22239/3/diagnostico_risco_ouro_preto_mg.pdf" target="_blank" rel="noopener">SGB (2021)</a></span></div>
+  </div>
+  <div class="card" id="ris-tipos">
+    <h3 class="fig-h">O deslizamento é o perigo mais comum</h3>
+    <p class="sub">Número de setores em que o plano registrou cada perigo. Um setor pode ter mais de um.</p>
+    <div id="riTipos"></div>
+    <div class="src"><span>Fonte: contagem do PromoSAT com os setores do PMRR (2023), via IDE Ouro Preto</span></div>
+  </div>
+  </div>
+  </div>
+  <div class="ec-grp" id="ri-morador" role="tabpanel" aria-labelledby="ri-t-morador" hidden>
+  <div class="card" id="ris-sinais">
+    <h3 class="fig-h">Sete sinais de que a encosta pode ceder</h3>
+    <p class="sub">Se notar algum deles, principalmente com chuva, <b>saia com todos da casa, avise os vizinhos e ligue 199 ou 193</b>. Não espere outro sinal.</p>
+    <div class="ri-sin"><div id="riCasa"></div><ol><li><span>Trincas no chão ou nas paredes</span></li><li><span>Estalos ou barulhos vindos do chão</span></li><li><span>Muro estufado, com “barriga”</span></li><li><span>Postes, árvores ou cercas inclinados</span></li><li><span>Água ou lama brotando no pé do barranco</span></li><li><span>Pedras ou terra caindo da encosta</span></li><li><span>Degraus ou afundamento no terreno ou na rua</span></li></ol></div>
+    <div class="src"><span>Fontes: <a href="https://rigeo.sgb.gov.br/bitstream/doc/20783/7/__CARTILHA_2023_SGB_CPRM_para%20INTERNET.pdf" target="_blank" rel="noopener">cartilha do Serviço Geológico do Brasil (2023)</a>; Corpo de Bombeiros Militar de Minas Gerais, cartilha para áreas de encosta e de inundação. O desenho é ilustrativo.</span></div>
+  </div>
+  <div class="card" id="ris-passos">
+    <h3 class="fig-h">O que fazer antes, durante e depois da chuva forte</h3>
+    <div class="ri-pas">
+      <div><h4>Antes</h4><ul><li>Combine com a família para onde ir e por qual caminho, longe da encosta e do córrego.</li><li>Deixe à mão documentos, remédios, lanterna e celular carregado.</li><li>Pense em quem precisa de ajuda para sair: crianças, idosos, pessoas com deficiência ou acamadas.</li><li>Limpe calhas, ralos e canaletas.</li><li>Cadastre o celular nos alertas gratuitos.</li></ul></div>
+      <div><h4>Durante</h4><ul><li>Observe os sinais da encosta, também à noite. A terra encharcada pode deslizar mesmo depois que a chuva diminui.</li><li>Com qualquer sinal ou aviso da Defesa Civil, saia. Não volte para buscar objetos.</li><li>Se der tempo, desligue a luz e feche o gás e a água.</li><li>Não atravesse enxurrada nem rua alagada, a pé ou de carro.</li></ul></div>
+      <div><h4>Depois</h4><ul><li>Só volte com a liberação da Defesa Civil.</li><li>Fique longe do local do deslizamento: pode cair mais terra.</li><li>Não ligue aparelhos elétricos molhados.</li><li>Use botas e luvas para limpar a lama, que pode transmitir leptospirose.</li></ul></div>
     </div>
-    <div class="card">
+    <div class="src"><span>Fontes: <a href="https://www.gov.br/cidades/pt-br/acesso-a-informacao/convenios-e-transferencias/repasses-e-transferencias-de-recursos-financeiros/acordos/acordos-de-adesao-municipios-pmrr/CartilhaPrevencao.pdf" target="_blank" rel="noopener">Ministério das Cidades, cartilha de prevenção</a>; Corpo de Bombeiros Militar de Minas Gerais; <a href="https://rigeo.sgb.gov.br/bitstream/doc/20783/7/__CARTILHA_2023_SGB_CPRM_para%20INTERNET.pdf" target="_blank" rel="noopener">cartilha do Serviço Geológico do Brasil (2023)</a></span></div>
+  </div>
+  <div class="ri-par">
+  <div class="card" id="ris-alertas">
+    <h3>Receba os alertas oficiais no celular</h3>
+    <ul class="pt-list">
+      <li><b>SMS:</b> envie o seu CEP para <b>40199</b>. É gratuito.</li>
+      <li><b>WhatsApp:</b> mande “olá” para <a href="https://wa.me/556120344611" target="_blank" rel="noopener">(61) 2034-4611</a>, número da Defesa Civil nacional.</li>
+      <li><b>Aviso na tela, sem cadastro:</b> em situações graves, a Defesa Civil envia uma mensagem a celulares compatíveis que estejam em rede 4G ou 5G na área de risco.</li>
+      <li><b>Chuva agora:</b> veja no <a href="#mapa?c=-20.40000,-43.55000,10.5&amp;l=lim,chu">mapa ao vivo</a> os pluviômetros do Cemaden e os avisos do Inmet.</li>
+    </ul>
+    <p class="pt-warn">O PromoSAT não emite alertas. Este painel mostra informação já publicada e não substitui a Defesa Civil.</p>
+    <div class="src"><span>Fontes: <a href="https://www.gov.br/pt-br/servicos/solicitar-cadastro-para-recebimento-de-avisos-e-alertas-de-desastres" target="_blank" rel="noopener">Governo Federal</a> e <a href="https://www.gov.br/anatel/pt-br/dados/utilidade-publica/alertas-de-desastres/defesa-civil-alerta" target="_blank" rel="noopener">Anatel</a>; consulta em dezembro de 2026</span></div>
+  </div>
+  <div class="card" id="ris-direitos">
+    <h3>Vistoria, remoção e auxílio-moradia</h3>
+    <ul class="pt-list">
+      <li><b>Pedir vistoria:</b> ligue para a Defesa Civil municipal, (31) 3559-3121 ou 199. Conte o que mudou e desde quando.</li>
+      <li><b>Se for preciso sair de vez:</b> a lei federal exige vistoria e laudo técnico, e a família deve receber uma notificação com cópia do laudo e informações sobre as alternativas de moradia. Em perigo imediato, saia primeiro.</li>
+      <li><b>Quem teve a casa removida</b> deve ser abrigado, quando necessário, e cadastrado pelo município para receber uma solução definitiva de moradia.</li>
+      <li><b>Auxílio-moradia:</b> a Prefeitura atende famílias em área de risco com laudo da Defesa Civil. Em regra, é preciso ter renda de até um terço do salário mínimo por pessoa, morar no município há pelo menos 5 anos, não ter outro imóvel e estar no Cadastro Único. O pedido passa pela rede de assistência social.</li>
+    </ul>
+    <div class="src"><span>Fontes: <a href="https://www.legjur.com/legislacao/art/lei_00123402010-3-B" target="_blank" rel="noopener">Lei federal nº 12.340/2010, art. 3º-B</a>; Prefeitura de Ouro Preto, <a href="https://www.ouropreto.mg.gov.br/desenvolvimentourbano/auxilio-moradia" target="_blank" rel="noopener">Auxílio Moradia</a> e <a href="https://www.ouropreto.mg.gov.br/secretaria/0139" target="_blank" rel="noopener">Defesa Civil</a></span></div>
+  </div>
+  </div>
+  <div class="card" id="ris-cuidar">
+    <h3 class="fig-h">O que ajuda e o que enfraquece a encosta</h3>
+    <div class="ri-duo"><div><h4>Ajuda</h4><ul><li>Levar a água da chuva por calhas e canaletas até a rede de drenagem.</li><li>Consertar logo vazamentos de canos e caixas-d’água.</li><li>Manter grama e plantas de raiz firme no barranco.</li><li>Procurar orientação técnica antes de cortar o terreno ou fazer muro.</li></ul></div><div><h4>Enfraquece</h4><ul><li>Cortar o barranco em pé, sem projeto.</li><li>Jogar lixo, entulho ou terra na encosta.</li><li>Soltar esgoto ou água usada no barranco, ou fazer fossa nele.</li><li>Plantar bananeira, que acumula água no solo.</li></ul></div></div>
+    <p class="sub" style="margin:14px 0 0">Vai construir? Veja as regras para terrenos inclinados em <button class="linkbtn lk" data-goto="urbanizacao">Urbanização</button>. No Centro Histórico, a obra também depende do Iphan.</p>
+    <div class="src"><span>Fontes: <a href="https://rigeo.sgb.gov.br/bitstream/doc/20783/7/__CARTILHA_2023_SGB_CPRM_para%20INTERNET.pdf" target="_blank" rel="noopener">cartilha do Serviço Geológico do Brasil (2023)</a>; Corpo de Bombeiros Militar de Minas Gerais</span></div>
+  </div>
+  </div>
+  <div class="ec-grp" id="ri-emergencias" role="tabpanel" aria-labelledby="ri-t-emergencias" hidden>
+  <div class="ri-par">
+<div class="card">
       <h3>Emergências recentes por deslizamento e chuva</h3>
       <p class="sub">Decretos municipais de situação de emergência localizados no Diário Oficial. A lista pode não estar completa.</p>
       <ul class="pt-list">
@@ -1269,21 +1338,48 @@
       </ul>
       <div class="src"><span>Diário Oficial do Município de Ouro Preto; <a href="https://www.ouropreto.mg.gov.br/noticia/2314" target="_blank" rel="noopener">Prefeitura</a> (chuva de 2022)</span></div>
     </div>
-    <div class="card">
+    <div class="card" id="ris-obras">
+      <h3>Obras e remoções</h3>
+      <ul class="pt-list">
+        <li><b>Morro da Forca:</b> a ordem de início da contenção saiu em 10 de dezembro de 2026. A obra, de R$ 26,6 milhões, deve começar entre março e abril de 2027, e o contrato vai até janeiro de 2029. A encosta deslizou em janeiro de 2022. <a href="https://www.ouropreto.mg.gov.br/noticia/5989" target="_blank" rel="noopener">Prefeitura</a></li>
+        <li><b>Taquaral:</b> 33 famílias saíram da área de risco entre 2024 e 2025: 28 receberam indenização e 5 foram para o Residencial Vila Alegre, segundo a Prefeitura. Em dezembro de 2025, nenhuma das casas desocupadas havia sido demolida. <a href="https://vintemnews.com/taquaral-entra-no-periodo-de-chuvas-entre-a-saida-e-o-recomeco-33-familias-retiradas-mas-demolicoes-ainda-nao-comecaram/" target="_blank" rel="noopener">Vintém</a></li>
+      </ul>
+      <p class="sub" style="margin:0">O PMRR recomenda remover moradores em três setores, entre eles o do Taquaral, onde contou 42 famílias. A lista de obras não é completa.</p>
+      <div class="src"><span>Fontes: Prefeitura de Ouro Preto (dezembro de 2026); Vintém (24/12/2025); PMRR (2023)</span></div>
+    </div>
+  </div>
+  </div>
+  <div class="ec-grp" id="ri-barragens" role="tabpanel" aria-labelledby="ri-t-barragens" hidden>
+  <div class="tiles">
+    <div class="tile"><div class="v" id="barEmN">4</div><div class="l">barragens em nível de emergência</div><div class="r">ANM, <span class="barEmD">2/12/2026</span></div></div>
+    <div class="tile"><div class="v">2035</div><div class="l">fim previsto das obras nas barragens Forquilha I, II e III</div><div class="r">O prazo legal venceu em 2022</div></div>
+  </div>
+<div class="card" id="ris-barragens">
       <h3>Barragens</h3>
       <div id="barEm"></div>
       <div id="barResumo"></div>
       <p class="sub" style="color:var(--text-primary)">Entre as barragens alteadas a montante, Grupo (Vale) e Vigia (CSN) foram descaracterizadas em 2025 e 2026, e Área IX (Vale) foi reclassificada em 2025. Quatro, todas da Vale, seguem em obras: Doutor, em Antônio Pereira, com fim previsto para novembro de 2029, e as três Forquilha, na Mina de Fábrica, para dezembro de 2035, treze anos depois do prazo da Lei estadual nº 23.291/2019. O cadastro estadual lista ainda uma quinta barragem a montante, Água Fria, da Topázio Imperial, desativada. A população nas zonas de autossalvamento não é publicada.</p>
       <div class="src"><span>Fontes: ANM, <a href="https://www.gov.br/anm/pt-br/assuntos/barragens/boletim-de-barragens-de-mineracao/boletim-mensal-novembro-2026.pdf" target="_blank" rel="noopener">boletim de novembro de 2026</a> (emergência); cadastro estadual (IDE-Sisema; dano potencial de 2024); PromoSAT-OP 2026</span><button class="linkbtn" data-goto="mineracao">Lista completa na aba Mineração →</button></div>
     </div>
+    <div class="card">
+      <h3>Mora perto de uma barragem?</h3>
+      <ul class="pt-list" style="margin-bottom:0">
+        <li>Veja no mapa as <a href="#mapa?c=-20.35000,-43.60000,11&amp;l=lim,zas,inu">zonas de autossalvamento e as manchas de inundação</a>. Na zona de autossalvamento, pode não haver tempo para a chegada de socorro: a pessoa precisa sair por conta própria.</li>
+        <li>Conheça a rota de fuga e o ponto de encontro indicados pelas placas e participe dos simulados.</li>
+        <li>Se a sirene tocar ou houver ordem de evacuação, siga a rota a pé e só volte com autorização da Defesa Civil.</li>
+      </ul>
+      <div class="src"><span>Zonas e manchas: planos de emergência das barragens, Feam, via IDE-Sisema</span></div>
+    </div>
+  </div>
+  <div class="ec-grp" id="ri-fogo" role="tabpanel" aria-labelledby="ri-t-fogo" hidden>
     <div class="card"><h3>Área queimada em Ouro Preto (ha), 1985–2025</h3><p class="sub">Média de 3.310 ha por ano desde 2015, sem tendência de queda; 2024 teve 7.562 ha queimados, um dos piores anos da série.</p><div class="chart" id="cRisFogo"></div><div class="src"><span>MapBiomas Fogo, Coleção 5.1</span><button class="linkbtn" data-table="cRisFogo">Ver dados</button></div><div class="tablewrap" id="t-cRisFogo"></div></div>
     <div class="card">
-      <h3>Acompanhe ao vivo e saiba a quem recorrer</h3>
+      <h3>Viu fogo no mato?</h3>
       <ul class="pt-list" style="margin-bottom:0">
-        <li>Focos de calor detectados por satélite, das últimas 48 horas aos anos anteriores, e alertas de desmatamento estão no <button class="linkbtn lk" data-goto="mapa">Mapa interativo</button>, no grupo "Monitoramento ao vivo".</li>
-        <li>Barragens, zonas de autossalvamento e manchas de inundação das barragens também estão no mapa, nos grupos "Mineração e licenças" e "Água e risco".</li>
-        <li><b>Em caso de risco imediato:</b> Bombeiros <b>193</b>, Defesa Civil <b>199</b> ou Polícia Militar <b>190</b>. Para relatar uma situação ao projeto, use a aba <button class="linkbtn lk" data-goto="participe">Participe!</button>.</li>
+        <li>Ligue <b>193</b> (Bombeiros) e diga o local e um ponto de referência. Não tente apagar sozinho.</li>
+        <li>Os focos de calor vistos por satélite, das últimas 48 horas aos anos anteriores, estão no <a href="#mapa?c=-20.40000,-43.62000,10.5&amp;l=lim,fog">mapa interativo</a>. Um foco de calor nem sempre é um incêndio.</li>
       </ul>
+      <div class="src"><span>Focos de calor: INPE, Programa Queimadas</span></div>
     </div>
   </div>
 </section>
@@ -2082,7 +2178,7 @@
       <div class="fo-g"><h4>Qualidade do ar</h4><ul><li><b>Copernicus (CAMS), via <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">Open-Meteo</a></b>: partículas finas no ar (PM2,5), estimadas por modelo</li><li><b><a href="https://feam.br/dados-do-monitoramento-cont%C3%ADnuo-da-qualidade-do-ar" target="_blank" rel="noopener">Feam e Semad</a></b>: cadastro das estações de monitoramento e dados divulgados pelo Estado</li><li><b><a href="https://vale.com/documents/d/guest/rel_trimestral_doutor_2025-11" target="_blank" rel="noopener">Vale, relatório trimestral da barragem Doutor (novembro de 2025)</a></b>: pontos de medição em Antônio Pereira</li><li><b><a href="https://www.scielo.br/j/qn/a/cbL4V7trHL5PGzrvgRYXQpQ/" target="_blank" rel="noopener">Magalhães e outros, Química Nova (2010)</a></b>, dissertação da UFOP (2018) e Instituto Guaicuy (2025): medições e estudos anteriores</li></ul></div>
       <div class="fo-g"><h4>Licenciamento e meio ambiente</h4><ul><li><b><a href="https://ecosistemas.meioambiente.mg.gov.br/sla-ui/#/acesso-visitante" target="_blank" rel="noopener">Sistema de Licenciamento Ambiental (SLA), Semad e Feam</a></b>: áreas diretamente afetadas (ADAs), atividades e situação de 151 processos (consulta de 24/12/2026)</li><li><b><a href="https://sistemas.meioambiente.mg.gov.br/licenciamento/site/consulta-licenca" target="_blank" rel="noopener">Semad e Feam, consulta de decisões</a></b>: licenças concedidas, negadas e arquivadas desde 2016</li><li><b>Estudos ambientais entregues pelas empresas ao SLA</b>: medições de água e de ar, espécies ameaçadas, cavidades e vestígios arqueológicos, com processo e página; são pagos por quem pede a licença</li><li><b><a href="https://idesisema.meioambiente.mg.gov.br" target="_blank" rel="noopener">IDE-Sisema (Semad, Feam, IEF, Igam)</a></b>: infraestrutura de dados espaciais do Sistema Estadual de Meio Ambiente: camadas do mapa, licenças, fiscalizações, supressões, embargos, outorgas e áreas contaminadas</li><li><b><a href="https://www.gov.br/car/pt-br" target="_blank" rel="noopener">SiCAR e MapCAR</a></b>: Cadastro Ambiental Rural, APPs e reservas legais (autodeclaratório)</li><li><b><a href="https://idesisema.meioambiente.mg.gov.br" target="_blank" rel="noopener">ZEE-MG e ZAP de Ouro Preto</a></b>: zoneamento ecológico-econômico, áreas prioritárias e APPs</li><li><b><a href="https://www.gov.br/icmbio" target="_blank" rel="noopener">ICMBio e IEF</a></b>: unidades de conservação federais e estaduais e reservas particulares</li></ul></div>
       <div class="fo-g"><h4>Mineração</h4><ul><li><b><a href="https://www.gov.br/anm/pt-br" target="_blank" rel="noopener">ANM, Cadastro Mineiro e SIGMINE</a></b>: processos minerários, fases, substâncias e movimentações</li><li><b><a href="https://www.gov.br/anm" target="_blank" rel="noopener">ANM, arrecadação da CFEM</a></b>: compensação financeira pela exploração mineral, por substância</li><li><b><a href="https://www.gov.br/anm/pt-br/assuntos/barragens/boletim-de-barragens-de-mineracao" target="_blank" rel="noopener">ANM, boletim e relatório de barragens</a></b>: barragens em nível de emergência e obras de descaracterização</li><li><b><a href="https://idesisema.meioambiente.mg.gov.br" target="_blank" rel="noopener">Cadastro estadual de barragens (Feam)</a></b>: as 17 barragens do município e a situação de cada uma; o dano potencial e a classe são da edição de 2024</li><li><b><a href="https://idesisema.meioambiente.mg.gov.br" target="_blank" rel="noopener">Planos de emergência de barragens (PAE)</a></b>: zonas de autossalvamento e manchas de inundação</li></ul></div>
-      <div class="fo-g"><h4>Riscos e clima</h4><ul><li><b><a href="https://www.gov.br/cemaden" target="_blank" rel="noopener">Cemaden</a></b>: pluviômetros, chuva das últimas 24 horas, ao vivo</li><li><b><a href="https://portal.inmet.gov.br" target="_blank" rel="noopener">Inmet</a></b>: alertas meteorológicos, ao vivo</li><li><b><a href="https://www.sgb.gov.br" target="_blank" rel="noopener">Serviço Geológico do Brasil (SGB/CPRM)</a></b>: suscetibilidade a deslizamentos (2024) e áreas de risco (2021)</li><li><b><a href="https://www.ouropreto.mg.gov.br/seguranca/pmrr" target="_blank" rel="noopener">Plano Municipal de Redução de Riscos (PMRR, 2023)</a></b>: 184 setores de risco médio a muito alto (vistorias de 2020 a 2023) e intervenções</li><li><b><a href="https://www.ouropreto.mg.gov.br/transparencia/diario" target="_blank" rel="noopener">Diário Oficial do Município</a></b>: decretos de situação de emergência de 2022 a 2026</li></ul></div>
+      <div class="fo-g"><h4>Riscos e clima</h4><ul><li><b><a href="https://www.gov.br/cemaden" target="_blank" rel="noopener">Cemaden</a></b>: pluviômetros, chuva das últimas 24 horas, ao vivo</li><li><b><a href="https://portal.inmet.gov.br" target="_blank" rel="noopener">Inmet</a></b>: alertas meteorológicos, ao vivo</li><li><b><a href="https://www.sgb.gov.br" target="_blank" rel="noopener">Serviço Geológico do Brasil (SGB/CPRM)</a></b>: suscetibilidade a deslizamentos (2024) e áreas de risco (2021)</li><li><b><a href="https://www.ouropreto.mg.gov.br/seguranca/pmrr" target="_blank" rel="noopener">Plano Municipal de Redução de Riscos (PMRR, 2023)</a></b>: 184 setores de risco médio a muito alto (vistorias de 2020 a 2023) e intervenções</li><li><b><a href="https://www.ouropreto.mg.gov.br/transparencia/diario" target="_blank" rel="noopener">Diário Oficial do Município</a></b>: decretos de situação de emergência de 2022 a 2026</li><li><b>Ministério das Cidades, SGB, Corpo de Bombeiros de Minas Gerais, Defesa Civil nacional e Anatel</b>: orientações para quem mora em encosta e canais de alerta</li><li><b>Prefeitura de Ouro Preto</b>: contatos da Defesa Civil, auxílio-moradia e obra do Morro da Forca (consulta de dezembro de 2026)</li></ul></div>
       <div class="fo-g"><h4>Flora e fauna</h4><ul><li><b><a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF (Global Biodiversity Information Facility)</a></b>: registros de ocorrência de plantas, animais e fungos no município</li><li><b>Echternacht, L. (UFOP) e Ramos, R. (Instituto Tecnológico Vale), 2024</b>: <a href="documentos/Echternacht_Ramos_2024_Flora_de_Ouro_Preto.pdf" download><i>A flora de Ouro Preto: lista preliminar de espécies vasculares, lacunas de dados e espécies de interesse especial para conservação</i></a> (PDF), relatório técnico para o Plano Municipal da Mata Atlântica (PMMA), com dados de herbários do <a href="https://specieslink.net" target="_blank" rel="noopener">speciesLink</a></li><li><b><a href="https://www.ouropreto.mg.gov.br/static/ANEXO-PMMA.pdf" target="_blank" rel="noopener">Plano Municipal da Mata Atlântica (PMMA, 2024)</a></b>: fauna e plantas usadas por comunidades rurais, com o levantamento de Gaião (2021)</li><li><b><a href="https://dados.mma.gov.br/dataset/especies-ameacadas" target="_blank" rel="noopener">Listas nacionais de espécies ameaçadas (MMA)</a></b>: Portarias nº 1.783/2026 (flora) e nº 1.704/2026 (fauna), cruzadas com as listas do painel</li><li><b><a href="https://www.iucnredlist.org" target="_blank" rel="noopener">Lista Vermelha da IUCN</a></b>: categorias de ameaça em escala global</li><li><b><a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a></b> e coleções de museus e herbários (via GBIF): fotos de licença aberta da vitrine de espécies, com autoria em cada foto</li></ul></div>
       <div class="fo-g"><h4>Atrativos naturais</h4><ul><li><b><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></b>: cachoeiras, trilhas e mirantes (© colaboradores, ODbL)</li><li><b>UFOP e Prefeitura de Ouro Preto</b>: estudo de balneabilidade das cachoeiras (2022) e Programa Municipal de Balneabilidade (2026)</li><li><b><a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a></b> e autores que cederam imagens: fotos das cachoeiras, com autoria em cada foto</li><li><b>IEF, Agência Minas e Prefeitura</b>: visitação dos parques</li></ul></div>
       <div class="fo-g"><h4>Patrimônio, arqueologia e cavernas</h4><ul><li><b><a href="https://www.gov.br/iphan" target="_blank" rel="noopener">Iphan</a></b>: perímetro tombado federal, bens tombados e portarias nº 312/2010, nº 289/2025 e nº 333/2026</li><li><b><a href="https://www.gov.br/iphan/pt-br/patrimonio-cultural/patrimonio-arqueologico" target="_blank" rel="noopener">Iphan, cadastro de sítios arqueológicos (SICG)</a></b>: 82 sítios, mostrados só por distrito (consulta de 24/12/2026)</li><li><b><a href="https://www.iepha.mg.gov.br" target="_blank" rel="noopener">Iepha-MG</a></b>: perímetro tombado estadual</li><li><b><a href="https://www.ouropreto.mg.gov.br/turismo" target="_blank" rel="noopener">Prefeitura de Ouro Preto, turismo e bens tombados</a></b>: minas abertas à visita, com os sites das próprias minas, e dossiês de tombamento municipal</li><li><b>Fundação Gorceix, para a Prefeitura (2023 e 2024)</b>: bens tombados, registrados e inventariados no mapa</li><li><b><a href="https://www.gov.br/icmbio" target="_blank" rel="noopener">CECAV/ICMBio (CANIE)</a></b>: 474 cavidades naturais, via IDE-Sisema</li><li><b><a href="https://repositorio.ufop.br/handle/123456789/13899" target="_blank" rel="noopener">Plataforma Minas Antigas, tese de doutorado da UFOP (2021)</a></b>: 244 bocas de mina, poços e ruínas da mineração do ouro na Sede, com levantamentos de 2011 a 2020</li><li><b><a href="https://sketchfab.com" target="_blank" rel="noopener">Sketchfab</a></b>: modelos 3D de minas, ruínas e cavernas, de Paulo Rodrigo Simões e Celso Constancio (CC BY 4.0)</li><li><b><a href="https://revistas.usp.br/cpc" target="_blank" rel="noopener">Giannecchini e Guia, Revista CPC (2024)</a></b>: a norma de preservação do sítio tombado</li></ul></div>
@@ -2230,6 +2326,7 @@
 <script src="js/bairros.js?v=5"></script>
 <script src="js/distritos.js?v=6"></script>
 <script src="js/urbanizacao.js?v=1"></script>
+<script src="js/riscos.js?v=1"></script>
 <script src="js/bacias.js?v=8"></script>
 <script src="js/tempo.js?v=2"></script>
 <script src="js/busca.js?v=2"></script>
