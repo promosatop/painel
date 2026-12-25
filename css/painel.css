@@ -1274,3 +1274,17 @@ table.arq-t{font-size:14px}table.arq-t td{line-height:1.45}
 .legend.ur-lg i.l-mg,.legend.ur-lg i.l-mu{width:3px;border-radius:0;background:var(--text-primary)}.legend.ur-lg i.l-mu{background:var(--s3)}#urRuaG .legend{margin:0 0 8px}
 .ur-vl{margin:10px 0}.ur-vl>span{font-size:14px}.ur-vl .bs-stk{height:30px;gap:2px}.ur-vl .bs-stk i{color:#fff;font-weight:600;font-style:normal;font-size:13px;line-height:30px;text-align:center}.ur-vl .bs-stk i:nth-child(2){color:#2a1512}
 @media(max-width:860px){.ur-id,.ur-mor,.ur-rua{grid-template-columns:minmax(0,1fr);gap:18px}#urMapa{height:56vh;height:56svh}.ur-rl{grid-template-columns:minmax(0,1fr) 3em;gap:2px 10px;padding:5px 0}.ur-rl .ur-rb{grid-row:2;grid-column:1/-1}.ur-dl{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3em;gap:8px}}
+/* Urbanização: menu do tema, crescimento desde 2011 e guia das zonas */
+.ur-grp[hidden]{display:none}.ur-mapa{height:480px;border-radius:12px;overflow:hidden;isolation:isolate;background:var(--page)}
+.ur-tg{display:flex;flex-wrap:wrap;gap:6px;margin-right:8px}.ur-tg button,.zg-z button{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);cursor:pointer}
+.ur-tg button:hover,.zg-z button:hover{border-color:var(--brand)}.ur-tg button:focus-visible,.zg-z button:focus-visible,.ur-esc input:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.ur-tg button[aria-pressed=true],.zg-z button[aria-pressed=true]{background:#a8430f;border-color:#a8430f;color:#fff}
+#urOnde h4{margin:0 0 10px;font-size:16px}#urOnde p{margin:12px 0 0}#urOnde .ur-zt{margin:12px 0 0}#urOnde .ur-vl{margin:6px 0}
+.ur-zb{margin:0 0 8px;font-size:14px}.ur-zb small{color:var(--text-secondary);font-size:13px}.ur-zb div{display:flex;align-items:center;gap:8px}.ur-zb i{flex:none;height:18px;border-radius:0 4px 4px 0;min-width:2px}.ur-zb b{font-variant-numeric:tabular-nums}
+.ur-esc input[type=number]{font:inherit;font-size:16px;min-height:44px;width:7em;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary)}
+.zg-z{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 16px}.zg-z button{text-align:left}.zg-z small{display:block;font-weight:400;font-size:13px;line-height:1.25;opacity:.85}
+.zg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;border-top:1px solid var(--grid);padding-top:18px}.zg h4{margin:0 0 10px;font-size:16px}.zg p{margin:0 0 10px}
+.zg-av{border-left:4px solid #b8391b;padding:2px 0 2px 12px}.zg-d{margin:0 0 12px}.zg-d div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--grid)}.zg-d dd{margin:0;text-align:right}
+.zg svg{display:block;width:100%;max-width:420px;height:auto}.zg rect.zg-c{fill:#c2531a}.zg rect.zg-v{fill:#4f8a4a}.zg rect.zg-l{fill:var(--grid)}.zg rect.zg-b{fill:none;stroke:var(--text-secondary);stroke-width:1.5}
+.zg text{font:650 18px/1 inherit;font-family:inherit;fill:#fff}.zg text.zg-l-t{fill:var(--text-primary)}.legend i.zg-c{background:#c2531a}.legend i.zg-v{background:#4f8a4a}.legend i.zg-l{background:var(--grid)}
+@media(max-width:860px){.ur-mapa{height:56vh;height:56svh}.zg{grid-template-columns:minmax(0,1fr);gap:20px}.zg-z{grid-template-columns:repeat(2,minmax(0,1fr))}}
