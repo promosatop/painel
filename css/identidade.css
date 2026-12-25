@@ -28,7 +28,10 @@
 [data-theme="dark"] .id-pl.id-agua{background-image:url(../assets/identidade/agua-mini-escuro.webp)}
 [data-theme="dark"] .id-pl.id-mata{background-image:url(../assets/identidade/mata-mini-escuro.webp)}
 [data-theme="dark"] .id-pl.id-minas{background-image:url(../assets/identidade/minas-mini-escuro.webp)}
-.pn-hero .in-ent{margin-top:16px}
+.id-pl.id-pl-g{background-size:auto 226px;background-position:50% 14px}.id-pl.id-pl-m:not(.id-mata){background-size:auto 118%;background-position:60% 40%}
+.id-pl:is(.id-patrimonio,.id-urbanizacao){background-position:88% 50%}.id-pl.id-bairros{background-position:78% 50%}
+.id-mais{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:10px}.id-mais .nt-b{flex:none}.id-mais p{margin:0 6px 0 0;font-size:13px;color:var(--text-secondary)}
+.pn-hero .in-ent{margin-top:10px}
 /* topo dos temas */
 .id-topo{margin:-20px calc(50% - 50vw) 20px;padding:90px calc(50vw - 50%) 0;min-height:430px;display:flex;align-items:flex-end;background-size:cover;background-position:50% 50%;background-repeat:no-repeat}
 .id-topo.id-agua{background-image:url(../assets/identidade/agua-claro.webp)}.id-topo.id-minas{background-image:url(../assets/identidade/minas-claro.webp)}
@@ -40,30 +43,30 @@ section.view .id-topo h2{font:600 18px/1.3 var(--serifa);margin:6px 0 10px}
 .id-topo.id-mata{min-height:520px;align-items:center;padding-top:0;background:var(--id-verde) url(../assets/identidade/mata-claro.webp) calc(50% + 330px) 50%/auto 94% no-repeat}
 [data-theme="dark"] .id-topo.id-mata{background-image:url(../assets/identidade/mata-escuro.webp)}
 .id-topo.id-cor{min-height:520px;align-items:center;padding-top:0;background:calc(50% + 330px) 50%/auto 94% no-repeat}
-.id-topo.id-ferro{background-color:#1f1e20;background-image:url(../assets/identidade/mineracao-claro.webp)}
-.id-topo.id-distritos{background-color:#1d4a57;background-image:url(../assets/identidade/distritos.webp)}[data-theme="dark"] .id-topo.id-distritos{background-color:#0d242b}
-.id-topo.id-licenciamento{background-color:#141d38;background-image:url(../assets/identidade/licenciamento.webp)}[data-theme="dark"] .id-topo.id-licenciamento{background-color:#0a0f1f}
-.id-topo.id-espeleologia{background-color:#1d1230;background-image:url(../assets/identidade/espeleologia.webp)}[data-theme="dark"] .id-topo.id-espeleologia{background-color:#0f0919}
-.id-topo.id-energia{background-color:#1c2b52;background-image:url(../assets/identidade/energia.webp)}[data-theme="dark"] .id-topo.id-energia{background-color:#0d1530}
-.id-topo.id-clima{background-color:#17384c;background-image:url(../assets/identidade/clima.webp)}[data-theme="dark"] .id-topo.id-clima{background-color:#0b1c28}
-.id-topo.id-ar{background-color:#23495c;background-image:url(../assets/identidade/ar.webp)}[data-theme="dark"] .id-topo.id-ar{background-color:#0f252f}
-.id-topo.id-biodiversidade{background-color:#24452f;background-image:url(../assets/identidade/biodiversidade.webp)}[data-theme="dark"] .id-topo.id-biodiversidade{background-color:#10231a}
-.id-topo.id-atrativos{background-color:#082c2f;background-image:url(../assets/identidade/atrativos.webp)}[data-theme="dark"] .id-topo.id-atrativos{background-color:#051a1c}
-.id-topo.id-saneamento{background-color:#0f3c4b;background-image:url(../assets/identidade/saneamento.webp)}[data-theme="dark"] .id-topo.id-saneamento{background-color:#081f28}
-.id-topo.id-qualidade{background-color:#1d4a46;background-image:url(../assets/identidade/qualidade.webp)}[data-theme="dark"] .id-topo.id-qualidade{background-color:#0c2523}
-.id-topo.id-diversificacao{background-color:#33230f;background-image:url(../assets/identidade/diversificacao.webp)}[data-theme="dark"] .id-topo.id-diversificacao{background-color:#1a1108}
-.id-topo.id-saude{background-color:#380f24;background-image:url(../assets/identidade/saude.webp)}[data-theme="dark"] .id-topo.id-saude{background-color:#1f0814}
-.id-topo.id-seguranca{background-color:#282d55;background-image:url(../assets/identidade/seguranca.webp)}[data-theme="dark"] .id-topo.id-seguranca{background-color:#13162c}
-.id-topo.id-populacao{background-color:#6a1f4a;background-image:url(../assets/identidade/populacao.webp)}[data-theme="dark"] .id-topo.id-populacao{background-color:#330e24}
-.id-topo.id-desigualdade{background-color:#33163b;background-image:url(../assets/identidade/desigualdade.webp)}[data-theme="dark"] .id-topo.id-desigualdade{background-color:#1a0a1f}
-.id-topo.id-financas{background-color:#40330b;background-image:url(../assets/identidade/financas.webp)}[data-theme="dark"] .id-topo.id-financas{background-color:#1f1805}
-.id-topo.id-economia{background-color:#4a2a0c;background-image:url(../assets/identidade/economia.webp)}[data-theme="dark"] .id-topo.id-economia{background-color:#241405}
-[data-theme="dark"] .id-topo.id-ferro{background-color:#0e0d0f;background-image:url(../assets/identidade/mineracao-escuro.webp)}
+:is(.id-topo,.id-pl).id-ferro{background-color:#1f1e20;background-image:url(../assets/identidade/mineracao-claro.webp)}
+:is(.id-topo,.id-pl).id-distritos{background-color:#1d4a57;background-image:url(../assets/identidade/distritos.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-distritos{background-color:#0d242b}
+:is(.id-topo,.id-pl).id-licenciamento{background-color:#141d38;background-image:url(../assets/identidade/licenciamento.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-licenciamento{background-color:#0a0f1f}
+:is(.id-topo,.id-pl).id-espeleologia{background-color:#1d1230;background-image:url(../assets/identidade/espeleologia.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-espeleologia{background-color:#0f0919}
+:is(.id-topo,.id-pl).id-energia{background-color:#1c2b52;background-image:url(../assets/identidade/energia.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-energia{background-color:#0d1530}
+:is(.id-topo,.id-pl).id-clima{background-color:#17384c;background-image:url(../assets/identidade/clima.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-clima{background-color:#0b1c28}
+:is(.id-topo,.id-pl).id-ar{background-color:#23495c;background-image:url(../assets/identidade/ar.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-ar{background-color:#0f252f}
+:is(.id-topo,.id-pl).id-biodiversidade{background-color:#24452f;background-image:url(../assets/identidade/biodiversidade.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-biodiversidade{background-color:#10231a}
+:is(.id-topo,.id-pl).id-atrativos{background-color:#082c2f;background-image:url(../assets/identidade/atrativos.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-atrativos{background-color:#051a1c}
+:is(.id-topo,.id-pl).id-saneamento{background-color:#0f3c4b;background-image:url(../assets/identidade/saneamento.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-saneamento{background-color:#081f28}
+:is(.id-topo,.id-pl).id-qualidade{background-color:#1d4a46;background-image:url(../assets/identidade/qualidade.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-qualidade{background-color:#0c2523}
+:is(.id-topo,.id-pl).id-diversificacao{background-color:#33230f;background-image:url(../assets/identidade/diversificacao.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-diversificacao{background-color:#1a1108}
+:is(.id-topo,.id-pl).id-saude{background-color:#380f24;background-image:url(../assets/identidade/saude.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-saude{background-color:#1f0814}
+:is(.id-topo,.id-pl).id-seguranca{background-color:#282d55;background-image:url(../assets/identidade/seguranca.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-seguranca{background-color:#13162c}
+:is(.id-topo,.id-pl).id-populacao{background-color:#6a1f4a;background-image:url(../assets/identidade/populacao.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-populacao{background-color:#330e24}
+:is(.id-topo,.id-pl).id-desigualdade{background-color:#33163b;background-image:url(../assets/identidade/desigualdade.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-desigualdade{background-color:#1a0a1f}
+:is(.id-topo,.id-pl).id-financas{background-color:#40330b;background-image:url(../assets/identidade/financas.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-financas{background-color:#1f1805}
+:is(.id-topo,.id-pl).id-economia{background-color:#4a2a0c;background-image:url(../assets/identidade/economia.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-economia{background-color:#241405}
+[data-theme="dark"] :is(.id-topo,.id-pl).id-ferro{background-color:#0e0d0f;background-image:url(../assets/identidade/mineracao-escuro.webp)}
 .id-topo.id-mapa{min-height:max(500px,min(36vw,660px))}
-.id-topo.id-patrimonio{background-image:url(../assets/identidade/patrimonio-claro.webp)}.id-topo.id-bairros{background-image:url(../assets/identidade/bairros-claro.webp)}
-[data-theme="dark"] .id-topo.id-patrimonio{background-image:url(../assets/identidade/patrimonio-escuro.webp)}[data-theme="dark"] .id-topo.id-bairros{background-image:url(../assets/identidade/bairros-escuro.webp)}
-.id-topo.id-urbanizacao{background-image:url(../assets/identidade/urbanizacao-claro.webp)}[data-theme="dark"] .id-topo.id-urbanizacao{background-image:url(../assets/identidade/urbanizacao-escuro.webp)}
-.id-topo.id-riscos{background-image:url(../assets/identidade/riscos-claro.webp)}[data-theme="dark"] .id-topo.id-riscos{background-image:url(../assets/identidade/riscos-escuro.webp)}
+:is(.id-topo,.id-pl).id-patrimonio{background-image:url(../assets/identidade/patrimonio-claro.webp)}:is(.id-topo,.id-pl).id-bairros{background-image:url(../assets/identidade/bairros-claro.webp)}
+[data-theme="dark"] :is(.id-topo,.id-pl).id-patrimonio{background-image:url(../assets/identidade/patrimonio-escuro.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-bairros{background-image:url(../assets/identidade/bairros-escuro.webp)}
+:is(.id-topo,.id-pl).id-urbanizacao{background-image:url(../assets/identidade/urbanizacao-claro.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-urbanizacao{background-image:url(../assets/identidade/urbanizacao-escuro.webp)}
+:is(.id-topo,.id-pl).id-riscos{background-image:url(../assets/identidade/riscos-claro.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-riscos{background-image:url(../assets/identidade/riscos-escuro.webp)}
 .id-mata .id-carta,.id-cor .id-carta{background:none;padding:0}:is(.id-mata,.id-cor) :is(.id-carta,.trilha,.trilha button,.id-leg),:is(.id-mata,.id-cor) .id-carta{color:#fdf4e0}
 section.view :is(.id-mata,.id-cor) h2.tc-h .tc-ic{color:#fdf4e0;background:rgba(253,244,224,.16)}
 .id-cores{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:7px;font-size:14px}.id-cores li{display:flex;gap:9px;align-items:center}
@@ -90,7 +93,9 @@ section.view :is(.id-mata,.id-cor) h2.tc-h .tc-ic{color:#fdf4e0;background:rgba(
  .pn-carta{width:auto;padding:20px 18px 6px;box-shadow:0 -6px 18px rgba(20,6,2,.35);margin:0}
  #v-resumo .pn-carta h2{font-size:32px}
  #v-resumo .pn-foto>p.pn-cred{position:static;width:auto;padding:10px 18px 16px;color:var(--text-secondary);background:none}
- .id-tres{grid-template-columns:1fr}.id-pl{height:210px}.id-pl.id-mata{background-size:auto 150%;background-position:50% 35%}
+ /* no celular, os três quadros ficam lado a lado e correm com o dedo */
+ .id-tres{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.id-tres::-webkit-scrollbar{display:none}
+ .id-pl{flex:0 0 84%;height:270px;scroll-snap-align:start}.id-pl.id-pl-g{background-size:auto 176px}.id-pl b{font-size:20px}
  .id-topo{margin-top:-14px;padding-top:190px;min-height:0;background-size:auto 215px!important;background-position:50% 0!important}
  .id-topo.id-minas{background-position:72% 0!important}.id-topo.id-mapa{min-height:0;background-position:74% 0!important}.id-topo.id-ar{background-size:auto 300px!important}.id-topo:is(.id-urbanizacao,.id-riscos){background-position:100% 0!important}
  .id-carta{width:100%;padding:16px 18px 4px}.id-q{font-size:30px}
