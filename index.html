@@ -18,15 +18,19 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fontes/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/painel.css?v=117">
-<link rel="stylesheet" href="css/identidade.css?v=3">
-<link rel="stylesheet" href="css/mapa-cheio.css?v=4">
+<link rel="stylesheet" href="css/painel.css?v=120">
+<link rel="stylesheet" href="css/riscos.css?v=1">
+<link rel="stylesheet" href="css/patrimonio.css?v=1">
+<link rel="stylesheet" href="css/temas-partes.css?v=1">
+<link rel="stylesheet" href="css/clima.css?v=4">
+<link rel="stylesheet" href="css/identidade.css?v=5">
+<link rel="stylesheet" href="css/mapa-cheio.css?v=5">
 <script type="importmap">{"imports":{"three":"./js/lib/three/three.module.js"}}</script>
-<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=2">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/icones-site/favicon-16x16.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/icones-site/apple-touch-icon.png?v=2">
-<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icones-site/favicon-16x16.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icones-site/apple-touch-icon.png?v=3">
+<link rel="manifest" href="site.webmanifest?v=2">
 <meta name="theme-color" content="#1c1b19">
 <script>(function(){var t=null;try{t=localStorage.getItem('promosat-theme');}catch(e){}if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.dataset.theme=t;})();</script>
 
@@ -90,6 +94,7 @@
           <button role="menuitem" data-v="bacias" aria-selected="false">Rios e bacias</button>
           <button role="menuitem" data-v="espeleologia" aria-selected="false">Espeleologia</button>
           <button role="menuitem" data-v="atrativos" aria-selected="false">Atrativos naturais</button>
+          <button role="menuitem" data-v="clima" aria-selected="false">Clima</button>
           <button role="menuitem" data-v="ar" aria-selected="false">Qualidade do ar</button>
           <button role="menuitem" data-v="energia" aria-selected="false">Energia e emissões</button>
         </div>
@@ -180,7 +185,7 @@
       <div class="pn-big ganha"><span class="pn-bl">↑ Melhorou</span><b>15,0 → 10,2</b><span>mortes de bebês no primeiro ano de vida, por mil nascidos vivos</span></div>
       <div class="pn-big nao"><span class="pn-bl">→ Parado</span><b>3,4 → 3,3</b><span>salário médio formal, em salários mínimos, em 18 anos</span></div>
     </div>
-    <p class="pn-sint">Melhoraram a saúde infantil, a segurança pública e as respostas da Prefeitura. Pioraram a natureza, a água e a economia. E está parado o que depende de decisões estruturais: saneamento, Plano Diretor, barragens, diversificação econômica e proteção às mulheres.</p>
+    <p class="pn-sint">Melhoraram a saúde infantil, a segurança pública, o investimento da Prefeitura e a fiscalização ambiental do Estado. Pioraram a natureza, a água e a economia. E está parado o que depende de decisões estruturais: saneamento, Plano Diretor, barragens, diversificação econômica e proteção às mulheres.</p>
     <p class="pn-ponte" id="toPonte"></p>
     <details class="pn-det">
       <summary>Ver os 20 indicadores do resumo</summary>
@@ -189,7 +194,7 @@
         <li><b>Vegetação nativa</b>: 6.335 ha perdidos desde 1985, cerca de 1 hectare por dia desde 2015</li>
         <li><b>Mineração</b>: a área minerada cresceu cerca de 50% entre 1986 e 2022</li>
         <li><b>Água dos rios</b>: das 5 estações do Igam com série longa, 3 tinham qualidade boa em 2015–2019; em 2024, só 1</li>
-        <li><b>Ocupação fora do planejado</b>: 43% da nova área urbanizada entre 2022 e 2025 surgiu fora do zoneamento ou na Zona de Proteção Ambiental <button class="linkbtn lk" data-goto="urbanizacao">ver por zona →</button></li>
+        <li><b>Ocupação fora do planejado</b>: 15% da nova área urbanizada de 2011 a 2025 surgiu fora do zoneamento ou na Zona de Proteção Ambiental, e só 8% nas zonas que a lei indica para receber mais gente <button class="linkbtn lk" data-goto="urb-onde">ver por zona →</button></li>
         <li><b>Economia</b>: o PIB real caiu 15% entre 2010–12 e 2021–23</li>
         <li><b>Mortes no trânsito</b>: de 11,9 para 17,5 por 100 mil habitantes (2012–14 e 2022–24), enquanto caíram em Minas <button class="linkbtn lk" data-goto="seguranca">ver →</button></li>
         <li><b>Mortes prematuras por doenças crônicas</b>: de 249 para 277 por 100 mil pessoas de 30 a 69 anos (2013–15 e 2022–24), alta parecida com a de Minas <button class="linkbtn lk" data-goto="saude">ver →</button></li></ul></div>
@@ -209,7 +214,7 @@
         <li class="flat"><b>Barragens a montante</b>: Doutor e Forquilha I, II e III ainda não descaracterizadas, com obras previstas até 2029 e 2035</li>
         <li class="flat"><b>Violência doméstica contra a mulher</b>: 851 vítimas registradas por 100 mil habitantes em 2014–16 e 913 em 2023–25, acima da média de Minas</li></ul></div>
     </div>
-      <p class="to-foot">Melhoraram a saúde infantil, a segurança pública e as respostas da Prefeitura, como investimento e fiscalização, e a energia solar avança nos telhados. Pioraram a natureza, a água, a economia, as mortes no trânsito e as mortes prematuras por doenças crônicas. E está parado o que depende de decisões estruturais: saneamento, Plano Diretor, barragens, diversificação econômica e proteção às mulheres. Enquanto a conta ambiental crescer mais depressa que os ganhos sociais, o desenvolvimento do território não será sustentável. A revisão do Plano Diretor, o novo Plano Municipal de Saneamento e o orçamento de 2027 são a chance de mudar esse rumo. <button class="linkbtn lk" data-goto="qualidade">Ver o tema Qualidade de vida →</button></p>
+      <p class="to-foot">Melhoraram a saúde infantil, a segurança pública, o investimento da Prefeitura e a fiscalização ambiental do Estado, e a energia solar avança nos telhados. Pioraram a natureza, a água, a economia, as mortes no trânsito e as mortes prematuras por doenças crônicas. E está parado o que depende de decisões estruturais: saneamento, Plano Diretor, barragens, diversificação econômica e proteção às mulheres. Enquanto a conta ambiental crescer mais depressa que os ganhos sociais, o desenvolvimento do território não será sustentável. A revisão do Plano Diretor, o novo Plano Municipal de Saneamento e o orçamento de 2027 são a chance de mudar esse rumo. <button class="linkbtn lk" data-goto="qualidade">Ver o tema Qualidade de vida →</button></p>
     </details>
     <p class="pn-prio"><b>Por onde começar?</b> A avaliação integrada aponta saneamento, mineração e resíduos como as prioridades mais seguras. <button type="button" class="linkbtn lk" data-goto="so-prioridades">Ver as soluções →</button> <button type="button" class="linkbtn lk" data-goto="avaliacao">Ver a avaliação →</button></p>
   </div>
@@ -230,7 +235,7 @@
   <h3 class="pn-h">Explore o painel</h3>
   <div class="in-temas">
     <div class="card in-tema"><h4>Território</h4><p>Como a terra é ocupada e usada, com que serviços e riscos</p><div><button type="button" class="in-t" data-goto="distritos">Distritos</button><button type="button" class="in-t" data-goto="bairros">Bairros da Sede</button><button type="button" class="in-t" data-goto="urbanizacao">Urbanização</button><button type="button" class="in-t" data-goto="saneamento">Saneamento e qualidade da água</button><button type="button" class="in-t" data-goto="riscos">Riscos e desastres</button><button type="button" class="in-t" data-goto="mineracao">Mineração</button><button type="button" class="in-t" data-goto="licenciamento">Licenciamento ambiental</button></div></div>
-    <div class="card in-tema"><h4>Natureza</h4><p>O que sustenta a vida no território e como está mudando</p><div><button type="button" class="in-t" data-goto="vegetacao">Vegetação</button><button type="button" class="in-t" data-goto="biodiversidade">Flora e fauna</button><button type="button" class="in-t" data-goto="bacias">Rios e bacias</button><button type="button" class="in-t" data-goto="espeleologia">Espeleologia</button><button type="button" class="in-t" data-goto="atrativos">Atrativos naturais</button><button type="button" class="in-t" data-goto="ar">Qualidade do ar</button><button type="button" class="in-t" data-goto="energia">Energia e emissões</button></div></div>
+    <div class="card in-tema"><h4>Natureza</h4><p>O que sustenta a vida no território e como está mudando</p><div><button type="button" class="in-t" data-goto="vegetacao">Vegetação</button><button type="button" class="in-t" data-goto="biodiversidade">Flora e fauna</button><button type="button" class="in-t" data-goto="bacias">Rios e bacias</button><button type="button" class="in-t" data-goto="espeleologia">Espeleologia</button><button type="button" class="in-t" data-goto="atrativos">Atrativos naturais</button><button type="button" class="in-t" data-goto="clima">Clima</button><button type="button" class="in-t" data-goto="ar">Qualidade do ar</button><button type="button" class="in-t" data-goto="energia">Energia e emissões</button></div></div>
     <div class="card in-tema"><h4>Cultura e Sociedade</h4><p>Quem vive aqui, como vive e o que herdou</p><div><button type="button" class="in-t" data-goto="patrimonio">Patrimônio</button><button type="button" class="in-t" data-goto="arqueologia">Arqueologia</button><button type="button" class="in-t" data-goto="populacao">População</button><button type="button" class="in-t" data-goto="desigualdade">Desigualdade</button><button type="button" class="in-t" data-goto="qualidade">Qualidade de vida</button><button type="button" class="in-t" data-goto="saude">Saúde</button><button type="button" class="in-t" data-goto="seguranca">Segurança pública</button></div></div>
     <div class="card in-tema"><h4>Economia</h4><p>De onde vêm a renda, o emprego e os recursos públicos</p><div><button type="button" class="in-t" data-goto="economia">Economia, trabalho e renda</button><button type="button" class="in-t" data-goto="diversificacao">Diversificação econômica</button><button type="button" class="in-t" data-goto="financas">Finanças da Prefeitura</button></div></div>
   </div>
@@ -671,15 +676,87 @@
     <ul class="id-cores"><li><i style="background:#fff1d6;outline:1px solid #b9a58a"></i><span>Área urbanizada em 1985</span></li><li><i style="background:#f0702c"></i><span>Passou a ser urbanizada até 2025</span></li></ul>
     <p class="id-leg">Trecho com a Sede, à direita, e, em telas largas, Cachoeira do Campo, à esquerda. Fonte: MapBiomas, mapas anuais de 30 m.</p>
   </div></div>
-  <p class="lead">A área urbanizada cresce sobretudo fora das zonas onde o zoneamento de 2011 previa o adensamento: entre 2022 e 2025, só 3% da nova área urbanizada ficou nas zonas de adensamento, e um terço surgiu fora do zoneamento.</p>
+  <p class="lead">A Sede quase parou de se espalhar, e o crescimento foi para o eixo de Cachoeira do Campo e Amarantina. O município ganha moradias muito mais depressa do que moradores. Desde a lei de 2011, só 8% da nova área urbanizada ficou nas zonas de adensamento, as que a lei indica para receber mais gente.</p>
+  <div class="ec-topo" id="urTopo"></div>
+  <nav class="sb-nav ec-nav ur-nav" aria-label="Partes do tema Urbanização" role="tablist"><button type="button" role="tab" id="ur-t-crescimento" data-ur="crescimento" aria-controls="ur-crescimento" aria-selected="true">Crescimento</button><button type="button" role="tab" id="ur-t-moradias" data-ur="moradias" aria-controls="ur-moradias" aria-selected="false" tabindex="-1">Moradias</button><button type="button" role="tab" id="ur-t-ruas" data-ur="ruas" aria-controls="ur-ruas" aria-selected="false" tabindex="-1">Ruas e deslocamento</button><button type="button" role="tab" id="ur-t-construir" data-ur="construir" aria-controls="ur-construir" aria-selected="false" tabindex="-1">O que se pode construir</button></nav>
+  <div class="ur-grp" id="ur-crescimento" role="tabpanel" aria-labelledby="ur-t-crescimento">
   <div class="card fig1" style="margin-bottom:16px"><p class="fig-h">A área urbanizada mais que dobrou desde 1985</p><h3>Área urbanizada, 1985–2025</h3><p class="sub">Hectares</p><div class="chart" id="cUrb"></div><div class="src"><span>Fonte: MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cUrb">Ver dados</button></div><div class="tablewrap" id="t-cUrb"></div></div>
-  <div class="card">
-    <h3>Onde a cidade cresceu: nova área urbanizada por zona do zoneamento de 2011, 2022–2025</h3>
-    <p class="sub">Ganho bruto em hectares (total: 238,6 ha). Zonas de adensamento (ZA) são onde o plano previa concentrar o crescimento.</p>
-    <div class="legend"><span><i style="background:var(--s2)"></i>Zonas de adensamento (ZA1, ZA2)</span><span><i style="background:var(--s1)"></i>Demais zonas e fora do zoneamento</span></div>
-    <div class="chart" id="cZonas"></div>
-    <div class="src"><span>Fonte: cálculos do PromoSAT com MapBiomas (10 m, 2022 e 2025) e zoneamento oficial de 2011 (IDE-OP). Não usa o zoneamento consolidado de 2024, que não é oficial.</span><button class="linkbtn" data-table="cZonas">Ver dados</button></div>
-    <div class="tablewrap" id="t-cZonas"></div>
+  <div class="card" id="urb-idade">
+    <h3 class="fig-h">Que idade tem cada pedaço da cidade?</h3>
+    <p class="sub">Período em que cada lugar passou a ser área urbanizada, segundo o satélite. Escolha um distrito ou clique no mapa.</p>
+    <div class="ur-esc"><label for="urSel1">Lugar</label><select id="urSel1"></select></div>
+    <div class="ur-id"><div><div id="urMapa" role="region" aria-label="Mapa da área urbanizada por período"></div><div class="legend ur-lg" id="urLeg"></div></div><div id="urTxt" aria-live="polite"><p class="sub">Carregando…</p></div></div>
+    <p class="sub" style="margin:12px 0 0">O satélite enxerga quadrados de 30 metros: serve para a tendência, não para o lote. Área urbanizada inclui casas, galpões, ruas e loteamentos.</p>
+    <div class="src"><span>Fonte: cálculos do PromoSAT com MapBiomas, mapas anuais de 1985 a 2025; IBGE, Censos 2010 e 2022</span><button class="linkbtn" data-table="urIdade">Ver dados</button></div><div class="tablewrap" id="t-urIdade"></div>
+  </div>
+  <div class="card" id="urb-onde">
+    <h3 class="fig-h">Para onde a cidade cresceu desde a lei de 2011?</h3>
+    <p class="sub">Área que passou a ser urbanizada entre 2011 e 2025, comparada ao zoneamento da Lei Complementar nº 93/2011 e à inclinação do terreno.</p>
+    <div class="ur-esc"><div class="ur-tg" role="group" aria-label="Ver o crescimento"><button type="button" data-uo="zona" aria-pressed="true">Por zona da lei</button><button type="button" data-uo="relevo" aria-pressed="false">Por inclinação do terreno</button></div><label for="urSel3">Lugar no mapa</label><select id="urSel3"></select></div>
+    <div class="ur-id"><div><div id="urMapa2" class="ur-mapa" role="region" aria-label="Mapa da área urbanizada depois de 2011"></div><div class="legend ur-lg" id="urLeg2"></div></div><div id="urOnde" aria-live="polite"><p class="sub">Carregando…</p></div></div>
+    <ul class="bs-l" style="margin-top:14px">
+      <li><b>Estar fora das zonas não prova irregularidade.</b> Leis posteriores mudaram o perímetro urbano e as zonas de alguns lugares, e o mapa usado aqui pode não ter todas essas mudanças.</li>
+      <li><b>O resultado depende do mapa de satélite.</b> Um mapa mais detalhado (10 m), que só cobre de 2022 a 2025, reconhece mais áreas isoladas como urbanas: nele, 3% do crescimento ficou nas zonas de adensamento e 43%, fora do zoneamento ou na Zona de Proteção Ambiental (total: 238,6 ha). <button class="linkbtn" data-table="cZonas">Ver esses dados</button></li>
+    </ul><div class="tablewrap" id="t-cZonas"></div>
+    <div class="src"><span>Fonte: cálculos do PromoSAT com MapBiomas (30 m), zoneamento de 2011 (IDE-OP) e relevo Copernicus GLO-30</span><button class="linkbtn" data-table="urOnde">Ver dados</button></div><div class="tablewrap" id="t-urOnde"></div>
+  </div>
+  </div>
+  <div class="ur-grp" id="ur-moradias" role="tabpanel" aria-labelledby="ur-t-moradias" hidden>
+  <div class="card" id="urb-moradias">
+    <h3 class="fig-h">As moradias aumentaram 40%, e os moradores, 6%</h3>
+    <p class="sub">De 2010 a 2022, Ouro Preto passou de 26.644 para 37.204 moradias e de 70.281 para 74.821 moradores.</p>
+    <div class="ur-mor">
+      <div><h4>Moradias por situação</h4><p class="sub">Entre parênteses, a variação desde 2010</p><div id="urMorG"><p class="sub">Carregando…</p></div></div>
+      <div><h4>Moradias sem morador fixo, em cada distrito</h4><p class="sub">Vagas ou de uso ocasional, em % das moradias</p><div class="legend"><span><i class="l-p0"></i>2010</span><span><i class="l-p1"></i>2022 (número ao lado)</span></div><div id="urMorD"></div></div>
+    </div>
+    <ul class="bs-l" style="margin-top:14px">
+      <li><b>Uso ocasional</b> é a moradia usada em fins de semana, férias ou outro uso não permanente. São 16% das moradias em Ouro Preto e 9% em Minas Gerais. O Censo não informa quantas são alugadas por temporada.</li>
+      <li><b>Famílias menores também explicam a diferença:</b> eram cerca de 3,5 moradores por moradia ocupada em 2010 e são 2,8 em 2022.</li>
+      <li><b>Casa própria e aluguel:</b> 73% das moradias ocupadas são próprias e 22% são alugadas, quase o mesmo que em Minas Gerais (71% e 23%).</li>
+    </ul>
+    <div class="src"><span>Fonte: IBGE, Censos 2000, 2010 e 2022 (SIDRA, tabelas 1310, 4711 e 9928, e agregados por distrito)</span><button class="linkbtn" data-table="urMor">Ver dados</button></div><div class="tablewrap" id="t-urMor"></div>
+  </div>
+  </div>
+  <div class="ur-grp" id="ur-ruas" role="tabpanel" aria-labelledby="ur-t-ruas" hidden>
+  <div class="card" id="urb-rua">
+    <h3 class="fig-h">Como é a rua na porta de casa?</h3>
+    <p class="sub">Em cada 10 moradias da área urbana, 4 ficam em rua sem calçada. Em Minas Gerais, é menos de 1. Porcentagem das moradias da área urbana em 2022.</p>
+    <div class="ur-esc"><label for="urSel2">Lugar</label><select id="urSel2"></select></div>
+    <div class="ur-rua"><div id="urRuaG" aria-live="polite"><p class="sub">Carregando…</p></div><div><div id="urVia"></div>
+      <p style="margin:14px 0 0">Na Sede, 41% das moradias ficam em rua onde não passa caminhão nem ônibus. Isso pesa na coleta de lixo, no socorro, na mudança e no transporte.</p></div></div>
+    <p class="sub" style="margin:12px 0 0"><span id="urRuaN"></span> A rampa e os obstáculos são contados só onde há calçada.</p>
+    <div class="src"><span>Fonte: IBGE, Censo 2022, Características urbanísticas do entorno dos domicílios</span><button class="linkbtn" data-table="urRua">Ver dados</button></div><div class="tablewrap" id="t-urRua"></div>
+  </div>
+  <div class="card" id="urb-trabalho">
+    <h3 class="fig-h">Um em cada três trabalhadores vai de ônibus</h3>
+    <p class="sub">Como os moradores de Ouro Preto que trabalham fora de casa vão ao trabalho, em 2022. Porcentagem dos trabalhadores.</p>
+    <div class="ur-rua"><div><h4>Meio de transporte principal</h4><div id="urMeio"><p class="sub">Carregando…</p></div></div><div><h4>Quanto tempo leva a ida</h4><div id="urTempo"></div>
+      <p style="margin:14px 0 0">36% levam mais de meia hora para chegar ao trabalho. Em Minas Gerais, são 30%.</p>
+      <p style="margin:10px 0 0">28% vão a pé, o que torna a calçada parte do transporte da cidade.</p>
+      <p style="margin:10px 0 0">11% dos trabalhadores de Ouro Preto trabalham em outro município, e outros 11% trabalham em casa.</p></div></div>
+    <p class="sub" style="margin:12px 0 0">O Censo pergunta em que meio a pessoa passa mais tempo no caminho. Os números vêm da amostra do Censo, são estimativas e só existem para o município inteiro.</p>
+    <div class="src"><span>Fonte: IBGE, Censo 2022, Deslocamento para trabalho (SIDRA, tabelas 10329, 10332 e 10333)</span><button class="linkbtn" data-table="urTrab">Ver dados</button></div><div class="tablewrap" id="t-urTrab"></div>
+  </div>
+  </div>
+  <div class="ur-grp" id="ur-construir" role="tabpanel" aria-labelledby="ur-t-construir" hidden>
+  <div class="card" id="urb-regras">
+    <h3 class="fig-h">O que a lei permite construir em cada zona?</h3>
+    <p class="sub">Escolha a zona e o tamanho do terreno. Os limites são os da Lei Complementar nº 93/2011, em linguagem simples.</p>
+    <div class="zg-z" id="zgZ" role="group" aria-label="Zona"></div>
+    <div class="ur-esc"><label for="zgA">Área do terreno</label><input type="number" id="zgA" min="50" max="20000" step="10" value="360" inputmode="numeric"><span>m²</span><span id="zgDec" hidden><label for="zgD">Inclinação do terreno</label> <select id="zgD"><option value="0">até 30%</option><option value="1">acima de 30%</option></select></span></div>
+    <div class="zg" id="zg" aria-live="polite"></div>
+    <h4 style="margin:22px 0 6px;font-size:16px">O que vale em qualquer zona</h4>
+    <ul class="bs-l">
+      <li><b>Encosta:</b> não é permitido lotear terreno com 30% ou mais de inclinação, salvo com exigências técnicas. De 30% a 45%, o projeto precisa de laudo de um responsável técnico.</li>
+      <li><b>Água:</b> novos loteamentos não podem ter construção a menos de 15 metros de rios e lagos e de 50 metros de nascentes. A legislação ambiental pode exigir mais.</li>
+      <li><b>Afastamento da rua:</b> 3 metros na maioria das ruas e 4 metros nas vias arteriais, com exceções onde as casas vizinhas já ficam mais perto.</li>
+      <li><b>Loteamento novo:</b> pelo menos 35% da área vira espaço público, como ruas, praças e terrenos para escola ou posto de saúde.</li>
+      <li><b>Patrimônio:</b> em área tombada, o projeto também depende dos órgãos de patrimônio, como o Iphan.</li>
+    </ul>
+    <p style="margin:14px 0 0"><b>Não sabe a zona do seu terreno?</b> <a href="#mapa?c=-20.39300,-43.51500,14&l=lim,zon">Abra o mapa das zonas</a>, busque o endereço e clique no ponto.</p>
+    <p class="sub" style="margin:12px 0 0"><b>Guia para entender a lei, sem valor legal.</b> Antes de comprar, lotear ou construir, peça a informação oficial à Prefeitura. Leis posteriores mudaram as zonas de alguns lugares; a mais recente que encontramos é a <a href="https://www.ouropreto.mg.gov.br/transparencia/diario-publicacoes/3923" target="_blank" rel="noopener">Lei Complementar nº 267/2026</a>, sobre Santo Antônio do Leite. Consulta em dezembro de 2026.</p>
+    <div class="src"><span>Fonte: Prefeitura de Ouro Preto, <a href="https://www.ouropreto.mg.gov.br/static/lei-complementar-93-parcelamento-uso-e-ocupa-o-do-solo.pdf" target="_blank" rel="noopener">Lei Complementar nº 93/2011</a>, com as mudanças das Leis Complementares nº 125/2012 e nº 195/2020</span><button class="linkbtn" data-table="zgT">Ver todas as zonas</button></div><div class="tablewrap" id="t-zgT"></div>
+  </div>
   </div>
 </section>
 
@@ -735,13 +812,72 @@
     <p class="id-q">O que Ouro Preto guarda?</p>
     <p class="id-leg">Cada ponto claro é um endereço da Sede, e juntos eles desenham as ruas. A linha laranja é o perímetro tombado pelo Iphan. Fontes: IBGE (CNEFE 2022) e Prefeitura (IDE-OP).</p>
   </div></div>
-  <p class="lead">Ouro Preto foi declarada Monumento Nacional em 1933, tombada pelo então Sphan em 1938 e, em 1980, tornou-se o primeiro sítio brasileiro inscrito na Lista do Patrimônio Mundial da Unesco. Por isso, quem constrói ou reforma no centro histórico responde a mais de uma esfera de governo ao mesmo tempo: é a dupla jurisdição, que na prática chega a ser tripla.</p>
-  <div class="tiles">
-    <div class="tile"><div class="v">3</div><div class="l">esferas com perímetros de tombamento no município: Iphan (federal), Iepha (estadual) e Prefeitura</div><div class="r"><button class="linkbtn lk" data-goto="mapa">Ver no mapa →</button></div></div>
-    <div class="tile"><div class="v">1938</div><div class="l">tombamento do Conjunto Arquitetônico e Urbanístico de Ouro Preto pelo então Sphan, hoje Iphan</div><div class="r">Iphan</div></div>
-    <div class="tile"><div class="v">2010</div><div class="l">Portaria Iphan nº 312: as regras de ocupação e intervenção no sítio tombado</div><div class="r">Diário Oficial da União</div></div>
-    <div class="tile"><div class="v">22</div><div class="l">membros no Comitê Gestor do Patrimônio Mundial criado em 2026, metade da sociedade civil</div><div class="r">Portaria Iphan nº 333/2026</div></div>
+  <p class="lead">Ouro Preto foi declarada Monumento Nacional em 1933, tombada em 1938 e, em 1980, tornou-se o primeiro sítio brasileiro na Lista do Patrimônio Mundial da Unesco. O título é da cidade histórica, mas cerca de quatro em cada dez moradores do município vivem na área tombada em volta dela.</p>
+  <div class="ec-topo" id="paTopo"></div>
+  <nav class="sb-nav ec-nav pa-nav" aria-label="Partes do tema Patrimônio" role="tablist"><button type="button" role="tab" id="pa-t-titulo" data-pa="titulo" aria-controls="pa-titulo" aria-selected="true">O título</button><button type="button" role="tab" id="pa-t-limites" data-pa="limites" aria-controls="pa-limites" aria-selected="false" tabindex="-1">Onde vale</button><button type="button" role="tab" id="pa-t-regras" data-pa="regras" aria-controls="pa-regras" aria-selected="false" tabindex="-1">Regras para obras</button><button type="button" role="tab" id="pa-t-cuidados" data-pa="cuidados" aria-controls="pa-cuidados" aria-selected="false" tabindex="-1">Riscos e recursos</button><button type="button" role="tab" id="pa-t-distritos" data-pa="distritos" aria-controls="pa-distritos" aria-selected="false" tabindex="-1">Distritos e tradições</button></nav>
+  <div class="pa-grp" id="pa-titulo" role="tabpanel" aria-labelledby="pa-t-titulo">
+  <div class="card" id="pat-significado">
+    <h3 class="fig-h">O que significa ser Patrimônio Mundial?</h3>
+    <p class="sub">A Unesco reconhece que o lugar tem valor para toda a humanidade, e não só para o país. Ouro Preto entrou na lista por dois critérios.</p>
+    <div class="pa-cr"><div><b>Obra-prima</b><p>A cidade, com suas igrejas, pontes e chafarizes, é uma obra do gênio criativo humano. É o critério i da Unesco.</p></div><div><b>Testemunho</b><p>Ela guarda a memória da sociedade que se formou em torno do ouro no século 18. É o critério iii.</p></div></div>
+    <div class="pa-fz">
+      <div><h4>O que o título faz</h4><ul>
+        <li><b>Obriga o Brasil a proteger.</b> O dever é do país, assumido na Convenção de 1972.</li>
+        <li><b>Abre a cidade ao acompanhamento internacional,</b> com relatórios e missões de especialistas.</li>
+        <li><b>Permite pedir ajuda.</b> De 1991 a 1999, a Unesco aprovou cinco pedidos ligados a Ouro Preto, de US$ 99 mil no total. Alguns foram divididos com outras cidades.</li></ul></div>
+      <div><h4>O que o título não faz</h4><ul>
+        <li><b>Não entrega a cidade à Unesco.</b> A soberania do país e o direito de propriedade continuam valendo.</li>
+        <li><b>Não traz verba todo ano.</b> A ajuda depende de pedido e de aprovação.</li>
+        <li><b>Não autoriza nem proíbe obras.</b> Quem decide são o Iphan e a Prefeitura. <a href="#pa-regras">Ver as regras →</a></li></ul></div>
+    </div>
+    <p class="pa-nt"><b>O título pode ser perdido.</b> Aconteceu com três lugares: um santuário de animais em Omã (2007), o vale do Elba, em Dresden (2009), e o porto de Liverpool (2021). Antes disso, o lugar costuma entrar na Lista do Patrimônio Mundial em Perigo, que tem 58 sítios em 2026. Nenhum é brasileiro.</p>
+    <div class="src"><span>Fonte: Unesco, <a href="https://whc.unesco.org/en/list/124" target="_blank" rel="noopener">ficha de Ouro Preto</a>, <a href="https://whc.unesco.org/en/conventiontext/" target="_blank" rel="noopener">Convenção de 1972</a> (artigos 4, 6, 11 e 13) e Lista em Perigo, consulta de dezembro de 2026; Decreto nº 80.978/1977</span></div>
   </div>
+  <div class="card" id="pat-brasil">
+    <h3 class="fig-h">Ouro Preto abriu uma lista que hoje tem 26 lugares</h3>
+    <p class="sub">Sítios brasileiros na Lista do Patrimônio Mundial, pelo ano de inscrição. Ouro Preto foi o primeiro.</p>
+    <div id="paBr"></div>
+    <div class="legend ur-lg" id="paBrL"></div>
+    <div class="src"><span>Fonte: Unesco, consulta de dezembro de 2026</span><button class="linkbtn" data-table="paBr">Ver dados</button></div><div class="tablewrap" id="t-paBr"></div>
+  </div>
+  <div class="card" id="pat-linha">
+    <h3 class="fig-h">Quase cem anos de proteção e alertas</h3>
+    <p class="sub">Do primeiro decreto municipal ao Comitê Gestor de 2026.</p>
+    <div class="legend ur-lg pa-lgt"><span><i style="background:var(--pa-p)"></i>Proteção</span><span><i style="background:var(--pa-u)"></i>Reconhecimento e apoio da Unesco</span><span><i style="background:var(--pa-a)"></i>Alerta ou dano</span></div>
+    <ol class="pa-tl">
+      <li class="p"><b>1931</b><div><strong>A Prefeitura protege o núcleo histórico</strong><span>O Decreto nº 13 regula as fachadas antes de existir uma lei nacional de patrimônio.</span></div></li>
+      <li class="p"><b>1933</b><div><strong>Ouro Preto vira Monumento Nacional</strong><span>É o que declara o Decreto federal nº 22.928.</span></div></li>
+      <li class="p"><b>1938</b><div><strong>Tombamento federal</strong><span>O conjunto da cidade é tombado pelo Sphan, hoje Iphan.</span></div></li>
+      <li class="u"><b>1980</b><div><strong>Primeiro sítio brasileiro na Lista do Patrimônio Mundial</strong></div></li>
+      <li class="a"><b>1990</b><div><strong>A Unesco registra risco nas encostas</strong><span>O relatório também aponta a falta de um plano de conservação. Em 1993, outro trata da pressão do turismo.</span></div></li>
+      <li class="u"><b>1998</b><div><strong>US$ 50 mil da Unesco</strong><span>O dinheiro foi aprovado para conter encostas e restaurar a ponte de Antônio Dias.</span></div></li>
+      <li class="a"><b>2003</b><div><strong>Missão de especialistas e incêndio</strong><span>O Icomos, que assessora a Unesco, visita a cidade em abril. Dias depois, o fogo destrói um casarão na Praça Tiradentes.</span></div></li>
+      <li class="p"><b>2010</b><div><strong>Regras para toda a área tombada</strong><span>A Portaria nº 312 do Iphan divide o sítio em setores.</span></div></li>
+      <li class="a"><b>2022</b><div><strong>Deslizamento no Morro da Forca</strong><span>A encosta desce em janeiro e destrói um casarão histórico.</span></div></li>
+      <li class="p"><b>2026</b><div><strong>Comitê Gestor do Patrimônio Mundial</strong><span>Ele tem dois anos para elaborar o Plano de Gestão. A falta de um plano já era apontada em 1990.</span></div></li>
+    </ol>
+    <div class="src"><span>Fonte: Unesco (relatórios de 1990, 1993 e 2003 e pedidos de assistência); Iphan; Prefeitura de Ouro Preto</span></div>
+  </div>
+  </div>
+  <div class="pa-grp" id="pa-limites" role="tabpanel" aria-labelledby="pa-t-limites" hidden>
+  <div class="card" id="pat-mapa">
+    <h3 class="fig-h">Onde vale a proteção, e quem mora ali?</h3>
+    <p class="sub">Três limites que se sobrepõem na Sede. Escolha um para ver o tamanho, os moradores e o quanto a cidade cresceu dentro dele.</p>
+    <div class="ur-esc"><div class="ur-tg" role="group" aria-label="Limite"><button type="button" data-pl="nucleo" aria-pressed="true">Zona núcleo da Unesco</button><button type="button" data-pl="federal" aria-pressed="false">Tombamento federal</button><button type="button" data-pl="municipal1931" aria-pressed="false">Núcleo histórico municipal</button></div></div>
+    <div class="ur-id"><div><div id="paMapa" class="ur-mapa" role="region" aria-label="Mapa dos limites de proteção do patrimônio"></div><div class="legend ur-lg"><span><i class="pa-ln" style="--c:#1f5fa8"></i>Zona núcleo</span><span><i class="pa-ln" style="--c:#1c1b19"></i>Tombamento federal</span><span><i class="pa-ln" style="--c:#0E7A5F"></i>Núcleo municipal</span><span><i style="background:#7a4834"></i>Área urbanizada em 1985</span><span><i style="background:#f0702c"></i>Passou a ser urbanizada até 2025</span></div></div><div id="paTxt" aria-live="polite"><p class="sub">Carregando…</p></div></div>
+    <ul class="bs-l" style="margin-top:14px">
+      <li><b>A zona de amortecimento</b> é a faixa que protege o entorno da zona núcleo. A Unesco informa 2.036,9 hectares, e o desenho acompanha de perto o tombamento federal.</li>
+      <li><b>O mapa é uma referência, sem valor legal.</b> A zona núcleo foi traçada pelo PromoSAT sobre o mapa oficial da Unesco. Perto das bordas, confirme com o Iphan se o imóvel está dentro do limite.</li>
+    </ul>
+    <div class="src"><span>Fonte: cálculos do PromoSAT com Unesco (mapa oficial do sítio), IDE-OP (perímetros), IBGE (Censo 2022 e endereços) e MapBiomas, Coleção 11 (30 m)</span><button class="linkbtn" data-table="paLim">Ver dados</button></div><div class="tablewrap" id="t-paLim"></div>
+  </div>
+  <div class="card">
+    <h3>No Mapa interativo</h3>
+      <p style="margin:8px 0 10px;line-height:1.55">O grupo <b>Patrimônio cultural</b> do Mapa interativo mostra, ao vivo da base da Prefeitura, os perímetros tombados pelo Iphan, pelo Iepha e pelo município, além dos bens tombados, registrados e inventariados, e as 244 bocas de mina, poços (sarilhos) e ruínas da mineração do ouro cadastradas na Plataforma Minas Antigas, de uma <a href="https://repositorio.ufop.br/handle/123456789/13899" target="_blank" rel="noopener">tese de doutorado da UFOP (2021)</a> (tema <button class="linkbtn lk" data-goto="arqueologia">Arqueologia</button>). No grupo Conservação e vegetação estão as 474 cavidades naturais registradas pelo CECAV (tema <button class="linkbtn lk" data-goto="espeleologia">Espeleologia</button>). Os setores internos da Portaria nº 312 (APE, AP, APARQ e POE) ainda não estão publicados como camada aberta; entram no painel assim que forem disponibilizados.</p>
+      <button class="pt-cta" style="border:0;cursor:pointer" data-goto="mapa">Abrir o mapa →</button>
+  </div>
+  </div>
+  <div class="pa-grp" id="pa-regras" role="tabpanel" aria-labelledby="pa-t-regras" hidden>
   <div class="grid g2">
     <div class="card">
       <h3>Quem decide o quê</h3>
@@ -765,7 +901,7 @@
       <p class="sub" style="margin:10px 0 0">As regras se aplicam a quadras, faces de quadra e "faixas edificáveis" de 15, 20 ou 30 metros a partir da frente do lote.</p>
       <div class="src"><span>Iphan; Giannecchini e Guia, <i>Revista CPC</i>, v. 19, n. 37, 2024</span></div>
     </div>
-    <div class="card">
+    <div class="card" id="pat-comite">
       <h3>Portaria Iphan nº 333, de 23 de março de 2026</h3>
       <p style="margin:0 0 10px;line-height:1.55">Institui o <b>Comitê Gestor do sítio Cidade Histórica de Ouro Preto</b>, Patrimônio Mundial, que abrange uma zona núcleo e uma zona de amortecimento. O comitê deve:</p>
       <ul class="pt-list">
@@ -777,8 +913,33 @@
       <p class="sub" style="margin:0">São 22 membros titulares: 11 do poder público (Iphan, UFOP, IFMG, CAU-MG, FAOP, Iepha, Prefeitura e secretarias, Casa de Cultura Negra do Padre Faria) e 11 da sociedade civil (associações de moradores e comerciais, paróquias, congado, sineiros, IAB e SAB). Icomos e Unesco participam como convidados. Reuniões ao menos trimestrais; presidência provisória da Superintendência do Iphan em Minas Gerais nos dois primeiros anos, prazo em que devem ser elaborados o Plano de Gestão e o regimento.</p>
       <div class="src"><span>Portaria Iphan nº 333/2026, DOU de 31/3/2026</span></div>
     </div>
-    <div class="card">
-      <h3>Desafios apontados</h3>
+  </div>
+  </div>
+  <div class="pa-grp" id="pa-cuidados" role="tabpanel" aria-labelledby="pa-t-cuidados" hidden>
+  <div class="card" id="pat-encostas">
+    <h3 class="fig-h">143 dos 184 setores de risco estão na área tombada</h3>
+    <p class="sub">Setores de risco geológico do plano municipal (PMRR) dentro do perímetro tombado pelo Iphan, por grau.</p>
+    <div class="ur-rua"><div id="paRisco"><p class="sub">Carregando…</p></div><div>
+      <p style="margin:0 0 10px">Proteger o patrimônio, em Ouro Preto, também é cuidar das encostas e de quem mora nelas. A Unesco registrou esse risco já em 1990.</p>
+      <p style="margin:0 0 10px">A paisagem de morros faz parte do valor da cidade, e obras de contenção na área tombada também passam pelo Iphan.</p>
+      <p style="margin:0"><a href="#riscos">Ver o mapa dos setores e o que fazer em Riscos e desastres →</a></p></div></div>
+    <div class="src"><span>Fonte: Prefeitura de Ouro Preto, PMRR (IDE-OP); cálculo do PromoSAT. Um dos 143 setores está só em parte na área tombada</span></div>
+  </div>
+  <div class="card" id="pat-recursos">
+    <h3 class="fig-h">De onde vem o dinheiro para o patrimônio?</h3>
+    <p class="sub">O título não garante verba. O dinheiro vem do Estado, da União e do próprio município.</p>
+    <div class="ur-rua"><div><h4>ICMS Patrimônio Cultural recebido por Ouro Preto</h4><p class="sub">Em milhares de reais, sem corrigir a inflação</p><div id="paIcms"></div>
+      <p style="margin:12px 0 0">Minas Gerais reparte uma parcela do ICMS com os municípios que cuidam do seu patrimônio. Quanto mais ações comprovadas, maior a pontuação.</p>
+      <p style="margin:10px 0 0">Para os repasses de 2027, Ouro Preto fez 63 pontos. A reforma tributária substitui o ICMS aos poucos, até 2033, e ainda há dúvida sobre como esse incentivo vai continuar.</p></div>
+      <div><h4>Novo PAC, do governo federal</h4><p class="pa-gd"><b>R$ 41,8 milhões</b><span>anunciados em dezembro de 2025 para obras em bens de Ouro Preto</span></p>
+      <p style="margin:0 0 6px">Em 12 de dezembro de 2026, foram anunciadas obras em cinco igrejas:</p>
+      <ul class="bs-l"><li>Bom Jesus de Matosinhos</li><li>Mercês e Misericórdia</li><li>São Francisco de Assis</li><li>São Francisco de Paula</li><li>São João Batista do Ouro Fino</li></ul>
+      <p style="margin:10px 0 0">A de São Francisco de Paula tem contrato de R$ 10,7 milhões e prazo de 46 meses.</p>
+      <p class="sub" style="margin:10px 0 0">São valores anunciados ou contratados. Não encontramos um balanço público do que já foi pago.</p></div></div>
+    <div class="src"><span>Fonte: <a href="https://www.ouropreto.mg.gov.br/turismo/noticia/3587" target="_blank" rel="noopener">Prefeitura de Ouro Preto</a> (2020 a 2022); Iepha-MG (pontuação do exercício de 2027); <a href="https://www.itatiaia.com.br/ouropreto/ouro-preto-garante-r-41-8-milhoes-do-novo-pac-para-obras-de-preservacao-do-patrimonio-cultural/" target="_blank" rel="noopener">Itatiaia</a>, Mais Minas e Correio de Minas (Novo PAC)</span><button class="linkbtn" data-table="paIcms">Ver dados</button></div><div class="tablewrap" id="t-paIcms"></div>
+  </div>
+  <div class="card">
+      <h3 class="fig-h">O que ainda falta na gestão</h3>
       <ul class="pt-list" style="margin-bottom:0">
         <li>Os Planos de Ocupação Específicos previstos em 2010 não foram elaborados.</li>
         <li>Faltam levantamentos atualizados das faces de quadra e imagens precisas para aplicar as faixas edificáveis.</li>
@@ -788,11 +949,29 @@
       </ul>
       <div class="src"><span>Giannecchini e Guia, <i>Revista CPC</i>, 2024, com base nos debates institucionais de 2016; PromoSAT-OP</span></div>
     </div>
-    <div class="card" style="grid-column:1/-1">
-      <h3>No mapa</h3>
-      <p style="margin:0 0 10px;line-height:1.55">O grupo <b>Patrimônio cultural</b> do Mapa interativo mostra, ao vivo da base da Prefeitura, os perímetros tombados pelo Iphan, pelo Iepha e pelo município, além dos bens tombados, registrados e inventariados, e as 244 bocas de mina, poços (sarilhos) e ruínas da mineração do ouro cadastradas na Plataforma Minas Antigas, de uma <a href="https://repositorio.ufop.br/handle/123456789/13899" target="_blank" rel="noopener">tese de doutorado da UFOP (2021)</a> (tema <button class="linkbtn lk" data-goto="arqueologia">Arqueologia</button>). No grupo Conservação e vegetação estão as 474 cavidades naturais registradas pelo CECAV (tema <button class="linkbtn lk" data-goto="espeleologia">Espeleologia</button>). Os setores internos da Portaria nº 312 (APE, AP, APARQ e POE) e o mapa da zona núcleo e da zona de amortecimento da Portaria nº 333 ainda não estão publicados como camada aberta; entram no painel assim que forem disponibilizados.</p>
-      <button class="pt-cta" style="border:0;cursor:pointer" data-goto="mapa">Abrir o mapa →</button>
+
+  </div>
+  <div class="pa-grp" id="pa-distritos" role="tabpanel" aria-labelledby="pa-t-distritos" hidden>
+  <div class="card" id="pat-distritos">
+    <h3 class="fig-h">O patrimônio também está nos distritos</h3>
+    <p class="sub">Bens tombados ou registrados fora da Sede, em ordem alfabética, com o ano da proteção.</p>
+    <div class="legend ur-lg pa-lgt"><span><i class="pa-tb"></i>Tombado: construção, objeto ou lugar</span><span><i class="pa-rg"></i>Registrado: festa, saber ou modo de fazer</span></div>
+    <div class="pa-ds" id="paDs"><p class="sub">Carregando…</p></div>
+    <p class="sub" style="margin:14px 0 0">As listas da Prefeitura não trazem bens de Engenheiro Correia nem de Santo Antônio do Leite. Isso não quer dizer que não haja patrimônio ali, e sim que nada foi tombado ou registrado. Também são protegidas dez pontes e outras estruturas da estrada para Ouro Branco (2006) e a Fazenda São José do Manso, no Parque do Itacolomi (1998).</p>
+    <div class="src"><span>Fonte: Prefeitura de Ouro Preto, <a href="https://www.ouropreto.mg.gov.br/turismo/bens-tombados" target="_blank" rel="noopener">bens tombados</a> e <a href="https://www.ouropreto.mg.gov.br/turismo/bens-registrados" target="_blank" rel="noopener">bens registrados</a>, consulta de dezembro de 2026</span><button class="linkbtn" data-table="paDs">Ver dados</button></div><div class="tablewrap" id="t-paDs"></div>
+  </div>
+  <div class="card" id="pat-imaterial">
+    <h3 class="fig-h">Nem todo patrimônio é de pedra</h3>
+    <p class="sub">Festas, saberes e sons também são protegidos, com o registro em vez do tombamento. O registro reconhece a tradição e apoia quem a mantém viva, sem congelá-la.</p>
+    <div class="pa-im">
+      <div><b>Toque dos sinos e ofício de sineiro</b><p>Patrimônio Cultural do Brasil desde 2009. Ouro Preto é uma das cidades mineiras do registro.</p><span>Iphan</span></div>
+      <div><b>Saberes do Rosário</b><p>Reinados, congados e congadas, reconhecidos em 2025. Guardas de Ouro Preto participaram.</p><span>Iphan</span></div>
+      <div><b>Festa do Reinado do Rosário e Santa Efigênia</b><p>Celebração das guardas de congado na Sede, registrada em 2019.</p><span>Prefeitura</span></div>
+      <div><b>Bordadeiras e rendeiras</b><p>O ofício foi registrado em 2019.</p><span>Prefeitura</span></div>
     </div>
+    <p class="sub" style="margin:14px 0 0">O município tem oito bens registrados: estes dois últimos e os seis dos distritos, acima. Os registros feitos pelo Estado (Iepha) não foram levantados.</p>
+    <div class="src"><span>Fonte: Iphan; Prefeitura de Ouro Preto, consulta de dezembro de 2026</span></div>
+  </div>
   </div>
 </section>
 
@@ -892,6 +1071,79 @@
   </div>
 </section>
 
+<section class="view" id="v-clima">
+  <div class="id-topo id-cor id-clima"><div class="id-carta">
+    <h2>Clima</h2>
+    <p class="id-q">Por que a neblina gosta de Ouro Preto?</p>
+    <ul class="id-cores"><li><i style="background:#fffaf0"></i><span>Fundos de vale, onde o ar frio se junta</span></li><li><i style="background:#97bfc4"></i><span>Serras</span></li></ul>
+    <p class="id-leg">Relevo da Sede, com a Serra de Ouro Preto ao norte e a do Itacolomi ao sul. Fonte: relevo GEM-15.</p>
+  </div></div>
+  <p class="lead">Quem mora na Sede conhece bem: madrugada fria, manhã branca de neblina e tarde de sol, tudo no mesmo dia. A explicação está no relevo. A cidade fica num vale úmido, entre duas serras altas.</p>
+  <div class="mt-topo"></div><nav class="sb-nav ec-nav mt-nav" role="tablist" aria-label="Partes do tema Clima"><button type="button" role="tab" id="t-cl-neblina" data-mt="cl-neblina" aria-controls="cl-neblina" aria-selected="true">Como a neblina se forma</button><button type="button" role="tab" id="t-cl-casa" data-mt="cl-casa" aria-controls="cl-casa" aria-selected="false" tabindex="-1">Para quem mora na Sede</button><button type="button" role="tab" id="t-cl-numeros" data-mt="cl-numeros" aria-controls="cl-numeros" aria-selected="false" tabindex="-1">O clima em números</button></nav>
+
+  <div class="mt-grp" id="cl-neblina" role="tabpanel" aria-labelledby="t-cl-neblina">
+    <div class="nb" id="nb3d">
+      <div class="nb-v"><p class="nb-l">Carregando o relevo da Sede…</p></div>
+      <div class="nb-c">
+        <p class="nb-q">Sete passos</p>
+        <div aria-live="polite"><h3 class="nb-t">Como a neblina se forma na Sede</h3><p class="nb-x">Numa noite de céu limpo, o ar frio desce das serras e se junta no vale. O vapor de água vira gotinhas, e o vale amanhece coberto. De manhã, o sol desfaz a neblina.</p></div>
+        <div class="nb-g"><button type="button" class="pn-btn" data-nb="ant">Voltar</button><button type="button" class="pn-btn" data-nb="prox">Próximo</button><button type="button" class="linkbtn" data-nb="auto" aria-pressed="false">Assistir</button></div>
+        <div class="nb-b"></div>
+      </div>
+    </div>
+    <p class="nb-n"><b>O relevo é real; a neblina é um desenho.</b> A altura, a extensão e o movimento da neblina, do ar frio e do vento são ilustrativos. Não são medição nem previsão. As alturas do relevo estão aumentadas uma vez e meia, para o vale ficar mais visível. Arraste para girar.</p>
+    <div class="src"><span>Relevo: GEM-15 (CC BY 4.0) · Imagem: CBERS-4A, INPE · Luzes: ruas do cadastro de endereços do IBGE (2022) · Explicação: <a href="https://www.climatempo.com.br/noticia/2021/04/09/nevoeiro-o-que-e-onde-e-como-se-forma-9025" target="_blank" rel="noopener">Climatempo</a>, <a href="https://www.parana.pr.gov.br/aen/Noticia/Neblina-que-baixa-sol-que-racha-Simepar-explica-como-se-formam-os-nevoeiros" target="_blank" rel="noopener">Simepar</a>, <a href="https://lcb.fflch.usp.br/sites/lcb.fflch.usp.br/files/upload/paginas/Leslie_Musk_Capitulo_9%20-%20Ventos%20locais.pdf" target="_blank" rel="noopener">texto de apoio da USP sobre ventos locais</a> e estudos da UFOP sobre o <a href="https://www.monografias.ufop.br/handle/35400000/3614" target="_blank" rel="noopener">Itacolomi</a> (2019) e <a href="https://www.repositorio.ufop.br/server/api/core/bitstreams/7ea6acab-dedd-4d8a-bf1f-8298c591f13f/content" target="_blank" rel="noopener">a Sede</a> (2005)</span></div>
+    <div class="cl-ft">
+      <h3>A neblina de verdade, ao amanhecer</h3>
+      <div class="cl-ft-g">
+        <figure><img src="assets/clima3d/neblina-centro.webp" width="1600" height="900" loading="lazy" alt="Vista do alto: a neblina cobre o vale entre as casas e igrejas do Centro e a Serra do Itacolomi, que aparece acima dela, com céu claro."><figcaption>A neblina enche o vale entre o Centro e a Serra do Itacolomi. O alto da serra fica acima dela, como na animação.</figcaption></figure>
+        <figure><img src="assets/clima3d/neblina-itacolomi.webp" width="1600" height="900" loading="lazy" alt="A neblina cobre o vale por inteiro, iluminada pelo nascer do sol, com o Pico do Itacolomi ao fundo."><figcaption>Com o vale todo coberto, a primeira luz do sol alcança o topo da neblina. Ao fundo, o Pico do Itacolomi.</figcaption></figure>
+      </div>
+      <div class="src"><span>Fotos: Equipe LiGA/UFOP, 2026</span></div>
+    </div>
+  </div>
+
+  <div class="mt-grp" id="cl-casa" role="tabpanel" aria-labelledby="t-cl-casa" hidden>
+    <div class="card">
+      <p class="fig-h">O lugar da casa no relevo muda o frio e a neblina</p>
+      <h3>Corte do relevo: da Serra de Ouro Preto ao Pico do Itacolomi, passando pelo Centro</h3>
+      <div id="clCorte" class="cl-corte"></div>
+      <ol class="cl-lug">
+        <li><b>No fundo do vale</b><p>Recebe o ar frio que desce à noite. Tende a ter a madrugada mais fria, mais neblina de manhã e a maior diferença entre a madrugada e a tarde.</p></li>
+        <li><b>Na meia encosta</b><p>O ar frio passa e segue para baixo. O lado para onde a encosta está virada pesa muito: ele decide quanto sol a casa recebe.</p></li>
+        <li><b>No alto</b><p>Pode ficar acima da neblina do vale, com sol cedo. Mas é o primeiro lugar a ser coberto quando a nuvem chega com o vento úmido.</p></li>
+      </ol>
+      <p class="sub">São tendências descritas pela meteorologia para vales como este. Não encontramos medição dessa diferença dentro da Sede.</p>
+      <div class="src"><span>Relevo: GEM-15; altura da neblina ilustrativa · Tendências: <a href="https://lcb.fflch.usp.br/sites/lcb.fflch.usp.br/files/upload/paginas/Leslie_Musk_Capitulo_9%20-%20Ventos%20locais.pdf" target="_blank" rel="noopener">texto de apoio da USP sobre ventos locais</a> e <a href="https://www.monografias.ufop.br/handle/35400000/3614" target="_blank" rel="noopener">monografia da UFOP</a> (2019)</span></div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>Paredes úmidas e mofo</h3><p>Quando o ar úmido encosta numa parede ou num vidro frio, o vapor vira água. Se a casa ventila pouco, a umidade fica e o mofo aparece.</p><p>A Organização Mundial da Saúde relaciona casas úmidas ou mofadas a mais sintomas respiratórios, infecções e crises de asma.</p><ul class="pt-list"><li>Abra as janelas nas horas mais secas, em geral no começo da tarde.</li><li>Ventile a cozinha e o banheiro, que soltam muito vapor.</li><li>Conserte infiltrações antes de pintar. Em imóvel tombado, <a href="#pa-regras">veja antes as regras para obras</a>.</li></ul><div class="src"><span><a href="https://www.ncbi.nlm.nih.gov/books/NBK143943/" target="_blank" rel="noopener">OMS, diretrizes sobre umidade e mofo</a> (2009, em inglês)</span></div></div>
+      <div class="card"><h3>Neblina na estrada</h3><p>Com neblina, enxerga-se menos de um quilômetro à frente e, às vezes, só alguns metros. A Polícia Rodoviária Federal orienta:</p><ul class="pt-list"><li>Reduza a velocidade aos poucos.</li><li>Use farol baixo, mesmo de dia, e a luz de neblina, se houver.</li><li>Aumente a distância do carro da frente.</li><li>Não ligue o pisca-alerta com o carro andando.</li><li>Se quase não der para ver, espere num lugar seguro fora da pista, como um posto.</li></ul><div class="src"><span>Orientações da PRF, no <a href="https://www.portaldotransito.com.br/noticias/mobilidade-e-tecnologia/seguranca/cuidados-na-rodovia-veja-como-agir-em-caso-de-neblina/" target="_blank" rel="noopener">Portal do Trânsito</a></span></div></div>
+      <div class="card"><h3>Frio de manhã, calor à tarde</h3><p>O céu limpo, que ajuda a formar a neblina do vale, também deixa o sol esquentar a tarde. Por isso, manhã de neblina muitas vezes acaba em tarde de sol. A diferença costuma ser maior nos meses secos.</p><div class="src"><span><button class="linkbtn lk" data-goto="clAmp">Ver a diferença mês a mês →</button></span></div></div>
+      <div class="card"><h3>A neblina também rega a serra</h3><p>Na serra da Brígida, um estudo da UFOP calculou que a neblina respondeu por 13% da água que chegou à vegetação (142 milímetros). Parte dela entra pelas folhas. A gota de neblina também carrega o que está no ar: tinha elementos químicos cerca de 30 vezes mais concentrados do que a chuva.</p><div class="src"><span><a href="https://www.repositorio.ufop.br/handle/123456789/12806" target="_blank" rel="noopener">Dissertação da UFOP</a> (2012). O estudo tratou da vegetação, não da saúde das pessoas</span></div></div>
+    </div>
+  </div>
+
+  <div class="mt-grp" id="cl-numeros" role="tabpanel" aria-labelledby="t-cl-numeros" hidden>
+    <div class="cl-av"><h3>Faltam dados confiáveis e atuais sobre o clima de Ouro Preto</h3><p>Não encontramos nenhuma estação na Sede com medições recentes abertas ao público. Por isso, esta página usa duas fontes que não bastam: médias antigas de Ouro Preto e medições de 2016 a 2025 em Ouro Branco, o município vizinho.</p><p>Sem medir aqui, não dá para saber quanto a cidade esquentou, quantos dias de neblina tem por ano nem como o frio muda de um bairro para outro. <button class="linkbtn lk" data-goto="cl-falta">Veja o que falta medir →</button></p></div>
+    <h3 class="cl-h">Ouro Preto: médias históricas</h3>
+    <div class="tiles">
+      <div class="tile"><div class="v">17,4 °C</div><div class="l">temperatura média do ano em Ouro Preto</div><div class="r">Média histórica</div></div>
+      <div class="tile"><div class="v">13,1 a 22,6 °C</div><div class="l">média das mínimas e média das máximas</div><div class="r">Diferença de 9,5 °C</div></div>
+      <div class="tile"><div class="v">2.018 mm</div><div class="l">de chuva por ano, quase toda de outubro a março</div><div class="r">Média histórica</div></div>
+    </div>
+    <div class="src cl-fo"><span>Médias históricas citadas em <a href="https://www.repositorio.ufop.br/server/api/core/bitstreams/7ea6acab-dedd-4d8a-bf1f-8298c591f13f/content" target="_blank" rel="noopener">dissertação da UFOP de 2005</a>. Elas não incluem os anos recentes</span></div>
+    <h3 class="cl-h">Ouro Branco: a estação aberta mais próxima que encontramos</h3>
+    <p class="cl-ob">Fica a cerca de 30 km, a 1.062 metros de altitude. Mostra como o ano e o dia se comportam na região, mas <b>não são os valores de Ouro Preto</b>.</p>
+    <div class="card" id="cl-temperaturas"><p class="fig-h">Julho tem as madrugadas mais frias; setembro, as tardes mais quentes</p><h3>Temperaturas máxima e mínima de cada mês, em Ouro Branco</h3><p class="sub">Média das máximas e média das mínimas de cada dia, em °C</p><div id="clTemp"></div><div class="src"><span>Fonte: Inmet, via NOAA, 2016 a 2025</span><button class="linkbtn" data-table="clTemp">Ver dados</button></div><div class="tablewrap" id="t-clTemp"></div></div>
+    <div class="grid g2">
+      <div class="card"><p class="fig-h">O ar quase chega ao limite de umidade antes de o sol nascer</p><h3>Umidade do ar ao longo do dia, em Ouro Branco</h3><p class="sub">Média por hora, em %. Perto de 100%, o vapor começa a virar gota. Verão: dezembro a fevereiro. Seca: julho a setembro</p><div class="chart" id="clUr"></div><div class="src"><span>Fonte: Inmet, via NOAA, 2016 a 2025</span><button class="linkbtn" data-table="clUr">Ver dados</button></div><div class="tablewrap" id="t-clUr"></div></div>
+      <div class="card"><p class="fig-h">A diferença entre madrugada e tarde é maior de julho a setembro</p><h3>Diferença entre a mínima e a máxima do mesmo dia, em Ouro Branco</h3><p class="sub">Média de cada mês, em °C</p><div class="chart" id="clAmp"></div><div class="src"><span>Fonte: Inmet, via NOAA, 2016 a 2025</span><button class="linkbtn" data-table="clAmp">Ver dados</button></div><div class="tablewrap" id="t-clAmp"></div></div>
+    </div>
+    <div class="card" id="cl-falta"><h3>O que ainda falta medir na Sede</h3><ul class="pt-list"><li><b>Quantos dias de neblina há por ano.</b> Não encontramos nenhuma contagem pública.</li><li><b>A umidade do ar.</b> Não encontramos série aberta medida na Sede. No Tripuí, um <a href="https://www.monografias.ufop.br/handle/35400000/2056" target="_blank" rel="noopener">estudo da UFOP</a> mediu médias de 84% a 87% entre agosto e novembro de 2018.</li><li><b>A diferença entre o vale, a encosta e o alto.</b> Alguns sensores simples, em pontos diferentes, já responderiam.</li><li><b>Os anos recentes.</b> A UFOP mede temperatura e chuva no <a href="https://www.monografias.ufop.br/handle/35400000/6352" target="_blank" rel="noopener">Laboratório de Hidráulica</a> desde 2010, mas esses dados ainda não estão no painel.</li></ul></div>
+  </div>
+</section>
+
 <section class="view" id="v-ar">
   <div class="id-topo id-cor id-ar"><div class="id-carta">
     <h2>Qualidade do ar</h2>
@@ -955,33 +1207,24 @@
   </div></div>
   <p class="lead">Ouro Preto fica no Quadrilátero Ferrífero, entre a Mata Atlântica e o Cerrado, com campos rupestres e cangas que abrigam espécies que só existem aqui. Esta página reúne os registros de plantas, animais e fungos feitos no município e reunidos na plataforma internacional GBIF, a partir de coleções de museus, herbários, pesquisas e observações de cidadãos, e o levantamento da flora feito nos herbários para o Plano Municipal da Mata Atlântica (Echternacht e Ramos, 2024).</p>
   <div class="tiles" id="bioTiles"></div>
+  <div class="mt-topo"></div><nav class="sb-nav ec-nav mt-nav" role="tablist" aria-label="Partes do tema Flora e fauna"><button type="button" role="tab" id="t-bi-conheca" data-mt="bi-conheca" aria-controls="bi-conheca" aria-selected="true">Conheça</button><button type="button" role="tab" id="t-bi-ameacadas" data-mt="bi-ameacadas" aria-controls="bi-ameacadas" aria-selected="false" tabindex="-1">Ameaçadas</button><button type="button" role="tab" id="t-bi-endemicas" data-mt="bi-endemicas" aria-controls="bi-endemicas" aria-selected="false" tabindex="-1">Só existem aqui</button><button type="button" role="tab" id="t-bi-uteis" data-mt="bi-uteis" aria-controls="bi-uteis" aria-selected="false" tabindex="-1">Plantas úteis</button></nav>
+  <div class="mt-grp" id="bi-conheca" role="tabpanel" aria-labelledby="t-bi-conheca">
   <div class="grid g2">
-    <div class="card" id="k-cBioGr"><h3>Espécies registradas por grupo</h3><p class="sub">Número de espécies diferentes com pelo menos um registro dentro do limite municipal.</p><div class="chart" id="cBioGr"></div><div class="src"><span>GBIF.org, registros de ocorrência (consulta automática semanal) · <a href="dados/biodiversidade_resumo.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cBioGr">Ver dados</button></div><div class="tablewrap" id="t-cBioGr"></div></div>
-    <div class="card" id="k-cBioAno"><h3>Registros por ano: o esforço de observação</h3><p class="sub">Quantos registros foram feitos em cada ano. Picos refletem expedições, inventários e aplicativos de observação (como iNaturalist e eBird), não mudanças na natureza.</p><div class="chart" id="cBioAno"></div><div class="src"><span>GBIF.org · <a href="dados/biodiversidade_registros_ano.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cBioAno">Ver dados</button></div><div class="tablewrap" id="t-cBioAno"></div></div>
     <div class="card vit" id="vitrine" style="grid-column:1/-1">
       <div class="vit-h"><div><h3>Conheça algumas espécies ameaçadas de Ouro Preto</h3><p class="sub" style="margin:0">As cinco ameaçadas com mais registros no município e cinco espécies-símbolo de grupos diferentes. Fotos públicas, com licença aberta.</p></div>
       <div class="vit-nav"><button type="button" class="wg-btn" data-vit="-1" aria-label="Espécie anterior">‹</button><button type="button" class="wg-btn" data-vit="1" aria-label="Próxima espécie">›</button></div></div>
       <div class="vit-trilho" id="vitTrilho" tabindex="0" role="region" aria-label="Carrossel de espécies ameaçadas"><p class="sub">Carregando…</p></div>
       <div class="src"><span>Fotos e registros: GBIF.org e iNaturalist, com autoria e licença em cada foto · categorias: Lista Vermelha da IUCN · <a href="dados/especies_vitrine.csv">baixar dados (CSV)</a></span></div>
     </div>
-    <div class="card" style="grid-column:1/-1">
-      <h3>Espécies ameaçadas com registro no município</h3>
-      <p class="sub">Espécies classificadas como criticamente em perigo (CR), em perigo (EN) ou vulneráveis (VU) na Lista Vermelha da IUCN, com registro dentro de Ouro Preto. A localização exata dos registros não é mostrada, para não expor espécies sensíveis à coleta ou ao tráfico. Espécies cultivadas ou exóticas registradas em jardins e lavouras (como café, ginkgo e araucária plantada) foram retiradas.</p>
-      <div id="bioAm" style="overflow:auto;max-height:440px" tabindex="0" role="region" aria-label="Espécies ameaçadas com registro no município"><p class="sub">Carregando…</p></div>
-      <div class="src"><span>GBIF.org (categorias da Lista Vermelha da IUCN associadas pelo GBIF) · <a href="dados/biodiversidade_ameacadas_iucn.csv">baixar dados (CSV)</a></span></div>
-    </div>
+    <div class="card" id="k-cBioGr"><h3>Espécies registradas por grupo</h3><p class="sub">Número de espécies diferentes com pelo menos um registro dentro do limite municipal.</p><div class="chart" id="cBioGr"></div><div class="src"><span>GBIF.org, registros de ocorrência (consulta automática semanal) · <a href="dados/biodiversidade_resumo.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cBioGr">Ver dados</button></div><div class="tablewrap" id="t-cBioGr"></div></div>
+    <div class="card" id="k-cBioAno"><h3>Registros por ano: o esforço de observação</h3><p class="sub">Quantos registros foram feitos em cada ano. Picos refletem expedições, inventários e aplicativos de observação (como iNaturalist e eBird), não mudanças na natureza.</p><div class="chart" id="cBioAno"></div><div class="src"><span>GBIF.org · <a href="dados/biodiversidade_registros_ano.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cBioAno">Ver dados</button></div><div class="tablewrap" id="t-cBioAno"></div></div>
     <div class="card" id="floraLev" style="grid-column:1/-1">
       <h3>A flora de Ouro Preto: o levantamento dos herbários</h3>
       <p class="sub">Lista preliminar das plantas vasculares nativas do município, feita a partir de 43.685 registros de herbários (speciesLink, com nomes conferidos na Flora e Funga do Brasil) para o Plano Municipal de Conservação e Recuperação da Mata Atlântica (PMMA), que adotou esta lista como sua base sobre a flora e foi aprovado pelo CODEMA em março de 2025. As espécies ameaçadas seguem a <a href="https://dados.mma.gov.br/dataset/especies-ameacadas" target="_blank" rel="noopener">lista nacional de outubro de 2026</a> (Portaria GM/MMA nº 1.783), que avalia mais plantas brasileiras que a IUCN. O levantamento original usava a lista de 2022 e contava 145: seis saíram e 32 entraram. A mudança reflete novas avaliações das espécies no país, não novas coletas em Ouro Preto. A localização dos registros não é mostrada.</p>
       <div class="tiles" id="flTiles" style="margin-top:10px"></div>
       <div class="grid g2" style="margin:0">
         <div><h4 style="margin:6px 0 4px">Famílias com mais espécies</h4><div class="chart" id="cFlFam"></div></div>
-        <div><h4 style="margin:6px 0 4px">Espécies ameaçadas por categoria (lista nacional de 2026)</h4><div class="chart" id="cFlCat"></div></div>
       </div>
-      <h4 style="margin:14px 0 6px">Espécies ameaçadas de extinção (lista nacional de 2026)</h4>
-      <div id="flAm" style="overflow:auto;max-height:440px" tabindex="0" role="region" aria-label="Espécies da flora ameaçadas pela lista nacional"><p class="sub">Carregando…</p></div>
-      <h4 style="margin:14px 0 6px">Espécies endêmicas do município (só conhecidas em Ouro Preto)</h4>
-      <div id="flEn" style="overflow:auto;max-height:360px" tabindex="0" role="region" aria-label="Espécies endêmicas de Ouro Preto"><p class="sub">Carregando…</p></div>
       <p class="sub" style="margin-top:10px"><b>É uma lista preliminar.</b> Foi gerada de forma automatizada e ainda precisa ser conferida espécie por espécie por especialistas. Parte dos registros antigos de "Ouro Preto" pode ser de áreas que hoje pertencem a municípios vizinhos, que já fizeram parte do território ouro-pretano. Mais da metade dos registros de herbário não tem coordenadas, e 74% do município (382 de 504 quadrículas de cerca de 2,5 km) não tem nenhum registro de coleta com localização: há muito por descobrir. Pequenas diferenças internas do relatório (por exemplo, o texto cita 30 endêmicas do município e a tabela traz 29) foram mantidas como estão.</p>
       <div class="src"><span>Echternacht, L. (UFOP) e Ramos, R. (Instituto Tecnológico Vale). <i>A flora de Ouro Preto: lista preliminar de espécies vasculares, lacunas de dados e espécies de interesse especial para conservação.</i> Relatório técnico para o PMMA de Ouro Preto, junho de 2024 · baixar: <a href="documentos/Echternacht_Ramos_2024_Flora_de_Ouro_Preto.pdf" download><b>relatório completo (PDF, 2,8 MB)</b></a>, <a href="dados/flora_levantamento_lista.csv">lista completa</a>, <a href="dados/flora_levantamento_ameacadas.csv">ameaçadas</a>, <a href="dados/flora_levantamento_endemicas_op.csv">endêmicas</a>, <a href="dados/flora_levantamento_exoticas.csv">exóticas</a> (CSV)</span></div>
     </div>
@@ -991,16 +1234,34 @@
       <div class="tiles" id="fpTiles" style="margin-top:10px"></div>
       <div class="grid g2" style="margin:0">
         <div><h4 style="margin:6px 0 4px">Espécies por grupo</h4><div class="chart" id="cFpGr"></div></div>
-        <div><h4 style="margin:6px 0 4px">Espécies endêmicas por grupo</h4><div class="chart" id="cFpEn"></div></div>
       </div>
-      <h4 style="margin:14px 0 6px">Espécies ameaçadas ou quase ameaçadas (Lista Vermelha da IUCN e lista nacional)</h4>
-      <div id="fpAm" style="overflow:auto;max-height:440px" tabindex="0" role="region" aria-label="Fauna ameaçada ou quase ameaçada"><p class="sub">Carregando…</p></div>
       <details class="pn-det" style="margin-top:6px"><summary>Ver a lista completa da fauna (504 espécies)</summary>
         <div class="so-filtro" id="fpFil" role="group" aria-label="Filtrar por grupo" style="margin:4px 0 10px"></div>
         <div id="fpLista" style="overflow:auto;max-height:520px" tabindex="0" role="region" aria-label="Lista completa da fauna"></div>
       </details>
       <p class="sub" style="margin-top:10px"><b>Como ler.</b> A classificação de ameaça é a da IUCN, que é global. Uma espécie "pouco preocupante" no mundo pode estar rara em Ouro Preto. Pela <a href="https://dados.mma.gov.br/dataset/especies-ameacadas" target="_blank" rel="noopener">lista nacional de 2026</a> (Portaria MMA nº 1.704), seis espécies do plano estão ameaçadas: o gato-do-mato-pequeno, em perigo, e o lobo-guará, o gato-mourisco, o tamanduá-bandeira, o sauá e o pixoxó, vulneráveis. A carpa, classificada como vulnerável na IUCN, é exótica aqui e foi deixada de fora da tabela de ameaçadas. Pequenas diferenças entre os totais do texto do plano e das tabelas foram mantidas como estão.</p>
       <div class="src"><span>Prefeitura de Ouro Preto/SEMMADS e IEF. <a href="https://www.ouropreto.mg.gov.br/static/ANEXO-PMMA.pdf" target="_blank" rel="noopener"><i>Plano Municipal de Conservação e Recuperação da Mata Atlântica (PMMA) de Ouro Preto</i></a>, 2024; aprovado pelo CODEMA em 28/03/2025, Anexos IV a VIII · <a href="dados/pmma_fauna.csv">baixar a lista (CSV)</a></span></div>
+    </div>
+  </div>
+  </div>
+  <div class="mt-grp" id="bi-ameacadas" role="tabpanel" aria-labelledby="t-bi-ameacadas" hidden>
+  <div class="grid g2">
+    <div class="card" style="grid-column:1/-1">
+      <h3>Plantas ameaçadas de extinção</h3>
+      <div id="flAm" style="overflow:auto;max-height:440px" tabindex="0" role="region" aria-label="Espécies da flora ameaçadas pela lista nacional"><p class="sub">Carregando…</p></div>
+      <h4 style="margin:6px 0 4px">Espécies ameaçadas por categoria (lista nacional de 2026)</h4><div class="chart" id="cFlCat"></div>
+      <div class="src"><span>Echternacht e Ramos (2024), com a lista nacional de 2026 (Ministério do Meio Ambiente) · <button class="linkbtn lk" data-goto="floraLev">como a lista foi feita</button></span></div>
+    </div>
+    <div class="card" style="grid-column:1/-1">
+      <h3>Animais ameaçados ou quase ameaçados</h3>
+      <div id="fpAm" style="overflow:auto;max-height:440px" tabindex="0" role="region" aria-label="Fauna ameaçada ou quase ameaçada"><p class="sub">Carregando…</p></div>
+      <div class="src"><span>Plano Municipal da Mata Atlântica (PMMA), 2024 · <button class="linkbtn lk" data-goto="faunaPmma">como a lista foi feita</button></span></div>
+    </div>
+    <div class="card" style="grid-column:1/-1">
+      <h3>Espécies ameaçadas com registro no município</h3>
+      <p class="sub">Espécies classificadas como criticamente em perigo (CR), em perigo (EN) ou vulneráveis (VU) na Lista Vermelha da IUCN, com registro dentro de Ouro Preto. A localização exata dos registros não é mostrada, para não expor espécies sensíveis à coleta ou ao tráfico. Espécies cultivadas ou exóticas registradas em jardins e lavouras (como café, ginkgo e araucária plantada) foram retiradas.</p>
+      <div id="bioAm" style="overflow:auto;max-height:440px" tabindex="0" role="region" aria-label="Espécies ameaçadas com registro no município"><p class="sub">Carregando…</p></div>
+      <div class="src"><span>GBIF.org (categorias da Lista Vermelha da IUCN associadas pelo GBIF) · <a href="dados/biodiversidade_ameacadas_iucn.csv">baixar dados (CSV)</a></span></div>
     </div>
     <div class="card" id="espEstudos" style="grid-column:1/-1">
       <h3>Espécies ameaçadas citadas nos estudos do licenciamento</h3>
@@ -1010,6 +1271,25 @@
       <p class="sub" style="margin:10px 0 0">Os registros são da área de estudo de cada empresa, que pode ser regional e passar do limite do município, sobretudo nos processos 3858/2022 e 4224/2022, que abrangem Mariana. Não é um levantamento completo. As coordenadas dos registros não são publicadas.</p>
       <div class="src"><span>Estudos do licenciamento (SLA/Semad), leitura do PromoSAT-OP; lista nacional: Ministério do Meio Ambiente, 2026 · <a href="dados/especies_estudos.csv">baixar dados (CSV)</a></span><button class="linkbtn lk" data-goto="licenciamento">Tema Licenciamento ambiental →</button></div>
     </div>
+  </div>
+  </div>
+  <div class="mt-grp" id="bi-endemicas" role="tabpanel" aria-labelledby="t-bi-endemicas" hidden>
+  <div class="grid g2">
+    <div class="card" style="grid-column:1/-1">
+      <h3>Plantas que só são conhecidas em Ouro Preto</h3>
+      <div id="flEn" style="overflow:auto;max-height:360px" tabindex="0" role="region" aria-label="Espécies endêmicas de Ouro Preto"><p class="sub">Carregando…</p></div>
+      <div class="src"><span>Echternacht e Ramos (2024), com a lista nacional de 2026 (Ministério do Meio Ambiente) · <button class="linkbtn lk" data-goto="floraLev">como a lista foi feita</button></span></div>
+    </div>
+    <div class="card" style="grid-column:1/-1">
+      <h3>Animais endêmicos, por grupo</h3>
+      <p class="sub">Espécies que só vivem na Mata Atlântica, no Cerrado ou nas serras do Espinhaço e de Minas Gerais. Elas ocorrem em Ouro Preto, mas não só aqui.</p>
+      <div class="chart" id="cFpEn"></div>
+      <div class="src"><span>Plano Municipal da Mata Atlântica (PMMA), 2024 · <button class="linkbtn lk" data-goto="faunaPmma">como a lista foi feita</button></span></div>
+    </div>
+  </div>
+  </div>
+  <div class="mt-grp" id="bi-uteis" role="tabpanel" aria-labelledby="t-bi-uteis" hidden>
+  <div class="grid g2">
     <div class="card" id="uteisPmma" style="grid-column:1/-1">
       <h3>Plantas que servem para quê</h3>
       <p class="sub">Levantamento das plantas usadas por moradores de comunidades rurais de Santa Rita de Ouro Preto, como remédio, alimento, madeira e artesanato. O estudo foi incorporado ao Plano da Mata Atlântica. É um retrato do conhecimento tradicional local: não é recomendação de uso.</p>
@@ -1023,6 +1303,9 @@
       <p class="sub" style="margin-top:10px"><b>Atenção:</b> algumas plantas da lista são tóxicas. Não use plantas medicinais sem orientação de um profissional de saúde.</p>
       <div class="src"><span>Gaião (2021), levantamento etnobotânico em comunidades rurais de Santa Rita de Ouro Preto, em Prefeitura de Ouro Preto/SEMMADS e IEF. <a href="https://www.ouropreto.mg.gov.br/static/ANEXO-PMMA.pdf" target="_blank" rel="noopener"><i>Plano Municipal de Conservação e Recuperação da Mata Atlântica (PMMA) de Ouro Preto</i></a>, 2024; aprovado pelo CODEMA em 28/03/2025, Anexo X · <a href="dados/pmma_plantas_uteis.csv">baixar a lista (CSV)</a></span></div>
     </div>
+  </div>
+  </div>
+  <div class="grid g2">
     <div class="card">
       <h3>Como ler</h3>
       <ul class="pt-list" style="margin-bottom:0" id="bioLer"></ul>
@@ -1129,6 +1412,8 @@
     <div class="tile"><div class="v">17</div><div class="l">barragens no município, 10 com dano potencial associado alto na classificação de 2024</div><div class="r">Fonte: cadastro estadual de barragens (IDE-Sisema)</div></div>
     <div class="tile"><div class="v">R&#36; 174 mi</div><div class="l">de CFEM recolhida em Ouro Preto em 2025, 99% do minério de ferro</div><div class="r">Fonte: ANM, Maiores Arrecadadores</div></div>
   </div>
+  <div class="mt-topo"></div><nav class="sb-nav ec-nav mt-nav" role="tablist" aria-label="Partes do tema Mineração"><button type="button" role="tab" id="t-mi-onde" data-mt="mi-onde" aria-controls="mi-onde" aria-selected="true">Onde está</button><button type="button" role="tab" id="t-mi-rende" data-mt="mi-rende" aria-controls="mi-rende" aria-selected="false" tabindex="-1">Quanto rende</button><button type="button" role="tab" id="t-mi-agua" data-mt="mi-agua" aria-controls="mi-agua" aria-selected="false" tabindex="-1">Água e áreas protegidas</button><button type="button" role="tab" id="t-mi-fisc" data-mt="mi-fisc" aria-controls="mi-fisc" aria-selected="false" tabindex="-1">Fiscalização e barragens</button></nav>
+  <div class="mt-grp" id="mi-onde" role="tabpanel" aria-labelledby="t-mi-onde">
   <div class="card" style="margin-bottom:16px">
     <h3>ADAs do licenciamento ambiental por tipologia, 2019–2026</h3>
     <p class="sub">Áreas diretamente afetadas declaradas pelos empreendedores no Sistema de Licenciamento Ambiental (SLA), agrupadas pelos códigos de mineração da DN Copam 217/2017 (listagem A). Entram pedidos em qualquer situação: concedidos, em análise e negados. Desmarque uma categoria para ocultá-la. Passe o mouse sobre um polígono ou barragem para ver os detalhes.</p>
@@ -1136,17 +1421,28 @@
     <div class="chart" id="mMapa" style="max-width:820px;margin:0 auto"></div>
     <div class="src"><span>Fonte: SLA/Semad, consulta de 24/12/2026, completada com o levantamento anterior do PromoSAT (ADAs declaradas, sem validação pública; sobreposições contadas uma vez; oito processos não minerários sem contorno preciso ficam fora); IDE-Sisema (barragens); FJP/IDE-OP (distritos). Geometrias simplificadas para exibição.</span></div>
   </div>
-  <div class="grid g2" style="margin-bottom:16px">
+  <div class="grid g2">
     <div class="card fig1"><p class="fig-h">A área minerada cresceu cerca de 50% entre 1986 e 2022</p><h3>Área minerada, 1985–2025</h3><p class="sub">Hectares. O aumento de 2022 a 2025 no gráfico ainda não está confirmado: numa conferência preliminar do PromoSAT-OP com imagens de satélite, em Miguel Burnier, menos da metade dos pontos marcados como mina nova era de fato mina nova. Quase 80% do aumento municipal vem desse distrito. O valor de 1985, primeiro ano da série, parece subestimado; por isso, a comparação parte de 1986.</p><div class="chart" id="cMin"></div><div class="src"><span>Fonte: MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cMin">Ver dados</button></div><div class="tablewrap" id="t-cMin"></div></div>
     <div class="card"><h3>Área de ADAs por tipologia</h3><p class="sub">Hectares, sem sobreposição dentro de cada tipologia.</p><div class="chart" id="mTip"></div><div class="src"><span>Fonte: SLA/Semad; cálculos do PromoSAT</span><button class="linkbtn" data-table="mTip">Ver dados</button></div><div class="tablewrap" id="t-mTip"></div></div>
     <div class="card"><h3>ADAs de mineração por distrito</h3><p class="sub">% da área de cada distrito.</p><div class="chart" id="mDis"></div><div class="src"><span>Fonte: SLA/Semad; FJP/IDE-OP (2023)</span><button class="linkbtn" data-table="mDis">Ver dados</button></div><div class="tablewrap" id="t-mDis"></div></div>
     <div class="card"><h3>Área minerada: Ouro Preto, Mariana e Itabirito (ha), 1985–2025</h3><p class="sub">Em Ouro Preto, o aumento a partir de 2023 ainda não está confirmado. Mariana e Itabirito não foram conferidos.</p><div class="legend lg3"></div><div class="chart" id="cVizMin"></div><div class="src"><span>MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cVizMin">Ver dados</button></div><div class="tablewrap" id="t-cVizMin"></div></div>
     <div class="card"><h3>Processos minerários da ANM por fase</h3><p class="sub">% do município coberto por processos ativos em cada fase (sem sobreposição dentro da fase). Em vermelho, as fases de lavra. Todas as fases juntas cobrem 85,6% do município.</p><div class="chart" id="mFase"></div><div class="src"><span>Fonte: ANM, processos minerários ativos (via IDE-Sisema)</span><button class="linkbtn" data-table="mFase">Ver dados</button></div><div class="tablewrap" id="t-mFase"></div></div>
+  </div>
+  </div>
+  <div class="mt-grp" id="mi-rende" role="tabpanel" aria-labelledby="t-mi-rende" hidden>
+  <div class="grid g2">
     <div class="card"><h3>CFEM recolhida em Ouro Preto, 2015–2025</h3><p class="sub">Milhões de reais correntes. O minério de ferro responde por 94% a 99% do total.</p><div class="chart" id="mCfem"></div><div class="src"><span>Fonte: ANM, Maiores Arrecadadores (por substância agrupadora)</span><button class="linkbtn" data-table="mCfem">Ver dados</button></div><div class="tablewrap" id="t-mCfem"></div></div>
-    <div class="card"><h3>Fiscalizações em atividades minerárias, 2016–2025</h3><p class="sub">Fiscalizações estaduais registradas em empreendimentos minerários (códigos da listagem A). 2025 está incompleto.</p><div class="chart" id="mFis"></div><div class="src"><span>Fonte: Semad, histórico de fiscalizações 2015–2025 (IDE-Sisema)</span><button class="linkbtn" data-table="mFis">Ver dados</button></div><div class="tablewrap" id="t-mFis"></div></div>
+    <div class="card"><h3>Onde ver mais sobre o dinheiro da mineração</h3><ul class="pt-list" style="margin-bottom:0"><li><button class="linkbtn lk" data-goto="fi-vem">Finanças da Prefeitura</button>: quanto a CFEM pesa no orçamento e por habitante, em comparação com Mariana e Itabirito.</li><li><button class="linkbtn lk" data-goto="economia">Economia, trabalho e renda</button>: o peso da indústria no PIB, no emprego e nos salários.</li></ul></div>
+  </div>
+  </div>
+  <div class="mt-grp" id="mi-agua" role="tabpanel" aria-labelledby="t-mi-agua" hidden>
+  <div class="grid g2">
     <div class="card"><h3>Água outorgada para a mineração</h3><p class="sub">Vazão máxima outorgada a empresas de mineração, por modo de uso (m³/h). A mineração detém 84% da vazão outorgada no município.</p><div class="chart" id="mOut"></div><div class="src"><span>Fonte: Igam, outorgas de direito de uso de recursos hídricos (IDE-Sisema)</span><button class="linkbtn" data-table="mOut">Ver dados</button></div><div class="tablewrap" id="t-mOut"></div></div>
     <div class="card"><h3>Mineração em áreas protegidas</h3><p class="sub">Sobreposição, em hectares, com a Zona de Proteção Ambiental (ZPAM) e com unidades de conservação.</p><div style="overflow-x:auto" id="mAp"></div><div class="src"><span>Fonte: SLA/Semad; ANM; IDE-Sisema (UCs); zoneamento oficial de 2011, LC nº 93/2011 (IDE-OP)</span></div></div>
   </div>
+  </div>
+  <div class="mt-grp" id="mi-fisc" role="tabpanel" aria-labelledby="t-mi-fisc" hidden>
+  <div class="card"><h3>Fiscalizações em atividades minerárias, 2016–2025</h3><p class="sub">Fiscalizações estaduais registradas em empreendimentos minerários (códigos da listagem A). 2025 está incompleto.</p><div class="chart" id="mFis"></div><div class="src"><span>Fonte: Semad, histórico de fiscalizações 2015–2025 (IDE-Sisema)</span><button class="linkbtn" data-table="mFis">Ver dados</button></div><div class="tablewrap" id="t-mFis"></div></div>
   <div class="card">
     <h3>Barragens de rejeitos e de contenção de sedimentos</h3>
     <p class="sub">Estruturas localizadas dentro do município, pelo cadastro estadual atual, com a situação de cada uma. O cadastro deixou de informar o dano potencial e a classe: esses dois campos são os de 2024. Em relação a 2024, saíram da lista Grupo, Dique 1010 e Dique da Portaria.</p>
@@ -1168,6 +1464,7 @@
     <div class="src"><span>ANM, Cadastro Mineiro (SIGMINE), via IDE-Sisema. Ter um processo na ANM não autoriza a lavra: é preciso também o licenciamento ambiental.</span></div>
   </div>
   </div>
+  </div>
 </section>
 
 <!-- SANEAMENTO -->
@@ -1185,14 +1482,59 @@
     <div class="tile"><div class="v">34,0%</div><div class="l">da água tratada se perde na distribuição</div><div class="r">Era 39,3% em 2024 · Referência: até 25%</div></div>
     <div class="tile"><div class="v">0%</div><div class="l">da população rural com rede de água (cerca de 7.300 pessoas)</div><div class="r">Mariana 0% · Itabirito 100%</div></div>
   </div>
+  <div class="mt-topo"></div><nav class="sb-nav ec-nav mt-nav" role="tablist" aria-label="Partes do tema Saneamento"><button type="button" role="tab" id="t-sn-agua" data-mt="sn-agua" aria-controls="sn-agua" aria-selected="true">A água que você bebe</button><button type="button" role="tab" id="t-sn-esgoto" data-mt="sn-esgoto" aria-controls="sn-esgoto" aria-selected="false" tabindex="-1">Para onde vai o esgoto</button><button type="button" role="tab" id="t-sn-lixo" data-mt="sn-lixo" aria-controls="sn-lixo" aria-selected="false" tabindex="-1">Para onde vai o lixo</button><button type="button" role="tab" id="t-sn-rios" data-mt="sn-rios" aria-controls="sn-rios" aria-selected="false" tabindex="-1">Os rios</button></nav>
+  <div class="mt-grp" id="sn-agua" role="tabpanel" aria-labelledby="t-sn-agua">
+  <div class="card" id="agua-de-beber">
+    <h3 class="fig-h">O maior risco está na água de bicas, poços e nascentes</h3>
+    <p class="sub">A <i>E. coli</i> é uma bactéria das fezes. Se ela aparece na água, há risco de diarreia e de outras doenças. A Vigilância em Saúde coleta e analisa amostras em Ouro Preto.</p>
+    <div class="sn-gt" id="snGotas"><p class="sub">Carregando…</p></div>
+    <p class="sub">Cada gota é 1 em cada 100 amostras. As laranjas tinham <i>E. coli</i>. São poucas amostras de bicas, poços e nascentes, e elas não representam todas as fontes do município. A água pode mudar de um dia para outro.</p>
+    <div class="src"><span>Ministério da Saúde, Sisagua, vigilância da qualidade da água, 2023 a 2026 (2026 parcial) · <a href="dados/agua_vigilancia.csv">baixar dados (CSV)</a></span></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Se a sua água vem de bica, poço ou nascente</h3>
+      <ul class="pt-list" style="margin-bottom:0">
+        <li><b>Filtre a água</b> antes de tratar.</li>
+        <li><b>Trate com hipoclorito de sódio a 2,5%:</b> duas gotas para cada litro. Espere 30 minutos antes de beber. Se não tiver hipoclorito, ferva a água por 5 minutos.</li>
+        <li><b>Peça o hipoclorito na unidade de saúde.</b> A rede pública o distribui.</li>
+        <li><b>Limpe a caixa-d'água</b> a cada seis meses e mantenha-a tampada.</li>
+        <li><b>Esse tratamento não retira metais nem produtos químicos.</b> Se a água mudar de cor, cheiro ou gosto, procure a Vigilância em Saúde.</li>
+      </ul>
+      <div class="src"><span><a href="https://www.saude.mg.gov.br/wp-content/uploads/2025/03/ANEXO-F-Nota-tcnica-39-2023_Orientaes-tratamento-intradomiciliar.pdf" target="_blank" rel="noopener">Secretaria de Estado de Saúde de Minas Gerais, Nota Técnica 39/2023</a></span></div></div>
+    <div class="card"><h3>Perdas de água na distribuição, 2025</h3><p class="sub">Água tratada que se perde em vazamentos, ligações irregulares e falhas de medição. Referência: até 25%.</p><div class="chart" id="cSanPerdas"></div><div class="src"><span>SINISA 2026 (ano de referência 2025)</span></div></div>
+  </div>
+  <div class="card">
+    <h3>De onde vem a água de cada distrito</h3>
+    <p class="sub">Principal forma de abastecimento das moradias ocupadas, em 2022.</p>
+    <div id="snAguaD"></div>
+    <div class="src"><span>IBGE, Censo 2022 (agregados por distrito) · <a href="dados/censo_distritos.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="snAguaD">Ver dados</button></div><div class="tablewrap" id="t-snAguaD"></div>
+  </div>
+  <div class="card">
+    <h3>O que a Vigilância encontrou em cada sistema da rede</h3>
+    <p class="sub">Número de análises fora do padrão, somadas de 2023 a 2026. O padrão nacional pede ausência de <i>E. coli</i>, cloro de pelo menos 0,2 mg/L e turbidez de até 5 uT. O número de análises muda muito entre os sistemas, por isso não serve para comparar um com o outro.</p>
+    <div id="snSis" style="overflow-x:auto" tabindex="0" role="region" aria-label="Análises da água por sistema de abastecimento"></div>
+    <p class="sub" style="margin-top:10px">A concessionária também faz as próprias análises. Os resultados dela estão em <a href="#bacias?a=srv">Rios e bacias, Serviço de água e esgoto</a>.</p>
+    <div class="src"><span>Ministério da Saúde, Sisagua, vigilância da qualidade da água, 2023 a 2026 (2026 parcial) · <a href="dados/agua_vigilancia.csv">baixar dados (CSV)</a></span></div>
+  </div>
+  </div>
+  <div class="mt-grp" id="sn-esgoto" role="tabpanel" aria-labelledby="t-sn-esgoto" hidden>
   <div class="grid g2">
     <div class="card fig1"><p class="fig-h">Quase todo o esgoto coletado chega sem tratamento aos córregos</p><h3>Esgoto tratado sobre o coletado, 2025</h3><p class="sub">Parcela do esgoto coletado que passa por tratamento.</p><div class="chart" id="cSanTrat"></div><div class="src"><span>SINISA 2026 (ano de referência 2025)</span></div></div>
-    <div class="card"><h3>Perdas de água na distribuição, 2025</h3><p class="sub">Água tratada que se perde em vazamentos, ligações irregulares e falhas de medição. Referência: até 25%.</p><div class="chart" id="cSanPerdas"></div><div class="src"><span>SINISA 2026 (ano de referência 2025)</span></div></div>
-    <div class="card"><h3>Rios e lagos (ha), 1985–2025</h3><p class="sub">Superfície de água visível nos mapas de satélite, que inclui represas e lagoas de mineração.</p><div class="chart" id="cSanAgua"></div><div class="src"><span>MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cSanAgua">Ver dados</button></div><div class="tablewrap" id="t-cSanAgua"></div></div>
-    <div class="card" style="grid-column:1/-1"><h3>Qualidade da água dos rios (Índice de Qualidade das Águas, IQA)</h3><p class="sub">Classe anual em cada estação de monitoramento do Igam no município. Passe o mouse para ver o valor. O IQA combina oxigênio, coliformes, nutrientes, turbidez e outros parâmetros; acima de 70 é "bom".</p><div id="iqaGrid" style="overflow-x:auto" tabindex="0" role="region" aria-label="Classe do IQA por estação e ano"></div><div class="src"><span>Igam, Índice de Qualidade das Águas, via IDE-Sisema; atualizado toda semana · <a href="dados/qualidade_agua_iqa.csv">baixar dados (CSV)</a></span><button class="linkbtn lk" data-goto="mapa">Ver estações no mapa →</button></div></div>
-    <div class="card" style="grid-column:1/-1"><h3>Saneamento básico comparado, 2025</h3><p class="sub">Os números são declarados pelas prefeituras e pelos prestadores e podem mudar bastante de um ano para outro sem que o serviço tenha mudado na mesma proporção. De 2024 para 2025, isso vale sobretudo para a coleta seletiva e a coleta rural de resíduos em Ouro Preto, para a rede de água rural e a coleta de esgoto em Mariana, para a coleta seletiva em Itabirito e para as perdas de água em Minas Gerais.</p><div style="overflow-x:auto" tabindex="0" role="region" aria-label="Tabela de saneamento comparado"><table class="data" id="sanTable"></table></div><div class="src"><span>Ministério das Cidades, SINISA 2026 (ano de referência 2025) · <a href="dados/saneamento.csv">baixar dados (CSV)</a></span></div></div>
+    <div class="card"><h3>O caminho do esgoto</h3>
+      <ul class="pt-list" style="margin-bottom:0">
+        <li><b>Coletar não é tratar.</b> A rede leva o esgoto para longe das casas, mas quase todo ele chega aos córregos sem tratamento.</li>
+        <li><b>Rede de chuva não é rede de esgoto.</b> O Censo soma as duas na mesma resposta, e por isso o número dele é maior que o da coleta de esgoto.</li>
+        <li><b>Fossa séptica bem cuidada protege a água.</b> Fossa rudimentar, vala e lançamento no córrego podem contaminar nascentes e poços vizinhos.</li>
+      </ul>
+      <div class="src"><span>Leitura PromoSAT-OP</span></div></div>
   </div>
-  <div class="card" style="margin-top:16px">
+  <div class="card">
+    <h3>Para onde vai o esgoto de cada distrito</h3>
+    <p class="sub">Destino do esgoto do banheiro das moradias ocupadas, em 2022, segundo os moradores.</p>
+    <div id="snEsgD"></div>
+    <div class="src"><span>IBGE, Censo 2022 (agregados por distrito) · <a href="dados/censo_distritos.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="snEsgD">Ver dados</button></div><div class="tablewrap" id="t-snEsgD"></div>
+  </div>
+  <div class="card">
     <h3>O que está em jogo</h3>
     <ul class="pt-list" style="margin-bottom:0">
       <li><b>Meta legal distante.</b> O marco do saneamento (Lei nº 14.026/2020) exige 90% da população com coleta e tratamento de esgoto até 2033. Pelo Censo, o esgotamento adequado passou de 75,6% em 2010 para 77,4% em 2022: faltam 12,6 pontos em 11 anos, depois de um avanço de 1,8 ponto em 12.</li>
@@ -1201,6 +1543,54 @@
       <li><b>Receita perdida.</b> O ICMS Ecológico exige tratamento de esgoto para pelo menos 50% da população urbana. O relatório recomenda pactuar com a concessionária metas anuais de tratamento e de redução de perdas.</li>
     </ul>
     <div class="src"><span>Fontes: SINISA 2026; IBGE, Censos de 2010 e 2022; PLAMSAB (Consane, 2025); PromoSAT-OP 2026</span></div>
+  </div>
+  <div class="grid">
+    <div class="card" style="grid-column:1/-1"><h3>Saneamento básico comparado, 2025</h3><p class="sub">Os números são declarados pelas prefeituras e pelos prestadores e podem mudar bastante de um ano para outro sem que o serviço tenha mudado na mesma proporção. De 2024 para 2025, isso vale sobretudo para a coleta seletiva e a coleta rural de resíduos em Ouro Preto, para a rede de água rural e a coleta de esgoto em Mariana, para a coleta seletiva em Itabirito e para as perdas de água em Minas Gerais.</p><div style="overflow-x:auto" tabindex="0" role="region" aria-label="Tabela de saneamento comparado"><table class="data" id="sanTable"></table></div><div class="src"><span>Ministério das Cidades, SINISA 2026 (ano de referência 2025) · <a href="dados/saneamento.csv">baixar dados (CSV)</a></span></div></div>
+  </div>
+  </div>
+  <div class="mt-grp" id="sn-lixo" role="tabpanel" aria-labelledby="t-sn-lixo" hidden>
+  <div class="card" id="lixo">
+    <h3 class="fig-h">De cada 100 quilos de lixo, menos de 2 são reciclados</h3>
+    <p class="sub">O caminho do lixo coletado em Ouro Preto em 2025.</p>
+    <ol class="sn-cm">
+      <li><b>56 toneladas por dia</b><p>É o lixo coletado no município, cerca de 720 gramas por morador.</p></li>
+      <li><b>Transbordo na Rancharia</b><p>Os caminhões da coleta descarregam ali, e carretas levam o lixo adiante. Não é um aterro.</p></li>
+      <li><b>Aterro em outra cidade</b><p>O lixo é enterrado no aterro regularizado de Piedade de Ponte Nova.</p></li>
+    </ol>
+    <h4 style="margin:26px 0 0">Quanto escapa do aterro</h4>
+    <div class="sn-q" id="snQ" role="img" aria-label="De cada 100 quilos coletados, cerca de 3 vêm da coleta seletiva e menos de 2 são de fato recuperados"></div>
+    <div class="legend ur-lg"><span><i class="b-verde"></i>Reciclado</span><span><i class="b-ocre"></i>Recolhido na coleta seletiva, mas não recuperado</span><span><i class="b-cinza"></i>Coleta comum</span></div>
+    <p class="sub" style="margin-top:10px">Cada quadrado é 1 em cada 100 quilos. Em 2025, a coleta seletiva recolheu 707 toneladas, e 353,5 foram recuperadas. Nenhum resíduo orgânico foi aproveitado em compostagem.</p>
+    <div class="src"><span>SINISA 2026 (ano de referência 2025), dados declarados pela Prefeitura · <a href="dados/residuos.csv">baixar dados (CSV)</a>; destino final: <a href="https://meioambiente.mg.gov.br/documents/d/semad/lista_rsu_2025_site_2-pdf" target="_blank" rel="noopener">Semad, dezembro de 2025</a></span></div>
+  </div>
+  <div class="card">
+    <h3>O que acontece com o lixo em cada distrito</h3>
+    <p class="sub">Destino do lixo das moradias ocupadas, em 2022, segundo os moradores.</p>
+    <div id="snLixoD"></div>
+    <div class="src"><span>IBGE, Censo 2022 (agregados por distrito) · <a href="dados/censo_distritos.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="snLixoD">Ver dados</button></div><div class="tablewrap" id="t-snLixoD"></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Quem faz a reciclagem acontecer</h3>
+      <p class="sub" style="font-size:14px">Quatro associações de catadores têm acordo com a Prefeitura para a coleta seletiva:</p>
+      <ul class="pt-list" style="margin-bottom:0"><li><b>ACARV</b>, em Cachoeira do Campo</li><li><b>ACMAR</b>, na Rancharia</li><li><b>ACPF</b>, no Padre Faria</li><li><b>AMRAP</b>, em Antônio Pereira</li></ul>
+      <div class="src"><span><a href="https://www.itatiaia.com.br/ouropreto/ouro-preto-firma-acordos-com-associacoes-de-catadores-para-ampliar-coleta-seletiva/" target="_blank" rel="noopener">Itatiaia, setembro de 2025</a></span></div></div>
+    <div class="card"><h3>O que ajuda em casa</h3>
+      <ul class="pt-list" style="margin-bottom:0"><li><b>Separe o seco do úmido.</b> Papel sujo de comida não é reciclado.</li><li><b>Enrole o vidro quebrado</b> e identifique o pacote, para não ferir quem coleta.</li><li><b>Não queime o lixo.</b> A fumaça faz mal à saúde, e o fogo pode chegar à mata.</li><li><b>Composte os restos de comida</b> se tiver quintal ou horta.</li></ul>
+      <div class="src"><span>Leitura PromoSAT-OP</span></div></div>
+  </div>
+  </div>
+  <div class="mt-grp" id="sn-rios" role="tabpanel" aria-labelledby="t-sn-rios" hidden>
+  <div class="card">
+    <h3 class="fig-h">Como está a água dos rios</h3>
+    <p class="sub">Índice de Qualidade das Águas (IQA) em <span id="snMapaAno">2024</span>, nas estações do Igam no município. Passe o mouse ou toque em um ponto para ver o rio.</p>
+    <div id="snMapa" class="ur-mapa" role="region" aria-label="Mapa das estações de qualidade da água"></div><div class="legend ur-lg" id="snMapaLg"></div>
+    <p class="sub" style="margin-top:10px">O IQA não diz se a água serve para beber nem para nadar. Para ver a classe de cada rio e as sub-bacias, abra <a href="#bacias?a=iqa">Rios e bacias</a>.</p>
+    <div class="src"><span>Igam, via IDE-Sisema · <a href="dados/qualidade_agua_iqa.csv">baixar dados (CSV)</a></span></div>
+  </div>
+  <div class="grid g2">
+    <div class="card" style="grid-column:1/-1"><h3>Qualidade da água dos rios (Índice de Qualidade das Águas, IQA)</h3><p class="sub">Classe anual em cada estação de monitoramento do Igam no município. Passe o mouse para ver o valor. O IQA combina oxigênio, coliformes, nutrientes, turbidez e outros parâmetros; acima de 70 é "bom".</p><div id="iqaGrid" style="overflow-x:auto" tabindex="0" role="region" aria-label="Classe do IQA por estação e ano"></div><div class="src"><span>Igam, Índice de Qualidade das Águas, via IDE-Sisema; atualizado toda semana · <a href="dados/qualidade_agua_iqa.csv">baixar dados (CSV)</a></span><button class="linkbtn lk" data-goto="mapa">Ver estações no mapa →</button></div></div>
+    <div class="card"><h3>Rios e lagos (ha), 1985–2025</h3><p class="sub">Superfície de água visível nos mapas de satélite, que inclui represas e lagoas de mineração.</p><div class="chart" id="cSanAgua"></div><div class="src"><span>MapBiomas, Coleção 11</span><button class="linkbtn" data-table="cSanAgua">Ver dados</button></div><div class="tablewrap" id="t-cSanAgua"></div></div>
+  </div>
   </div>
 </section>
 
@@ -1212,21 +1602,89 @@
     <ul class="id-cores"><li><i style="background:#ffd27a;outline:1px solid #b9a58a"></i><span>Risco médio</span></li><li><i style="background:#ff8f2e"></i><span>Risco alto</span></li><li><i style="background:#f0281e"></i><span>Risco muito alto</span></li></ul>
     <p class="id-leg">Trecho da Sede; os pontos claros são endereços. É um retrato de 2023, não um alerta. Fontes: Plano Municipal de Redução de Riscos (2023) e IBGE (CNEFE 2022).</p>
   </div></div>
-  <p class="lead">Encostas íngremes, chuvas concentradas no verão, barragens de rejeito e fogo na seca fazem de Ouro Preto um município exposto a desastres. Pelo plano municipal, 2.362 pessoas vivem em setores de risco geológico alto ou muito alto.</p>
+  <p class="lead">Encostas íngremes, chuvas concentradas no verão, barragens de rejeito e fogo na seca fazem de Ouro Preto um município exposto a desastres. Pelo plano municipal, 2.362 pessoas vivem em setores de risco geológico alto ou muito alto. Veja onde eles ficam e o que fazer para se proteger.</p>
+  <div class="ri-tel" role="note"><p><b>Perigo agora?</b> Saia de casa primeiro e ligue depois. A ligação para o 199 e o 193 é gratuita.</p><div><a href="tel:199"><b>199</b> Defesa Civil</a><a href="tel:193"><b>193</b> Bombeiros</a><a href="tel:+553135593121"><b>(31) 3559-3121</b> Defesa Civil de Ouro Preto</a></div></div>
+  <div class="ec-topo"></div>
+  <nav class="sb-nav ec-nav" aria-label="Partes do tema Riscos e desastres" role="tablist"><button type="button" role="tab" id="ri-t-zonas" data-ec="zonas" aria-controls="ri-zonas" aria-selected="true">Zonas de risco</button><button type="button" role="tab" id="ri-t-morador" data-ec="morador" aria-controls="ri-morador" aria-selected="false" tabindex="-1">Para quem mora em encosta</button><button type="button" role="tab" id="ri-t-emergencias" data-ec="emergencias" aria-controls="ri-emergencias" aria-selected="false" tabindex="-1">Emergências e obras</button><button type="button" role="tab" id="ri-t-barragens" data-ec="barragens" aria-controls="ri-barragens" aria-selected="false" tabindex="-1">Barragens</button><button type="button" role="tab" id="ri-t-fogo" data-ec="fogo" aria-controls="ri-fogo" aria-selected="false" tabindex="-1">Fogo</button></nav>
+  <div class="ec-grp" id="ri-zonas" role="tabpanel" aria-labelledby="ri-t-zonas">
   <div class="tiles">
     <div class="tile"><div class="v">2.362</div><div class="l">pessoas em 129 setores de risco geológico alto ou muito alto</div><div class="r">Estimativa, Plano Municipal de Redução de Riscos, 2023</div></div>
     <div class="tile"><div class="v">184</div><div class="l">setores de risco médio a muito alto</div><div class="r">Plano Municipal de Redução de Riscos, 2023</div></div>
-    <div class="tile"><div class="v" id="barEmN">4</div><div class="l">barragens em nível de emergência</div><div class="r">ANM, <span class="barEmD">2/12/2026</span></div></div>
-    <div class="tile"><div class="v">2035</div><div class="l">fim previsto das obras nas barragens Forquilha I, II e III</div><div class="r">O prazo legal venceu em 2022</div></div>
   </div>
-  <div class="grid g2">
-    <div class="card">
-      <h3>Deslizamentos e áreas de risco</h3>
-      <p class="sub" style="color:var(--text-primary)">O Plano Municipal de Redução de Riscos (2023) delimitou 184 setores de risco médio a muito alto, com cerca de 3.858 moradores. Em 129 deles o risco é alto ou muito alto, com 2.362 moradores. O plano recomenda remover moradores em três deles, como as 42 famílias do bairro Taquaral.</p>
-      <p class="sub">O plano vistoriou áreas ocupadas da Sede, de Santa Rita, Amarantina e Cachoeira do Campo. O Serviço Geológico do Brasil havia estimado cerca de 3.000 pessoas em 2021, com base no Censo 2010. Os métodos são diferentes e não formam uma série: não dá para dizer se o número de pessoas em risco aumentou ou diminuiu.</p>
-      <div class="src"><span>Fontes: PMRR (2023), via IDE Ouro Preto; <a href="https://rigeo.sgb.gov.br/bitstream/doc/22239/3/diagnostico_risco_ouro_preto_mg.pdf" target="_blank" rel="noopener">SGB (2021)</a></span></div>
+  <div class="card" id="ris-mapa">
+    <h3 class="fig-h">Há setor de risco mapeado perto de você?</h3>
+    <p class="sub">Escreva o nome da rua ou o CEP, escolha um bairro ou distrito, ou toque em um setor do mapa.</p>
+    <form class="ri-esc" id="riForm" role="search"><label class="vh" for="riQ">Rua ou CEP em Ouro Preto</label><input type="search" id="riQ" placeholder="Rua ou CEP" autocomplete="off"><button type="submit" class="pn-btn">Procurar</button><label class="vh" for="riSel">Bairro ou distrito</label><select id="riSel"><option value="">Bairro ou distrito</option></select></form>
+    <div id="riOp" aria-live="polite"></div>
+    <div class="ri-gr"><div><div id="riMapa" role="region" aria-label="Mapa dos setores de risco geológico"></div><div class="legend ri-lg"><span><i style="background:#ffd27a"></i>Risco médio (R2)</span><span><i style="background:#ff8f2e"></i>Risco alto (R3)</span><span><i style="background:#f0281e"></i>Risco muito alto (R4)</span></div></div><div id="riTxt" aria-live="polite"><p class="sub">Carregando…</p></div></div>
+    <p class="pt-warn"><b>Estar fora dos setores não é garantia de segurança.</b> O plano vistoriou só áreas ocupadas da Sede, de Santa Rita, Amarantina e Cachoeira do Campo, entre 2020 e 2023. O terreno e as construções podem ter mudado depois. Na dúvida, peça uma vistoria à Defesa Civil.</p>
+    <div class="src"><span>Fontes: Prefeitura de Ouro Preto, <a href="https://www.ouropreto.mg.gov.br/seguranca/pmrr" target="_blank" rel="noopener">Plano Municipal de Redução de Riscos (PMRR, 2023)</a>, setores publicados em 2024 na IDE Ouro Preto; endereços do IBGE (CNEFE 2022)</span><button class="linkbtn" data-table="riSet">Ver dados</button></div><div class="tablewrap" id="t-riSet"></div>
+  </div>
+  <div class="ri-par">
+  <div class="card" id="ris-graus">
+    <h3 class="fig-h">Em 7 de cada 10 setores, o risco é alto ou muito alto</h3>
+    <p class="sub">Cada quadrado é um dos <span class="riN">184</span> setores mapeados.</p>
+    <div id="riGraus"></div>
+    <p class="sub" style="margin:14px 0 0">Nos setores de risco alto ou muito alto vivem cerca de 2.362 pessoas; nos de risco médio, cerca de 1.496. São estimativas do plano. O Serviço Geológico do Brasil calculou cerca de 3.000 pessoas em 2021, com outro método e o Censo 2010: a diferença não mostra se o risco aumentou ou diminuiu.</p>
+    <div class="src"><span>Fontes: PMRR (2023), via IDE Ouro Preto; graus conforme o <a href="https://www.gov.br/cidades/pt-br/acesso-a-informacao/convenios-e-transferencias/repasses-e-transferencias-de-recursos-financeiros/acordos/acordos-de-adesao-municipios-pmrr/CartilhaSetoresdeRisco.pdf" target="_blank" rel="noopener">Ministério das Cidades</a>; <a href="https://rigeo.sgb.gov.br/bitstream/doc/22239/3/diagnostico_risco_ouro_preto_mg.pdf" target="_blank" rel="noopener">SGB (2021)</a></span></div>
+  </div>
+  <div class="card" id="ris-tipos">
+    <h3 class="fig-h">O deslizamento é o perigo mais comum</h3>
+    <p class="sub">Número de setores em que o plano registrou cada perigo. Um setor pode ter mais de um.</p>
+    <div id="riTipos"></div>
+    <div class="src"><span>Fonte: contagem do PromoSAT com os setores do PMRR (2023), via IDE Ouro Preto</span></div>
+  </div>
+  </div>
+  </div>
+  <div class="ec-grp" id="ri-morador" role="tabpanel" aria-labelledby="ri-t-morador" hidden>
+  <div class="card" id="ris-sinais">
+    <h3 class="fig-h">Sete sinais de que a encosta pode ceder</h3>
+    <p class="sub">Se notar algum deles, principalmente com chuva, <b>saia com todos da casa, avise os vizinhos e ligue 199 ou 193</b>. Não espere outro sinal.</p>
+    <div class="ri-sin"><div id="riCasa"></div><ol><li><span>Trincas no chão ou nas paredes</span></li><li><span>Estalos ou barulhos vindos do chão</span></li><li><span>Muro estufado, com “barriga”</span></li><li><span>Postes, árvores ou cercas inclinados</span></li><li><span>Água ou lama brotando no pé do barranco</span></li><li><span>Pedras ou terra caindo da encosta</span></li><li><span>Degraus ou afundamento no terreno ou na rua</span></li></ol></div>
+    <div class="src"><span>Fontes: <a href="https://rigeo.sgb.gov.br/bitstream/doc/20783/7/__CARTILHA_2023_SGB_CPRM_para%20INTERNET.pdf" target="_blank" rel="noopener">cartilha do Serviço Geológico do Brasil (2023)</a>; Corpo de Bombeiros Militar de Minas Gerais, cartilha para áreas de encosta e de inundação. O desenho é ilustrativo.</span></div>
+  </div>
+  <div class="card" id="ris-passos">
+    <h3 class="fig-h">O que fazer antes, durante e depois da chuva forte</h3>
+    <div class="ri-pas">
+      <div><h4>Antes</h4><ul><li>Combine com a família para onde ir e por qual caminho, longe da encosta e do córrego.</li><li>Deixe à mão documentos, remédios, lanterna e celular carregado.</li><li>Pense em quem precisa de ajuda para sair: crianças, idosos, pessoas com deficiência ou acamadas.</li><li>Limpe calhas, ralos e canaletas.</li><li>Cadastre o celular nos alertas gratuitos.</li></ul></div>
+      <div><h4>Durante</h4><ul><li>Observe os sinais da encosta, também à noite. A terra encharcada pode deslizar mesmo depois que a chuva diminui.</li><li>Com qualquer sinal ou aviso da Defesa Civil, saia. Não volte para buscar objetos.</li><li>Se der tempo, desligue a luz e feche o gás e a água.</li><li>Não atravesse enxurrada nem rua alagada, a pé ou de carro.</li></ul></div>
+      <div><h4>Depois</h4><ul><li>Só volte com a liberação da Defesa Civil.</li><li>Fique longe do local do deslizamento: pode cair mais terra.</li><li>Não ligue aparelhos elétricos molhados.</li><li>Use botas e luvas para limpar a lama, que pode transmitir leptospirose.</li></ul></div>
     </div>
-    <div class="card">
+    <div class="src"><span>Fontes: <a href="https://www.gov.br/cidades/pt-br/acesso-a-informacao/convenios-e-transferencias/repasses-e-transferencias-de-recursos-financeiros/acordos/acordos-de-adesao-municipios-pmrr/CartilhaPrevencao.pdf" target="_blank" rel="noopener">Ministério das Cidades, cartilha de prevenção</a>; Corpo de Bombeiros Militar de Minas Gerais; <a href="https://rigeo.sgb.gov.br/bitstream/doc/20783/7/__CARTILHA_2023_SGB_CPRM_para%20INTERNET.pdf" target="_blank" rel="noopener">cartilha do Serviço Geológico do Brasil (2023)</a></span></div>
+  </div>
+  <div class="ri-par">
+  <div class="card" id="ris-alertas">
+    <h3>Receba os alertas oficiais no celular</h3>
+    <ul class="pt-list">
+      <li><b>SMS:</b> envie o seu CEP para <b>40199</b>. É gratuito.</li>
+      <li><b>WhatsApp:</b> mande “olá” para <a href="https://wa.me/556120344611" target="_blank" rel="noopener">(61) 2034-4611</a>, número da Defesa Civil nacional.</li>
+      <li><b>Aviso na tela, sem cadastro:</b> em situações graves, a Defesa Civil envia uma mensagem a celulares compatíveis que estejam em rede 4G ou 5G na área de risco.</li>
+      <li><b>Chuva agora:</b> veja no <a href="#mapa?c=-20.40000,-43.55000,10.5&amp;l=lim,chu">mapa ao vivo</a> os pluviômetros do Cemaden e os avisos do Inmet.</li>
+    </ul>
+    <p class="pt-warn">O PromoSAT não emite alertas. Este painel mostra informação já publicada e não substitui a Defesa Civil.</p>
+    <div class="src"><span>Fontes: <a href="https://www.gov.br/pt-br/servicos/solicitar-cadastro-para-recebimento-de-avisos-e-alertas-de-desastres" target="_blank" rel="noopener">Governo Federal</a> e <a href="https://www.gov.br/anatel/pt-br/dados/utilidade-publica/alertas-de-desastres/defesa-civil-alerta" target="_blank" rel="noopener">Anatel</a>; consulta em dezembro de 2026</span></div>
+  </div>
+  <div class="card" id="ris-direitos">
+    <h3>Vistoria, remoção e auxílio-moradia</h3>
+    <ul class="pt-list">
+      <li><b>Pedir vistoria:</b> ligue para a Defesa Civil municipal, (31) 3559-3121 ou 199. Conte o que mudou e desde quando.</li>
+      <li><b>Se for preciso sair de vez:</b> a lei federal exige vistoria e laudo técnico, e a família deve receber uma notificação com cópia do laudo e informações sobre as alternativas de moradia. Em perigo imediato, saia primeiro.</li>
+      <li><b>Quem teve a casa removida</b> deve ser abrigado, quando necessário, e cadastrado pelo município para receber uma solução definitiva de moradia.</li>
+      <li><b>Auxílio-moradia:</b> a Prefeitura atende famílias em área de risco com laudo da Defesa Civil. Em regra, é preciso ter renda de até um terço do salário mínimo por pessoa, morar no município há pelo menos 5 anos, não ter outro imóvel e estar no Cadastro Único. O pedido passa pela rede de assistência social.</li>
+    </ul>
+    <div class="src"><span>Fontes: <a href="https://www.legjur.com/legislacao/art/lei_00123402010-3-B" target="_blank" rel="noopener">Lei federal nº 12.340/2010, art. 3º-B</a>; Prefeitura de Ouro Preto, <a href="https://www.ouropreto.mg.gov.br/desenvolvimentourbano/auxilio-moradia" target="_blank" rel="noopener">Auxílio Moradia</a> e <a href="https://www.ouropreto.mg.gov.br/secretaria/0139" target="_blank" rel="noopener">Defesa Civil</a></span></div>
+  </div>
+  </div>
+  <div class="card" id="ris-cuidar">
+    <h3 class="fig-h">O que ajuda e o que enfraquece a encosta</h3>
+    <div class="ri-duo"><div><h4>Ajuda</h4><ul><li>Levar a água da chuva por calhas e canaletas até a rede de drenagem.</li><li>Consertar logo vazamentos de canos e caixas-d’água.</li><li>Manter grama e plantas de raiz firme no barranco.</li><li>Procurar orientação técnica antes de cortar o terreno ou fazer muro.</li></ul></div><div><h4>Enfraquece</h4><ul><li>Cortar o barranco em pé, sem projeto.</li><li>Jogar lixo, entulho ou terra na encosta.</li><li>Soltar esgoto ou água usada no barranco, ou fazer fossa nele.</li><li>Plantar bananeira, que acumula água no solo.</li></ul></div></div>
+    <p class="sub" style="margin:14px 0 0">Vai construir? Veja as regras para terrenos inclinados em <button class="linkbtn lk" data-goto="urb-regras">Urbanização</button>. No Centro Histórico, a obra também depende do Iphan.</p>
+    <div class="src"><span>Fontes: <a href="https://rigeo.sgb.gov.br/bitstream/doc/20783/7/__CARTILHA_2023_SGB_CPRM_para%20INTERNET.pdf" target="_blank" rel="noopener">cartilha do Serviço Geológico do Brasil (2023)</a>; Corpo de Bombeiros Militar de Minas Gerais</span></div>
+  </div>
+  </div>
+  <div class="ec-grp" id="ri-emergencias" role="tabpanel" aria-labelledby="ri-t-emergencias" hidden>
+  <div class="ri-par">
+<div class="card">
       <h3>Emergências recentes por deslizamento e chuva</h3>
       <p class="sub">Decretos municipais de situação de emergência localizados no Diário Oficial. A lista pode não estar completa.</p>
       <ul class="pt-list">
@@ -1238,21 +1696,48 @@
       </ul>
       <div class="src"><span>Diário Oficial do Município de Ouro Preto; <a href="https://www.ouropreto.mg.gov.br/noticia/2314" target="_blank" rel="noopener">Prefeitura</a> (chuva de 2022)</span></div>
     </div>
-    <div class="card">
+    <div class="card" id="ris-obras">
+      <h3>Obras e remoções</h3>
+      <ul class="pt-list">
+        <li><b>Morro da Forca:</b> a ordem de início da contenção saiu em 10 de dezembro de 2026. A obra, de R$ 26,6 milhões, deve começar entre março e abril de 2027, e o contrato vai até janeiro de 2029. A encosta deslizou em janeiro de 2022. <a href="https://www.ouropreto.mg.gov.br/noticia/5989" target="_blank" rel="noopener">Prefeitura</a></li>
+        <li><b>Taquaral:</b> 33 famílias saíram da área de risco entre 2024 e 2025: 28 receberam indenização e 5 foram para o Residencial Vila Alegre, segundo a Prefeitura. Em dezembro de 2025, nenhuma das casas desocupadas havia sido demolida. <a href="https://vintemnews.com/taquaral-entra-no-periodo-de-chuvas-entre-a-saida-e-o-recomeco-33-familias-retiradas-mas-demolicoes-ainda-nao-comecaram/" target="_blank" rel="noopener">Vintém</a></li>
+      </ul>
+      <p class="sub" style="margin:0">O PMRR recomenda remover moradores em três setores, entre eles o do Taquaral, onde contou 42 famílias. A lista de obras não é completa.</p>
+      <div class="src"><span>Fontes: Prefeitura de Ouro Preto (dezembro de 2026); Vintém (24/12/2025); PMRR (2023)</span></div>
+    </div>
+  </div>
+  </div>
+  <div class="ec-grp" id="ri-barragens" role="tabpanel" aria-labelledby="ri-t-barragens" hidden>
+  <div class="tiles">
+    <div class="tile"><div class="v" id="barEmN">4</div><div class="l">barragens em nível de emergência</div><div class="r">ANM, <span class="barEmD">2/12/2026</span></div></div>
+    <div class="tile"><div class="v">2035</div><div class="l">fim previsto das obras nas barragens Forquilha I, II e III</div><div class="r">O prazo legal venceu em 2022</div></div>
+  </div>
+<div class="card" id="ris-barragens">
       <h3>Barragens</h3>
       <div id="barEm"></div>
       <div id="barResumo"></div>
       <p class="sub" style="color:var(--text-primary)">Entre as barragens alteadas a montante, Grupo (Vale) e Vigia (CSN) foram descaracterizadas em 2025 e 2026, e Área IX (Vale) foi reclassificada em 2025. Quatro, todas da Vale, seguem em obras: Doutor, em Antônio Pereira, com fim previsto para novembro de 2029, e as três Forquilha, na Mina de Fábrica, para dezembro de 2035, treze anos depois do prazo da Lei estadual nº 23.291/2019. O cadastro estadual lista ainda uma quinta barragem a montante, Água Fria, da Topázio Imperial, desativada. A população nas zonas de autossalvamento não é publicada.</p>
       <div class="src"><span>Fontes: ANM, <a href="https://www.gov.br/anm/pt-br/assuntos/barragens/boletim-de-barragens-de-mineracao/boletim-mensal-novembro-2026.pdf" target="_blank" rel="noopener">boletim de novembro de 2026</a> (emergência); cadastro estadual (IDE-Sisema; dano potencial de 2024); PromoSAT-OP 2026</span><button class="linkbtn" data-goto="mineracao">Lista completa na aba Mineração →</button></div>
     </div>
+    <div class="card">
+      <h3>Mora perto de uma barragem?</h3>
+      <ul class="pt-list" style="margin-bottom:0">
+        <li>Veja no mapa as <a href="#mapa?c=-20.35000,-43.60000,11&amp;l=lim,zas,inu">zonas de autossalvamento e as manchas de inundação</a>. Na zona de autossalvamento, pode não haver tempo para a chegada de socorro: a pessoa precisa sair por conta própria.</li>
+        <li>Conheça a rota de fuga e o ponto de encontro indicados pelas placas e participe dos simulados.</li>
+        <li>Se a sirene tocar ou houver ordem de evacuação, siga a rota a pé e só volte com autorização da Defesa Civil.</li>
+      </ul>
+      <div class="src"><span>Zonas e manchas: planos de emergência das barragens, Feam, via IDE-Sisema</span></div>
+    </div>
+  </div>
+  <div class="ec-grp" id="ri-fogo" role="tabpanel" aria-labelledby="ri-t-fogo" hidden>
     <div class="card"><h3>Área queimada em Ouro Preto (ha), 1985–2025</h3><p class="sub">Média de 3.310 ha por ano desde 2015, sem tendência de queda; 2024 teve 7.562 ha queimados, um dos piores anos da série.</p><div class="chart" id="cRisFogo"></div><div class="src"><span>MapBiomas Fogo, Coleção 5.1</span><button class="linkbtn" data-table="cRisFogo">Ver dados</button></div><div class="tablewrap" id="t-cRisFogo"></div></div>
     <div class="card">
-      <h3>Acompanhe ao vivo e saiba a quem recorrer</h3>
+      <h3>Viu fogo no mato?</h3>
       <ul class="pt-list" style="margin-bottom:0">
-        <li>Focos de calor detectados por satélite, das últimas 48 horas aos anos anteriores, e alertas de desmatamento estão no <button class="linkbtn lk" data-goto="mapa">Mapa interativo</button>, no grupo "Monitoramento ao vivo".</li>
-        <li>Barragens, zonas de autossalvamento e manchas de inundação das barragens também estão no mapa, nos grupos "Mineração e licenças" e "Água e risco".</li>
-        <li><b>Em caso de risco imediato:</b> Bombeiros <b>193</b>, Defesa Civil <b>199</b> ou Polícia Militar <b>190</b>. Para relatar uma situação ao projeto, use a aba <button class="linkbtn lk" data-goto="participe">Participe!</button>.</li>
+        <li>Ligue <b>193</b> (Bombeiros) e diga o local e um ponto de referência. Não tente apagar sozinho.</li>
+        <li>Os focos de calor vistos por satélite, das últimas 48 horas aos anos anteriores, estão no <a href="#mapa?c=-20.40000,-43.62000,10.5&amp;l=lim,fog">mapa interativo</a>. Um foco de calor nem sempre é um incêndio.</li>
       </ul>
+      <div class="src"><span>Focos de calor: INPE, Programa Queimadas</span></div>
     </div>
   </div>
 </section>
@@ -1358,6 +1843,7 @@
     <div class="card fig1" id="mortalidade-infantil"><p class="fig-h">Menos bebês morrem no primeiro ano de vida</p><h3>Mortalidade infantil (óbitos de menores de 1 ano por mil nascidos vivos)</h3><p class="sub">Média de três anos, para reduzir o efeito de poucos casos. Em 2023–2025, Ouro Preto ficou abaixo da meta estadual de até 11,1 por mil. Um ou dois óbitos a mais ou a menos mudam bastante a taxa.</p><div class="chart" id="cSaMi"></div><div class="src"><span>DATASUS (SIM e Sinasc), via IBGE Cidades · <button class="linkbtn lk" data-goto="indicadores">ficha do indicador</button></span></div></div>
     <div class="card"><h3>Mortes prematuras por doenças crônicas (por 100 mil pessoas de 30 a 69 anos, média de 3 anos)</h3><p class="sub">Cada ponto é a média dos 3 anos que terminam no ano indicado. Doenças do coração e da circulação, cânceres, diabetes e doenças respiratórias crônicas, antes dos 70 anos. A meta dos ODS é reduzir essa taxa em um terço até 2030 (em relação a 2015).</p><div class="chart" id="cSaDcnt"></div><div class="src"><span>DATASUS/SIM (TabNet), óbitos por local de residência; denominador: Censo 2022 ajustado pela estimativa anual do IBGE · <a href="dados/saude.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSaDcnt">Ver dados</button></div><div class="tablewrap" id="t-cSaDcnt"></div></div>
     <div class="card"><h3>Internações por doenças ligadas ao saneamento inadequado (por 10 mil habitantes)</h3><p class="sub">Diarreias e outras infecções intestinais, leptospirose, esquistossomose, dengue, febre amarela, leishmanioses, helmintíases e outras do grupo DRSAI. Picos coincidem com epidemias de dengue, como a de 2024.</p><div class="chart" id="cSaDrsai"></div><div class="src"><span>DATASUS/SIH (TabNet), internações no SUS por local de residência e ano de atendimento · <a href="dados/saude.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSaDrsai">Ver dados</button></div><div class="tablewrap" id="t-cSaDrsai"></div></div>
+    <div class="card" id="dengue"><h3>Dengue: casos prováveis por ano</h3><p class="sub" id="dgTx">Moradores de Ouro Preto notificados com suspeita de dengue, sem os casos descartados.</p><div class="chart" id="cSaDen"></div><p class="sub" style="margin-top:8px">Muita gente com dengue não procura atendimento, e a notificação varia de um ano para outro. O ano de 2026 ainda é parcial.</p><div class="src"><span>Ministério da Saúde, Sinan, por município de residência e ano da notificação · <a href="dados/dengue.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSaDen">Ver dados</button></div><div class="tablewrap" id="t-cSaDen"></div></div>
     <div class="card" id="k-cSaAlcI"><h3>Internações por transtornos devidos ao uso de álcool (por 10 mil habitantes, média de 3 anos)</h3><p class="sub">Cada ponto é a média dos 3 anos que terminam no ano indicado. Internações no SUS de moradores de cada município (CID-10 F10). Dependem também da oferta de leitos de saúde mental.</p><div class="chart" id="cSaAlcI"></div><div class="src"><span>DATASUS/SIH (TabNet), por local de residência e ano de processamento · <a href="dados/saude.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSaAlcI">Ver dados</button></div><div class="tablewrap" id="t-cSaAlcI"></div></div>
     <div class="card" id="k-cSaAlcO"><h3>Mortes ligadas ao álcool (por 100 mil habitantes, média de 3 anos)</h3><p class="sub">Cada ponto é a média dos 3 anos que terminam no ano indicado. Transtornos devidos ao álcool, doença alcoólica do fígado e intoxicação alcoólica (CID-10 F10, K70, X45, Y15). Costumam ser subregistradas: muitas mortes ligadas ao álcool aparecem na declaração de óbito com outra causa.</p><div class="chart" id="cSaAlcO"></div><div class="src"><span>DATASUS/SIM (TabNet), óbitos por local de residência · <a href="dados/saude.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSaAlcO">Ver dados</button></div><div class="tablewrap" id="t-cSaAlcO"></div></div>
     <div class="card">
@@ -1369,7 +1855,7 @@
       <h3>O que ainda não dá para medir</h3>
       <ul class="pt-list" style="margin-bottom:0">
         <li><b>Cobertura da Atenção Primária e cobertura vacinal:</b> os painéis públicos do Ministério da Saúde (e-Gestor APS e SI-PNI) não oferecem hoje uma forma estável de baixar os dados automaticamente. Entram assim que isso for resolvido.</li>
-        <li><b>Dengue e outras arboviroses:</b> a consulta automática ao TabNet precisou ser corrigida, e o indicador entra depois de conferido com o painel de arboviroses do Ministério da Saúde.</li>
+        <li><b>Dengue por bairro ou distrito, zika e chikungunya:</b> o painel mostra só a dengue, e só para o município inteiro.</li>
         <li><b>Diferenças entre bairros e distritos:</b> os dados do SUS publicados por município não permitem ver onde estão os casos dentro de Ouro Preto.</li>
       </ul>
       <div class="src"><span>Sugestões de dados? <button class="linkbtn lk" data-goto="participe">Participe!</button></span></div>
@@ -1386,11 +1872,26 @@
   </div></div>
   <p class="lead">A violência também se distribui de forma desigual no território e afeta a qualidade de vida, o turismo e o uso dos espaços públicos. Esta página reúne os registros oficiais da Secretaria de Justiça e Segurança Pública de Minas (Sejusp) e da Polícia Civil, e os óbitos registrados no SUS, comparando Ouro Preto com Mariana, Itabirito e Minas Gerais. Os números são do município como um todo: o painel não mostra crimes por bairro, para não estigmatizar lugares e pessoas.</p>
   <div class="tiles" id="sgTiles"></div>
+  <div class="mt-topo"></div><nav class="sb-nav ec-nav mt-nav" role="tablist" aria-label="Partes do tema Segurança pública"><button type="button" role="tab" id="t-sg-crimes" data-mt="sg-crimes" aria-controls="sg-crimes" aria-selected="true">Crimes violentos</button><button type="button" role="tab" id="t-sg-transito" data-mt="sg-transito" aria-controls="sg-transito" aria-selected="false" tabindex="-1">Mortes no trânsito</button><button type="button" role="tab" id="t-sg-mulher" data-mt="sg-mulher" aria-controls="sg-mulher" aria-selected="false" tabindex="-1">Violência contra a mulher</button></nav>
+  <div class="mt-grp" id="sg-crimes" role="tabpanel" aria-labelledby="t-sg-crimes">
   <div class="grid g2">
     <div class="card fig1"><p class="fig-h">Os crimes violentos caíram mais da metade desde 2019</p><h3>Crimes violentos registrados (por 100 mil habitantes)</h3><p class="sub">Indicador oficial de Minas: soma de 13 naturezas, como homicídios tentados e consumados, roubos, extorsões e estupros.</p><div class="chart" id="cSgCv"></div><div class="src"><span>Sejusp-MG, dados abertos (registros de ocorrência por município) · <a href="dados/seguranca.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSgCv">Ver dados</button></div><div class="tablewrap" id="t-cSgCv"></div></div>
     <div class="card"><h3>Vítimas de homicídio (por 100 mil habitantes, média de 3 anos)</h3><p class="sub">Cada ponto é a média dos 3 anos que terminam no ano indicado. Homicídios consumados registrados pela polícia, pelo município onde o fato ocorreu. A meta dos ODS (16.1) é reduzir significativamente todas as formas de violência e as mortes relacionadas.</p><div class="chart" id="cSgHom"></div><div class="src"><span>Sejusp-MG, dados abertos (vítimas de homicídio consumado) · <a href="dados/seguranca.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSgHom">Ver dados</button></div><div class="tablewrap" id="t-cSgHom"></div></div>
-    <div class="card"><h3>Mortes no trânsito (por 100 mil habitantes, média de 3 anos)</h3><p class="sub">Cada ponto é a média dos 3 anos que terminam no ano indicado. Óbitos por acidentes de transporte de moradores de cada município. A meta dos ODS (3.6) é reduzir pela metade as mortes no trânsito.</p><div class="chart" id="cSgTran"></div><div class="src"><span>DATASUS/SIM (TabNet), óbitos por acidentes de transporte (V01–V99), por local de residência · <a href="dados/seguranca.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSgTran">Ver dados</button></div><div class="tablewrap" id="t-cSgTran"></div></div>
+  </div>
+  </div>
+  <div class="mt-grp" id="sg-transito" role="tabpanel" aria-labelledby="t-sg-transito" hidden>
+  <div class="grid g2">
+    <div class="card fig1"><p class="fig-h">As mortes no trânsito subiram em Ouro Preto e caíram em Minas</p><h3>Mortes no trânsito (por 100 mil habitantes, média de 3 anos)</h3><p class="sub">Cada ponto é a média dos 3 anos que terminam no ano indicado. Óbitos por acidentes de transporte de moradores de cada município. A meta dos ODS (3.6) é reduzir pela metade as mortes no trânsito.</p><div class="chart" id="cSgTran"></div><div class="src"><span>DATASUS/SIM (TabNet), óbitos por acidentes de transporte (V01–V99), por local de residência · <a href="dados/seguranca.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSgTran">Ver dados</button></div><div class="tablewrap" id="t-cSgTran"></div></div>
+    <div class="card"><h3>Mortes no trânsito, ano a ano</h3><p class="sub" id="sgTrTx">Número de moradores de Ouro Preto que morreram em acidentes de transporte.</p><div class="chart" id="cSgTrN"></div><div class="src"><span>DATASUS/SIM (TabNet) · <a href="dados/seguranca.csv">baixar dados (CSV)</a></span></div></div>
+    <div class="card"><h3>O que este número conta</h3><ul class="pt-list" style="margin-bottom:0"><li><b>Conta moradores, não lugares.</b> Entra quem mora em Ouro Preto, mesmo que o acidente tenha sido em outra cidade. Turistas e motoristas de fora que morreram aqui não entram.</li><li><b>Conta todos os acidentes de transporte:</b> pedestres, ciclistas, motos, carros, ônibus e caminhões.</li><li><b>Os casos são poucos.</b> Um acidente grave muda o número de um ano. Por isso, o gráfico principal usa a média de 3 anos.</li><li><b>O que falta:</b> em que rodovia ou rua os acidentes acontecem.</li></ul><div class="src"><span>Leitura PromoSAT-OP</span></div></div>
+  </div>
+  </div>
+  <div class="mt-grp" id="sg-mulher" role="tabpanel" aria-labelledby="t-sg-mulher" hidden>
+  <div class="grid">
     <div class="card"><h3>Vítimas de violência doméstica e familiar contra a mulher registradas (por 100 mil habitantes)</h3><p class="sub">Inclui ameaças, agressões, descumprimento de medida protetiva e outras naturezas. Mais registros podem significar mais violência, mas também mais confiança para denunciar.</p><div class="chart" id="cSgVd"></div><div class="src"><span>Polícia Civil de Minas Gerais e Sejusp-MG, dados abertos (violência contra a mulher) · <a href="dados/seguranca.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="cSgVd">Ver dados</button></div><div class="tablewrap" id="t-cSgVd"></div></div>
+  </div>
+  </div>
+  <div class="grid g2">
     <div class="card">
       <h3>Como ler</h3>
       <ul class="pt-list" style="margin-bottom:0" id="sgLer"></ul>
@@ -1429,6 +1930,19 @@
     <div class="card"><h3>Cor ou raça declarada (% da população), 2022</h3><div id="popCor"></div><div class="src"><span>IBGE, Censo 2022 (SIDRA, tabela 9605)</span><button class="linkbtn" data-table="popCor">Ver dados</button></div><div class="tablewrap" id="t-popCor"></div></div>
   </div>
   <div class="grid"><div class="card"><h3>Onde a população cresce: moradores ganhos ou perdidos por distrito, 2010 a 2022</h3><p class="sub">Cachoeira do Campo ganhou 3.112 moradores e Amarantina, 1.297: juntos, 97% do crescimento do município entre os dois Censos. A Sede cresceu 1,8% e passou de 58% para 56% da população; Santa Rita de Ouro Preto, Miguel Burnier, Santo Antônio do Salto e Engenheiro Correia perderam moradores. Passe o mouse sobre um distrito para ver 1991, 2000, 2010 e 2022.</p><div class="chart" id="cPopDist"></div><div class="src"><span>IBGE, Censos 1991, 2000 e 2010 (SIDRA, tabela 202) e Censo 2022 (SIDRA, tabela 9923). Os limites dos distritos podem ter mudado entre os Censos; Lavras Novas não existia como distrito em 1991 e 2000, nem Santo Antônio do Salto em 1991.</span><button class="linkbtn" data-table="cPopDist">Ver dados</button></div><div class="tablewrap" id="t-cPopDist"></div></div></div>
+  <div class="card" id="idade-distritos" style="margin-top:16px">
+    <h3>Os mais velhos pesam mais em alguns distritos</h3>
+    <p class="sub">Parte dos moradores em cada faixa de idade, em 2022.</p>
+    <div id="popIdD"></div>
+    <div class="src"><span>IBGE, Censo 2022 (agregados por distrito) · <a href="dados/censo_distritos.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="popIdD">Ver dados</button></div><div class="tablewrap" id="t-popIdD"></div>
+  </div>
+  <div class="card" id="familias" style="margin:16px 0">
+    <h3>Como são as famílias</h3>
+    <p class="sub">Com quem as pessoas moram, em 2022. Cada barra soma as moradias ocupadas do distrito.</p>
+    <div id="popFam"></div>
+    <p class="sub" style="margin-top:10px">"Casal com filhos" e "Um adulto com filhos" incluem enteados. "Outros arranjos" reúne, por exemplo, irmãos, avós com netos e repúblicas.</p>
+    <div class="src"><span>IBGE, Censo 2022 (agregados por distrito) · <a href="dados/censo_distritos.csv">baixar dados (CSV)</a></span><button class="linkbtn" data-table="popFam">Ver dados</button></div><div class="tablewrap" id="t-popFam"></div>
+  </div>
   <div class="grid">
     <div class="card">
       <h3>Por que isso importa para o território</h3>
@@ -1463,6 +1977,16 @@
     <div id="desCorpoB"></div>
     <div class="src"><span>Fontes: IBGE, Censo Demográfico 2022, agregados por setores censitários (cor ou raça; rendimento do responsável); SGB/CPRM, suscetibilidade a movimentos de massa (2024); Feam/IDE-Sisema, zonas de autossalvamento dos planos de emergência de barragens; Semad/IDE-Sisema, áreas diretamente afetadas por empreendimentos minerários; cálculos do PromoSAT-OP. <a href="dados/desigualdade_setores.csv">baixar dados por setor (CSV)</a></span></div>
   </div>
+  <div class="card gc" id="desC" style="margin:12px 0">
+    <h3>Quem tem rede de esgoto</h3>
+    <p class="sub" style="color:var(--text-primary);font-size:14px;line-height:1.55;margin-top:0">A falta de rede pesa mais onde a renda é menor. Nos setores de menor renda, 56% das moradias têm rede de esgoto ou de chuva, e 23% lançam o esgoto em vala, rio ou córrego. Nos de maior renda, são 89% e 6%. A diferença por cor ou raça existe, mas é bem menor.</p>
+    <h4 style="margin:18px 0 0">Pela renda do setor onde a moradia fica</h4>
+    <div id="desEsgR"></div>
+    <h4 style="margin:22px 0 0">Pela cor ou raça do responsável pela moradia</h4>
+    <div id="desEsgC"></div>
+    <p class="sub" style="margin-top:12px">Os setores do Censo foram postos em ordem de renda mediana do responsável e divididos em cinco faixas, com cerca de um quinto das moradias em cada uma. A renda é a do setor, não a de cada família. O IBGE omite números muito pequenos por setor, por isso as faixas são aproximadas. Amarelos e indígenas são poucos no município e não aparecem no gráfico.</p>
+    <div class="src"><span>IBGE, Censo 2022, agregados por setor e por município; cálculos do PromoSAT-OP · <a href="dados/saneamento_cor_renda.csv">baixar dados (CSV)</a></span></div>
+  </div>
   <div class="card" style="margin:12px 0"><h3>No mapa</h3><p class="sub" style="margin:0">Veja a renda e a população negra setor por setor, lado a lado: <a href="#mapa?c=-20.39300,-43.51500,13&l=lim,dis,ren&b=Mapa%20claro&cmp=1">abrir o mapa</a>. Ao clicar num endereço, a ficha do lugar também mostra o perfil do setor.</p></div>
 </section>
 
@@ -1475,7 +1999,8 @@
   </div></div>
   <p class="lead">O orçamento de Ouro Preto depende da mineração. Esta página mostra de onde vem o dinheiro da Prefeitura, quanto dele é livre para investir, para onde vai e como a gestão se compara com a de Mariana, Itabirito e outros municípios. Para emprego, salários e o peso de cada setor, veja <button class="linkbtn lk" data-goto="economia">Economia, trabalho e renda</button>.</p>
   <div class="tiles" id="finTiles"></div>
-  <h3 style="margin-top:28px;font-size:18px">De onde vem o dinheiro</h3>
+  <div class="mt-topo"></div><nav class="sb-nav ec-nav mt-nav" role="tablist" aria-label="Partes do tema Finanças"><button type="button" role="tab" id="t-fi-vem" data-mt="fi-vem" aria-controls="fi-vem" aria-selected="true">De onde vem</button><button type="button" role="tab" id="t-fi-vai" data-mt="fi-vai" aria-controls="fi-vai" aria-selected="false" tabindex="-1">Para onde vai</button><button type="button" role="tab" id="t-fi-compara" data-mt="fi-compara" aria-controls="fi-compara" aria-selected="false" tabindex="-1">Comparação</button></nav>
+  <div class="mt-grp" id="fi-vem" role="tabpanel" aria-labelledby="t-fi-vem">
   <div class="grid g2">
     <div class="card fig1" style="grid-column:1/-1"><p class="fig-h">ICMS e ISS somam cerca de metade da receita da Prefeitura</p><h3>De onde vem a receita da Prefeitura de Ouro Preto (% da receita corrente)</h3><p class="sub">Principais fontes. O ICMS repassado pelo Estado e o ISS acompanham o movimento da economia local; a CFEM vem diretamente da mineração.</p><div class="chart" id="cEcoComp"></div><div class="src"><span>SICONFI/DCA (Tesouro Nacional); PromoSAT-OP</span><button class="linkbtn" data-table="cEcoComp">Ver dados</button></div><div class="tablewrap" id="t-cEcoComp"></div></div>
     <div class="card"><h3>CFEM na receita corrente (%)</h3><p class="sub">Quanto do orçamento corrente vem da compensação pela mineração.</p><div class="chart" id="cEcoCfem"></div><div class="src"><span>SICONFI/DCA (Tesouro Nacional)</span><button class="linkbtn" data-table="cEcoCfem">Ver dados</button></div><div class="tablewrap" id="t-cEcoCfem"></div></div>
@@ -1489,7 +2014,8 @@
       <div class="src"><span>Ver o capítulo 5 do relatório</span></div>
     </div>
   </div>
-  <h3 style="margin-top:28px;font-size:18px">Para onde vai o dinheiro</h3>
+  </div>
+  <div class="mt-grp" id="fi-vai" role="tabpanel" aria-labelledby="t-fi-vai" hidden>
   <p class="sub" style="font-size:16px;color:var(--text-primary)">A receita da mineração (CFEM) cresce, mas o gasto com gestão ambiental de Ouro Preto ainda é uma fração do de Itabirito.</p>
   <div class="grid g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))">
     <div class="card"><h3>Despesa com pessoal (% da receita corrente líquida)</h3><p class="sub">Quanto mais alta, menos sobra para investir. É uma aproximação: não substitui o cálculo oficial da Lei de Responsabilidade Fiscal.</p><div class="chart" id="cEcoPes"></div><div class="src"><span>SICONFI/DCA (Tesouro Nacional)</span><button class="linkbtn" data-table="cEcoPes">Ver dados</button></div><div class="tablewrap" id="t-cEcoPes"></div></div>
@@ -1508,12 +2034,15 @@
     <p class="sub so-conv">A Câmara e a Prefeitura estão convidadas a comentar estes números. Respostas e correções serão publicadas aqui e no <button class="linkbtn lk" data-goto="correcoes">registro de correções</button>.</p>
     <div class="src"><span>Fontes: Secretaria do Tesouro Nacional, SICONFI, Declaração de Contas Anuais (Anexo I-E); IBGE, estimativas de população.</span></div>
   </div>
+  </div>
+  <div class="mt-grp" id="fi-compara" role="tabpanel" aria-labelledby="t-fi-compara" hidden>
   <div class="card gc" id="gestao" style="margin:16px 0">
     <h3>Como a gestão se compara</h3>
     <p class="sub" style="color:var(--text-primary);font-size:14px;line-height:1.55;margin-top:0">Duas avaliações oficiais ajudam a comparar a gestão de Ouro Preto com a de municípios vizinhos. No <b>Índice de Efetividade da Gestão Municipal (IEGM)</b> do Tribunal de Contas do Estado, Ouro Preto ficou com nota geral <b>C+ (0,51)</b>, acima de 95% dos municípios mineiros avaliados. Mas o <b>planejamento</b> segue na faixa mais baixa (C), ainda que acima da mediana mineira, a <b>gestão fiscal</b> caiu de B (0,72) para C+ (0,55), abaixo da mediana do estado, e a nota de <b>cidades protegidas</b> (defesa civil e riscos) é mediana, enquanto Mariana tem A. Na <b>capacidade de pagamento (Capag)</b> do Tesouro Nacional, Ouro Preto tem nota <b>C</b>: endividamento baixo (A), mas liquidez insuficiente (C). Com C, o município não pode tomar empréstimos com garantia da União, o que limita o financiamento das obras do passivo.</p>
     <div class="tablewrap" style="display:block;overflow-x:auto"><table class="data gc-t"><thead><tr><th>Município</th><th>IEGM geral</th><th>Planejamento</th><th>Gestão fiscal</th><th>Meio ambiente</th><th>Cidades protegidas</th><th>Educação</th><th>Saúde</th><th>Governança de TI</th><th>Capag</th></tr></thead><tbody><tr class="gc-op"><td>Ouro Preto</td><td class="n gc-Cp">0,51 <b>C+</b></td><td class="n gc-C">0,29 <b>C</b></td><td class="n gc-Cp">0,55 <b>C+</b></td><td class="n gc-Cp">0,50 <b>C+</b></td><td class="n gc-C">0,46 <b>C</b></td><td class="n gc-B">0,65 <b>B</b></td><td class="n gc-Cp">0,54 <b>C+</b></td><td class="n gc-B">0,63 <b>B</b></td><td class="n"><b>C</b></td></tr><tr><td>Mariana</td><td class="n gc-C">0,47 <b>C</b></td><td class="n gc-C">0,36 <b>C</b></td><td class="n gc-Cp">0,59 <b>C+</b></td><td class="n gc-C">0,32 <b>C</b></td><td class="n gc-A">0,95 <b>A</b></td><td class="n gc-C">0,43 <b>C</b></td><td class="n gc-C">0,49 <b>C</b></td><td class="n gc-C">0,26 <b>C</b></td><td class="n"><b>A+</b></td></tr><tr><td>Itabirito</td><td class="n gc-C">0,49 <b>C</b></td><td class="n gc-C">0,29 <b>C</b></td><td class="n gc-Cp">0,57 <b>C+</b></td><td class="n gc-B">0,61 <b>B</b></td><td class="n gc-Cp">0,59 <b>C+</b></td><td class="n gc-C">0,45 <b>C</b></td><td class="n gc-C">0,49 <b>C</b></td><td class="n gc-B">0,72 <b>B</b></td><td class="n"><b>C</b></td></tr><tr><td>Congonhas</td><td class="n gc-C">0,47 <b>C</b></td><td class="n gc-C">0,18 <b>C</b></td><td class="n gc-Cp">0,58 <b>C+</b></td><td class="n gc-B">0,61 <b>B</b></td><td class="n gc-Cp">0,58 <b>C+</b></td><td class="n gc-C">0,49 <b>C</b></td><td class="n gc-Cp">0,54 <b>C+</b></td><td class="n gc-C">0,47 <b>C</b></td><td class="n"><b>A</b></td></tr><tr><td>Itabira</td><td class="n gc-Cp">0,50 <b>C+</b></td><td class="n gc-C">0,21 <b>C</b></td><td class="n gc-B">0,69 <b>B</b></td><td class="n gc-C">0,49 <b>C</b></td><td class="n gc-B">0,66 <b>B</b></td><td class="n gc-C">0,49 <b>C</b></td><td class="n gc-Cp">0,55 <b>C+</b></td><td class="n gc-B">0,66 <b>B</b></td><td class="n"><b>A</b></td></tr><tr><td>Ouro Branco</td><td class="n gc-C">0,45 <b>C</b></td><td class="n gc-C">0,14 <b>C</b></td><td class="n gc-B">0,62 <b>B</b></td><td class="n gc-C">0,31 <b>C</b></td><td class="n gc-B">0,64 <b>B</b></td><td class="n gc-C">0,49 <b>C</b></td><td class="n gc-Cp">0,54 <b>C+</b></td><td class="n gc-B">0,64 <b>B</b></td><td class="n"><b>C</b></td></tr><tr><td>João Monlevade</td><td class="n gc-C">0,48 <b>C</b></td><td class="n gc-C">0,18 <b>C</b></td><td class="n gc-B">0,66 <b>B</b></td><td class="n gc-Cp">0,54 <b>C+</b></td><td class="n gc-C">0,45 <b>C</b></td><td class="n gc-Cp">0,52 <b>C+</b></td><td class="n gc-Cp">0,54 <b>C+</b></td><td class="n gc-C">0,44 <b>C</b></td><td class="n"><b>n.d.</b></td></tr><tr class="gc-med"><td>Mediana de Minas Gerais</td><td class="n">0,42</td><td class="n">0,16</td><td class="n">0,62</td><td class="n">0,19</td><td class="n">0,45</td><td class="n">0,49</td><td class="n">0,54</td><td class="n">0,29</td><td class="n">—</td></tr></tbody></table></div>
     <p class="sub">IEGM 2025 (exercício de referência informado pelo portal IEGM Brasil, do Instituto Rui Barbosa), 792 municípios mineiros avaliados. Faixas: A (90% ou mais da nota máxima), B+ (75% a 90%), B (60% a 75%), C+ (50% a 60%) e C (menos de 50%). O IEGM é calculado a partir de questionários respondidos pelas prefeituras e conferidos pelo Tribunal de Contas: mede estrutura e processos de gestão, não diretamente a qualidade dos serviços. Capag: Tesouro Nacional, ano-base 2025, posição de setembro de 2026; em Minas, 348 dos 853 municípios têm nota C.</p>
     <div class="src"><span>Fontes: IRB/TCE-MG, IEGM Brasil (dados abertos); Secretaria do Tesouro Nacional, Capacidade de Pagamento de Municípios (Tesouro Transparente).</span></div>
+  </div>
   </div>
   <div class="card">
       <h3>Como ler esta página</h3>
@@ -2029,7 +2558,7 @@
     <div style="flex:1;min-width:240px"><div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-ink)">Sobre o autor</div>
       <h3 style="margin:4px 0 6px;font-size:18px">Alberto Fonseca</h3>
       <p class="sub" style="color:var(--text-primary);font-size:14px;line-height:1.55;margin:0">Alberto Fonseca é professor associado do Departamento de Engenharia Ambiental da Universidade Federal de Ouro Preto (UFOP) e docente permanente do Programa de Pós-Graduação em Engenharia Ambiental (ProAmb), onde coordena o PromoSAT e o Observatório de Política Ambiental. É engenheiro civil e sanitarista (UFMG), mestre em Engenharia Ambiental (UFOP) e doutor em Geografia pela University of Waterloo (Canadá), onde também fez pós-doutorado. Especialista em licenciamento e avaliação de impacto ambiental, análise espacial e efetividade de políticas ambientais, trabalhou na Feam, no Igam, no Ministério do Meio Ambiente, na Vale e na Golder Associates. É presidente da International Association for Impact Assessment (IAIA) e coeditor-chefe da revista <i>Environmental Impact Assessment Review</i>.</p>
-      <p class="sub" style="color:var(--text-primary);margin:10px 0 0"><a class="ig-f lt-f" href="http://lattes.cnpq.br/8103051511528868" target="_blank" rel="noopener"><img class="lt-ic" src="assets/icones-site/lattes.png?v=2" width="18" height="18" alt="">Currículo Lattes</a> · Instagram: <a class="ig-f" href="https://www.instagram.com/observe.ouropreto/" target="_blank" rel="noopener"><img src="assets/icones-site/favicon-32x32.png?v=2" srcset="assets/icones-site/icon-192.png 4x" width="18" height="18" alt="">@observe.ouropreto</a> · E-mail: <a href="mailto:liga.em@ufop.edu.br">liga.em@ufop.edu.br</a></p></div>
+      <p class="sub" style="color:var(--text-primary);margin:10px 0 0"><a class="ig-f lt-f" href="http://lattes.cnpq.br/8103051511528868" target="_blank" rel="noopener"><img class="lt-ic" src="assets/icones-site/lattes.png?v=2" width="18" height="18" alt="">Currículo Lattes</a> · Instagram: <a class="ig-f" href="https://www.instagram.com/observe.ouropreto/" target="_blank" rel="noopener"><img src="assets/icones-site/instagram-32.png" srcset="assets/icones-site/instagram-192.png 4x" width="18" height="18" alt="">@observe.ouropreto</a> · E-mail: <a href="mailto:liga.em@ufop.edu.br">liga.em@ufop.edu.br</a></p></div>
   </div>
   
     <div class="card">
@@ -2044,20 +2573,21 @@
     <p class="sb-sub">De onde vêm os dados, como são tratados e com que frequência mudam</p>
     <div class="card" id="fontes" style="margin-top:16px">
     <h3>Fontes de dados</h3>
-    <p class="sub">As instituições e bases usadas no painel, agrupadas por assunto. Revisado em 24 de dezembro de 2026. Os links levam aos portais oficiais, onde os dados podem ser consultados ou baixados. As fontes de cada número estão também no rodapé de cada gráfico e na janela de cada camada do mapa.</p>
+    <p class="sub">As instituições e bases usadas no painel, agrupadas por assunto. Revisado em 25 de dezembro de 2026. Os links levam aos portais oficiais, onde os dados podem ser consultados ou baixados. As fontes de cada número estão também no rodapé de cada gráfico e na janela de cada camada do mapa.</p>
     <div class="fo-grid">
-      <div class="fo-g"><h4>Satélite, uso da terra e relevo</h4><ul><li><b><a href="https://brasil.mapbiomas.org" target="_blank" rel="noopener">MapBiomas</a></b>: uso e cobertura da terra (Coleção 11), mapas de 10 m e análise de paisagem</li><li><b><a href="https://plataforma.brasil.mapbiomas.org" target="_blank" rel="noopener">MapBiomas Fogo</a></b>: área queimada (Coleção 5.1)</li><li><b><a href="https://plataforma.alerta.mapbiomas.org" target="_blank" rel="noopener">MapBiomas Alerta</a></b>: alertas de desmatamento validados, ao vivo</li><li><b><a href="https://terrabrasilis.dpi.inpe.br/queimadas/portal/" target="_blank" rel="noopener">INPE, Programa Queimadas</a></b>: focos de calor, ao vivo</li><li><b><a href="http://www.dsr.inpe.br/topodata/" target="_blank" rel="noopener">INPE, Topodata</a></b>: altitude e declividade (30 m) no mapa 2D</li><li><b><a href="https://data.inpe.br" target="_blank" rel="noopener">INPE, CBERS-4A (Brazil Data Cube)</a></b>: imagem de satélite de 2 m do município (julho de 2026), no 3D</li><li><b>ESA, Copernicus Sentinel-2</b>: imagem do entorno do município (junho a agosto de 2026), no 3D</li><li><b>GEM-15 (Google) e Copernicus GLO-30 (ESA)</b>: relevo de 15 m e de 30 m, no 3D, nas bacias e nos córregos</li><li><b><a href="https://livingatlas.arcgis.com/wayback/" target="_blank" rel="noopener">Esri World Imagery e Wayback</a></b>: imagens de satélite atuais e históricas (Maxar, Earthstar)</li><li><b><a href="https://s2maps.eu" target="_blank" rel="noopener">EOX, Sentinel-2 cloudless</a></b>: mosaico de imagens Sentinel-2</li><li><b><a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a></b>: fundo de relevo do mapa 2D</li><li><b><a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a></b>: rios, litoral e estados no mapa pequeno de Siga a gota (3D)</li></ul></div>
-      <div class="fo-g"><h4>Água e saneamento</h4><ul><li><b><a href="https://igam.mg.gov.br" target="_blank" rel="noopener">Igam</a></b>: Índice de Qualidade das Águas e contaminação por tóxicos nas estações de monitoramento, outorgas de uso da água e base de rios e bacias (2021)</li><li><b><a href="https://www.gov.br/ana" target="_blank" rel="noopener">ANA, ottobacias</a></b>: sub-bacias hidrográficas e nomes de cursos d'água</li><li><b><a href="https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa" target="_blank" rel="noopener">Ministério das Cidades, SINISA</a></b>: água, esgoto e resíduos (2024 e 2025)</li><li><b><a href="https://arisb.com.br" target="_blank" rel="noopener">Arisb-MG</a></b>: metas do contrato de saneamento (Relatório 007/2026) e fiscalização (Relatório 118/2026)</li><li><b><a href="https://www.saneouro.com.br" target="_blank" rel="noopener">Saneouro</a></b>: qualidade da água distribuída em 2025; sistemas de abastecimento e estação de esgoto (2023, via IDE-OP)</li><li><b>Córregos da Sede</b>: nomes pelo PMRR e pelo ZAP (Prefeitura, 2024), Igam, ANA, cadastro de 1809 e planta de 1888</li></ul></div>
+      <div class="fo-g"><h4>Satélite, uso da terra e relevo</h4><ul><li><b><a href="https://brasil.mapbiomas.org" target="_blank" rel="noopener">MapBiomas</a></b>: uso e cobertura da terra (Coleção 11), mapas de 10 m e análise de paisagem</li><li><b><a href="https://plataforma.brasil.mapbiomas.org" target="_blank" rel="noopener">MapBiomas Fogo</a></b>: área queimada (Coleção 5.1)</li><li><b><a href="https://plataforma.alerta.mapbiomas.org" target="_blank" rel="noopener">MapBiomas Alerta</a></b>: alertas de desmatamento validados, ao vivo</li><li><b><a href="https://terrabrasilis.dpi.inpe.br/queimadas/portal/" target="_blank" rel="noopener">INPE, Programa Queimadas</a></b>: focos de calor, ao vivo</li><li><b><a href="http://www.dsr.inpe.br/topodata/" target="_blank" rel="noopener">INPE, Topodata</a></b>: altitude e declividade (30 m) no mapa 2D</li><li><b><a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">ESA, Copernicus GLO-30</a></b>: inclinação do terreno (30 m) no tema Urbanização</li><li><b><a href="https://data.inpe.br" target="_blank" rel="noopener">INPE, CBERS-4A (Brazil Data Cube)</a></b>: imagem de satélite de 2 m do município (julho de 2026), no 3D</li><li><b>ESA, Copernicus Sentinel-2</b>: imagem do entorno do município (junho a agosto de 2026), no 3D</li><li><b>GEM-15 (Google) e Copernicus GLO-30 (ESA)</b>: relevo de 15 m e de 30 m, no 3D, nas bacias e nos córregos</li><li><b><a href="https://livingatlas.arcgis.com/wayback/" target="_blank" rel="noopener">Esri World Imagery e Wayback</a></b>: imagens de satélite atuais e históricas (Maxar, Earthstar)</li><li><b><a href="https://s2maps.eu" target="_blank" rel="noopener">EOX, Sentinel-2 cloudless</a></b>: mosaico de imagens Sentinel-2</li><li><b><a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a></b>: fundo de relevo do mapa 2D</li><li><b><a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a></b>: rios, litoral e estados no mapa pequeno de Siga a gota (3D)</li></ul></div>
+      <div class="fo-g"><h4>Água e saneamento</h4><ul><li><b><a href="https://igam.mg.gov.br" target="_blank" rel="noopener">Igam</a></b>: Índice de Qualidade das Águas e contaminação por tóxicos nas estações de monitoramento, outorgas de uso da água e base de rios e bacias (2021)</li><li><b><a href="https://www.gov.br/ana" target="_blank" rel="noopener">ANA, ottobacias</a></b>: sub-bacias hidrográficas e nomes de cursos d'água</li><li><b><a href="https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa" target="_blank" rel="noopener">Ministério das Cidades, SINISA</a></b>: água, esgoto e resíduos (2024 e 2025)</li><li><b><a href="https://dadosabertos.saude.gov.br" target="_blank" rel="noopener">Ministério da Saúde, Sisagua</a></b>: vigilância da qualidade da água para consumo, na rede e em bicas, poços e nascentes (2023 a 2026)</li><li><b><a href="https://meioambiente.mg.gov.br" target="_blank" rel="noopener">Semad</a></b>: destino do lixo por município (dezembro de 2025)</li><li><b><a href="https://arisb.com.br" target="_blank" rel="noopener">Arisb-MG</a></b>: metas do contrato de saneamento (Relatório 007/2026) e fiscalização (Relatório 118/2026)</li><li><b><a href="https://www.saneouro.com.br" target="_blank" rel="noopener">Saneouro</a></b>: qualidade da água distribuída em 2025; sistemas de abastecimento e estação de esgoto (2023, via IDE-OP)</li><li><b>Córregos da Sede</b>: nomes pelo PMRR e pelo ZAP (Prefeitura, 2024), Igam, ANA, cadastro de 1809 e planta de 1888</li></ul></div>
+      <div class="fo-g"><h4>Clima</h4><ul><li><b>Inmet, via <a href="https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database" target="_blank" rel="noopener">NOAA (Integrated Surface Database)</a></b>: temperatura e umidade por hora na estação automática de Ouro Branco, de julho de 2016 a agosto de 2025</li><li><b>GEM-15 e CBERS-4A</b>: relevo e imagem da animação da neblina</li><li><b>Estudos da UFOP</b>: médias históricas de temperatura e chuva (2005), neblina no Itacolomi (2019) e na serra da Brígida (2012), umidade no Tripuí (2019)</li></ul></div>
       <div class="fo-g"><h4>Qualidade do ar</h4><ul><li><b>Copernicus (CAMS), via <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">Open-Meteo</a></b>: partículas finas no ar (PM2,5), estimadas por modelo</li><li><b><a href="https://feam.br/dados-do-monitoramento-cont%C3%ADnuo-da-qualidade-do-ar" target="_blank" rel="noopener">Feam e Semad</a></b>: cadastro das estações de monitoramento e dados divulgados pelo Estado</li><li><b><a href="https://vale.com/documents/d/guest/rel_trimestral_doutor_2025-11" target="_blank" rel="noopener">Vale, relatório trimestral da barragem Doutor (novembro de 2025)</a></b>: pontos de medição em Antônio Pereira</li><li><b><a href="https://www.scielo.br/j/qn/a/cbL4V7trHL5PGzrvgRYXQpQ/" target="_blank" rel="noopener">Magalhães e outros, Química Nova (2010)</a></b>, dissertação da UFOP (2018) e Instituto Guaicuy (2025): medições e estudos anteriores</li></ul></div>
       <div class="fo-g"><h4>Licenciamento e meio ambiente</h4><ul><li><b><a href="https://ecosistemas.meioambiente.mg.gov.br/sla-ui/#/acesso-visitante" target="_blank" rel="noopener">Sistema de Licenciamento Ambiental (SLA), Semad e Feam</a></b>: áreas diretamente afetadas (ADAs), atividades e situação de 151 processos (consulta de 24/12/2026)</li><li><b><a href="https://sistemas.meioambiente.mg.gov.br/licenciamento/site/consulta-licenca" target="_blank" rel="noopener">Semad e Feam, consulta de decisões</a></b>: licenças concedidas, negadas e arquivadas desde 2016</li><li><b>Estudos ambientais entregues pelas empresas ao SLA</b>: medições de água e de ar, espécies ameaçadas, cavidades e vestígios arqueológicos, com processo e página; são pagos por quem pede a licença</li><li><b><a href="https://idesisema.meioambiente.mg.gov.br" target="_blank" rel="noopener">IDE-Sisema (Semad, Feam, IEF, Igam)</a></b>: infraestrutura de dados espaciais do Sistema Estadual de Meio Ambiente: camadas do mapa, licenças, fiscalizações, supressões, embargos, outorgas e áreas contaminadas</li><li><b><a href="https://www.gov.br/car/pt-br" target="_blank" rel="noopener">SiCAR e MapCAR</a></b>: Cadastro Ambiental Rural, APPs e reservas legais (autodeclaratório)</li><li><b><a href="https://idesisema.meioambiente.mg.gov.br" target="_blank" rel="noopener">ZEE-MG e ZAP de Ouro Preto</a></b>: zoneamento ecológico-econômico, áreas prioritárias e APPs</li><li><b><a href="https://www.gov.br/icmbio" target="_blank" rel="noopener">ICMBio e IEF</a></b>: unidades de conservação federais e estaduais e reservas particulares</li></ul></div>
       <div class="fo-g"><h4>Mineração</h4><ul><li><b><a href="https://www.gov.br/anm/pt-br" target="_blank" rel="noopener">ANM, Cadastro Mineiro e SIGMINE</a></b>: processos minerários, fases, substâncias e movimentações</li><li><b><a href="https://www.gov.br/anm" target="_blank" rel="noopener">ANM, arrecadação da CFEM</a></b>: compensação financeira pela exploração mineral, por substância</li><li><b><a href="https://www.gov.br/anm/pt-br/assuntos/barragens/boletim-de-barragens-de-mineracao" target="_blank" rel="noopener">ANM, boletim e relatório de barragens</a></b>: barragens em nível de emergência e obras de descaracterização</li><li><b><a href="https://idesisema.meioambiente.mg.gov.br" target="_blank" rel="noopener">Cadastro estadual de barragens (Feam)</a></b>: as 17 barragens do município e a situação de cada uma; o dano potencial e a classe são da edição de 2024</li><li><b><a href="https://idesisema.meioambiente.mg.gov.br" target="_blank" rel="noopener">Planos de emergência de barragens (PAE)</a></b>: zonas de autossalvamento e manchas de inundação</li></ul></div>
-      <div class="fo-g"><h4>Riscos e clima</h4><ul><li><b><a href="https://www.gov.br/cemaden" target="_blank" rel="noopener">Cemaden</a></b>: pluviômetros, chuva das últimas 24 horas, ao vivo</li><li><b><a href="https://portal.inmet.gov.br" target="_blank" rel="noopener">Inmet</a></b>: alertas meteorológicos, ao vivo</li><li><b><a href="https://www.sgb.gov.br" target="_blank" rel="noopener">Serviço Geológico do Brasil (SGB/CPRM)</a></b>: suscetibilidade a deslizamentos (2024) e áreas de risco (2021)</li><li><b><a href="https://www.ouropreto.mg.gov.br/seguranca/pmrr" target="_blank" rel="noopener">Plano Municipal de Redução de Riscos (PMRR, 2023)</a></b>: 184 setores de risco médio a muito alto (vistorias de 2020 a 2023) e intervenções</li><li><b><a href="https://www.ouropreto.mg.gov.br/transparencia/diario" target="_blank" rel="noopener">Diário Oficial do Município</a></b>: decretos de situação de emergência de 2022 a 2026</li></ul></div>
+      <div class="fo-g"><h4>Riscos e clima</h4><ul><li><b><a href="https://www.gov.br/cemaden" target="_blank" rel="noopener">Cemaden</a></b>: pluviômetros, chuva das últimas 24 horas, ao vivo</li><li><b><a href="https://portal.inmet.gov.br" target="_blank" rel="noopener">Inmet</a></b>: alertas meteorológicos, ao vivo</li><li><b><a href="https://www.sgb.gov.br" target="_blank" rel="noopener">Serviço Geológico do Brasil (SGB/CPRM)</a></b>: suscetibilidade a deslizamentos (2024) e áreas de risco (2021)</li><li><b><a href="https://www.ouropreto.mg.gov.br/seguranca/pmrr" target="_blank" rel="noopener">Plano Municipal de Redução de Riscos (PMRR, 2023)</a></b>: 184 setores de risco médio a muito alto (vistorias de 2020 a 2023) e intervenções</li><li><b><a href="https://www.ouropreto.mg.gov.br/transparencia/diario" target="_blank" rel="noopener">Diário Oficial do Município</a></b>: decretos de situação de emergência de 2022 a 2026</li><li><b>Ministério das Cidades, SGB, Corpo de Bombeiros de Minas Gerais, Defesa Civil nacional e Anatel</b>: orientações para quem mora em encosta e canais de alerta</li><li><b>Prefeitura de Ouro Preto</b>: contatos da Defesa Civil, auxílio-moradia e obra do Morro da Forca (consulta de dezembro de 2026)</li></ul></div>
       <div class="fo-g"><h4>Flora e fauna</h4><ul><li><b><a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF (Global Biodiversity Information Facility)</a></b>: registros de ocorrência de plantas, animais e fungos no município</li><li><b>Echternacht, L. (UFOP) e Ramos, R. (Instituto Tecnológico Vale), 2024</b>: <a href="documentos/Echternacht_Ramos_2024_Flora_de_Ouro_Preto.pdf" download><i>A flora de Ouro Preto: lista preliminar de espécies vasculares, lacunas de dados e espécies de interesse especial para conservação</i></a> (PDF), relatório técnico para o Plano Municipal da Mata Atlântica (PMMA), com dados de herbários do <a href="https://specieslink.net" target="_blank" rel="noopener">speciesLink</a></li><li><b><a href="https://www.ouropreto.mg.gov.br/static/ANEXO-PMMA.pdf" target="_blank" rel="noopener">Plano Municipal da Mata Atlântica (PMMA, 2024)</a></b>: fauna e plantas usadas por comunidades rurais, com o levantamento de Gaião (2021)</li><li><b><a href="https://dados.mma.gov.br/dataset/especies-ameacadas" target="_blank" rel="noopener">Listas nacionais de espécies ameaçadas (MMA)</a></b>: Portarias nº 1.783/2026 (flora) e nº 1.704/2026 (fauna), cruzadas com as listas do painel</li><li><b><a href="https://www.iucnredlist.org" target="_blank" rel="noopener">Lista Vermelha da IUCN</a></b>: categorias de ameaça em escala global</li><li><b><a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a></b> e coleções de museus e herbários (via GBIF): fotos de licença aberta da vitrine de espécies, com autoria em cada foto</li></ul></div>
       <div class="fo-g"><h4>Atrativos naturais</h4><ul><li><b><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></b>: cachoeiras, trilhas e mirantes (© colaboradores, ODbL)</li><li><b>UFOP e Prefeitura de Ouro Preto</b>: estudo de balneabilidade das cachoeiras (2022) e Programa Municipal de Balneabilidade (2026)</li><li><b><a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a></b> e autores que cederam imagens: fotos das cachoeiras, com autoria em cada foto</li><li><b>IEF, Agência Minas e Prefeitura</b>: visitação dos parques</li></ul></div>
-      <div class="fo-g"><h4>Patrimônio, arqueologia e cavernas</h4><ul><li><b><a href="https://www.gov.br/iphan" target="_blank" rel="noopener">Iphan</a></b>: perímetro tombado federal, bens tombados e portarias nº 312/2010, nº 289/2025 e nº 333/2026</li><li><b><a href="https://www.gov.br/iphan/pt-br/patrimonio-cultural/patrimonio-arqueologico" target="_blank" rel="noopener">Iphan, cadastro de sítios arqueológicos (SICG)</a></b>: 82 sítios, mostrados só por distrito (consulta de 24/12/2026)</li><li><b><a href="https://www.iepha.mg.gov.br" target="_blank" rel="noopener">Iepha-MG</a></b>: perímetro tombado estadual</li><li><b><a href="https://www.ouropreto.mg.gov.br/turismo" target="_blank" rel="noopener">Prefeitura de Ouro Preto, turismo e bens tombados</a></b>: minas abertas à visita, com os sites das próprias minas, e dossiês de tombamento municipal</li><li><b>Fundação Gorceix, para a Prefeitura (2023 e 2024)</b>: bens tombados, registrados e inventariados no mapa</li><li><b><a href="https://www.gov.br/icmbio" target="_blank" rel="noopener">CECAV/ICMBio (CANIE)</a></b>: 474 cavidades naturais, via IDE-Sisema</li><li><b><a href="https://repositorio.ufop.br/handle/123456789/13899" target="_blank" rel="noopener">Plataforma Minas Antigas, tese de doutorado da UFOP (2021)</a></b>: 244 bocas de mina, poços e ruínas da mineração do ouro na Sede, com levantamentos de 2011 a 2020</li><li><b><a href="https://sketchfab.com" target="_blank" rel="noopener">Sketchfab</a></b>: modelos 3D de minas, ruínas e cavernas, de Paulo Rodrigo Simões e Celso Constancio (CC BY 4.0)</li><li><b><a href="https://revistas.usp.br/cpc" target="_blank" rel="noopener">Giannecchini e Guia, Revista CPC (2024)</a></b>: a norma de preservação do sítio tombado</li></ul></div>
+      <div class="fo-g"><h4>Patrimônio, arqueologia e cavernas</h4><ul><li><b><a href="https://whc.unesco.org/en/list/124" target="_blank" rel="noopener">Unesco, Centro do Patrimônio Mundial</a></b>: ficha, mapa oficial, relatórios e pedidos de assistência de Ouro Preto; sítios brasileiros e Lista em Perigo (consulta de dezembro de 2026)</li><li><b><a href="https://www.gov.br/iphan" target="_blank" rel="noopener">Iphan</a></b>: perímetro tombado federal, bens tombados e portarias nº 312/2010, nº 289/2025 e nº 333/2026</li><li><b><a href="https://www.gov.br/iphan/pt-br/patrimonio-cultural/patrimonio-arqueologico" target="_blank" rel="noopener">Iphan, cadastro de sítios arqueológicos (SICG)</a></b>: 82 sítios, mostrados só por distrito (consulta de 24/12/2026)</li><li><b><a href="https://www.iepha.mg.gov.br" target="_blank" rel="noopener">Iepha-MG</a></b>: perímetro tombado estadual</li><li><b><a href="https://www.ouropreto.mg.gov.br/turismo" target="_blank" rel="noopener">Prefeitura de Ouro Preto, turismo e bens tombados</a></b>: minas abertas à visita, com os sites das próprias minas, e dossiês de tombamento municipal, listas de bens tombados e registrados (planilhas da Prefeitura) e ICMS Patrimônio Cultural de 2020 a 2022</li><li><b>Fundação Gorceix, para a Prefeitura (2023 e 2024)</b>: bens tombados, registrados e inventariados no mapa</li><li><b><a href="https://www.gov.br/icmbio" target="_blank" rel="noopener">CECAV/ICMBio (CANIE)</a></b>: 474 cavidades naturais, via IDE-Sisema</li><li><b><a href="https://repositorio.ufop.br/handle/123456789/13899" target="_blank" rel="noopener">Plataforma Minas Antigas, tese de doutorado da UFOP (2021)</a></b>: 244 bocas de mina, poços e ruínas da mineração do ouro na Sede, com levantamentos de 2011 a 2020</li><li><b><a href="https://sketchfab.com" target="_blank" rel="noopener">Sketchfab</a></b>: modelos 3D de minas, ruínas e cavernas, de Paulo Rodrigo Simões e Celso Constancio (CC BY 4.0)</li><li><b><a href="https://revistas.usp.br/cpc" target="_blank" rel="noopener">Giannecchini e Guia, Revista CPC (2024)</a></b>: a norma de preservação do sítio tombado</li></ul></div>
       <div class="fo-g"><h4>Território e endereços</h4><ul><li><b><a href="https://webgis.ouropreto.mg.gov.br" target="_blank" rel="noopener">Prefeitura de Ouro Preto, IDE-OP e webGIS municipal</a></b>: zoneamento de 2011 (LC nº 93/2011), bairros, tombamentos, UCs municipais, balneabilidade, setores de risco do PMRR e áreas prioritárias do PMMA</li><li><b><a href="https://fjp.mg.gov.br" target="_blank" rel="noopener">Fundação João Pinheiro (FJP)</a></b>: limites do município e dos distritos (2023)</li><li><b><a href="https://servicodados.ibge.gov.br/api/docs/malhas" target="_blank" rel="noopener">IBGE, malhas territoriais</a></b>: limite municipal usado na consulta ao GBIF</li><li><b><a href="https://www.ibge.gov.br" target="_blank" rel="noopener">IBGE, Cadastro Nacional de Endereços (CNEFE)</a></b>: endereços para a busca, para as fichas dos bairros e para localizar os pedidos à Câmara</li><li><b><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap e Nominatim</a></b>: mapa de fundo e busca de endereços (© colaboradores, ODbL)</li><li><b><a href="https://viacep.com.br" target="_blank" rel="noopener">ViaCEP</a></b>: busca por CEP</li></ul></div>
-      <div class="fo-g"><h4>População e condições de vida</h4><ul><li><b><a href="https://sidra.ibge.gov.br" target="_blank" rel="noopener">IBGE, Censos 1991 a 2022 (SIDRA)</a></b>: população, cor ou raça, idade, renda, trabalho e domicílios, inclusive por setor censitário; moradores por distrito de 1991 a 2022 (tabelas 202 e 9923)</li><li><b><a href="https://www.ibge.gov.br/estatisticas/sociais/populacao/9103-estimativas-de-populacao.html" target="_blank" rel="noopener">IBGE, estimativas anuais de população</a></b>: população de 2026 e denominadores das taxas por habitante</li><li><b><a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb/resultados" target="_blank" rel="noopener">Inep, Ideb</a></b>: qualidade do ensino por município, etapa e rede, de 2005 a 2025</li><li><b>Atlas do Desenvolvimento Humano (PNUD, Ipea, FJP)</b>: IDHM, renda e Gini de 2010</li><li><b><a href="https://ipsbrasil.org.br" target="_blank" rel="noopener">Índice de Progresso Social Brasil</a></b>: IPS 2026</li><li><b><a href="https://www.gov.br/mds" target="_blank" rel="noopener">Ministério do Desenvolvimento e Assistência Social (MDS)</a></b>: Bolsa Família e outros programas sociais</li></ul></div>
-      <div class="fo-g"><h4>Saúde e segurança pública</h4><ul><li><b><a href="https://datasus.saude.gov.br" target="_blank" rel="noopener">DataSUS (SIM, SIH e Sinasc, via TabNet)</a></b>: mortalidade infantil, mortes prematuras por doenças crônicas, internações por doenças ligadas ao saneamento, mortes no trânsito e homicídios</li><li><b><a href="https://cnes.datasus.gov.br" target="_blank" rel="noopener">CNES, Cadastro Nacional de Estabelecimentos de Saúde</a></b>: unidades de saúde do SUS no mapa e nas fichas, com a posição conferida no CNEFE 2022 do IBGE, porque as coordenadas do CNES para Ouro Preto são imprecisas</li><li><b><a href="https://dados.mg.gov.br/organization/secretaria-de-estado-de-justica-e-seguranca-publica-sejusp" target="_blank" rel="noopener">Sejusp-MG e Polícia Civil de Minas Gerais, dados abertos</a></b>: crimes violentos, vítimas de homicídio e violência doméstica contra a mulher, por município</li></ul></div>
+      <div class="fo-g"><h4>População e condições de vida</h4><ul><li><b><a href="https://sidra.ibge.gov.br" target="_blank" rel="noopener">IBGE, Censos 1991 a 2022 (SIDRA)</a></b>: população, cor ou raça, idade, renda, trabalho e domicílios, inclusive por setor censitário; moradores por distrito de 1991 a 2022 (tabelas 202 e 9923); moradias por situação (tabelas 1310, 4711 e 9928), ida ao trabalho (tabelas 10329, 10332 e 10333) e características das ruas no entorno das moradias</li><li><b><a href="https://www.ibge.gov.br/estatisticas/sociais/populacao/9103-estimativas-de-populacao.html" target="_blank" rel="noopener">IBGE, estimativas anuais de população</a></b>: população de 2026 e denominadores das taxas por habitante</li><li><b><a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/pesquisas-estatisticas-e-indicadores/ideb/resultados" target="_blank" rel="noopener">Inep, Ideb</a></b>: qualidade do ensino por município, etapa e rede, de 2005 a 2025</li><li><b>Atlas do Desenvolvimento Humano (PNUD, Ipea, FJP)</b>: IDHM, renda e Gini de 2010</li><li><b><a href="https://ipsbrasil.org.br" target="_blank" rel="noopener">Índice de Progresso Social Brasil</a></b>: IPS 2026</li><li><b><a href="https://www.gov.br/mds" target="_blank" rel="noopener">Ministério do Desenvolvimento e Assistência Social (MDS)</a></b>: Bolsa Família e outros programas sociais</li></ul></div>
+      <div class="fo-g"><h4>Saúde e segurança pública</h4><ul><li><b><a href="https://datasus.saude.gov.br" target="_blank" rel="noopener">DataSUS (SIM, SIH e Sinasc, via TabNet)</a></b>: mortalidade infantil, mortes prematuras por doenças crônicas, internações por doenças ligadas ao saneamento, mortes no trânsito e homicídios</li><li><b><a href="https://dadosabertos.saude.gov.br" target="_blank" rel="noopener">Ministério da Saúde, Sinan</a></b>: casos prováveis de dengue por município de residência (2014 a 2026)</li><li><b><a href="https://cnes.datasus.gov.br" target="_blank" rel="noopener">CNES, Cadastro Nacional de Estabelecimentos de Saúde</a></b>: unidades de saúde do SUS no mapa e nas fichas, com a posição conferida no CNEFE 2022 do IBGE, porque as coordenadas do CNES para Ouro Preto são imprecisas</li><li><b><a href="https://dados.mg.gov.br/organization/secretaria-de-estado-de-justica-e-seguranca-publica-sejusp" target="_blank" rel="noopener">Sejusp-MG e Polícia Civil de Minas Gerais, dados abertos</a></b>: crimes violentos, vítimas de homicídio e violência doméstica contra a mulher, por município</li></ul></div>
       <div class="fo-g"><h4>Economia, trabalho e renda</h4><ul><li><b><a href="https://sidra.ibge.gov.br/pesquisa/cempre" target="_blank" rel="noopener">IBGE, Cadastro Central de Empresas (CEMPRE)</a></b>: pessoas ocupadas e salários por setor, em Ouro Preto e na comparação com 72 municípios</li><li><b><a href="https://cidades.ibge.gov.br/brasil/mg/ouro-preto/panorama" target="_blank" rel="noopener">IBGE, PIB dos Municípios e IPCA</a></b>: peso de cada setor na economia e correção dos valores pela inflação</li><li><b><a href="https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho" target="_blank" rel="noopener">Ministério do Trabalho e Emprego (MTE), RAIS</a></b>, via <a href="https://basedosdados.org/en/dataset/3e7c4d58-96ba-448e-b053-d385a829ef00" target="_blank" rel="noopener">Base dos Dados</a>: vínculos e salários do emprego formal, de 2015 a 2025</li><li><b><a href="https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/estudos/imposto-de-renda/estudos-por-ano/grandes-numeros-do-IRPF-2008-a-2025" target="_blank" rel="noopener">Receita Federal, Grandes Números do IRPF</a></b>: renda declarada e lucros por município de residência, 2023 e 2024</li><li><b><a href="https://portaldatransparencia.gov.br" target="_blank" rel="noopener">Controladoria-Geral da União (CGU), Portal da Transparência</a></b>: remuneração dos servidores da UFOP e do IFMG, só em totais por grupo</li><li><b><a href="https://dadosjusbr.org/" target="_blank" rel="noopener">DadosJusBr (Transparência Brasil)</a></b>: remuneração dos juízes de primeiro grau do TJMG em todo o estado, 2025</li><li><b><a href="https://www.ouropreto.mg.gov.br/transparencia/diario-publicacoes/3597" target="_blank" rel="noopener">Lei Municipal nº 1.522/2024</a></b>: subsídios de prefeito, vice e secretários</li><li><b><a href="https://comexstat.mdic.gov.br" target="_blank" rel="noopener">Comex Stat (Ministério do Desenvolvimento, Indústria, Comércio e Serviços)</a></b>: exportações por município e produto, usadas no índice de dependência da mineração</li></ul></div>
       <div class="fo-g"><h4>Finanças públicas</h4><ul><li><b><a href="https://siconfi.tesouro.gov.br" target="_blank" rel="noopener">Tesouro Nacional, SICONFI</a></b>: receitas, despesas e Declaração de Contas Anuais dos municípios</li><li><b><a href="https://www.tesourotransparente.gov.br" target="_blank" rel="noopener">Tesouro Transparente, Capag</a></b>: capacidade de pagamento dos municípios</li><li><b><a href="https://www.tce.mg.gov.br" target="_blank" rel="noopener">IRB e TCE-MG, IEGM</a></b>: índice de efetividade da gestão municipal</li><li><b><a href="https://www.ouropreto.mg.gov.br/transparencia" target="_blank" rel="noopener">Prefeitura de Ouro Preto, portal da transparência</a></b>: execução orçamentária de 2025</li></ul></div>
       <div class="fo-g"><h4>Energia, emissões e sustentabilidade</h4><ul><li><b><a href="https://dadosabertos.aneel.gov.br" target="_blank" rel="noopener">ANEEL, dados abertos</a></b>: micro e minigeração distribuída e usinas (SIGA)</li><li><b><a href="https://plataforma.seeg.eco.br" target="_blank" rel="noopener">SEEG, Observatório do Clima</a></b>: estimativas de emissões de gases de efeito estufa por município e setor</li><li><b><a href="https://idsc.cidadessustentaveis.org.br/" target="_blank" rel="noopener">IDSC-BR, Instituto Cidades Sustentáveis</a></b>: Índice de Desenvolvimento Sustentável das Cidades, com 100 indicadores dos 17 ODS para os 5.570 municípios (SDSN e Cebrap)</li><li><b>City Portrait (Doughnut Economics Action Lab e Thriving Cities Initiative)</b>: método do donut da avaliação integrada</li></ul></div>
@@ -2085,7 +2615,7 @@
         <li><b>Ao vivo, a cada visita:</b> focos de calor (INPE), alertas de desmatamento validados (MapBiomas Alerta) e as camadas da IDE-Sisema no mapa.</li>
         <li><b>Toda segunda-feira, automaticamente:</b> consulta as bases de mineração (processos e barragens), água (Igam), cavidades, finanças da Prefeitura, emprego e setores da economia, saúde, segurança pública, energia, biodiversidade, atrativos naturais, uso do solo no mapa, desenvolvimento sustentável (IDSC-BR) e salários da UFOP e do IFMG. Também confere se as fontes ao vivo e os links externos respondem.</li>
         <li><b>Com uma trava contra erros:</b> a rotina compara os dados novos com os que já estão no painel. Se sumirem dados, se um valor publicado mudar muito ou se uma imagem for trocada, a base fica como estava, aparece como "retido" na tabela abaixo e só entra depois da conferência da equipe.</li>
-        <li><b>À mão, quando sai uma edição nova:</b> CFEM por substância e indicações da Câmara (os servidores não aceitam a consulta automática), séries de uso do solo e fogo (MapBiomas), emissões (SEEG), saneamento, salários da RAIS, indicadores sociais do Censo, barragens em nível de emergência (ANM), processos e estudos do licenciamento, sítios arqueológicos (Iphan), minas abertas à visita, notícias e a avaliação dos indicadores do protocolo, que exige leitura técnica.</li>
+        <li><b>À mão, quando sai uma edição nova:</b> CFEM por substância e indicações da Câmara (os servidores não aceitam a consulta automática), séries de uso do solo e fogo (MapBiomas), emissões (SEEG), saneamento, salários da RAIS, indicadores sociais do Censo, idade da área urbanizada, moradias e ruas, barragens em nível de emergência (ANM), processos e estudos do licenciamento, sítios arqueológicos (Iphan), minas abertas à visita, notícias e a avaliação dos indicadores do protocolo, que exige leitura técnica.</li>
       </ul>
       <div id="atuTab" style="overflow-x:auto" tabindex="0" role="region" aria-label="Resultado da última verificação automática"></div>
       <div class="src"><span><a href="dados/atualizacoes.csv">baixar o registro (CSV)</a></span></div>
@@ -2099,12 +2629,12 @@
           </div>
     <div class="card" id="limitacoes">
       <h3>Limitações conhecidas</h3>
-      <p class="sub">O que cada parte do painel ainda não consegue mostrar, e por quê. Revisado em 24 de dezembro de 2026. Viu outra limitação? <button class="linkbtn lk" data-goto="correcoes">Avise a equipe</button>.</p>
+      <p class="sub">O que cada parte do painel ainda não consegue mostrar, e por quê. Revisado em 25 de dezembro de 2026. Viu outra limitação? <button class="linkbtn lk" data-goto="correcoes">Avise a equipe</button>.</p>
       <div class="lim-grid">
         <div class="lim-g"><h4>Satélite e mapa interativo</h4><ul class="pt-list"><li><b>Mapas de satélite:</b> o MapBiomas revisa toda a série histórica a cada nova coleção. Os números deste painel (Coleção 11) não devem ser comparados diretamente com os da edição de 2022. <button class="linkbtn" data-goto="vegetacao">ver →</button></li><li><b>Imagens antigas:</b> no modo "antes e depois", as datas das imagens históricas são aproximadas: cada mosaico junta cenas de datas próximas. <button class="linkbtn" data-goto="mapa">ver →</button></li><li><b>Camadas de terceiros:</b> vêm ao vivo dos servidores de cada instituição e podem sair do ar ou mudar sem aviso. O CAR é autodeclaratório, e a balneabilidade é do estudo de 2022. <span class="lim-fz">O que estamos fazendo: A conferência automática de toda segunda-feira testa essas fontes e avisa quando alguma para de responder.</span> <button class="linkbtn" data-goto="mapa">ver →</button></li><li><b>Ficha do lugar:</b> é informativa, não substitui a consulta oficial à Prefeitura e usa o zoneamento de 2011, o oficial em vigor. A busca de endereços pode errar a posição em ruas sem numeração. <button class="linkbtn" data-goto="mapa">ver →</button></li><li><b>Unidades de saúde:</b> as coordenadas do CNES para Ouro Preto são imprecisas; o painel usa posições conferidas no CNEFE 2022, e uma unidade nova sem posição confiável só aparece no mapa depois de conferida. <button class="linkbtn" data-goto="mapa">ver →</button></li><li><b>Conhecimento da UFOP:</b> a lista de teses, dissertações e TCCs é uma foto de 16/12/2026, sem atualização automática; os temas e lugares foram atribuídos por palavras-chave no título, nos assuntos e no resumo e podem conter erros, e os trabalhos aparecem sem nomes de autores. <button class="linkbtn" data-goto="cu-lacunas">ver →</button></li></ul></div>
         <div class="lim-g"><h4>Licenciamento e mineração</h4><ul class="pt-list"><li><b>Áreas do licenciamento (ADAs):</b> são polígonos declarados no SLA, ainda sem validação pública; sobreposições foram contadas uma vez. Incluem pedidos concedidos, em análise e negados, e não provam que a área foi ocupada. Em 16 dos 151 processos não localizamos a decisão, e as licenças anteriores ao SLA só entram na contagem de decisões. <button class="linkbtn" data-goto="licenciamento">ver →</button></li><li><b>Estudos das empresas:</b> as medições de água e ar e os registros de espécies, cavernas e vestígios foram pagos por quem pede a licença, em campanhas em geral curtas. Não substituem o monitoramento público nem apontam a causa de um valor fora do limite. <button class="linkbtn" data-goto="ar">ver →</button></li><li><b>Área minerada de 2023 a 2025:</b> o aumento que o MapBiomas mostra ainda não está confirmado. Por isso, a comparação do painel vai de 1986 a 2022. <button class="linkbtn" data-goto="mineracao">ver →</button></li><li><b>Barragens:</b> o cadastro estadual atual não informa o dano potencial nem a classe; esses dois campos são de 2024. <button class="linkbtn" data-goto="mineracao">ver →</button></li><li><b>Processos minerários:</b> ter um processo na ANM não significa ter mina em operação: a lavra depende também do licenciamento ambiental. <button class="linkbtn" data-goto="mineracao">ver →</button></li></ul></div>
-        <div class="lim-g"><h4>Natureza e patrimônio</h4><ul class="pt-list"><li><b>Qualidade do ar:</b> não localizamos estação pública no município. O painel usa um modelo com resolução de cerca de 40 km, que não capta a poeira local. <button class="linkbtn" data-goto="ar">ver →</button></li><li><b>Flora e fauna:</b> os registros mostram onde houve pesquisa, não onde as espécies vivem. O cruzamento com as listas nacionais é feito pelo nome científico e pode falhar quando o nome mudou. <button class="linkbtn" data-goto="biodiversidade">ver →</button></li><li><b>Sítios arqueológicos e cavernas:</b> os cadastros têm mais registros onde a mineração exigiu estudos. O tipo de cada sítio é uma classificação preliminar da equipe, e os sítios aparecem só por distrito, para não expô-los. <button class="linkbtn" data-goto="arqueologia">ver →</button></li><li><b>Córregos da Sede:</b> o traçado e os trechos cobertos são estimativas, feitas com o relevo e a imagem de satélite, sem vistoria. <button class="linkbtn" data-goto="bacias">ver →</button></li></ul></div>
-        <div class="lim-g"><h4>Sociedade e desigualdade</h4><ul class="pt-list"><li><b>Renda e cor ou raça:</b> vêm da amostra do Censo 2022, e a renda publicada por setor é a do responsável pelo domicílio, não a renda per capita. Em setores com poucos moradores, os valores oscilam mais. <button class="linkbtn" data-goto="desigualdade">ver →</button></li><li><b>Outros indicadores sociais:</b> o Gini e a renda já são de 2022, calculados pelo PromoSAT-OP, mas o IDHM municipal mais recente ainda é de 2010. O Cadastro Único estava fora do ar nesta edição. <button class="linkbtn" data-goto="populacao">ver →</button></li><li><b>Saneamento:</b> os dados do SINISA são declarados pelo prestador e cobrem só dois anos de referência (2024 e 2025). <button class="linkbtn" data-goto="saneamento">ver →</button></li></ul></div>
+        <div class="lim-g"><h4>Natureza e patrimônio</h4><ul class="pt-list"><li><b>Limites do patrimônio:</b> a zona núcleo da Unesco foi traçada pelo PromoSAT sobre o mapa oficial, e o perímetro tombado da base da Prefeitura difere do arquivo do Iphan em até cerca de 160 metros em alguns trechos. O número de moradores é estimado. <button class="linkbtn" data-goto="pat-mapa">ver →</button></li><li><b>Clima da Sede:</b> não encontramos série pública de umidade nem contagem de dias de neblina na Sede. A animação usa o relevo real, mas a neblina, o ar frio e o vento são desenhos. Os gráficos por hora e por mês são da estação de Ouro Branco e só incluem dias com 22 horas ou mais de medição. <button class="linkbtn" data-goto="cl-falta">ver →</button></li><li><b>Qualidade do ar:</b> não localizamos estação pública no município. O painel usa um modelo com resolução de cerca de 40 km, que não capta a poeira local. <button class="linkbtn" data-goto="ar">ver →</button></li><li><b>Flora e fauna:</b> os registros mostram onde houve pesquisa, não onde as espécies vivem. O cruzamento com as listas nacionais é feito pelo nome científico e pode falhar quando o nome mudou. <button class="linkbtn" data-goto="biodiversidade">ver →</button></li><li><b>Sítios arqueológicos e cavernas:</b> os cadastros têm mais registros onde a mineração exigiu estudos. O tipo de cada sítio é uma classificação preliminar da equipe, e os sítios aparecem só por distrito, para não expô-los. <button class="linkbtn" data-goto="arqueologia">ver →</button></li><li><b>Córregos da Sede:</b> o traçado e os trechos cobertos são estimativas, feitas com o relevo e a imagem de satélite, sem vistoria. <button class="linkbtn" data-goto="bacias">ver →</button></li></ul></div>
+        <div class="lim-g"><h4>Sociedade e desigualdade</h4><ul class="pt-list"><li><b>Renda e cor ou raça:</b> vêm da amostra do Censo 2022, e a renda publicada por setor é a do responsável pelo domicílio, não a renda per capita. Em setores com poucos moradores, os valores oscilam mais. <button class="linkbtn" data-goto="desigualdade">ver →</button></li><li><b>Outros indicadores sociais:</b> o Gini e a renda já são de 2022, calculados pelo PromoSAT-OP, mas o IDHM municipal mais recente ainda é de 2010. O Cadastro Único estava fora do ar nesta edição. <button class="linkbtn" data-goto="populacao">ver →</button></li><li><b>Saneamento:</b> os dados do SINISA são declarados pelo prestador e cobrem só dois anos de referência (2024 e 2025). <button class="linkbtn" data-goto="sn-esgoto">ver →</button></li><li><b>Água de beber:</b> as análises da Vigilância são amostras de um dia e de um ponto. As de bicas, poços e nascentes são poucas e não representam todas as fontes. O painel não mostra os locais, para proteger os moradores. <button class="linkbtn" data-goto="sn-agua">ver →</button></li><li><b>Dengue:</b> só entram os casos notificados. Quem não procurou atendimento não aparece. <button class="linkbtn" data-goto="dengue">ver →</button></li></ul></div>
         <div class="lim-g"><h4>Finanças públicas e participação</h4><ul class="pt-list"><li><b>Custos da Câmara e da administração:</b> a comparação depende de como cada município classifica as despesas na contabilidade, e os 55 municípios de comparação foram escolhidos só pelo porte (50 a 150 mil habitantes). <button class="linkbtn" data-goto="custos">ver →</button></li><li><b>O que os bairros pedem:</b> os temas são classificados por palavras-chave, e 726 das 2.706 indicações não puderam ser localizadas num bairro ou distrito. O número de pedidos reflete também a atuação dos vereadores, não só a necessidade de cada lugar. A coleta é manual, porque o sistema da Câmara não aceita consultas automáticas. <button class="linkbtn" data-goto="indCard">ver →</button></li><li><b>Relatos da população:</b> só aparecem depois da triagem mensal e indicam um problema relatado, não uma infração comprovada. <button class="linkbtn" data-goto="participe">ver →</button></li></ul></div>
         <div class="lim-g"><h4>Dados ao vivo</h4><ul class="pt-list"><li><b>Chuva:</b> pluviômetros do Cemaden às vezes param de transmitir; o painel mostra quantos estavam ativos. <button class="linkbtn" data-goto="riscos">ver →</button></li><li><b>Desmatamento e fogo:</b> os alertas do MapBiomas só aparecem depois de validados, com semanas de atraso. Os focos de calor vêm de um único satélite de referência e não captam fogo pequeno ou sob nuvens. <button class="linkbtn" data-goto="riscos">ver →</button></li></ul></div>
         <div class="lim-g"><h4>Indicadores e métodos</h4><ul class="pt-list"><li><b>Indicadores:</b> as notas do protocolo são um juízo da equipe, ainda sem validação externa; 7 dos 15 indicadores do núcleo não têm série anual no painel; vários indicadores novos são cálculos do PromoSAT-OP sobre o MapBiomas, ainda não validados em campo; e a cadeia do patrimônio cultural ainda não tem indicador no núcleo. <span class="lim-fz">O que estamos fazendo: o painel foi lançado em 15 de dezembro de 2026, e a validação externa do protocolo já está em articulação, com participação mais ampla de quem usa e produz esses dados.</span> <button class="linkbtn" data-goto="indicadores">ver →</button></li><li><b>Destaque do dia:</b> resume cada achado numa frase. Os detalhes, as ressalvas e os métodos ficam na aba indicada no cartão.</li></ul></div>
@@ -2158,8 +2688,8 @@
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
 </div>
 
-<script src="js/temas-cores.js?v=19"></script>
-<script src="js/painel.js?v=23"></script>
+<script src="js/temas-cores.js?v=21"></script>
+<script src="js/painel.js?v=24"></script>
 <script type="module">{const s=document.getElementById('v-mapa3d');let ok=false;const go=()=>{if(ok||!s.classList.contains('on'))return;ok=true;import('./js/maquete3d.js?v=17').then(m=>m.iniciar()).catch(e=>{const l=document.getElementById('m3Load');if(l)l.textContent='Não foi possível abrir a vista 3D neste navegador.';console.error(e);});};new MutationObserver(go).observe(s,{attributes:true,attributeFilter:['class']});go();}</script>
 <script src="js/mineracao.js?v=3"></script>
 <script src="js/licenciamento.js?v=1"></script>
@@ -2169,17 +2699,17 @@
 <script src="js/relevo2d.js?v=1"></script>
 <script src="js/compartilhar.js?v=3"></script>
 <script src="js/mapa-cheio.js?v=1"></script>
-<script src="js/webgis.js?v=97"></script>
+<script src="js/webgis.js?v=98"></script>
 <script src="js/participe.js?v=3"></script>
 <script src="js/sobre.js?v=23"></script>
 <script src="js/atrativos.js?v=10"></script>
 <script src="js/app.js?v=2"></script>
 <script src="js/tramitacao.js?v=2"></script>
 <script src="js/panorama.js?v=7"></script>
-<script src="js/destaque.js?v=13"></script>
+<script src="js/destaque.js?v=15"></script>
 <script src="js/sobre-secoes.js?v=2"></script>
 <script src="js/contador.js?v=3"></script>
-<script src="js/glossario.js?v=16"></script>
+<script src="js/glossario.js?v=19"></script>
 <script src="js/temas2.js?v=4"></script>
 <script src="js/temas3.js?v=7"></script>
 <script src="js/solucoes.js?v=4"></script>
@@ -2187,7 +2717,7 @@
 <script src="js/salarios.js?v=10"></script>
 <script src="js/economia-secoes.js?v=1"></script>
 <script src="js/qualidade.js?v=5"></script>
-<script src="js/saude.js?v=6"></script>
+<script src="js/saude.js?v=7"></script>
 <script src="js/biofisico.js?v=13"></script>
 <script src="js/ar.js?v=4"></script>
 <script src="js/avaliacao.js?v=21"></script>
@@ -2198,9 +2728,16 @@
 <script src="js/indicacoes.js?v=1"></script>
 <script src="js/bairros.js?v=5"></script>
 <script src="js/distritos.js?v=6"></script>
+<script src="js/urbanizacao.js?v=2"></script>
+<script src="js/patrimonio.js?v=1"></script>
+<script src="js/temas-partes.js?v=1"></script>
+<script src="js/saneamento.js?v=1"></script>
+<script src="js/clima.js?v=2"></script>
+<script src="js/zoneamento-guia.js?v=1"></script>
+<script src="js/riscos.js?v=1"></script>
 <script src="js/bacias.js?v=8"></script>
 <script src="js/tempo.js?v=2"></script>
-<script src="js/busca.js?v=2"></script>
+<script src="js/busca.js?v=3"></script>
 <script src="js/noticias.js?v=3"></script>
 <script src="js/instagram.js?v=1"></script>
 <script src="js/leiaute.js?v=1"></script>

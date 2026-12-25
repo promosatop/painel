@@ -66,9 +66,34 @@ def testes():
     t("Água", D, f"ocupavam {br(uso[ini]['agua_ha'])} hectares em {ini} e {br(uso[fim]['agua_ha'])} em {fim}")
     zonas = {r["zona"]: float(r["ganho_bruto_ha"]) for r in ler("expansao_urbana_zonas_2011_2022_2025")}
     total = sum(zonas.values())
-    t("Urbanização", I, f"total: {br(total, 1)} ha",
-      f"{br((zonas['Fora do zoneamento'] + zonas['ZPAM']) / total * 100)}% da nova área urbanizada",
-      f"só {br((zonas['ZA1'] + zonas['ZA2']) / total * 100)}% da nova área urbanizada ficou nas zonas de adensamento")
+    fz = br((zonas["Fora do zoneamento"] + zonas["ZPAM"]) / total * 100)
+    t("Urbanização", I, f"total: {br(total, 1)} ha", f"{br((zonas['ZA1'] + zonas['ZA2']) / total * 100)}% do crescimento ficou nas zonas de adensamento e {fz}%, fora do zoneamento")
+    ur = json.loads((RAIZ / "dados/urbanizacao.json").read_text(encoding="utf-8"))
+    um, mg = ur["municipio"], ur["minas"]
+    m0, m1 = um["mor"]["2010"], um["mor"]["2022"]
+    n0, n1, p0, p1 = sum(m0.values()), sum(m1.values()), um["pop"]["2010"], um["pop"]["2022"]
+    sede = next(d for d in ur["distritos"] if d["nome"] == "Sede")
+    t("Urbanização", I, f"As moradias aumentaram {br((n1 / n0 - 1) * 100)}%, e os moradores, {br((p1 / p0 - 1) * 100)}%",
+      f"de {br(n0)} para {br(n1)} moradias e de {br(p0)} para {br(p1)} moradores",
+      f"São {br(m1['ocasional'] / n1 * 100)}% das moradias em Ouro Preto e {br(mg['ocasional_pct'])}% em Minas Gerais",
+      f"eram cerca de {br(p0 / m0['ocupado'], 1)} moradores por moradia ocupada em 2010 e são {br(p1 / m1['ocupado'], 1)} em 2022",
+      f"{br(um['condicao']['propria'])}% das moradias ocupadas são próprias e {br(um['condicao']['alugada'])}% são alugadas",
+      f"({br(mg['condicao']['propria'])}% e {br(mg['condicao']['alugada'])}%)",
+      f"Em cada 10 moradias da área urbana, {br((100 - um['rua']['calcada']) / 10)} ficam em rua sem calçada",
+      f"Na Sede, {br(sede['rua']['via'][1] + sede['rua']['via'][2])}% das moradias ficam em rua onde não passa caminhão nem ônibus")
+    on = {z[0]: z[2] for z in ur["onde"]["zonas"]}
+    z0, z1 = ur["onde"]["zpam"]
+    t("Início", I, f"{br((on['Fora'] + on['ZPAM']) / sum(on.values()) * 100)}% da nova área urbanizada de 2011 a {ur['anos'][-1]}",
+      f"e só {br((on['ZA1'] + on['ZA2']) / sum(on.values()) * 100)}% nas zonas que a lei indica")
+    t("Urbanização", D, f"cresceu {br((z1 / z0 - 1) * 100)}% desde 2011", f"passou de {br(z0)} para {br(z1)} hectares até {ur['anos'][-1]}")
+    tr, tm = um["trabalho"], mg["trabalho"]
+    demora = lambda q: br(q["tempo"][2] + q["tempo"][3])
+    t("Urbanização", I, f"só {br((on['ZA1'] + on['ZA2']) / sum(on.values()) * 100)}% da nova área urbanizada ficou nas zonas de adensamento",
+      f"{demora(tr)}% levam mais de meia hora para chegar ao trabalho. Em Minas Gerais, são {demora(tm)}%",
+      f"{br(tr['meio']['A pé'])}% vão a pé",
+      f"{br(tr['outro_municipio'])}% dos trabalhadores de Ouro Preto trabalham em outro município, e outros {br(tr['casa'])}% trabalham em casa")
+    t("Urbanização", I, "Um em cada três trabalhadores vai de ônibus" if 31 <= tr["meio"]["Ônibus"] <= 35
+      else f"(novo título: {br(tr['meio']['Ônibus'])}% dos trabalhadores vão de ônibus)")
     fogo = {int(r["ano"]): float(r["area_queimada_ha"]) for r in op(ler("area_queimada"))}
     rec = [v for a, v in fogo.items() if a >= 2015]
     t("Riscos", I, f"Média de {br(sum(rec) / len(rec))} ha por ano desde 2015", f"2024 teve {br(fogo[2024])} ha queimados")
@@ -151,6 +176,15 @@ def testes():
         if r:
             t("Saneamento", I, trecho.format(br(r["Ouro Preto"], 1)))
 
+    lx = {r["indicador"]: float(r["valor"]) for r in ler("residuos")}
+    total, rec = lx["Lixo coletado"], lx["Material reciclável recuperado"]
+    t("Saneamento", I, f"{br(total / 365)} toneladas por dia", f"recolheu {br(lx['Coleta seletiva'])} toneladas, e {br(rec, 1)} foram recuperadas",
+      f"De cada 100 quilos de lixo, menos de {int(rec / total * 100) + 1} são reciclados")
+    er = {r["grupo"]: r for r in ler("saneamento_cor_renda")}
+    pc = lambda g, c: br(int(er[g][c]) / int(er[g]["domicilios"]) * 100)
+    t("Desigualdade", I, f"{pc('1', 'esgoto_rede')}% das moradias têm rede de esgoto ou de chuva, e {pc('1', 'esgoto_vala_ou_rio')}% lançam",
+      f"Nos de maior renda, são {pc('5', 'esgoto_rede')}% e {pc('5', 'esgoto_vala_ou_rio')}%")
+
     # indicações e biodiversidade
     ic = ler("indicacoes_bairros")
     t("Soluções", D, f"de {br(sum(int(r['indicacoes']) for r in ic))} indicações.")
@@ -159,6 +193,27 @@ def testes():
     op26 = [r["populacao"] for r in ler("seguranca") if r["local"] == "Ouro Preto" and r["ano"] == "2026"]
     if op26:
         t("População", I, f"A estimativa para 2026 é de {br(op26[0])}")
+    # setores de risco do PMRR (camada da Prefeitura, atualizada pela rotina semanal)
+    pmr = [s["r"] for s in json.loads((RAIZ / "dados/mapa_pmop_ficha.json").read_text(encoding="utf-8"))["camadas"]["pmr"]]
+    altos = sum(r in ("R3", "R4") for r in pmr)
+    t("Riscos", I, f"pessoas em {altos} setores de risco geológico alto ou muito alto", f"{len(pmr)}setores de risco médio a muito alto",
+      f"Em {br(10 * altos / len(pmr))} de cada 10 setores, o risco é alto ou muito alto")
+    # patrimônio
+    pa = json.loads((RAIZ / "dados/patrimonio.json").read_text(encoding="utf-8"))
+    dentro, total = (sum(v[i] for v in pa["risco"].values()) for i in (0, 1))
+    quatro = ["", "um", "dois", "três", "quatro", "cinco", "seis"][round(10 * pa["federal"]["pessoas"] / pa["municipio_pessoas"])]
+    t("Patrimônio", I, f"{dentro} dos {total} setores de risco estão na área tombada", f"Um dos {dentro} setores está só em parte",
+      f"A Unesco informa {br(pa['amortecimento_ha'], 1)} hectares", f"cerca de {quatro} em cada dez moradores do município vivem na área tombada")
+    reg = sum(r["protecao"] == "registrado" for r in ler("patrimonio_bens_distritos"))
+    t("Patrimônio", I, f"estes dois últimos e os {['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito'][reg]} dos distritos")
+    # clima: os três meses com maior diferença entre a madrugada e a tarde
+    maiores = sorted(ler("clima_ouro_branco_mes"), key=lambda r: -float(r["diferenca_media_c"]))[:3]
+    t("Clima", I, "A diferença entre madrugada e tarde é maior de julho a setembro" if {r["mes"] for r in maiores} == {"7", "8", "9"}
+      else "(rever: mudaram os três meses de maior diferença térmica)")
+    nomes = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
+    frio = min(ler("clima_ouro_branco_mes"), key=lambda r: float(r["minima_media_c"]))["mes"]
+    quente = max(ler("clima_ouro_branco_mes"), key=lambda r: float(r["maxima_media_c"]))["mes"]
+    t("Clima", I, f"{nomes[int(frio) - 1].capitalize()} tem as madrugadas mais frias; {nomes[int(quente) - 1]}, as tardes mais quentes")
     return T
 
 

@@ -689,13 +689,13 @@ function draw(id){var s=S(id),el=document.getElementById('fx-'+id);if(!el)return
  if(s.pend>0)h+='<tr><td></td><td class="pend">Consultando as fontes…</td></tr>';el.innerHTML=h;}
 /* no celular a ficha é uma gaveta sobre a parte de baixo do mapa: sobe o ponto para a faixa que continua à vista */
 function ficaVisivel(b){if(window.innerWidth>820||!FX.pt)return;var y=MAP.latLngToContainerPoint(FX.pt).y,H=MAP.getSize().y,vis=H-b.offsetHeight,cima=70;if(y>vis-12||y<cima)MAP.panBy([0,y-(cima+vis)/2],{animate:false});}
-function openFicha(la,lo,label,noFly,apx){
+function openFicha(la,lo,label,noFly){
+ fxAreaTira();
  var seq=++FX.seq;FX.pt=[+la,+lo];FX.label=label||'';
  if(FX.mk)MAP.removeLayer(FX.mk);FX.mk=window.L.marker(FX.pt,{icon:window.L.divIcon({className:'',html:'<div class="wg-pin"></div>',iconSize:[18,18],iconAnchor:[9,22]}),keyboard:false,zIndexOffset:1000}).addTo(MAP);
  MAP.closePopup();if(!noFly)MAP.setView(FX.pt,Math.max(MAP.getZoom(),16));
  var b=fxBox();FX.sec={};FX.im={};var h='<div class="wg-fx-h"><div><small>Ficha do lugar</small><h4 id="fxT">'+esc(label||'Ponto selecionado no mapa')+'</h4><div class="sub" style="font-size:12px">'+la.toFixed(5).replace('.',',')+' ; '+lo.toFixed(5).replace('.',',')+'</div>'+COMPARTILHAR.botao()+'</div><button class="wg-x" aria-label="Fechar a ficha">×</button></div>';
  h+='<div class="wg-fx-of" role="note"><b>Não é um levantamento oficial.</b>Esta ficha reúne dados públicos para orientação. Informações oficiais sobre o que é permitido num imóvel ou terreno (zoneamento, parâmetros de construção, tombamento) só podem ser obtidas na Prefeitura de Ouro Preto, por meio de consulta prévia ou certidão.</div>';
- if(apx)h+='<div class="wg-fx-of" style="background:#fff8d6;border-color:#e0c96a;color:#4a3d00"><b>Posição aproximada.</b>Esta rua não tem coordenadas nos cadastros públicos, e o ponto foi colocado no centro do bairro. Clique no mapa no local exato e escolha "Abrir a Ficha do Lugar" para ver a ficha correta.</div>';
  SEC.forEach(function(s){FX.sec[s[0]]={rows:[],pend:0};h+='<section><h5>'+s[1]+'</h5><table id="fx-'+s[0]+'"></table></section>';});
  h+='<div class="wg-fx-f"><button class="wg-btn pri" id="fxPrint">Imprimir ou salvar em PDF</button></div>'+
   '<p class="wg-fx-av"><b>Aviso:</b> ficha gerada automaticamente em '+new Date().toLocaleDateString('pt-BR')+' pelo PromoSAT-OP (UFOP), um projeto de extensão universitária, com dados públicos da Prefeitura, do Sisema, da ANM, do IBGE e do MapBiomas. Não é documento oficial, não tem valor legal e pode conter erros, defasagens ou imprecisões de posição; as distâncias são aproximadas. O levantamento oficial só pode e deve ser feito pela Prefeitura de Ouro Preto (consulta prévia ou certidão de uso e ocupação do solo) e, conforme o caso, pelo Iphan, Iepha, Semad, IEF e ANM. Não use esta ficha para comprar, vender, parcelar ou construir sem essa consulta. Em emergência com barragem, ligue 199 (Defesa Civil) ou 193 (Bombeiros).</p>';
@@ -823,9 +823,13 @@ function cnefeData(){if(CNE)return Promise.resolve(CNE);return fetch('dados/ende
 function cxy(x,y){return [y/1e5-20.64,x/1e5-43.94];}
 var TIPOS={rua:1,r:1,av:1,avenida:1,travessa:1,tv:1,trav:1,beco:1,praca:1,pca:1,largo:1,ladeira:1,estrada:1,rodovia:1,alameda:1,al:1,via:1,acesso:1,de:1,da:1,do:1,das:1,dos:1,e:1};
 var ART={de:1,da:1,do:1,das:1,dos:1,e:1};
-var FORA={ouro:1,preto:1,mg:1,minas:1,gerais:1,brasil:1,brazil:1,bairro:1,n:1,no:1,numero:1,cep:1,casa:1,apto:1,apartamento:1};
-function parseQ(q){var m=String(q).match(/\b(\d{5})-?(\d{3})\b/),cep=m?m[1]+m[2]:'';if(m)q=q.replace(m[0],' ');var tk=nrm(q).split(' ').filter(function(w){return w&&!FORA[w];}),num=null;for(var i=0;i<tk.length;i++)if(/^\d{1,5}$/.test(tk[i])&&i>0){num=+tk[i];tk.splice(i,1);break;}return {tk:tk,num:num,cep:cep};}
-function cnefeBusca(d,q){var c=q.replace(/\D/g,'');if(/^\s*\d{5}-?\d{3}\s*$/.test(q)){if(/000$/.test(c)||!d.ceps[c])return [];var p=cxy(d.ceps[c][0],d.ceps[c][1]);return [{la:p[0],lo:p[1],t:'CEP '+c.slice(0,5)+'-'+c.slice(5),s:'Centro aproximado do CEP (IBGE)'}];}
+var FORA={bairro:1,n:1,no:1,numero:1,cep:1,apto:1,apartamento:1};
+// tira "Ouro Preto, MG, Brasil" do fim ou do meio, mas não de nomes como "Rua do Ouro" ou "Rua Minas Gerais"
+function semCidade(t){var a=t.replace(/( brasil| brazil)$/,'').replace(/( ouro preto)( mg| minas gerais)$/,'$1').replace(/ mg$/,'').replace(/ ouro preto(?= |$)/,'');return a.split(' ').some(function(w){return w&&!TIPOS[w]&&!FORA[w];})?a:t;}
+function parseQ(q){var m=String(q).match(/\b(\d{5})-?(\d{3})\b/),cep=m?m[1]+m[2]:'';if(m)q=q.replace(m[0],' ');var tk=semCidade(nrm(q)).split(' ').filter(function(w){return w&&!FORA[w];}),num=null;
+ for(var i=1;i<tk.length;i++)if(/^\d{1,5}$/.test(tk[i])&&tk[i+1]!=='de'){num=+tk[i];tk.splice(i,1);if(tk[i]==='casa')tk.splice(i,2);break;}return {tk:tk,num:num,cep:cep};}
+var CEPG=/(000|899)$/; // CEP geral de distrito ou de área rural: não indica um lugar
+function cnefeBusca(d,q){var c=q.replace(/\D/g,'');if(/^\s*\d{5}-?\d{3}\s*$/.test(q)){if(CEPG.test(c)||!d.ceps[c])return [];var p=cxy(d.ceps[c][0],d.ceps[c][1]);return [{la:p[0],lo:p[1],t:'CEP '+c.slice(0,5)+'-'+c.slice(5),s:'Centro aproximado do CEP (IBGE)'}];}
  var pq=parseQ(q),tk=pq.tk,num=pq.num;
  var need=tk.filter(function(w){return !TIPOS[w];});if(!need.length)need=tk;if(!need.length)return [];
  var has=function(key,w){return (' '+key).indexOf(' '+w)>=0;};
@@ -839,30 +843,54 @@ function cnefeBusca(d,q){var c=q.replace(/\D/g,'');if(/^\s*\d{5}-?\d{3}\s*$/.tes
   var ll2=cxy(pt[1],pt[2]),nome=bonito(x.r[0]);return {la:ll2[0],lo:ll2[1],t:nome+(num!=null?', '+num:''),s:bonito(x.r[1])+(num!=null&&pt[0]!==num?' · posição do nº '+(pt[0]||'s/n')+', o mais próximo no cadastro':'')};});
  return lg?st.concat(locs):locs.concat(st);}
 window.PSBusca={dados:cnefeData,cadastro:cnefeBusca}; // usada também pela Máquina do tempo (js/tempo.js)
-function fxMostra(ok,res,fonte){if(ok.length===1){res.innerHTML=ok[0].apx?'<p class="sub" style="font-size:12px">'+esc(ok[0].s)+'</p>':'';openFicha(ok[0].la,ok[0].lo,ok[0].t,false,!!ok[0].apx);return;}
+function fxMostra(ok,res,fonte){if(ok.length===1){res.innerHTML='';if(ok[0].apx)fxArea(ok[0],res);else openFicha(ok[0].la,ok[0].lo,ok[0].t);return;}
  res.innerHTML=ok.map(function(x,i){return '<button class="wg-btn" data-i="'+i+'"><b>'+esc(x.t)+'</b>'+(x.s?'<br><span class="sub">'+esc(x.s)+'</span>':'')+'</button>';}).join('')+'<p class="sub" style="font-size:12px;margin:4px 0 0">Endereços: '+fonte+'</p>';
- res.onclick=function(e){var b=e.target.closest('button[data-i]');if(!b)return;var x=ok[+b.dataset.i];openFicha(x.la,x.lo,x.apx?x.t:x.t+(x.s?' · '+x.s.split(' · ')[0]:''),false,!!x.apx);};}
-function locPonto(d,bairro){var b=nrm(bairro);if(!b)return null;var l=d.locs.filter(function(x){return x.k===b;})[0]||d.locs.filter(function(x){return x.k.indexOf(b)>=0||b.indexOf(x.k)>=0;})[0];return l?cxy(l.x,l.y):null;}
+ res.onclick=function(e){var b=e.target.closest('button[data-i]');if(!b)return;var x=ok[+b.dataset.i];if(x.apx)fxArea(x,res);else openFicha(x.la,x.lo,x.t+(x.s?' · '+x.s.split(' · ')[0]:''));};}
+/* rua que existe nos Correios, mas sem posição em cadastro público: mostra o bairro, sem pino e sem ficha, para não indicar o endereço errado */
+function fxArea(x,res){fxClose();fxAreaTira();var st=document.getElementById('wgStart');if(st)st.classList.add('exp');var A=x.area,o={color:'#C2531B',weight:3,dashArray:'7 6',fillColor:'#C2531B',fillOpacity:.08,interactive:false};
+ FX.ar=(A.geo?window.L.polygon(A.geo,o):window.L.circle([A.la,A.lo],Object.assign({radius:A.raio},o))).addTo(MAP);MAP.fitBounds(A.geo?FX.ar.getBounds():window.L.latLng(A.la,A.lo).toBounds(A.raio*2),{padding:[20,20],maxZoom:17});
+ res.onclick=null;res.innerHTML='<div class="wg-fx-of" style="margin:8px 0 0"><b>'+esc(x.t)+'</b>Os Correios registram esta rua no bairro '+esc(x.b)+' (CEP '+esc(x.cep)+'), mas os cadastros consultados não informam onde ela fica. O mapa mostra só a região do bairro. Toque no lugar certo e escolha "Abrir a Ficha do Lugar".</div>';}
+function fxAreaTira(){if(FX.ar){MAP.removeLayer(FX.ar);FX.ar=null;}}
+/* região de um bairro dos Correios: o limite oficial, na Sede, ou a mediana dos endereços do IBGE, nos distritos */
+var BAI=null,BNOME={'13 de maio':'xiii de maio','passa dez de cima':'passa dez'};
+function bairrosSede(){return BAI?Promise.resolve(BAI):fetch('dados/bairros_sede.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){BAI=j.bairros;return BAI;}).catch(function(){return [];});}
+function noDistrito(n,la,lo){return GEO.distritos.some(function(d){if(nrm(d.nome)!==n)return false;if(!d._r)d._r=d.p.map(dec);return inRings(d._r,la,lo);});}
+function areaBairro(d,bairros,bairro){var m=String(bairro||'').match(/^(.*?)\s*\((.*)\)\s*$/),n=nrm(m?m[1]:bairro),di=m?nrm(m[2]):'';if(!n)return null;
+ if(!di){var k=BNOME[n]||n,b=bairros.filter(function(x){return nrm(x.nome)===k;})[0];
+  if(b){var g=b.geo.map(function(r){return r.map(function(c){return [c[1],c[0]];});}),R=0;g.forEach(function(r){r.forEach(function(c){R=Math.max(R,dm(b.centro[0],b.centro[1],c[0],c[1]));});});return {la:b.centro[0],lo:b.centro[1],raio:R,geo:g};}}
+ var junta=function(nome){var P=[];d.ruas.forEach(function(r){if(r.kl===nome)r[2].forEach(function(p){var c=cxy(p[1],p[2]);if(!di||noDistrito(di,c[0],c[1]))P.push(c);});});return P;},P=junta(n);if(!P.length&&di)P=junta(di);if(!P.length)return null;
+ var med=function(i){return P.map(function(c){return c[i];}).sort(function(a,b){return a-b;})[P.length>>1];},la=med(0),lo=med(1),D=P.map(function(c){return dm(la,lo,c[0],c[1]);}).sort(function(a,b){return a-b;});
+ return {la:la,lo:lo,raio:Math.min(1500,Math.max(300,D[Math.floor(D.length*.9)]))};}
+/* rua dos Correios no cadastro do IBGE: mesmo nome (com grafias próximas), tipo compatível e dentro da região do bairro */
+function nomeRua(t){return nrm(t).replace(/\bd agua\b/g,'dagua').split(' ').filter(function(w){return !TIPOS[w]&&!VIELA[w];}).map(function(w){return w.replace(/ph/g,'f').replace(/th/g,'t').replace(/y/g,'i').replace(/(.)\1/g,'$1').replace(/s$/,'');}).join(' ');}
+var VIELA={travessa:1,beco:1,escadaria:1};
+function ruaIBGE(d,v,num,A){var k=nomeRua(v.logradouro),vi=!!VIELA[nrm(v.logradouro).split(' ')[0]],best=null;if(!k)return null;
+ d.ruas.forEach(function(r){if(nomeRua(r[0])!==k||!!VIELA[r.k.split(' ')[0]]!==vi)return;
+  var P=r[2].map(function(p){return [p[0],cxy(p[1],p[2])];}).filter(function(p){return A?dm(A.la,A.lo,p[1][0],p[1][1])<=A.raio+400:r.kl===nrm(v.bairro);});if(!P.length)return;
+  var N=P.filter(function(p){return p[0]>0;}),p=num!=null&&N.length?N.reduce(function(a,b){return Math.abs(b[0]-num)<Math.abs(a[0]-num)?b:a;}):P[P.length>>1],g=num!=null&&N.length?Math.abs(p[0]-num):0;
+  if(!best||g<best.g||g===best.g&&P.length>best.n)best={g:g,n:P.length,p:p};});
+ if(!best)return null;var q=best.p;return {la:q[1][0],lo:q[1][1],t:v.logradouro+(num!=null?', '+num:''),s:v.bairro+(num!=null&&q[0]!==num?' · posição do nº '+(q[0]||'s/n')+', o mais próximo no cadastro':'')};}
 function viaCep(pq){var u=pq.cep?'https://viacep.com.br/ws/'+pq.cep+'/json/':(pq.tk.join(' ').length>=3?'https://viacep.com.br/ws/MG/Ouro%20Preto/'+encodeURIComponent((pq.rua||pq.tk).filter(function(w){return !TIPOS[w];}).join(' ')||pq.tk.join(' '))+'/json/':null);
  if(!u)return Promise.resolve([]);return fetchT(u,12000).then(function(r){return r.json();}).then(function(j){j=Array.isArray(j)?j:(j&&!j.erro?[j]:[]);return j.filter(function(x){return x.ibge==='3146107'&&x.logradouro;});}).catch(function(){return [];});}
-function fxBusca(q){var res=document.getElementById('wgRes');if(!q.trim())return;res.innerHTML='<p class="sub">Buscando…</p>';var pq=parseQ(q);
+function osmBusca(t){return fetchT('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&countrycodes=br&accept-language=pt-BR&viewbox=-43.94,-20.16,-43.40,-20.64&bounded=1&q='+encodeURIComponent(t),15000).then(function(r){return r.json();}).then(function(j){
+  if(!GEO._mr)GEO._mr=GEO.municipio.map(dec);var seen={};return j.filter(function(x){var k=x.display_name.split(',').slice(0,3).join(',');if(seen[k])return false;seen[k]=1;return inRings(GEO._mr,+x.lat,+x.lon);}).map(function(x){var a=x.display_name.split(',');return {la:+x.lat,lo:+x.lon,t:a[0],s:a.slice(1,3).join(','),nome:x.name||a[0]};});});}
+function fxBusca(q){var res=document.getElementById('wgRes');if(!q.trim())return;fxAreaTira();res.onclick=null;res.innerHTML='<p class="sub">Buscando…</p>';var pq=parseQ(q),seq=FX.bq=(FX.bq||0)+1,mostra=function(o,f){if(seq===FX.bq)fxMostra(o,res,f);},nada=function(){if(seq===FX.bq)res.innerHTML='<p class="sub">Nada encontrado no município. Tente o nome da rua sem "rua", o bairro ou o CEP, ou clique no mapa.</p>';};
  cnefeData().then(function(d){
   var ok=pq.tk.length?cnefeBusca(d,q):[];
-  if(!ok.length&&pq.cep&&d.ceps[pq.cep]&&!/000$/.test(pq.cep)){var p=cxy(d.ceps[pq.cep][0],d.ceps[pq.cep][1]);ok=[{la:p[0],lo:p[1],t:'CEP '+pq.cep.slice(0,5)+'-'+pq.cep.slice(5),s:'Centro aproximado do CEP (IBGE)'}];}
-  if(ok.length){fxMostra(ok,res,'IBGE, Censo 2022 (CNEFE)');return;}
+  if(ok.length){mostra(ok,'IBGE, Censo 2022 (CNEFE)');return;}
+  var cp=pq.cep&&!CEPG.test(pq.cep)&&d.ceps[pq.cep]?cxy(d.ceps[pq.cep][0],d.ceps[pq.cep][1]):null,cepOk=cp&&{la:cp[0],lo:cp[1],t:'CEP '+pq.cep.slice(0,5)+'-'+pq.cep.slice(5),s:'Centro aproximado do CEP (IBGE)'};
   // Correios (ViaCEP): nome oficial da rua e bairro; depois tenta de novo no cadastro do IBGE
   var jq=' '+pq.tk.join(' ')+' ',lc=d.locs.filter(function(l){return l.k.length>3&&jq.indexOf(' '+l.k+' ')>=0;}).sort(function(a,b){return b.k.length-a.k.length;})[0];
   if(lc){var lw=' '+lc.k+' ';pq.rua=jq.replace(lw,' ').trim().split(' ').filter(Boolean);}
-  return viaCep(pq).then(function(vs){
-   var out=[];vs.slice(0,6).forEach(function(v){var q2=v.logradouro+' '+(pq.num!=null?pq.num+' ':'')+v.bairro,r2=cnefeBusca(d,q2).filter(function(x){return x.s.indexOf('Bairro')<0;});
-    if(r2.length){out.push(r2[0]);return;}var p=locPonto(d,v.bairro);
-    if(p)out.push({la:p[0],lo:p[1],t:v.logradouro+(pq.num!=null?', '+pq.num:'')+' · '+v.bairro+' (posição aproximada)',s:'Rua sem coordenadas nos cadastros públicos (Correios: CEP '+v.cep+'). O ponto está no centro do bairro: clique no mapa no local exato para refazer a ficha.',apx:1});});
-   if(out.length){fxMostra(out,res,'Correios (ViaCEP) e IBGE');return;}
-   return fetchT('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&countrycodes=br&accept-language=pt-BR&viewbox=-43.94,-20.16,-43.40,-20.64&bounded=1&q='+encodeURIComponent(q),15000).then(function(r){return r.json();}).then(function(j){
-    if(!GEO._mr)GEO._mr=GEO.municipio.map(dec);var seen={},o=j.filter(function(x){var k=x.display_name.split(',').slice(0,3).join(',');if(seen[k])return false;seen[k]=1;return inRings(GEO._mr,+x.lat,+x.lon);}).map(function(x){var a=x.display_name.split(',');return {la:+x.lat,lo:+x.lon,t:a[0],s:a.slice(1,3).join(',')};});
-    if(!o.length){res.innerHTML='<p class="sub">Nada encontrado no município. Tente o nome da rua sem "rua", o bairro ou o CEP, ou clique no mapa.</p>';return;}
-    fxMostra(o,res,'OpenStreetMap');});});
- }).catch(function(){res.innerHTML='<p class="sub">A busca não respondeu. Tente de novo ou clique no mapa.</p>';});}
+  return Promise.all([viaCep(pq),bairrosSede()]).then(function(z){var vs=z[0].slice(0,6);
+   if(!vs.length){if(cepOk){mostra([cepOk],'');return;}if(!pq.tk.length){nada();return;}return osmBusca(q).then(function(o){if(o.length)mostra(o,'OpenStreetMap');else nada();});}
+   return Promise.all(vs.map(function(v){var A=areaBairro(d,z[1],v.bairro),r=ruaIBGE(d,v,pq.num,A),perto=function(la,lo){return !A||dm(A.la,A.lo,la,lo)<=A.raio+400;};if(r)return r;
+    if(cepOk&&v.cep.replace(/\D/g,'')===pq.cep&&perto(cepOk.la,cepOk.lo))return {la:cepOk.la,lo:cepOk.lo,t:v.logradouro+(pq.num!=null?', '+pq.num:''),s:v.bairro+' · centro aproximado do CEP (IBGE)'};
+    var falta=A?{t:v.logradouro+(pq.num!=null?', '+pq.num:''),s:v.bairro+' · sem posição nos cadastros: mostra só o bairro',b:v.bairro,cep:v.cep,apx:1,area:A}:null;
+    if(vs.length>1)return falta; // vários resultados: não consulta o OpenStreetMap para cada um
+    return osmBusca(v.logradouro).then(function(o){var k=nomeRua(v.logradouro),x=o.filter(function(x){return nomeRua(x.nome)===k&&perto(x.la,x.lo);})[0];return x?{la:x.la,lo:x.lo,t:v.logradouro+(pq.num!=null?', '+pq.num:''),s:v.bairro+' · posição da rua, sem o número'}:falta;}).catch(function(){return falta;});
+   })).then(function(o){o=o.filter(Boolean);if(o.length)mostra(o,'Correios (ViaCEP), IBGE e OpenStreetMap');else nada();});});
+ }).catch(function(){if(seq===FX.bq)res.innerHTML='<p class="sub">A busca não respondeu. Tente de novo ou clique no mapa.</p>';});}
 function fxGps(bt){if(!navigator.geolocation){bt.textContent='Localização indisponível';return;}var o=bt.textContent;bt.textContent='Localizando…';
  navigator.geolocation.getCurrentPosition(function(p){bt.textContent=o;openFicha(p.coords.latitude,p.coords.longitude,'Minha localização');},function(){bt.textContent=o;var r=document.getElementById('wgRes');if(r)r.innerHTML='<p class="sub">Não foi possível obter sua localização. Permita o acesso no navegador ou busque o endereço.</p>';},{enableHighAccuracy:true,timeout:15000});}
 /* --- antes e depois (Sentinel-2 cloudless, EOX) --- */

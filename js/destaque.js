@@ -69,8 +69,8 @@ var D=[
   v:{k:'bars',u:'IQA',d:[['Rio Mainart',79.3,AZ],['Rio das Velhas (BV001)',78.4,AZ],['Córrego Tripuí',70,'#6f9fcf'],['Ribeirão Funil',58.6,'#6f9fcf'],['Rio Maracujá',53.5,'#6f9fcf']]},f:'Igam, último ano disponível',href:M+'iqa,hid'},
  {t:'populacao',h:'A mortalidade infantil caiu um terço',p:'De 15,0 por mil nascidos vivos (2018–2020) para 10,2 (2023–2025). É uma das melhoras mais claras nas condições de vida.',
   v:{k:'bars',u:'por mil',dec:1,d:[['2018–2020',15.0,'#8a8378'],['2023–2025',10.2,VE]]},f:'DataSUS',go:'saude'},
- {t:'urbanizacao',h:'A ocupação urbana na zona de proteção cresceu 20% em três anos',p:'A área urbanizada dentro da ZPAM, zona de proteção do zoneamento de 2011, passou de 123 para 148 hectares entre 2022 e 2025.',
-  v:{k:'bars',u:'ha',d:[['ZPAM, 2022',123.4,'#a99ac4'],['ZPAM, 2025',148.1,UR]]},f:'MapBiomas e zoneamento de 2011 (cálculo do PromoSAT-OP)',href:M.replace('10.75','12')+'zon'}
+ {t:'urbanizacao',h:'A ocupação urbana na zona de proteção cresceu 24% desde 2011',p:'A área urbanizada dentro da ZPAM, zona de proteção do zoneamento de 2011, passou de 102 para 126 hectares até 2025.',
+  v:{k:'bars',u:'ha',d:[['ZPAM, 2011',102.0,'#a99ac4'],['ZPAM, 2025',126.3,UR]]},f:'MapBiomas e zoneamento de 2011 (cálculo do PromoSAT-OP)',href:M.replace('10.75','12')+'zon'}
 ];
 var NOMES={vegetacao:'Vegetação',mineracao:'Mineração',urbanizacao:'Urbanização',agua:'Água',riscos:'Riscos',economia:'Economia',populacao:'Sociedade',participacao:'Participação',atrativos:'Atrativos naturais',patrimonio:'Patrimônio'};
 function nf(v,d){return (+v).toLocaleString('pt-BR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
@@ -105,7 +105,7 @@ function html(it,vivo){var dt=hoje().toLocaleDateString('pt-BR',{day:'numeric',m
  return '<div class="dq-top"><span class="dq-tag">'+(vivo?'⚠️ Agora em Ouro Preto':'Destaque do dia · '+dt)+'</span><span class="dq-tema">'+esc(NOMES[it.t]||'')+'</span></div>'+
   '<div class="dq-body"><div class="dq-vis'+(it.v.k==='img'?' img':'')+'">'+visual(it.v)+'</div><div class="dq-txt"><h4>'+esc(it.h)+'</h4><p>'+esc(it.p)+'</p><div class="dq-src">Fonte: '+esc(it.f)+'</div>'+
   '<div class="dq-acts">'+link+'<button type="button" class="dq-sh" id="dqSh">Compartilhar</button></div></div></div>';}
-function render(){var el=document.getElementById('destaque');if(!el)return;var it=VIVO||D[idx()];el.style.setProperty('--dq',cor(it.t));el.innerHTML=html(it,!!VIVO);}
+function render(){var el=document.getElementById('destaque');if(!el)return;var it=VIVO||D[idx()];el.className='dq tc-'+it.t;el.style.setProperty('--dq','var(--tc,'+cor(it.t)+')');el.innerHTML=html(it,!!VIVO);}
 document.addEventListener('click',function(e){if(!e.target.closest('#dqSh'))return;var it=VIVO||D[idx()],txt=it.h+' — PromoSAT-OP',url='https://promosatop.ufop.br/'+(it.href||('#'+it.go));
  if(navigator.share){navigator.share({title:'PromoSAT-OP',text:txt,url:url}).catch(function(){});}
  else{var b=e.target.closest('#dqSh');(navigator.clipboard?navigator.clipboard.writeText(txt+' '+url):Promise.reject()).then(function(){b.textContent='Link copiado ✓';setTimeout(function(){b.textContent='Compartilhar';},2500);}).catch(function(){window.open('https://wa.me/?text='+encodeURIComponent(txt+' '+url),'_blank','noopener');});}});

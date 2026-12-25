@@ -1,0 +1,37 @@
+/* Tema Patrimônio (js/patrimonio.js). Reaproveita .ur-*, .bs-l, .fig-h e .legend de painel.css */
+#v-patrimonio{--pa-p:#2a7d50;--pa-u:#2c5f8d;--pa-a:#c8461a}
+:root[data-theme="dark"] #v-patrimonio{--pa-p:#4db27e;--pa-u:#6fa8dc;--pa-a:#f0793f}
+.pa-grp[hidden]{display:none}.pa-grp>.card{margin-bottom:16px}.pa-grp h3.fig-h{font-size:26px;margin:0 0 6px}
+.pa-grp .fig-h+.sub,.pa-grp .ur-rua .sub{font-size:14px}
+.pa-cr,.pa-fz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pa-cr{margin:16px 0 22px}.pa-cr b{display:block;font:600 22px/1.2 var(--serifa);color:var(--brand-ink)}.pa-cr p{margin:6px 0 0}
+.pa-fz h4{font:600 18px/1.2 var(--serifa);margin:0 0 8px;padding-top:10px;border-top:3px solid var(--pa-p)}.pa-fz>div:last-child h4{border-color:var(--pa-a)}
+.pa-fz ul{margin:0;padding-left:18px}.pa-fz li{margin:0 0 9px;line-height:1.45}
+.pa-nt{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--grid)}
+/* sítios brasileiros por década */
+.pa-dc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:end;margin-top:14px}
+.pa-dc>div>b{display:block;border-top:1px solid var(--axis);margin-top:6px;padding-top:6px;font-size:14px;font-weight:600}
+.pa-dc ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:4px}
+.pa-dc li{display:flex;align-items:baseline;gap:6px;padding:5px 9px;border-radius:6px;background:var(--c);color:#fff;font-size:13px;line-height:1.25}
+.pa-dc li small{font-size:13px;font-variant-numeric:tabular-nums}.pa-dc li.op{font-weight:700;outline:3px solid var(--text-primary);outline-offset:1px}
+/* linha do tempo */
+.legend.pa-lgt{margin:0 0 14px}
+.pa-tl{list-style:none;margin:0;padding:0}.pa-tl li{display:grid;grid-template-columns:4em minmax(0,1fr);gap:0 36px;position:relative;padding:0 0 18px;--c:var(--pa-p)}
+.pa-tl .u{--c:var(--pa-u)}.pa-tl .a{--c:var(--pa-a)}.pa-tl li>b{font:600 24px/1.1 var(--serifa);color:var(--c);text-align:right}
+.pa-tl li::before{content:"";position:absolute;left:calc(4em + 11px);top:5px;width:14px;height:14px;border-radius:50%;background:var(--c);z-index:1}
+.pa-tl li:not(:last-child)::after{content:"";position:absolute;left:calc(4em + 17px);top:12px;bottom:-7px;width:2px;background:var(--axis)}
+.pa-tl strong,.pa-tl div>span{display:block}.pa-tl strong{font-weight:650;line-height:1.4}.pa-tl div>span{color:var(--text-secondary);max-width:62ch}.pa-tl li:last-child{padding-bottom:4px}
+#paTxt p:not(.ur-nome){margin:0 0 10px}
+.pa-gd{margin:6px 0 12px}.pa-gd b{display:block;font:600 40px/1.05 var(--serifa);color:var(--brand-ink)}.pa-gd span{display:block;margin-top:4px;font-size:14px;color:var(--text-secondary)}
+.pa-ic{display:grid;grid-template-columns:3em minmax(0,1fr);gap:8px;align-items:center;min-height:36px}.pa-ic div{display:flex;align-items:center;gap:8px}.pa-ic i{flex:none;height:22px;border-radius:0 4px 4px 0;background:var(--s1)}.pa-ic b{font-variant-numeric:tabular-nums}
+.pa-rs{margin:0 0 14px}.pa-rs p{margin:0 0 5px}.pa-rs .q{display:flex;flex-wrap:wrap;gap:3px}.pa-rs .q i{width:12px;height:12px;border-radius:2px;background:var(--c)}.pa-rs .q i.f{background:none;box-shadow:inset 0 0 0 1.5px var(--c);opacity:.75}
+/* distritos e tradições */
+.pa-ds{columns:3 260px;column-gap:28px}.pa-ds section{break-inside:avoid;margin:0 0 18px;border-top:1px solid var(--axis);padding-top:8px}.pa-ds h4{font:600 18px/1.2 var(--serifa);margin:0 0 6px}
+.pa-ds ul{list-style:none;margin:0;padding:0}.pa-ds li{position:relative;padding:3px 0 3px 20px;font-size:15px;line-height:1.35}.pa-ds li i{position:absolute;left:0;top:8px}.pa-ds small{color:var(--text-secondary);font-size:13px}
+.pa-tb,.pa-rg{width:11px!important;height:11px!important;display:inline-block;background:var(--pa-u)!important;border-radius:2px!important}.pa-rg{background:var(--pa-a)!important;border-radius:50%!important}
+.pa-im{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;margin-top:14px}.pa-im>div{border-top:1px solid var(--axis);padding-top:10px}.pa-im b{font:600 18px/1.25 var(--serifa)}.pa-im p{margin:4px 0}.pa-im div>span:last-child{font-size:13px;color:var(--text-secondary)}
+@media(max-width:860px){.pa-cr,.pa-fz,.pa-im{grid-template-columns:minmax(0,1fr);gap:18px}.pa-dc{grid-template-columns:minmax(0,1fr);gap:14px}.pa-dc>div{display:flex;flex-direction:column-reverse}.pa-dc>div>b{border:0;margin:0 0 6px;padding:0}.pa-dc ul{flex-direction:row;flex-wrap:wrap}
+ .pa-tl li{grid-template-columns:3em minmax(0,1fr);gap:0 30px}.pa-tl li>b{font-size:20px}.pa-tl li::before{left:calc(3em + 8px);top:3px}.pa-tl li:not(:last-child)::after{left:calc(3em + 14px)}}
+.pa-ds small{white-space:nowrap}
+@media(min-width:1000px){.pa-tl{display:grid;grid-template-rows:repeat(5,auto);grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}.pa-tl li:nth-child(5)::after{display:none}}
+.legend.ur-lg i.pa-ln{width:20px;height:0;border-radius:0;background:none;border-top:3px dashed var(--c);vertical-align:4px}:root[data-theme="dark"] .legend.ur-lg i.pa-ln{background:#f4f1ea;outline:3px solid #f4f1ea}
