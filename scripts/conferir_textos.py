@@ -210,6 +210,10 @@ def testes():
     maiores = sorted(ler("clima_ouro_branco_mes"), key=lambda r: -float(r["diferenca_media_c"]))[:3]
     t("Clima", I, "A diferença entre madrugada e tarde é maior de julho a setembro" if {r["mes"] for r in maiores} == {"7", "8", "9"}
       else "(rever: mudaram os três meses de maior diferença térmica)")
+    nomes = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
+    frio = min(ler("clima_ouro_branco_mes"), key=lambda r: float(r["minima_media_c"]))["mes"]
+    quente = max(ler("clima_ouro_branco_mes"), key=lambda r: float(r["maxima_media_c"]))["mes"]
+    t("Clima", I, f"{nomes[int(frio) - 1].capitalize()} tem as madrugadas mais frias; {nomes[int(quente) - 1]}, as tardes mais quentes")
     return T
 
 

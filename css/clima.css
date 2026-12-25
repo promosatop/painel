@@ -25,3 +25,10 @@
 .cl-ft{margin:26px 0 0}section.view .cl-ft h3{font:600 22px/1.2 var(--serifa);margin:0 0 12px}.cl-ft-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .cl-ft figure{margin:0}.cl-ft img{display:block;width:100%;height:auto}.cl-ft figcaption{font-size:14px;line-height:1.45;margin-top:8px}@media(max-width:760px){.cl-ft-g{grid-template-columns:minmax(0,1fr)}}
 #cl-neblina .src{font-size:13px;line-height:1.5;color:var(--text-secondary);margin-top:8px}#cl-neblina .src a{color:inherit}
+/* temperaturas por mês: colunas; no celular, barras deitadas */
+#cl-temperaturas{margin-bottom:16px}#v-clima #cl-temperaturas .fig-h{font-size:22px}
+.cl-tp{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin:6px 0 14px}.cl-tp .p{display:flex;gap:2px;height:240px;border-bottom:1px solid var(--axis)}
+.cl-tp .b{flex:1;display:flex;flex-direction:column-reverse;align-items:center;min-width:0}.cl-tp .b i{display:block;width:100%;height:calc(var(--v)*216px)}
+.cl-tp em{font:500 12px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}.cl-tp .m>b{display:block;text-align:center;font-size:13px;font-weight:500;margin-top:6px}
+@media(max-width:760px){.cl-tp{grid-template-columns:minmax(0,1fr);gap:10px}.cl-tp .m{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center}.cl-tp .m>b{order:-1;text-align:left;margin:0}
+ .cl-tp .p{display:grid;gap:2px;height:auto;border:0}.cl-tp .b{flex-direction:row;gap:6px}.cl-tp .b i{height:14px;width:calc(var(--v)*(100% - 40px))}.cl-tp em{line-height:14px}}
