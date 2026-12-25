@@ -26,14 +26,15 @@ var I={
  bairros:'<path d="M2 12l6-5 6 5"/><path d="M4 11v9h8v-9"/><path d="M13 8l3-3 6 5"/><path d="M20 9v11h-8"/>',
  distritos:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
  bacias:'<path d="M3 7c3-3 6 3 9 0s6 3 9 0"/><path d="M3 12c3-3 6 3 9 0s6 3 9 0"/><path d="M3 17c3-3 6 3 9 0s6 3 9 0"/>',
+ clima:'<path d="M7 13a4 4 0 0 1 .6-7.9A5 5 0 0 1 17 7a3 3 0 0 1 .5 6"/><path d="M4 17h13M8 21h12"/>',
  marca:'<circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/>'};
 var T={
  agua:{c:'#1F6FB2',n:'Água e saneamento'},vegetacao:{c:'#2E7D32',n:'Vegetação e conservação'},atrativos:{c:'#0A787A',n:'Atrativos naturais'},
  mineracao:{c:'#9A5B1E',n:'Mineração'},licenciamento:{c:'#4A5A8C',n:'Licenciamento ambiental'},riscos:{c:'#B83A1E',n:'Riscos e desastres'},urbanizacao:{c:'#6A4C9C',n:'Urbanização e território'},
  patrimonio:{c:'#8E2B4A',n:'Patrimônio cultural'},arqueologia:{c:'#8A5A2B',n:'Arqueologia'},espeleologia:{c:'#5B3A8C',n:'Espeleologia'},populacao:{c:'#A8326E',n:'População e desigualdade'},economia:{c:'#946000',n:'Economia e finanças'},
- participacao:{c:'#C2531B',n:'Participação'},energia:{c:'#8A5F00',n:'Energia e emissões'},biodiversidade:{c:'#3C7A3A',n:'Flora e fauna'},ar:{c:'#3E6E8E',n:'Qualidade do ar'}};
+ participacao:{c:'#C2531B',n:'Participação'},energia:{c:'#8A5F00',n:'Energia e emissões'},biodiversidade:{c:'#3C7A3A',n:'Flora e fauna'},ar:{c:'#3E6E8E',n:'Qualidade do ar'},clima:{c:'#2F6480',n:'Clima'}};
 /* aba do site -> tema visual */
-var VIEW={bairros:'urbanizacao',distritos:'urbanizacao',bacias:'agua',saneamento:'agua',vegetacao:'vegetacao',biodiversidade:'biodiversidade',energia:'energia',ar:'ar',atrativos:'atrativos',mineracao:'mineracao',licenciamento:'licenciamento',riscos:'riscos',urbanizacao:'urbanizacao',patrimonio:'patrimonio',arqueologia:'arqueologia',espeleologia:'espeleologia',
+var VIEW={clima:'clima',bairros:'urbanizacao',distritos:'urbanizacao',bacias:'agua',saneamento:'agua',vegetacao:'vegetacao',biodiversidade:'biodiversidade',energia:'energia',ar:'ar',atrativos:'atrativos',mineracao:'mineracao',licenciamento:'licenciamento',riscos:'riscos',urbanizacao:'urbanizacao',patrimonio:'patrimonio',arqueologia:'arqueologia',espeleologia:'espeleologia',
  populacao:'populacao',desigualdade:'populacao',qualidade:'populacao',saude:'populacao',seguranca:'populacao',economia:'economia',financas:'economia',diversificacao:'economia',participe:'participacao'};
 function svg(k,cls){return '<svg class="'+(cls||'tc-ic')+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(I[k]||I.marca)+'</svg>';}
 window.PSAT_TEMAS={T:T,svg:svg,VIEW:VIEW};
