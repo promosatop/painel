@@ -128,6 +128,7 @@ def onde(I, U, Z, ha):
     for nome, m in (("Sede", Z == 1), ("Demais distritos", Z > 1), ("Município", Z > 0)):
         R["relevo"][nome] = {"antes": pct(antes & m), "novo": pct(novo & m), "novo_ha": round(float((novo & m).sum() * ha), 1),
                              "srtm": [ing(antes & m), ing(novo & m)]}
+    R["zpam"] = [round(float((u & (zn == 9)).sum() * ha), 1) for u in (antes, U[-1])]
     R["zpam_ingreme"] = round(float(100 * (k[novo & (zn == 9)] == 3).mean()), 1)
     return R
 

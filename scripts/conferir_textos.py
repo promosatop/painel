@@ -67,8 +67,7 @@ def testes():
     zonas = {r["zona"]: float(r["ganho_bruto_ha"]) for r in ler("expansao_urbana_zonas_2011_2022_2025")}
     total = sum(zonas.values())
     fz = br((zonas["Fora do zoneamento"] + zonas["ZPAM"]) / total * 100)
-    t("Urbanização", I, f"total: {br(total, 1)} ha", f"{fz}% da nova área urbanizada",
-      f"{br((zonas['ZA1'] + zonas['ZA2']) / total * 100)}% do crescimento ficou nas zonas de adensamento e {fz}%, fora do zoneamento")
+    t("Urbanização", I, f"total: {br(total, 1)} ha", f"{br((zonas['ZA1'] + zonas['ZA2']) / total * 100)}% do crescimento ficou nas zonas de adensamento e {fz}%, fora do zoneamento")
     ur = json.loads((RAIZ / "dados/urbanizacao.json").read_text(encoding="utf-8"))
     um, mg = ur["municipio"], ur["minas"]
     m0, m1 = um["mor"]["2010"], um["mor"]["2022"]
@@ -83,6 +82,10 @@ def testes():
       f"Em cada 10 moradias da área urbana, {br((100 - um['rua']['calcada']) / 10)} ficam em rua sem calçada",
       f"Na Sede, {br(sede['rua']['via'][1] + sede['rua']['via'][2])}% das moradias ficam em rua onde não passa caminhão nem ônibus")
     on = {z[0]: z[2] for z in ur["onde"]["zonas"]}
+    z0, z1 = ur["onde"]["zpam"]
+    t("Início", I, f"{br((on['Fora'] + on['ZPAM']) / sum(on.values()) * 100)}% da nova área urbanizada de 2011 a {ur['anos'][-1]}",
+      f"e só {br((on['ZA1'] + on['ZA2']) / sum(on.values()) * 100)}% nas zonas que a lei indica")
+    t("Urbanização", D, f"cresceu {br((z1 / z0 - 1) * 100)}% desde 2011", f"passou de {br(z0)} para {br(z1)} hectares até {ur['anos'][-1]}")
     tr, tm = um["trabalho"], mg["trabalho"]
     demora = lambda q: br(q["tempo"][2] + q["tempo"][3])
     t("Urbanização", I, f"só {br((on['ZA1'] + on['ZA2']) / sum(on.values()) * 100)}% da nova área urbanizada ficou nas zonas de adensamento",
