@@ -57,6 +57,7 @@ section.view .id-topo h2{font:600 18px/1.3 var(--serifa);margin:6px 0 10px}
 :is(.id-topo,.id-pl).id-diversificacao{background-color:#33230f;background-image:url(../assets/identidade/diversificacao.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-diversificacao{background-color:#1a1108}
 :is(.id-topo,.id-pl).id-saude{background-color:#380f24;background-image:url(../assets/identidade/saude.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-saude{background-color:#1f0814}
 :is(.id-topo,.id-pl).id-seguranca{background-color:#282d55;background-image:url(../assets/identidade/seguranca.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-seguranca{background-color:#13162c}
+:is(.id-topo,.id-pl).id-educacao{background-color:#23483f;background-image:url(../assets/identidade/educacao.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-educacao{background-color:#10241f}
 :is(.id-topo,.id-pl).id-populacao{background-color:#6a1f4a;background-image:url(../assets/identidade/populacao.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-populacao{background-color:#330e24}
 :is(.id-topo,.id-pl).id-desigualdade{background-color:#33163b;background-image:url(../assets/identidade/desigualdade.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-desigualdade{background-color:#1a0a1f}
 :is(.id-topo,.id-pl).id-financas{background-color:#40330b;background-image:url(../assets/identidade/financas.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-financas{background-color:#1f1805}

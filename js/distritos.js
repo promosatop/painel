@@ -64,7 +64,7 @@ function abrir(s,muda){
   '<div class="src"><span>IBGE, Censos Demográficos de 1991 a 2022; Censo 2022 por setor censitário</span><button class="linkbtn lk" data-goto="populacao">Tema População →</button></div></div>');
  var sa=b.saude.length?'<ul class="bs-l">'+b.saude.map(function(u){return '<li>'+esc(u.nome)+(/UBS/.test(u.tipo)?'':' <span class="sub">('+esc(u.tipo)+')</span>')+'</li>';}).join('')+'</ul>':'<p style="margin:0">Nenhuma unidade do SUS aparece no mapa dentro do distrito. Unidades sem posição conferida no cadastro do Ministério da Saúde ficam fora do mapa.</p>';
  c.push('<div class="card"><h3>Serviços de saúde</h3><p class="sub">Unidades do SUS dentro do distrito</p>'+sa+
-  '<p class="sub" style="margin:10px 0 0">Escolas, creches e CRAS entram numa próxima atualização da ficha.</p>'+
+  '<p class="sub" style="margin:10px 0 0">Escolas e creches estão no <button type="button" class="linkbtn lk" data-goto="ed-escolas">tema Educação</button>. Os CRAS entram numa próxima atualização da ficha.</p>'+
   '<div class="src"><span>Ministério da Saúde, CNES (2026), com posições conferidas no CNEFE 2022</span><a class="linkbtn lk" href="'+mapaUrl+'">Ver no mapa →</a></div></div>');
  var A0=D.ano_uso_inicial,A1=D.ano_uso_recente,ui=b.uso_inicial,ur=b.uso_recente,dv=veg(ur)-veg(ui),ex=[];
  [['Mineração','a mineração'],['Silvicultura (eucalipto, pinus)','o eucalipto e o pinus'],['Área urbanizada','a área urbanizada']].forEach(function(x){var a=ui[x[0]]||0,z=ur[x[0]]||0;if(b.nome==='Miguel Burnier'&&x[0]==='Mineração')return;if(z>=0.01&&z-a>=0.01)ex.push(x[1]+' passou de '+pc(a)+' para '+pc(z));});

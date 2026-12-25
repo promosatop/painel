@@ -58,7 +58,7 @@ function abrir(s,muda){
   '<div class="src"><span>IBGE, Censo Demográfico 2022 (agregados por setor censitário); repartição por bairro: PromoSAT-OP, com o CNEFE 2022</span></div></div>');
  var sa=b.saude.length?'<ul class="bs-l">'+b.saude.map(function(u){return '<li>'+esc(u.nome)+(/UBS/.test(u.tipo)?'':' <span class="sub">('+esc(u.tipo)+')</span>')+'</li>';}).join('')+'</ul>':'<p style="margin:0">Nenhuma unidade de saúde do SUS dentro do bairro. A UBS mais próxima é a <b>'+esc(b.ubs_proxima.nome)+'</b>, a cerca de '+nf(Math.max(50,Math.round(b.ubs_proxima.dist_m/50)*50))+' m do limite do bairro.</p>';
  c.push('<div class="card"><h3>Serviços de saúde</h3><p class="sub">Unidades do SUS dentro do bairro ou a mais próxima</p>'+sa+
-  '<p class="sub" style="margin:10px 0 0">Escolas, creches e CRAS entram numa próxima atualização da ficha.</p>'+
+  '<p class="sub" style="margin:10px 0 0">Escolas e creches estão no <button type="button" class="linkbtn lk" data-goto="ed-escolas">tema Educação</button>. Os CRAS entram numa próxima atualização da ficha.</p>'+
   '<div class="src"><span>Ministério da Saúde, CNES (2026), com posições conferidas no CNEFE 2022</span><a class="linkbtn lk" href="'+mapaUrl+'">Ver no mapa →</a></div></div>');
  var a0=D.ano_uso_inicial,a1=D.ano_uso_recente,dv=veg(b.uso_recente)-veg(b.uso_inicial),pts=nf(Math.abs(dv)*100);
  c.push('<div class="card"><h3>Como a cobertura do solo mudou desde '+a0+'</h3><p class="sub" style="font-size:14px">A vegetação nativa (mata, cerrado e campos rupestres) cobre <b>'+pc(veg(b.uso_recente))+'</b> do bairro em '+a1+', '+(Math.abs(dv)<0.02?'quase o mesmo que':(dv<0?pts+' pontos a menos que':pts+' pontos a mais que'))+' em '+a0+'. Na sede, '+pc(veg(S.uso_recente))+'.</p>'+
