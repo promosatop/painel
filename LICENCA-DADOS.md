@@ -17,6 +17,11 @@ que mantêm suas próprias licenças e condições de citação. O MapBiomas, po
 deriva do OpenStreetMap e, por isso, está sob a **Open Database License (ODbL 1.0)**: https://opendatacommons.org/licenses/odbl/
 Crédito obrigatório: "© colaboradores do OpenStreetMap". Quem redistribuir ou adaptar esse arquivo deve manter a mesma licença.
 
+**Exceção: dados do Climate-Data.org.** O arquivo `dados/clima_ouro_preto_estimativa.csv` (temperaturas estimadas de Ouro Preto)
+vem do Climate-Data.org e está sob a **CC BY-NC 4.0**: https://creativecommons.org/licenses/by-nc/4.0/deed.pt_BR
+Crédito obrigatório, com link: "Clima Ouro Preto, por Climate-Data.org" (https://pt.climate-data.org/america-do-sul/brasil/minas-gerais/ouro-preto-765135/).
+O uso comercial desse arquivo depende de autorização do Climate-Data.org.
+
 ## 2. Textos, metodologia, relatório, ilustrações e desenho do painel: CC BY-NC-SA 4.0
 
 Os textos do painel, a descrição da metodologia (escolha, referências e avaliação dos indicadores), o relatório,
