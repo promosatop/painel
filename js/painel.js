@@ -188,7 +188,7 @@ document.querySelectorAll('nav.tabs button[data-v]').forEach(b=>b.addEventListen
 var NT=document.querySelector('.nav-toggle'),NAV=document.getElementById('mainNav');
 function navSync(){if(!NT)return;NAV.classList.remove('open');NT.setAttribute('aria-expanded','false');}
 if(NT){NT.addEventListener('click',function(){var o=NAV.classList.toggle('open');NT.setAttribute('aria-expanded',o?'true':'false');});}
-// ---- menus suspensos (Mapa, Análises, Temas, Soluções, Sobre) ----
+// ---- menus suspensos (Mapa, Temas, Análises, Soluções, Sobre) ----
 const MENUS=[...document.querySelectorAll('.tm')].map(t=>({b:t.querySelector('.tm-btn'),m:t.querySelector('.tm-menu')}));
 function temasClose(){MENUS.forEach(x=>{x.m.hidden=true;x.b.setAttribute('aria-expanded','false');});}
 function menuPos(x){if(window.innerWidth<=640)return;const r=x.b.getBoundingClientRect();x.m.style.left=Math.max(8,Math.min(r.left,window.innerWidth-x.m.offsetWidth-8))+'px';x.m.style.top=(r.bottom+2)+'px';}

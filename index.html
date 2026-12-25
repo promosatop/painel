@@ -69,19 +69,6 @@
       </div>
     </div>
     <div class="tm" role="none">
-      <button class="tm-btn" type="button" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" aria-controls="anMenu">Análises <span aria-hidden="true">▾</span></button>
-      <div class="tm-menu tm-desc" id="anMenu" role="menu" hidden>
-        <button role="menuitem" data-v="analises" data-n="Visão geral das análises" aria-selected="false">Visão geral<small>O que as análises mostram em conjunto</small></button>
-        <button role="menuitem" data-v="indicadores" data-n="Indicadores" aria-selected="false">Indicadores<small>Situação e tendência em todos os temas</small></button>
-        <button role="menuitem" data-v="avaliacao" data-n="Avaliação integrada" aria-selected="false">Avaliação integrada<small>Onde cinco metodologias concordam ou divergem</small></button>
-        <div class="tm-g" role="presentation">As lentes da avaliação</div>
-        <button role="menuitem" data-goto="av-ods">Metas dos ODS</button>
-        <button role="menuitem" data-goto="av-riqueza">Riqueza mineral</button>
-        <button role="menuitem" data-goto="av-vizinhos">Municípios parecidos</button>
-        <button role="menuitem" data-goto="av-donut">Pisos sociais e tetos ecológicos</button>
-      </div>
-    </div>
-    <div class="tm" role="none">
       <button class="tm-btn" type="button" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" aria-controls="tmMenu">Temas <span aria-hidden="true">▾</span></button>
       <div class="tm-menu tm-mega" id="tmMenu" role="menu" hidden>
         <div class="tm-col" role="presentation"><button type="button" class="tm-g" aria-expanded="false" disabled>Território</button>
@@ -117,6 +104,19 @@
           <button role="menuitem" data-v="diversificacao" aria-selected="false">Diversificação econômica</button>
           <button role="menuitem" data-v="financas" aria-selected="false">Finanças da Prefeitura</button>
         </div>
+      </div>
+    </div>
+    <div class="tm" role="none">
+      <button class="tm-btn" type="button" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" aria-controls="anMenu">Análises <span aria-hidden="true">▾</span></button>
+      <div class="tm-menu tm-desc" id="anMenu" role="menu" hidden>
+        <button role="menuitem" data-v="analises" data-n="Visão geral das análises" aria-selected="false">Visão geral<small>O que as análises mostram em conjunto</small></button>
+        <button role="menuitem" data-v="indicadores" data-n="Indicadores" aria-selected="false">Indicadores<small>Situação e tendência em todos os temas</small></button>
+        <button role="menuitem" data-v="avaliacao" data-n="Avaliação integrada" aria-selected="false">Avaliação integrada<small>Onde cinco metodologias concordam ou divergem</small></button>
+        <div class="tm-g" role="presentation">As lentes da avaliação</div>
+        <button role="menuitem" data-goto="av-ods">Metas dos ODS</button>
+        <button role="menuitem" data-goto="av-riqueza">Riqueza mineral</button>
+        <button role="menuitem" data-goto="av-vizinhos">Municípios parecidos</button>
+        <button role="menuitem" data-goto="av-donut">Pisos sociais e tetos ecológicos</button>
       </div>
     </div>
     <div class="tm" role="none">
@@ -2747,7 +2747,7 @@
 </div>
 
 <script src="js/temas-cores.js?v=21"></script>
-<script src="js/painel.js?v=25"></script>
+<script src="js/painel.js?v=26"></script>
 <script type="module">{const s=document.getElementById('v-mapa3d');let ok=false;const go=()=>{if(ok||!s.classList.contains('on'))return;ok=true;import('./js/maquete3d.js?v=17').then(m=>m.iniciar()).catch(e=>{const l=document.getElementById('m3Load');if(l)l.textContent='Não foi possível abrir a vista 3D neste navegador.';console.error(e);});};new MutationObserver(go).observe(s,{attributes:true,attributeFilter:['class']});go();}</script>
 <script src="js/mineracao.js?v=3"></script>
 <script src="js/licenciamento.js?v=1"></script>
