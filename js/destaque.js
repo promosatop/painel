@@ -105,7 +105,7 @@ function html(it,vivo){var dt=hoje().toLocaleDateString('pt-BR',{day:'numeric',m
  return '<div class="dq-top"><span class="dq-tag">'+(vivo?'⚠️ Agora em Ouro Preto':'Destaque do dia · '+dt)+'</span><span class="dq-tema">'+esc(NOMES[it.t]||'')+'</span></div>'+
   '<div class="dq-body"><div class="dq-vis'+(it.v.k==='img'?' img':'')+'">'+visual(it.v)+'</div><div class="dq-txt"><h4>'+esc(it.h)+'</h4><p>'+esc(it.p)+'</p><div class="dq-src">Fonte: '+esc(it.f)+'</div>'+
   '<div class="dq-acts">'+link+'<button type="button" class="dq-sh" id="dqSh">Compartilhar</button></div></div></div>';}
-function render(){var el=document.getElementById('destaque');if(!el)return;var it=VIVO||D[idx()];el.style.setProperty('--dq',cor(it.t));el.innerHTML=html(it,!!VIVO);}
+function render(){var el=document.getElementById('destaque');if(!el)return;var it=VIVO||D[idx()];el.className='dq tc-'+it.t;el.style.setProperty('--dq','var(--tc,'+cor(it.t)+')');el.innerHTML=html(it,!!VIVO);}
 document.addEventListener('click',function(e){if(!e.target.closest('#dqSh'))return;var it=VIVO||D[idx()],txt=it.h+' — PromoSAT-OP',url='https://promosatop.ufop.br/'+(it.href||('#'+it.go));
  if(navigator.share){navigator.share({title:'PromoSAT-OP',text:txt,url:url}).catch(function(){});}
  else{var b=e.target.closest('#dqSh');(navigator.clipboard?navigator.clipboard.writeText(txt+' '+url):Promise.reject()).then(function(){b.textContent='Link copiado ✓';setTimeout(function(){b.textContent='Compartilhar';},2500);}).catch(function(){window.open('https://wa.me/?text='+encodeURIComponent(txt+' '+url),'_blank','noopener');});}});

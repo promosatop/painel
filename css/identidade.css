@@ -98,3 +98,5 @@ section.view :is(.id-mata,.id-cor) h2.tc-h .tc-ic{color:#fdf4e0;background:rgba(
  .id-topo:not(.id-mata,.id-cor){background-color:var(--page)}
  .id-prancha{grid-template-columns:1fr;gap:16px;margin:18px 0}.id-prancha h3{font-size:24px}
 }
+/* telas estreitas: o título não quebra no meio da frase, então encolhe para caber no cartão */
+@media(max-width:389px){#v-resumo .pn-carta h2{font-size:calc((100vw - 64px)/10.2)}.pn-foto .pn-carta .pn-busca .pn-btn{padding-left:12px;padding-right:12px}.pn-foto .pn-carta .pn-busca input::placeholder{font-size:13px}}
