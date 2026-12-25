@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="css/patrimonio.css?v=1">
 <link rel="stylesheet" href="css/temas-partes.css?v=1">
 <link rel="stylesheet" href="css/clima.css?v=4">
-<link rel="stylesheet" href="css/identidade.css?v=5">
+<link rel="stylesheet" href="css/identidade.css?v=6">
 <link rel="stylesheet" href="css/mapa-cheio.css?v=5">
 <script type="importmap">{"imports":{"three":"./js/lib/three/three.module.js"}}</script>
 <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
@@ -165,11 +165,9 @@
     </div>
     <p class="pn-cred">O relevo de Ouro Preto e arredores em folhas de papel: cada cor é uma faixa de altitude, das mais baixas (escuras) às mais altas (claras). A linha branca é o limite do município. Dados: GEM-15 (Google, CC BY 4.0).</p>
    </div>
-    <div class="id-tres" role="group" aria-label="Três temas para começar">
-      <button type="button" class="id-pl id-agua" data-goto="bacias"><span><small>Rios e bacias</small><b>Para onde corre a água?</b></span></button>
-      <button type="button" class="id-pl id-mata" data-goto="vegetacao"><span><small>Vegetação</small><b>O que mudou na mata?</b></span></button>
-      <button type="button" class="id-pl id-minas" data-goto="arqueologia"><span><small>Arqueologia</small><b>O que o ouro deixou?</b></span></button>
-    </div>
+    <div class="id-tres" id="idTres" role="group" aria-label="Três perguntas para começar"></div>
+    <div class="id-mais"><p>Três perguntas por dia, de temas diferentes</p><button type="button" class="nt-b" data-idm="-1" aria-label="Três perguntas anteriores">‹</button><button type="button" class="nt-b" data-idm="1" aria-label="Outras três perguntas">›</button><span class="vh" id="idTresN" aria-live="polite"></span></div>
+    <script src="js/perguntas-inicio.js?v=1"></script>
     <div class="in-ent" role="group" aria-label="Por onde começar">
       <button type="button" id="pnFicha"><b>Consultar um endereço</b><span>Zoneamento, patrimônio, APP e risco no lugar</span></button>
       <button type="button" data-goto="bairros"><b>Conhecer um bairro</b><span>As fichas dos 40 bairros da sede</span></button>

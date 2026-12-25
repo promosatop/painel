@@ -19,3 +19,5 @@ Para refazer só alguns: `node scripts/identidade/gerar.js energia saude`.
 
 Os topos de `temas.js` são retratos de uma data. Quando o dado mudar, refaça a imagem e confira os números escritos na legenda, no `index.html`:
 energia (2025), saneamento (2025), segurança (2019 e 2025), qualidade de vida (contagem dos 12 indicadores), diversificação (2024), economia (2024), finanças (2015 a 2025), qualidade do ar (mês final), licenciamento (data da consulta) e espeleologia (total de cavidades).
+
+O Início usa estes mesmos desenhos nas três perguntas do dia (`js/perguntas-inicio.js`). Se mudar a pergunta (`.id-q`) ou o nome de um tema no `index.html`, mude também nessa lista. Tema novo: inclua a pergunta na lista, mantendo três por dia.
