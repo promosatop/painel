@@ -69,6 +69,19 @@ def testes():
     t("Urbanização", I, f"total: {br(total, 1)} ha",
       f"{br((zonas['Fora do zoneamento'] + zonas['ZPAM']) / total * 100)}% da nova área urbanizada",
       f"só {br((zonas['ZA1'] + zonas['ZA2']) / total * 100)}% da nova área urbanizada ficou nas zonas de adensamento")
+    ur = json.loads((RAIZ / "dados/urbanizacao.json").read_text(encoding="utf-8"))
+    um, mg = ur["municipio"], ur["minas"]
+    m0, m1 = um["mor"]["2010"], um["mor"]["2022"]
+    n0, n1, p0, p1 = sum(m0.values()), sum(m1.values()), um["pop"]["2010"], um["pop"]["2022"]
+    sede = next(d for d in ur["distritos"] if d["nome"] == "Sede")
+    t("Urbanização", I, f"As moradias aumentaram {br((n1 / n0 - 1) * 100)}%, e os moradores, {br((p1 / p0 - 1) * 100)}%",
+      f"de {br(n0)} para {br(n1)} moradias e de {br(p0)} para {br(p1)} moradores",
+      f"São {br(m1['ocasional'] / n1 * 100)}% das moradias em Ouro Preto e {br(mg['ocasional_pct'])}% em Minas Gerais",
+      f"eram cerca de {br(p0 / m0['ocupado'], 1)} moradores por moradia ocupada em 2010 e são {br(p1 / m1['ocupado'], 1)} em 2022",
+      f"{br(um['condicao']['propria'])}% das moradias ocupadas são próprias e {br(um['condicao']['alugada'])}% são alugadas",
+      f"({br(mg['condicao']['propria'])}% e {br(mg['condicao']['alugada'])}%)",
+      f"Em cada 10 moradias da área urbana, {br((100 - um['rua']['calcada']) / 10)} ficam em rua sem calçada",
+      f"Na Sede, {br(sede['rua']['via'][1] + sede['rua']['via'][2])}% das moradias ficam em rua onde não passa caminhão nem ônibus")
     fogo = {int(r["ano"]): float(r["area_queimada_ha"]) for r in op(ler("area_queimada"))}
     rec = [v for a, v in fogo.items() if a >= 2015]
     t("Riscos", I, f"Média de {br(sum(rec) / len(rec))} ha por ano desde 2015", f"2024 teve {br(fogo[2024])} ha queimados")
