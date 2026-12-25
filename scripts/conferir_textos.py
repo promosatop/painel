@@ -189,6 +189,14 @@ def testes():
     altos = sum(r in ("R3", "R4") for r in pmr)
     t("Riscos", I, f"pessoas em {altos} setores de risco geológico alto ou muito alto", f"{len(pmr)}setores de risco médio a muito alto",
       f"Em {br(10 * altos / len(pmr))} de cada 10 setores, o risco é alto ou muito alto")
+    # patrimônio
+    pa = json.loads((RAIZ / "dados/patrimonio.json").read_text(encoding="utf-8"))
+    dentro, total = (sum(v[i] for v in pa["risco"].values()) for i in (0, 1))
+    quatro = ["", "um", "dois", "três", "quatro", "cinco", "seis"][round(10 * pa["federal"]["pessoas"] / pa["municipio_pessoas"])]
+    t("Patrimônio", I, f"{dentro} dos {total} setores de risco estão na área tombada", f"Um dos {dentro} setores está só em parte",
+      f"A Unesco informa {br(pa['amortecimento_ha'], 1)} hectares", f"cerca de {quatro} em cada dez moradores do município vivem na área tombada")
+    reg = sum(r["protecao"] == "registrado" for r in ler("patrimonio_bens_distritos"))
+    t("Patrimônio", I, f"estes dois últimos e os {['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito'][reg]} dos distritos")
     return T
 
 
