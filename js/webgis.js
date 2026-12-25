@@ -2,7 +2,7 @@
 (function(){
 var IDE='https://geoserver.meioambiente.mg.gov.br/IDE/wms';
 var X0=611417.6557,Y1=7770041.8566;
-var REL=[],UCM=null,MAP=null,LOADED=false,ACTIVE={},GEO=null,ZON=null,LEG=null,BASES={},CURBASE=null;
+var REL=[],UCM=null,MAP=null,LOADED=false,ACTIVE={},GEO=null,ZON=null,LEG=null,BASES={},CURBASE=null,GOO=null;
 var ZCOR={ZPAM:'#2e7d32',ZPE:'#7b1fa2',ZA1:'#c62828',ZA2:'#ef6c00',ZAR1:'#f9a825',ZAR2:'#fdd835',ZAR3:'#fff59d',ZDE:'#5d4037',ZIE:'#1565c0',ZIM:'#6d4c41'};
 var ZNOME={ZPAM:'Zona de Proteção Ambiental',ZPE:'Zona de Proteção Especial',ZA1:'Zona de Adensamento 1',ZA2:'Zona de Adensamento 2',ZAR1:'Zona de Adensamento Restrito 1',ZAR2:'Zona de Adensamento Restrito 2',ZAR3:'Zona de Adensamento Restrito 3',ZDE:'Zona de Desenvolvimento Educacional',ZIE:'Zona de Intervenção Especial',ZIM:'Zona de Interesse Mineral'};
 var MBC={3:'Formação florestal',4:'Formação savânica',5:'Mangue',6:'Floresta alagável',9:'Silvicultura',11:'Campo alagado e área pantanosa',12:'Formação campestre',15:'Pastagem',19:'Lavoura temporária',20:'Cana',21:'Mosaico de usos',23:'Praia, duna e areal',24:'Área urbanizada',25:'Outras áreas não vegetadas',29:'Afloramento rochoso',30:'Mineração',31:'Aquicultura',33:'Rio, lago e oceano',35:'Dendê',36:'Lavoura perene',39:'Soja',40:'Arroz',41:'Outras lavouras temporárias',46:'Café',47:'Citrus',48:'Outras lavouras perenes',49:'Restinga arbórea',50:'Restinga herbácea',62:'Algodão',75:'Usina fotovoltaica'};
@@ -518,7 +518,7 @@ function nomesDis(){if(!MAP||!GEO)return;if(!DNOM){DNOM=[];fetch('assets/maquete
 function abertura(){if(!noSat()||!window.matchMedia||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var m=document.getElementById('wgMap');
  m.querySelectorAll('.wg-l-lim').forEach(function(p){p.setAttribute('pathLength','1');});m.classList.add('wg-intro');
  var fim=function(){m.classList.remove('wg-intro');MAP.off('zoomstart',fim);};MAP.on('zoomstart',fim);setTimeout(fim,3400);}
-function setBase(n){if(CURBASE)MAP.removeLayer(CURBASE);CURBASE=BASES[n].addTo(MAP);CURBASE.bringToBack();if(ACTIVE.mask&&ACTIVE.mask.setStyle)ACTIVE.mask.setStyle(veu());satEst();document.querySelectorAll('#wgBases button').forEach(function(b){b.classList.toggle('on',b.textContent===n);});writeHash();}
+function setBase(n){if(CURBASE)MAP.removeLayer(CURBASE);CURBASE=BASES[n].addTo(MAP);CURBASE.bringToBack();if(ACTIVE.mask&&ACTIVE.mask.setStyle)ACTIVE.mask.setStyle(veu());satEst();document.querySelectorAll('#wgBases button').forEach(function(b){b.classList.toggle('on',b.textContent===n);});if(GOO)GOO.ver();writeHash();}
 /* troca 2D <-> 3D: as duas vistas compartilham centro e escala por window.PSVista */
 function vistaPub(){if(!MAP||!MAP.getSize().x||!document.getElementById('v-mapa').classList.contains('on'))return;var c=MAP.getCenter(),z=MAP.getSize();window.PSVista={src:'2d',t:Date.now(),lat:c.lat,lng:c.lng,z:MAP.getZoom(),h:z.y,w:z.x};}
 function vista3d(){var v=window.PSVista;if(!MAP||!v||v.src!=='3d'||v.t<=(FX.v3t||0))return;FX.v3t=v.t;MAP.setView([v.lat,v.lng],Math.max(9,Math.min(18,v.z)),{animate:false});}
@@ -538,6 +538,7 @@ function init(){
   window.L.control.scale({imperial:false}).addTo(MAP);
   LEG=document.getElementById('wgLeg');window.L.DomEvent.disableScrollPropagation(LEG);window.L.DomEvent.disableClickPropagation(LEG);
   bases();
+  if(window.PSGoogle2d){GOO=PSGoogle2d(MAP,{pode:function(){return noSat()&&!em3d()&&!SW.on&&!CMP.on;},esri:function(){return BASES['Satélite'];}});GOO.ver();document.addEventListener('psmapa',function(){setTimeout(GOO.ver,60);});}
   GRUPOS.forEach(function(g){g.c.forEach(function(L){if(L.on)toggle(L,true);});});
   MAP.on('click',featureInfo);
   host.addEventListener('change',function(e){var t=e.target;
@@ -612,7 +613,7 @@ function cenLayer(k,map){var g=window.L.featureGroup();cenData().then(function(D
  LIVE[k]=Object.keys(D.t).length;legend();});
  return g;}
 function cenLeg(k){var c=CENC[k];return '<b>'+c.t+'</b>'+c.lab.map(function(t,i){return '<div><span class="wg-sw" style="background:'+c.cor[i]+'"></span>'+t+'</div>';}).join('')+'<div><span class="wg-sw" style="background:#cfcfcf"></span>sem dado</div><div class="sub" style="font-size:12px">Por setor censitário. Fonte: IBGE, Censo 2022</div>'+(CMP.on?'':'<button type="button" class="wg-btn" data-cmp="1" style="margin-top:4px">Ver renda e cor ou raça lado a lado</button>');}
-function cmpSet(on){if(on===CMP.on)return;CMP.on=on;var w=document.querySelector('.wg-mapw');
+function cmpSet(on){if(on===CMP.on)return;CMP.on=on;if(GOO)GOO.ver();var w=document.querySelector('.wg-mapw');
  if(on){['neg'].forEach(function(id){if(ACTIVE[id])toggle(findL(id),false);var cb=document.querySelector('[data-l="'+id+'"]');if(cb)cb.checked=false;});
   if(!ACTIVE.ren){toggle(findL('ren'),true);var cb=document.querySelector('[data-l="ren"]');if(cb)cb.checked=true;}
   w.classList.add('cmp');var d=document.createElement('div');d.id='wgMap2';d.setAttribute('role','region');d.setAttribute('aria-label','Mapa da população negra, ao lado do mapa da renda');w.appendChild(d);
@@ -946,7 +947,7 @@ function eox(y){var l=y==='2016'?'s2cloudless_3857':'s2cloudless-'+y+'_3857';ret
 function swClip(){if(!SW.on)return;var sz=MAP.getSize(),nw=MAP.containerPointToLayerPoint([0,0]),se=MAP.containerPointToLayerPoint(sz),x=nw.x+sz.x*SW.pos;
  MAP.getPane('swA').style.clip='rect('+nw.y+'px,'+x+'px,'+se.y+'px,'+nw.x+'px)';MAP.getPane('swB').style.clip='rect('+nw.y+'px,'+se.x+'px,'+se.y+'px,'+x+'px)';
  var ln=document.querySelector('.wg-swline');if(ln)ln.style.left=(SW.pos*100)+'%';}
-function swSet(on){SW.on=on;var bt=document.getElementById('wgSwipe');if(bt)bt.classList.toggle('on',on);var ui=document.querySelector('.wg-swui');
+function swSet(on){SW.on=on;if(GOO)GOO.ver();var bt=document.getElementById('wgSwipe');if(bt)bt.classList.toggle('on',on);var ui=document.querySelector('.wg-swui');
  if(SW.la){MAP.removeLayer(SW.la);MAP.removeLayer(SW.lb);SW.la=SW.lb=null;}if(ui)ui.remove();
  if(on){var anos=swAnos();if(anos.indexOf(SW.a)<0)SW.a=anos[0];if(anos.indexOf(SW.b)<0)SW.b=anos[anos.length-1];var zmax=SW.src==='esri'?18:16;if(MAP.getZoom()>zmax)MAP.setZoom(zmax);if(!MAP.getPane('swA')){MAP.createPane('swA').style.zIndex=250;MAP.createPane('swB').style.zIndex=250;}
   SW.la=swLayer(SW.a);SW.la.options.pane='swA';SW.la.addTo(MAP);SW.lb=swLayer(SW.b);SW.lb.options.pane='swB';SW.lb.addTo(MAP);
