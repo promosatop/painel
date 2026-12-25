@@ -176,6 +176,15 @@ def testes():
         if r:
             t("Saneamento", I, trecho.format(br(r["Ouro Preto"], 1)))
 
+    lx = {r["indicador"]: float(r["valor"]) for r in ler("residuos")}
+    total, rec = lx["Lixo coletado"], lx["Material reciclável recuperado"]
+    t("Saneamento", I, f"{br(total / 365)} toneladas por dia", f"recolheu {br(lx['Coleta seletiva'])} toneladas, e {br(rec, 1)} foram recuperadas",
+      f"De cada 100 quilos de lixo, menos de {int(rec / total * 100) + 1} são reciclados")
+    er = {r["grupo"]: r for r in ler("saneamento_cor_renda")}
+    pc = lambda g, c: br(int(er[g][c]) / int(er[g]["domicilios"]) * 100)
+    t("Desigualdade", I, f"{pc('1', 'esgoto_rede')}% das moradias têm rede de esgoto ou de chuva, e {pc('1', 'esgoto_vala_ou_rio')}% lançam",
+      f"Nos de maior renda, são {pc('5', 'esgoto_rede')}% e {pc('5', 'esgoto_vala_ou_rio')}%")
+
     # indicações e biodiversidade
     ic = ler("indicacoes_bairros")
     t("Soluções", D, f"de {br(sum(int(r['indicacoes']) for r in ic))} indicações.")

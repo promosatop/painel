@@ -19,7 +19,17 @@ function tile(v,l,r){return '<div class="tile"><div class="v">'+v+'</div><div cl
 function comp(a,b){var d=(a-b)/b*100;return Math.abs(d)<5?'parecida com a de':(d<0?'abaixo da de':'acima da de');}
 function ultimo(D,ind,loc,por,k){var A=anosDe(D,ind);for(var i=A.length-1;i>=0;i--){var t=taxa(D,ind,loc,A[i],por,k);if(t!=null)return {a:A[i],t:t};}return null;}
 
-function saude(){get('dados/saude.csv').then(function(T){var D=idx(T);if(!T.length)return;
+/* Dengue: casos prováveis por ano (scripts/gerar_saneamento.py dengue) */
+function dengue(){get('dados/dengue.csv').then(function(T){
+ var O=T.filter(function(r){return r.local==='Ouro Preto';}),mx=O.reduce(function(a,b){return +b.casos_provaveis>+a.casos_provaveis?b:a;}),M=T.find(function(r){return r.ano===mx.ano&&r.local==='Minas Gerais';});
+ var resto=O.reduce(function(a,r){return a+(r===mx?0:+r.casos_provaveis);},0),por=function(r){return nf(r.casos_provaveis/r.populacao*1e3,0);};
+ document.getElementById('dgTx').innerHTML='Em '+mx.ano+', foram <b>'+nf(+mx.casos_provaveis,0)+'</b> casos prováveis entre moradores de Ouro Preto. Em todos os outros anos desde '+O[0].ano+', somados, foram '+nf(resto,0)+'. A epidemia de '+mx.ano+' atingiu '+por(mx)+' em cada mil moradores daqui e '+por(M)+' em cada mil em Minas.';
+ hbar('cSaDen',{items:O.map(function(r){return {label:r.ano+(r.situacao?' (parcial)':''),v:+r.casos_provaveis,color:r===mx?'--s1':'--axis'};}),fmt:function(d){return nf(d.v,0);},tip:function(d){return '<b>'+d.label+'</b><br>'+nf(d.v,0)+' casos prováveis';}});
+ var L=LOC.map(function(l){return l[0];}),A=O.map(function(r){return r.ano;});
+ TABLES.cSaDen=function(){return tableHTML(['Ano'].concat(L),A.map(function(a){return [a].concat(L.map(function(l){return nf(+T.find(function(r){return r.ano===a&&r.local===l;}).casos_provaveis,0);}));}));};
+});}
+
+function saude(){dengue();get('dados/saude.csv').then(function(T){var D=idx(T);if(!T.length)return;
  hbar('cSaMi',{items:[{label:'2018–2020',v:15.0,color:'--axis'},{label:'2023–2025',v:10.2,color:'--s1'},{label:'Meta estadual (até)',v:11.1,color:'--text-secondary'}],fmt:function(d){return nf(d.v,1);}});
  graf('cSaDcnt',D,'mortalidade_prematura_dcnt',1e5,3,0);
  graf('cSaDrsai',D,'internacoes_drsai',1e4,1,1);
@@ -48,6 +58,10 @@ function seguranca(){get('dados/seguranca.csv').then(function(T){var D=idx(T);if
  graf('cSgCv',D,'crimes_violentos',1e5,1,0);
  graf('cSgHom',D,'homicidios_sejusp',1e5,3,1);
  graf('cSgTran',D,'mortes_transito',1e5,3,1);
+ var tA=D['mortes_transito|Ouro Preto'];
+ var tK=Object.keys(tA).sort(),tU=tK[tK.length-1],tM=tK.reduce(function(a,b){return tA[b].v>tA[a].v?b:a;});
+ document.getElementById('sgTrTx').textContent='Moradores de Ouro Preto que morreram em acidentes de transporte.'+(tM!==tU?' O pior ano foi '+tM+', com '+tA[tM].v+' mortes. Em '+tU+', foram '+tA[tU].v+'.':'');
+ hbar('cSgTrN',{items:tK.map(function(a){return {label:a,v:tA[a].v};}),fmt:function(d){return nf(d.v,0);},tip:function(d){return '<b>'+d.label+'</b><br>'+nf(d.v,0)+' mortes';}});
  graf('cSgVd',D,'violencia_domestica_vitimas',1e5,1,0);
  var cv=ultimo(D,'crimes_violentos','Ouro Preto',1e5,1),cvA=anosDe(D,'crimes_violentos')[0],cv0=taxa(D,'crimes_violentos','Ouro Preto',cvA,1e5,1),cvmg=taxa(D,'crimes_violentos','Minas Gerais',cv.a,1e5,1),cvn=casos(D,'crimes_violentos','Ouro Preto',cv.a,1);
  var h=ultimo(D,'homicidios_sejusp','Ouro Preto',1e5,3),hmg=taxa(D,'homicidios_sejusp','Minas Gerais',h.a,1e5,3),hn=casos(D,'homicidios_sejusp','Ouro Preto',h.a,3);
