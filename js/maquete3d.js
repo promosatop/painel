@@ -5,7 +5,8 @@ import * as THREE from 'three';
 import {OrbitControls} from './lib/three/OrbitControls.js';
 import {criarGota} from './gota3d.js?v=1';
 import {criarEspelho} from './camadas3d.js?v=1';
-import {criarPerto} from './satelite3d.js?v=1';
+import {criarPerto,mapaGeral} from './satelite3d.js?v=2';
+const RUAS='https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 import {Line2} from './lib/three/lines/Line2.js';
 import {LineGeometry} from './lib/three/lines/LineGeometry.js';
 import {LineMaterial} from './lib/three/lines/LineMaterial.js';
@@ -17,11 +18,13 @@ const $=id=>document.getElementById(id);
 
 const sw=(c,t)=>`<li><span class="m3-sw" style="background:${c}"></span>${t}</li>`, ln=(c,t,x='')=>`<li><span class="m3-ln" style="border-color:${c};${x}"></span>${t}</li>`;
 const FLEG={ // legenda compacta sobre o mapa
+ ruas:['Ruas',''],
  relevo:['Altitude',`<div class="m3-bar" style="background:linear-gradient(90deg,#ffffe9,#feeeb0,#fec663,#f28c3b,#c25f29,#7d462b)"></div><div class="m3-ends"><span>600 m</span><span>1.950 m</span></div>`],
  declividade:['Declividade',`<ul>${[['#edf8e9','Plano, 0–3%'],['#c7e9c0','Suave, 3–8%'],['#ffeda0','Ondulado, 8–20%'],['#fdae61','Forte, 20–45%'],['#d73027','Montanhoso, 45–75%'],['#67000d','Escarpado, >75%']].map(([c,t])=>sw(c,t)).join('')}</ul>`],
  bacias:['Bacias',`<ul>${sw('#78aad7','São Francisco')}${sw('#78c8a0','Doce')}</ul>`],
  subbacias:['Sub-bacias',''], neutro:['Relevo neutro','']};
 const LEG={
+ ruas:'Ruas, estradas e nomes do OpenStreetMap. Aproxime para ver mais detalhes.',
  relevo:`<div class="m3-bar" style="background:linear-gradient(90deg,#ffffe9,#feeeb0,#fec663,#f28c3b,#c25f29,#7d462b)"></div><div class="m3-ends"><span>600 m</span><span>1.150 m</span><span>1.950 m</span></div>`,
  declividade:`<ul>${[['#edf8e9','Plano (0 a 3%)'],['#c7e9c0','Suave ondulado (3 a 8%)'],['#ffeda0','Ondulado (8 a 20%)'],['#fdae61','Forte ondulado (20 a 45%)'],['#d73027','Montanhoso (45 a 75%)'],['#67000d','Escarpado (acima de 75%)']].map(([c,t])=>`<li><span class="m3-sw" style="background:${c}"></span>${t}</li>`).join('')}</ul><p>Classes de relevo da Embrapa.</p>`,
  bacias:`<ul><li><span class="m3-sw" style="background:#78aad7"></span>Bacia do rio São Francisco (rio das Velhas)</li><li><span class="m3-sw" style="background:#78c8a0"></span>Bacia do rio Doce</li></ul><p>A chuva de um lado da divisa segue para o São Francisco; a do outro, para o rio Doce.</p>`,
@@ -129,7 +132,7 @@ export async function iniciar(){
  new MutationObserver(()=>{$('m3RoBox').hidden=false;}).observe($('m3Readout'),{childList:true,characterData:true,subtree:true});
 
  // composição das imagens: fundo + camadas por cima
- const on=CL.map(()=>true); let ano='2025', fundo='neutro';
+ const on=CL.map(()=>true); let ano='2025', fundo='neutro', geral=null;
  const cache={}, dataCache={};
  const img=async u=>cache[u]||(cache[u]=await createImageBitmap(await (await fetch(P+u)).blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'}));
  const data=async u=>{ if(dataCache[u])return dataCache[u]; const b=await img(u); const c=document.createElement('canvas'); c.width=b.width; c.height=b.height; const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(b,0,0); return dataCache[u]=x.getImageData(0,0,b.width,b.height).data;};
@@ -256,7 +259,8 @@ export async function iniciar(){
  async function paint(){ const my=++job; ro.textContent='Montando as camadas…';
   // o fundo e as camadas podem mudar enquanto as imagens baixam: guarda o que valia ao começar
   const cores=chk('m3_uso')||chk('m3_urb'), sobre=OV.filter(o=>chk('m3'+o.slice(1)));
-  const fim=await img('f_'+fundo+'.jpg'); for(const o of sobre)await img(o+'.png');
+  let ruas=null; if(fundo==='ruas'){try{ruas=await (geral||(geral=mapaGeral({url:RUAS,M,w:tc.width,h:tc.height,ll2utm})));}catch(e){geral=null; if(my!==job)return; $('m3Leg').textContent='O mapa de ruas não respondeu. Tente de novo mais tarde.';} if(my!==job)return;}
+  const fim=ruas||await img('f_'+(fundo==='ruas'?'neutro':fundo)+'.jpg'); for(const o of sobre)await img(o+'.png');
   if(cores)await Promise.all(USO.map(data));
   if(my!==job)return;
   // fora da moldura das bacias, o mesmo relevo do entorno; dentro, o fundo escolhido
@@ -266,7 +270,7 @@ export async function iniciar(){
    const md=mcx.getImageData(0,0,mc.width,mc.height); for(let k=0;k<md.data.length;k+=4){md.data[k+3]=md.data[k]>200?255:0;} mcx.putImageData(md,0,0); mask=mc;}
   tcx.drawImage(eim,(M.x0-E.x0)/100,(E.y1-M.y1)/100,(M.x1-M.x0)/100,(M.y1-M.y0)/100,0,0,tc.width,tc.height);
   fcx.globalCompositeOperation='copy'; fcx.drawImage(fim,0,0); fcx.globalCompositeOperation='destination-in'; fcx.drawImage(mask,0,0,fc.width,fc.height);
-  tcx.drawImage(fc,0,0);
+  tcx.drawImage(fc,0,0); if(ruas)tcx.drawImage(ruas,0,0);
   // satélite por cima do fundo, com a opacidade escolhida (dentro e no entorno)
   const sa=chk('m3Sat')?+$('m3SatOp').value/100:0;
   if(sa>0){const si=await img('cbers/base30.jpg'); if(my!==job)return; tcx.globalAlpha=sa; tcx.drawImage(si,0,0,tc.width,tc.height); tcx.globalAlpha=1;}
@@ -399,7 +403,9 @@ export async function iniciar(){
    return;}
   const sb=subDe(M.x0+i*M.res,M.y1-j*M.res), Xc=M.x0+hit.uv.x*(M.W-1)*M.res, Yc=M.y1-(1-hit.uv.y)*(M.H-1)*M.res; ro.textContent=`Altitude neste ponto: cerca de ${Math.round(zat(i,j)).toLocaleString('pt-BR')} m (GEM-15, média em células de 60 m)`+(sb?` · ${sb}`:'')+corPerto(Xc,Yc)+ucDe(Xc,Yc); acao=[Xc,Yc];});
  // satélite mais nítido ao chegar perto (só com chave): ver js/satelite.js e js/satelite3d.js
- const PERTO=criarPerto({THREE,grp,ren,cam,M,gp,gn,nx,ny,cellM,wx,wz,zM,utm2ll,ll2utm});
+ const blocosDe=o=>criarPerto({THREE,grp,ren,cam,M,gp,gn,nx,ny,cellM,wx,wz,zM,utm2ll,ll2utm,...o});
+ const PERTO=blocosDe({url:window.PSSat&&PSSat.url,zMin:16,z1:18,topo:1.7,fino:true}), VIAS=blocosDe({url:RUAS,zMin:13,z1:18,topo:26});
+ const cred=t=>{const c=$('m3Cred'); if(c.dataset.t===t)return; c.dataset.t=t; c.hidden=!t; c.textContent=t;};
  // camadas do painel único (js/webgis.js) aplicadas sobre o relevo: ver js/camadas3d.js
  const ESP=criarEspelho({THREE,g,grp,ren,cam,ctl,view,M,Wm:(M.W-1)*M.res,Hm:(M.H-1)*M.res,wx,wz,zM,ex:()=>ex,ll2utm,utm2ll,dentroPol,aviso:t=>{ro.textContent=t;}});
  const PARES=[['lim','m3_limite'],['rv','m3_rios'],['bac','m3_subbacias']]; let pend=null, estreou=false;
@@ -481,7 +487,7 @@ export async function iniciar(){
   if(d15){d15.visible=fundo==='declividade'; if(d15U)d15U.sa.value=satA();}
   { const f=view.clientWidth<600?0.6:1; rioC[0].forEach(o=>o.visible=dd<45*f); rioC[1].forEach(o=>o.visible=dd<(f<1?100:58)); } // córregos pequenos aparecem ao aproximar
   fog.near=Math.max(48,dd*0.85); fog.far=Math.max(118,dd*1.75); ceu.position.copy(cam.position);
-  const tn=performance.now(); if(tn-tick>250){tick=tn; escolher(); $('m3Cred').hidden=!PERTO.quadro(satA(),ex); ESP.quadro(dd);} ren.render(scene,cam);
+  const tn=performance.now(); if(tn-tick>250){tick=tn; escolher(); const comSat=PERTO.quadro(satA(),ex), ruas=fundo==='ruas'; VIAS.quadro(ruas&&!satCobre()?1:0,ex); cred(comSat?PSSat.credito:ruas&&!satCobre()?'© colaboradores do OpenStreetMap':''); ESP.quadro(dd);} ren.render(scene,cam);
   if(agOn.size){const w=ren.domElement.clientWidth,h=ren.domElement.clientHeight;
    for(const o of pins){if(!agOn.has(o.c))continue; v3.copy(o.v); v3.y*=ex; v3.project(cam); const vis=v3.z<1&&Math.abs(v3.x)<1.02&&Math.abs(v3.y)<1.02;
     o.d.style.display=vis?'':'none'; if(vis){o.d.style.left=((v3.x+1)/2*w)+'px'; o.d.style.top=((1-v3.y)/2*h)+'px';}}}
