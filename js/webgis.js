@@ -478,12 +478,18 @@ function featureInfo(e){if(MS.on)return;
   pop.setContent('<div class="wg-pop">'+fb0+(ACTIVE.rv?'<div class="wg-rvp">'+rvH+'</div>':'')+(h||'Nenhum dado das camadas ligadas neste ponto.')+'</div>');});
 }
 function bases(){
+ var SAT0='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
  var defs=[['Mapa claro','https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}','Mapa base © Esri, HERE, Garmin, © OpenStreetMap'],
-  ['Satélite','https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}','Imagens © Esri, Maxar, Earthstar Geographics'],
+  ['Satélite',PSSat.url||SAT0,PSSat.credito],
   ['Ruas','https://tile.openstreetmap.org/{z}/{x}/{y}.png','© colaboradores do OpenStreetMap'],
   ['Relevo','https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png','© OpenStreetMap, SRTM, © OpenTopoMap (CC-BY-SA)']];
  var box=document.getElementById('wgBases');
- defs.forEach(function(d,i){BASES[d[0]]=window.L.tileLayer(d[1],{attribution:d[2],maxZoom:20,maxNativeZoom:[16,18,19,17][i]});var bt=document.createElement('button');bt.textContent=d[0];bt.onclick=function(){setBase(d[0]);};box.appendChild(bt);});
+ // telas de alta densidade: o satélite vem um nível mais fino, em blocos com metade do tamanho (só com a chave de js/satelite.js)
+ var fino=PSSat.url&&window.L.Browser.retina;
+ defs.forEach(function(d,i){var op={attribution:d[2],maxZoom:20,maxNativeZoom:[16,18,19,17][i]};if(i===1&&fino){op.tileSize=128;op.zoomOffset=1;op.maxNativeZoom=17;}BASES[d[0]]=window.L.tileLayer(d[1],op);
+  // chave vencida ou cota do mês esgotada: volta ao serviço sem chave
+  if(i===1&&PSSat.url){var ok=0,er=0,b=BASES[d[0]];b.on('tileload',function(){ok++;});b.on('tileerror',function(){if(++er<4||ok||b._volta)return;b._volta=1;Object.assign(b.options,{tileSize:256,zoomOffset:0,maxNativeZoom:18});b.setUrl(SAT0);});}
+  var bt=document.createElement('button');bt.textContent=d[0];bt.onclick=function(){setBase(d[0]);};box.appendChild(bt);});
  setBase('Satélite');
 }
 // fora do município: véu claro nos mapas desenhados e escuro, mais leve, sobre o satélite

@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import {OrbitControls} from './lib/three/OrbitControls.js';
 import {criarGota} from './gota3d.js?v=1';
 import {criarEspelho} from './camadas3d.js?v=1';
+import {criarPerto} from './satelite3d.js?v=1';
 import {Line2} from './lib/three/lines/Line2.js';
 import {LineGeometry} from './lib/three/lines/LineGeometry.js';
 import {LineMaterial} from './lib/three/lines/LineMaterial.js';
@@ -397,6 +398,8 @@ export async function iniciar(){
    else{pfMarca(P2[0],P2[1],'B'); perfil(pA,P2); perfModo(false); $('m3PerfB').setAttribute('aria-pressed',false); ro.textContent='Perfil pronto. Para medir outro, toque de novo no botão do perfil.';}
    return;}
   const sb=subDe(M.x0+i*M.res,M.y1-j*M.res), Xc=M.x0+hit.uv.x*(M.W-1)*M.res, Yc=M.y1-(1-hit.uv.y)*(M.H-1)*M.res; ro.textContent=`Altitude neste ponto: cerca de ${Math.round(zat(i,j)).toLocaleString('pt-BR')} m (GEM-15, média em células de 60 m)`+(sb?` · ${sb}`:'')+corPerto(Xc,Yc)+ucDe(Xc,Yc); acao=[Xc,Yc];});
+ // satélite mais nítido ao chegar perto (só com chave): ver js/satelite.js e js/satelite3d.js
+ const PERTO=criarPerto({THREE,grp,ren,cam,M,gp,gn,nx,ny,cellM,wx,wz,zM,utm2ll,ll2utm});
  // camadas do painel único (js/webgis.js) aplicadas sobre o relevo: ver js/camadas3d.js
  const ESP=criarEspelho({THREE,g,grp,ren,cam,ctl,view,M,Wm:(M.W-1)*M.res,Hm:(M.H-1)*M.res,wx,wz,zM,ex:()=>ex,ll2utm,utm2ll,dentroPol,aviso:t=>{ro.textContent=t;}});
  const PARES=[['lim','m3_limite'],['rv','m3_rios'],['bac','m3_subbacias']]; let pend=null, estreou=false;
@@ -478,7 +481,7 @@ export async function iniciar(){
   if(d15){d15.visible=fundo==='declividade'; if(d15U)d15U.sa.value=satA();}
   { const f=view.clientWidth<600?0.6:1; rioC[0].forEach(o=>o.visible=dd<45*f); rioC[1].forEach(o=>o.visible=dd<(f<1?100:58)); } // córregos pequenos aparecem ao aproximar
   fog.near=Math.max(48,dd*0.85); fog.far=Math.max(118,dd*1.75); ceu.position.copy(cam.position);
-  const tn=performance.now(); if(tn-tick>250){tick=tn; escolher(); ESP.quadro(dd);} ren.render(scene,cam);
+  const tn=performance.now(); if(tn-tick>250){tick=tn; escolher(); $('m3Cred').hidden=!PERTO.quadro(satA(),ex); ESP.quadro(dd);} ren.render(scene,cam);
   if(agOn.size){const w=ren.domElement.clientWidth,h=ren.domElement.clientHeight;
    for(const o of pins){if(!agOn.has(o.c))continue; v3.copy(o.v); v3.y*=ex; v3.project(cam); const vis=v3.z<1&&Math.abs(v3.x)<1.02&&Math.abs(v3.y)<1.02;
     o.d.style.display=vis?'':'none'; if(vis){o.d.style.left=((v3.x+1)/2*w)+'px'; o.d.style.top=((1-v3.y)/2*h)+'px';}}}
