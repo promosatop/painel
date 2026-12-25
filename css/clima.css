@@ -18,7 +18,8 @@
 .cl-lug{list-style:none;counter-reset:l;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
 .cl-fo,.cl-fo a{font-size:13px;color:var(--text-secondary)}
 .cl-lug li{counter-increment:l}.cl-lug b{font:600 18px/1.25 var(--serifa)}.cl-lug b::before{content:counter(l) ". "}.cl-lug p{margin:4px 0 0}
-#v-clima .grid.g2>.card>p:not(.fig-h,.sub){margin:0 0 10px}#v-clima .grid.g2 .fig-h{font-size:22px}.cl-fo{margin:-6px 0 16px}.cl-av p{margin:0}
+#v-clima .grid.g2>.card>p:not(.fig-h,.sub){margin:0 0 10px}#v-clima .grid.g2 .fig-h{font-size:22px}.cl-fo{margin:-6px 0 16px}.cl-av{background:#17384c;color:#fdf4e0;padding:22px 26px;margin:0 0 22px}section.view .cl-av h3{font:600 26px/1.2 var(--serifa);color:inherit;margin:0 0 8px}.cl-av p{margin:0 0 8px;max-width:78ch}.cl-av p:last-child{margin:0}.cl-av .linkbtn{color:#ffd79a;font-size:inherit}
+section.view .cl-h{font:600 20px/1.25 var(--serifa);margin:0 0 10px}.cl-fo+.cl-h{margin-top:26px}.cl-ob{margin:0 0 14px;max-width:78ch}
 @media(max-width:760px){.nb-v{height:58svh;min-height:340px}.nb-c{position:static;width:auto;box-shadow:none;padding:16px 0 4px;background:none}.nb-c [aria-live]{min-height:236px}
  .cl-lug{grid-template-columns:minmax(0,1fr);gap:14px}.cl-corte svg{height:220px}.cl-n{font-size:12px}}
 #cl-casa .card>.fig-h{font-size:26px;margin:0 0 6px}
