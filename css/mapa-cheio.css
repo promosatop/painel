@@ -171,3 +171,16 @@ body:not(.mp-em3d) .mp-3d,body.mp-em3d .mp-2d{display:none}
 .m3-cred{position:absolute;right:0;bottom:0;z-index:5;padding:2px 6px;font-size:12px;line-height:1.3;background:rgba(255,255,255,.8);color:#1c1b19;pointer-events:none}
 .m3-cred[hidden]{display:none}
 .m3-cred:not([hidden])~.m3-nav{margin-bottom:16px}
+
+/* imagem do Google no 2D de perto: o logotipo e os créditos precisam ficar inteiros e à vista */
+.ps-goo #wgMap .leaflet-control-scale{margin-left:78px}
+@media(max-width:900px){
+ .ps-goo #wgMap .leaflet-bottom.leaflet-left{bottom:46px}
+ .ps-goo #wgMap .leaflet-bottom.leaflet-right{max-width:100%}
+ .ps-goo #wgMap .leaflet-bottom.leaflet-right>.leaflet-control:last-child{height:28px!important}
+ .ps-goo #wgMap .leaflet-bottom.leaflet-right>.leaflet-control:last-child>div{width:100vw;justify-content:flex-end;align-items:flex-end}
+ .ps-goo #wgMap .gm-style-cc{height:auto!important}
+ .ps-goo #wgMap .gm-style-cc>div:last-child{white-space:normal!important}
+ .ps-goo #v-mapa #wgFab{bottom:80px}
+ .ps-goo #v-mapa #wgLeg{bottom:52px}
+}
