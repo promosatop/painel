@@ -1,6 +1,56 @@
 {
- "atualizado": "2026-12-23",
+ "atualizado": "2026-12-25",
  "itens": [
+  {
+   "tema": "agua",
+   "noticias": [
+    {
+     "titulo": "Ouro Preto: moradores do Alta Vila, em Cachoeira do Campo, denunciam falta de água há mais de 15 dias",
+     "veiculo": "Radar Geral",
+     "data": "2026-12-24",
+     "url": "https://radargeral.com.br/ouro-preto/ouro-preto-moradores-do-alta-vila-em-cachoeira-do-campo-denunciam-falta-de-agua-ha-mais-de-15-dias/"
+    }
+   ]
+  },
+  {
+   "tema": "mineracao",
+   "noticias": [
+    {
+     "titulo": "Vale tem licença aprovada por 7 a 0 para descaracterização da barragem Doutor, em Antônio Pereira",
+     "veiculo": "Mais Minas",
+     "data": "2026-12-23",
+     "url": "https://maisminas.com.br/noticias-de-ouro-preto/copam-vota-na-quarta-23-licenca-das-obras-de-descaracterizacao-da-barragem-doutor-em-antonio-pereira/"
+    }
+   ]
+  },
+  {
+   "tema": "mineracao",
+   "noticias": [
+    {
+     "titulo": "Feam inaugura centro que fiscaliza barragens de Minas por satélite, câmeras e dados das mineradoras",
+     "veiculo": "Mais Minas",
+     "data": "2026-12-23",
+     "url": "https://maisminas.com.br/mineracao/feam-centro-monitoramento-barragens-minas/"
+    }
+   ]
+  },
+  {
+   "tema": "atrativos",
+   "noticias": [
+    {
+     "titulo": "Ouro Preto divulga horário especial de museus, parques e casas históricas no Natal e Ano Novo",
+     "veiculo": "Jornal Voz Ativa",
+     "data": "2026-12-23",
+     "url": "https://jornalvozativa.com/cultura/horario-funcionamento-atrativos-ouro-preto-natal-ano-novo/"
+    },
+    {
+     "titulo": "Confira o horário de funcionamento dos atrativos de Ouro Preto neste fim de ano (Natal e Ano Novo)!",
+     "veiculo": "Prefeitura de Ouro Preto",
+     "data": "2026-12-23",
+     "url": "https://www.ouropreto.mg.gov.br/noticia/6010"
+    }
+   ]
+  },
   {
    "tema": "patrimonio",
    "noticias": [
@@ -69,17 +119,6 @@
    ]
   },
   {
-   "tema": "mineracao",
-   "noticias": [
-    {
-     "titulo": "Licença da Vale para descaracterização da barragem Doutor, em Antônio Pereira, será votada na quarta (23)",
-     "veiculo": "Mais Minas",
-     "data": "2026-12-21",
-     "url": "https://maisminas.com.br/noticias-de-ouro-preto/copam-vota-na-quarta-23-licenca-das-obras-de-descaracterizacao-da-barragem-doutor-em-antonio-pereira/"
-    }
-   ]
-  },
-  {
    "tema": "riscos",
    "noticias": [
     {
@@ -87,6 +126,17 @@
      "veiculo": "Prefeitura de Ouro Preto",
      "data": "2026-12-21",
      "url": "https://www.ouropreto.mg.gov.br/noticia/6002"
+    }
+   ]
+  },
+  {
+   "tema": "mineracao",
+   "noticias": [
+    {
+     "titulo": "Mariana, Itabirito, Congonhas e Ouro Preto recebem R$ 42,2 milhões em royalties da mineração em dezembro",
+     "veiculo": "Mais Minas",
+     "data": "2026-12-18",
+     "url": "https://maisminas.com.br/noticias-de-ouro-preto/mariana-itabirito-congonhas-e-ouro-preto-recebem-r-422-milhoes-em-royalties-da-mineracao-em-dezembro/"
     }
    ]
   },
