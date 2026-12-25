@@ -26,7 +26,7 @@ function pagina(p,s,I,nome){const u=SITE+p+'/'+s,t=`${nome}: ficha do ${p==='b'?
 <meta property="og:site_name" content="PromoSAT-OP">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../favicon.ico">
+<link rel="icon" href="../favicon.ico?v=3">
 <script>location.replace('../${alvo}');</script>
 <style>body{font:17px/1.5 system-ui,sans-serif;max-width:36em;margin:3em auto;padding:0 1em;color:#1c1b19}a{color:#a24414}</style>
 </head><body><h1>${esc(nome)}</h1><p>${esc(d)}</p><p><a href="../${alvo}">Abrir a ficha no painel</a></p><p><a href="${s}.pdf">Ficha em PDF</a></p></body></html>
