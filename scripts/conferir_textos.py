@@ -66,9 +66,8 @@ def testes():
     t("Água", D, f"ocupavam {br(uso[ini]['agua_ha'])} hectares em {ini} e {br(uso[fim]['agua_ha'])} em {fim}")
     zonas = {r["zona"]: float(r["ganho_bruto_ha"]) for r in ler("expansao_urbana_zonas_2011_2022_2025")}
     total = sum(zonas.values())
-    t("Urbanização", I, f"total: {br(total, 1)} ha",
-      f"{br((zonas['Fora do zoneamento'] + zonas['ZPAM']) / total * 100)}% da nova área urbanizada",
-      f"só {br((zonas['ZA1'] + zonas['ZA2']) / total * 100)}% da nova área urbanizada ficou nas zonas de adensamento")
+    fz = br((zonas["Fora do zoneamento"] + zonas["ZPAM"]) / total * 100)
+    t("Urbanização", I, f"total: {br(total, 1)} ha", f"{br((zonas['ZA1'] + zonas['ZA2']) / total * 100)}% do crescimento ficou nas zonas de adensamento e {fz}%, fora do zoneamento")
     ur = json.loads((RAIZ / "dados/urbanizacao.json").read_text(encoding="utf-8"))
     um, mg = ur["municipio"], ur["minas"]
     m0, m1 = um["mor"]["2010"], um["mor"]["2022"]
@@ -82,6 +81,19 @@ def testes():
       f"({br(mg['condicao']['propria'])}% e {br(mg['condicao']['alugada'])}%)",
       f"Em cada 10 moradias da área urbana, {br((100 - um['rua']['calcada']) / 10)} ficam em rua sem calçada",
       f"Na Sede, {br(sede['rua']['via'][1] + sede['rua']['via'][2])}% das moradias ficam em rua onde não passa caminhão nem ônibus")
+    on = {z[0]: z[2] for z in ur["onde"]["zonas"]}
+    z0, z1 = ur["onde"]["zpam"]
+    t("Início", I, f"{br((on['Fora'] + on['ZPAM']) / sum(on.values()) * 100)}% da nova área urbanizada de 2011 a {ur['anos'][-1]}",
+      f"e só {br((on['ZA1'] + on['ZA2']) / sum(on.values()) * 100)}% nas zonas que a lei indica")
+    t("Urbanização", D, f"cresceu {br((z1 / z0 - 1) * 100)}% desde 2011", f"passou de {br(z0)} para {br(z1)} hectares até {ur['anos'][-1]}")
+    tr, tm = um["trabalho"], mg["trabalho"]
+    demora = lambda q: br(q["tempo"][2] + q["tempo"][3])
+    t("Urbanização", I, f"só {br((on['ZA1'] + on['ZA2']) / sum(on.values()) * 100)}% da nova área urbanizada ficou nas zonas de adensamento",
+      f"{demora(tr)}% levam mais de meia hora para chegar ao trabalho. Em Minas Gerais, são {demora(tm)}%",
+      f"{br(tr['meio']['A pé'])}% vão a pé",
+      f"{br(tr['outro_municipio'])}% dos trabalhadores de Ouro Preto trabalham em outro município, e outros {br(tr['casa'])}% trabalham em casa")
+    t("Urbanização", I, "Um em cada três trabalhadores vai de ônibus" if 31 <= tr["meio"]["Ônibus"] <= 35
+      else f"(novo título: {br(tr['meio']['Ônibus'])}% dos trabalhadores vão de ônibus)")
     fogo = {int(r["ano"]): float(r["area_queimada_ha"]) for r in op(ler("area_queimada"))}
     rec = [v for a, v in fogo.items() if a >= 2015]
     t("Riscos", I, f"Média de {br(sum(rec) / len(rec))} ha por ano desde 2015", f"2024 teve {br(fogo[2024])} ha queimados")

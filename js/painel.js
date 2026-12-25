@@ -156,11 +156,7 @@ function build(){
   lineChart('cAgua',{x:U.anos,zero:true,series:[{name:'Rios e lagos',values:U.agua,color:'--s3'}],ref:{v:941,label:'1985–1990: 941 ha'},unit:'ha'});
   seriesTable('cAgua',U.anos,[{name:'Rios e lagos (ha)',values:U.agua}]);
   [['cMin','mineracao','Mineração'],['cUrb','urbano','Área urbanizada'],['cSil','silvicultura','Silvicultura']].forEach(([id,k,n])=>{lineChart(id,{x:U.anos,zero:true,h:180,series:[{name:n,values:U[k],color:'--s1'}],unit:'ha'});seriesTable(id,U.anos,[{name:n+' (ha)',values:U[k]}]);});
-  const Z=D.zonas, grp=z=>z.startsWith('ZAR')?'Adensamento restrito':z.startsWith('ZA')?'Adensamento':z==='Fora do zoneamento'?'Fora do zoneamento':z==='ZPAM'?'Proteção ambiental':'Outras zonas';
-  const zname={ZA1:'ZA1 · adensamento',ZA2:'ZA2 · adensamento',ZAR1:'ZAR1 · adens. restrito',ZAR2:'ZAR2 · adens. restrito',ZAR3:'ZAR3 · adens. restrito',ZPAM:'ZPAM · proteção ambiental',ZPE:'ZPE · proteção especial',ZIE:'ZIE · intervenção especial',ZIM:'ZIM · interesse mineral',ZDE:'ZDE · desenv. educacional','Fora do zoneamento':'Fora do zoneamento'};
-  const tot=Z.ganho_bruto_ha.reduce((a,b)=>a+b,0);
-  const items=Z.zona.map((z,i)=>({z,label:zname[z]||z,v:Z.ganho_bruto_ha[i],a22:Z.urbanizada_2022_ha[i],a25:Z.urbanizada_2025_ha[i],color:(z.startsWith('ZA')&&!z.startsWith('ZAR'))?'--s2':'--s1'})).sort((a,b)=>b.v-a.v);
-  hbar('cZonas',{items,fmt:d=>nf(d.v,1)+' ha',tip:d=>`<b>${d.label}</b><br>Ganho bruto: <b>${nf(d.v,1)} ha</b> (${nf(d.v/tot*100,1)}% do total)<br>Urbanizada: ${nf(d.a22,1)} ha (2022) → ${nf(d.a25,1)} ha (2025)<br>Variação: ${nf((d.a25/d.a22-1)*100,0)}%`});
+  const Z=D.zonas;
   TABLES['cZonas']=()=>tableHTML(['Zona','Urbanizada 2022 (ha)','Urbanizada 2025 (ha)','Ganho bruto (ha)','Perda bruta (ha)'],Z.zona.map((z,i)=>[z,nf(Z.urbanizada_2022_ha[i],1),nf(Z.urbanizada_2025_ha[i],1),nf(Z.ganho_bruto_ha[i],1),nf(Z.perda_bruta_ha[i],1)]));
   // vizinhos
   const V=D.vizinhos, ms=k=>MUN.map(m=>({name:m,values:V[m][k],color:MV[m]}));
