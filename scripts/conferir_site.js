@@ -28,7 +28,7 @@ function servir() {
   let [srv, base] = process.argv[2] ? [null, process.argv[2].replace(/\/?$/, '/')] : await servir();
   const origem = new URL(base).origin, defeitos = new Map();
   const anota = (tela, pag, txt) => { const k = `#${pag}: ${txt}`; defeitos.set(k, (defeitos.get(k) || new Set()).add(tela)); };
-  const nav = await chromium.launch();
+  const nav = await chromium.launch({ channel: process.env.NAVEGADOR || undefined }); // no GitHub, usa o Chrome que já vem na máquina
   let total = 0;
   // cada tela em duas abas do navegador, para o teste levar menos de um minuto
   const abas = Object.entries(TELAS).flatMap(([tela, viewport]) => [0, 1].map(parte => [tela, viewport, parte]));

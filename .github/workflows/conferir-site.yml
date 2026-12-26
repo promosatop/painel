@@ -25,8 +25,8 @@ jobs:
         with:
           node-version: "22"
       - name: Instalar o navegador de teste
-        run: |
-          npm install --no-save --no-package-lock playwright@1.56.1
-          npx playwright install --with-deps --only-shell chromium
+        run: npm install --no-save --no-package-lock playwright@1.56.1
       - name: Abrir as páginas
+        env:
+          NAVEGADOR: chrome
         run: node scripts/conferir_site.js
