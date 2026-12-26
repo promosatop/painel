@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import {OrbitControls} from './lib/three/OrbitControls.js';
 import {criarGota} from './gota3d.js?v=1';
-import {criarEspelho} from './camadas3d.js?v=1';
+import {criarEspelho} from './camadas3d.js?v=2';
 import {criarPerto,mapaGeral} from './satelite3d.js?v=2';
 const RUAS='https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 import {Line2} from './lib/three/lines/Line2.js';
@@ -312,7 +312,7 @@ export async function iniciar(){
  let satT=0; $('m3SatOp').addEventListener('input',e=>{$('m3SatV').textContent=e.target.value+'%'; if(!chk('m3Sat'))$('m3Sat').checked=true; marcaFundo(); clearTimeout(satT); satT=setTimeout(paint,60);});
  $('m3Sat').addEventListener('change',()=>{marcaFundo(); paint();});
  $('m3Ovl').addEventListener('change',fleg);
- $('m3Ovl').addEventListener('change',e=>{ if(e.target.id==='m3_cor'){corregos(e.target.checked); return;} if(e.target.id==='m3_ucs'){ucs(e.target.checked); return;} if(e.target.id==='m3_uso'){$('m3Uso').hidden=!e.target.checked; } dica(); paint();});
+ $('m3Ovl').addEventListener('change',e=>{ if(e.target.id==='m3_ucs'){ucs(e.target.checked); return;} if(e.target.id==='m3_uso'){$('m3Uso').hidden=!e.target.checked; } dica(); paint();});
  let ex=1.5; const setEx=v=>{ex=v; grp.scale.y=v; $('m3Exv').textContent=v.toFixed(1).replace('.',',')+'×';};
  $('m3Ex').addEventListener('input',e=>setEx(+e.target.value)); setEx(1.5);
 
@@ -324,7 +324,8 @@ export async function iniciar(){
   const zz=dentro?zat(Math.round(i),Math.round(j)):ezat(o.x,o.y);
   return {d,k:o.k,p:{sede:0,dist:1,pico:2,sub:2.5,viz:3,rio:3.6-(o.o||0)*0.05,alto:4,baixo:4}[o.k],v:new THREE.Vector3(wx(o.x),(zz-base)*km,wz(o.y))};}).filter(Boolean).sort((a,b)=>a.p-b.p);
  // Córregos da Sede (dados/corregos_sede.json): linhas sobre o relevo, nomes e trechos provavelmente cobertos
- let COR=null, corG=null; const corF=[];
+ let COR=null, corG=null, corQ=false, corVoa=false, corVivo=false; // corQ: ligada ou não; a câmera só voa até a Sede quando a pessoa liga a camada já no 3D ou vem da aba Córregos da Sede
+  const corF=[];
  const zMesh=(X,Y)=>{const fx=(X-M.x0)/cellM, fy=(M.y1-Y)/cellM, a=Math.max(0,Math.min(nx-2,Math.floor(fx))), b=Math.max(0,Math.min(ny-2,Math.floor(fy))), u=fx-a, v=fy-b, q=b*nx+a;
   const h=(k)=>gp[3*k+1]; return (h(q)*(1-u)+h(q+1)*u)*(1-v)+(h(q+nx)*(1-u)+h(q+nx+1)*u)*v;};
  // faixa plana sobre o relevo (largura em metros), mais visível que uma linha de 1 pixel
@@ -337,7 +338,7 @@ export async function iniciar(){
   const ge=new THREE.BufferGeometry(); ge.setAttribute('position',new THREE.BufferAttribute(ps,3)); ge.setIndex(id);
   const me=new THREE.Mesh(ge,mat); me.renderOrder=3; return me;};
  const fita=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-8});
- async function corregos(on){
+ async function corregos(on,voa){
   if(on&&!COR){ro.textContent='Carregando os córregos da Sede…'; COR=await (await fetch('dados/corregos_sede.json?v=1')).json();
    corG=new THREE.Group(); const mN=fita(0x2fa8ff,1), mS=fita(0xe3f4ff,.8), mK=fita(0xff2d2d,1);
    for(const f of COR.f){corG.add(corLinha(f.g,f.i>=0?mN:mS,f.i>=0?14:7)); corF.push({i:f.i,p:f.g.map(([lo,la])=>ll2utm(la,lo))});}
@@ -348,7 +349,7 @@ export async function iniciar(){
    lab.sort((a,b)=>a.p-b.p);
    ro.textContent='Córregos da Sede: azul = com nome nas fontes; branco = nome a confirmar; vermelho = provavelmente coberto ou canalizado (estimativa). Clique num córrego para ver o nome e a fonte.';}
   if(corG)corG.visible=on;
-  if(on&&!(performance.now()-linkAt<8000)){const t=ctl.target, [X,Y]=ll2utm(-20.3855,-43.5045), d=cam.position.distanceTo(t); if(d>30||Math.hypot(t.x-wx(X),t.z-wz(Y))>6){const zz=zMesh(X,Y)*ex, a=50*Math.PI/180, dd=9; ctl.target.set(wx(X),zz,wz(Y)); cam.position.set(wx(X),zz+dd*Math.cos(a),wz(Y)+dd*Math.sin(a)); ctl.update();}}}
+  if(corG)corG.visible=on=corQ; if(on&&voa&&!(performance.now()-linkAt<8000)){const t=ctl.target, [X,Y]=ll2utm(-20.3855,-43.5045), d=cam.position.distanceTo(t); if(d>30||Math.hypot(t.x-wx(X),t.z-wz(Y))>6){const zz=zMesh(X,Y)*ex, a=50*Math.PI/180, dd=9; ctl.target.set(wx(X),zz,wz(Y)); cam.position.set(wx(X),zz+dd*Math.cos(a),wz(Y)+dd*Math.sin(a)); ctl.update();}}}
  const FN={pmrr:'Prefeitura, PMRR 2024',zap:'Prefeitura, hidrografia ZAP 2024',igam:'IGAM',ana:'ANA'};
  const corPerto=(X,Y)=>{ if(!corG||!corG.visible)return ''; let best=null, bd=45;
   for(const f of corF)for(let k=1;k<f.p.length;k++){const [ax,ay]=f.p[k-1], [bx,by]=f.p[k], dx=bx-ax, dy=by-ay, L2=dx*dx+dy*dy||1, t=Math.max(0,Math.min(1,((X-ax)*dx+(Y-ay)*dy)/L2)), d=Math.hypot(X-ax-t*dx,Y-ay-t*dy); if(d<bd){bd=d; best=f;}}
@@ -408,8 +409,8 @@ export async function iniciar(){
  const cred=t=>{const c=$('m3Cred'); if(c.dataset.t===t)return; c.dataset.t=t; c.hidden=!t; c.textContent=t;};
  // camadas do painel único (js/webgis.js) aplicadas sobre o relevo: ver js/camadas3d.js
  const ESP=criarEspelho({THREE,g,grp,ren,cam,ctl,view,M,Wm:(M.W-1)*M.res,Hm:(M.H-1)*M.res,wx,wz,zM,ex:()=>ex,ll2utm,utm2ll,dentroPol,aviso:t=>{ro.textContent=t;}});
- const PARES=[['lim','m3_limite'],['rv','m3_rios'],['bac','m3_subbacias']]; let pend=null, estreou=false;
- const espelha=()=>{const P2=window.PSMapa; if(!P2)return; if(pend){const f=pend; pend=null; f(P2);} PARES.forEach(([a,b])=>{$(b).checked=P2.tem(a);}); contornos(); fleg(); if(sec.classList.contains('on'))ESP.refaz();};
+ const PARES=[['lim','m3_limite'],['rv','m3_rios'],['bac','m3_subbacias'],['cds','m3_cor']]; let pend=null, estreou=false;
+ const espelha=()=>{const P2=window.PSMapa; if(!P2)return; if(pend){const f=pend; pend=null; f(P2);} PARES.forEach(([a,b])=>{$(b).checked=P2.tem(a);}); {const q=chk('m3_cor'), a=sec.classList.contains('on'); if(q!==corQ){corQ=q; corregos(q,corVoa||(a&&corVivo));} corVoa=false; if(a)corVivo=true;} contornos(); fleg(); if(sec.classList.contains('on'))ESP.refaz();};
  const noPronto=f=>{if(window.PSMapa){f(window.PSMapa); espelha();} else pend=f;};
  document.addEventListener('pscamadas',espelha);
  // ir a um endereço, ponto ou distrito escolhido na busca
@@ -450,13 +451,13 @@ export async function iniciar(){
   const H=156543.03*Math.cos(v.lat*Math.PI/180)/2**v.z*(v.h||600), d=Math.min(190,Math.max(0.6,H/1000/(2*tg))), a=30*Math.PI/180;
   ctl.target.set(wx(X),(zz-base)*km*ex,wz(Y)); cam.position.set(wx(X),(zz-base)*km*ex+d*Math.cos(a),wz(Y)+d*Math.sin(a)); ctl.update();};
  ctl.addEventListener('change',()=>{clearTimeout(pub3d.t); pub3d.t=setTimeout(pub3d,200);});
- const pedidoCor=()=>{if(window.PSCorregos3D){window.PSCorregos3D=false; $('m3_cor').checked=true; corregos(true);}
+ const pedidoCor=()=>{if(window.PSCorregos3D){window.PSCorregos3D=false; noPronto(P2=>{corVoa=true; if(P2.tem('cds'))corQ=false; P2.liga('cds',true);});}
   const ag=window.PSAgua3D; if(ag){window.PSAgua3D=null; ag.forEach(k=>{const i=$('m3Agua').querySelector(`[data-ag="${k}"]`); if(i&&!i.checked){i.checked=true; i.dispatchEvent(new Event('change',{bubbles:true}));}});}}; // vindo do tema Bacias e água
  // link da vista: câmera, fundo, satélite, camadas e exagero no endereço (#mapa3d?v=...)
  const OVL=[...$('m3Ovl').querySelectorAll('input[id^="m3_"]')];
  $('m3Link').onclick=async()=>{const t=ctl.target, p=cam.position, sa=chk('m3Sat')?$('m3SatOp').value:'0';
   const ls=OVL.filter(i=>i.checked).map(i=>i.id.slice(3)).concat([...$('m3Agua').querySelectorAll('input:checked')].map(i=>'a.'+i.dataset.ag));
-  const h=`#mapa3d?v=${[t.x,t.y,t.z,p.x,p.y,p.z].map(n=>n.toFixed(2)).join(',')}&f=${fundo}&s=${sa}&l=${ls.join(',')}&e=${ex.toFixed(1)}`+(window.PSMapa?'&m='+(PSMapa.tem('dis')?['dis']:[]).concat(PSMapa.ativas().filter(o=>o.id!=='rv'&&o.id!=='bac').map(o=>o.id+(o.L.ano&&o.L.ano!==2025?'~'+o.L.ano:'')+(o.vis<1?'.'+Math.round(o.vis*100):''))).join(','):'');
+  const h=`#mapa3d?v=${[t.x,t.y,t.z,p.x,p.y,p.z].map(n=>n.toFixed(2)).join(',')}&f=${fundo}&s=${sa}&l=${ls.join(',')}&e=${ex.toFixed(1)}`+(window.PSMapa?'&m='+(PSMapa.tem('dis')?['dis']:[]).concat(PSMapa.ativas().filter(o=>o.id!=='rv'&&o.id!=='bac'&&o.id!=='cds').map(o=>o.id+(o.L.ano&&o.L.ano!==2025?'~'+o.L.ano:'')+(o.vis<1?'.'+Math.round(o.vis*100):''))).join(','):'');
   try{history.replaceState(null,'',h);}catch(e){} const url=location.origin+location.pathname+h;
   try{await navigator.clipboard.writeText(url); ro.textContent='Link desta vista copiado. Quem abrir o link verá o mesmo ângulo e as mesmas camadas.';}
   catch(e){ro.textContent='Copie o link desta vista: '+url;}};

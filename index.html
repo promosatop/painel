@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="css/temas-partes.css?v=2">
 <link rel="stylesheet" href="css/clima.css?v=4">
 <link rel="stylesheet" href="css/identidade.css?v=6">
-<link rel="stylesheet" href="css/mapa-cheio.css?v=9">
+<link rel="stylesheet" href="css/mapa-cheio.css?v=10">
 <script type="importmap">{"imports":{"three":"./js/lib/three/three.module.js"}}</script>
 <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=3">
@@ -1600,7 +1600,7 @@
     <ul class="pt-list" style="margin-bottom:0">
       <li><b>Meta legal distante.</b> O marco do saneamento (Lei nº 14.026/2020) exige 90% da população com coleta e tratamento de esgoto até 2033. Pelo Censo, o esgotamento adequado passou de 75,6% em 2010 para 77,4% em 2022: faltam 12,6 pontos em 11 anos, depois de um avanço de 1,8 ponto em 12.</li>
       <li><b>Concessão e plano.</b> Os serviços da sede estão concedidos à Saneouro desde 2020, por 35 anos. A revisão do Plano Municipal de Saneamento (PLAMSAB), apresentada em audiência pública na Câmara em dezembro de 2025 e aprovada pelo Comusa em setembro de 2026, prevê cerca de R$ 383 milhões em 20 anos, R$ 183 milhões para esgoto. Na versão de consulta analisada pelo PromoSAT-OP, a maior parte das metas ainda não tinha percentuais nem prazos; a versão aprovada será conferida na próxima atualização.</li>
-      <li><b>Zona rural sem rede.</b> Os cerca de 7.300 moradores rurais dependem de poços e nascentes. As nascentes, os rios e as outorgas de uso da água podem ser vistos no <button class="linkbtn lk" data-goto="mapa">Mapa interativo</button>, no grupo "Água e risco".</li>
+      <li><b>Zona rural sem rede.</b> Os cerca de 7.300 moradores rurais dependem de poços e nascentes. Os rios e as outorgas de uso da água podem ser vistos no <button class="linkbtn lk" data-goto="mapa">Mapa interativo</button>, no grupo "Natureza".</li>
       <li><b>Receita perdida.</b> O ICMS Ecológico exige tratamento de esgoto para pelo menos 50% da população urbana. O relatório recomenda pactuar com a concessionária metas anuais de tratamento e de redução de perdas.</li>
     </ul>
     <div class="src"><span>Fontes: SINISA 2026; IBGE, Censos de 2010 e 2022; PLAMSAB (Consane, 2025); PromoSAT-OP 2026</span></div>
@@ -2248,12 +2248,11 @@
         <details class="mp-s"><summary><span>Só no 3D</span><small class="mp-n" id="m3SoN"></small></summary>
           <ul class="m3-ovl" id="m3Ovl">
             <li><label><input type="checkbox" id="m3_nomes"><span class="m3-ln" style="border-color:#1f5faf;border-style:dotted"></span>Nomes dos rios e córregos</label></li>
-            <li><label><input type="checkbox" id="m3_cor"><span class="m3-ln" style="border-color:#3fb6ff"></span>Córregos da Sede, com nome e fonte (vermelho: provavelmente coberto, estimativa)</label></li>
             <li><label><input type="checkbox" id="m3_divisor"><span class="m3-ln" style="border-color:#141e3c"></span>Divisor de águas e área que drena para o município (contorno branco)</label></li>
             <li><label><input type="checkbox" id="m3_ucs"><span class="m3-ln" style="border-color:#3ccf5a;box-shadow:0 0 0 1px #0b2410"></span>Contorno e nome das unidades de conservação</label></li>
             <li><label><input type="checkbox" id="m3_urb"><span class="m3-sw" style="background:linear-gradient(90deg,#7a1410 50%,#f2992e 50%)"></span>Áreas urbanizadas: em 1985 (vinho) e novas até 2025 (laranja)</label></li>
             <li><label><input type="checkbox" id="m3_uso"><span class="m3-sw" style="background:linear-gradient(90deg,#1f8d49 33%,#d6bc74 33% 66%,#9c0027 66%)"></span>Uso da terra por classe, 1985 e 2025 (MapBiomas)</label></li>
-            <li hidden><input type="checkbox" id="m3_rios" checked><input type="checkbox" id="m3_limite" checked><input type="checkbox" id="m3_subbacias"></li>
+            <li hidden><input type="checkbox" id="m3_rios" checked><input type="checkbox" id="m3_limite" checked><input type="checkbox" id="m3_subbacias"><input type="checkbox" id="m3_cor"></li>
           </ul>
           <div id="m3Uso" hidden>
         <div class="m3-seg" role="group" aria-label="Ano do MapBiomas"><button type="button" id="m3y2025" aria-pressed="true">2025</button><button type="button" id="m3y1985" aria-pressed="false">1985</button></div>
@@ -2763,25 +2762,25 @@
 
 <script src="js/temas-cores.js?v=21"></script>
 <script src="js/painel.js?v=26"></script>
-<script type="module">{const s=document.getElementById('v-mapa3d');let ok=false;const go=()=>{if(ok||!s.classList.contains('on'))return;ok=true;import('./js/maquete3d.js?v=21').then(m=>m.iniciar()).catch(e=>{const l=document.getElementById('m3Load');if(l)l.textContent='Não foi possível abrir a vista 3D neste navegador.';console.error(e);});};new MutationObserver(go).observe(s,{attributes:true,attributeFilter:['class']});go();}</script>
+<script type="module">{const s=document.getElementById('v-mapa3d');let ok=false;const go=()=>{if(ok||!s.classList.contains('on'))return;ok=true;import('./js/maquete3d.js?v=22').then(m=>m.iniciar()).catch(e=>{const l=document.getElementById('m3Load');if(l)l.textContent='Não foi possível abrir a vista 3D neste navegador.';console.error(e);});};new MutationObserver(go).observe(s,{attributes:true,attributeFilter:['class']});go();}</script>
 <script src="js/mineracao.js?v=3"></script>
 <script src="js/licenciamento.js?v=1"></script>
 <script src="js/arqueologia.js?v=2"></script>
 <script src="js/medicoes.js?v=1"></script>
 <script src="js/conhecimento.js?v=4"></script>
-<script src="js/relevo2d.js?v=1"></script>
+<script src="js/relevo2d.js?v=2"></script>
 <script src="js/compartilhar.js?v=3"></script>
 <script src="js/mapa-cheio.js?v=2"></script>
 <script src="js/satelite.js?v=1"></script>
 <script src="js/google2d.js?v=1"></script>
-<script src="js/webgis.js?v=103"></script>
+<script src="js/webgis.js?v=104"></script>
 <script src="js/participe.js?v=3"></script>
 <script src="js/sobre.js?v=23"></script>
 <script src="js/atrativos.js?v=10"></script>
 <script src="js/app.js?v=2"></script>
 <script src="js/tramitacao.js?v=2"></script>
 <script src="js/panorama.js?v=7"></script>
-<script src="js/destaque.js?v=15"></script>
+<script src="js/destaque.js?v=16"></script>
 <script src="js/sobre-secoes.js?v=2"></script>
 <script src="js/contador.js?v=3"></script>
 <script src="js/glossario.js?v=19"></script>
@@ -2810,7 +2809,7 @@
 <script src="js/clima.js?v=3"></script>
 <script src="js/zoneamento-guia.js?v=1"></script>
 <script src="js/riscos.js?v=1"></script>
-<script src="js/bacias.js?v=8"></script>
+<script src="js/bacias.js?v=9"></script>
 <script src="js/tempo.js?v=2"></script>
 <script src="js/busca.js?v=4"></script>
 <script src="js/noticias.js?v=3"></script>

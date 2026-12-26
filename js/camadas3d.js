@@ -53,7 +53,7 @@ export function criarEspelho(o){
   nuvem.renderOrder=9; nuvem.frustumCulled=false; grp.add(nuvem);}
 
  /* ---------- estado ---------- */
- const lista=()=>{const P=window.PSMapa; if(!P||!window.L)return []; const v=P.ativas().filter(i=>!i.so2d&&i.id!=='rv'&&i.id!=='bac'); if(P.tem('dis'))v.push({id:'dis',n:'Distritos',camada:P.camada('dis'),vis:1,op:1,wms:'',L:{}}); return v;};
+ const lista=()=>{const P=window.PSMapa; if(!P||!window.L)return []; const v=P.ativas().filter(i=>!i.so2d&&i.id!=='rv'&&i.id!=='bac'&&i.id!=='cds'); if(P.tem('dis'))v.push({id:'dis',n:'Distritos',camada:P.camada('dis'),vis:1,op:1,wms:'',L:{}}); return v;};
  let assin='';
  // a assinatura evita redesenhar quando nada mudou (as camadas ao vivo mudam de tamanho quando os dados chegam)
  const assina=()=>itens.map(i=>{let n=0; if(!i.wms)folhas(i.camada,()=>{n++;}); return [i.id,i.vis,i.wms,window.L.stamp(i.camada),n].join(':');}).join('|');

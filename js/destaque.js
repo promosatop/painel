@@ -66,7 +66,7 @@ var D=[
  {t:'mineracao',h:'Antônio Pereira, 2014 e 2026',p:'Compare imagens de satélite de 12 anos atrás com as de hoje, em qualquer ponto do município.',
   v:{k:'img',src:'assets/destaques/antes_depois.jpg',alt:'Imagens de satélite de Antônio Pereira em 2014 e em 2026, lado a lado'},f:'Esri, Maxar (World Imagery Wayback)',href:'#mapa?c=-20.312,-43.494,14&l=lim,mask&b=Sat%C3%A9lite&s=e2014-2026'},
  {t:'agua',h:'5 de 7 estações de qualidade da água estão em nível Médio',p:'Só o Rio Mainart e um trecho do Rio das Velhas têm qualidade Boa. O Rio Maracujá tem o pior índice (53,5).',
-  v:{k:'bars',u:'IQA',d:[['Rio Mainart',79.3,AZ],['Rio das Velhas (BV001)',78.4,AZ],['Córrego Tripuí',70,'#6f9fcf'],['Ribeirão Funil',58.6,'#6f9fcf'],['Rio Maracujá',53.5,'#6f9fcf']]},f:'Igam, último ano disponível',href:M+'iqa,hid'},
+  v:{k:'bars',u:'IQA',d:[['Rio Mainart',79.3,AZ],['Rio das Velhas (BV001)',78.4,AZ],['Córrego Tripuí',70,'#6f9fcf'],['Ribeirão Funil',58.6,'#6f9fcf'],['Rio Maracujá',53.5,'#6f9fcf']]},f:'Igam, último ano disponível',href:M+'iqa,rv'},
  {t:'populacao',h:'A mortalidade infantil caiu um terço',p:'De 15,0 por mil nascidos vivos (2018–2020) para 10,2 (2023–2025). É uma das melhoras mais claras nas condições de vida.',
   v:{k:'bars',u:'por mil',dec:1,d:[['2018–2020',15.0,'#8a8378'],['2023–2025',10.2,VE]]},f:'DataSUS',go:'saude'},
  {t:'urbanizacao',h:'A ocupação urbana na zona de proteção cresceu 24% desde 2011',p:'A área urbanizada dentro da ZPAM, zona de proteção do zoneamento de 2011, passou de 102 para 126 hectares até 2025.',
