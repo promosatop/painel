@@ -1355,3 +1355,9 @@ table.arq-t{font-size:14px}table.arq-t td{line-height:1.45}
 /* o Mapa em destaque discreto na barra do menu */
 nav.tabs .tm-btn[aria-controls="mpMenu"]{color:#f08a52}
 nav.tabs .tm-btn[aria-controls="mpMenu"]:hover,nav.tabs .tm-btn[aria-controls="mpMenu"].on{color:#ffab7a}
+
+/* nomes do 3D sobre o satélite: mesmo desenho do mapa 2D, sem caixa */
+#m3Labels.escuro .m3-dist,#m3Labels.escuro .m3-sede,#m3Labels.escuro .m3-viz,#m3Labels.escuro .m3-pico,#m3Labels.escuro .m3-alto,#m3Labels.escuro .m3-baixo{background:none;box-shadow:none;color:#fff;font:600 14px/1.1 var(--serifa,serif);text-shadow:0 0 3px #000,0 1px 4px #000,0 0 10px rgba(0,0,0,.7)}
+#m3Labels.escuro .m3-sede{font-size:19px;color:#ffd58a}
+#m3Labels.escuro .m3-viz,#m3Labels.escuro .m3-pico,#m3Labels.escuro .m3-alto,#m3Labels.escuro .m3-baixo{font-size:13px;font-weight:400;font-style:italic;color:#eee7da}
+@media(max-width:640px){#m3Labels.escuro .m3-dist{font-size:13px}#m3Labels.escuro .m3-sede{font-size:16px}}
