@@ -25,7 +25,7 @@ function bairro(D,b){
   fonte:(b.pessoas<300?'Poucos moradores: estimativas com baixa precisão. ':'')+'Estimativas do PromoSAT-OP com dados do IBGE, do MapBiomas e da Câmara Municipal'};
 }
 function distrito(D,b){
- var M=D.municipio,v=1-b.dom_ocup/b.dom_part,vM=1-M.dom_ocup/M.dom_part,a0=Object.keys(b.pop).sort()[0],cr=b.pessoas/b.pop[a0]-1;
+ var M=D.municipio,v=1-b.dom_ocup/b.dom_part,vM=1-M.dom_ocup/M.dom_part,a0=b.pop_base||Object.keys(b.pop).sort()[0],cr=b.pessoas/b.pop[a0]-1;
  return {tipo:'Ficha do distrito',nome:b.sede?'Sede':b.nome,sub:b.sede?'Distrito-sede de Ouro Preto':'Distrito de Ouro Preto',areas:D.distritos.map(function(x){return {g:x.geo,on:x===b};}),
   fatos:[[nf(b.pessoas),'moradores em 2022, '+nf(Math.abs(cr)*100)+'% a '+(cr<0?'menos':'mais')+' que em '+a0,'moradores em 2022'],
    [pc(v),'dos domicílios sem morador fixo. No município, '+pc(vM),'dos domicílios sem morador fixo'],
