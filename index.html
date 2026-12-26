@@ -18,14 +18,14 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fontes/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/painel.css?v=121">
+<link rel="stylesheet" href="css/painel.css?v=122">
 <link rel="stylesheet" href="css/riscos.css?v=1">
 <link rel="stylesheet" href="css/patrimonio.css?v=1">
 <link rel="stylesheet" href="css/temas-partes.css?v=2">
 <link rel="stylesheet" href="css/clima.css?v=4">
 <link rel="stylesheet" href="css/educacao.css?v=1">
 <link rel="stylesheet" href="css/identidade.css?v=7">
-<link rel="stylesheet" href="css/mapa-cheio.css?v=11">
+<link rel="stylesheet" href="css/mapa-cheio.css?v=12">
 <script type="importmap">{"imports":{"three":"./js/lib/three/three.module.js"}}</script>
 <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=3">
@@ -54,19 +54,29 @@
     <button role="tab" data-v="resumo" aria-selected="true">Início</button>
     <div class="tm" role="none">
       <button class="tm-btn" type="button" role="tab" aria-selected="false" aria-haspopup="true" aria-expanded="false" aria-controls="mpMenu">Mapa <span aria-hidden="true">▾</span></button>
-      <div class="tm-menu" id="mpMenu" role="menu" hidden>
-        <button role="menuitem" data-v="mapa" aria-selected="false">Mapa 2D</button>
-        <button role="menuitem" data-v="mapa3d" aria-selected="false">Território em 3D</button>
-        <button role="menuitem" data-v="tempo" aria-selected="false">Máquina do tempo</button>
-        <button role="menuitem" data-gota>Siga a gota</button>
-        <button role="menuitem" data-mapa="antes">Antes e depois por satélite</button>
-        <div class="tm-g" role="presentation">Mapas prontos</div>
-        <button role="menuitem" data-mapa="chuva">Chuva e alertas agora</button>
-        <button role="menuitem" data-mapa="cachoeiras">Cachoeiras e trilhas</button>
-        <button role="menuitem" data-mapa="mineracao">Mineração e barragens</button>
-        <button role="menuitem" data-mapa="natureza">Natureza protegida</button>
-        <button role="menuitem" data-mapa="bairros">O que os bairros pedem</button>
-        <button role="menuitem" data-mapa="renda">Renda e cor ou raça</button>
+      <div class="tm-menu tm-desc tm-mapa" id="mpMenu" role="menu" hidden>
+        <div class="mm-cap" role="presentation">
+          <button role="menuitem" class="mm-img" data-v="mapa" data-n="Mapa interativo" aria-selected="false"><img src="assets/mapa_interativo.webp" width="840" height="439" alt="" loading="lazy"><b>Mapa interativo</b><small>Mais de 60 camadas sobre o território. Clique em qualquer ponto para abrir a Ficha do Lugar.</small></button>
+          <div class="mm-ab" role="presentation"><button role="menuitem" data-v="mapa" data-n="Mapa interativo" aria-selected="false">Abrir em 2D</button><button role="menuitem" data-v="mapa3d" data-n="Mapa interativo em 3D" aria-selected="false">Abrir em 3D</button></div>
+        </div>
+        <div class="mm-col" role="presentation">
+          <div class="tm-g" role="presentation">Mudanças no tempo</div>
+          <button role="menuitem" data-mapa="tempo">Linha do tempo<small>O uso da terra, ano a ano, desde 1985</small></button>
+          <button role="menuitem" data-mapa="cidade">Idade da cidade<small>Quando cada lugar virou área urbana</small></button>
+          <button role="menuitem" data-mapa="antes">Antes e depois<small>Duas imagens de satélite, lado a lado</small></button>
+          <div class="tm-g" role="presentation">Experiências</div>
+          <button role="menuitem" data-v="tempo" data-n="Máquina do tempo" aria-selected="false">Máquina do tempo<small>Escolha um lugar e veja como ele mudou</small></button>
+          <button role="menuitem" data-gota>Siga a gota<small>Viaje em 3D pelo caminho da água</small></button>
+        </div>
+        <div class="mm-col" role="presentation">
+          <div class="tm-g" role="presentation">Mapas prontos</div>
+          <button role="menuitem" data-mapa="chuva">Chuva e alertas agora</button>
+          <button role="menuitem" data-mapa="cachoeiras">Cachoeiras e trilhas</button>
+          <button role="menuitem" data-mapa="natureza">Natureza protegida</button>
+          <button role="menuitem" data-mapa="mineracao">Mineração e barragens</button>
+          <button role="menuitem" data-mapa="bairros">O que os bairros pedem</button>
+          <button role="menuitem" data-mapa="renda">Renda e cor ou raça</button>
+        </div>
       </div>
     </div>
     <div class="tm" role="none">
@@ -238,6 +248,14 @@
   <section class="ig-ini" id="igIni" aria-label="Reels do PromoSAT-OP no Instagram" hidden></section>
   <p class="pn-convite">Viu algo no território, como desmatamento, lixo, esgoto ou obra em área de risco? <button type="button" class="linkbtn lk" data-goto="participe">Conte para o PromoSAT-OP →</button> Os relatos verificados entram no mapa do painel.</p>
 
+  <section class="mi" aria-labelledby="miT">
+    <button type="button" class="mi-img" data-goto="mapa" aria-label="Abrir o Mapa interativo"><img src="assets/mapa_interativo.webp" width="840" height="439" loading="lazy" alt="A Sede de Ouro Preto e o Itacolomi vistos em 3D, com a imagem de satélite sobre o relevo"></button>
+    <div class="mi-tx"><h3 id="miT">Mapa interativo</h3><p>Mais de 60 camadas sobre natureza, cidade, patrimônio, mineração e população. Veja em 2D ou em 3D e clique em qualquer ponto para abrir a Ficha do Lugar.</p>
+      <div class="mi-ab"><button type="button" class="mi-b" data-goto="mapa">Abrir em 2D</button><button type="button" class="mi-b sec" data-goto="mapa3d">Abrir em 3D</button></div>
+      <p class="mi-k">Ou comece por um mapa pronto</p>
+      <div class="mi-at"><button type="button" data-mapa="tempo">Linha do tempo desde 1985</button><button type="button" data-mapa="antes">Antes e depois</button><button type="button" data-mapa="cachoeiras">Cachoeiras e trilhas</button><button type="button" data-mapa="natureza">Natureza protegida</button><button type="button" data-gota>Siga a gota</button></div>
+      <p class="mi-cr">Imagem: CBERS-4A (INPE) sobre o relevo GEM-15.</p></div>
+  </section>
   <h3 class="pn-h">Explore o painel</h3>
   <div class="in-temas">
     <div class="card in-tema"><h4>Território</h4><p>Como a terra é ocupada e usada, com que serviços e riscos</p><div><button type="button" class="in-t" data-goto="distritos">Distritos</button><button type="button" class="in-t" data-goto="bairros">Bairros da Sede</button><button type="button" class="in-t" data-goto="urbanizacao">Urbanização</button><button type="button" class="in-t" data-goto="saneamento">Saneamento e qualidade da água</button><button type="button" class="in-t" data-goto="riscos">Riscos e desastres</button><button type="button" class="in-t" data-goto="mineracao">Mineração</button><button type="button" class="in-t" data-goto="licenciamento">Licenciamento ambiental</button></div></div>
@@ -247,8 +265,6 @@
   </div>
   <div class="pn-tools">
     <button class="pn-tool" type="button" data-goto="analises"><svg class="pn-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-5"/><path d="M12 16V6"/><path d="M17 16v-8"/></svg><b>Análises</b><span>Indicadores, avaliação integrada e cruzamentos entre temas</span></button>
-    <button class="pn-tool" type="button" data-goto="mapa"><svg class="pn-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4z"/><path d="M9 4v13M15 6.5v13"/></svg><b>Mapa interativo</b><span>Mais de 40 camadas, chuva e alertas ao vivo e o antes e depois por satélite</span></button>
-    <button class="pn-tool" type="button" data-goto="mapa3d"><svg class="pn-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18 9 8l4 6 3-4 5 8z"/><path d="M3 18h18"/></svg><b>O território em 3D</b><span>Relevo, rios, bacias e uso da terra numa maquete que gira</span></button>
     <button class="pn-tool" type="button" data-goto="solucoes"><svg class="pn-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg><b>Soluções</b><span>Por onde começar, quanto custa e quem pode agir</span></button>
     <button class="pn-tool" type="button" data-goto="relatorios"><svg class="pn-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><b>Relatórios</b><span>Análises completas, métodos e referências</span></button>
   </div>
@@ -2808,7 +2824,7 @@
 </div>
 
 <script src="js/temas-cores.js?v=22"></script>
-<script src="js/painel.js?v=26"></script>
+<script src="js/painel.js?v=27"></script>
 <script type="module">{const s=document.getElementById('v-mapa3d');let ok=false;const go=()=>{if(ok||!s.classList.contains('on'))return;ok=true;import('./js/maquete3d.js?v=24').then(m=>m.iniciar()).catch(e=>{const l=document.getElementById('m3Load');if(l)l.textContent='Não foi possível abrir a vista 3D neste navegador.';console.error(e);});};new MutationObserver(go).observe(s,{attributes:true,attributeFilter:['class']});go();}</script>
 <script src="js/mineracao.js?v=3"></script>
 <script src="js/licenciamento.js?v=1"></script>
@@ -2821,7 +2837,7 @@
 <script src="js/satelite.js?v=1"></script>
 <script src="js/google2d.js?v=1"></script>
 <script src="js/uso-mapa.js?v=1"></script>
-<script src="js/webgis.js?v=106"></script>
+<script src="js/webgis.js?v=107"></script>
 <script src="js/participe.js?v=3"></script>
 <script src="js/sobre.js?v=23"></script>
 <script src="js/atrativos.js?v=10"></script>
