@@ -40,7 +40,7 @@ var CPC='https://revistas.usp.br/cpc/en/article/download/119887/122086/',PET='ht
 var corU=-1;
 function linha(g){return g.map(function(p,i){var q=P(p);return (i?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1);}).join('');}
 var T={
-cor:function(){var C=D.cor;if(!C){$('bqLado').innerHTML='<p class="sub">Carregando…</p>';fetch('dados/corregos_sede.json?v=2').then(function(r){return r.json();}).then(function(x){D.cor=x;if(tab==='cor')render();});return;}
+cor:function(){var C=D.cor;if(!C){$('bqLado').innerHTML='<p class="sub">Carregando…</p>';fetch('dados/corregos_sede.json?v=3').then(function(r){return r.json();}).then(function(x){D.cor=x;if(tab==='cor')render();});return;}
  svg.innerHTML='';var b=C.bbox,ck=Math.cos((b[1]+b[3])/2*Math.PI/180),VH=Math.round(600*(b[3]-b[1])/((b[2]-b[0])*ck));svg.setAttribute('viewBox','0 0 600 '+VH);
  P=function(p){return [(p[0]-b[0])/(b[2]-b[0])*600,(b[3]-p[1])/(b[3]-b[1])*VH];};var a=P([b[0],b[3]]),z=P([b[2],b[1]]);
  el('image',{href:'assets/corregos_sede_fundo.jpg?v=1',x:a[0],y:a[1],width:z[0]-a[0],height:z[1]-a[1],preserveAspectRatio:'none'});
