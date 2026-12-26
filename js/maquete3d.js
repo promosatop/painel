@@ -395,7 +395,7 @@ export async function iniciar(){
  const cred=t=>{const c=$('m3Cred'); if(c.dataset.t===t)return; c.dataset.t=t; c.hidden=!t; c.textContent=t;};
  // camadas do painel único (js/webgis.js) aplicadas sobre o relevo: ver js/camadas3d.js
  const ESP=criarEspelho({THREE,g,grp,ren,cam,ctl,view,M,Wm:(M.W-1)*M.res,Hm:(M.H-1)*M.res,wx,wz,zM,ex:()=>ex,ll2utm,utm2ll,dentroPol,aviso:t=>{ro.textContent=t;}});
- const PARES=[['lim','m3_limite'],['rv','m3_rios'],['bac','m3_subbacias'],['cds','m3_cor']]; let pend=null, estreou=false;
+ const PARES=[['lim','m3_limite'],['rv','m3_rios'],['bac','m3_subbacias'],['cds','m3_cor']]; let pend=null;
  const espelha=()=>{const P2=window.PSMapa; if(!P2)return; if(P2.ativas().length)calma=false; if(pend){const f=pend; pend=null; f(P2);} PARES.forEach(([a,b])=>{$(b).checked=P2.tem(a);}); {const q=chk('m3_cor'), a=sec.classList.contains('on'); if(q!==corQ){corQ=q; corregos(q,corVoa||(a&&corVivo));} corVoa=false; if(a)corVivo=true;} contornos(); fleg(); if(sec.classList.contains('on'))ESP.refaz();};
  const noPronto=f=>{if(window.PSMapa){f(window.PSMapa); espelha();} else pend=f;};
  document.addEventListener('pscamadas',espelha);
@@ -419,7 +419,7 @@ export async function iniciar(){
  const v3=new THREE.Vector3();
   // abertura: na primeira visita, a câmera desce do alto até uma vista oblíqua da serra e gira devagar até o primeiro toque
  const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const vistaSerra=()=>/serra/.test(location.search)?{g:new THREE.Vector3(wx(657300),1,wz(7743000)),p:new THREE.Vector3(wx(657300)-5*(cam.aspect<1?1.5:1),6.2*(cam.aspect<1?1.7:1),wz(7743000)-12.5*(cam.aspect<1?1.5:1))}:cam.aspect<1?{g:new THREE.Vector3(3,0.5,2),p:new THREE.Vector3(27,74,102)}:{g:new THREE.Vector3(-1,0.6,2.5),p:new THREE.Vector3(19,32,59).multiplyScalar(Math.max(1,1.3/cam.aspect))};
+ const vistaSerra=()=>cam.aspect<1?{g:new THREE.Vector3(3,0.5,2),p:new THREE.Vector3(27,74,102)}:{g:new THREE.Vector3(-1,0.6,2.5),p:new THREE.Vector3(19,32,59).multiplyScalar(Math.max(1,1.3/cam.aspect))};
  $('m3Reset').onclick=()=>{const o=vistaSerra(); voo={t0:performance.now(),ms:calmo?1:1400,p0:cam.position.clone(),g0:ctl.target.clone(),g1:o.g,p1:o.p};};
  const pedeAbertura=()=>{if(pronto)abertura(); else abre=true;};
  const paraGiro=()=>{ctl.autoRotate=false;};
@@ -437,8 +437,8 @@ export async function iniciar(){
   const H=156543.03*Math.cos(v.lat*Math.PI/180)/2**v.z*(v.h||600), d=Math.min(190,Math.max(0.6,H/1000/(2*tg))), a=30*Math.PI/180;
   ctl.target.set(wx(X),(zz-base)*km*ex,wz(Y)); cam.position.set(wx(X),(zz-base)*km*ex+d*Math.cos(a),wz(Y)+d*Math.sin(a)); ctl.update();};
  ctl.addEventListener('change',()=>{clearTimeout(pub3d.t); pub3d.t=setTimeout(pub3d,200);});
- const pedidoCor=()=>{if(window.PSCorregos3D){window.PSCorregos3D=false; noPronto(P2=>{corVoa=true; if(P2.tem('cds'))corQ=false; P2.liga('cds',true);});}
-  const ag=window.PSAgua3D; if(ag){window.PSAgua3D=null; ag.forEach(k=>{const i=$('m3Agua').querySelector(`[data-ag="${k}"]`); if(i&&!i.checked){i.checked=true; i.dispatchEvent(new Event('change',{bubbles:true}));}});}}; // vindo do tema Bacias e água
+ const pedidoCor=()=>{if(window.PSCorregos3D){window.PSCorregos3D=false; calma=false; noPronto(P2=>{corVoa=true; if(P2.tem('cds'))corQ=false; P2.liga('cds',true);});}
+  const ag=window.PSAgua3D; if(ag){window.PSAgua3D=null; calma=false; noPronto(P2=>P2.liga('rv',true)); ag.forEach(k=>{const i=$('m3Agua').querySelector(`[data-ag="${k}"]`); if(i&&!i.checked){i.checked=true; i.dispatchEvent(new Event('change',{bubbles:true}));}});}}; // vindo do tema Bacias e água
  // link da vista: câmera, fundo, satélite, camadas e exagero no endereço (#mapa3d?v=...)
  const OVL=[...$('m3Ovl').querySelectorAll('input[id^="m3_"]')];
  $('m3Link').onclick=async()=>{const t=ctl.target, p=cam.position, sa=chk('m3Sat')?$('m3SatOp').value:'0';
@@ -448,7 +448,7 @@ export async function iniciar(){
   try{await navigator.clipboard.writeText(url); ro.textContent='Link desta vista copiado. Quem abrir o link verá o mesmo ângulo e as mesmas camadas.';}
   catch(e){ro.textContent='Copie o link desta vista: '+url;}};
  let linkT='';
- const aplicaLink=()=>{const h=location.hash, i=h.indexOf('?'); if(i<0||h.slice(1,i)!=='mapa3d'||h===linkT)return false; linkT=h; linkAt=performance.now();
+ const aplicaLink=()=>{const h=location.hash, i=h.indexOf('?'); if(i<0||h.slice(1,i)!=='mapa3d'||h===linkT)return false; linkT=h; linkAt=performance.now(); calma=false;
   const q={}; h.slice(i+1).split('&').forEach(kv=>{const [a,b]=kv.split('='); q[a]=decodeURIComponent(b||'');}); if(q.gota!=null){const c=q.gota.split(',').map(Number), ir=()=>{if(!RIO){setTimeout(ir,200); return;} if(c.length===2&&c.every(isFinite)){const [X,Y]=ll2utm(c[0],c[1]); if(X>M.x0&&X<M.x1&&Y>M.y0&&Y<M.y1){GOTA.soltar(X,Y); return;}} GOTA.convidar();}; ir(); return true;}
   if(!q.v)return false;
   const v=q.v.split(',').map(Number); if(v.length!==6||!v.every(isFinite))return false;
@@ -456,15 +456,15 @@ export async function iniciar(){
    OVL.forEach(inp=>{const on=L2.has(inp.id.slice(3)); if(inp.checked!==on){inp.checked=on; inp.dispatchEvent(new Event('change',{bubbles:true}));}});
    $('m3Agua').querySelectorAll('input[data-ag]').forEach(inp=>{const on=L2.has('a.'+inp.dataset.ag); if(inp.checked!==on){inp.checked=on; inp.dispatchEvent(new Event('change',{bubbles:true}));}});
    const quer=(q.m||'dis').split(',').filter(Boolean).map(x=>{const a=x.split('.'), b=a[0].split('~'); return {id:b[0],ano:+b[1]||0,v:+a[1]||100};});
-   estreou=true; noPronto(P2=>{PSUso.classes(q.u||''); const ids=quer.map(o=>o.id); P2.ativas().forEach(o=>{if(!ids.includes(o.id))P2.liga(o.id,false);}); P2.liga('dis',ids.includes('dis')); PARES.forEach(([a,b])=>P2.liga(a,L2.has(b.slice(3))));
+   noPronto(P2=>{PSUso.classes(q.u||''); const ids=quer.map(o=>o.id); P2.ativas().forEach(o=>{if(!ids.includes(o.id))P2.liga(o.id,false);}); P2.liga('dis',ids.includes('dis')); PARES.forEach(([a,b])=>P2.liga(a,L2.has(b.slice(3))));
     quer.forEach(o=>{if(o.id==='dis')return; if(o.ano)P2.ano(o.id,o.ano); P2.liga(o.id,true); if(o.v<100)P2.opacidade(o.id,o.v);}); P2.ordem([...ids.filter(k=>k!=='dis'),...P2.ativas().map(o=>o.id).filter(k=>!ids.includes(k))]);});}
   if(q.s!=null&&isFinite(+q.s)){const sv=Math.max(0,Math.min(100,+q.s)); setSat(sv);}
   if(q.e&&isFinite(+q.e)){const e=Math.max(1,Math.min(3,+q.e)); $('m3Ex').value=e; setEx(e);}
   setFundo(q.f&&FLEG[q.f]&&!(q.f==='declividade'&&satCobre())?q.f:fundo);
   ctl.target.set(v[0],v[1],v[2]); cam.position.set(v[3],v[4],v[5]); ctl.update(); return true;};
  new MutationObserver(()=>{if(sec.classList.contains('on')){if(!aplicaLink())aplica2d(); pedidoCor();}}).observe(sec,{attributes:true,attributeFilter:['class']}); if(!aplicaLink())aplica2d(); pedidoCor();
- // primeira visita direta ao 3D: rios ligados; vindo do 2D, valem as camadas que já estavam lá
- if(!estreou&&!(window.PSMapa&&!window.PSMapa.inicio3d)){const ab=new URLSearchParams(location.search).get('ab'); if(!ab)calma=false; if(!ab)noPronto(P2=>P2.liga('rv',true)); if(ab==='papel'){setSat(0); setFundo('relevo');}} espelha();
+ // o 3D abre sem camadas (só o satélite, o limite e poucos nomes); vindo do 2D, valem as camadas que já estavam lá
+ espelha();
  addEventListener('hashchange',()=>{if(sec.classList.contains('on'))aplicaLink();});
  // de perto, o ponto olhado acompanha a altura do terreno (o limite de 0,5 km vale a partir do chão) e a câmera não entra no morro
  const alturaChao=(x,z)=>{const X=M.x0+(x+Wk/2)/km, Y=M.y1-(z+Hk/2)/km; return X>M.x0&&X<M.x1&&Y>M.y0&&Y<M.y1?zMesh(X,Y)*ex:null;};
