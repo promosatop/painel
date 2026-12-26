@@ -206,6 +206,16 @@ def testes():
       f"A Unesco informa {br(pa['amortecimento_ha'], 1)} hectares", f"cerca de {quatro} em cada dez moradores do município vivem na área tombada")
     reg = sum(r["protecao"] == "registrado" for r in ler("patrimonio_bens_distritos"))
     t("Patrimônio", I, f"estes dois últimos e os {['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito'][reg]} dos distritos")
+    # educação
+    es = ler("escolas")
+    pub, sede = sum(r["rede"] != "Privada" for r in es), sum(r["distrito"] == "Sede" for r in es)
+    t("Educação", I, f"Ouro Preto tem {len(es)} escolas em atividade", f"escolas em atividade: {pub} públicas e {len(es) - pub} privadas",
+      f"{sede} na Sede e {len(es) - sede} nos outros distritos", f"{br(sum(int(r['matriculas']) for r in es))}matrículas da creche ao ensino técnico")
+    amb = {(r["local"], r["ano"]): r for r in ler("educacao_estrutura") if r["item"] == "educacao_ambiental"}
+    mg = [br(100 * int(amb["Minas Gerais", a]["com_item"]) / int(amb["Minas Gerais", a]["escolas_consideradas"])) for a in ("2024", "2025")]
+    t("Educação", I, f"caíram de {amb['Ouro Preto', '2024']['com_item']} para {amb['Ouro Preto', '2025']['com_item']} escolas", f"em Minas, de {mg[0]}% para {mg[1]}%")
+    dz = next(r for r in ler("educacao_frequencia") if r["idade"] == "17 anos")
+    t("Educação", I, f"Aos 17 anos, {br(float(dz['ouro_preto_pct']), 1)}% estudavam em Ouro Preto e {br(float(dz['minas_gerais_pct']), 1)}% em Minas")
     # clima: os três meses com maior diferença entre a madrugada e a tarde
     maiores = sorted(ler("clima_ouro_branco_mes"), key=lambda r: -float(r["diferenca_media_c"]))[:3]
     t("Clima", I, "A diferença entre madrugada e tarde é maior de julho a setembro" if {r["mes"] for r in maiores} == {"7", "8", "9"}

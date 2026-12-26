@@ -1,0 +1,28 @@
+/* Tema Educação (js/educacao.js) */
+#v-educacao .mt-grp>.card{margin-bottom:16px}#v-educacao .mt-grp>.grid{margin-bottom:16px}
+#v-educacao .fig-h{font-size:22px}#v-educacao #ed-escolas .fig-h{font-size:26px;margin:0 0 6px}#v-educacao .ed-h2{font-size:18px;margin:26px 0 4px}
+.ed-f{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:14px 0}
+.ed-f label{font-size:14px;color:var(--text-secondary);display:grid;gap:4px;min-width:0}
+.ed-f :is(input,select){font:inherit;font-size:16px;min-height:44px;width:100%;box-sizing:border-box;padding:0 12px;border-radius:4px;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary)}
+.ed-f :focus-visible,#edL:focus-visible,.ed-e summary:focus-visible{outline:3px solid var(--brand);outline-offset:-2px}
+.ed-g{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;margin-bottom:12px}
+#edMapa{height:500px;isolation:isolate;overflow:hidden;background:var(--page)}.ed-lg{margin:10px 0 0}.ed-lg i{border-radius:50%}
+.ed-n{margin:0 0 6px;font-size:14px;font-weight:600}#edL{height:474px;overflow-y:auto;border-top:1px solid var(--grid)}
+.ed-e{border-bottom:1px solid var(--grid)}.ed-e summary{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:9px 8px 9px 2px;box-sizing:border-box;cursor:pointer;list-style:none;font-size:16px;line-height:1.3}
+.ed-e summary::-webkit-details-marker{display:none}.ed-e summary:hover span{text-decoration:underline;text-underline-offset:3px}.ed-e[open] summary span{font-weight:600}
+.ed-e summary i{width:12px;height:12px;border-radius:50%;margin-top:5px;flex:none}.ed-e small{display:block;font-size:13px;font-weight:400;color:var(--text-secondary)}
+.ed-e div{padding:0 8px 12px 24px;font-size:14px;line-height:1.45}.ed-e div p{margin:0 0 6px}
+.ed-av p{margin:0;max-width:78ch}.ed-av .linkbtn,.ed-in .linkbtn,#ed-sala .pt-list .linkbtn{font-size:inherit}
+.ed-b{margin:14px 0}.ed-b>div:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:14px;margin-bottom:5px}.ed-b small{font-size:13px;color:var(--text-secondary)}
+.ed-t{position:relative;height:16px;background:var(--grid)}.ed-t i{display:block;height:100%}.ed-t u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--text-primary);box-shadow:0 0 0 1px var(--surface-1)}
+.ed-in{font-size:18px;line-height:1.5;max-width:70ch;margin:0 0 18px}
+.ed-as{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+section.view .ed-at h3{font:600 22px/1.2 var(--serifa);margin:0 0 4px}.ed-at>div{padding:14px 0;border-top:1px solid var(--grid)}.ed-at>div:first-of-type{border-top:0}
+.ed-at h4{font:600 18px/1.25 var(--serifa);margin:0 0 6px}.ed-at p{margin:0 0 8px;font-size:16px;line-height:1.45}.ed-at .linkbtn{font-size:14px;min-height:32px;text-align:left}
+@media(max-width:900px){.ed-g,.ed-as{grid-template-columns:minmax(0,1fr)}#edL{height:auto;max-height:440px}#edMapa{height:360px}}
+@media(max-width:640px){.ed-f{grid-template-columns:minmax(0,1fr)}}
+.ed-as>.card.ed-at{margin:0}
+/* o desenho dos lápis é mais largo que os outros: encolhe para o último não ser cortado */
+.viz-root .id-topo.id-cor.id-educacao{background-position:calc(50% + 320px) 100%;background-size:auto 78%}
+@media(max-width:1000px){.viz-root .id-topo.id-cor.id-educacao{background-size:auto 60%;background-position:calc(100% - 14px) 100%}}
+@media(max-width:760px){.viz-root .id-topo.id-cor.id-educacao{background-size:min(calc(100vw - 28px),372px) auto!important;background-position:50% 24px!important}}

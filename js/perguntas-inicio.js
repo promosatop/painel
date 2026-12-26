@@ -1,5 +1,5 @@
 /* Perguntas ilustradas do Início: três por dia, uma de cada coluna (natureza; território e memória; sociedade e economia).
-   Cada tema aparece uma vez a cada oito dias. As perguntas são as mesmas do topo dos temas (.id-q, no index.html).
+   Cada tema aparece uma vez a cada nove dias; Clima e Patrimônio, duas, para fechar os trios. As perguntas são as mesmas do topo dos temas (.id-q, no index.html).
    Só as imagens do trio mostrado são baixadas. Riscos e desastres fica fora, para o Início não parecer aviso de risco.
    Colunas de cada item: aba, desenho (classe em css/identidade.css), tipo (m = mapa do município, g = gráfico, vazio = cobre o quadro), tema, pergunta. */
 (function(){
@@ -11,7 +11,8 @@ var P=[
  [['atrativos','atrativos','m','Atrativos naturais','Aonde a natureza leva?'],['urbanizacao','urbanizacao','','Urbanização','Para onde a cidade cresce?'],['desigualdade','desigualdade','g','Desigualdade','Quem ganha quanto?']],
  [['espeleologia','espeleologia','m','Espeleologia','O que a rocha esconde?'],['saneamento','saneamento','g','Saneamento e qualidade da água','Para onde vai o esgoto?'],['economia','economia','g','Economia, trabalho e renda','De que trabalho vive a cidade?']],
  [['energia','energia','g','Energia e emissões','Quanto sol vira energia?'],['distritos','distritos','m','Distritos','De quantos lugares é feito Ouro Preto?'],['financas','financas','g','Finanças da Prefeitura','De onde vem o dinheiro?']],
- [['ar','ar','g','Qualidade do ar','Que ar se respira aqui?'],['mineracao','ferro','m','Mineração','Onde a mineração avançou?'],['qualidade','qualidade','g','Qualidade de vida','A vida melhorou?']]
+ [['ar','ar','g','Qualidade do ar','Que ar se respira aqui?'],['mineracao','ferro','m','Mineração','Onde a mineração avançou?'],['qualidade','qualidade','g','Qualidade de vida','A vida melhorou?']],
+ [['clima','clima','g','Clima','Por que a neblina gosta de Ouro Preto?'],['patrimonio','patrimonio','','Patrimônio','O que Ouro Preto guarda?'],['educacao','educacao','g','Educação','Quem está na escola?']]
 ];
 var el=document.getElementById('idTres'),n=document.getElementById('idTresN');if(!el)return;
 var h=new Date(),dia=Math.round((Date.UTC(h.getFullYear(),h.getMonth(),h.getDate())-Date.UTC(2026,11,25))/864e5),i=((dia%P.length)+P.length)%P.length;

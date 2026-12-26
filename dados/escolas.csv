@@ -1,0 +1,76 @@
+codigo_inep,escola,rede,distrito,localizacao,matriculas,etapas,lat,lon,biblioteca,quadra,lab_informatica,lab_ciencias,internet_ensino,banheiro_acessivel,area_verde,horta,separa_lixo,educacao_ambiental
+31257206,"Apae, Escola de Educação Especial Dr. Hélio Harmendani",Privada,Sede,urbana,190,"Pré-escola; Fundamental, 1º ao 5º ano; EJA",-20.400647,-43.511459,sim,sim,sim,não,sim,sim,sim,não,sim,não
+31388955,"CEL, Centro Educacional Liberdade",Privada,Sede,urbana,32,Creche; Pré-escola,,,sim,não,não,não,sim,sim,não,não,sim,não
+31354449,Centro Educacional Ciranda Cirandinha,Privada,Sede,urbana,114,"Creche; Pré-escola; Fundamental, 1º ao 5º ano",-20.379651,-43.512121,sim,sim,sim,sim,sim,sim,não,não,não,não
+31300012,Centro Educacional Mundo Mágico,Privada,Sede,urbana,104,"Pré-escola; Fundamental, 1º ao 5º ano; Fundamental, 6º ao 9º ano",-20.400754,-43.509981,sim,não,sim,sim,sim,sim,não,não,não,não
+31261041,Centro Educacional Ouro Preto,Privada,Sede,urbana,163,"Creche; Pré-escola; Fundamental, 1º ao 5º ano; Fundamental, 6º ao 9º ano",,,sim,sim,sim,sim,sim,sim,sim,não,não,não
+31250619,Centro Educacional Pequeno Mundo,Privada,Sede,urbana,98,"Creche; Pré-escola; Fundamental, 1º ao 5º ano",-20.384248,-43.515744,sim,sim,sim,sim,sim,não,sim,não,não,não
+31318485,Centro Municipal de Educação Infantil Reino da Alegria,Municipal,Sede,urbana,131,Creche; Pré-escola,-20.385352,-43.485583,sim,não,não,não,sim,não,não,não,não,sim
+31361259,Centro de Educação Cecília Meireles,Privada,Sede,urbana,120,"Pré-escola; Fundamental, 1º ao 5º ano; Fundamental, 6º ao 9º ano",-20.399519,-43.510904,sim,sim,sim,sim,sim,sim,não,não,sim,sim
+31354430,Centro de Educação Pantera Cor-de-Rosa,Privada,Sede,urbana,18,Creche; Pré-escola,-20.387812,-43.493387,não,não,não,não,não,não,não,não,sim,não
+31108103,Colégio Arquidiocesano de Ouro Preto,Privada,Sede,urbana,427,"Creche; Pré-escola; Fundamental, 1º ao 5º ano; Fundamental, 6º ao 9º ano; Ensino médio",-20.381605,-43.515862,sim,sim,sim,sim,sim,sim,não,não,não,sim
+31321532,Colégio Sinapse,Privada,Sede,urbana,106,"Fundamental, 6º ao 9º ano; Ensino médio",-20.385327,-43.510545,sim,sim,não,não,não,não,sim,não,não,sim
+31339202,Colégio Técnico Inconfidente Alvares Maciel,Privada,Sede,urbana,56,Técnico,-20.397816,-43.502767,sim,não,sim,não,sim,sim,não,não,não,não
+31284319,Creche Municipal Casulo Dona Hermínia,Municipal,Sede,urbana,60,Creche,-20.389423,-43.500002,não,não,não,não,não,não,não,não,sim,não
+31335142,Creche Municipal Colmeia,Municipal,Sede,urbana,114,Creche,-20.396914,-43.516595,não,não,não,não,sim,não,não,não,não,não
+31283312,Creche Municipal Naná Sette Câmara,Municipal,Sede,urbana,70,Creche,-20.389085,-43.491089,não,não,não,não,não,não,sim,não,não,não
+31283321,Creche Municipal Noêmia Veloso,Municipal,Sede,urbana,75,Creche,-20.375681,-43.51701,não,não,não,não,sim,não,não,não,não,não
+31335185,Creche Municipal Padre Rocha,Municipal,Sede,urbana,46,Creche,-20.393826,-43.493396,não,não,não,não,não,não,não,não,não,não
+31335207,Creche Municipal Padre Vaz,Municipal,Sede,urbana,35,Creche,-20.404888,-43.496862,não,não,não,não,não,não,não,não,não,não
+31335193,Creche Municipal Pedro Aleixo,Municipal,Sede,urbana,36,Creche,-20.384613,-43.485329,não,não,não,não,sim,não,não,não,não,não
+31335215,Creche Municipal Professora Anita Araújo,Municipal,Sede,urbana,54,Creche,-20.379149,-43.482734,não,não,não,não,não,não,não,não,não,não
+31335177,Creche Municipal Vila Aparecida,Municipal,Sede,urbana,42,Creche,-20.393166,-43.50291,não,não,não,não,não,não,não,não,não,não
+31106496,Escola Estadual Desembargador Horácio Andrade,Estadual,Sede,urbana,299,"Fundamental, 6º ao 9º ano; Ensino médio; Técnico; EJA",-20.38868,-43.493852,sim,sim,sim,não,sim,sim,sim,sim,sim,não
+31106500,Escola Estadual Dom Pedro II,Estadual,Sede,urbana,757,Ensino médio; Técnico; EJA,-20.384537,-43.504111,sim,sim,sim,não,sim,não,não,não,não,não
+31106470,Escola Estadual Dom Velloso,Estadual,Sede,urbana,393,"Fundamental, 1º ao 5º ano; Fundamental, 6º ao 9º ano",-20.387128,-43.50845,sim,sim,sim,não,não,sim,sim,sim,não,não
+31106526,Escola Estadual Marília de Dirceu,Estadual,Sede,urbana,673,"Fundamental, 1º ao 5º ano; Fundamental, 6º ao 9º ano",-20.387628,-43.499583,sim,sim,sim,sim,sim,sim,sim,sim,sim,sim
+31106488,Escola Estadual de Ouro Preto,Estadual,Sede,urbana,290,"Fundamental, 6º ao 9º ano; Ensino médio; Técnico; EJA",-20.402361,-43.51075,sim,sim,sim,sim,sim,sim,sim,sim,sim,não
+31106461,Escola Municipal Alfredo Baeta,Municipal,Sede,urbana,204,"Pré-escola; Fundamental, 1º ao 5º ano",-20.382159,-43.514857,sim,não,sim,não,sim,não,não,não,não,sim
+31107441,Escola Municipal Izaura Mendes,Municipal,Sede,urbana,199,"Fundamental, 1º ao 5º ano; Fundamental, 6º ao 9º ano",-20.384747,-43.485276,sim,não,sim,não,não,não,não,não,não,não
+31106534,Escola Municipal Monsenhor João Castilho Barbosa,Municipal,Sede,urbana,326,"Pré-escola; Fundamental, 1º ao 5º ano; Fundamental, 6º ao 9º ano; EJA",-20.390149,-43.501988,sim,sim,sim,não,sim,sim,sim,sim,sim,não
+31106518,Escola Municipal Padre Carmélio Augusto Teixeira,Municipal,Sede,urbana,185,"Pré-escola; Fundamental, 1º ao 5º ano; Fundamental, 6º ao 9º ano",-20.377528,-43.517647,sim,sim,sim,não,sim,não,não,não,sim,não
+31208191,Escola Municipal Professor Adhalmir Santos Maia,Municipal,Sede,urbana,141,"Creche; Pré-escola; Fundamental, 1º ao 5º ano",-20.405075,-43.495046,sim,não,sim,não,sim,não,não,não,não,não
+31268852,Escola Municipal Professor Hélio Homem de Faria,Municipal,Sede,urbana,261,"Creche; Pré-escola; Fundamental, 1º ao 5º ano",-20.391362,-43.487598,sim,sim,sim,não,sim,não,sim,não,não,sim
+31107468,Escola Municipal Professora Juventina Drummond,Municipal,Sede,urbana,399,"Fundamental, 1º ao 5º ano; Fundamental, 6º ao 9º ano",-20.381479,-43.489047,sim,sim,não,sim,não,sim,sim,não,não,não
+31107492,Escola Municipal René Giannetti,Municipal,Sede,urbana,164,"Creche; Pré-escola; Fundamental, 1º ao 5º ano",-20.410161,-43.528234,sim,sim,sim,não,não,sim,sim,não,não,não
+31106585,Escola Municipal Simão Lacerda,Municipal,Sede,urbana,218,"Creche; Pré-escola; Fundamental, 1º ao 5º ano",-20.402705,-43.50986,sim,sim,sim,não,sim,sim,sim,não,não,não
+31106577,Escola Municipal São Sebastião,Municipal,Sede,urbana,147,"Creche; Pré-escola; Fundamental, 1º ao 5º ano",-20.37571,-43.501813,sim,sim,sim,não,não,sim,sim,sim,,não
+31106593,Escola Municipal Tomás Antônio Gonzaga,Municipal,Sede,urbana,434,"Pré-escola; Fundamental, 1º ao 5º ano; Fundamental, 6º ao 9º ano",-20.397329,-43.517397,sim,sim,sim,sim,sim,sim,não,não,não,sim
+31314722,Escola de Arte Rodrigo Melo Franco de Andrade (Faop),Privada,Sede,urbana,65,Técnico,-20.380883,-43.518366,sim,não,sim,não,sim,sim,não,não,sim,não
+31311006,Escola de Ensino Técnico Eurípedes Barsanulfo,Privada,Sede,urbana,78,Técnico,-20.379049,-43.515837,sim,não,sim,sim,sim,sim,não,não,não,não
+31253227,"IFMG, Campus Ouro Preto",Federal,Sede,urbana,1342,Ensino médio; Técnico,-20.395897,-43.500627,sim,sim,sim,sim,sim,sim,sim,não,sim,sim
+31107514,Pré-Escola Municipal Cirandinha,Municipal,Sede,urbana,113,Creche; Pré-escola,-20.382085,-43.488449,sim,não,não,não,não,sim,não,não,não,sim
+31335134,Creche Municipal Cantinho da Criança,Municipal,Amarantina,urbana,79,Creche,-20.314569,-43.705638,não,não,não,não,não,não,sim,não,não,não
+31351059,Escola Estadual Professora Maria do Carmo Almeida,Estadual,Amarantina,urbana,108,Ensino médio; Técnico; EJA,-20.31256,-43.70977,sim,sim,sim,não,sim,sim,sim,sim,não,não
+31227978,Escola Municipal Ana Pereira de Lima,Municipal,Amarantina,rural,36,Creche; Pré-escola,-20.273774,-43.706522,sim,não,sim,não,sim,sim,sim,sim,não,não
+31106623,Escola Municipal Major Raimundo Felicíssimo,Municipal,Amarantina,urbana,560,"Pré-escola; Fundamental, 1º ao 5º ano; Fundamental, 6º ao 9º ano",-20.313819,-43.706736,sim,sim,sim,não,sim,sim,sim,não,sim,sim
+31107522,Escola Municipal Padre Antônio Pedrosa,Municipal,Amarantina,rural,53,"Fundamental, 1º ao 5º ano",-20.2873,-43.711703,sim,sim,sim,não,sim,não,sim,sim,sim,sim
+31365548,Centro Promocional e Educacional Padre Ângelo,Privada,Antônio Pereira,urbana,106,Creche; Pré-escola,-20.297237,-43.482401,sim,sim,sim,não,sim,não,não,sim,não,sim
+31368296,Colégio Renascer,Privada,Antônio Pereira,urbana,121,"Creche; Pré-escola; Fundamental, 1º ao 5º ano; Fundamental, 6º ao 9º ano",-20.293004,-43.474754,sim,sim,sim,sim,sim,sim,sim,não,sim,não
+31106631,Escola Estadual Antônio Pereira,Estadual,Antônio Pereira,urbana,188,Ensino médio; Técnico; EJA,-20.308192,-43.481287,sim,sim,sim,sim,sim,sim,não,não,não,não
+31338915,Escola Estadual Professora Daura de Carvalho Neto,Estadual,Antônio Pereira,urbana,528,"Fundamental, 1º ao 5º ano; Fundamental, 6º ao 9º ano",-20.295434,-43.480311,sim,sim,sim,sim,sim,sim,sim,sim,não,não
+31335754,Escola Municipal Professora Bernardina de Queiroz Carvalho (Dona Zumbi),Municipal,Antônio Pereira,urbana,178,Creche; Pré-escola,-20.309198,-43.481334,sim,não,não,não,não,não,não,não,não,sim
+31354201,Centro Educacional Primeiros Passos,Privada,Cachoeira do Campo,urbana,60,"Creche; Pré-escola; Fundamental, 1º ao 5º ano",-20.347428,-43.667086,sim,não,não,não,sim,não,sim,não,não,não
+31299847,Centro de Educação Infantil Ursinhos Carinhosos,Privada,Cachoeira do Campo,urbana,12,Creche; Pré-escola,-20.348494,-43.676064,não,não,não,não,não,não,não,não,sim,sim
+31335010,Creche Municipal Zezinho Pedrosa,Municipal,Cachoeira do Campo,urbana,76,Creche,-20.34464,-43.664848,não,não,não,não,não,não,sim,não,sim,sim
+31106658,Escola Estadual Nossa Senhora Auxiliadora,Estadual,Cachoeira do Campo,urbana,487,"Fundamental, 1º ao 5º ano",-20.347872,-43.676909,sim,sim,sim,não,não,sim,sim,sim,não,sim
+31106666,Escola Estadual Padre Afonso de Lemos,Estadual,Cachoeira do Campo,urbana,876,"Fundamental, 6º ao 9º ano; Ensino médio; Técnico; EJA",-20.346921,-43.670775,sim,sim,sim,não,sim,sim,sim,sim,não,não
+31107531,Escola Municipal Bonequinha Preta,Municipal,Cachoeira do Campo,urbana,236,Creche; Pré-escola,-20.351586,-43.667893,sim,sim,não,não,sim,não,sim,não,sim,não
+31107573,Escola Municipal Professora Haydée Antunes,Municipal,Cachoeira do Campo,urbana,773,"Creche; Pré-escola; Fundamental, 1º ao 5º ano; Fundamental, 6º ao 9º ano; EJA",-20.365023,-43.676535,sim,sim,não,sim,sim,sim,sim,não,não,não
+31352900,Escola O Pequeno Mundo,Privada,Cachoeira do Campo,urbana,85,"Creche; Pré-escola; Fundamental, 1º ao 5º ano",-20.346141,-43.66785,sim,sim,não,não,sim,não,sim,não,não,não
+31106674,Escola Municipal José Estevam Braga,Municipal,Engenheiro Correia,urbana,35,"Creche; Pré-escola; Fundamental, 1º ao 5º ano",-20.35008,-43.770415,sim,sim,sim,não,não,não,sim,sim,sim,não
+31106682,Escola Municipal Benedito Xavier,Municipal,Glaura,urbana,219,"Pré-escola; Fundamental, 1º ao 5º ano; Fundamental, 6º ao 9º ano",-20.297893,-43.643485,sim,sim,não,não,não,sim,sim,não,não,sim
+31106615,Escola Municipal de Lavras Novas,Municipal,Lavras Novas,urbana,91,"Creche; Pré-escola; Fundamental, 1º ao 5º ano; Fundamental, 6º ao 9º ano",-20.475883,-43.522332,sim,não,sim,não,sim,não,sim,não,sim,não
+31106691,Escola Municipal Monsenhor Rafael,Municipal,Miguel Burnier,urbana,58,"Creche; Pré-escola; Fundamental, 1º ao 5º ano; Fundamental, 6º ao 9º ano",-20.43512,-43.77408,sim,sim,sim,não,não,sim,sim,sim,sim,sim
+31107662,Escola Municipal Professora Celina de Melo Cruz,Municipal,Miguel Burnier,rural,43,"Pré-escola; Fundamental, 1º ao 5º ano",-20.441837,-43.828752,não,sim,não,não,não,não,não,não,não,sim
+31106704,Escola Municipal Doutor Alves de Brito,Municipal,Rodrigo Silva,urbana,142,"Creche; Pré-escola; Fundamental, 1º ao 5º ano; Fundamental, 6º ao 9º ano",-20.424606,-43.614302,sim,sim,sim,não,sim,sim,não,não,não,não
+31107557,Escola Municipal Nossa Senhora das Graças,Municipal,Rodrigo Silva,rural,78,"Creche; Pré-escola; Fundamental, 1º ao 5º ano",-20.382143,-43.618193,sim,sim,não,não,sim,não,não,sim,não,sim
+31106721,Escola Estadual José Leandro,Estadual,Santa Rita de Ouro Preto,urbana,355,"Fundamental, 1º ao 5º ano; Fundamental, 6º ao 9º ano; Ensino médio",-20.535897,-43.550578,sim,não,sim,sim,sim,sim,não,não,não,não
+31107743,Escola Municipal Francisco Pignataro,Municipal,Santa Rita de Ouro Preto,rural,13,"Pré-escola; Fundamental, 1º ao 5º ano",-20.575717,-43.491705,sim,sim,não,não,sim,não,não,não,não,não
+31107751,Escola Municipal Inácio de Souza,Municipal,Santa Rita de Ouro Preto,rural,23,"Pré-escola; Fundamental, 1º ao 5º ano",-20.608051,-43.469984,sim,não,não,não,não,sim,não,sim,não,sim
+31107735,Escola Municipal Maria Leandra (Dona Cota),Municipal,Santa Rita de Ouro Preto,rural,178,"Creche; Pré-escola; Fundamental, 1º ao 5º ano; Fundamental, 6º ao 9º ano",-20.532345,-43.550102,sim,sim,não,não,não,sim,não,não,não,não
+31107778,Escola Municipal Padre Martins Teixeira,Municipal,Santa Rita de Ouro Preto,rural,39,"Pré-escola; Fundamental, 1º ao 5º ano",-20.578111,-43.430684,sim,não,não,não,sim,não,sim,sim,não,sim
+31335150,Creche Municipal Criança Feliz,Municipal,Santo Antônio do Leite,urbana,40,Creche,,,não,não,não,não,sim,não,não,não,não,não
+31106739,Escola Municipal Dr. Pedrosa,Municipal,Santo Antônio do Leite,urbana,229,"Pré-escola; Fundamental, 1º ao 5º ano; Fundamental, 6º ao 9º ano",,,sim,sim,sim,não,sim,sim,não,não,sim,não
+31106712,Escola Municipal Aleijadinho,Municipal,Santo Antônio do Salto,urbana,121,"Creche; Pré-escola; Fundamental, 1º ao 5º ano; Fundamental, 6º ao 9º ano",-20.497655,-43.457906,sim,sim,sim,sim,sim,sim,sim,não,não,não
+31106747,Escola Municipal Dr. Washington de Araújo Dias,Municipal,São Bartolomeu,urbana,30,"Creche; Pré-escola; Fundamental, 1º ao 5º ano",-20.314797,-43.577859,sim,não,sim,não,não,não,sim,sim,sim,não
