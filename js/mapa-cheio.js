@@ -11,11 +11,11 @@ var abas=V.map(function(v){var b=document.createElement('button');b.type='button
 function recolhe(r){B.classList.toggle('mc-rec',r);abas.forEach(function(b){b.title=r?'Mostrar o painel de camadas':'Recolher o painel de camadas';b.setAttribute('aria-label',b.title);b.setAttribute('aria-expanded',!r);});redesenha();}
 var g=null;try{g=localStorage.getItem(K);}catch(e){}
 recolhe(g==='0');
-/* o painel, os atalhos, a legenda e o botão Camadas são os mesmos nas duas vistas: vão para a que está aberta */
+/* o painel, os atalhos, a legenda, a linha do tempo e o botão Camadas são os mesmos nas duas vistas: vão para a que está aberta */
 function leva(){var d3=V[1].classList.contains('on'),s=d3?V[1]:V[0];if(!d3&&!V[0].classList.contains('on'))return;B.classList.toggle('mp-em3d',d3);
  var p=document.getElementById('mpP'),w=d3?document.getElementById('m3View'):V[0].querySelector('.wg-mapw');if(p.parentNode!==s)s.insertBefore(p,s.firstChild);
  ['wgHelp'].forEach(function(i){var e=document.getElementById(i);if(e&&e.parentNode!==s)p.after(e);});
- ['wgAt','wgLeg','wgFab'].forEach(function(i){var e=document.getElementById(i);if(e&&e.parentNode!==w)w.appendChild(e);});
+ ['wgAt','wgLeg','wgTmp','wgFab'].forEach(function(i){var e=document.getElementById(i);if(e&&e.parentNode!==w)w.appendChild(e);});
  document.getElementById('mp2d').setAttribute('aria-pressed',!d3);document.getElementById('mp3d').setAttribute('aria-pressed',d3);
  document.getElementById('mpRol').classList.remove('open');document.dispatchEvent(new Event('pscamadas'));}
 document.addEventListener('psmapa',leva);
