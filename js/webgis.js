@@ -84,8 +84,7 @@ var GRUPOS=[
  {t:'Água',sec:'Natureza',tm:'agua',c:[
   {id:'iqa',n:'Qualidade da água (IQA, Igam)',k:'gj',url:'dados/mapa_estacoes_iqa.json',src:'Igam, via IDE-Sisema; atualizado toda semana'},
   {id:'rv',n:'Rios e córregos traçados pelo relevo (15 m)',k:'rv',src:'PromoSAT-OP, a partir do modelo de terreno GEM-15 (15 m); nomes: Igam e ANA'},
-  {id:'hid',n:'Hidrografia do CAR (outra fonte)',nota:'Traçado do Estado para o CAR, com muito mais córregos que os rios traçados pelo relevo, usados no 3D. Os dois não coincidem: na região da Sede, a diferença passa de 90 m em cerca de 10% da extensão dos rios.',w:'ide_210603_mg_hid_trecho_drenagem_mapcar_os12_lin',o:.8,src:'FIP-CAR, via IDE-Sisema'},
-  {id:'nas',n:'Nascentes',w:'ide_210604_mg_analise_car_nasc_pto',src:'CAR, via IDE-Sisema'},
+  {id:'cds',n:'Córregos da Sede, com nome e trechos cobertos',k:'cds',src:'PromoSAT-OP, a partir do GEM-15 (15 m); nomes: Prefeitura (PMRR e ZAP/UFV), Igam e ANA'},
   {id:'out',n:'Outorgas de uso da água',w:'ide_2103_mg_outorgas_uso_recursos_hidricos_pto',src:'Igam, via IDE-Sisema'},
   {id:'con',n:'Áreas contaminadas e reabilitadas',w:'ide_1902_mg_areas_contaminadas_reabilitadas_pto',src:'Feam, via IDE-Sisema'}]},
  {t:'Atrativos naturais',sec:'Natureza',tm:'atrativos',c:[
@@ -416,9 +415,10 @@ function toggle(L,on){
   else if(L.k==='apg'){lay=apgLayer(L);}
   else if(L.k==='chu'){lay=chuLayer(L);}
   else if(L.k==='rv'){lay=rvLayer(L);}
+  else if(L.k==='cds'){lay=cdsLayer(L);}
   else if(L.k==='gbf'){lay=window.L.tileLayer('https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@1x.png?srs=EPSG:3857&style=purpleYellow.poly&bin=hex&hexPerTile=40',{opacity:.85,maxZoom:20,maxNativeZoom:12,attribution:'GBIF.org'});}
   else lay=geoLayer(L);
-  if(lay){ACTIVE[L.id]=lay;entraOrdem(L);if(FIXAS.indexOf(L.id)<0&&L.k!=='rv'){noPainel(lay,painelCam(L));}else if(L.k==='rv')painelCam(L);aplicaOrdem();lay.addTo(MAP);}
+  if(lay){ACTIVE[L.id]=lay;entraOrdem(L);if(FIXAS.indexOf(L.id)<0&&L.k!=='rv'&&L.k!=='cds'){noPainel(lay,painelCam(L));}else if(L.k==='rv'||L.k==='cds')painelCam(L);aplicaOrdem();lay.addTo(MAP);}
  }
  if(L.id==='dis')nomesDis();
  legend();writeHash();if(L&&L.n&&LOADED_UI)anunciar('Camada '+L.n+(on?' ligada':' desligada'));
@@ -459,6 +459,7 @@ function legH(so){
  GRUPOS.forEach(function(g){g.c.forEach(function(L){if(L.w&&A[L.id])h+='<b>'+esc(L.n)+(L.ano?' ('+L.ano+')':'')+'</b><img alt="" loading="lazy" src="'+IDE+'?service=WMS&request=GetLegendGraphic&format=image/png&version=1.1.1&layer='+encodeURIComponent(wmsName(L))+'&legend_options=fontAntiAliasing:true;fontSize:10">'+'<div class="sub" style="font-size:12px">'+(L.nota?esc(L.nota)+' ':'')+'Fonte: '+esc(L.src)+'</div>';});});
  GRUPOS.forEach(function(g){g.c.forEach(function(Lx){if(Lx.k==='pmop'&&Lx.id!=='bai'&&A[Lx.id]){h+='<b>'+esc(Lx.n)+'</b>'+(Lx.cor?'<div><span class="wg-sw" style="background:transparent;border:2px '+(Lx.dash?'dashed ':'solid ')+Lx.cor+'"></span>'+(Lx.id==='rl'?'limite da reserva declarada':'limite do perímetro')+'</div>':'<img alt="" loading="lazy" src="'+PMOP+'?service=WMS&request=GetLegendGraphic&format=image/png&version=1.1.1&layer='+encodeURIComponent(Lx.pl)+'">')+(Lx.nota?'<div class="sub" style="font-size:12px">'+esc(Lx.nota)+'</div>':'')+(LIVE[Lx.id]?'<div class="sub">'+esc(LIVE[Lx.id])+'</div>':'');}});});
  if(A.gbf)h+='<b>Onde a biodiversidade foi registrada</b><div style="display:flex;align-items:center;gap:6px;margin:3px 0"><span style="font-size:12px">poucos</span><span style="flex:1;height:10px;border-radius:2px;background:linear-gradient(90deg,#5b2a86,#b43f8c,#ef7d4b,#fde74c)"></span><span style="font-size:12px">muitos</span></div><div class="sub" style="font-size:12px">Cada hexágono soma os registros de ocorrência de plantas e animais no GBIF. Cor mais clara = mais registros. Mostra onde se procurou mais, não necessariamente onde há mais espécies. Áreas sem cor não têm registro. Fonte: GBIF.org</div>';
+ if(A.cds)h+='<b>Córregos da Sede</b><div><span class="wg-sw" style="background:#2fa8ff;height:5px;vertical-align:3px;box-shadow:0 0 0 1px #0a2a47"></span>Com nome nas fontes</div><div><span class="wg-sw" style="background:#e3f4ff;height:3px;vertical-align:3px;box-shadow:0 0 0 1px #0a2a47"></span>Nome a confirmar</div><div><span class="wg-sw" style="background:#ff2d2d;height:4px;vertical-align:3px"></span>Provavelmente coberto ou canalizado (estimativa)</div><div class="sub" style="font-size:12px">Clique num córrego para ver o nome e a fonte. O traçado pode se afastar algumas dezenas de metros do leito real.</div>';
  if(A.rv)h+='<b>Rios e córregos traçados pelo relevo</b><div><span class="wg-sw" style="background:#1f86ff;height:4px;vertical-align:3px;box-shadow:0 0 0 1px #0a2a47"></span>Rio (mais de 200 km² drenados)</div><div><span class="wg-sw" style="background:#2b93ff;height:3px;vertical-align:3px"></span>Ribeirão ou córrego maior (20 a 200 km²)</div><div><span class="wg-sw" style="background:#56b4ff;height:2px;vertical-align:3px"></span>Córrego (menos de 20 km²; os menores aparecem ao aproximar)</div><div class="sub" style="font-size:12px">Traçado pelo PromoSAT-OP no modelo de terreno GEM-15 (15 m), por onde a água escorre; bate com os fundos de vale. Não mostra se o trecho é canalizado. Nomes: Igam e ANA.</div>';
  if(A.bai)h+='<b>Bairros oficiais (PMOP 2021)</b><div><span class="wg-sw" style="background:transparent;border:2px solid #a03bb8"></span>Limites dos bairros da sede'+(LIVE.bai?' · '+esc(LIVE.bai):'')+'</div>';
  return h;}
@@ -470,9 +471,12 @@ function fxBtn(la,lo){return '<button class="wg-fxbtn" type="button" data-la="'+
 function featureInfo(e){if(MS.on)return;
  var act=[];GRUPOS.forEach(function(g){g.c.forEach(function(L){if(L.w&&ACTIVE[L.id])act.push(L);});});
  if(ACTIVE.mde)act.push({id:'elev',n:'Altitude (Topodata 30 m)',w:'ide_0201_mg_mapa_altimetrico_topodata_30m'});
- var la0=e.latlng.lat,lo0=e.latlng.lng,rvH='',fb0=fxBtn(la0,lo0)+agBtn(la0,lo0),fb=fb0+(ACTIVE.rv?'<div class="wg-rvp"></div>':'');
- if(ACTIVE.rv&&window.PSRelevo)PSRelevo.rioPerto(la0,lo0,150).then(function(r){if(!r)return;rvH='<table><tr><td>Curso d’água traçado pelo relevo</td><td>'+(r.nome?esc(r.nome):'Sem nome nas fontes oficiais'+(r.jus?' ('+esc(r.jus)+')':''))+', a '+Math.round(r.dist)+' m</td></tr></table>';
-  var el=document.querySelector('.leaflet-popup .wg-rvp');if(el)el.innerHTML=rvH;});
+ var la0=e.latlng.lat,lo0=e.latlng.lng,rvH='',fb0=fxBtn(la0,lo0)+agBtn(la0,lo0),fb=fb0+(ACTIVE.rv||ACTIVE.cds?'<div class="wg-rvp"></div>':'');
+ var mostraRv=function(){var el=document.querySelector('.leaflet-popup .wg-rvp');if(el)el.innerHTML=rvH;};
+ if(ACTIVE.cds&&window.PSRelevo)PSRelevo.corregoPerto(la0,lo0,Math.max(25,14*156543*Math.cos(la0*Math.PI/180)/Math.pow(2,MAP.getZoom()))).then(function(r){if(r)rvH=cdsTab(r);else if(ACTIVE.rv)return rvClique();mostraRv();}).catch(function(){});
+ else if(ACTIVE.rv&&window.PSRelevo)rvClique();
+ function rvClique(){return PSRelevo.rioPerto(la0,lo0,150).then(function(r){if(!r)return;rvH='<table><tr><td>Curso d’água traçado pelo relevo</td><td>'+(r.nome?esc(r.nome):'Sem nome nas fontes oficiais'+(r.jus?' ('+esc(r.jus)+')':''))+', a '+Math.round(r.dist)+' m</td></tr></table>';
+  mostraRv();});}
  if(!act.length){window.L.popup({maxWidth:300}).setLatLng(e.latlng).setContent('<div class="wg-pop">'+fb+'<span class="sub">Quem mora por perto, saúde, regras urbanísticas, patrimônio, natureza, mineração e o que a UFOP já estudou ali.</span></div>').openOn(MAP);return;}act=act.slice(-4).reverse();
  var pt=MAP.latLngToContainerPoint(e.latlng,MAP.getZoom()),sz=MAP.getSize(),b=MAP.getBounds();
  var bbox=[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].join(',');
@@ -481,7 +485,7 @@ function featureInfo(e){if(MS.on)return;
   var u=IDE+'?service=WMS&version=1.1.1&request=GetFeatureInfo&layers='+n+'&query_layers='+n+'&styles=&srs=EPSG:4326&bbox='+bbox+'&width='+sz.x+'&height='+sz.y+'&x='+Math.round(pt.x)+'&y='+Math.round(pt.y)+'&info_format=application/json&feature_count=3&buffer=6';
   return fetch(u).then(function(r){return r.json();}).then(function(j){return {L:L,f:(j.features||[])};}).catch(function(){return {L:L,f:[],err:true};});}))
  .then(function(rs){var h='';rs.forEach(function(r){if(!r.f.length)return;r.f.forEach(function(f){h+='<h5>'+esc(r.L.n)+'</h5><table>';var k=0,PR=privProps(f.properties,r.L.id);for(var p in PR){var v=PR[p];if(v===null||v===''||SKIP.indexOf(p.toLowerCase())>=0||p.toLowerCase().indexOf('shape_')===0||labF(p)==='')continue;if(++k>14)break;if(p==='elev'){p='Altitude';v=nfd(v)+' m';}if(p==='class_dec'){p='Declividade';v=({1:'Plano (0–3%)',2:'Suave ondulado (3–8%)',3:'Ondulado (8–20%)',4:'Forte ondulado (20–45%)',5:'Montanhoso (45–75%)',6:'Escarpado (acima de 75%)'})[v]||v;}if(r.L.id==='mb'&&p==='GRAY_INDEX'){p='Classe';v=(MBC[v]||'Código')+' ('+v+')';}var vv=valF(p,v);h+='<tr><td>'+esc(labF(p))+'</td><td>'+(vv.html?vv.html:esc(vv))+'</td></tr>';}h+='</table>';});});
-  pop.setContent('<div class="wg-pop">'+fb0+(ACTIVE.rv?'<div class="wg-rvp">'+rvH+'</div>':'')+(h||'Nenhum dado das camadas ligadas neste ponto.')+'</div>');});
+  pop.setContent('<div class="wg-pop">'+fb0+(ACTIVE.rv||ACTIVE.cds?'<div class="wg-rvp">'+rvH+'</div>':'')+(h||'Nenhum dado das camadas ligadas neste ponto.')+'</div>');});
 }
 function bases(){
  var SAT0='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
@@ -682,8 +686,6 @@ function inRings(R,la,lo){var c=false;for(var r=0;r<R.length;r++){var P=R[r];for
 function gjRings(g){var o=[];if(!g)return o;var ps=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];ps.forEach(function(p){p.forEach(function(r){o.push(r.map(function(c){return [c[1],c[0]];}));});});return o;}
 function flat(a){return [].concat.apply([],a);}
 function dm(a,b,c,d){var r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.sqrt(x*x+y*y)*6371000;}
-function dLine(la,lo,g){var k=Math.cos(la*Math.PI/180)*111320,m=110540,best=Infinity,parts=g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[];
- parts.forEach(function(cs){for(var i=1;i<cs.length;i++){var ax=(cs[i-1][0]-lo)*k,ay=(cs[i-1][1]-la)*m,bx=(cs[i][0]-lo)*k,by=(cs[i][1]-la)*m,dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy,t=L2?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/L2)):0,px=ax+t*dx,py=ay+t*dy,d=Math.sqrt(px*px+py*py);if(d<best)best=d;}});return best;}
 function fdist(m){return m<1000?'cerca de '+nfd(Math.max(10,Math.round(m/10)*10))+' m':'cerca de '+nfd(m/1000,1)+' km';}
 function ptOf(f){var g=f.geometry;if(!g)return null;var c=g.type==='Point'?g.coordinates:g.type==='MultiPoint'?g.coordinates[0]:null;return c?[c[1],c[0]]:null;}
 function wfsBox(t,la,lo,m,max){var dy=m/110540,dx=m/(111320*Math.cos(la*Math.PI/180));
@@ -841,12 +843,11 @@ function fxRemote(la,lo,live){
   var su=rows(V[8]);if(su.length)add('s5','Supressão de vegetação autorizada (IEF) no ponto',su.map(function(r){return esc(r.modalidade)+(r.ano?' ('+esc(r.ano)+')':'');}).join('; '));
   pend('s3',-1);pend('s4',-1);pend('s5',-1);}).catch(function(){if(live()){falha('s4','Processos, UCs e risco');pend('s3',-1);pend('s4',-1);pend('s5',-1);}});
  // proximidade
- pend('s3',1);Promise.all([wfsBox('ide_210603_mg_hid_trecho_drenagem_mapcar_os12_lin',la,lo,300,400).catch(function(){return null;}),wfsBox('ide_210604_mg_analise_car_nasc_pto',la,lo,300,200).catch(function(){return null;})]).then(function(r){if(!live())return;
-  if(r[0]){var d=Math.min.apply(null,r[0].map(function(f){return dLine(la,lo,f.geometry);}).concat([Infinity]));
-   add('s3','Curso d\'água mais próximo',d===Infinity?'Nenhum a até 300 m na hidrografia do CAR':fdist(d)+(d<30?'.<br>Possível área de preservação permanente (APP): margens de rios com até 10 m de largura têm faixa mínima de 30 m (Lei 12.651/2012, art. 4º).':'.'),d<30?'al':'');}
-  if(r[1]){var dn=Math.min.apply(null,r[1].map(function(f){var p=ptOf(f);return p?dm(la,lo,p[0],p[1]):Infinity;}).concat([Infinity]));
-   add('s3','Nascente mais próxima',dn===Infinity?'Nenhuma a até 300 m no CAR':fdist(dn)+(dn<50?'.<br>Possível APP: o entorno de nascentes é protegido num raio de 50 m (Lei 12.651/2012, art. 4º).':'.'),dn<50?'al':'');}
-  if(!r[0]&&!r[1])falha('s3','Água');pend('s3',-1);});
+ pend('s3',1);PSRelevo.cursoPerto(la,lo,300).then(function(r){if(!live())return;
+  if(r===false)add('s3','Curso d\'água mais próximo','Ponto fora da área em que traçamos os rios');
+  else{add('s3','Curso d\'água mais próximo',(r?(r.nome?esc(r.nome):'Curso sem nome confirmado')+', a '+fdist(r.dist)+(r.coberto?', em trecho provavelmente coberto ou canalizado':'')+(r.dist<=50?'.<br>Possível área de preservação permanente (APP): margens de rios com até 10 m de largura têm faixa mínima de 30 m (Lei 12.651/2012, art. 4º).':'.'):'Nenhum a até 300 m no nosso traçado.')+'<br><span class="sub">Traçado pelo relevo de 15 m, com erro possível de algumas dezenas de metros.</span>',r&&r.dist<=50?'al':'');
+   add('s3','Nascentes e córregos pequenos','Não há levantamento de campo público e confiável. Confira no local: o entorno de nascentes é APP num raio de 50 m (Lei 12.651/2012, art. 4º).');}
+  pend('s3',-1);}).catch(function(){if(live()){falha('s3','Curso d\'água');pend('s3',-1);}});
  pend('s5',1);wfsBox('ide_2101_mg_empreendimentos_licenciados_pto',la,lo,1000,300).then(function(fs){if(!live())return;
   var L2=fs.map(function(f){var p=ptOf(f)||[+f.properties.latitude,+f.properties.longitude];return {p:f.properties,d:dm(la,lo,p[0],p[1])};}).filter(function(x){return x.d<=1000;}).sort(function(a,b){return a.d-b.d;});
   var h=L2.length?nfd(L2.length)+' licença(s) ambiental(is) estadual(is) registrada(s):<ul>'+L2.slice(0,5).map(function(x){var p=x.p,pj=String(p.cpf_cnpj||'').replace(/\D/g,'').length>11;
@@ -969,7 +970,7 @@ function writeHash(now){if(!MAP)return;clearTimeout(WH);var go=function(){atalho
   if(SW.on)p.push('s='+(SW.src==='esri'?'e':'')+SW.a+'-'+SW.b);if(FX.pt)p.push('f='+FX.pt[0].toFixed(5)+','+FX.pt[1].toFixed(5));if(CMP.on)p.push('cmp=1');
   var h='#mapa?'+p.join('&');FX.lastHash=h;try{history.replaceState(null,'',h);}catch(e){}};if(now)go();else WH=setTimeout(go,400);}
 function readHash(){var h=location.hash;if(h===FX.lastHash)return;var i=h.indexOf('?');if(i<0||h.slice(1,i)!=='mapa')return;var q={};h.slice(i+1).split('&').forEach(function(kv){var a=kv.split('=');q[a[0]]=decodeURIComponent(a[1]||'');});
- if(q.l!=null){var want={};q.l.split(',').filter(Boolean).forEach(function(x){var a=x.split('.');want[a[0]]=a[1]?+a[1]:true;});
+ if(q.l!=null){var want={};q.l.split(',').filter(Boolean).forEach(function(x){var a=x.split('.');if(a[0]==='hid')a=['rv'];/* links antigos: a hidrografia do CAR saiu em 25/12/2026 */want[a[0]]=a[1]?+a[1]:true;});
   GRUPOS.forEach(function(g){g.c.forEach(function(L){var on=!!want[L.id];if(L.ano&&typeof want[L.id]==='number'){L.ano=want[L.id];var s=document.querySelector('[data-ano="'+L.id+'"]');if(s)s.value=L.ano;}
    var cb=document.querySelector('#wgSide [data-l="'+L.id+'"]');if(cb)cb.checked=on;if(on!==!!ACTIVE[L.id]||(on&&L.ano))toggle(L,on);});});}
  if(q.t)q.t.split(',').forEach(function(x){var a=x.split('.'),L=findL(a[0]);if(L&&+a[1]>=10&&+a[1]<=100)setOp(L,+a[1]);});
@@ -1238,6 +1239,17 @@ function rvLayer(L){painelCam(L);var g=window.L.layerGroup(),cls=[[],[],[],[]],r
   R.lk.forEach(function(p,i){lin[R.cl[i]].push(p.map(function(q){return PSRelevo.geo(q[0],q[1]);}));});
   lin.forEach(function(ls,ci){var e=EST[ci];if(e[2])cls[ci].push(window.L.polyline(ls,{renderer:ren,color:e[2],weight:e[3],opacity:.8,interactive:false}));cls[ci].push(window.L.polyline(ls,{renderer:ren,color:e[0],weight:e[1],opacity:1,interactive:false}));});
   vis();LIVE.rv=1;}).catch(function(){toast('Não foi possível carregar a rede de rios.',4000);});
+ g.on('add',function(){MAP.on('zoomend',vis);});g.on('remove',function(){MAP.off('zoomend',vis);});return g;}
+/* ================= Córregos da Sede (dados/corregos_sede.json, os mesmos do 3D) ================= */
+var CDSF={pmrr:'Prefeitura, rios do PMRR (2024)',zap:'Prefeitura, zoneamento ambiental (UFV, 2024)',igam:'Igam',ana:'ANA'};
+function cdsTab(r){return '<table><tr><td>Córrego da Sede</td><td>'+(r.nome?esc(r.nome):'Nome a confirmar')+(r.coberto?'<br>Trecho provavelmente coberto ou canalizado (estimativa)':'')+'</td></tr>'+(r.nome?'<tr><td>Fonte do nome</td><td>'+r.fontes.map(function(k){return CDSF[k]||k;}).join('; ')+'</td></tr>':'')+'</table>';}
+function cdsLayer(L){var pn=painelCam(L),g=window.L.layerGroup(),rot=window.L.layerGroup(),ren=window.L.canvas({pane:pn,padding:.3});
+ var vis=function(){var on=MAP.getZoom()>=14;if(on&&!g.hasLayer(rot))g.addLayer(rot);else if(!on&&g.hasLayer(rot))g.removeLayer(rot);};
+ var pl=function(ls,c,w){window.L.polyline(ls.map(function(x){return x.g.map(function(q){return [q[1],q[0]];});}),{renderer:ren,pane:pn,color:c,weight:w,opacity:1,interactive:false}).addTo(g);};
+ if(window.PSRelevo)PSRelevo.corregos().then(function(C){if(ACTIVE[L.id]!==g)return;var cn=C.f.filter(function(f){return f.i>=0;}),sn=C.f.filter(function(f){return f.i<0;});
+  pl(sn,'#0a2a47',4);pl(sn,'#e3f4ff',2);pl(cn,'#0a2a47',5.4);pl(cn,'#2fa8ff',3.4);pl(C.k,'#ff2d2d',3);
+  C.lab.forEach(function(l){window.L.marker([l[2],l[1]],{pane:pn,interactive:false,keyboard:false,icon:window.L.divIcon({className:'wg-cds',iconSize:null,html:'<span>'+esc(C.c[l[0]].n)+'</span>'})}).addTo(rot);});vis();
+ }).catch(function(){toast('Não foi possível carregar os córregos da Sede.',4000);});
  g.on('add',function(){MAP.on('zoomend',vis);});g.on('remove',function(){MAP.off('zoomend',vis);});return g;}
 /* ================= Perfil do terreno na régua ================= */
 function msPerfil(){var box=MS.box&&MS.box.querySelector('.wg-ms-in');if(!box||!window.PSRelevo)return;var seq=++MS.seq;
