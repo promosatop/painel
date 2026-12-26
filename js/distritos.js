@@ -42,7 +42,7 @@ function abrir(s,muda){
  Array.prototype.forEach.call(document.querySelectorAll('#dsMapa path[data-d]'),function(p){p.classList.toggle('on',p.dataset.d===sl);});
  if(muda){try{history.replaceState(null,'','#distritos?d='+sl);}catch(e){}}
  var neg=(b.preta+b.parda)/b.pessoas,negM=(M.preta+M.parda)/M.pessoas,mor=b.pessoas/b.dom_ocup,morM=M.pessoas/M.dom_ocup,vag=1-b.dom_ocup/b.dom_part,vagM=1-M.dom_ocup/M.dom_part;
- var anos=Object.keys(b.pop).sort(),a0=anos[0],var0=b.pop['2022']/b.pop[a0]-1,varM=M.pop['2022']/M.pop[a0]-1;
+ var anos=Object.keys(b.pop).sort(),a0=b.pop_base||anos[0],var0=b.pop['2022']/b.pop[a0]-1,varM=M.pop['2022']/M.pop[a0]-1;
  var mapaUrl='#mapa?c='+b.centro[0]+','+b.centro[1]+',12&l=lim,dis,sau,pmr,ucm&b=Mapa%20claro';
  var nome=b.sede?'Sede de Ouro Preto':b.nome,ond=b.sede?'na sede':'em '+b.nome;
  var h='<div class="cp-l"><h3 class="bs-nome">'+esc(nome)+'</h3>'+COMPARTILHAR.botao()+'</div><p class="sub" style="font-size:14px">'+(b.sede?'Distrito-sede do município, com ':'Distrito de Ouro Preto, com ')+nf(b.area_km2)+' km². '+pc(b.urbana/b.pessoas)+' dos moradores vivem em área urbana, segundo o IBGE.'+(b.sede?' A sede também tem uma ficha para cada bairro: <button class="linkbtn lk" data-goto="bairros" style="font-size:inherit">Bairros da Sede →</button>':'')+(b.pessoas<300?' <span class="bs-aviso">Poucos moradores: leia os números com cautela</span>':'')+'</p>';
@@ -56,6 +56,7 @@ function abrir(s,muda){
  c.push('<div class="card"><h3>Quem mora aqui</h3><p class="sub">Moradores em cada Censo</p>'+
   anos.map(function(a){return '<div class="bs-row"><span>'+a+'</span><div class="bs-trk"><i style="width:'+(b.pop[a]/mx*100)+'%"></i></div><b style="width:auto">'+nf(b.pop[a])+'</b></div>';}).join('')+
   (anos.length<4?'<p class="sub" style="margin:4px 0 0">O distrito foi criado depois de '+(anos[0]==='2010'?'2000':'1991')+'; antes, a população era contada em outro distrito.</p>':'')+
+  (b.pop_nota?'<p class="sub" style="margin:4px 0 0">'+esc(b.pop_nota)+'</p>':'')+
   '<p class="sub" style="margin:14px 0 4px">Cor ou raça declarada no Censo 2022</p>'+
   '<div class="bs-bar"><span>Distrito</span><div class="bs-stk">'+COR.map(function(x){return '<i style="width:'+(b[x[0]]/b.pessoas*100)+'%;background:'+x[1]+'" title="'+x[2]+': '+pc(b[x[0]]/b.pessoas)+'"></i>';}).join('')+'</div></div>'+
   '<div class="bs-bar"><span>Município</span><div class="bs-stk">'+COR.map(function(x){return '<i style="width:'+(M[x[0]]/M.pessoas*100)+'%;background:'+x[1]+'" title="'+x[2]+': '+pc(M[x[0]]/M.pessoas)+'"></i>';}).join('')+'</div></div>'+

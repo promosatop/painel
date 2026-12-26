@@ -125,6 +125,10 @@ def main():
             if d in slug_nome and t[10] != "m":
                 trab[slug_nome[d]].append({"ano": t[2], "tipo": t[3], "titulo": t[4], "fonte": t[0], "handle": t[1]})
 
+    # Distritos que perderam território para um distrito novo: a variação da população parte do primeiro Censo já
+    # com os limites atuais. Lavras Novas saiu da Sede (Cruz, UFMG, 2013); Santo Antônio do Salto, de Santa Rita (IFMG).
+    desmembrados = {NOME_SEDE: ("Lavras Novas", "2010"), "Santa Rita de Ouro Preto": ("Santo Antônio do Salto", "2000")}
+    mil = lambda v: f"{v:,}".replace(",", ".")
     saida = []
     tot = collections.Counter()
     for o in cen.values():
@@ -145,12 +149,22 @@ def main():
                 if f >= 0.001:
                     uc.append({"nome": n, "tipo": tipo, "frac": round(f, 3)})
         uc.sort(key=lambda x: -x["frac"])
+        base = {}
+        if nome in desmembrados:
+            novo, ano = desmembrados[nome]
+            q = pop[novo]
+            ini, fim = int(p["pop_1991"]), int(p["pop_2022"]) + int(q["pop_2022"])
+            ate = "Em 1991" if ano == "2000" else "Em 1991 e 2000"
+            base = {"pop_base": ano, "pop_nota": f"{ate}, o número inclui os moradores de {novo}, que depois virou distrito. Por isso, a variação "
+                    f"é contada desde {ano}. Somados os dois distritos, eram {mil(ini)} moradores em 1991 e {mil(fim)} em 2022 "
+                    f"({'+' if fim > ini else '−'}{abs(fim / ini - 1) * 100:.0f}%)."}
         simp = g.simplify(0.0004)
         geo = [[[round(x, 4), round(y, 4)] for x, y in q.exterior.coords] for q in ([simp] if simp.geom_type == "Polygon" else simp.geoms)]
         c = g.representative_point()
         saida.append({
             "nome": "Sede" if nome == NOME_SEDE else nome, "sede": nome == NOME_SEDE, "area_km2": round(area, 1), "centro": [round(c.y, 5), round(c.x, 5)],
             "pop": {a: int(p[f"pop_{a}"]) for a in ("1991", "2000", "2010", "2022") if p[f"pop_{a}"]},  # distritos criados depois ficam sem os anos anteriores
+            **base,
             "pessoas": round(o["pessoas"]), "urbana": round(o["urbana"]), "dom_part": round(o["dom_part"]), "dom_ocup": round(o["dom_ocup"]),
             "branca": round(o["branca"]), "preta": round(o["preta"]), "parda": round(o["parda"]),
             "renda_resp": round(o["renda_x"] / o["renda_w"]) if o["renda_w"] else None,
