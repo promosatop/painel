@@ -21,7 +21,7 @@ function zb(X,Y){var fx=Math.min(M.W-1.001,Math.max(0,(X-M.x0)/M.res)),fy=Math.m
  return (zat(i,j)*(1-u)+zat(i+1,j)*u)*(1-v)+(zat(i,j+1)*(1-u)+zat(i+1,j+1)*u)*v;}
 /* rede de rios: trechos em UTM, ligação de jusante (d), nomes (n) e grade de busca de 500 m */
 var RG={};function rgk(X,Y){return Math.floor(X/500)+'_'+Math.floor(Y/500);}
-function rios(){if(pR)return pR;pR=js('rios.json?v=2').then(function(RJ){var lk=[],cl=[];
+function rios(){if(pR)return pR;pR=js('rios.json?v=3').then(function(RJ){var lk=[],cl=[];
  RJ.c.forEach(function(tr,ci){tr.forEach(function(v){var X=RJ.x0+v[0],Y=RJ.y1-v[1],p=[[X,Y]];for(var k=2;k<v.length;k+=2){X+=v[k];Y-=v[k+1];p.push([X,Y]);}lk.push(p);cl.push(ci);});});
  lk.forEach(function(p,i){p.forEach(function(q,j){var k=rgk(q[0],q[1]);(RG[k]||(RG[k]=[])).push(i,j);});});
  RIO={lk:lk,cl:cl,d:RJ.d,n:RJ.n,nomes:RJ.nomes,classes:RJ.classes_km2};return RIO;});pR.catch(function(){pR=null;});return pR;}
@@ -56,7 +56,7 @@ function rioPerto(la,lo,r){return rios().then(function(){var u=utm(la,lo),s=pert
  for(var g=0;!nm&&g<40&&RIO.d[k]>=0;g++){k=RIO.d[k];nm=nome(k);if(nm)nm='afluente do '+nm.replace(/^(Rio|Ribeirão|Córrego) /,function(m,t){return t.toLowerCase()+' ';});}
  return {dist:s[2],nome:nome(s[0]),jus:nome(s[0])?null:nm,classe:RIO.cl[s[0]]};});}
 /* córregos da Sede (dados/corregos_sede.json), os mesmos do 3D e da aba Córregos da Sede */
-var pC=null;function corregos(){if(pC)return pC;pC=fetch('dados/corregos_sede.json?v=1').then(function(r){if(!r.ok)throw new Error('corregos');return r.json();});pC.catch(function(){pC=null;});return pC;}
+var pC=null;function corregos(){if(pC)return pC;pC=fetch('dados/corregos_sede.json?v=2').then(function(r){if(!r.ok)throw new Error('corregos');return r.json();});pC.catch(function(){pC=null;});return pC;}
 function dSeg(x,y,a,b){var dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/l)):0;return Math.hypot(a[0]+t*dx-x,a[1]+t*dy-y);}
 function dLin(u,g){var b=1e9,ant=null;g.forEach(function(q){var p=utm(q[1],q[0]);if(ant)b=Math.min(b,dSeg(u[0],u[1],ant,p));ant=p;});return b;}
 function corregoPerto(la,lo,r){return corregos().then(function(C){var u=utm(la,lo),m=(r+50)/1e5,b=null,bd=r,

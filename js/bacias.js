@@ -40,7 +40,7 @@ var CPC='https://revistas.usp.br/cpc/en/article/download/119887/122086/',PET='ht
 var corU=-1;
 function linha(g){return g.map(function(p,i){var q=P(p);return (i?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1);}).join('');}
 var T={
-cor:function(){var C=D.cor;if(!C){$('bqLado').innerHTML='<p class="sub">Carregando…</p>';fetch('dados/corregos_sede.json?v=1').then(function(r){return r.json();}).then(function(x){D.cor=x;if(tab==='cor')render();});return;}
+cor:function(){var C=D.cor;if(!C){$('bqLado').innerHTML='<p class="sub">Carregando…</p>';fetch('dados/corregos_sede.json?v=2').then(function(r){return r.json();}).then(function(x){D.cor=x;if(tab==='cor')render();});return;}
  svg.innerHTML='';var b=C.bbox,ck=Math.cos((b[1]+b[3])/2*Math.PI/180),VH=Math.round(600*(b[3]-b[1])/((b[2]-b[0])*ck));svg.setAttribute('viewBox','0 0 600 '+VH);
  P=function(p){return [(p[0]-b[0])/(b[2]-b[0])*600,(b[3]-p[1])/(b[3]-b[1])*VH];};var a=P([b[0],b[3]]),z=P([b[2],b[1]]);
  el('image',{href:'assets/corregos_sede_fundo.jpg?v=1',x:a[0],y:a[1],width:z[0]-a[0],height:z[1]-a[1],preserveAspectRatio:'none'});
@@ -53,7 +53,7 @@ cor:function(){var C=D.cor;if(!C){$('bqLado').innerHTML='<p class="sub">Carregan
  C.k.forEach(function(k){el('path',{d:linha(k.g),class:'bq-cob'});});
  C.lab.forEach(function(l){var q=P([l[1],l[2]]),t=el('text',{x:q[0],y:q[1]-5,class:'bq-tx bq-ctx'+(l[0]===sel&&corU<0?' on':''),'text-anchor':'middle'});t.textContent=C.c[l[0]].n.replace(/^C[óo]rrego (d[aeo]s? )?/,'').replace('Ribeirão do ','');});
  $('bqLeg').innerHTML='<span class="bq-ln"></span>com nome nas fontes &nbsp;<span class="bq-ln sn"></span>nome a confirmar &nbsp;<span class="bq-ln cob"></span>provavelmente coberto ou canalizado (estimativa). Clique num córrego. Fundo: CBERS-4A (INPE), julho de 2026, 2 m.';
- var R=C.resumo,h='<h3 class="bq-t">Os córregos que cortam a Sede</h3><p class="sub">Traçados a partir do relevo de 15 m e nomeados só com o que as fontes dizem. São '+f1(R.km)+' km de cursos d\'água em volta da Sede; '+f1(R.km_sem_nome)+' km ('+f0(100*R.km_sem_nome/R.km)+'%) não têm nome em nenhuma fonte consultada.</p>'+
+ var R=C.resumo,h='<h3 class="bq-t">Os córregos que cortam a Sede</h3><p class="sub">Traçados a partir do relevo de 15 m, ajustados às imagens de satélite onde há desenho no OpenStreetMap, e nomeados só com o que as fontes dizem. São '+f1(R.km)+' km de cursos d\'água em volta da Sede; '+f1(R.km_sem_nome)+' km ('+f0(100*R.km_sem_nome/R.km)+'%) não têm nome em nenhuma fonte consultada.</p>'+
  kp([[C.c.length,'córregos e rios com nome e fonte'],[f1(R.km_sem_nome)+' km','com nome a confirmar'],[f1(R.km_cob)+' km','provavelmente cobertos ou canalizados (estimativa)']])+
  '<p><button type="button" class="linkbtn lk" id="bqCor3d" data-goto="mapa3d">Ver os córregos no 3D, sobre a imagem de 2 m →</button><br><a class="linkbtn lk" href="#mapa?c=-20.3900,-43.5050,14&l=lim,cds&b=Sat%C3%A9lite">Ver os córregos no mapa 2D →</a></p>';
  if(corU>=0)h+='<h3 class="bq-t">Nome a confirmar</h3><p class="sub">Nenhuma das fontes consultadas (Prefeitura, IGAM, ANA, nomes históricos, UFOP) dá nome a este curso d\'água. Se você sabe como ele é chamado, conte na aba <button class="linkbtn lk" type="button" data-goto="participe">Participe!</button>.</p>';

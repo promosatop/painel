@@ -208,7 +208,7 @@ export async function iniciar(){
  // rios traçados pelo relevo de 15 m (assets/maquete3d/rios.json), largura conforme a área drenada; batem com os fundos de vale do relevo e da imagem
  const gRio=new THREE.Group(), rioC=[[],[],[],[]]; grp.add(gRio);
  let RIO=null; const RG=new Map(), rgk=(X,Y)=>Math.floor(X/500)+'_'+Math.floor(Y/500);
- fetch(P+'rios.json?v=2').then(x=>x.json()).then(RJ=>{
+ fetch(P+'rios.json?v=3').then(x=>x.json()).then(RJ=>{
   const lk=[]; RJ.c.forEach(tr=>tr.forEach(v=>{let X=RJ.x0+v[0], Y=RJ.y1-v[1]; const p=[[X,Y]]; for(let k=2;k<v.length;k+=2){X+=v[k]; Y-=v[k+1]; p.push([X,Y]);} lk.push(p);}));
   lk.forEach((p,i)=>p.forEach(([X,Y],j)=>{const k=rgk(X,Y); if(!RG.has(k))RG.set(k,[]); RG.get(k).push(i,j);}));
   RIO={lk,d:RJ.d,n:RJ.n,nomes:RJ.nomes};
@@ -319,7 +319,7 @@ export async function iniciar(){
   const me=new THREE.Mesh(ge,mat); me.renderOrder=3; return me;};
  const fita=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-8});
  async function corregos(on,voa){
-  if(on&&!COR){ro.textContent='Carregando os córregos da Sede…'; COR=await (await fetch('dados/corregos_sede.json?v=1')).json();
+  if(on&&!COR){ro.textContent='Carregando os córregos da Sede…'; COR=await (await fetch('dados/corregos_sede.json?v=2')).json();
    corG=new THREE.Group(); const mN=fita(0x2fa8ff,1), mS=fita(0xe3f4ff,.8), mK=fita(0xff2d2d,1);
    for(const f of COR.f){corG.add(corLinha(f.g,f.i>=0?mN:mS,f.i>=0?14:7)); corF.push({i:f.i,p:f.g.map(([lo,la])=>ll2utm(la,lo))});}
    for(const k of COR.k){const m=corLinha(k.g,mK,9); m.renderOrder=4; corG.add(m);}
