@@ -56,7 +56,7 @@ function rioPerto(la,lo,r){return rios().then(function(){var u=utm(la,lo),s=pert
  for(var g=0;!nm&&g<40&&RIO.d[k]>=0;g++){k=RIO.d[k];nm=nome(k);if(nm)nm='afluente do '+nm.replace(/^(Rio|Ribeirão|Córrego) /,function(m,t){return t.toLowerCase()+' ';});}
  return {dist:s[2],nome:nome(s[0]),jus:nome(s[0])?null:nm,classe:RIO.cl[s[0]]};});}
 /* córregos da Sede (dados/corregos_sede.json), os mesmos do 3D e da aba Córregos da Sede */
-var pC=null;function corregos(){if(pC)return pC;pC=fetch('dados/corregos_sede.json?v=2').then(function(r){if(!r.ok)throw new Error('corregos');return r.json();});pC.catch(function(){pC=null;});return pC;}
+var pC=null;function corregos(){if(pC)return pC;pC=fetch('dados/corregos_sede.json?v=3').then(function(r){if(!r.ok)throw new Error('corregos');return r.json();});pC.catch(function(){pC=null;});return pC;}
 function dSeg(x,y,a,b){var dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/l)):0;return Math.hypot(a[0]+t*dx-x,a[1]+t*dy-y);}
 function dLin(u,g){var b=1e9,ant=null;g.forEach(function(q){var p=utm(q[1],q[0]);if(ant)b=Math.min(b,dSeg(u[0],u[1],ant,p));ant=p;});return b;}
 function corregoPerto(la,lo,r){return corregos().then(function(C){var u=utm(la,lo),m=(r+50)/1e5,b=null,bd=r,

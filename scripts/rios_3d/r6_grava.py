@@ -28,4 +28,10 @@ for ch in('f','k'):
         p=np.column_stack(f(*np.array(x['g']).T));q=curva(p,8);n=liso(q,1.6) if len(q)>6 else q;n[[0,-1]]=q[[0,-1]];n=leva(n);dv.append(np.hypot(*(n-q).T));s=shapely.LineString(n).simplify(2.5);x['g']=[[round(a,5),round(e,5)] for a,e in zip(*b(*np.array(s.coords).T))]
 L=c['lab'];p=leva(np.column_stack(f(*np.array([[l[1],l[2]] for l in L]).T)));lo,la=b(*p.T)
 for l,a,e in zip(L,lo,la):l[1]=round(a,5);l[2]=round(e,5)
+# extensões refeitas sobre o traçado ajustado
+KM={}
+for ch in('f','k'):
+    for x in c[ch]:KM[ch,x['i']]=KM.get((ch,x['i']),0)+shapely.LineString(np.column_stack(f(*np.array(x['g']).T))).length/1000
+for i,x in enumerate(c['c']):x['km']=round(KM.get(('f',i),0),2);x['cob']=round(KM.get(('k',i),0),2)
+c['resumo']=dict(km=round(sum(v for (h,_),v in KM.items() if h=='f'),1),km_sem_nome=round(KM.get(('f',-1),0),1),km_cob=round(sum(v for (h,_),v in KM.items() if h=='k'),1))
 json.dump(c,open(R+'dados/corregos_sede.json','w'),ensure_ascii=False,separators=(',',':'));dv=np.concatenate(dv);print('deslocamento Sede mediana %.0f p90 %.0f max %.0f'%(np.median(dv),np.percentile(dv,90),dv.max()))

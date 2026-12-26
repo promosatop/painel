@@ -325,7 +325,7 @@ export async function iniciar(){
   const me=new THREE.Mesh(ge,mat); me.renderOrder=3; return me;};
  const fita=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-8});
  async function corregos(on,voa){
-  if(on&&!COR){ro.textContent='Carregando os córregos da Sede…'; COR=await (await fetch('dados/corregos_sede.json?v=2')).json();
+  if(on&&!COR){ro.textContent='Carregando os córregos da Sede…'; COR=await (await fetch('dados/corregos_sede.json?v=3')).json();
    corG=new THREE.Group(); const mN=fita(0x2fa8ff,1), mS=fita(0xe3f4ff,.8), mK=fita(0xff2d2d,1);
    for(const f of COR.f){corG.add(corLinha(f.g,f.i>=0?mN:mS,f.i>=0?14:7)); corF.push({i:f.i,p:f.g.map(([lo,la])=>ll2utm(la,lo))});}
    for(const k of COR.k){const m=corLinha(k.g,mK,9); m.renderOrder=4; corG.add(m);}
