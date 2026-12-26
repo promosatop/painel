@@ -104,7 +104,7 @@ export async function iniciar(){
  const etx=new THREE.CanvasTexture(oc); etx.colorSpace=THREE.SRGBColorSpace; etx.anisotropy=ren.capabilities.getMaxAnisotropy();
  const chao=new THREE.Mesh(new THREE.PlaneGeometry(4000,4000),new THREE.MeshLambertMaterial({color:0x55614a})); chao.rotation.x=-Math.PI/2; chao.position.y=(E.zmin-30-base)*km; grp.add(chao);
  const outer=new THREE.Mesh(eg,new THREE.MeshLambertMaterial({map:etx,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:2})); grp.add(outer);
- const ctl=new OrbitControls(cam,ren.domElement); ctl.enableDamping=true; ctl.maxPolarAngle=Math.PI*0.47; ctl.minDistance=1; ctl.maxDistance=210;
+ const ctl=new OrbitControls(cam,ren.domElement); ctl.enableDamping=true; ctl.maxPolarAngle=Math.PI*0.47; ctl.minDistance=0.5; ctl.maxDistance=210;
  ctl.screenSpacePanning=false; ctl.enablePan=true; ctl.panSpeed=0.8; ctl.zoomToCursor=true;
  const lim=[wx(E.x0)+8,wx(E.x1)-8,wz(E.y1)+8,wz(E.y0)-8];
  ctl.addEventListener('change',()=>{const t=ctl.target, cx=Math.min(lim[1],Math.max(lim[0],t.x)), cz=Math.min(lim[3],Math.max(lim[2],t.z)); if(cx!==t.x||cz!==t.z){cam.position.x+=cx-t.x; cam.position.z+=cz-t.z; t.x=cx; t.z=cz;} t.y=Math.max(0,t.y);});
@@ -447,7 +447,7 @@ export async function iniciar(){
  const aplica2d=()=>{ const v=window.PSVista; if(!v||v.src!=='2d'||v.t<=v2t){if(!v2t){v2t=1; pedeAbertura();} return;} const pri=!v2t; v2t=v.t; if(pri&&v.z<11.8){pedeAbertura(); return;}
   let [X,Y]=ll2utm(v.lat,v.lng); X=Math.min(E.x1-500,Math.max(E.x0+500,X)); Y=Math.min(E.y1-500,Math.max(E.y0+500,Y));
   const i=Math.round((X-M.x0)/M.res), j=Math.round((M.y1-Y)/M.res), zz=(i>=0&&j>=0&&i<M.W&&j<M.H)?zat(i,j):ezat(X,Y);
-  const H=156543.03*Math.cos(v.lat*Math.PI/180)/2**v.z*(v.h||600), d=Math.min(190,Math.max(1.2,H/1000/(2*tg))), a=30*Math.PI/180;
+  const H=156543.03*Math.cos(v.lat*Math.PI/180)/2**v.z*(v.h||600), d=Math.min(190,Math.max(0.6,H/1000/(2*tg))), a=30*Math.PI/180;
   ctl.target.set(wx(X),(zz-base)*km*ex,wz(Y)); cam.position.set(wx(X),(zz-base)*km*ex+d*Math.cos(a),wz(Y)+d*Math.sin(a)); ctl.update();};
  ctl.addEventListener('change',()=>{clearTimeout(pub3d.t); pub3d.t=setTimeout(pub3d,200);});
  const pedidoCor=()=>{if(window.PSCorregos3D){window.PSCorregos3D=false; $('m3_cor').checked=true; corregos(true);}
@@ -479,10 +479,14 @@ export async function iniciar(){
  // primeira visita direta ao 3D: rios ligados; vindo do 2D, valem as camadas que já estavam lá
  if(!estreou&&!(window.PSMapa&&!window.PSMapa.inicio3d))noPronto(P2=>P2.liga('rv',true)); espelha();
  addEventListener('hashchange',()=>{if(sec.classList.contains('on'))aplicaLink();});
+ // de perto, o ponto olhado acompanha a altura do terreno (o limite de 0,5 km vale a partir do chão) e a câmera não entra no morro
+ const alturaChao=(x,z)=>{const X=M.x0+(x+Wk/2)/km, Y=M.y1-(z+Hk/2)/km; return X>M.x0&&X<M.x1&&Y>M.y0&&Y<M.y1?zMesh(X,Y)*ex:null;};
+ const rente=()=>{const t=ctl.target, c=cam.position, d=c.distanceTo(t), nr=d<4?0.03:0.1; if(cam.near!==nr){cam.near=nr; cam.updateProjectionMatrix();} if(d>12)return;
+  const h=alturaChao(t.x,t.z); if(h!==null){const dy=(h-t.y)*0.15; if(Math.abs(dy)>1e-5){t.y+=dy; c.y+=dy;}} const hc=alturaChao(c.x,c.z); if(hc!==null&&c.y<hc+0.1)c.y=hc+0.1;};
  ren.setAnimationLoop(()=>{ if(!sec.classList.contains('on'))return; // parado quando a vista está fechada
   if(voo){const u=Math.min(1,Math.max(0,performance.now()-voo.t0)/(voo.ms||700)), e=u<.5?2*u*u:1-(-2*u+2)**2/2; ctl.enableDamping=false; cam.position.lerpVectors(voo.p0,voo.p1,e); ctl.target.lerpVectors(voo.g0,voo.g1,e); if(u>=1){voo=null; queueMicrotask(()=>{ctl.enableDamping=true;});}}
   if(GOTA.ativa()){voo=null; GOTA.quadro();}
-  ctl.update(); GOTA.posicionar(); bussola(); escala(); const dd=cam.position.distanceTo(ctl.target);
+  ctl.update(); if(!voo&&!GOTA.ativa())rente(); GOTA.posicionar(); bussola(); escala(); const dd=cam.position.distanceTo(ctl.target);
   if(fundo==='declividade'&&!d15Pedida&&dd<70)carregaD15().catch(e=>console.warn(e));
   if(d15){d15.visible=fundo==='declividade'; if(d15U)d15U.sa.value=satA();}
   { const f=view.clientWidth<600?0.6:1; rioC[0].forEach(o=>o.visible=dd<45*f); rioC[1].forEach(o=>o.visible=dd<(f<1?100:58)); } // córregos pequenos aparecem ao aproximar
