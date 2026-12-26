@@ -33,7 +33,7 @@ export function criarEspelho(o){
  const wmsUrl=(it,E,w,h)=>it.url+'?service=WMS&version=1.1.1&request=GetMap&styles=&srs=EPSG:31983&format=image/png&transparent=true&layers='+encodeURIComponent(it.wms)+`&bbox=${E.x0},${E.y1-E.h},${E.x0+E.w},${E.y1}&width=${w}&height=${h}`;
  async function pinta(alvo,E,meu){const w=alvo.c.width, h=alvo.c.height, k=w/E.w, esc=E===TOTAL?(fraco?.7:1.3):1.3, prep=[];
   for(const it of itens){ if(it.wms){prep.push(pega(it.wms+'|'+[E.x0,E.y1,E.w,w],wmsUrl(it,E,w,h)).then(b=>({it,b})).catch(()=>{falhou=it.n; return {it};})); continue;}
-   const im=[]; folhas(it.camada,l=>{if(l instanceof window.L.ImageOverlay)im.push(l);}); prep.push(Promise.all(im.map(l=>pega(l._url,l._url).then(b=>[b,l.getBounds()]).catch(()=>null))).then(v=>({it,im:v.filter(Boolean)})));}
+   const im=[]; folhas(it.camada,l=>{if(l instanceof window.L.ImageOverlay)im.push(l);}); prep.push(Promise.all(im.map(l=>(typeof l._url==='string'?pega(l._url,l._url):Promise.resolve(l._url)).then(b=>[b,l.getBounds()]).catch(()=>null))).then(v=>({it,im:v.filter(Boolean)})));}
   const pr=await Promise.all(prep); if(meu!==job)return false; const x=alvo.x; x.globalAlpha=1; x.clearRect(0,0,w,h); x.lineJoin='round';
   for(const {it,b,im} of pr){ if(it.wms){if(b){x.globalAlpha=it.op*it.vis; x.drawImage(b,0,0,w,h);} continue;}
    x.globalAlpha=it.vis*(im&&im.length?it.op:1); (im||[]).forEach(([b2,bd])=>imagem(x,b2,bd,E,k)); x.globalAlpha=it.vis;
@@ -56,28 +56,31 @@ export function criarEspelho(o){
  const lista=()=>{const P=window.PSMapa; if(!P||!window.L)return []; const v=P.ativas().filter(i=>!i.so2d&&i.id!=='rv'&&i.id!=='bac'&&i.id!=='cds'); if(P.tem('dis'))v.push({id:'dis',n:'Distritos',camada:P.camada('dis'),vis:1,op:1,wms:'',L:{}}); return v;};
  let assin='';
  // a assinatura evita redesenhar quando nada mudou (as camadas ao vivo mudam de tamanho quando os dados chegam)
- const assina=()=>itens.map(i=>{let n=0; if(!i.wms)folhas(i.camada,()=>{n++;}); return [i.id,i.vis,i.wms,window.L.stamp(i.camada),n].join(':');}).join('|');
+ const assina=()=>itens.map(i=>{let n=0; if(!i.wms)folhas(i.camada,()=>{n++;}); return [i.id,i.vis,i.wms,window.L.stamp(i.camada),i.camada.ver||0,n].join(':');}).join('|');
  function refaz(){clearTimeout(relogio); relogio=setTimeout(async()=>{itens=lista(); const a=assina(); if(a===assin)return; assin=a; const meu=++job; falhou=''; fechaInf(); fazPontos();
   if(!itens.length){if(base)base.me.visible=false; if(perto){perto.me.visible=false; perto.ext=null;} if(base)base.u.uJ.value.set(2,2,2,2); return;}
   if(!base)base=malha(LW,LH,false);
-  if(await pinta(base,TOTAL,meu)){base.me.visible=true; if(perto){perto.ext=null; perto.me.visible=false; base.u.uJ.value.set(2,2,2,2);} if(falhou)o.aviso('A camada "'+falhou+'" não respondeu agora. Desligue e ligue de novo para tentar outra vez.');}},90);}
+  // o trecho nítido que já está à vista é redesenhado junto, para não piscar quando só o ano muda
+  const E=perto&&perto.me.visible&&perto.ext; if(E)E.k=E.k.replace(/[^,]*$/,meu);
+  if((await Promise.all([pinta(base,TOTAL,meu),E&&pinta(perto,E,meu)]))[0]){base.me.visible=true; if(perto&&!E){perto.ext=null; perto.me.visible=false; base.u.uJ.value.set(2,2,2,2);} if(falhou)o.aviso('A camada "'+falhou+'" não respondeu agora. Desligue e ligue de novo para tentar outra vez.');}},90);}
  // chamado algumas vezes por segundo: decide o trecho nítido conforme a distância da câmera
  let pedida='', quieto=0, ultima='';
  function quadro(dd){ if(!itens.length||!base||!base.me.visible||!base.ext)return; const pos=cam.position.toArray().map(n=>n.toFixed(1)).join(); if(pos!==ultima){ultima=pos; quieto=0; return;} if(++quieto<2)return;
   const quer=dd*1000*1.5, w=JANELAS.find(t=>t>=quer), some=()=>{if(perto&&perto.me.visible){perto.me.visible=false; perto.ext=null; base.u.uJ.value.set(2,2,2,2);}}; if(!w){some(); return;}
   const passo=w/4, X=M.x0+(ctl.target.x-wx(M.x0)), cx=M.x0+(ctl.target.x-wx(M.x0))*1000, cy=M.y1-(ctl.target.z-wz(M.y1))*1000, x0=Math.round((cx-w/2)/passo)*passo, y1=Math.round((cy+w/2)/passo)*passo, k=[x0,y1,w,job].join();
-  if(perto&&perto.ext&&perto.ext.k===k||pedida===k)return; pedida=k; const E={x0,y1,w,h:w,k}, meu=job; if(!perto)perto=malha(JW,JW,true);
+  if(perto&&perto.ext&&perto.ext.k===k||pedida===k)return; pedida=k; const E={x0,y1,w,h:w,k}, meu=job; if(!perto)perto=malha(JW,JW,true); if(w<=16000&&window.PSUso&&window.PSMapa.tem('mb')){const a=utm2ll(x0,y1-w), b=utm2ll(x0+w,y1); PSUso.detalha(a[0],a[1],b[0],b[1]);}
   pinta(perto,E,meu).then(ok=>{if(pedida===k)pedida=''; if(!ok)return; perto.u.uA.value.set(Wm/w,Hm/w); perto.u.uB.value.set((M.x0-x0)/w,(M.y1-Hm-(y1-w))/w);
    base.u.uJ.value.set((x0-M.x0)/Wm,(y1-w-(M.y1-Hm))/Hm,(x0+w-M.x0)/Wm,(y1-(M.y1-Hm))/Hm); perto.me.visible=true;});}
 
  /* ---------- clique: a mesma informação do 2D para pontos e áreas ---------- */
- const inf=document.getElementById('m3Inf'), fechaInf=()=>{inf.hidden=true; inf.textContent='';};
+ let toque=0; const inf=document.getElementById('m3Inf'), fechaInf=()=>{toque++; inf.hidden=true; inf.textContent='';};
  inf.addEventListener('click',e=>{if(e.target.closest('.mp-x'))fechaInf();});
  const texto=l=>{const p=l.getPopup&&l.getPopup(); if(!p)return ''; let c=p.getContent(); if(typeof c==='function')c=c(l); return typeof c==='string'?c:(c&&c.outerHTML)||'';};
  function clique(px,py,X,Y){fechaInf(); if(!itens.length)return; const w=view.clientWidth, h=view.clientHeight, v=new THREE.Vector3(); let m=null, md=1e9;
   for(const p of pontos){v.copy(p.v); v.y*=o.ex(); v.project(cam); if(v.z>1)continue; const d=Math.hypot((v.x+1)/2*w-px,(1-v.y)/2*h-py); if(d<p.r+(fraco?14:6)&&d<md){md=d; m=p;}}
   let t=m?texto(m.l):'';
   if(!t)for(let i=itens.length-1;i>=0&&!t;i--)if(!itens[i].wms)folhas(itens[i].camada,l=>{if(t||!(l instanceof window.L.Polygon))return; let c=false; for(const r of partes(l))if(dentroPol(X,Y,r.map(uv)))c=!c; if(c)t=texto(l);});
-  if(t){inf.innerHTML='<button type="button" class="mp-x" aria-label="Fechar">×</button>'+t; inf.hidden=false;}}
+  const mostra=()=>{if(t){inf.innerHTML='<button type="button" class="mp-x" aria-label="Fechar">×</button>'+t; inf.hidden=false;}}; mostra();
+  if(!m&&window.PSUso){const [la,lo]=utm2ll(X,Y), meu=++toque; PSUso.ponto(la,lo,id=>window.PSMapa.tem(id)).then(h=>{if(h&&meu===toque){t='<div class="wg-pop">'+h+'</div>'+t; mostra();}});}}
  return {refaz,quadro,clique};
 }

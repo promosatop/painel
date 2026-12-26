@@ -824,7 +824,6 @@ section.view>.grid{margin-top:20px}
 .m3-ovl label,.m3-cls label{display:flex;gap:10px;align-items:center;min-height:38px;cursor:pointer}
 .m3-ovl input,.m3-cls input{width:20px;height:20px;accent-color:var(--brand);flex:none}
 .m3-cls .m3-n{flex:1}.m3-cls .m3-km{flex:none;color:var(--text-secondary);font-size:13px;white-space:nowrap}
-#m3Uso .m3-seg{margin:8px 0 4px}
 .m3-row{display:flex;align-items:center;gap:10px}.m3-row input{flex:1;accent-color:var(--brand);height:40px}#m3Exv{font-weight:600;width:3em;text-align:right}
 .m3-note{font-size:13px;color:var(--text-secondary);border-top:1px solid var(--border);margin-top:16px;padding-top:10px}.m3-note p{margin:0 0 7px}
 .m3-seg button:focus-visible,.m3-lay button:focus-visible,.m3-tools button:focus-visible,.m3 input:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
