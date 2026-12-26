@@ -15,7 +15,9 @@ que mantêm suas próprias licenças e condições de citação. O MapBiomas, po
 
 **Exceção: dados do OpenStreetMap.** O arquivo `dados/mapa_atrativos.json` (trilhas, cachoeiras e outros atrativos)
 deriva do OpenStreetMap e, por isso, está sob a **Open Database License (ODbL 1.0)**: https://opendatacommons.org/licenses/odbl/
-Crédito obrigatório: "© colaboradores do OpenStreetMap". Quem redistribuir ou adaptar esse arquivo deve manter a mesma licença.
+Os arquivos `assets/maquete3d/rios.json` e `dados/corregos_sede.json` (rios e córregos) têm parte do traçado ajustada ao OpenStreetMap
+(via Overture Maps, dez/2026) e seguem a mesma ODbL 1.0.
+Crédito obrigatório: "© colaboradores do OpenStreetMap". Quem redistribuir ou adaptar esses arquivos deve manter a mesma licença.
 
 **Exceção: dados do Climate-Data.org.** O arquivo `dados/clima_ouro_preto_estimativa.csv` (temperaturas estimadas de Ouro Preto)
 vem do Climate-Data.org e está sob a **CC BY-NC 4.0**: https://creativecommons.org/licenses/by-nc/4.0/deed.pt_BR
