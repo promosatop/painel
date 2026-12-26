@@ -1,0 +1,32 @@
+name: Conferir o site
+
+# Abre todas as páginas, em tela de computador e de celular, antes de uma mudança ir ao ar e toda segunda-feira.
+on:
+  pull_request:
+    paths: ["index.html", "js/**", "css/**", "dados/**", "assets/**", "scripts/conferir_site.js", ".github/workflows/conferir-site.yml"]
+  schedule:
+    - cron: "17 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: conferir-site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  paginas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar o navegador de teste
+        run: npm install --no-save --no-package-lock playwright@1.56.1
+      - name: Abrir as páginas
+        env:
+          NAVEGADOR: chrome
+        run: node scripts/conferir_site.js
