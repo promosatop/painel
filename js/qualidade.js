@@ -4,7 +4,7 @@ function get(u){return fetch(u,{cache:'no-cache'}).then(function(r){return r.tex
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function f(v){if(v===''||v==null)return '–';v=+v;return v>=1000?nf(v,0):nf(v,v%1?(String(v).split('.')[1]||'').length>1?2:1:0);}
 var LEI={melhora:['↗ melhora','--good-ink'],boa:['bom nível','--good-ink'],estavel:['→ estável','--text-secondary'],parado:['→ quase parado','--text-secondary'],piora:['↘ piora','--critical-ink'],distante:['! distante','--critical-ink']};
-var CASA={saude:'Saúde',condicoes:'Educação','trabalho-renda':'Trabalho e renda',saneamento:'Saneamento',urbanizacao:'Urbanização',riscos:'Riscos',seguranca:'Segurança pública',energia:'Energia'};
+var CASA={saude:'Saúde',condicoes:'Educação',educacao:'Educação','trabalho-renda':'Trabalho e renda',saneamento:'Saneamento',urbanizacao:'Urbanização',riscos:'Riscos',seguranca:'Segurança pública',energia:'Energia'};
 function init(){if(!document.getElementById('v-qualidade'))return;
  get('dados/qualidade_vida.csv').then(function(T){var t=document.getElementById('qvTable');
   t.innerHTML='<table class="data"><thead><tr><th>Dimensão</th><th>Indicador</th><th style="text-align:right">Antes</th><th style="text-align:right">Agora</th><th style="text-align:right">Leitura</th></tr></thead><tbody>'+T.map(function(r){var l=LEI[r.leitura]||[r.leitura,'--text-secondary'];

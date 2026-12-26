@@ -1,0 +1,41 @@
+item,nome,local,ano,escolas_consideradas,com_item
+biblioteca,Biblioteca ou sala de leitura,Ouro Preto,2024,57,40
+biblioteca,Biblioteca ou sala de leitura,Ouro Preto,2025,57,44
+biblioteca,Biblioteca ou sala de leitura,Minas Gerais,2024,11984,8563
+biblioteca,Biblioteca ou sala de leitura,Minas Gerais,2025,12070,8998
+quadra,Quadra de esportes,Ouro Preto,2024,40,30
+quadra,Quadra de esportes,Ouro Preto,2025,40,32
+quadra,Quadra de esportes,Minas Gerais,2024,8589,5526
+quadra,Quadra de esportes,Minas Gerais,2025,8632,5717
+lab_informatica,Laboratório de informática,Ouro Preto,2024,40,29
+lab_informatica,Laboratório de informática,Ouro Preto,2025,40,31
+lab_informatica,Laboratório de informática,Minas Gerais,2024,8589,5113
+lab_informatica,Laboratório de informática,Minas Gerais,2025,8632,5178
+lab_ciencias,Laboratório de ciências,Ouro Preto,2024,40,8
+lab_ciencias,Laboratório de ciências,Ouro Preto,2025,40,10
+lab_ciencias,Laboratório de ciências,Minas Gerais,2024,8589,1618
+lab_ciencias,Laboratório de ciências,Minas Gerais,2025,8632,1682
+internet_ensino,Internet para ensinar e aprender,Ouro Preto,2024,57,26
+internet_ensino,Internet para ensinar e aprender,Ouro Preto,2025,57,34
+internet_ensino,Internet para ensinar e aprender,Minas Gerais,2024,11984,8099
+internet_ensino,Internet para ensinar e aprender,Minas Gerais,2025,12070,9103
+banheiro_acessivel,Banheiro acessível,Ouro Preto,2024,57,27
+banheiro_acessivel,Banheiro acessível,Ouro Preto,2025,57,28
+banheiro_acessivel,Banheiro acessível,Minas Gerais,2024,11984,7301
+banheiro_acessivel,Banheiro acessível,Minas Gerais,2025,12070,7589
+area_verde,Área verde,Ouro Preto,2024,57,30
+area_verde,Área verde,Ouro Preto,2025,57,30
+area_verde,Área verde,Minas Gerais,2024,11984,6645
+area_verde,Área verde,Minas Gerais,2025,12070,6678
+horta,Horta ou área de plantio,Ouro Preto,2024,57,12
+horta,Horta ou área de plantio,Ouro Preto,2025,57,18
+horta,Horta ou área de plantio,Minas Gerais,2024,11984,2576
+horta,Horta ou área de plantio,Minas Gerais,2025,12070,3421
+separa_lixo,Separa o lixo,Ouro Preto,2024,57,9
+separa_lixo,Separa o lixo,Ouro Preto,2025,57,16
+separa_lixo,Separa o lixo,Minas Gerais,2024,11984,4007
+separa_lixo,Separa o lixo,Minas Gerais,2025,12070,4290
+educacao_ambiental,Ações de educação ambiental,Ouro Preto,2024,57,39
+educacao_ambiental,Ações de educação ambiental,Ouro Preto,2025,57,18
+educacao_ambiental,Ações de educação ambiental,Minas Gerais,2024,11984,7686
+educacao_ambiental,Ações de educação ambiental,Minas Gerais,2025,12070,6046
