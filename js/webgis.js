@@ -682,7 +682,8 @@ function atalhosInit(){var d=document.createElement('div'),TC=window.PSAT_TEMAS;
   if(k===atalhoAtivo())location.hash='#mapa?c='+vistaMun()+'&l=lim,dis,mask&b='+encodeURIComponent('Satélite');else window.mapaPronto(k);});atalhoSync();}
 function vistaMun(){var b=window.L.polygon(GEO.municipio.map(dec)).getBounds(),z=MAP.getBoundsZoom(b,false,window.L.point(24,24)),c=b.getCenter();return z<10.75?c.lat.toFixed(5)+','+c.lng.toFixed(5)+','+z:'-20.39673,-43.66753,10.75';}
 function preset(k){var P=PRESETS[k];if(!P)return;
- location.hash='#mapa?c='+(P.cmp?'-20.39300,-43.51500,13':vistaMun())+'&l='+P.l+'&b='+encodeURIComponent(P.b)+(P.cmp?'&cmp=1':'');if(!P.cmp&&CMP.on)cmpSet(false);
+ var c=P.cmp?'-20.39300,-43.51500,13':MAP?vistaMun():'';/* antes de o mapa abrir, sem centro: ele abre no município inteiro */
+ location.hash='#mapa?'+(c?'c='+c+'&':'')+'l='+P.l+'&b='+encodeURIComponent(P.b)+(P.cmp?'&cmp=1':'');if(!P.cmp&&CMP.on)cmpSet(false);
 }
 // atalhos do menu Mapa: os mapas prontos e a comparação de imagens de satélite
 window.mapaPronto=function(k){if(k==='antes'){if(CMP.on)cmpSet(false);location.hash='#mapa?c=-20.39673,-43.55000,12&l=lim&s=e2014-2026';}else preset(k);};
