@@ -212,3 +212,16 @@ body:not(.mp-em3d) .mp-3d,body.mp-em3d .mp-2d{display:none}
  .ps-tmp #v-mapa3d .m3-readout{display:none}
 }
 @media print{.wg-tmp button{display:none}}
+
+/* setas da fila de atalhos e "Por onde começar" */
+.wg-at .at-s{display:none}
+@media (min-width:861px) and (hover:hover){.wg-at.tem-e .at-s.e,.wg-at.tem-d .at-s.d{display:inline-flex;position:sticky;z-index:1;width:38px;padding:0;justify-content:center;box-shadow:0 0 0 4px rgba(0,0,0,.12),0 2px 8px rgba(0,0,0,.35)}.wg-at .at-s.d{right:-2px;margin-left:-44px}.wg-at .at-s.e{left:0}}
+.wg-com{position:absolute;z-index:640;left:50%;bottom:34px;transform:translateX(-50%);width:min(760px,calc(100% - 32px));box-sizing:border-box;padding:14px 16px 16px;border-radius:10px;background:var(--surface-1);color:var(--text-primary);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.wg-com>b{font:600 18px/1.3 "Source Serif 4",Georgia,serif}
+.wg-com .mp-x{position:absolute;right:12px;top:10px}
+.wg-com>div{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.wg-com>div button{border:1px solid var(--border);border-radius:6px;background:none;color:inherit;font:600 14px/1.3 inherit;font-family:inherit;text-align:left;padding:10px 12px;cursor:pointer}
+.wg-com>div button:hover{border-color:var(--brand);color:var(--brand-ink)}
+.wg-com small{display:block;margin-top:3px;font-size:12px;font-weight:400;color:var(--text-secondary)}
+@media (max-width:860px){.wg-com{bottom:84px}.wg-com>div{grid-template-columns:1fr 1fr}.wg-com>div button{min-height:44px}.wg-com small{display:none}}
+@media print{.wg-com{display:none}}

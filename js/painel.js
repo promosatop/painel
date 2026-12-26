@@ -199,7 +199,8 @@ const GRP=[...document.querySelectorAll('#tmMenu .tm-g')];
 function grupoAbrir(g){GRP.forEach(o=>{const on=o===g;o.parentElement.classList.toggle('ab',on);o.setAttribute('aria-expanded',on?'true':'false');});}
 function gruposSync(){const cel=window.innerWidth<=640,sel=document.querySelector('#tmMenu [aria-selected="true"]');GRP.forEach(g=>{g.disabled=!cel;});grupoAbrir(sel?sel.closest('.tm-col').querySelector('.tm-g'):null);}
 GRP.forEach(g=>g.addEventListener('click',()=>grupoAbrir(g.getAttribute('aria-expanded')==='true'?null:g)));
-document.querySelectorAll('.tm-menu [data-mapa]').forEach(b=>b.addEventListener('click',()=>{temasClose();openTab('mapa');mapaPronto(b.dataset.mapa);}));
+// mapas prontos (menu Mapa e Início): quem está no 3D continua no 3D, quando o mapa existe lá
+document.querySelectorAll('.tm-menu [data-mapa],.mi [data-mapa]').forEach(b=>b.addEventListener('click',()=>{temasClose();const k=b.dataset.mapa,a=k!=='antes'&&document.querySelector('#v-mapa3d.on #wgAt [data-at="'+k+'"]');if(a){if(a.getAttribute('aria-pressed')!=='true')a.click();return;}openTab('mapa');mapaPronto(k);}));
 document.addEventListener('click',e=>{if(e.target.closest('[data-gota]')){temasClose();location.hash='#mapa3d?gota=1';}});
 document.querySelectorAll('.tm-menu [data-goto]').forEach(b=>b.addEventListener('click',temasClose));
 // caminho acima do título: de qual menu e grupo a página faz parte
