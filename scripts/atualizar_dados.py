@@ -2589,10 +2589,24 @@ def tendencias():
     return True, f"{sum(1 for d in det.values() if d['tendencia'] != 'sem_serie')} indicadores com série testados"
 
 
+def pendentes():
+    """Funções das bases que falharam ou ficaram retidas na última rotina. Links e fontes ao vivo, sem arquivo, não entram."""
+    ruins = {l["fonte"] for l in ler("atualizacoes.csv")
+             if l["status"] in ("falhou", "retido") and not l["arquivo"].startswith("(")}
+    return [fn.__name__ for fonte, _, fn in FONTES if fonte in ruins]
+
+
 def main():
     """Argumentos: nomes das funções a rodar (vazio = todas). --aceitar nome1 nome2: roda só essas fontes e
-    publica o resultado mesmo que a trava o segure; usar depois de conferir o que foi retido."""
+    publica o resultado mesmo que a trava o segure; usar depois de conferir o que foi retido.
+    --repetir: roda só o que falhou ou ficou retido na última vez (segunda tentativa da semana)."""
     args = sys.argv[1:]
+    if "--repetir" in args:
+        args = pendentes()
+        if not args:
+            print("Nada a repetir: todas as fontes responderam na última vez.")
+            return
+        print("Segunda tentativa:", ", ".join(args))
     corte = args.index("--aceitar") if "--aceitar" in args else len(args)
     aceitas = set(args[corte + 1:])
     so = set(args[:corte]) | aceitas

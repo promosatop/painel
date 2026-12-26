@@ -4,3 +4,4 @@ testar-local.ps1
 aviso.md
 corpo.md
 __pycache__/
+node_modules/
