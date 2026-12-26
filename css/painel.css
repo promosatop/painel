@@ -1352,3 +1352,6 @@ table.arq-t{font-size:14px}table.arq-t td{line-height:1.45}
 @media(prefers-reduced-motion:reduce){.mi-img img{transition:none}.mi-img:hover img{transform:none}}
 @media(max-width:860px){.mi{grid-template-columns:1fr}.mi-img{min-height:0;aspect-ratio:2/1}.mi-tx{padding:18px 16px 14px}.mi-ab .mi-b{flex:1;padding:14px 8px}.mi-at button{min-height:44px}}
 @media(max-width:640px){#v-resumo .pn-tools{grid-template-columns:1fr 1fr}}
+/* o Mapa em destaque discreto na barra do menu */
+nav.tabs .tm-btn[aria-controls="mpMenu"]{color:#f08a52}
+nav.tabs .tm-btn[aria-controls="mpMenu"]:hover,nav.tabs .tm-btn[aria-controls="mpMenu"].on{color:#ffab7a}
