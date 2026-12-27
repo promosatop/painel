@@ -6,7 +6,7 @@ import {OrbitControls} from './lib/three/OrbitControls.js';
 import {criarGota} from './gota3d.js?v=1';
 import {criarEspelho} from './camadas3d.js?v=3';
 import {criarPerto,mapaGeral} from './satelite3d.js?v=2';
-import {criarEntrada} from './entrar_praca.js?v=1';
+import {criarEntrada} from './entrar_praca.js?v=2';
 const RUAS='https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 import {Line2} from './lib/three/lines/Line2.js';
 import {LineGeometry} from './lib/three/lines/LineGeometry.js';
