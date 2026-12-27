@@ -232,6 +232,11 @@ def testes():
       f"eram {br(med('dias_quentes', 1961, 1990))} por ano e passaram a {br(med('dias_quentes', 2016, 2025))}",
       f"{max(an, key=lambda y: float(an[y]['media_c']))} foi o ano mais quente desde 1950",
       f"de {br(med('dias_quentes', 1995, 2014))} por ano (1995 a 2014) para {br(pj['mediana'])} em meados do século, com faixa de {br(pj['p10'])} a {br(pj['p90'])}")
+    p28 = json.loads((RAIZ / "dados" / "clima_grade_1km.json").read_text(encoding="utf-8"))["pct28"]
+    if p28["tca"] == 0:
+        t("Clima", I, f"nenhum quadrado do município chegava a 28 °C. Entre 2041 e 2070, se o mundo emitir muito, seriam cerca de {br(p28['tcm'])}% deles; no fim do século, {br(p28['tcf'])}%")
+    else:
+        t("Clima", I, "rever o cartão do mapa: já há quadrados com 28 °C de 1981 a 2010")
     return T
 
 
