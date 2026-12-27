@@ -61,6 +61,9 @@ function mudanca(){
   $('clExtremos').innerHTML=['ERA5-Land','ERA5'].map(function(f){return '<tr><th scope="row">Ouro Preto<span>Estimativa '+f+'</span></th>'+um(f,'maxima')+um(f,'minima')+'</tr>';}).join('')+
    '<tr><th scope="row">Ouro Branco<span>Medição do Inmet, só 2016 a 2025</span></th><td><b>35,7 °C</b><span>7 out. 2020</span></td><td><b>5,2 °C</b><span>30 jul. 2021</span></td></tr>';
  }).catch(function(e){console.error(e);$('clExtremos').innerHTML='<tr><td colspan="3">Não foi possível carregar agora. Tente recarregar a página.</td></tr>';});
+ var EM=[[2018,586069],[2019,337308],[2020,243736],[2021,276816],[2022,290995],[2023,259913]]; /* ICLEI, 2026, p. 52 */
+ hbar('clEmis',{items:EM.map(function(e){return {label:String(e[0]),v:e[1]/1000,color:e[0]===2023?'--s1':'--axis'};}),fmt:function(d){return nf(d.v,0);},tip:function(d){return '<b>'+d.label+'</b><br>'+nf(d.v,0)+' mil toneladas';}});
+ TABLES.clEmis=function(){return tableHTML(['Ano','Emissões líquidas (toneladas de CO₂ equivalente)'],EM.map(function(e){return [e[0],nf(e[1],0)];}));};
  get('clima_op_projecoes.csv').then(function(T){
   var C=[['ssp126','Emissões baixas'],['ssp245','Emissões intermediárias'],['ssp370','Emissões altas']],P=[['2021-2040','2021 a 2040'],['2041-2060','2041 a 2060'],['2081-2100','2081 a 2100']],MX=5;
   function v(c,p){return T.filter(function(r){return r.cenario===c&&r.periodo===p&&r.indicador==='maxima';})[0];}
