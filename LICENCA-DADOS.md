@@ -19,10 +19,6 @@ Os arquivos `assets/maquete3d/rios.json` e `dados/corregos_sede.json` (rios e c�
 (via Overture Maps, dez/2026) e seguem a mesma ODbL 1.0.
 Crédito obrigatório: "© colaboradores do OpenStreetMap". Quem redistribuir ou adaptar esses arquivos deve manter a mesma licença.
 
-**Exceção: praça em 3D.** As imagens de `assets/praca3d/tex/` derivam de fotos do Wikimedia Commons de Paulo SP/Wikimedia (nov. 2023)
-e Rkieferbaum (mar. 2026), recortadas e retificadas, e estão sob a **CC BY-SA 4.0**: https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR
-A vista de cima é da Prefeitura de Ouro Preto (IDE-OP), e o fundo, do CBERS-4A (INPE). Veja `assets/praca3d/LEIA-ME.md`.
-
 **Exceção: dados do Climate-Data.org.** O arquivo `dados/clima_ouro_preto_estimativa.csv` (temperaturas estimadas de Ouro Preto)
 vem do Climate-Data.org e está sob a **CC BY-NC 4.0**: https://creativecommons.org/licenses/by-nc/4.0/deed.pt_BR
 Crédito obrigatório, com link: "Clima Ouro Preto, por Climate-Data.org" (https://pt.climate-data.org/america-do-sul/brasil/minas-gerais/ouro-preto-765135/).
