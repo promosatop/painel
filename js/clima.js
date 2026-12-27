@@ -43,7 +43,35 @@ function graficos(){
   TABLES.clTemp=function(){return tableHTML(['Mês','Mínima média (°C)','Máxima média (°C)'],T.map(function(r){return [MES[r.mes-1],nf(+r.minima_media_c,1),nf(+r.maxima_media_c,1)];}));};
  }).catch(falha('clTemp'));}
 
-var PARTES={'cl-neblina':animacao,'cl-casa':corte,'cl-numeros':graficos};
+/* parte Mudanças climáticas: dados/clima_op_*.csv, de scripts/gerar_clima_mudancas.py */
+function mudanca(){
+ get('clima_op_ano.csv').then(function(T){
+  T=T.filter(function(r){return +r.dias>=365;});
+  function med(L,c){return L.reduce(function(a,r){return a+ +r[c];},0)/L.length;}
+  function entre(a,b){return T.filter(function(r){return +r.ano>=a&&+r.ano<=b;});}
+  lineChart('clAno',{x:T.map(function(r){return +r.ano;}),series:[{name:'Temperatura média',color:'--s1',values:T.map(function(r){return +r.media_c;})}],ref:{v:med(entre(1961,1990),'media_c'),label:''},ylw:44,yfmt:function(v){return nf(v,1);},tfmt:function(v){return nf(v,1)+' °C';}});
+  TABLES.clAno=function(){return tableHTML(['Ano','Média (°C)','Média das máximas (°C)','Média das mínimas (°C)','Dias quentes'],T.map(function(r){return [r.ano,nf(+r.media_c,1),nf(+r.maxima_media_c,1),nf(+r.minima_media_c,1),r.dias_quentes];}));};
+  var D=[[1956,1965],[1966,1975],[1976,1985],[1986,1995],[1996,2005],[2006,2015],[2016,2025]].map(function(d,i,a){return {label:d[0]+' a '+d[1],v:med(entre(d[0],d[1]),'dias_quentes'),color:i===a.length-1?'--s1':'--axis'};});
+  hbar('clQuentes',{items:D,fmt:function(d){return nf(d.v,0);},tip:function(d){return '<b>'+d.label+'</b><br>'+nf(d.v,0)+' dias por ano, em média';}});
+  TABLES.clQuentes=function(){return tableHTML(['Década','Dias quentes por ano'],D.map(function(d){return [d.label,nf(d.v,1)];}));};
+ }).catch(falha('clAno'));
+ get('clima_op_extremos.csv').then(function(T){
+  function dt(s){var p=s.split('-');return +p[2]+' '+MES[p[1]-1]+'. '+p[0];}
+  function um(f,t){var r=T.filter(function(r){return r.fonte===f&&r.tipo===t&&+r.posicao===1;})[0];return '<td><b>'+nf(+r.temperatura_c,1)+' °C</b><span>'+dt(r.data)+'</span></td>';}
+  $('clExtremos').innerHTML=['ERA5-Land','ERA5'].map(function(f){return '<tr><th scope="row">Ouro Preto<span>Estimativa '+f+'</span></th>'+um(f,'maxima')+um(f,'minima')+'</tr>';}).join('')+
+   '<tr><th scope="row">Ouro Branco<span>Medição do Inmet, só 2016 a 2025</span></th><td><b>35,7 °C</b><span>7 out. 2020</span></td><td><b>5,2 °C</b><span>30 jul. 2021</span></td></tr>';
+ }).catch(function(e){console.error(e);$('clExtremos').innerHTML='<tr><td colspan="3">Não foi possível carregar agora. Tente recarregar a página.</td></tr>';});
+ get('clima_op_projecoes.csv').then(function(T){
+  var C=[['ssp126','Emissões baixas'],['ssp245','Emissões intermediárias'],['ssp370','Emissões altas']],P=[['2021-2040','2021 a 2040'],['2041-2060','2041 a 2060'],['2081-2100','2081 a 2100']],MX=5;
+  function v(c,p){return T.filter(function(r){return r.cenario===c&&r.periodo===p&&r.indicador==='maxima';})[0];}
+  $('clProj').innerHTML=P.map(function(p){return '<div class="g"><h4>'+p[1]+'</h4>'+C.map(function(c,i){var r=v(c[0],p[0]),f=nf(+r.p10,1)+' a '+nf(+r.p90,1);
+   return '<div class="l"><span class="n">'+c[1]+'</span><div class="t" role="img" aria-label="'+p[1]+', '+c[1].toLowerCase()+': mais '+nf(+r.mediana,1)+' °C, faixa de '+f+'"><i class="c'+i+'" style="left:'+(r.p10/MX*100)+'%;width:'+((r.p90-r.p10)/MX*100)+'%"></i><b class="c'+i+'" style="left:'+(r.mediana/MX*100)+'%"></b></div><span class="v"><b>+'+nf(+r.mediana,1)+'</b> ('+f+')</span></div>';}).join('')+'</div>';}).join('')+
+   '<div class="e" aria-hidden="true"><div>'+[0,1,2,3,4,5].map(function(x){return '<span style="left:'+x/MX*100+'%">'+(x?'+'+x:'0')+'</span>';}).join('')+'</div></div>';
+  var N={ssp126:'Baixas (SSP1-2.6)',ssp245:'Intermediárias (SSP2-4.5)',ssp370:'Altas (SSP3-7.0)',ssp585:'Muito altas (SSP5-8.5)'},I={maxima:'Temperatura máxima',minima:'Temperatura mínima',media:'Temperatura média',chuva_ano:'Chuva no ano',chuva_set_out:'Chuva em setembro e outubro',chuva_nov_mar:'Chuva de novembro a março',dias_quentes:'Dias quentes'};
+  TABLES.clProj=function(){return tableHTML(['Emissões','Período','Indicador','Unidade','Modelo do meio','10%','90%','Modelos'],T.map(function(r){return [N[r.cenario],r.periodo.replace('-',' a '),I[r.indicador],r.unidade,nf(+r.mediana,1),nf(+r.p10,1),nf(+r.p90,1),r.modelos];}));};
+ }).catch(falha('clProj'));}
+
+var PARTES={'cl-neblina':animacao,'cl-casa':corte,'cl-numeros':graficos,'cl-mudanca':mudanca};
 function ver(){if(!V.classList.contains('on'))return;Object.keys(PARTES).forEach(function(id){if(!feito[id]&&!$(id).hidden){feito[id]=1;PARTES[id]();}});}
 new MutationObserver(ver).observe(V,{attributes:true,attributeFilter:['class']});
 Object.keys(PARTES).forEach(function(id){$(id).addEventListener('parte',ver);});ver();
