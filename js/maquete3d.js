@@ -6,7 +6,6 @@ import {OrbitControls} from './lib/three/OrbitControls.js';
 import {criarGota} from './gota3d.js?v=1';
 import {criarEspelho} from './camadas3d.js?v=3';
 import {criarPerto,mapaGeral} from './satelite3d.js?v=2';
-import {criarEntrada} from './entrar_praca.js?v=2';
 const RUAS='https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 import {Line2} from './lib/three/lines/Line2.js';
 import {LineGeometry} from './lib/three/lines/LineGeometry.js';
@@ -471,11 +470,10 @@ export async function iniciar(){
  const alturaChao=(x,z)=>{const X=M.x0+(x+Wk/2)/km, Y=M.y1-(z+Hk/2)/km; return X>M.x0&&X<M.x1&&Y>M.y0&&Y<M.y1?zMesh(X,Y)*ex:null;};
  const rente=()=>{const t=ctl.target, c=cam.position, d=c.distanceTo(t), nr=d<4?0.03:0.1; if(cam.near!==nr){cam.near=nr; cam.updateProjectionMatrix();} if(d>12)return;
   const h=alturaChao(t.x,t.z); if(h!==null){const dy=(h-t.y)*0.15; if(Math.abs(dy)>1e-5){t.y+=dy; c.y+=dy;}} const hc=alturaChao(c.x,c.z); if(hc!==null&&c.y<hc+0.1)c.y=hc+0.1;};
- const PRACA=criarEntrada({THREE,cam,ctl,view,wx,wz,altura:(X,Y)=>zMesh(X,Y)*ex});
- ren.setAnimationLoop(()=>{ if(!sec.classList.contains('on')||PRACA.aberta())return; // parado quando a vista está fechada ou com a praça aberta
+ ren.setAnimationLoop(()=>{ if(!sec.classList.contains('on'))return; // parado quando a vista está fechada
   if(voo){const u=Math.min(1,Math.max(0,performance.now()-voo.t0)/(voo.ms||700)), e=u<.5?2*u*u:1-(-2*u+2)**2/2; ctl.enableDamping=false; cam.position.lerpVectors(voo.p0,voo.p1,e); ctl.target.lerpVectors(voo.g0,voo.g1,e); if(u>=1){voo=null; queueMicrotask(()=>{ctl.enableDamping=true;});}}
   if(GOTA.ativa()){voo=null; GOTA.quadro();}
-  ctl.update(); realca(cam.position.distanceTo(ctl.target)); if(!voo&&!GOTA.ativa())rente(); GOTA.posicionar(); PRACA.quadro(); bussola(); escala(); const dd=cam.position.distanceTo(ctl.target);
+  ctl.update(); realca(cam.position.distanceTo(ctl.target)); if(!voo&&!GOTA.ativa())rente(); GOTA.posicionar(); bussola(); escala(); const dd=cam.position.distanceTo(ctl.target);
   if(fundo==='declividade'&&!d15Pedida&&dd<70)carregaD15().catch(e=>console.warn(e));
   if(d15){d15.visible=fundo==='declividade'; if(d15U)d15U.sa.value=satA();}
   { const f=view.clientWidth<600?0.6:1; rioC[0].forEach(o=>o.visible=dd<45*f); rioC[1].forEach(o=>o.visible=dd<(f<1?100:58)); } // córregos pequenos aparecem ao aproximar

@@ -225,9 +225,3 @@ body:not(.mp-em3d) .mp-3d,body.mp-em3d .mp-2d{display:none}
 .wg-com small{display:block;margin-top:3px;font-size:12px;font-weight:400;color:var(--text-secondary)}
 @media (max-width:860px){.wg-com{bottom:84px}.wg-com>div{grid-template-columns:1fr 1fr}.wg-com>div button{min-height:44px}.wg-com small{display:none}}
 @media print{.wg-com{display:none}}
-
-/* botão "Entrar na praça" no mapa 3D e a praça aberta por cima da página */
-.m3-praca{position:absolute;left:0;top:0;z-index:4;min-height:40px;padding:0 14px;border:0;border-radius:8px;background:#b4481a;color:#fff;font:600 15px/1 inherit;font-family:inherit;white-space:nowrap;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.45)}
-.m3-praca::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:#b4481a;border-bottom:0}
-.m3-praca[hidden]{display:none}.m3-praca:hover{background:#963a13}.m3-praca:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.m3-pracaq{position:fixed;inset:0;z-index:10000;width:100%;height:100%;border:0;background:#f6f1e7}body.m3-napraca{overflow:hidden}
