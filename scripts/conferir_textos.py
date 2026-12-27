@@ -224,6 +224,14 @@ def testes():
     frio = min(ler("clima_ouro_preto_estimativa"), key=lambda r: float(r["minima_media_c"]))["mes"]
     quente = max(ler("clima_ouro_preto_estimativa"), key=lambda r: float(r["maxima_media_c"]))["mes"]
     t("Clima", I, f"{nomes[int(frio) - 1].capitalize()} tem as madrugadas mais frias; {nomes[int(quente) - 1]}, as tardes mais quentes")
+    # clima: mudanças climáticas
+    an = {int(r["ano"]): r for r in ler("clima_op_ano") if int(r["dias"]) >= 365}
+    med = lambda c, a, b: sum(float(an[y][c]) for y in range(a, b + 1)) / (b - a + 1)
+    pj = {(r["cenario"], r["periodo"], r["indicador"]): r for r in ler("clima_op_projecoes")}["ssp245", "2041-2060", "dias_quentes"]
+    t("Clima", I, f"cerca de {br(med('media_c', 2016, 2025) - med('media_c', 1961, 1990), 1)} °C acima da média de 1961 a 1990",
+      f"eram {br(med('dias_quentes', 1961, 1990))} por ano e passaram a {br(med('dias_quentes', 2016, 2025))}",
+      f"{max(an, key=lambda y: float(an[y]['media_c']))} foi o ano mais quente desde 1950",
+      f"de {br(med('dias_quentes', 1995, 2014))} por ano (1995 a 2014) para {br(pj['mediana'])} em meados do século, com faixa de {br(pj['p10'])} a {br(pj['p90'])}")
     return T
 
 
