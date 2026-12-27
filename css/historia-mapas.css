@@ -1,0 +1,22 @@
+/* Mapa > A história dos mapas (js/historia-mapas.js) */
+.hm-topo{min-height:560px;background-color:#c49a75;background-image:url(../assets/historia-mapas/1779-topo.webp);background-position:60% 30%}
+.hm-nav{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0 0 16px}.hm-nav a{color:var(--text-primary);text-decoration:none;padding:9px 0;border-bottom:2px solid transparent}.hm-nav a:hover{border-color:var(--brand)}.hm-nav b{font:600 19px/1 var(--serifa);color:var(--brand-ink);margin-right:5px}
+#v-mapas-antigos>.card{margin-bottom:20px;scroll-margin-top:80px}#v-mapas-antigos h3.fig-h{font-size:28px;margin:0 0 8px}
+#v-mapas-antigos .card p{line-height:1.5;margin:0 0 12px;max-width:72ch}#v-mapas-antigos h4{font:600 19px/1.2 var(--serifa);margin:0 0 6px}#v-mapas-antigos p+h4{margin-top:20px}
+.hm-bt{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}.hm-bt button{font:inherit;font-size:14px;min-height:40px;padding:0 13px;border:1px solid var(--border);border-radius:4px;background:var(--page);color:var(--text-primary);cursor:pointer}
+.hm-bt button[aria-pressed=true]{background:var(--text-primary);color:var(--surface-1)}.hm-bt button:focus-visible,.hm-mi:focus-visible,.hm-nav a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.hm-2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}.hm-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:18px 0 8px}
+.hm-vw{position:relative;overflow:hidden;background:#c9b18c}.hm-v1{aspect-ratio:24/19}.hm-v2{aspect-ratio:2600/1261;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.hm-z{position:absolute;inset:0;transform-origin:0 0;transition:transform .9s ease}.hm-z img{width:100%;height:100%;display:block;pointer-events:none}
+.hm-z i{position:absolute;width:32px;height:32px;margin:-16px;border:3px solid #b3220a;border-radius:50%;opacity:0}.hm-z i.on{opacity:1}
+.hm-corte{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x,55%)) 0 0)}
+.hm-fio{position:absolute;top:0;bottom:0;left:var(--x,55%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 5px rgba(0,0,0,.6);pointer-events:none}
+.hm-fio::after{content:"◂ ▸";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#2a1512;border-radius:20px;padding:8px 10px;font:700 14px/1 sans-serif;white-space:nowrap}
+.hm-et{position:absolute;top:10px;background:#fff;color:#2a1512;font-weight:700;font-size:14px;padding:4px 10px;pointer-events:none;z-index:1}.hm-e1{left:10px}.hm-e2{right:10px}
+.hm-rg{display:flex;align-items:center;gap:12px;margin:10px 0 0;font-size:14px}.hm-rg input{flex:1;min-width:0;height:32px;accent-color:var(--brand)}
+.hm-erro{margin-top:28px;padding-top:24px;border-top:1px solid var(--grid)}#hmErro{width:100%;display:block}#hmErro text{font-size:14px;fill:var(--text-primary)}
+#v-mapas-antigos h4.hm-g{font-size:28px;margin-bottom:10px}.hm-des{padding-top:14px;border-top:1px solid var(--grid)}
+.hm-mi{border:0;padding:0;background:none;cursor:pointer;display:block}.hm-mi img{width:100%;height:auto;display:block}.hm-fim{align-items:center}.hm-ac{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}#v-mapas-antigos .hm-fim .linkbtn{font-size:inherit}.hm-atl{margin-top:18px!important}
+@media(max-width:860px){.hm-2,.hm-3{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:640px){.hm-topo{min-height:0;background-size:auto 230px!important;background-position:78% 0!important}.hm-v2{aspect-ratio:1/1}#v-mapas-antigos h3.fig-h,#v-mapas-antigos h4.hm-g{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.hm-z{transition:none}}

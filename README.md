@@ -89,6 +89,10 @@ Toda segunda-feira, às 6h17 (Brasília), o workflow **Atualizar dados** (`.gith
 
 Séries históricas só recebem anos novos; revisões de anos antigos nas fontes ficam registradas em `dados/atualizacoes.csv`, mas não são aplicadas sem conferência. Cada arquivo só é reescrito se a consulta funcionou e passou nas conferências; em seguida roda `scripts/validar_dados.py`. Se alguma fonte falhar ou ficar retida, ou se a rotina parar no meio, o workflow abre (ou comenta) a issue "Atualização automática: fonte com falha"; links externos fora do ar só aparecem no registro. A CFEM por substância (ANM) fica de fora porque o servidor da ANM derruba o download feito pelo GitHub; rode à mão com `python scripts/atualizar_dados.py cfem`. Para rodar na hora: Actions > Atualizar dados > Run workflow. Localmente: `pip install shapely pyproj && python scripts/atualizar_dados.py`.
 
+## A história dos mapas
+
+A página `#mapas-antigos` usa imagens de `assets/historia-mapas/` (2,3 MB) e `dados/mapas_historicos.json`, feitos por `scripts/historia_mapas/gerar.py`. O início do script diz de onde baixar os mapas antigos. A imagem "de hoje" vem do CBERS da maquete 3D: ao trocar essa imagem, rode o script de novo e revise o ano na página.
+
 ## Máquina do tempo e Siga a gota
 
 Os mapas anuais da Máquina do tempo ficam em `assets/tempo/` (4 MB) e não entram na rotina semanal. Quando sair um ano novo do MapBiomas e `dados/uso_solo.json` já estiver nele, rode `python scripts/gerar_maquina_tempo.py` (precisa de numpy, pillow e pyproj) e revise as datas nos textos da vista `#tempo`. O mapa pequeno de Siga a gota vem de `scripts/gota/gerar_mar.py`.
