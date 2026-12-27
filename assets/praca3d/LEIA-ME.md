@@ -15,4 +15,4 @@ Dados da página `praca/index.html`, aberta pelo botão "Entrar na praça" do ma
 ## Fontes e licenças
 
 - Fotos: Paulo SP/Wikimedia (nov. 2023) e Rkieferbaum (vista aérea, mar. 2026), Wikimedia Commons, CC BY-SA 4.0. Foram recortadas, retificadas e tiveram carros e pessoas apagados.
-- Contornos e imagem aérea: Prefeitura de Ouro Preto (IDE-OP). Fundo: CBERS-4A (INPE).
+- Imagem aérea: Prefeitura de Ouro Preto (IDE-OP). Os contornos dos prédios foram desenhados pelo PromoSAT sobre ela; o cadastro municipal de 2006 serviu só de referência. Fundo: CBERS-4A (INPE).
