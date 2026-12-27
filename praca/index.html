@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Praça Tiradentes em 3D</title>
+<meta name="robots" content="noindex"><meta name="description" content="Teste de maquete 3D da Praça Tiradentes, em Ouro Preto, com fachadas de fotos reais. A pessoa anda pela praça na altura dos olhos, arrasta para olhar em volta, vê a praça do alto e liga as alturas medidas dos prédios. Lembra o Google Street View.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Source Serif 4";font-weight:600;font-display:swap;src:url(../assets/fontes/source-serif-4-latin-600-normal.woff2) format("woff2")}
+:root{--bg:#f6f1e7;--ink:#2a211a;--red:#8e2f1e;--mut:#6b5d50}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;overflow:hidden;font:16px/1.45 "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:#b9cfe2}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.cx{position:fixed;background:var(--bg);border-radius:12px;box-shadow:0 2px 14px #0004}
+#topo{left:16px;top:16px;padding:12px 16px;max-width:330px}
+h1{font:600 24px/1.1 "Source Serif 4",Georgia,serif;margin:0 0 4px}#topo p{margin:0;color:var(--mut);font-size:14px}
+#barra{left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:4px;padding:6px;max-width:calc(100% - 24px)}
+button{font:600 15px/1.1 inherit;font-family:inherit;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer}
+button:hover{background:#0001}button[aria-pressed=true]{background:var(--red);color:#fff}button:focus-visible,summary:focus-visible{outline:3px solid #d08a2e;outline-offset:1px}
+#ir{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#ir button{min-height:36px;padding:0 12px;background:#e9dfcd;font-size:14px}
+#sobre{right:16px;top:16px;max-width:min(400px,calc(100% - 32px));max-height:calc(100% - 110px);overflow:auto}
+summary{padding:12px 16px;font-weight:600;cursor:pointer;min-height:44px}#sobre div{padding:0 16px 14px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}td,th{padding:5px 4px;border-top:1px solid #0002;text-align:left;vertical-align:top}td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
+.et{position:fixed;left:0;top:0;pointer-events:none;background:#2a211ae6;color:#fff;border-radius:8px;padding:4px 9px;font-size:13px;line-height:1.25;text-align:center;white-space:nowrap}.et b{display:block;font-size:16px}
+#car{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:var(--bg);font-size:18px;transition:opacity .5s}
+#pad{position:fixed;right:18px;bottom:88px;display:none;grid-template-columns:repeat(3,48px);gap:4px}#pad button{background:#f6f1e7d9;padding:0;min-height:48px;font-size:20px}
+@media(pointer:coarse){body.andar #pad{display:grid}}
+@media(max-width:700px){#barra button{padding:0 9px;font-size:14px}#topo{left:10px;top:10px;right:10px;max-width:none;padding:10px 12px}h1{font-size:20px}#sobre{top:auto;bottom:84px;left:10px;right:auto;max-width:calc(100% - 20px);max-height:55%}#sobre:not([open]){right:auto}button{padding:0 12px;white-space:nowrap}body:has(#sobre[open]) #pad{display:none!important}}
+</style></head><body class="andar">
+<canvas id="c" aria-label="Maquete 3D da Praça Tiradentes"></canvas><div id="ets"></div>
+<div class="cx" id="topo"><h1>Praça Tiradentes em 3D</h1><p id="dica"></p><div id="ir"></div></div>
+<details class="cx" id="sobre"><summary>Fontes e limites</summary><div>
+<table><thead><tr><th>Prédio</th><th>Altura</th><th>Como</th></tr></thead><tbody id="tab"></tbody></table>
+<p>As alturas vão do chão ao beiral, no meio da fachada. Nada foi medido em campo.</p>
+<p><b>Suposto:</b> fundos e laterais sem foto, forma do alto da torre do Museu, estátua do monumento simplificada e trecho sul da fachada sudoeste. Carros e pessoas foram apagados copiando partes vizinhas da mesma fachada.</p>
+<p><b>Fotos:</b> Paulo SP/Wikimedia (nov. 2023) e Rkieferbaum (vista aérea, mar. 2026), Wikimedia Commons, CC BY-SA 4.0, recortadas e retificadas. <b>Vista de cima e contornos:</b> Prefeitura de Ouro Preto (IDE-OP). <b>Relevo e imagem ao fundo:</b> os mesmos do mapa 3D do PromoSAT (CBERS-4A, INPE). <b>Volumes em volta:</b> Google Open Buildings 2.5D (2023), CC BY 4.0.</p>
+</div></details>
+<div id="pad"><span></span><button data-k="w" aria-label="Avançar">▲</button><span></span><button data-k="a" aria-label="Esquerda">◀</button><button data-k="s" aria-label="Recuar">▼</button><button data-k="d" aria-label="Direita">▶</button></div>
+<div class="cx" id="barra"><button id="bM">Voltar ao mapa</button><button id="bA" aria-pressed="true">Na praça</button><button id="bV" aria-pressed="false">Do alto</button><button id="bH" aria-pressed="false">Alturas</button></div>
+<div id="car"><p>Carregando a praça…</p></div>
+<script type="importmap">{"imports":{"three":"../js/lib/three/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from '../js/lib/three/OrbitControls.js';
+import {criarPraca,lerB64} from '../js/praca3d.js?v=1';
+const $=i=>document.getElementById(i), cv=$('c');
+// nome, altura (m), margem (m), como, posição do rótulo em coordenadas locais (x leste, z sul, y)
+const ALT=[['Casario oeste','10,9','0,5','medida em foto',-16,-31,7.6],['Sobrado de 1885','9,3','0,5','medida em foto',-15.5,-56,8.2],['Arcada (oeste)','7,5','0,5','medida em foto',-17,-3,1.6],
+['Prédio amarelo (nordeste)','11,3','0,5','medida em foto',15,-40,7.6],['Sobrado ao lado da Câmara','7,2','0,5','medida em foto',17.5,-22.5,2.4],['Câmara Municipal','8,1','0,5','medida em foto',18.5,-8.5,2.4],['Sobrado branco (leste)','8,5','0,5','medida em foto',17.5,12,1.2],
+['Casa da esquina sudeste','4,5','0,5','medida em foto',14.8,42,-.4],['Sobrado sudoeste','10,0','0,5','medida em foto',-21,18.5,3.1],['Museu, até o topo da balaustrada','18,3','1,5','medida em foto, menos precisa',-4,66,15.2],['Museu, até o topo da torre','33','1,5','medida em foto, menos precisa',-9.5,68,30.4],
+['Antigo Palácio dos Governadores','13','1','medida em foto, menos precisa',-3,-90,18.2],['Monumento a Tiradentes','17,7','0,5','medida em foto',0,-2,12.4]];
+$('tab').innerHTML=ALT.map(a=>`<tr><td>${a[0]}</td><td>${a[1]} m ± ${a[2]}</td><td>${a[3]}</td></tr>`).join('')+'<tr><td>Quarteirões em volta</td><td>4 a 12 m</td><td>estimada por satélite, bem aproximada</td></tr>';
+const ren=new THREE.WebGLRenderer({canvas:cv,antialias:true}); ren.setPixelRatio(Math.min(devicePixelRatio,2));
+const cena=new THREE.Scene(); cena.fog=new THREE.Fog(0xc3d5e3,250,8000);
+const cam=new THREE.PerspectiveCamera(62,1,.15,16000), orb=new OrbitControls(cam,cv); orb.enableDamping=true; orb.maxPolarAngle=1.45; orb.minDistance=25; orb.maxDistance=900; orb.enabled=false;
+// céu
+{const c=document.createElement('canvas'); c.width=1024; c.height=512; const x=c.getContext('2d'), g=x.createLinearGradient(0,0,0,256); g.addColorStop(0,'#4d86c0'); g.addColorStop(.6,'#93b9da'); g.addColorStop(1,'#d6e2ea'); x.fillStyle=g; x.fillRect(0,0,1024,512);
+ let s=7; const r=()=>(s=(s*16807)%2147483647)/2147483647; x.filter='blur(5px)'; for(let i=0;i<26;i++){const X=90+r()*844,Y=130+r()*90,W=30+r()*70; for(let k=0;k<9;k++){x.fillStyle=`rgba(255,255,255,${.10+r()*.16})`; x.beginPath(); x.ellipse(X+(r()-.5)*W*1.6,Y+(r()-.5)*W*.16,W*(.25+r()*.4),W*(.06+r()*.1),0,0,7); x.fill();}}
+ const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; const m=new THREE.Mesh(new THREE.SphereGeometry(15000,40,24),new THREE.MeshBasicMaterial({map:t,side:THREE.BackSide,fog:false,depthWrite:false})); m.renderOrder=-9; cena.add(m);}
+const P=await criarPraca(THREE,{base:'../assets/praca3d/',aniso:ren.capabilities.getMaxAnisotropy()}); cena.add(P.grupo);
+// relevo em volta (mesma altura do mapa 3D do site, a cada 150 m)
+{const n=121,R=9000,b=new Int16Array(await lerB64('../assets/praca3d/entorno_dados.json')), g=new THREE.PlaneGeometry(2*R,2*R,n-1,n-1); g.rotateX(-Math.PI/2); const p=g.attributes.position;
+ for(let i=0;i<b.length;i++){const d=Math.hypot(p.getX(i),p.getZ(i)); p.setY(i,b[i]/10-(d<260?26:d<420?10:2));}
+ const t=await new THREE.TextureLoader().loadAsync('../assets/praca3d/tex/entorno.webp'); t.colorSpace=THREE.SRGBColorSpace; g.computeVertexNormals(); const N=g.attributes.normal,c=new Float32Array(b.length*3); for(let i=0;i<b.length;i++)c.fill(.75+.75*Math.max(0,-.35*N.getX(i)+.6*N.getZ(i)+.5*N.getY(i)),3*i,3*i+3); g.setAttribute('color',new THREE.BufferAttribute(c,3));
+ cena.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:t,vertexColors:true})));}
+await P.pronto;
+// área em que se pode andar (x leste, z sul)
+const AREA=[[-16,-62],[-15,-14],[-16,8],[-34,7],[-37,14],[-18,20.5],[-20,33],[-25,52],[-22,60],[4,65],[12,66],[14,45],[15.2,33],[33,28.5],[33,29],[15,26],[17,1],[15,-29],[12.5,-52],[21,-66],[8,-61.5],[0,-61.8],[-7,-62.5],[-9,-68]];
+const dentro=(x,z)=>{let c=false; for(let i=0,j=AREA.length-1;i<AREA.length;j=i++){const a=AREA[i],b=AREA[j]; if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c;} return c&&!(Math.abs(x-.2)<5.4&&Math.abs(z+2)<5.6);};
+const OLHO=1.65; let modo='andar', yaw=0, pitch=.06, alvo=null, voo=null; const pos=new THREE.Vector3(6,0,-46), tecla=new Set();
+const PONTOS=[['Museu',[2,22],[-9,68],.17],['Monumento',[10,14],[0,-2],.2],['Casario',[8,-24],[-17,-30],.08],['Palácio',[-3,-38],[-3,-75],.13],['Câmara',[-9,-14],[18.5,-8],.05]];
+const dir=(a,b)=>Math.atan2(b[0]-a[0],-(b[1]-a[1]));
+const irPara=p=>{mudar('andar'); voo=null; alvo=null; pos.set(p[1][0],0,p[1][1]); yaw=-dir(p[1],p[2]); pitch=p[3]; sujo=1;};
+$('ir').innerHTML=PONTOS.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join(''); $('ir').onclick=e=>{const i=e.target.dataset.i; if(i!=null)irPara(PONTOS[i]);};
+const TOQUE=matchMedia('(pointer:coarse)').matches, DICA={andar:TOQUE?'Arraste para olhar em volta e toque no chão para andar até lá.':'Arraste para olhar em volta. Clique no chão para andar até lá, ou use as setas do teclado.',alto:'Arraste para girar e use a roda do mouse, ou dois dedos, para aproximar.'};
+let sujo=1; const mudar=m=>{modo=m; document.body.className=m; $('bA').setAttribute('aria-pressed',m==='andar'); $('bV').setAttribute('aria-pressed',m==='alto'); $('dica').textContent=DICA[m]; orb.enabled=m==='alto'; if(m==='alto'){cam.fov=45; cam.position.set(-75,85,125); orb.target.set(0,0,2); orb.update();}else cam.fov=innerWidth<innerHeight?72:62; cam.updateProjectionMatrix(); sujo=1;};
+$('bM').onclick=()=>{if(parent!==window)parent.postMessage('praca:fechar',location.origin); else location.href='../#mapa3d';}; addEventListener('keydown',e=>{if(e.key==='Escape')$('bM').click();});
+$('bA').onclick=()=>mudar('andar'); $('bV').onclick=()=>mudar('alto');
+const ets=ALT.map(a=>{const e=document.createElement('div'); e.className='et'; e.hidden=true; e.innerHTML=`<b>${a[1]} m</b>${a[0]}`; $('ets').append(e); return e;}); let comAlt=false;
+$('bH').onclick=()=>{comAlt=!comAlt; $('bH').setAttribute('aria-pressed',comAlt); sujo=1;};
+// marca no chão, como no Street View
+const anel=new THREE.Mesh(new THREE.RingGeometry(.45,.6,32),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.85,depthTest:false})); anel.rotation.x=-Math.PI/2; anel.visible=false; cena.add(anel);
+const chaoEm=(cx,cy)=>{const v=new THREE.Vector3(cx/innerWidth*2-1,1-cy/innerHeight*2,.5).unproject(cam).sub(cam.position).normalize(); if(v.y>-.01)return null; let p=cam.position.clone(); for(let i=0;i<400;i++){p.addScaledVector(v,.25); if(p.y<P.alturaChao(p.x,p.z))return dentro(p.x,p.z)?p:null;} return null;};
+let ini=null; cv.addEventListener('pointerdown',e=>{if(modo!=='andar')return; ini={x:e.clientX,y:e.clientY,y0:yaw,p0:pitch,m:false}; cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(modo!=='andar')return; if(ini){const k=cam.fov*Math.PI/180/innerHeight, dx=e.clientX-ini.x, dy=e.clientY-ini.y; if(Math.hypot(dx,dy)>5)ini.m=true; yaw=ini.y0-dx*k; pitch=Math.max(-1.2,Math.min(1.3,ini.p0+dy*k)); sujo=1; anel.visible=false;} else if(e.pointerType==='mouse'){const p=chaoEm(e.clientX,e.clientY); anel.visible=!!p; if(p)anel.position.set(p.x,P.alturaChao(p.x,p.z)+.05,p.z); sujo=1;}});
+cv.addEventListener('pointerup',e=>{if(modo==='andar'&&ini&&!ini.m)alvo=chaoEm(e.clientX,e.clientY); ini=null; sujo=1;}); cv.addEventListener('pointercancel',()=>ini=null);
+cv.addEventListener('wheel',e=>{if(modo==='andar'){e.preventDefault(); cam.fov=Math.max(25,Math.min(75,cam.fov+e.deltaY*.03)); cam.updateProjectionMatrix(); sujo=1;}},{passive:false});
+const K={ArrowUp:'w',ArrowDown:'s',ArrowLeft:'a',ArrowRight:'d',w:'w',a:'a',s:'s',d:'d'}; addEventListener('keydown',e=>{const k=K[e.key]; if(k&&modo==='andar'){tecla.add(k); alvo=null; e.preventDefault();}}); addEventListener('keyup',e=>tecla.delete(K[e.key])); addEventListener('blur',()=>tecla.clear());
+for(const b of $('pad').querySelectorAll('button')){b.onpointerdown=e=>{e.preventDefault(); tecla.add(b.dataset.k); alvo=null;}; b.onpointerup=b.onpointerleave=b.onpointercancel=()=>tecla.delete(b.dataset.k);}
+const anda=(dx,dz)=>{if(dentro(pos.x+dx,pos.z+dz)){pos.x+=dx; pos.z+=dz; return true;} if(dentro(pos.x+dx,pos.z)){pos.x+=dx; return true;} if(dentro(pos.x,pos.z+dz)){pos.z+=dz; return true;} return false;};
+const v=new THREE.Vector3(); const quadro=dt=>{
+ if(modo==='andar'){const f=(tecla.has('w')?1:0)-(tecla.has('s')?1:0), g=(tecla.has('a')?1:0)-(tecla.has('d')?1:0); if(g){yaw+=g*1.3*dt; sujo=1;} if(f){anda(Math.sin(-yaw)*f*4*dt*1,-Math.cos(yaw)*f*4*dt); sujo=1;}
+  if(alvo){const dx=alvo.x-pos.x,dz=alvo.z-pos.z,d=Math.hypot(dx,dz),s=Math.min(d,Math.max(3,d*2.2)*dt); if(d<.1||!anda(dx/d*s,dz/d*s))alvo=null; sujo=1;}
+  cam.position.set(pos.x,P.alturaChao(pos.x,pos.z)+OLHO,pos.z); cam.rotation.set(pitch,yaw,0,'YXZ');}
+ else {anel.visible=false; if(orb.update())sujo=1;}
+ if(!sujo)return; sujo=0; ren.render(cena,cam);
+ // rótulos: os mais próximos primeiro, sem sobrepor
+ const postos=[]; ALT.map((a,i)=>({i,d:Math.hypot(a[4]-cam.position.x,a[5]-cam.position.z)})).sort((p,q)=>p.d-q.d).forEach(({i,d})=>{const e=ets[i]; v.set(ALT[i][4],ALT[i][6],ALT[i][5]).project(cam); let ok=comAlt&&v.z<1&&Math.abs(v.x)<1&&Math.abs(v.y)<1&&(modo==='alto'||d<75);
+  if(ok){e.hidden=false; const w=e.offsetWidth/2+3,h=e.offsetHeight+4,x=(v.x+1)/2*innerWidth,y=(1-v.y)/2*innerHeight; ok=!postos.some(p=>Math.abs(p.x-x)<p.w+w&&Math.abs(p.y-y)<h); if(ok){postos.push({x,y,w}); e.style.transform=`translate(${x}px,${y}px) translate(-50%,-100%)`;}} e.hidden=!ok;});};
+const tam=()=>{ren.setSize(innerWidth,innerHeight,false); cam.aspect=innerWidth/innerHeight; cam.updateProjectionMatrix(); sujo=1;}; addEventListener('resize',tam); tam();
+mudar('andar'); irPara(['',[4,50],[-2.5,-20],.12]);
+window.__p={quadro,irPara,mudar,cam,orb,ver(x,z,y,p){mudar('andar');pos.set(x,0,z);yaw=y;pitch=p;sujo=1;quadro(0);},alt(a,b){mudar('alto');cam.position.set(...a);orb.target.set(...b);sujo=1;quadro(0);}};
+quadro(0); $('car').style.opacity=0; setTimeout(()=>$('car').remove(),500);
+if(!window.__parado){let t0=performance.now(); ren.setAnimationLoop(t=>{const dt=Math.min(.1,(t-t0)/1000); t0=t; quadro(dt);});} window.__ok=1;
+</script></body></html>
