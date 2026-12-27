@@ -93,6 +93,11 @@ var GRUPOS=[
   {id:'cds',n:'Córregos da Sede, com nome e trechos cobertos',k:'cds',src:'PromoSAT-OP, com o GEM-15 (15 m) e o OpenStreetMap (ODbL); nomes: Prefeitura (PMRR e ZAP/UFV), Igam e ANA'},
   {id:'out',n:'Outorgas de uso da água',w:'ide_2103_mg_outorgas_uso_recursos_hidricos_pto',src:'Igam, via IDE-Sisema'},
   {id:'con',n:'Áreas contaminadas e reabilitadas',w:'ide_1902_mg_areas_contaminadas_reabilitadas_pto',src:'Feam, via IDE-Sisema'}]},
+ {t:'Clima',sec:'Natureza',tm:'clima',c:[
+  {id:'tca',n:'Calor das tardes no mês mais quente, 1981 a 2010',k:'tmp',o:.75,src:'CHELSA v2.1 (1 km), via Zenodo'},
+  {id:'tcb',n:'Calor das tardes, 2041 a 2070, se o mundo emitir pouco',k:'tmp',o:.75,src:'CHELSA v2.1 (1 km), via Zenodo'},
+  {id:'tcm',n:'Calor das tardes, 2041 a 2070, se o mundo emitir muito',k:'tmp',o:.75,src:'CHELSA v2.1 (1 km), via Zenodo'},
+  {id:'tcf',n:'Calor das tardes, 2071 a 2100, se o mundo emitir muito',k:'tmp',o:.75,src:'CHELSA v2.1 (1 km), via Zenodo'}]},
  {t:'Atrativos naturais',sec:'Natureza',tm:'atrativos',c:[
   {id:'cac',n:'Cachoeiras e poços de banho',k:'atr',src:'OpenStreetMap; balneabilidade: UFOP e Prefeitura (2022)'},
   {id:'tri',n:'Trilhas e caminhos',k:'atr',src:'OpenStreetMap (colaborativo)'},
@@ -173,7 +178,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function item(L){var a=L.id;return document.getElementById('wg-'+a);}
 /* Painel único do 2D e do 3D (css/mapa-unico.css): busca, "No mapa agora", "Adicionar camada" e fundo.
    js/mapa-unico.js leva o mesmo painel de uma vista para a outra. */
-var SUPER=[['Território',['Urbanização','Riscos e desastres','Mineração e licenças']],['Natureza',['Conservação e vegetação','Código Florestal e CAR','Água','Atrativos naturais','Monitoramento ao vivo']],['Cultura e Sociedade',['Patrimônio cultural','População e renda (Censo 2022)','Serviços públicos']],['Pesquisa e participação',['Pesquisa da UFOP','Participação']],['Limites e relevo',['Limites e base','Relevo']]];
+var SUPER=[['Território',['Urbanização','Riscos e desastres','Mineração e licenças']],['Natureza',['Conservação e vegetação','Código Florestal e CAR','Água','Clima','Atrativos naturais','Monitoramento ao vivo']],['Cultura e Sociedade',['Patrimônio cultural','População e renda (Censo 2022)','Serviços públicos']],['Pesquisa e participação',['Pesquisa da UFOP','Participação']],['Limites e relevo',['Limites e base','Relevo']]];
 function em3d(){var v=document.getElementById('v-mapa3d');return !!v&&v.classList.contains('on');}
 function so2d(L){return L.k==='pmop'||L.k==='gbf';}
 function buildSide(){
@@ -188,7 +193,7 @@ function buildSide(){
 }
 /* ordem das camadas no mapa, de baixo para cima; por padrão, imagens embaixo, áreas no meio e pontos em cima */
 var ORD=[],REORD=false,FIXAS=['lim','dis','mask'];
-function classe(L){if(L.w||['img','des','apg','gbf','pmop','mb'].indexOf(L.k)>=0)return 0;if(['bar','iqa','cav','sau','min','mvi','med'].indexOf(L.id)>=0||['atr','fog','chu','ind','ufp','rel'].indexOf(L.k)>=0)return 2;return 1;}
+function classe(L){if(L.w||['img','des','apg','gbf','pmop','mb','tmp'].indexOf(L.k)>=0)return 0;if(['bar','iqa','cav','sau','min','mvi','med'].indexOf(L.id)>=0||['atr','fog','chu','ind','ufp','rel'].indexOf(L.k)>=0)return 2;return 1;}
 function entraOrdem(L){if(FIXAS.indexOf(L.id)>=0||ORD.indexOf(L.id)>=0)return;var c=classe(L),i=ORD.length;while(i>0&&classe(findL(ORD[i-1]))>c)i--;ORD.splice(i,0,L.id);}
 function painelCam(L){var k='cam-'+L.id;if(!MAP.getPane(k))MAP.createPane(k).style.opacity=L.vis==null?1:L.vis;return k;}
 function aplicaOrdem(){ORD.forEach(function(id,i){var p=MAP.getPane('cam-'+id);if(p)p.style.zIndex=300+i;});}
@@ -399,6 +404,18 @@ function pmmaMeta(){if(PMMAM)return PMMAM;PMMAM=fetch('dados/pmma_prioridades.js
 function appMeta(){if(APPM)return APPM;APPM=fetch('dados/app_vegetacao.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();});APPM.catch(function(){APPM=null;});return APPM;}
 function apgLayer(L){var g=window.L.layerGroup();appMeta().then(function(m){if(ACTIVE[L.id]!==g)return;var ov=window.L.imageOverlay(L.png,m.bounds,{opacity:L.op||L.o||.9,interactive:false,attribution:'MapBiomas; Semad'});g.addLayer(ov);g.setOpacity=function(v){ov.setOpacity(v);};
  if(L.id==='apd')LIVE.apd=nfd(m.total.antropica_ha)+' ha, '+nfd(m.total.pct_antropica,1).replace('.',',')+'% das APPs do município.';else LIVE.ap8=nfd(m.convertida_pos2008_ha)+' ha.';legend();}).catch(function(){LIVE[L.id]='Dados ainda não disponíveis.';legend();});return g;}
+/* temperatura das tardes no mês mais quente, em quadrados de 1 km: dados/clima_grade_1km.json, de scripts/gerar_clima_grade.py */
+var TMPD=null,TMPV=null,TMPC=['#fffbd6','#fff0ab','#fee187','#fec965','#feab49','#fd8c3c','#fc5b2e','#ed2e21','#d41020','#b00026','#80002a','#4d0020'],TMP0=21,
+ TMPN=[['tca','1981 a 2010'],['tcb','2041 a 2070, emissões baixas'],['tcm','2041 a 2070, emissões altas'],['tcf','2071 a 2100, emissões altas']];
+function tmpMeta(){if(TMPD)return TMPD;TMPD=fetch('dados/clima_grade_1km.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){TMPV=d;return d;});TMPD.catch(function(){TMPD=null;});return TMPD;}
+function tmpCor(v){return TMPC[Math.max(0,Math.min(TMPC.length-1,Math.floor(v/10)-TMP0+1))];}
+function tmpLayer(L){var g=window.L.layerGroup();tmpMeta().then(function(d){if(ACTIVE[L.id]!==g)return;var K=16,c=document.createElement('canvas'),x,b=d.bounds;c.width=d.w*K;c.height=d.h*K;x=c.getContext('2d');
+ if(!GEO._mr)GEO._mr=GEO.municipio.map(dec);x.beginPath();GEO._mr.forEach(function(a){a.forEach(function(q,i){var X=(q[1]-b[0][1])/(b[1][1]-b[0][1])*c.width,Y=(b[1][0]-q[0])/(b[1][0]-b[0][0])*c.height;if(i)x.lineTo(X,Y);else x.moveTo(X,Y);});x.closePath();});x.clip('evenodd');
+ d.v[L.id].forEach(function(v,i){x.fillStyle=tmpCor(v);x.fillRect(i%d.w*K,Math.floor(i/d.w)*K,K,K);});
+ var ov=window.L.imageOverlay(c.toDataURL('image/png'),b,{opacity:L.op||L.o,interactive:false,attribution:'CHELSA v2.1'});g.addLayer(ov);g.setOpacity=function(v){ov.setOpacity(v);};}).catch(function(){LIVE.tmp='Dados ainda não disponíveis.';legend();});return g;}
+function tmpPonto(la,lo){var d=TMPV;if(!d||!TMPN.some(function(k){return ACTIVE[k[0]];}))return '';if(!GEO._mr)GEO._mr=GEO.municipio.map(dec);if(!inRings(GEO._mr,la,lo))return '';
+ var b=d.bounds,i=Math.floor((lo-b[0][1])/(b[1][1]-b[0][1])*d.w),j=Math.floor((b[1][0]-la)/(b[1][0]-b[0][0])*d.h);if(i<0||j<0||i>=d.w||j>=d.h)return '';
+ return '<h5>Calor das tardes no mês mais quente</h5><table>'+TMPN.map(function(k){return '<tr><td>'+k[1]+'</td><td>'+nfd(d.v[k[0]][j*d.w+i]/10,1)+' °C</td></tr>';}).join('')+'</table>';}
 var IMGC={};
 function pngPx(src,m,la,lo,R){var b=m.bounds,px=Math.floor((lo-b[0][1])/m.res_graus),py=Math.floor((b[1][0]-la)/m.res_graus);if(px<0||py<0||px>=m.w||py>=m.h)return Promise.resolve(null);
  return (IMGC[src]||(IMGC[src]=new Promise(function(ok,ko){var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=im.width;c.height=im.height;var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);ok(x);};im.onerror=ko;im.src=src;}))).then(function(x){
@@ -427,6 +444,7 @@ function toggle(L,on){
   else if(L.k==='atr'){lay=atrLayer(L);}
   else if(L.k==='des'){lay=desLayer(L);}
   else if(L.k==='apg'){lay=apgLayer(L);}
+  else if(L.k==='tmp'){lay=tmpLayer(L);}
   else if(L.k==='chu'){lay=chuLayer(L);}
   else if(L.k==='rv'){lay=rvLayer(L);}
   else if(L.k==='cds'){lay=cdsLayer(L);}
@@ -475,6 +493,7 @@ function legH(so){
  if(A.mb)h+='<b>Uso e cobertura da terra</b>'+PSUso.lista(false)+'<div class="sub" style="font-size:12px">Clique no mapa para ver a história do lugar. O satélite enxerga quadrados de 30 metros.</div>';
  [['idd','Idade da área urbanizada'],['uzn','Área urbanizada depois de 2011, por zona'],['udc','Área urbanizada depois de 2011, por inclinação']].forEach(function(x){if(A[x[0]])h+='<b>'+x[1]+'</b>'+PSUso.legUrb(x[0])+'<div class="sub" style="font-size:12px">'+(x[0]==='uzn'?'Estar fora das zonas não prova irregularidade. ':'')+'Quadrados de 30 metros: serve para a tendência, não para o lote.</div>';});
  ['usc','usm'].forEach(function(k){if(A[k])h+=udiLeg(k);});
+ if(TMPN.some(function(k){return A[k[0]];}))h+='<b>Calor das tardes no mês mais quente</b><div>'+TMPN.filter(function(k){return A[k[0]];}).map(function(k){return k[1];}).join('; ')+'</div><div style="display:flex;height:12px;border-radius:3px;overflow:hidden">'+TMPC.map(function(c){return '<span style="flex:1;background:'+c+'"></span>';}).join('')+'</div><div style="display:flex;justify-content:space-between;font-size:12px"><span>até 21 °C</span><span>26 °C</span><span>31 °C ou mais</span></div><div class="sub" style="font-size:12px">'+(LIVE.tmp||'')+' Média das máximas do dia no mês mais quente, em quadrados de 1 km. É estimativa de modelo, não medição: clique para ver os quatro números. O futuro é a média de cinco modelos, dois deles dos que mais aquecem. Fonte: CHELSA v2.1.</div>';
  if(A.zon){h+='<b>Zoneamento de 2011</b>';ZON.forEach(function(z){h+='<div><span class="wg-sw" style="background:'+(ZCOR[z.zona]||'#999')+'"></span>'+esc(z.zona)+(ZNOME[z.zona]?' – '+ZNOME[z.zona]:'')+'</div>';});}
  GRUPOS.forEach(function(g){g.c.forEach(function(L){if(L.w&&A[L.id])h+='<b>'+esc(L.n)+'</b><img alt="" loading="lazy" src="'+IDE+'?service=WMS&request=GetLegendGraphic&format=image/png&version=1.1.1&layer='+encodeURIComponent(wmsName(L))+'&legend_options=fontAntiAliasing:true;fontSize:10">'+'<div class="sub" style="font-size:12px">'+(L.nota?esc(L.nota)+' ':'')+'Fonte: '+esc(L.src)+'</div>';});});
  GRUPOS.forEach(function(g){g.c.forEach(function(Lx){if(Lx.k==='pmop'&&Lx.id!=='bai'&&A[Lx.id]){h+='<b>'+esc(Lx.n)+'</b>'+(Lx.cor?'<div><span class="wg-sw" style="background:transparent;border:2px '+(Lx.dash?'dashed ':'solid ')+Lx.cor+'"></span>'+(Lx.id==='rl'?'limite da reserva declarada':'limite do perímetro')+'</div>':'<img alt="" loading="lazy" src="'+PMOP+'?service=WMS&request=GetLegendGraphic&format=image/png&version=1.1.1&layer='+encodeURIComponent(Lx.pl)+'">')+(Lx.nota?'<div class="sub" style="font-size:12px">'+esc(Lx.nota)+'</div>':'')+(LIVE[Lx.id]?'<div class="sub">'+esc(LIVE[Lx.id])+'</div>':'');}});});
@@ -491,7 +510,7 @@ function fxBtn(la,lo){return '<button class="wg-fxbtn" type="button" data-la="'+
 function featureInfo(e){if(MS.on)return;
  var act=[];GRUPOS.forEach(function(g){g.c.forEach(function(L){if(L.w&&ACTIVE[L.id])act.push(L);});});
  if(ACTIVE.mde)act.push({id:'elev',n:'Altitude (Topodata 30 m)',w:'ide_0201_mg_mapa_altimetrico_topodata_30m'});
- var la0=e.latlng.lat,lo0=e.latlng.lng,rvH='',fb0=fxBtn(la0,lo0)+agBtn(la0,lo0),fb=fb0+(ACTIVE.rv||ACTIVE.cds?'<div class="wg-rvp"></div>':'')+'<div class="wg-usp"></div>',usH='';
+ var la0=e.latlng.lat,lo0=e.latlng.lng,rvH='',fb0=fxBtn(la0,lo0)+agBtn(la0,lo0)+tmpPonto(la0,lo0),fb=fb0+(ACTIVE.rv||ACTIVE.cds?'<div class="wg-rvp"></div>':'')+'<div class="wg-usp"></div>',usH='';
  PSUso.ponto(la0,lo0,function(id){return !!ACTIVE[id];}).then(function(t){usH=t;var el=document.querySelector('.leaflet-popup .wg-usp');if(el)el.innerHTML=t;});
  var mostraRv=function(){var el=document.querySelector('.leaflet-popup .wg-rvp');if(el)el.innerHTML=rvH;};
  if(ACTIVE.cds&&window.PSRelevo)PSRelevo.corregoPerto(la0,lo0,Math.max(25,14*156543*Math.cos(la0*Math.PI/180)/Math.pow(2,MAP.getZoom()))).then(function(r){if(r)rvH=cdsTab(r);else if(ACTIVE.rv)return rvClique();mostraRv();}).catch(function(){});
