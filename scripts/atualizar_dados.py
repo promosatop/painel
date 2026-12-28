@@ -1712,7 +1712,7 @@ def seguranca():
     out += antigas
     # 2. Vítimas de homicídio consumado (Sejusp)
     hv, mh = defaultdict(lambda: defaultdict(int)), defaultdict(set)
-    lidos = []
+    lidos, por_mes = [], defaultdict(int)
     for r in _sejusp_recursos("sejusp_homicidio_consumado"):
         linhas = _sejusp_csv(r["url"])
         lidos.append(f"{r.get('name')}: {len(linhas)} linhas, colunas {list(linhas[0]) if linhas else 'nenhuma'}")
@@ -1728,6 +1728,10 @@ def seguranca():
             m = cods.get(re.sub(r"\D", "", str(l.get("cod_ibge") or "").split(".")[0])[:6]) or nomes.get(norm(l.get("municipio")))
             if m:
                 hv[m][a] += v
+                if a == ano_atual:
+                    por_mes[m, l.get("mes"), l.get("natureza")] += v
+    # no registro da execução, para conferir o ano em curso quando a trava segurar a base
+    print(f"  homicídios de {ano_atual}, por mês:", "; ".join(f"{m}, mês {x}, {n}: {v}" for (m, x, n), v in sorted(por_mes.items(), key=str)))
     if not hv:  # sem isto, a série inteira sumiria sem dizer por quê
         raise ValueError("homicídios da Sejusp: nenhuma linha reconhecida; a fonte mudou? " + ("; ".join(lidos) or "nenhum arquivo CSV no conjunto"))
     out += _linhas_taxa("seguranca", "homicidios_sejusp", hv, P, 100000, "Sejusp-MG, vítimas de homicídio consumado (local do fato)",
