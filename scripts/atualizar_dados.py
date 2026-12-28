@@ -1717,14 +1717,17 @@ def seguranca():
         linhas = _sejusp_csv(r["url"])
         lidos.append(f"{r.get('name')}: {len(linhas)} linhas, colunas {list(linhas[0]) if linhas else 'nenhuma'}")
         for l in linhas:
+            if not ({"vitimas", "registros"} & set(l)):
+                continue
             try:
-                a, v = int(l["ano_fato"]), int(l["registros"] or 0)
+                a, v = int(l["ano_fato"]), int(l.get("vitimas") or l.get("registros") or 0)  # a coluna mudou de nome em dezembro de 2026
             except (ValueError, KeyError):
                 continue
             mh[a].add(l.get("mes"))
             hv["Minas Gerais"][a] += v
-            if l.get("cod_ibge") in cods:
-                hv[cods[l["cod_ibge"]]][a] += v
+            m = cods.get(re.sub(r"\D", "", str(l.get("cod_ibge") or "").split(".")[0])[:6]) or nomes.get(norm(l.get("municipio")))
+            if m:
+                hv[m][a] += v
     if not hv:  # sem isto, a série inteira sumiria sem dizer por quê
         raise ValueError("homicídios da Sejusp: nenhuma linha reconhecida; a fonte mudou? " + ("; ".join(lidos) or "nenhum arquivo CSV no conjunto"))
     out += _linhas_taxa("seguranca", "homicidios_sejusp", hv, P, 100000, "Sejusp-MG, vítimas de homicídio consumado (local do fato)",
