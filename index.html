@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="css/mapa-cheio.css?v=15">
 <link rel="stylesheet" href="css/historia-mapas.css?v=1">
 <link rel="stylesheet" href="css/populacao.css?v=3">
-<link rel="stylesheet" href="css/municipio.css?v=1">
+<link rel="stylesheet" href="css/municipio.css?v=2">
 <script type="importmap">{"imports":{"three":"./js/lib/three/three.module.js"}}</script>
 <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icones-site/favicon-32x32.png?v=3">
@@ -715,11 +715,16 @@
     <div class="chart" id="muUso"></div>
     <p>Ter vegetação nativa não é o mesmo que estar protegido: 22,1% do território fica em unidades de conservação, e só 7,6% em proteção integral. A cobertura nativa também vem diminuindo. Veja em <button class="linkbtn lk" data-goto="vegetacao">Vegetação</button>.</p>
     <div class="src"><span>MapBiomas, Coleção 11; unidades de conservação: IDE-Sisema e Prefeitura (2026)</span><button class="linkbtn" data-table="muUso">Ver dados</button></div><div class="tablewrap" id="t-muUso"></div></div>
-  <div class="card" id="mu-valor"><h3 class="fig-h">Quanto vale essa natureza?</h3><p class="sub">Três estudos já tentaram responder, para partes do território e do entorno.</p>
+  <div class="card" id="mu-valor"><h3 class="fig-h">Quanto vale essa natureza?</h3><p class="sub">Uma ordem de grandeza: o que a vegetação nativa do município oferece por ano, em água, solo, clima, alimento e lazer.</p>
+    <p class="mu-vt"><b>R$ 1,4 bilhão a R$ 3,7 bilhões por ano</b></p>
+    <ul class="mu-e" id="muVal"></ul>
+    <p><b>Como a conta foi feita.</b> O PromoSAT-OP multiplicou a área de vegetação nativa de 2025 pela faixa de valor por hectare que dois pesquisadores do Ipea reuniram para cada bioma. Para as florestas, usamos a faixa da Mata Atlântica. Para campos, cerrado e rochas, a do Cerrado, que é menor.</p>
+    <p><b>O que ela não diz.</b> Os valores por hectare vêm de médias internacionais, e não de medições em Ouro Preto. Os campos rupestres e as cangas não têm valor próprio nesses estudos. Também fica de fora o valor de existência: quanto vale, para as pessoas, que uma planta que só ocorre aqui continue existindo. Por isso, a faixa serve para mostrar a escala, e não para pôr preço em uma área ou calcular indenização.</p>
+    <h4 class="mu-h">O que dizem os estudos locais</h4>
     <ul class="mu-e" id="muEst"></ul>
-    <p>Os valores não podem ser somados nem comparados: são de anos diferentes, sem correção pela inflação, e cada estudo ouviu um público. Todos perguntaram quanto as pessoas pagariam para conservar o lugar. Isso mede o apreço de quem respondeu, e não tudo o que a natureza oferece, como água, solo e clima.</p>
-    <p>Não localizamos um estudo que calcule o capital natural do município inteiro. O que já se perde, porém, começa a ser medido: entre 2002 e 2022, a mudança no uso da terra fez cerca de 1,2 bilhão de litros de água por ano deixar de infiltrar no solo, segundo <a href="https://seer.ufu.br/index.php/sociedadenatureza/article/download/79695/43116/383781" target="_blank" rel="noopener">estudo de 2026</a>. Os autores tratam o número como tendência, porque ele não foi conferido em campo.</p>
-    <div class="src"><span>Estudos indicados em cada item; Gaião e outros, Sociedade &amp; Natureza, 2026 · <a href="dados/capital_natural_estudos.csv">baixar dados (CSV)</a></span></div></div>
+    <p>Esses números não podem ser somados nem comparados entre si. O do Itacolomi é um valor total, e os outros dois são por ano. Cada estudo mediu uma coisa diferente.</p>
+    <p>O que já se perde também começa a ser medido: entre 2002 e 2022, a mudança no uso da terra fez cerca de 1,2 bilhão de litros de água por ano deixar de infiltrar no solo, segundo <a href="https://seer.ufu.br/index.php/sociedadenatureza/article/download/79695/43116/383781" target="_blank" rel="noopener">estudo de 2026</a>. Os autores tratam o número como tendência, porque ele não foi conferido em campo.</p>
+    <div class="src"><span>Valor por hectare: <a href="https://doi.org/10.1016/j.jnc.2025.127189" target="_blank" rel="noopener">Campoli e Stivali, Journal for Nature Conservation, 2026</a>, em dólares de 2025, e <a href="https://repositorio.ipea.gov.br/entities/publication/4db088e8-fa06-403e-afc2-ef0c2fa1722c" target="_blank" rel="noopener">Ipea, Texto para Discussão 2842</a>. A leitura "por ano" vem dos estudos de origem, como o de <a href="https://www.robertcostanza.com/wp-content/uploads/2017/02/2014_J_Costanza_GlobalValueUpdate.pdf" target="_blank" rel="noopener">Costanza e outros (2014)</a>. Área: MapBiomas, Coleção 11. Dólar: média de 2025 da tabela da Receita Federal. Água no solo: Gaião e outros, Sociedade &amp; Natureza, 2026 · baixar dados: <a href="dados/capital_natural_estimativa.csv">estimativa (CSV)</a> e <a href="dados/capital_natural_estudos.csv">estudos (CSV)</a></span></div></div>
   </div>
 </section>
 
@@ -3361,7 +3366,7 @@
 <script src="js/historia-mapas.js?v=1"></script>
 <script src="js/patrimonio.js?v=1"></script>
 <script src="js/populacao.js?v=3"></script>
-<script src="js/municipio.js?v=1"></script>
+<script src="js/municipio.js?v=2"></script>
 <script src="js/temas-partes.js?v=1"></script>
 <script src="js/saneamento.js?v=1"></script>
 <script src="js/clima.js?v=4"></script>
