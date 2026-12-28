@@ -1,6 +1,6 @@
 pagina,tema,ultima_auditoria,observacao
-educacao,Educação,,tema criado em 25/12/2026
-clima,Clima,,tema criado em 25/12/2026
+educacao,Educação,2026-12-28,tema criado em 25/12/2026
+clima,Clima,2026-12-28,tema criado em 25/12/2026
 urbanizacao,Urbanização,,reformulado em 25/12/2026
 patrimonio,Patrimônio,,reformulado em 25/12/2026
 riscos,Riscos e desastres,,reformulado em 25/12/2026
@@ -9,6 +9,9 @@ espeleologia,Espeleologia,,tema criado depois da auditoria de 23/12/2026
 licenciamento,Licenciamento ambiental,,tema criado depois da auditoria de 23/12/2026
 saneamento,Água e saneamento,,partes novas em 25/12/2026
 bacias,Rios e bacias,,traçado dos rios refeito em 25/12/2026
+campo,Campo e alimentação,,tema criado em 28/12/2026
+decisoes,Quem decide sobre o território,,tema criado em 27/12/2026
+mapas-antigos,A história dos mapas,,página criada em 27/12/2026
 distritos,Distritos,,na auditoria de 23/12/2026 só a ficha que abre primeiro foi conferida
 bairros,Bairros da Sede,,na auditoria de 23/12/2026 só a ficha que abre primeiro foi conferida
 mapa,Mapa interativo (2D e 3D),,camadas fora da auditoria de 23/12/2026
