@@ -210,6 +210,21 @@ def testes():
     au, re_ = ler("audiencias_licenciamento"), ler("conselhos_reunioes")
     t("Quem decide", I, f"Em {sum(r['situacao'] == 'Sem pedido' for r in au)} de {len(au)} projetos, ninguém pediu audiência pública",
       f"por isso são \"ao menos\" {len(au)}", f"Desde 2024, {sum(r['situacao'] == 'sem quórum' for r in re_)} reuniões não aconteceram por falta de quórum")
+    # campo e alimentação
+    ba = [r for r in ler("campo_balanco") if r["alimento"] != "Leite"]
+    mx = sum(min(float(r["producao_t"]), float(r["compra_estimada_t"])) for r in ba) / sum(float(r["compra_estimada_t"]) for r in ba)
+    zeros = {r["alimento"] for r in ba if float(r["producao_t"]) == 0}
+    t("Campo", I, f"no máximo cerca de {br(100 * mx)}% do peso de {len(ba)} alimentos",
+      "Arroz, batata, tomate e cebola: nenhuma produção registrada aqui" if {"Arroz", "Batata", "Tomate", "Cebola"} <= zeros else "REVER o título da produção zerada")
+    pr = [r for r in ler("campo_producao") if r["ano"] == "2025"]
+    t("Campo", I, f"R$ {br(sum(float(r['valor_mil_reais'] or 0) for r in pr) / 1000, 1)} milhões, sem contar carnes")
+    cd = {r["distrito"]: r for r in ler("campo_distritos")}
+    mu, sr = cd["Ouro Preto (município)"], cd["Santa Rita de Ouro Preto"]
+    t("Campo", I, f"O cadastro tem {br(mu['cadastros'])} registros", f"{mu['esgoto_em_curso_dagua_pct']}% dos produtores",
+      f"Em Santa Rita, são {sr['esgoto_em_curso_dagua_pct']}%. No mesmo distrito, {sr['agua_superficial_pct']}% usam água superficial")
+    ca = {r["item"]: r for r in ler("campo_car")}
+    ap, rl = ca["APP a recompor: todos"], ca["Reserva legal a recompor: todos"]
+    t("Campo", I, f"{br(ap['hectares'])} hectares em margens de rios", f"em {ap['imoveis']} imóveis, e {br(rl['hectares'])} hectares de reserva legal, em {rl['imoveis']}")
     # história dos mapas
     mh = json.loads((RAIZ / "dados/mapas_historicos.json").read_text(encoding="utf-8"))
     er = {l["nome"]: br(l["erro_km"], 1) for l in mh["1779"]["lugares"]}
