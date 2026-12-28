@@ -1,0 +1,106 @@
+{
+ "type": "FeatureCollection",
+ "fonte": "Prefeitura de Ouro Preto, notícia de 16/12/2025 (ouropreto.mg.gov.br/noticia/5252). Posição aproximada: PromoSAT-OP, com o CNEFE 2022 (IBGE) e a IDE-OP",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -43.50984,
+     -20.40057
+    ]
+   },
+   "properties": {
+    "nome": "Feira da Praça Cojan",
+    "bairro": "Bauxita",
+    "local": "Praça Dr. Benedito Gonçalves Xavier (Praça da Cojan)",
+    "dow": 2,
+    "dia": "Terça-feira",
+    "horario": "7h às 12h",
+    "ini": 7,
+    "fim": 12
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -43.5044,
+     -20.38704
+    ]
+   },
+   "properties": {
+    "nome": "Feira do Museu da Farmácia",
+    "bairro": "Centro",
+    "local": "Junto ao Museu da Farmácia, na Rua Costa Sena",
+    "dow": 4,
+    "dia": "Quinta-feira",
+    "horario": "7h às 12h",
+    "ini": 7,
+    "fim": 12
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -43.50725,
+     -20.39085
+    ]
+   },
+   "properties": {
+    "nome": "Feira da Estação",
+    "bairro": "Pilar",
+    "local": "Praça da Estação (Praça Cesário Alvim)",
+    "dow": 5,
+    "dia": "Sexta-feira",
+    "horario": "16h às 22h",
+    "ini": 16,
+    "fim": 22
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -43.66573,
+     -20.35233
+    ]
+   },
+   "properties": {
+    "nome": "Feira de Cachoeira do Campo",
+    "bairro": "Cachoeira do Campo",
+    "local": "Terminal Rodoviário",
+    "dow": 6,
+    "dia": "Sábado",
+    "horario": "7h às 15h",
+    "ini": 7,
+    "fim": 15
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -43.50161,
+     -20.39095
+    ]
+   },
+   "properties": {
+    "nome": "Feira da Barra",
+    "bairro": "Barra",
+    "local": "Praça Prefeito Amadeu Barbosa",
+    "dow": 0,
+    "dia": "Domingo",
+    "horario": "7h às 13h",
+    "ini": 7,
+    "fim": 13
+   }
+  }
+ ]
+}

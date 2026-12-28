@@ -1,0 +1,199 @@
+ano,produto,grupo,quantidade,unidade,valor_mil_reais
+2017,Abóbora,lavoura,,toneladas,
+2018,Abóbora,lavoura,,toneladas,
+2019,Abóbora,lavoura,,toneladas,
+2020,Abóbora,lavoura,,toneladas,
+2021,Abóbora,lavoura,,toneladas,
+2022,Abóbora,lavoura,,toneladas,
+2023,Abóbora,lavoura,,toneladas,
+2024,Abóbora,lavoura,,toneladas,
+2025,Abóbora,lavoura,110,toneladas,127
+2017,Alface,lavoura,,toneladas,
+2018,Alface,lavoura,,toneladas,
+2019,Alface,lavoura,,toneladas,
+2020,Alface,lavoura,,toneladas,
+2021,Alface,lavoura,,toneladas,
+2022,Alface,lavoura,,toneladas,
+2023,Alface,lavoura,,toneladas,
+2024,Alface,lavoura,,toneladas,
+2025,Alface,lavoura,300,toneladas,1500
+2017,Banana,lavoura,48,toneladas,91
+2018,Banana,lavoura,90,toneladas,135
+2019,Banana,lavoura,90,toneladas,151
+2020,Banana,lavoura,126,toneladas,189
+2021,Banana,lavoura,104,toneladas,166
+2022,Banana,lavoura,108,toneladas,200
+2023,Banana,lavoura,104,toneladas,198
+2024,Banana,lavoura,108,toneladas,289
+2025,Banana,lavoura,102,toneladas,275
+2017,Batata-doce,lavoura,5,toneladas,8
+2018,Batata-doce,lavoura,6,toneladas,8
+2019,Batata-doce,lavoura,6,toneladas,9
+2020,Batata-doce,lavoura,6,toneladas,7
+2021,Batata-doce,lavoura,0,toneladas,0
+2022,Batata-doce,lavoura,0,toneladas,0
+2023,Batata-doce,lavoura,0,toneladas,0
+2024,Batata-doce,lavoura,0,toneladas,0
+2025,Batata-doce,lavoura,0,toneladas,0
+2017,Batata-inglesa,lavoura,240,toneladas,180
+2018,Batata-inglesa,lavoura,216,toneladas,151
+2019,Batata-inglesa,lavoura,216,toneladas,216
+2020,Batata-inglesa,lavoura,750,toneladas,900
+2021,Batata-inglesa,lavoura,0,toneladas,0
+2022,Batata-inglesa,lavoura,0,toneladas,0
+2023,Batata-inglesa,lavoura,0,toneladas,0
+2024,Batata-inglesa,lavoura,0,toneladas,0
+2025,Batata-inglesa,lavoura,0,toneladas,0
+2017,Café,lavoura,16,toneladas,112
+2018,Café,lavoura,21,toneladas,140
+2019,Café,lavoura,48,toneladas,312
+2020,Café,lavoura,14,toneladas,111
+2021,Café,lavoura,36,toneladas,504
+2022,Café,lavoura,32,toneladas,640
+2023,Café,lavoura,33,toneladas,451
+2024,Café,lavoura,19,toneladas,390
+2025,Café,lavoura,35,toneladas,1085
+2017,Cana-de-açúcar,lavoura,2494,toneladas,299
+2018,Cana-de-açúcar,lavoura,2400,toneladas,288
+2019,Cana-de-açúcar,lavoura,2460,toneladas,295
+2020,Cana-de-açúcar,lavoura,2580,toneladas,323
+2021,Cana-de-açúcar,lavoura,2200,toneladas,385
+2022,Cana-de-açúcar,lavoura,1960,toneladas,353
+2023,Cana-de-açúcar,lavoura,2400,toneladas,444
+2024,Cana-de-açúcar,lavoura,2365,toneladas,449
+2025,Cana-de-açúcar,lavoura,2329,toneladas,466
+2017,Feijão,lavoura,35,toneladas,130
+2018,Feijão,lavoura,48,toneladas,156
+2019,Feijão,lavoura,74,toneladas,273
+2020,Feijão,lavoura,90,toneladas,379
+2021,Feijão,lavoura,108,toneladas,523
+2022,Feijão,lavoura,115,toneladas,633
+2023,Feijão,lavoura,174,toneladas,794
+2024,Feijão,lavoura,134,toneladas,643
+2025,Feijão,lavoura,165,toneladas,504
+2017,Goiaba,lavoura,10,toneladas,21
+2018,Goiaba,lavoura,30,toneladas,60
+2019,Goiaba,lavoura,30,toneladas,51
+2020,Goiaba,lavoura,33,toneladas,81
+2021,Goiaba,lavoura,30,toneladas,70
+2022,Goiaba,lavoura,33,toneladas,92
+2023,Goiaba,lavoura,30,toneladas,83
+2024,Goiaba,lavoura,30,toneladas,135
+2025,Goiaba,lavoura,30,toneladas,135
+2017,Inhame,lavoura,,toneladas,
+2018,Inhame,lavoura,,toneladas,
+2019,Inhame,lavoura,,toneladas,
+2020,Inhame,lavoura,,toneladas,
+2021,Inhame,lavoura,,toneladas,
+2022,Inhame,lavoura,,toneladas,
+2023,Inhame,lavoura,,toneladas,
+2024,Inhame,lavoura,,toneladas,
+2025,Inhame,lavoura,10,toneladas,18
+2017,Laranja,lavoura,252,toneladas,325
+2018,Laranja,lavoura,280,toneladas,364
+2019,Laranja,lavoura,192,toneladas,188
+2020,Laranja,lavoura,280,toneladas,293
+2021,Laranja,lavoura,240,toneladas,298
+2022,Laranja,lavoura,200,toneladas,259
+2023,Laranja,lavoura,240,toneladas,342
+2024,Laranja,lavoura,192,toneladas,413
+2025,Laranja,lavoura,236,toneladas,401
+2017,Leite,animal,3100,mil litros,3348
+2018,Leite,animal,3077,mil litros,3385
+2019,Leite,animal,3254,mil litros,3384
+2020,Leite,animal,3113,mil litros,4982
+2021,Leite,animal,2892,mil litros,5495
+2022,Leite,animal,3045,mil litros,6851
+2023,Leite,animal,2952,mil litros,6198
+2024,Leite,animal,2593,mil litros,5964
+2025,Leite,animal,2696,mil litros,6119
+2017,Mamona (baga),lavoura,2,toneladas,4
+2018,Mamona (baga),lavoura,0,toneladas,0
+2019,Mamona (baga),lavoura,0,toneladas,0
+2020,Mamona (baga),lavoura,0,toneladas,0
+2021,Mamona (baga),lavoura,0,toneladas,0
+2022,Mamona (baga),lavoura,0,toneladas,0
+2023,Mamona (baga),lavoura,0,toneladas,0
+2024,Mamona (baga),lavoura,0,toneladas,0
+2025,Mamona (baga),lavoura,0,toneladas,0
+2017,Mandioca,lavoura,105,toneladas,158
+2018,Mandioca,lavoura,360,toneladas,454
+2019,Mandioca,lavoura,360,toneladas,187
+2020,Mandioca,lavoura,360,toneladas,252
+2021,Mandioca,lavoura,360,toneladas,428
+2022,Mandioca,lavoura,300,toneladas,404
+2023,Mandioca,lavoura,275,toneladas,316
+2024,Mandioca,lavoura,240,toneladas,324
+2025,Mandioca,lavoura,250,toneladas,250
+2017,Manga,lavoura,4,toneladas,4
+2018,Manga,lavoura,5,toneladas,3
+2019,Manga,lavoura,7,toneladas,7
+2020,Manga,lavoura,8,toneladas,9
+2021,Manga,lavoura,10,toneladas,15
+2022,Manga,lavoura,7,toneladas,12
+2023,Manga,lavoura,7,toneladas,13
+2024,Manga,lavoura,6,toneladas,14
+2025,Manga,lavoura,7,toneladas,14
+2017,Mel de abelha,animal,12520,quilogramas,250
+2018,Mel de abelha,animal,12550,quilogramas,226
+2019,Mel de abelha,animal,12600,quilogramas,229
+2020,Mel de abelha,animal,11500,quilogramas,213
+2021,Mel de abelha,animal,13000,quilogramas,247
+2022,Mel de abelha,animal,14055,quilogramas,281
+2023,Mel de abelha,animal,16800,quilogramas,269
+2024,Mel de abelha,animal,17500,quilogramas,289
+2025,Mel de abelha,animal,19300,quilogramas,328
+2017,Milho,lavoura,345,toneladas,259
+2018,Milho,lavoura,336,toneladas,286
+2019,Milho,lavoura,336,toneladas,269
+2020,Milho,lavoura,495,toneladas,470
+2021,Milho,lavoura,540,toneladas,945
+2022,Milho,lavoura,702,toneladas,1106
+2023,Milho,lavoura,820,toneladas,820
+2024,Milho,lavoura,720,toneladas,648
+2025,Milho,lavoura,702,toneladas,1193
+2017,Milho verde,lavoura,,toneladas,
+2018,Milho verde,lavoura,,toneladas,
+2019,Milho verde,lavoura,,toneladas,
+2020,Milho verde,lavoura,,toneladas,
+2021,Milho verde,lavoura,,toneladas,
+2022,Milho verde,lavoura,,toneladas,
+2023,Milho verde,lavoura,,toneladas,
+2024,Milho verde,lavoura,,toneladas,
+2025,Milho verde,lavoura,56,toneladas,56
+2017,Ovos de codorna,animal,2,mil dúzias,2
+2018,Ovos de codorna,animal,2,mil dúzias,2
+2019,Ovos de codorna,animal,2,mil dúzias,2
+2020,Ovos de codorna,animal,2,mil dúzias,2
+2021,Ovos de codorna,animal,2,mil dúzias,4
+2022,Ovos de codorna,animal,2,mil dúzias,4
+2023,Ovos de codorna,animal,2,mil dúzias,5
+2024,Ovos de codorna,animal,2,mil dúzias,5
+2025,Ovos de codorna,animal,2,mil dúzias,5
+2017,Ovos de galinha,animal,141,mil dúzias,990
+2018,Ovos de galinha,animal,73,mil dúzias,475
+2019,Ovos de galinha,animal,74,mil dúzias,444
+2020,Ovos de galinha,animal,73,mil dúzias,450
+2021,Ovos de galinha,animal,72,mil dúzias,504
+2022,Ovos de galinha,animal,74,mil dúzias,611
+2023,Ovos de galinha,animal,76,mil dúzias,757
+2024,Ovos de galinha,animal,88,mil dúzias,814
+2025,Ovos de galinha,animal,92,mil dúzias,920
+2017,Tomate,lavoura,219,toneladas,164
+2018,Tomate,lavoura,240,toneladas,192
+2019,Tomate,lavoura,240,toneladas,216
+2020,Tomate,lavoura,150,toneladas,190
+2021,Tomate,lavoura,240,toneladas,436
+2022,Tomate,lavoura,210,toneladas,420
+2023,Tomate,lavoura,0,toneladas,0
+2024,Tomate,lavoura,0,toneladas,0
+2025,Tomate,lavoura,0,toneladas,0
+2017,Uva,lavoura,2,toneladas,10
+2018,Uva,lavoura,3,toneladas,15
+2019,Uva,lavoura,3,toneladas,14
+2020,Uva,lavoura,3,toneladas,12
+2021,Uva,lavoura,3,toneladas,15
+2022,Uva,lavoura,4,toneladas,22
+2023,Uva,lavoura,3,toneladas,15
+2024,Uva,lavoura,3,toneladas,12
+2025,Uva,lavoura,3,toneladas,14

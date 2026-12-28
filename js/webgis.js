@@ -121,7 +121,8 @@ var GRUPOS=[
   {id:'neg',n:'Pessoas pretas e pardas (% dos moradores)',k:'cen',src:'IBGE, Censo 2022, agregados por setores (cor ou raça)'},
   {id:'ind',n:'O que os bairros pedem (indicações da Câmara)',k:'ind',src:'Câmara Municipal de Ouro Preto (SIGLA), indicações de 2021 a 2026; classificação PromoSAT-OP'}]},
  {t:'Serviços públicos',sec:'Cultura e Sociedade',tm:'populacao',c:[
-  {id:'sau',n:'Unidades de saúde do SUS',k:'gj',url:'dados/mapa_saude.json',src:'CNES, Ministério da Saúde; atualizado toda semana'}]},
+  {id:'sau',n:'Unidades de saúde do SUS',k:'gj',url:'dados/mapa_saude.json',src:'CNES, Ministério da Saúde; atualizado toda semana'},
+     {id:'fei',n:'Feiras livres, com dia e horário',k:'gj',url:'dados/feiras.json',src:'Prefeitura de Ouro Preto (16/12/2025); posição aproximada pelo PromoSAT-OP'}]},
  {t:'Pesquisa da UFOP',tm:'participacao',c:[
   {id:'ufp',n:'O que a UFOP já estudou (teses, dissertações e TCCs)',k:'ufp',src:'Repositório Institucional e Biblioteca Digital de TCCs da UFOP; localização pelo PromoSAT-OP (aproximada)'}]},
  {t:'Participação',tm:'participacao',c:[
@@ -193,7 +194,7 @@ function buildSide(){
 }
 /* ordem das camadas no mapa, de baixo para cima; por padrão, imagens embaixo, áreas no meio e pontos em cima */
 var ORD=[],REORD=false,FIXAS=['lim','dis','mask'];
-function classe(L){if(L.w||['img','des','apg','gbf','pmop','mb','tmp'].indexOf(L.k)>=0)return 0;if(['bar','iqa','cav','sau','min','mvi','med'].indexOf(L.id)>=0||['atr','fog','chu','ind','ufp','rel'].indexOf(L.k)>=0)return 2;return 1;}
+function classe(L){if(L.w||['img','des','apg','gbf','pmop','mb','tmp'].indexOf(L.k)>=0)return 0;if(['bar','iqa','cav','sau','min','mvi','med','fei'].indexOf(L.id)>=0||['atr','fog','chu','ind','ufp','rel'].indexOf(L.k)>=0)return 2;return 1;}
 function entraOrdem(L){if(FIXAS.indexOf(L.id)>=0||ORD.indexOf(L.id)>=0)return;var c=classe(L),i=ORD.length;while(i>0&&classe(findL(ORD[i-1]))>c)i--;ORD.splice(i,0,L.id);}
 function painelCam(L){var k='cam-'+L.id;if(!MAP.getPane(k))MAP.createPane(k).style.opacity=L.vis==null?1:L.vis;return k;}
 function aplicaOrdem(){ORD.forEach(function(id,i){var p=MAP.getPane('cam-'+id);if(p)p.style.zIndex=300+i;});}
@@ -300,6 +301,8 @@ function gjLayer(L){var g=window.L.featureGroup();
    window.L.geoJSON(d,{interactive:false,style:{color:'#ffffff',weight:6,opacity:.85}}).addTo(g);
    window.L.geoJSON(d,{style:{color:'#0b7285',weight:3,opacity:1,bubblingMouseEvents:false},onEachFeature:aqP}).addTo(g);
    window.L.geoJSON(d,{style:{color:'#0b7285',weight:18,opacity:0,bubblingMouseEvents:false},onEachFeature:aqP}).addTo(g);}
+  else if(L.id==='fei'){window.L.geoJSON(d,{pointToLayer:function(f,ll){return window.L.circleMarker(ll,{radius:9,color:'#ffffff',weight:2.5,fillColor:'#b04a22',fillOpacity:1,bubblingMouseEvents:false});},
+    onEachFeature:function(f,l){var p=f.properties;l.bindPopup('<div class="wg-pop"><h5>'+esc(p.nome)+'</h5><table><tr><td>Dia</td><td>'+esc(p.dia)+'</td></tr><tr><td>Horário</td><td>'+esc(p.horario)+'</td></tr><tr><td>Lugar</td><td>'+esc(p.local)+'</td></tr></table><div class="sub">Fonte: Prefeitura, dezembro de 2025. Posição aproximada. Confirme antes de ir.</div></div>');}}).addTo(g);}
   else if(L.id==='mvi'){window.L.geoJSON(d,{pointToLayer:function(f,ll){var p=f.properties;return window.L.circleMarker(ll,{radius:8,color:p.visita?'#ffffff':'#8a5a2b',weight:2,fillColor:p.visita?'#8a5a2b':'#ffffff',fillOpacity:1,bubblingMouseEvents:false});},
     onEachFeature:function(f,l){var p=f.properties,row=function(k,v){return v?'<tr><td>'+k+'</td><td>'+esc(v)+'</td></tr>':'';},a=function(u,t){return u?'<a class="wg-btn" href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>':'';};
      l.bindPopup('<div class="wg-pop"><h5>'+esc(p.nome)+'</h5><div class="sub">'+(p.visita?'Mina aberta à visita':'Só o modelo 3D: não está na lista de minas abertas à visita')+'</div><p style="margin:6px 0">'+esc(p.ver)+'</p><table>'+row('Endereço',p.endereco)+row('Contato',p.contato)+row('Horário',p.horario)+row('Modelo 3D',p.modelo?p.autor+', CC BY 4.0':'')+'</table><div class="wg-ext">'+(p.modelo?'<button type="button" class="wg-btn" data-m3="'+esc(p.modelo)+'" data-n="'+esc(p.nome)+'">Abrir o modelo 3D</button>':'')+a(p.site,'Site da mina')+a(p.pagina,'Página da Prefeitura')+'</div>'+(p.aproximado?'<div class="sub" style="font-size:12px">Posição aproximada, pela rua.</div>':'')+(p.visita?'<div class="sub" style="font-size:12px">Consulta de 24/12/2026. Ligue antes de ir.</div>':'')+'</div>',{maxWidth:Math.max(220,Math.min(320,(MAP.getSize().x||400)-90))});}}).addTo(g);}
