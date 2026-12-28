@@ -1,6 +1,6 @@
 /* Tema O município: animação do território desde 1872, tamanho, densidade, cobertura da terra e capital natural.
    Dados: municipio_tamanho (.csv: áreas oficiais; .json: contornos, de scripts/gerar_municipio.py), distritos.json (cobertura da terra),
-   territorio_historico (.csv e .json, de scripts/gerar_territorio.py), populacao_historica.csv, distritos_1920.csv e capital_natural_estudos.csv. */
+   territorio_historico (.csv e .json) e territorio_distritos.csv, de scripts/gerar_territorio.py, populacao_historica.csv, distritos_1920.csv e capital_natural_estudos.csv. */
 (function(){
 var V=document.getElementById('v-municipio'),feito=0;if(!V)return;
 function $(i){return document.getElementById(i);}
@@ -12,7 +12,12 @@ function tamanho(A,C){var op=+A.filter(function(r){return r.lugar==='Ouro Preto'
   return '<figure'+(r.lugar==='Ouro Preto'?' class="op"':'')+'><svg style="width:calc(var(--km)*'+c.largura+')" viewBox="0 0 '+c.largura+' '+c.altura+'" role="img" aria-label="Contorno de '+r.lugar+'"><path d="'+c.partes.map(function(p){return 'M'+p.map(function(q){return q.join(',');}).join('L')+'Z';}).join('')+'"/></svg>'+
    '<figcaption><b>'+r.lugar+'</b><span>'+nf(+r.area_km2,0)+' km²</span><small>'+diz(r)+'</small></figcaption></figure>';}).join('');
  TABLES.muTam=function(){return tableHTML(['Lugar','Área (km²)','Ouro Preto em relação a ele'],A.map(function(r){return [r.lugar,nf(+r.area_km2,0),nf(op/r.area_km2*100,0)+'%'];}));};
- gente(A);}
+ gente(A);nucleo(C['Ouro Preto']);}
+
+/* A zona núcleo do Patrimônio Mundial dentro do município, na mesma escala. */
+function nucleo(c){function d(p){return 'M'+p.map(function(q){return q.join(',');}).join('L')+'Z';}
+ var n=c.nucleo,x=n.map(function(q){return q[0];}),y=n.map(function(q){return q[1];}),cx=(Math.min.apply(null,x)+Math.max.apply(null,x))/2,cy=(Math.min.apply(null,y)+Math.max.apply(null,y))/2;
+ $('muNu').innerHTML='<svg viewBox="-1 -1 '+(c.largura+2)+' '+(c.altura+2)+'" role="img" aria-label="O município de Ouro Preto e, dentro dele, a pequena área do Patrimônio Mundial"><path class="m" d="'+c.partes.map(d).join('')+'"/><path class="n" d="'+d(n)+'"/><circle cx="'+cx+'" cy="'+cy+'" r="2.6"/><text x="'+(cx-4)+'" y="'+(cy+.8)+'">Patrimônio Mundial</text></svg>';}
 
 /* Um quilômetro quadrado de cada lugar: um ponto para cada 10 moradores, em posição sorteada. */
 function gente(A){$('muDen').innerHTML=A.slice().sort(function(a,b){return a.moradores_km2-b.moradores_km2;}).map(function(r){var sorte=sorteio(r.area_km2),d='';
@@ -30,14 +35,14 @@ function uso(U){var L=[['Floresta e cerrado',['Floresta e cerrado'],'--mu-mata']
 
 /* Animação do território. Cada passo é um Censo ou uma mudança de limite; as partes que saem se afastam do município.
    Um ponto = 100 moradores. Os pontos de cada parte têm ordem fixa; em cada Censo aparecem tantos quanto a parte da área pede. */
-var SAIU={ita:1923,moe:1923,ob:1953},FOGE={ita:[-3,-4],moe:[-5,-1],ob:[-1,7]},ROTULO={op:[45,28],ita:[28.5,14.5],moe:[8,24],ob:[43,45],con:[22,49]},
- FATO={1872:'O primeiro Censo do país. O município ia de Moeda ao distrito de Antônio Pereira.',1900:'Três anos depois de perder a capital, o município ainda tem o maior território.',
-  1923:'Itabirito vira município e leva vários distritos, entre eles o de Moeda. Congonhas do Campo passa para Queluz, atual Conselheiro Lafaiete.',
-  1938:'Lobo Leite passa para Congonhas, que vira município. Rio das Pedras e São Gonçalo do Monte passam para Itabirito. O mapa do IBGE não separa essas terras, por isso o desenho não muda.',
-  1953:'Ouro Branco vira município. O território fica praticamente igual ao de hoje.',2022:'Mais gente do que em qualquer Censo anterior, em pouco mais da metade do território de 1900.'};
+var FOGE={ita:[-5,-3],moe:[-8,1],bru:[-9,-3],con:[-4,3],acu:[1,-6],sgm:[-1,-4],lob:[-2,8],ob:[4,6]},AJUSTE={op:[2,2],acu:[9,-6],lob:[-4,5.5]},
+ FATO={1872:'O primeiro Censo do país. O município ia de Moeda e Brumadinho ao distrito de Antônio Pereira.',1900:'Três anos depois de perder a capital, o município ainda tem o maior território.',
+  1923:'Sai de uma vez um terço do território. Itabirito vira município e leva as terras de Moeda e de Brumadinho. Congonhas do Campo passa para Queluz, atual Conselheiro Lafaiete.',
+  1938:'Congonhas vira município e recebe Lobo Leite. Acuruí, que se chamava Rio das Pedras, e São Gonçalo do Monte passam para Itabirito.',
+  1953:'Ouro Branco vira município. O território fica como é hoje.',2022:'Mais gente do que em qualquer Censo anterior, em metade do território de 1900.'};
 function dentro(P,x,y){for(var i=0,j=P.length-1,c=false;i<P.length;j=i++){var a=P[i],b=P[j];if(a[1]>y!==b[1]>y&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;}
 function territorio(T,A,M){
- var K=['op','ita','moe','ob'],censo={},passos;T.forEach(function(r){censo[r.ano]=+r.moradores;});
+ var K=Object.keys(M).sort(function(a,b){return (a==='lob')-(b==='lob');}),censo={},passos,SAIU={};K.forEach(function(k){if(M[k].saiu)SAIU[k]=M[k].saiu;});T.forEach(function(r){censo[r.ano]=+r.moradores;});
  passos=Object.keys(censo).concat(['1923','1938','1953']).map(Number).sort(function(a,b){return a-b;});
  function tem(a){return K.filter(function(k){return !SAIU[k]||a<SAIU[k];});}
  function area(a){var m=A.filter(function(r){return +r.ano<=a;}).pop();return SAIUem(a)?A.filter(function(r){return +r.ano>a;})[0].area_km2:m.area_km2;}
@@ -45,10 +50,12 @@ function territorio(T,A,M){
  function d(k){return 'M'+M[k].contorno.map(function(p){return p.join(',');}).join('L')+'Z';}
  function parte(a,k){var t=tem(a);return M[k].area_km2/t.reduce(function(s,q){return s+M[q].area_km2;},0);}
  var P={};K.forEach(function(k,i){var n=Math.max.apply(null,passos.filter(function(a){return censo[a]&&tem(a).indexOf(k)>=0;}).map(function(a){return Math.ceil(censo[a]/100*parte(a,k));})),s=sorteio(1900+i);P[k]=[];
-  while(P[k].length<n){var x=s()*72,y=s()*57;if(dentro(M[k].contorno,x,y))P[k].push('M'+x.toFixed(1)+','+y.toFixed(1)+'h0');}});
- function rot(k,l2){var p=ROTULO[k];return '<text x="'+p[0]+'" y="'+p[1]+'">'+M[k].nome+'<tspan x="'+p[0]+'" dy="2.9">'+l2+'</tspan></text>';}
- $('muAn').innerHTML='<div class="mu-am"><svg viewBox="-7 -5 84 68" role="img" aria-label="Mapa animado do território de Ouro Preto, de 1872 a 2022"><g class="con"><path d="'+d('con')+'"/>'+rot('con','em parte, até 1938')+'</g>'+
-   ['moe','ita','op','ob'].map(function(k){return '<g data-k="'+k+'"><path class="t" d="'+d(k)+'"/><path class="g"/>'+rot(k,k==='op'?'':'saiu em '+SAIU[k])+'</g>';}).join('')+'</svg></div>'+
+  while(P[k].length<n){var x=s()*79,y=s()*57;if(dentro(M[k].contorno,x,y))P[k].push('M'+x.toFixed(1)+','+y.toFixed(1)+'h0');}});
+ function rot(k,l2){var a=AJUSTE[k]||[0,0],p=[M[k].meio[0]+a[0],M[k].meio[1]+a[1]];if(k==='sgm')return '';
+  // Acuruí e São Gonçalo do Monte são pequenos e vizinhos: dividem o mesmo rótulo, ao lado
+  return '<text x="'+p[0]+'" y="'+p[1]+'"'+(k==='acu'?' class="i"':'')+'>'+(k==='acu'?'Acuruí e <tspan class="n" x="'+p[0]+'" dy="2.9">'+M.sgm.nome+'</tspan>':M[k].nome)+'<tspan x="'+p[0]+'" dy="2.9">'+l2+'</tspan></text>';}
+ $('muAn').innerHTML='<div class="mu-am"><svg viewBox="-10 -9 97 76" role="img" aria-label="Mapa animado do território de Ouro Preto, de 1872 a 2022">'+
+   K.map(function(k){return '<g data-k="'+k+'" class="s'+(SAIU[k]||'')+'"><path class="t" d="'+d(k)+'"/><path class="g"/>'+rot(k,k==='op'?'':(k==='acu'?'saíram em ':'saiu em ')+SAIU[k])+'</g>';}).join('')+'</svg></div>'+
   '<div class="mu-ai"><b class="ano"></b><dl><div><dt>Área</dt><dd class="km"></dd><i class="bar"><u></u></i></div><div><dt>Moradores <small></small></dt><dd class="mo"></dd></div></dl><p class="fato"></p></div>'+
   '<div class="mu-ac"><button type="button" class="toca"></button><input type="range" min="0" max="'+(passos.length-1)+'" step="1" value="0" aria-label="Ano"><div class="saltos">'+[1900,1923,1938,1953,2022].map(function(a){return '<button type="button" data-a="'+a+'">'+a+'</button>';}).join('')+'</div></div>';
  var H=$('muAn'),R=H.querySelector('input'),B=H.querySelector('.toca'),i=0,rel=0,gente=0,passo0=0;
@@ -57,7 +64,7 @@ function territorio(T,A,M){
   H.querySelectorAll('g[data-k]').forEach(function(g){var k=g.dataset.k,on=t.indexOf(k)>=0,f=FOGE[k];g.classList.toggle('fora',!on);g.style.transform=on?'':'translate('+f[0]+'px,'+f[1]+'px)';
    // entre a mudança de limite e o Censo seguinte, os pontos da parte que ficou não mudam
    if(on)g.querySelector('.g').setAttribute('d',P[k].slice(0,Math.round(gente/100*parte(ref,k))).join(''));});
-  q('.con').classList.toggle('some',a>=1938);q('.ano').textContent=a;q('.km').textContent=nf(+km,0)+' km²';q('.bar u').style.width=km/A[0].area_km2*100+'%';
+  q('.ano').textContent=a;q('.km').textContent=nf(+km,0)+' km²';q('.bar u').style.width=km/A[0].area_km2*100+'%';
   q('.mo').textContent=censo[a]?nf(censo[a],0):'sem Censo';q('dt small').textContent=censo[a]?'('+nf(censo[a]/km,0)+' por km²)':'';
   q('.fato').textContent=FATO[a]||'';R.value=n;R.setAttribute('aria-valuetext',a+', '+nf(+km,0)+' km²');
   H.querySelectorAll('.saltos button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.a===a?'true':'false');});}
@@ -70,7 +77,7 @@ function territorio(T,A,M){
  mostra(0);estado();
  // começa sozinha na primeira vez que aparece, salvo para quem pede menos movimento
  if(window.IntersectionObserver&&!matchMedia('(prefers-reduced-motion:reduce)').matches){var O=new IntersectionObserver(function(E){if(E[0].isIntersecting){O.disconnect();if(!rel&&i===0)anda();}},{threshold:.6});O.observe(H.querySelector('svg'));}
- TABLES.muAn=function(){return tableHTML(['Censo','Moradores','Área aproximada (km²)','Moradores por km²'],Object.keys(censo).map(function(a){var k=area(+a);return [a,nf(censo[a],0),nf(+k,0),(+a<1923?'até ':'')+nf(censo[a]/k,0)];}));};}
+ TABLES.muAn=function(){return tableHTML(['Censo','Moradores','Área aproximada (km²)','Moradores por km²'],Object.keys(censo).map(function(a){var k=area(+a);return [a,nf(censo[a],0),nf(+k,0),nf(censo[a]/k,0)];}));};}
 
 /* Estudos que deram valor em dinheiro a partes da natureza da região. */
 function estudos(E){function rs(v){return v>=1e9?nf(v/1e9,0)+' bilhões':nf(v/1e6,1)+' milhões';}

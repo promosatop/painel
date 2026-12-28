@@ -224,14 +224,19 @@ def testes():
       f"Eram cerca de {br(sum(tr.values()) / 1000, 1)} mil pessoas, e sete em cada dez voltavam")
     # população: território
     ar = {int(r["ano"]): float(r["area_km2"]) for r in ler("territorio_historico")}
+    antiga = float(ler("territorio_historico")[0]["area_malha_antiga_ibge_km2"])
+    td = ler("territorio_distritos")
+    mor = sum(int(r["moradores_2022"]) for r in td)
+    saiu = {a: sum(float(r["area_km2"]) for r in td if r["ano_saida"] == a) for a in ("1923", "1938", "1953")}
     so = {int(r["ano"]): {k: float(v) for k, v in r.items() if k != "ano"} for r in ler("territorio_populacao")}
     com = {a: sum(r.values()) for a, r in so.items()}
     sem = {a: com[a] - r["congonhas"] for a, r in so.items()}
     primeiro = lambda s: min(a for a in s if s[a] >= 1e5)
-    t("População", I, f"O município perdeu mais de {int((1 - ar[1991] / ar[1900]) * 10) * 10}% do território",
-      f"de até {br(ph[1900] / ar[1900])} para {br(ph[2022] / ar[1991])} moradores por km²",
-      f"tinha cerca de {br(round(ar[1900], -2))} km². Hoje tem cerca de {br(round(ar[1991] / 50) * 50)}",
-      f"vivem hoje mais de {int(sem[2022] / 1e4) * 10} mil pessoas", f"Os {br(ph[1900] / 1000)} mil moradores de 1900",
+    t("População", I, "O município perdeu metade do território" if .48 < 1 - ar[1991] / ar[1900] < .53 else "(rever a perda de território)",
+      f"de {br(ph[1900] / ar[1900])} para {br(ph[2022] / ar[1991])} moradores por km²",
+      f"tinha cerca de {br(int(ar[1900] / 50) * 50)} km², quase a área de Luxemburgo. Hoje tem {br(ar[1991])}",
+      *(f"Saíram cerca de {br(round(s, -1))} km²" for s in saiu.values()), f"dá uma área menor em 1900, {br(antiga)} km²",
+      f"vivem hoje cerca de {br(mor / 1000)} mil pessoas", f"são {br(mor / 1000)} mil moradores em 2022", "duas em cada três estão na parte que saiu" if round((1 - ph[2022] / mor) * 3) == 2 else "(rever os moradores da parte que saiu)", f"Os {br(ph[1900] / 1000)} mil moradores de 1900",
       f"só chegaram a 100 mil entre {primeiro(com)} e {primeiro(sem)}",
       f"é o de 2022, com {br(ph[2022])} moradores" if ph[2022] == max(ph.values()) else "(rever: o maior Censo não é o de 2022)")
     # o município
@@ -241,17 +246,17 @@ def testes():
     ds = json.loads((RAIZ / "dados/distritos.json").read_text(encoding="utf-8"))
     sede, uso = ds["distritos"][0], ds["municipio"]["uso_recente"]
     nativa = uso["Floresta e cerrado"] + uso["Campos e afloramentos rochosos"]
+    nuc = json.loads((RAIZ / "dados/mapa_patrimonio_mundial.json").read_text(encoding="utf-8"))["features"][0]["properties"]["area_ha_unesco"]
     bh, lux = tm["Ouro Preto"] / tm["Belo Horizonte"], tm["Ouro Preto"] / tm["Luxemburgo"]
-    t("O município", I, "Quase quatro vezes Belo Horizonte, quase metade de Luxemburgo" if 3.7 <= bh < 4 and .45 <= lux < .5 else "(rever a comparação de tamanho)",
+    t("O município", I, *(("Maior que a cidade do Rio de Janeiro, quase metade de Luxemburgo", "quase quatro vezes o tamanho de Belo Horizonte") if 3.7 <= bh < 4 and .45 <= lux < .5 and tm["Ouro Preto"] > tm["Rio de Janeiro"] else ("(rever a comparação de tamanho)",)),
+      f"eram {br(ph[2022])} pessoas, e {br(100 - 100 * sede['pessoas'] / ds['municipio']['pessoas'])}% delas viviam fora do distrito-sede",
+      f"O Patrimônio Mundial ocupa {br(nuc / tm['Ouro Preto'], 1)}% do município", f"tem cerca de {br(nuc / 100, 1)} km²",
       f"para atender {br(ph[2022] / tm['Ouro Preto'])} moradores por km²",
       f"ocupa {br(100 * sede['area_km2'] / tm['Ouro Preto'])}% do território e tem {br(100 * sede['pessoas'] / ds['municipio']['pessoas'])}% dos moradores",
       f"Dos {len(d20)} distritos de 1920, dez hoje são de outros municípios" if foram == 10 else "(rever o destino dos distritos)",
       "Sete em cada dez hectares têm vegetação nativa" if round(nativa * 10) == 7 else "(rever a vegetação nativa)",
       "também é maior que Hong Kong" if tm["Ouro Preto"] > tm["Hong Kong"] else "(rever Hong Kong)",
       f"A extração ocupa {br(100 * uso['Mineração'], 1)}% do território", f"{br(float(ler('uso_solo_ouro_preto')[-1]['vegetacao_nativa_ha']) / 1000)} mil hectares")
-    seg = {(r["indicador"], r["local"]): float(r["taxa"]) for r in ler("seguranca") if r["ano"] == "2025" and r["taxa"]}
-    t("O município", I, f"Em 2025, houve {br(seg['crimes_violentos', 'Ouro Preto'])} crimes violentos por 100 mil habitantes, contra {br(seg['crimes_violentos', 'Minas Gerais'])} em Minas",
-      "contra a mulher ficaram acima da média do estado" if seg["violencia_domestica_vitimas", "Ouro Preto"] > seg["violencia_domestica_vitimas", "Minas Gerais"] else "(rever a violência doméstica)")
     # quem decide
     au, re_ = ler("audiencias_licenciamento"), ler("conselhos_reunioes")
     t("Quem decide", I, f"Em {sum(r['situacao'] == 'Sem pedido' for r in au)} de {len(au)} projetos, ninguém pediu audiência pública",

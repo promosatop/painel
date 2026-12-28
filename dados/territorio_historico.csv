@@ -1,12 +1,12 @@
-ano,area_km2,municipios_atuais_dentro_do_limite
-1872,2204,Ouro Preto; Itabirito; Moeda; Ouro Branco
-1900,2204,Ouro Preto; Itabirito; Moeda; Ouro Branco
-1911,2204,Ouro Preto; Itabirito; Moeda; Ouro Branco
-1920,2204,Ouro Preto; Itabirito; Moeda; Ouro Branco
-1933,1504,Ouro Preto; Ouro Branco
-1940,1504,Ouro Preto; Ouro Branco
-1950,1504,Ouro Preto; Ouro Branco
-1960,1245,Ouro Preto
-1970,1245,Ouro Preto
-1980,1245,Ouro Preto
-1991,1245,Ouro Preto
+ano,area_km2,area_malha_antiga_ibge_km2,municipios_atuais_dentro_do_limite
+1872,2557,2204,Ouro Preto; Itabirito; Moeda; Brumadinho (parte); Congonhas (parte); Ouro Branco
+1900,2557,2204,Ouro Preto; Itabirito; Moeda; Brumadinho (parte); Congonhas (parte); Ouro Branco
+1911,2557,2204,Ouro Preto; Itabirito; Moeda; Brumadinho (parte); Congonhas (parte); Ouro Branco
+1920,2557,2204,Ouro Preto; Itabirito; Moeda; Brumadinho (parte); Congonhas (parte); Ouro Branco
+1933,1727,1504,Ouro Preto; Itabirito (parte); Congonhas (parte); Ouro Branco
+1940,1505,1504,Ouro Preto; Ouro Branco
+1950,1505,1504,Ouro Preto; Ouro Branco
+1960,1246,1245,Ouro Preto
+1970,1246,1245,Ouro Preto
+1980,1246,1245,Ouro Preto
+1991,1246,1245,Ouro Preto
