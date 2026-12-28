@@ -234,6 +234,24 @@ def testes():
       f"vivem hoje mais de {int(sem[2022] / 1e4) * 10} mil pessoas", f"Os {br(ph[1900] / 1000)} mil moradores de 1900",
       f"só chegaram a 100 mil entre {primeiro(com)} e {primeiro(sem)}",
       f"é o de 2022, com {br(ph[2022])} moradores" if ph[2022] == max(ph.values()) else "(rever: o maior Censo não é o de 2022)")
+    # o município
+    tm = {r["lugar"]: float(r["area_km2"]) for r in ler("municipio_tamanho")}
+    d20 = ler("distritos_1920")
+    foram = sum(r["municipio_atual"] != "Ouro Preto" for r in d20)
+    ds = json.loads((RAIZ / "dados/distritos.json").read_text(encoding="utf-8"))
+    sede, uso = ds["distritos"][0], ds["municipio"]["uso_recente"]
+    nativa = uso["Floresta e cerrado"] + uso["Campos e afloramentos rochosos"]
+    bh, lux = tm["Ouro Preto"] / tm["Belo Horizonte"], tm["Ouro Preto"] / tm["Luxemburgo"]
+    t("O município", I, "Quase quatro vezes Belo Horizonte, quase metade de Luxemburgo" if 3.7 <= bh < 4 and .45 <= lux < .5 else "(rever a comparação de tamanho)",
+      f"para atender {br(ph[2022] / tm['Ouro Preto'])} moradores por km²",
+      f"ocupa {br(100 * sede['area_km2'] / tm['Ouro Preto'])}% do território e tem {br(100 * sede['pessoas'] / ds['municipio']['pessoas'])}% dos moradores",
+      f"Dos {len(d20)} distritos de 1920, dez hoje são de outros municípios" if foram == 10 else "(rever o destino dos distritos)",
+      "Sete em cada dez hectares têm vegetação nativa" if round(nativa * 10) == 7 else "(rever a vegetação nativa)",
+      "também é maior que Hong Kong" if tm["Ouro Preto"] > tm["Hong Kong"] else "(rever Hong Kong)",
+      f"A extração ocupa {br(100 * uso['Mineração'], 1)}% do território", f"{br(float(ler('uso_solo_ouro_preto')[-1]['vegetacao_nativa_ha']) / 1000)} mil hectares")
+    seg = {(r["indicador"], r["local"]): float(r["taxa"]) for r in ler("seguranca") if r["ano"] == "2025" and r["taxa"]}
+    t("O município", I, f"Em 2025, houve {br(seg['crimes_violentos', 'Ouro Preto'])} crimes violentos por 100 mil habitantes, contra {br(seg['crimes_violentos', 'Minas Gerais'])} em Minas",
+      "contra a mulher ficaram acima da média do estado" if seg["violencia_domestica_vitimas", "Ouro Preto"] > seg["violencia_domestica_vitimas", "Minas Gerais"] else "(rever a violência doméstica)")
     # quem decide
     au, re_ = ler("audiencias_licenciamento"), ler("conselhos_reunioes")
     t("Quem decide", I, f"Em {sum(r['situacao'] == 'Sem pedido' for r in au)} de {len(au)} projetos, ninguém pediu audiência pública",
