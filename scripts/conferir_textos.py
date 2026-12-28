@@ -240,6 +240,15 @@ def testes():
     t("Educação", I, f"caíram de {amb['Ouro Preto', '2024']['com_item']} para {amb['Ouro Preto', '2025']['com_item']} escolas", f"em Minas, de {mg[0]}% para {mg[1]}%")
     dz = next(r for r in ler("educacao_frequencia") if r["idade"] == "17 anos")
     t("Educação", I, f"Aos 17 anos, {br(float(dz['ouro_preto_pct']), 1)}% estudavam em Ouro Preto e {br(float(dz['minas_gerais_pct']), 1)}% em Minas")
+    esc = next(r for r in ler("educacao_escolaridade") if r["local"] == "Ouro Preto" and r["cor_ou_raca"] == "Total")
+    sem = 100 * int(esc["sem_fundamental_completo"]) / sum(int(v) for k, v in esc.items() if k.endswith("_completo"))
+    t("Educação", I, "Um em cada três adultos não terminou o ensino fundamental" if 31 <= sem <= 36 else f"(novo título: {br(sem)}% dos adultos não terminaram o ensino fundamental)")
+    bh = next(r for r in ler("educacao_estrutura") if r["item"] == "banheiro_acessivel" and r["local"] == "Ouro Preto" and r["ano"] == "2025")
+    t("Educação", I, "Metade das escolas públicas não declara banheiro acessível" if 0.45 <= int(bh["com_item"]) / int(bh["escolas_consideradas"]) <= 0.55
+      else f"(novo título: {bh['com_item']} de {bh['escolas_consideradas']} escolas declaram banheiro acessível)")
+    tot = {r["etapa"]: int(r["total"]) for r in ler("educacao_matriculas")}
+    trp = tot["Usam transporte escolar público"]
+    t("Educação", I, f"{br(trp)}matrículas com transporte escolar público", f"{br(100 * trp / tot['Educação básica, total'])}% do total")
     # clima: os três meses com maior diferença entre a madrugada e a tarde
     maiores = sorted(ler("clima_ouro_branco_mes"), key=lambda r: -float(r["diferenca_media_c"]))[:3]
     t("Clima", I, "A diferença entre madrugada e tarde é maior de julho a setembro" if {r["mes"] for r in maiores} == {"7", "8", "9"}
