@@ -206,6 +206,10 @@ def testes():
       f"A Unesco informa {br(pa['amortecimento_ha'], 1)} hectares", f"cerca de {quatro} em cada dez moradores do município vivem na área tombada")
     reg = sum(r["protecao"] == "registrado" for r in ler("patrimonio_bens_distritos"))
     t("Patrimônio", I, f"estes dois últimos e os {['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito'][reg]} dos distritos")
+    # quem decide
+    au, re_ = ler("audiencias_licenciamento"), ler("conselhos_reunioes")
+    t("Quem decide", I, f"Em {sum(r['situacao'] == 'Sem pedido' for r in au)} de {len(au)} projetos, ninguém pediu audiência pública",
+      f"por isso são \"ao menos\" {len(au)}", f"Desde 2024, {sum(r['situacao'] == 'sem quórum' for r in re_)} reuniões não aconteceram por falta de quórum")
     # educação
     es = ler("escolas")
     pub, sede = sum(r["rede"] != "Privada" for r in es), sum(r["distrito"] == "Sede" for r in es)
