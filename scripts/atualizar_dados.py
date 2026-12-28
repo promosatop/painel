@@ -1712,8 +1712,11 @@ def seguranca():
     out += antigas
     # 2. Vítimas de homicídio consumado (Sejusp)
     hv, mh = defaultdict(lambda: defaultdict(int)), defaultdict(set)
+    lidos = []
     for r in _sejusp_recursos("sejusp_homicidio_consumado"):
-        for l in _sejusp_csv(r["url"]):
+        linhas = _sejusp_csv(r["url"])
+        lidos.append(f"{r.get('name')}: {len(linhas)} linhas, colunas {list(linhas[0]) if linhas else 'nenhuma'}")
+        for l in linhas:
             try:
                 a, v = int(l["ano_fato"]), int(l["registros"] or 0)
             except (ValueError, KeyError):
@@ -1722,6 +1725,8 @@ def seguranca():
             hv["Minas Gerais"][a] += v
             if l.get("cod_ibge") in cods:
                 hv[cods[l["cod_ibge"]]][a] += v
+    if not hv:  # sem isto, a série inteira sumiria sem dizer por quê
+        raise ValueError("homicídios da Sejusp: nenhuma linha reconhecida; a fonte mudou? " + ("; ".join(lidos) or "nenhum arquivo CSV no conjunto"))
     out += _linhas_taxa("seguranca", "homicidios_sejusp", hv, P, 100000, "Sejusp-MG, vítimas de homicídio consumado (local do fato)",
                         lambda a: "parcial" if len(mh.get(a, ())) < 12 else "final")
     # 3. Violência doméstica e familiar contra a mulher: vítimas registradas (PCMG/Sejusp)
