@@ -1,0 +1,191 @@
+{
+ "1779": {
+  "erro_medio_km": 2.636,
+  "giro_graus": 12.8,
+  "lugares": [
+   {
+    "nome": "Sede",
+    "det": [
+     54.83,
+     56.6
+    ],
+    "hoje": [
+     8.87,
+     -4.61
+    ],
+    "em1779": [
+     7.01,
+     -4.83
+    ],
+    "erro_km": 1.9
+   },
+   {
+    "nome": "Cachoeira do Campo",
+    "det": [
+     35.86,
+     52.27
+    ],
+    "hoje": [
+     -7.88,
+     -0.83
+    ],
+    "em1779": [
+     -8.75,
+     1.87
+    ],
+    "erro_km": 2.8
+   },
+   {
+    "nome": "Glaura",
+    "det": [
+     38.73,
+     45.84
+    ],
+    "hoje": [
+     -6.69,
+     5.15
+    ],
+    "em1779": [
+     -5.26,
+     5.71
+    ],
+    "erro_km": 1.5
+   },
+   {
+    "nome": "Amarantina",
+    "det": [
+     32.4,
+     47.75
+    ],
+    "hoje": [
+     -12.89,
+     5.13
+    ],
+    "em1779": [
+     -11.04,
+     5.65
+    ],
+    "erro_km": 1.9
+   },
+   {
+    "nome": "São Bartolomeu",
+    "det": [
+     44.22,
+     49.86
+    ],
+    "hoje": [
+     1.2,
+     3.69
+    ],
+    "em1779": [
+     -1.13,
+     1.88
+    ],
+    "erro_km": 3.0
+   },
+   {
+    "nome": "Antônio Pereira",
+    "det": [
+     54.91,
+     44.41
+    ],
+    "hoje": [
+     11.58,
+     4.86
+    ],
+    "em1779": [
+     8.97,
+     3.52
+    ],
+    "erro_km": 2.9
+   },
+   {
+    "nome": "Lavras Novas",
+    "det": [
+     60.55,
+     68.04
+    ],
+    "hoje": [
+     5.81,
+     -13.39
+    ],
+    "em1779": [
+     10.18,
+     -13.79
+    ],
+    "erro_km": 4.4
+   }
+  ]
+ },
+ "1888": {
+  "erro_medio_m": 25,
+  "metros_por_pixel": 1.198,
+  "giro_graus": 23.4,
+  "pontos": [
+   {
+    "nome": "São Francisco de Paula",
+    "erro_m": 19
+   },
+   {
+    "nome": "São José",
+    "erro_m": 83
+   },
+   {
+    "nome": "Rosário",
+    "erro_m": 41
+   },
+   {
+    "nome": "Carmo",
+    "erro_m": 31
+   },
+   {
+    "nome": "São Francisco de Assis",
+    "erro_m": 14
+   },
+   {
+    "nome": "Mercês de Cima",
+    "erro_m": 36
+   },
+   {
+    "nome": "Matriz do Pilar",
+    "erro_m": 24
+   },
+   {
+    "nome": "Matriz da Conceição",
+    "erro_m": 12
+   },
+   {
+    "nome": "Palácio",
+    "erro_m": 9
+   },
+   {
+    "nome": "Cadeia",
+    "erro_m": 12
+   },
+   {
+    "nome": "Estação",
+    "erro_m": 2
+   },
+   {
+    "nome": "Bom Jesus",
+    "erro_m": 54
+   },
+   {
+    "nome": "Santa Efigênia",
+    "erro_m": 32
+   },
+   {
+    "nome": "Padre Faria",
+    "erro_m": 13
+   },
+   {
+    "nome": "Dores",
+    "erro_m": 4
+   },
+   {
+    "nome": "Ponte da Barra",
+    "erro_m": 14
+   }
+  ]
+ }
+}

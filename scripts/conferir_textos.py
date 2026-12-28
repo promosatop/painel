@@ -210,6 +210,11 @@ def testes():
     au, re_ = ler("audiencias_licenciamento"), ler("conselhos_reunioes")
     t("Quem decide", I, f"Em {sum(r['situacao'] == 'Sem pedido' for r in au)} de {len(au)} projetos, ninguém pediu audiência pública",
       f"por isso são \"ao menos\" {len(au)}", f"Desde 2024, {sum(r['situacao'] == 'sem quórum' for r in re_)} reuniões não aconteceram por falta de quórum")
+    # história dos mapas
+    mh = json.loads((RAIZ / "dados/mapas_historicos.json").read_text(encoding="utf-8"))
+    er = {l["nome"]: br(l["erro_km"], 1) for l in mh["1779"]["lugares"]}
+    t("História dos mapas", I, f"O erro médio é de {br(mh['1779']['erro_medio_km'], 1)} km", f"Glaura ficou a {er['Glaura']} km do lugar certo. Lavras Novas, a {er['Lavras Novas']} km",
+      f"O erro médio é de cerca de {mh['1888']['erro_medio_m']} metros", f"Conferimos {len(mh['1888']['pontos'])} igrejas")
     # educação
     es = ler("escolas")
     pub, sede = sum(r["rede"] != "Privada" for r in es), sum(r["distrito"] == "Sede" for r in es)
