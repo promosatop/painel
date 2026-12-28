@@ -91,7 +91,7 @@ Séries históricas só recebem anos novos; revisões de anos antigos nas fontes
 
 ## A história dos mapas
 
-A página `#mapas-antigos` usa imagens de `assets/historia-mapas/` (2,3 MB) e `dados/mapas_historicos.json`, feitos por `scripts/historia_mapas/gerar.py`. O início do script diz de onde baixar os mapas antigos. A imagem "de hoje" vem do CBERS da maquete 3D: ao trocar essa imagem, rode o script de novo e revise o ano na página.
+A página `#mapas-antigos` usa imagens de `assets/historia-mapas/` (cerca de 4 MB) e `dados/mapas_historicos.json`, feitos por `scripts/historia_mapas/gerar.py`. O início do script diz de onde baixar os mapas antigos. A imagem "de hoje" vem do CBERS da maquete 3D: ao trocar essa imagem, rode o script de novo e revise o ano na página.
 
 ## Máquina do tempo e Siga a gota
 

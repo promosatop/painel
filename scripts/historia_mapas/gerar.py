@@ -5,6 +5,8 @@ PASTA precisa ter:
 - 1779.jpg: Mappa da Comarca de Villa Rica, a 50% (4768 x 3014), tile.loc.gov, item 2021668330 da Library of Congress;
 - 1779-det.png (ou .jpg): recorte de 2400 x 1900 do mesmo mapa a 100%, a partir do pixel 1000, 2900;
 - 1888.jpg: Planta da Cidade de Ouro Preto, versão de 3840 px, "Planta da cidade de Ouro Preto 1888.jpg" no Wikimedia Commons;
+- apm/153.jpg, 364.jpg, 930.jpg e 189.jpg: Arquivo Público Mineiro, APM-079, SA-047, SVOP-048 e APM-093(29), em
+  www.siaapm.cultura.mg.gov.br/acervo/grandes_formatos/<notação>/<número>.jpg;
 - bens.json: bens inventariados do Iphan na IDE-OP, WFS pmop:ide_pclt_op_bens_inventariados_fg_2024_pto, em EPSG:4326.
 Saída: assets/historia-mapas/*.webp e dados/mapas_historicos.json.
 
@@ -16,7 +18,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 
 RAIZ = Path(__file__).resolve().parents[2]
 ENT = Path(sys.argv[1])
@@ -97,5 +99,12 @@ im = Image.open(ENT / "1888.jpg").convert("RGB").crop((qx, qy, qx + qw, qy + qh)
 im.resize((2600, round(qh * 2600 / qw)), Image.LANCZOS).save(SAI / "1888.webp", quality=62, method=6)
 im = Image.open(ENT / "1779.jpg").convert("RGB")
 im.crop((230, 440, 4480, 2650)).resize((2000, 1040), Image.LANCZOS).save(SAI / "1779-topo.webp", quality=72, method=6)
+# Arquivo Público Mineiro: só a parte desenhada de cada mapa (os lugares em js/historia-mapas.js são % deste recorte)
+for num, nome, corte, larg, q in ((153, "1800", (60, 50, 3180, 1000), 3120, 60), (364, "1904", (437, 619, 2538, 2735), 1800, 56),
+                                  (930, "1939", (133, 187, 3049, 2382), 2400, 38), (189, "1962", (171, 175, 2145, 2134), 1974, 40)):
+    im = Image.open(ENT / f"apm/{num}.jpg").convert("RGB").crop(corte)
+    if nome == "1939":  # cópia heliográfica muito escura: realça o contraste
+        im = Image.blend(im, ImageOps.autocontrast(im.convert("L"), cutoff=(1, 2)).convert("RGB"), .65)
+    im.resize((larg, round(im.height * larg / im.width)), Image.LANCZOS).save(SAI / f"{nome}.webp", quality=q, method=6)
 det = next(ENT.glob("1779-det.*"))
 Image.open(det).convert("RGB").save(SAI / "1779.webp", quality=68, method=6)

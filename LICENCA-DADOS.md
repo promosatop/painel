@@ -24,8 +24,8 @@ vem do Climate-Data.org e está sob a **CC BY-NC 4.0**: https://creativecommons.
 Crédito obrigatório, com link: "Clima Ouro Preto, por Climate-Data.org" (https://pt.climate-data.org/america-do-sul/brasil/minas-gerais/ouro-preto-765135/).
 O uso comercial desse arquivo depende de autorização do Climate-Data.org.
 
-**Exceção: mapas históricos.** As reproduções dos mapas de 1779 e 1888 em `assets/historia-mapas/` são de obras em domínio público
-(Biblioteca Nacional, via Library of Congress e Wikimedia Commons) e continuam livres. Pedimos o crédito ao acervo.
+**Exceção: mapas históricos.** As reproduções dos mapas de 1779 a 1962 em `assets/historia-mapas/` são de obras em domínio público,
+pela idade ou por serem publicações oficiais antigas (Biblioteca Nacional, via Library of Congress e Wikimedia Commons, e Arquivo Público Mineiro), e continuam livres. Pedimos o crédito ao acervo.
 
 ## 2. Textos, metodologia, relatório, ilustrações e desenho do painel: CC BY-NC-SA 4.0
 

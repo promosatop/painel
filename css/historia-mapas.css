@@ -7,6 +7,7 @@
 .hm-bt button[aria-pressed=true]{background:var(--text-primary);color:var(--surface-1)}.hm-bt button:focus-visible,.hm-mi:focus-visible,.hm-nav a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 .hm-2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}.hm-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:18px 0 8px}
 .hm-vw{position:relative;overflow:hidden;background:#c9b18c}.hm-v1{aspect-ratio:24/19}.hm-v2{aspect-ratio:2600/1261;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.hm-1800{aspect-ratio:3120/950}.hm-1904{aspect-ratio:2101/2116}.hm-1939{aspect-ratio:2916/2195}.hm-1962{aspect-ratio:1974/1959}
 .hm-z{position:absolute;inset:0;transform-origin:0 0;transition:transform .9s ease}.hm-z img{width:100%;height:100%;display:block;pointer-events:none}
 .hm-z i{position:absolute;width:32px;height:32px;margin:-16px;border:3px solid #b3220a;border-radius:50%;opacity:0}.hm-z i.on{opacity:1}
 .hm-corte{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x,55%)) 0 0)}
@@ -18,5 +19,5 @@
 #v-mapas-antigos h4.hm-g{font-size:28px;margin-bottom:10px}.hm-des{padding-top:14px;border-top:1px solid var(--grid)}
 .hm-mi{border:0;padding:0;background:none;cursor:pointer;display:block}.hm-mi img{width:100%;height:auto;display:block}.hm-fim{align-items:center}.hm-ac{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}#v-mapas-antigos .hm-fim .linkbtn{font-size:inherit}.hm-atl{margin-top:18px!important}
 @media(max-width:860px){.hm-2,.hm-3{grid-template-columns:minmax(0,1fr);gap:18px}}
-@media(max-width:640px){.hm-topo{min-height:0;background-size:auto 230px!important;background-position:78% 0!important}.hm-v2{aspect-ratio:1/1}#v-mapas-antigos h3.fig-h,#v-mapas-antigos h4.hm-g{font-size:25px}}
+@media(max-width:640px){.hm-topo{min-height:0;background-size:auto 230px!important;background-position:78% 0!important}.hm-v2,.hm-1800,.hm-1939{aspect-ratio:1/1}#v-mapas-antigos h3.fig-h,#v-mapas-antigos h4.hm-g{font-size:25px}}
 @media(prefers-reduced-motion:reduce){.hm-z{transition:none}}
