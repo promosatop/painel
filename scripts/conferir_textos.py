@@ -206,6 +206,11 @@ def testes():
       f"A Unesco informa {br(pa['amortecimento_ha'], 1)} hectares", f"cerca de {quatro} em cada dez moradores do município vivem na área tombada")
     reg = sum(r["protecao"] == "registrado" for r in ler("patrimonio_bens_distritos"))
     t("Patrimônio", I, f"estes dois últimos e os {['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito'][reg]} dos distritos")
+    # história dos mapas
+    mh = json.loads((RAIZ / "dados/mapas_historicos.json").read_text(encoding="utf-8"))
+    er = {l["nome"]: br(l["erro_km"], 1) for l in mh["1779"]["lugares"]}
+    t("História dos mapas", I, f"O erro médio é de {br(mh['1779']['erro_medio_km'], 1)} km", f"Glaura ficou a {er['Glaura']} km do lugar certo. Lavras Novas, a {er['Lavras Novas']} km",
+      f"O erro médio é de cerca de {mh['1888']['erro_medio_m']} metros", f"Conferimos {len(mh['1888']['pontos'])} igrejas")
     # educação
     es = ler("escolas")
     pub, sede = sum(r["rede"] != "Privada" for r in es), sum(r["distrito"] == "Sede" for r in es)
