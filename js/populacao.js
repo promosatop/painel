@@ -1,5 +1,5 @@
 /* Tema População: partes históricas e as populações que o Censo não conta como moradoras (#po-tempo a #po-trabalho).
-   Dados: dados/populacao_historica.csv, _escravizados, _origens, _imposto_predial e _trabalho_2010; território: dados/territorio_historico (.csv e .json) e territorio_populacao.csv.
+   Dados: dados/populacao_historica.csv, _escravizados, _origens, _imposto_predial e _trabalho_2010; território: territorio_populacao.csv. Os mapas do território antigo ficam no tema O município (js/municipio.js).
    O menu das partes é o de js/temas-partes.js; os gráficos da parte "Hoje" ficam em js/temas3.js e js/saneamento.js. */
 (function(){
 var V=document.getElementById('v-populacao'),feito=0;if(!V)return;
@@ -49,25 +49,6 @@ function trabalho(T){var s=T.reduce(function(a,r){return a+ +r.pessoas;},0);
   fmt:function(d){return nf(d.v/s*100,0)+'%';},tip:function(d){return '<b>'+d.label+'</b><br>cerca de '+nf(d.v,0)+' pessoas';},aria:'Onde moravam as pessoas de outros municípios mineiros que trabalhavam em Ouro Preto em 2010'});
  TABLES.poTr=function(){return tableHTML(['Onde moravam','Pessoas (estimativa)','Parte do total (%)'],T.map(function(r){return [r.municipio_moradia,nf(+r.pessoas,0),nf(+r.pessoas/s*100,1)];}));};}
 
-/* O mesmo município em três épocas, na mesma escala. partes: o que era Ouro Preto; saiu: {parte: ano em que deixou o município}. */
-var EPOCAS=[{ano:1900,partes:['op','ita','moe','ob'],saiu:{}},{ano:1940,partes:['op','ob'],saiu:{ita:1923,moe:1923}},{ano:2022,malha:1991,partes:['op'],saiu:{ita:1923,moe:1923,ob:1953}}],
- ROTULO={op:[45,28],ita:[28.5,14.5],moe:[8,24],ob:[43,45],con:[22,49]};
-function dentro(P,x,y){for(var i=0,j=P.length-1,c=false;i<P.length;j=i++){var a=P[i],b=P[j];if(a[1]>y!==b[1]>y&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;}
-function territorio(T,A,M){var h=$('poMp'),area={},pop={};A.forEach(function(r){area[r.ano]=+r.area_km2;});T.forEach(function(r){pop[r.ano]=+r.moradores;});
- function d(k){return 'M'+M[k].contorno.map(function(p){return p.join(',');}).join('L')+'Z';}
- function rot(k,l2,cl){var p=ROTULO[k];return '<text class="'+cl+'" x="'+p[0]+'" y="'+p[1]+'">'+M[k].nome+(l2?'<tspan x="'+p[0]+'" dy="3.6">'+l2+'</tspan>':'')+'</text>';}
- var L=EPOCAS.map(function(e){return {e:e,km:area[e.malha||e.ano],n:pop[e.ano]};});
- h.innerHTML=L.map(function(o){var e=o.e,sem=e.ano,pts='',n=Math.round(o.n/100);
-  function rnd(){sem=(sem*16807)%2147483647;return sem/2147483647;}   // sorteio sempre igual, para o mapa não mudar a cada visita
-  while(n){var x=rnd()*72,y=rnd()*57;if(e.partes.some(function(k){return dentro(M[k].contorno,x,y);})){pts+='M'+x.toFixed(1)+','+y.toFixed(1)+'h0';n--;}}
-  var fora=Object.keys(e.saiu);
-  return '<figure><svg viewBox="-1 -1 74 59" role="img" aria-label="Mapa do município em '+e.ano+': cerca de '+nf(o.km,0)+' km² e '+nf(o.n,0)+' moradores'+(fora.length?'. Já tinham saído: '+fora.map(function(k){return M[k].nome;}).join(', '):'')+'.">'+
-   (e.ano===1900?'<path class="po-gh" d="'+d('con')+'"/>':'')+fora.map(function(k){return '<path class="po-gh" d="'+d(k)+'"/>';}).join('')+
-   e.partes.map(function(k){return '<path class="po-mu" d="'+d(k)+'"/>';}).join('')+'<path class="po-pt" d="'+pts+'"/>'+
-   e.partes.map(function(k){return rot(k,'','po-rt');}).join('')+(e.ano===1900?rot('con','em parte','po-rg'):'')+fora.map(function(k){return rot(k,e.saiu[k],'po-rg');}).join('')+
-   '</svg><figcaption><b>'+e.ano+'</b><dl><div><dt>Moradores</dt><dd>'+nf(o.n,0)+'</dd></div><div><dt>Área</dt><dd>'+nf(o.km,0)+' km²</dd></div><div><dt>Por km²</dt><dd>'+(e.ano===1900?'até ':'')+nf(o.n/o.km,0)+'</dd></div></dl></figcaption></figure>';}).join('');
- TABLES.poMp=function(){return tableHTML(['Censo','Moradores','Área aproximada (km²)','Moradores por km²'],T.filter(function(r){return r.ano!=='1890';}).map(function(r){var k=area[r.ano]||area[1991];return [r.ano,nf(+r.moradores,0),nf(k,0),(+r.ano<1923?'até ':'')+nf(r.moradores/k,0)];}));};}
-
 /* Colunas empilhadas: a mesma terra, somando os municípios de hoje. */
 function mesmaTerra(T,S){var host=$('poSo'),L=[{ano:1900,v:[+T.filter(function(r){return r.ano==='1900';})[0].moradores,0,0,0]}].concat(S.map(function(r){return {ano:+r.ano,r:r,v:[0,+r.ouro_preto,+r.itabirito+ +r.moeda+ +r.ouro_branco,+r.congonhas]};}));
  function soma(o){return o.v.reduce(function(a,b){return a+b;},0);}
@@ -88,8 +69,7 @@ function mesmaTerra(T,S){var host=$('poSo'),L=[{ano:1900,v:[+T.filter(function(r
  var lw=-1;function maybe(){var w=host.clientWidth;if(w>0&&w!==lw){lw=w;draw();}}
  if(window.ResizeObserver)new ResizeObserver(maybe).observe(host);else window.addEventListener('resize',maybe);maybe();
  TABLES.poSo=function(){return tableHTML(['Censo','Ouro Preto','Itabirito','Moeda','Ouro Branco','Congonhas','Soma','Soma sem Congonhas'],S.map(function(r){var c=+r.congonhas,a=+r.ouro_preto+ +r.itabirito+ +r.moeda+ +r.ouro_branco;return [r.ano,nf(+r.ouro_preto,0),nf(+r.itabirito,0),nf(+r.moeda,0),nf(+r.ouro_branco,0),nf(c,0),nf(a+c,0),nf(a,0)];}));};}
-function terra(T){get('territorio_historico','poMp',function(A){fetch('dados/territorio_historico.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('territorio');return r.json();}).then(function(M){territorio(T,A,M);}).catch(function(){falhou('poMp');});});
- get('territorio_populacao','poSo',function(S){mesmaTerra(T,S);});}
+function terra(T){get('territorio_populacao','poSo',function(S){mesmaTerra(T,S);});}
 
 function falhou(id){$(id).innerHTML='<p class="sub">Não foi possível carregar os dados agora. Tente recarregar a página.</p>';}
 function get(u,ids,f){fetch('dados/'+u+'.csv',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(u);return r.text();}).then(function(t){f(parseCSV(t));})

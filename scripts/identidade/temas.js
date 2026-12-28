@@ -27,6 +27,10 @@ async distritos(){const w=1200,{h,v}=quadro(w),[c,x]=_.tela(w,h),D=(await json('
  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)if(P[i].k.some(a=>P[j].k.some(b=>Math.hypot(a[0]-b[0],a[1]-b[1])<120))){P[i].v.add(j);P[j].v.add(i);}
  const usa=cor.map(()=>0);P.map((_,i)=>i).sort((a,b)=>P[b].v.size-P[a].v.size).forEach(i=>{const z=[...P[i].v].map(j=>P[j].c),l=cor.map((_,k)=>k).filter(k=>!z.includes(k)).sort((a,b)=>usa[a]-usa[b]);P[i].c=l[0]??0;usa[P[i].c]++;});
  for(const b of P){som(x);x.fillStyle=cor[b.c];x.fill(b.p,'evenodd');sem(x);}x.strokeStyle='#173b47';x.lineWidth=2.5;for(const b of P)x.stroke(b.p);console.log('distritos',P.length);return c;},
+async municipio(){const M=await json('territorio_historico.json'),w=1200,k=(w-40)/73,h=Math.round(58.5*k+40),[c,x]=_.tela(w,h);
+ const via=q=>{const p=new Path2D();M[q].contorno.forEach((a,i)=>p[i?'lineTo':'moveTo'](14+a[0]*k,14+a[1]*k));p.closePath();return p;};
+ // três folhas empilhadas: 1900, 1940 e hoje
+ for(const[cor,L]of[['#f3d9a4',['op','ita','moe','ob']],['#e9a15b',['op','ob']],['#c9552a',['op']]]){const[o,y]=_.tela(w,h);y.fillStyle=y.strokeStyle=cor;y.lineWidth=2;for(const q of L){y.fill(via(q));y.stroke(via(q));}som(x,1.3);x.drawImage(o,0,0);sem(x);}return c;},
 async licenciamento(){const D=await json('licenciamento.json'),A=await json('mapa_mineracao.json'),sit=Object.fromEntries(D.proc.map(p=>[p.p,p.s]));
  const abre=(P,f)=>{const q=new Path2D();for(const a of P){let px=a[0],py=a[1];q.moveTo(...f(px,py));for(let j=2;j<a.length;j+=2){px+=a[j];py+=a[j+1];q.lineTo(...f(px,py));}q.closePath();}return q;};
  let m=[1e9,1e9,-1e9,-1e9];for(const a of A.municipio){let px=a[0],py=a[1];for(let j=0;j<a.length;j+=2){if(j){px+=a[j];py+=a[j+1];}m=[Math.min(m[0],px),Math.min(m[1],py),Math.max(m[2],px),Math.max(m[3],py)];}}

@@ -1,0 +1,32 @@
+/* Tema O município (js/municipio.js). --po-terra e .po-t vêm de css/populacao.css */
+:root{--mu-mata:#2f7d4f;--mu-outro:#8a8378}:root[data-theme="dark"]{--mu-mata:#4fa873;--mu-outro:#a39b8f}
+#v-municipio>.card{margin-bottom:16px}#v-municipio h3.fig-h{font-size:26px;margin:0 0 6px;color:var(--text-primary)}#v-municipio .fig-h+.sub{font-size:14px}
+#v-municipio .card>p:not(.sub){max-width:72ch;line-height:1.55;margin:8px 0}#v-municipio p .lk,#v-municipio li .lk{font-size:inherit}
+/* contornos na mesma escala: --km é o tamanho de 1 km no desenho */
+.mu-t{--km:4.4px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:26px 18px;margin:20px 0 14px}.mu-t figure,.mu-d figure{margin:0}
+.mu-t svg{display:block;height:auto;margin-bottom:12px}.mu-t path{fill:var(--mu-outro)}.mu-t .op path{fill:var(--po-terra)}.mu-t figcaption{min-height:96px;max-width:210px;min-width:120px}
+:is(.mu-t,.mu-d) figcaption{border-top:3px solid var(--mu-outro);padding-top:8px}:is(.mu-t,.mu-d) .op figcaption{border-top-color:var(--po-terra)}
+:is(.mu-t,.mu-d) :is(b,span,small){display:block}:is(.mu-t,.mu-d) b{font-size:14px}:is(.mu-t,.mu-d) span{font:600 23px/1.2 var(--serifa)}.mu-t small{font-size:13px;color:var(--text-secondary)}
+.mu-d{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:18px 0 10px}.mu-d svg{display:block;width:100%;margin-bottom:10px}.mu-d rect{fill:color-mix(in srgb,var(--mu-outro) 16%,transparent)}
+.mu-d path{fill:none;stroke:var(--text-primary);stroke-width:1.5;stroke-linecap:round}.mu-d .op path{stroke:var(--po-terra);stroke-width:2.6}
+/* animação do território */
+.mu-an{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(230px,1fr);gap:14px 36px;align-items:center;margin:14px 0}.mu-am svg{display:block;width:100%;height:auto;max-height:70vh}
+.mu-am g{transition:transform 1.4s ease,opacity .9s}.mu-am .t{fill:var(--po-terra);stroke:var(--surface-1);stroke-width:.3;stroke-linejoin:round;transition:fill .9s}.mu-am .g{fill:none;stroke:#ffe9c4;stroke-width:.55;stroke-linecap:round;transition:opacity .6s}
+.mu-am .fora .t{fill:color-mix(in srgb,var(--mu-outro) 30%,var(--surface-1));stroke:var(--mu-outro)}.mu-am .fora .g{opacity:0}
+.mu-am text{font-size:2.7px;font-weight:650;text-anchor:middle;fill:#fff;paint-order:stroke;stroke:#7a2c0e;stroke-width:.8;stroke-linejoin:round}.mu-am tspan{font-size:2.3px;font-weight:500;opacity:0}
+.mu-am :is(.fora,.con) text{fill:var(--text-primary);stroke:var(--surface-1)}.mu-am :is(.fora,.con) tspan{opacity:1}.mu-am .con path{fill:none;stroke:var(--text-secondary);stroke-width:.3;stroke-dasharray:1.1 .8}.mu-am .con.some{opacity:.35}
+.mu-ai .ano{display:block;font:600 64px/1 var(--serifa);color:var(--brand-ink);font-variant-numeric:tabular-nums}.mu-ai dl{margin:14px 0 0;display:grid;gap:12px}.mu-ai dt{font-size:13px;color:var(--text-secondary)}.mu-ai dt small{font-size:13px}.mu-ai dd{margin:0;font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}
+.mu-ai .bar{display:block;height:8px;border-radius:4px;background:var(--grid);margin-top:5px}.mu-ai .bar u{display:block;height:100%;border-radius:4px;background:var(--po-terra);transition:width 1.2s}.mu-ai .fato{min-height:8.4em;margin:14px 0 0;font-size:15px;line-height:1.5}
+.mu-ac{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}.mu-ac button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border:1px solid var(--axis);border-radius:8px;background:var(--surface-1);color:var(--text-primary);cursor:pointer}
+.mu-ac .toca{background:var(--po-terra);border-color:var(--po-terra);color:#fff;font-weight:600;min-width:132px}.mu-ac input{flex:1 1 200px;accent-color:var(--po-terra);min-width:0}.mu-ac .saltos{display:flex;gap:6px}.mu-ac .saltos button{padding:6px 10px}.mu-ac [aria-pressed="true"]{border-color:var(--po-terra);box-shadow:inset 0 0 0 1px var(--po-terra);font-weight:600}
+/* riquezas e estudos de valor */
+.mu-r{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:18px 0 12px}.mu-r>div{border-top:3px solid var(--po-terra);padding-top:10px}.mu-r h4{margin:0;font-size:14px;font-weight:600}.mu-r b{display:block;font:600 25px/1.2 var(--serifa);margin:2px 0 6px}.mu-r p{margin:0 0 8px;font-size:14px;line-height:1.5;color:var(--text-secondary)}
+.mu-e{list-style:none;margin:12px 0;padding:0}.mu-e li{display:grid;grid-template-columns:210px minmax(0,1fr);gap:4px 24px;padding:14px 0;border-top:1px solid var(--grid)}.mu-e li>b{font:600 25px/1.2 var(--serifa)}.mu-e h4{margin:0 0 3px;font-size:16px}.mu-e p{margin:0 0 4px;max-width:66ch;line-height:1.5}.mu-e small{font-size:13px;color:var(--text-secondary)}
+.mu-ds{columns:3;column-gap:32px;margin:14px 0 6px}.mu-ds>div{break-inside:avoid;border-top:3px solid var(--axis);padding:8px 0 16px}.mu-ds>.op{border-top-color:var(--po-terra)}
+.mu-ds h4{font:600 19px/1.25 var(--serifa);margin:0 0 4px}.mu-ds h4 small{font:400 13px/1 system-ui,sans-serif;color:var(--text-secondary)}.mu-ds ul{list-style:none;margin:0;padding:0}
+.mu-ds li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--grid);font-size:14px;line-height:1.4}.mu-ds li:first-child{border-top:0}
+.mu-ds li i{font-style:normal;color:var(--text-secondary)}.mu-ds li small{display:block;font-size:13px;color:var(--text-secondary)}.mu-ds li b{font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:980px){.mu-ds{columns:2}.mu-r{grid-template-columns:repeat(2,minmax(0,1fr))}.mu-t{--km:3.3px;justify-content:flex-start;gap:26px 32px}}
+@media(max-width:760px){.mu-an{grid-template-columns:minmax(0,1fr)}.mu-ai .ano{font-size:44px}.mu-ai dl{grid-template-columns:1fr 1fr}.mu-ai .fato{min-height:9em}.mu-ac .saltos{width:100%}.mu-ac .saltos button{flex:1;padding:6px 2px}.mu-am text{font-size:3.3px}.mu-am tspan{font-size:2.8px}}
+@media(max-width:640px){.mu-ds{columns:1}.mu-r,.mu-e li{grid-template-columns:minmax(0,1fr)}.mu-t{--km:2.5px;gap:24px 18px}.mu-t figure{width:calc(50% - 9px)}.mu-d{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.mu-am *,.mu-ai .bar u{transition:none}}
