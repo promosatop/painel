@@ -45,7 +45,7 @@ section.view .id-topo h2{font:600 18px/1.3 var(--serifa);margin:6px 0 10px}
 .id-topo.id-cor{min-height:520px;align-items:center;padding-top:0;background:calc(50% + 330px) 50%/auto 94% no-repeat}
 :is(.id-topo,.id-pl).id-ferro{background-color:#1f1e20;background-image:url(../assets/identidade/mineracao-claro.webp)}
 :is(.id-topo,.id-pl).id-distritos{background-color:#1d4a57;background-image:url(../assets/identidade/distritos.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-distritos{background-color:#0d242b}
-:is(.id-topo,.id-pl).id-municipio{background-color:#26302f;background-image:url(../assets/identidade/municipio.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-municipio{background-color:#121817}
+:is(.id-topo,.id-pl).id-municipio{background-color:#26302f;background-image:url(../assets/identidade/municipio.webp?v=2)}[data-theme="dark"] :is(.id-topo,.id-pl).id-municipio{background-color:#121817}
 :is(.id-topo,.id-pl).id-licenciamento{background-color:#141d38;background-image:url(../assets/identidade/licenciamento.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-licenciamento{background-color:#0a0f1f}
 :is(.id-topo,.id-pl).id-espeleologia{background-color:#1d1230;background-image:url(../assets/identidade/espeleologia.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-espeleologia{background-color:#0f0919}
 :is(.id-topo,.id-pl).id-energia{background-color:#1c2b52;background-image:url(../assets/identidade/energia.webp)}[data-theme="dark"] :is(.id-topo,.id-pl).id-energia{background-color:#0d1530}
