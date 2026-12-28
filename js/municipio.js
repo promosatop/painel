@@ -1,6 +1,6 @@
 /* Tema O município: animação do território desde 1872, tamanho, densidade, cobertura da terra e capital natural.
    Dados: municipio_tamanho (.csv: áreas oficiais; .json: contornos, de scripts/gerar_municipio.py), distritos.json (cobertura da terra),
-   territorio_historico (.csv e .json, de scripts/gerar_territorio.py), populacao_historica.csv, distritos_1920.csv e capital_natural_estudos.csv. */
+   territorio_historico (.csv e .json, de scripts/gerar_territorio.py), populacao_historica.csv, distritos_1920.csv, capital_natural_estimativa.csv e capital_natural_estudos.csv. */
 (function(){
 var V=document.getElementById('v-municipio'),feito=0;if(!V)return;
 function $(i){return document.getElementById(i);}
@@ -72,9 +72,13 @@ function territorio(T,A,M){
  if(window.IntersectionObserver&&!matchMedia('(prefers-reduced-motion:reduce)').matches){var O=new IntersectionObserver(function(E){if(E[0].isIntersecting){O.disconnect();if(!rel&&i===0)anda();}},{threshold:.6});O.observe(H.querySelector('svg'));}
  TABLES.muAn=function(){return tableHTML(['Censo','Moradores','Área aproximada (km²)','Moradores por km²'],Object.keys(censo).map(function(a){var k=area(+a);return [a,nf(censo[a],0),nf(+k,0),(+a<1923?'até ':'')+nf(censo[a]/k,0)];}));};}
 
+function rs(v,c){return v>=1e9?nf(v/1e9,c)+(v<2e9?' bilhão':' bilhões'):nf(v/1e6,v<1e8?1:0)+' milhões';}
+/* Vegetação nativa vezes a faixa de valor por hectare do Ipea para cada bioma. */
+function valor(L){$('muVal').innerHTML=L.map(function(r){
+ return '<li><b>R$ '+rs(+r.reais_ano_min,1)+' a R$ '+rs(+r.reais_ano_max,1)+'</b><div><h4>'+r.cobertura+'</h4><p>'+nf(r.area_ha/1000,1)+' mil hectares, a US$ '+nf(+r.usd_ha_min,0)+' a US$ '+nf(+r.usd_ha_max,0)+' por hectare por ano.</p><small>Faixa do bioma '+r.faixa_ipea+'</small></div></li>';}).join('');}
 /* Estudos que deram valor em dinheiro a partes da natureza da região. */
-function estudos(E){function rs(v){return v>=1e9?nf(v/1e9,0)+' bilhões':nf(v/1e6,1)+' milhões';}
- $('muEst').innerHTML=E.map(function(r){return '<li><b>R$ '+rs(+r.valor)+'</b><div><h4>'+r.lugar+'</h4><p>'+r.o_que_mede+'.</p><small>'+(r.unidade==='por ano'?'Valor por ano, em reais de ':'Valor total, em reais de ')+r.ano_estudo+' · <a href="'+r.link+'" target="_blank" rel="noopener">'+r.autoria+', '+r.titulo+'</a></small></div></li>';}).join('');}
+function estudos(E){
+ $('muEst').innerHTML=E.map(function(r){return '<li><b>R$ '+rs(+r.valor,0)+'</b><div><h4>'+r.lugar+'</h4><p>'+r.o_que_mede+'.</p><small>'+(r.unidade==='por ano'?'Valor por ano. ':'Valor total. ')+r.referencia+' · <a href="'+r.link+'" target="_blank" rel="noopener">'+r.autoria+', '+r.titulo+'</a></small></div></li>';}).join('');}
 
 /* Os distritos de 1920, reunidos pelo município em que estão hoje. */
 function distritos(L){var M=[];L.forEach(function(r){if(M.indexOf(r.municipio_atual)<0)M.push(r.municipio_atual);});
@@ -87,7 +91,7 @@ function falhou(id){$(id).innerHTML='<p class="sub">Não foi possível carregar 
 function ler(f){return fetch('dados/'+f,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(f);return /json$/.test(f)?r.json():r.text().then(parseCSV);});}
 function junta(id,F,f){Promise.all(F.map(ler)).then(function(R){f.apply(null,R);}).catch(function(){falhou(id);});}
 function init(){junta('muTam',['municipio_tamanho.csv','municipio_tamanho.json'],tamanho);junta('muUso',['distritos.json'],function(D){uso(D.municipio.uso_recente);});
- junta('muAn',['populacao_historica.csv','territorio_historico.csv','territorio_historico.json'],territorio);junta('muDs',['distritos_1920.csv'],distritos);junta('muEst',['capital_natural_estudos.csv'],estudos);}
+ junta('muAn',['populacao_historica.csv','territorio_historico.csv','territorio_historico.json'],territorio);junta('muDs',['distritos_1920.csv'],distritos);junta('muVal',['capital_natural_estimativa.csv'],valor);junta('muEst',['capital_natural_estudos.csv'],estudos);}
 function check(){if(!feito&&V.classList.contains('on')){feito=1;init();}}
 new MutationObserver(check).observe(V,{attributes:true,attributeFilter:['class']});check();
 })();

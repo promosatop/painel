@@ -249,6 +249,9 @@ def testes():
       "Sete em cada dez hectares têm vegetação nativa" if round(nativa * 10) == 7 else "(rever a vegetação nativa)",
       "também é maior que Hong Kong" if tm["Ouro Preto"] > tm["Hong Kong"] else "(rever Hong Kong)",
       f"A extração ocupa {br(100 * uso['Mineração'], 1)}% do território", f"{br(float(ler('uso_solo_ouro_preto')[-1]['vegetacao_nativa_ha']) / 1000)} mil hectares")
+    cn = ler("capital_natural_estimativa")
+    t("O município", I, "R$ " + " bilhão a R$ ".join(br(sum(float(r[c]) for r in cn) / 1e9, 1) for c in ("reais_ano_min", "reais_ano_max")) + " bilhões por ano",
+      "de vegetação nativa de 2025" if sum(int(r["area_ha"]) for r in cn) == int(ler("uso_solo_ouro_preto")[-1]["vegetacao_nativa_ha"]) else "(rever a área da estimativa)")
     seg = {(r["indicador"], r["local"]): float(r["taxa"]) for r in ler("seguranca") if r["ano"] == "2025" and r["taxa"]}
     t("O município", I, f"Em 2025, houve {br(seg['crimes_violentos', 'Ouro Preto'])} crimes violentos por 100 mil habitantes, contra {br(seg['crimes_violentos', 'Minas Gerais'])} em Minas",
       "contra a mulher ficaram acima da média do estado" if seg["violencia_domestica_vitimas", "Ouro Preto"] > seg["violencia_domestica_vitimas", "Minas Gerais"] else "(rever a violência doméstica)")
