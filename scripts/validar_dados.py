@@ -160,7 +160,10 @@ from datetime import date
 TEMAS_NOTICIAS = {"agua", "mineracao", "riscos", "vegetacao", "biodiversidade", "atrativos", "patrimonio", "urbanizacao", "energia", "ar", "economia", "populacao"}
 try:
     vistos = set()
-    for i, item in enumerate(json.loads((DADOS / "noticias.json").read_text(encoding="utf-8"))["itens"], start=1):
+    noticias = json.loads((DADOS / "noticias.json").read_text(encoding="utf-8"))
+    if date.fromisoformat(noticias["ultima_busca"]) < date.fromisoformat(noticias["atualizado"]):
+        erro("noticias.json", "ultima_busca não pode ser anterior a atualizado")
+    for i, item in enumerate(noticias["itens"], start=1):
         if item["tema"] not in TEMAS_NOTICIAS:
             erro("noticias.json", f"item {i}: tema desconhecido '{item['tema']}'")
         if not item["noticias"]:
