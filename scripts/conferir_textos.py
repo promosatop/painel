@@ -206,6 +206,22 @@ def testes():
       f"A Unesco informa {br(pa['amortecimento_ha'], 1)} hectares", f"cerca de {quatro} em cada dez moradores do município vivem na área tombada")
     reg = sum(r["protecao"] == "registrado" for r in ler("patrimonio_bens_distritos"))
     t("Patrimônio", I, f"estes dois últimos e os {['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito'][reg]} dos distritos")
+    # população: partes históricas
+    ph = {int(r["ano"]): float(r["moradores"]) for r in ler("populacao_historica")}
+    es = {int(r["ano"]): float(r["pessoas"]) for r in ler("populacao_escravizados")}
+    im = {int(r["ano"]): float(r["imoveis"]) for r in ler("populacao_imposto_predial")}
+    og = {r["grupo"]: r for r in ler("populacao_origens")}
+    pog = lambda g, a: br(100 * float(og[g][f"n_{a}"]) / sum(float(r[f"n_{a}"]) for r in og.values()))
+    tr = {r["municipio_moradia"]: float(r["pessoas"]) for r in ler("populacao_trabalho_2010")}
+    t("População", I, f"O município passa de {br(ph[1960])} para {br(ph[1980])} moradores", f"tem {br(ph[1872])} moradores",
+      f"A queda de {br(ph[1920] / 1000)} mil moradores em 1920 para {br(ph[1940] / 1000)} mil em 1940",
+      f"O Censo conta {br(ph[2022])} moradores", "Desde 1960, a população mais que dobrou" if ph[2022] > 2 * ph[1960] else "(rever a comparação com 1960)",
+      f"Eram {br(es[1716])} pessoas em 1716 e {br(es[1743])} em 1743",
+      f"Em 1718, {pog('África Ocidental', 1718)}% tinham registro da África Ocidental",
+      f"Em 1804, esse grupo era de {pog('África Ocidental', 1804)}%, e {pog('Nascidos no Brasil', 1804)}% tinham nascido no Brasil",
+      f"não indica a origem de {pog('Sem indicação', 1804)}% das pessoas",
+      f"Eram {br(im[1896])} imóveis em 1896, um ano antes da mudança da capital, e {br(im[1933])} em 1933: queda de {br(100 - 100 * im[1933] / im[1896])}%",
+      f"Eram cerca de {br(sum(tr.values()) / 1000, 1)} mil pessoas, e sete em cada dez voltavam")
     # quem decide
     au, re_ = ler("audiencias_licenciamento"), ler("conselhos_reunioes")
     t("Quem decide", I, f"Em {sum(r['situacao'] == 'Sem pedido' for r in au)} de {len(au)} projetos, ninguém pediu audiência pública",

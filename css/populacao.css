@@ -1,0 +1,32 @@
+/* Tema População (js/populacao.js): marcas de certeza, linha do tempo e gráficos das partes históricas */
+.po-m{display:inline-flex;align-items:center;gap:5px;font:600 12px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text-primary);border:1px solid var(--axis);border-radius:999px;padding:2px 9px 2px 7px;white-space:nowrap;vertical-align:2px}
+.po-m::before{content:"";width:9px;height:9px;border-radius:50%;box-sizing:border-box;border:2px solid var(--text-primary)}
+.po-m.c::before{background:var(--text-primary)}.po-m.e::before{background:linear-gradient(90deg,var(--text-primary) 50%,transparent 50%)}
+.po-m.d{border-style:dashed}.po-m.d::before{border-style:dotted}
+.po-lg{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;font-size:14px;line-height:1.45}.po-lg .po-m{margin-bottom:6px}.po-lg span:last-child{display:block;color:var(--text-secondary)}
+/* linha do tempo */
+.po-tl{list-style:none;margin:14px 0 0;padding:0}
+.po-tl>li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:0 38px;position:relative;padding:0 0 24px}
+.po-tl>li>b{font:600 22px/1.15 var(--serifa);color:var(--brand-ink);text-align:right}
+.po-tl>li::before{content:"";position:absolute;left:calc(7em + 12px);top:6px;width:14px;height:14px;border-radius:50%;background:var(--s1);z-index:1}
+.po-tl>li.d::before{background:var(--surface-1);border:2px dashed var(--s1);box-sizing:border-box}
+.po-tl>li:not(:last-child)::after{content:"";position:absolute;left:calc(7em + 18px);top:14px;bottom:-8px;width:2px;background:var(--axis)}
+.po-tl>li:last-child{padding-bottom:4px}.po-tl h4{font-size:16px;font-weight:650;line-height:1.35;margin:0 0 4px}.po-tl p{margin:0 0 6px;max-width:66ch;color:var(--text-secondary)}.po-tl .linkbtn{font-size:13px}
+/* gráficos */
+.po-eixo{stroke:var(--axis)}.po-ch{fill:var(--s1)}.po-cl{fill:var(--axis)}.po-v{font-size:13px;font-weight:600;fill:var(--text-primary);font-variant-numeric:tabular-nums}.po-a{font-size:12px;fill:var(--text-secondary);font-variant-numeric:tabular-nums}
+.legend.po-ql i,.legend.po-olg i{width:12px;height:12px;border-radius:3px;vertical-align:-1px}.legend.po-ql .a{background:var(--axis)}.legend.po-ql .b{background:var(--s1)}
+.po-o1{background:var(--s1)}.po-o2{background:var(--s3)}
+.po-or{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:16px;align-items:center;padding:9px 0;border-top:1px solid var(--grid)}
+.po-or b,.po-or small{display:block}.po-or b{font-weight:600;font-size:14px}.po-or small{font-size:13px;color:var(--text-secondary)}
+.po-ob{display:flex;align-items:center;gap:7px;height:19px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}.po-ob i{height:15px;border-radius:0 4px 4px 0;min-width:1px;flex:none}
+.po-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* blocos de texto e números */
+.po-n{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:22px 28px;margin:16px 0 6px}.po-n>div{border-top:3px solid var(--s1);padding-top:10px}
+.po-n b{display:block;font:600 30px/1.1 var(--serifa);color:var(--brand-ink)}.po-n p{margin:5px 0 8px;font-size:14px;line-height:1.45}
+.po-t{margin:0;padding:0;list-style:none}.po-t li{padding:10px 0;border-top:1px solid var(--grid);line-height:1.5}.po-t li:first-child{border-top:0}
+#v-populacao .mt-grp .card>p:not(.sub){max-width:72ch;line-height:1.55;margin:8px 0}
+@media(max-width:720px){.po-lg{grid-template-columns:minmax(0,1fr);gap:12px}.po-or{grid-template-columns:minmax(0,1fr);gap:5px}
+ .po-tl>li{grid-template-columns:minmax(0,1fr);padding-left:30px}.po-tl>li>b{text-align:left;font-size:18px;margin-bottom:3px}.po-tl>li::before{left:0;top:4px}.po-tl>li:not(:last-child)::after{left:6px}}
+#v-populacao .fig1 h3.fig-h{color:var(--text-primary)}
+/* nove partes: no celular, o menu corre com o dedo em uma linha só, para não cobrir o conteúdo */
+@media(max-width:640px){#v-populacao .mt-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#v-populacao .mt-nav button{flex:none}}
