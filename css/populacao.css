@@ -20,6 +20,17 @@
 .po-or b,.po-or small{display:block}.po-or b{font-weight:600;font-size:14px}.po-or small{font-size:13px;color:var(--text-secondary)}
 .po-ob{display:flex;align-items:center;gap:7px;height:19px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}.po-ob i{height:15px;border-radius:0 4px 4px 0;min-width:1px;flex:none}
 .po-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* território: o município em três épocas e a soma dos municípios de hoje */
+.po-mp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px;margin:14px 0 6px}.po-mp figure{margin:0}.po-mp svg{display:block;width:100%;height:auto}
+.po-mu{fill:var(--po-terra);stroke:var(--surface-1);stroke-width:.35;stroke-linejoin:round}.po-gh{fill:none;stroke:var(--text-secondary);stroke-width:.3;stroke-dasharray:1.1 .8}
+.po-pt{stroke:#ffe9c4;stroke-width:.62;stroke-linecap:round;fill:none}.po-mp text{text-anchor:middle;font-size:3.5px;font-weight:650}
+#v-populacao{--po-terra:#a8431a}.po-rt{fill:#fff;paint-order:stroke;stroke:#7a2c0e;stroke-width:1.1;stroke-linejoin:round}.po-rg{fill:var(--text-primary);paint-order:stroke;stroke:var(--surface-1);stroke-width:1;stroke-linejoin:round}#po-territorio p .lk{font-size:inherit}
+.po-mp figcaption{border-top:3px solid var(--s1);padding-top:8px;margin-top:6px}.po-mp figcaption>b{font:600 26px/1.1 var(--serifa);color:var(--brand-ink)}
+.po-mp dl{margin:6px 0 0;display:grid;grid-template-columns:1.1fr 1.1fr .8fr;gap:8px}.po-mp dt{font-size:13px;color:var(--text-secondary)}.po-mp dd{margin:0;font-size:16px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.po-s0{fill:var(--axis);background:var(--axis)}.po-s1{fill:var(--po-terra);background:var(--po-terra)}.po-s2{fill:#d9964a;background:#d9964a}.po-s3{fill:#ecd3a4;background:#ecd3a4}
+#poSo rect:not([fill]){stroke:var(--surface-1);stroke-width:1.5}.legend.po-tl2 i{width:12px;height:12px;border-radius:3px;vertical-align:-1px}
+.po-in{font-size:12.5px;font-weight:600;fill:#2a1512;font-variant-numeric:tabular-nums}.po-in1{fill:#fff}.po-ref{stroke:var(--text-primary);stroke-width:1.3;stroke-dasharray:5 4}.po-rf{fill:var(--text-primary);font-weight:600}
+@media(max-width:820px){.po-mp{grid-template-columns:minmax(0,1fr);gap:26px}.po-mp svg{max-width:460px}}
 /* blocos de texto e números */
 .po-n{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:22px 28px;margin:16px 0 6px}.po-n>div{border-top:3px solid var(--s1);padding-top:10px}
 .po-n b{display:block;font:600 30px/1.1 var(--serifa);color:var(--brand-ink)}.po-n p{margin:5px 0 8px;font-size:14px;line-height:1.45}
