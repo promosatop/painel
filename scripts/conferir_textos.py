@@ -206,6 +206,10 @@ def testes():
       f"A Unesco informa {br(pa['amortecimento_ha'], 1)} hectares", f"cerca de {quatro} em cada dez moradores do município vivem na área tombada")
     reg = sum(r["protecao"] == "registrado" for r in ler("patrimonio_bens_distritos"))
     t("Patrimônio", I, f"estes dois últimos e os {['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito'][reg]} dos distritos")
+    # quem decide
+    au, re_ = ler("audiencias_licenciamento"), ler("conselhos_reunioes")
+    t("Quem decide", I, f"Em {sum(r['situacao'] == 'Sem pedido' for r in au)} de {len(au)} projetos, ninguém pediu audiência pública",
+      f"por isso são \"ao menos\" {len(au)}", f"Desde 2024, {sum(r['situacao'] == 'sem quórum' for r in re_)} reuniões não aconteceram por falta de quórum")
     # história dos mapas
     mh = json.loads((RAIZ / "dados/mapas_historicos.json").read_text(encoding="utf-8"))
     er = {l["nome"]: br(l["erro_km"], 1) for l in mh["1779"]["lugares"]}

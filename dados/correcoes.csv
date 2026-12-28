@@ -179,3 +179,4 @@ data,onde,o_que_mudou,antes,depois,motivo,tipo
 2026-12-26,Menu,Item Mapa,"Mesma cor dos outros itens","Laranja da paleta do PromoSAT-OP","Dar destaque discreto ao Mapa. Pedido da equipe.",atualização
 2026-12-26,Mapa interativo,"Pergunta ""O que você quer ver?""","Em celulares de tela baixa, os botões do mapa cobriam parte da pergunta","A pergunta fica por cima dos botões","Erro encontrado em teste.",correção
 2026-12-26,Mapa 3D,Abertura,"Abria com os rios ligados e muitos nomes em caixas","Abre com o município em destaque no satélite, limite dourado fino e poucos nomes; rios e demais nomes ficam a um toque","Deixar o relevo aparecer. Pedido da equipe.",atualização
+2026-12-27,Menu Temas,Quem decide sobre o território,"O painel não mostrava como as decisões são tomadas","Página nova: quem decide cada assunto, reuniões de cinco conselhos, audiências públicas do licenciamento e acordos com mineradoras","Tema que faltava no painel. Pedido da equipe.",atualização
