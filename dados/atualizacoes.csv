@@ -19,7 +19,7 @@ Links externos do painel,(sem arquivo),falhou,ValueError: 15 de 230 links sem re
 "SICONFI/DCA (Tesouro), custos do Legislativo e da Administração",custos_gestao.csv,sem novidade,"55 municípios de 50 a 150 mil hab.; anos 2023, 2024, 2025",2026-12-28 10:38
 "IBGE, Censo 2022: renda por cor ou raça e agregados por setor",desigualdade_renda.csv,sem novidade,"422 valores municipais; 201 setores, 49 variáveis",2026-12-28 10:38
 "DATASUS (SIH, SIM e SINAN, via TabNet): saúde",saude.csv,sem novidade,internacoes_drsai: 11 anos; internacoes_alcool: 11 anos; mortalidade_prematura_dcnt: 13 anos; obitos_alcool: 13 anos,2026-12-28 10:38
-Sejusp-MG e PCMG (dados abertos) e DATASUS/SIM: segurança pública,seguranca.csv,retido,"[seguranca] seguranca.csv: 2 valor(es) publicados mudaram muito (homicidios_sejusp Mariana 2026, valor: de 4 para 13, homicidios_sejusp Mariana 2026, taxa: de 6.16 para 20.02)",2026-12-28 10:38
+Sejusp-MG e PCMG (dados abertos) e DATASUS/SIM: segurança pública,seguranca.csv,atualizado,crimes_violentos: 8 anos; homicidios_sejusp: 15 anos; violencia_domestica_vitimas: 13 anos; homicidios_sim: 13 anos; mortes_transito: 13 anos,2026-12-28 13:13
 ANEEL (dados abertos): geração distribuída e usinas,energia_gd.csv,falhou,ConnectionError: dadosabertos.aneel.gov.br já falhou nesta execução (não aceitou conexão: timed out),2026-12-28 10:38
 GBIF: registros de ocorrência e espécies ameaçadas (IUCN),biodiversidade_resumo.csv,sem novidade,"34211 registros, 3798 espécies, 44 ameaçadas (IUCN)",2026-12-28 10:38
 "SICONFI, IBGE (CEMPRE) e Comex Stat: dependência da mineração",diversificacao_indice.csv,sem novidade,índice 2018–2024; Ouro Preto 46.4 em 2024 (5º de 7 mais dependente),2026-12-28 10:38
@@ -30,4 +30,4 @@ IDSC-BR (Instituto Cidades Sustentáveis): desenvolvimento sustentável por ODS,
 DadosJusBr (CNJ): salários dos juízes de primeiro grau do TJMG,salarios_judiciario.csv,sem novidade,o ano de 2026 ainda não terminou,2026-12-28 10:38
 "Receita Federal, Grandes Números do IRPF: lucros na renda declarada",imposto_renda.csv,sem novidade,ano-calendário 2024 é o mais novo da Receita; nada novo,2026-12-28 10:38
 Números escritos nos textos do painel,../index.html,sem novidade,117 trechos batem com os dados,2026-12-28 10:38
-Tendência dos indicadores (Mann-Kendall),tendencias_indicadores.csv,sem novidade,18 indicadores com série testados,2026-12-28 10:38
+Tendência dos indicadores (Mann-Kendall),tendencias_indicadores.csv,sem novidade,18 indicadores com série testados,2026-12-28 13:13
