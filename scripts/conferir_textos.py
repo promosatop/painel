@@ -222,6 +222,18 @@ def testes():
       f"não indica a origem de {pog('Sem indicação', 1804)}% das pessoas",
       f"Eram {br(im[1896])} imóveis em 1896, um ano antes da mudança da capital, e {br(im[1933])} em 1933: queda de {br(100 - 100 * im[1933] / im[1896])}%",
       f"Eram cerca de {br(sum(tr.values()) / 1000, 1)} mil pessoas, e sete em cada dez voltavam")
+    # população: território
+    ar = {int(r["ano"]): float(r["area_km2"]) for r in ler("territorio_historico")}
+    so = {int(r["ano"]): {k: float(v) for k, v in r.items() if k != "ano"} for r in ler("territorio_populacao")}
+    com = {a: sum(r.values()) for a, r in so.items()}
+    sem = {a: com[a] - r["congonhas"] for a, r in so.items()}
+    primeiro = lambda s: min(a for a in s if s[a] >= 1e5)
+    t("População", I, f"O município perdeu mais de {int((1 - ar[1991] / ar[1900]) * 10) * 10}% do território",
+      f"de até {br(ph[1900] / ar[1900])} para {br(ph[2022] / ar[1991])} moradores por km²",
+      f"tinha cerca de {br(round(ar[1900], -2))} km². Hoje tem cerca de {br(round(ar[1991] / 50) * 50)}",
+      f"vivem hoje mais de {int(sem[2022] / 1e4) * 10} mil pessoas", f"Os {br(ph[1900] / 1000)} mil moradores de 1900",
+      f"só chegaram a 100 mil entre {primeiro(com)} e {primeiro(sem)}",
+      f"é o de 2022, com {br(ph[2022])} moradores" if ph[2022] == max(ph.values()) else "(rever: o maior Censo não é o de 2022)")
     # quem decide
     au, re_ = ler("audiencias_licenciamento"), ler("conselhos_reunioes")
     t("Quem decide", I, f"Em {sum(r['situacao'] == 'Sem pedido' for r in au)} de {len(au)} projetos, ninguém pediu audiência pública",
