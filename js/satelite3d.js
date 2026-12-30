@@ -4,9 +4,9 @@
    Opções: url; zMin e z1, menor e maior nível desenhados; topo, metros por pixel a partir dos quais entra; fino, usa a densidade da tela
    até "perto" metros por pixel; max, quantos blocos na tela (no celular, 3 em cada 7). Escolha: parte-se dos blocos grandes e divide-se,
    um a um, o que está mais borrado (o perto antes, que o longe aparece achatado). Com cobre, para-se no máximo, e a vista fica
-   sempre inteira coberta; sem cobre, divide-se tudo e ficam só os mais próximos. */
+   sempre inteira coberta; sem cobre, divide-se tudo e ficam só os mais próximos. longe, distância máxima da câmera, em km. */
 export function criarPerto(o){
- const {THREE,grp,ren,cam,M,gp,gn,nx,ny,cellM,wx,wz,zM,utm2ll,ll2utm,url,zMin,z1:Z1,topo:TOPO,fino,perto:PLENO=1/0,max=70,cobre}=o;
+ const {THREE,grp,ren,cam,M,gp,gn,nx,ny,cellM,wx,wz,zM,utm2ll,ll2utm,url,zMin,z1:Z1,topo:TOPO,fino,perto:PLENO=1/0,max=70,cobre,longe=1/0}=o;
  if(!url)return {quadro(){return false;}};
  const fraco=matchMedia('(pointer:coarse)').matches, MAX=fraco?Math.round(max*3/7):max, GUARDA=Math.round(MAX*1.86), R=6378137*Math.PI*2;
  const merX=lo=>(lo+180)/360, merY=la=>(1-Math.asinh(Math.tan(la*Math.PI/180))/Math.PI)/2, lat=v=>Math.atan(Math.sinh(Math.PI*(1-2*v)))*180/Math.PI;
@@ -33,7 +33,7 @@ export function criarPerto(o){
   // bloco à vista: res, metros por pixel no trecho mais próximo; falta, quantas vezes está mais grosso que o necessário
   const mede=(z,x,y)=>{const c=caixa(z,x,y); if(c.fora)return null; const X=Math.min(M.x1,Math.max(M.x0,c.X)), Y=Math.min(M.y1,Math.max(M.y0,c.Y)), alt=zM(X,Y), lado=(c.xb-c.xa)/2000;
    bb.min.set(wx(c.xa),(alt-lado)*ex,wz(c.yb)); bb.max.set(wx(c.xb),(alt+lado)*ex,wz(c.ya)); if(!fr.intersectsBox(bb))return null;
-   const res=bb.distanceToPoint(cam.position)*k; return res>TOPO?null:{z,x,y,res,falta:z<Z1?ponto/2**z*.8/Math.max(1e-6,res>PLENO?res:res/dpr):0};};
+   const km=bb.distanceToPoint(cam.position), res=km*k; return res>TOPO||km>longe?null:{z,x,y,res,falta:z<Z1?ponto/2**z*.8/Math.max(1e-6,res>PLENO?res:res/dpr):0};};
   const n=2**zMin, c0=utm2ll(M.x0,M.y1), c1=utm2ll(M.x1,M.y0), raiz=[]; for(let y=Math.floor(merY(c0[0])*n);y<=Math.floor(merY(c1[0])*n);y++)for(let x=Math.floor(merX(c0[1])*n);x<=Math.floor(merX(c1[1])*n);x++){const q=mede(zMin,x,y); if(q)raiz.push(q);}
   const quer=raiz.slice(); while(!cobre||quer.length<=MAX-3){let i=-1, f=0; quer.forEach((q,j)=>{if(q.falta<=1)return; const p=q.falta/Math.sqrt(q.res+.05); if(p>f){f=p; i=j;}}); if(i<0)break; const {z,x,y}=quer.splice(i,1)[0]; for(let j=0;j<4;j++){const q=mede(z+1,2*x+(j&1),2*y+(j>>1)); if(q)quer.push(q);}}
   const perto=(a,b)=>a.res-b.res, agora=performance.now(), mostra=new Set(); raiz.sort(perto); quer.sort(perto);
