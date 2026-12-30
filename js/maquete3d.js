@@ -391,7 +391,7 @@ export async function iniciar(){
   const sb=subDe(M.x0+i*M.res,M.y1-j*M.res), Xc=M.x0+hit.uv.x*(M.W-1)*M.res, Yc=M.y1-(1-hit.uv.y)*(M.H-1)*M.res; ro.textContent=`Altitude neste ponto: cerca de ${Math.round(zat(i,j)).toLocaleString('pt-BR')} m (GEM-15, média em células de 60 m)`+(sb?` · ${sb}`:'')+corPerto(Xc,Yc)+ucDe(Xc,Yc); acao=[Xc,Yc];});
  // satélite mais nítido ao chegar perto (só com chave): ver js/satelite.js e js/satelite3d.js
  const blocosDe=o=>criarPerto({THREE,grp,ren,cam,M,gp,gn,nx,ny,cellM,wx,wz,zM,utm2ll,ll2utm,...o});
- const PERTO=blocosDe({url:window.PSSat&&PSSat.url,zMin:13,z1:18,topo:12,perto:1.7,fino:true}), VIAS=blocosDe({url:RUAS,zMin:13,z1:18,topo:26});
+ const PERTO=blocosDe({url:window.PSSat&&PSSat.url,zMin:13,z1:18,topo:12,perto:1.7,fino:true,max:120,cobre:true}), VIAS=blocosDe({url:RUAS,zMin:13,z1:18,topo:26});
  const cred=t=>{const c=$('m3Cred'); if(c.dataset.t===t)return; c.dataset.t=t; c.hidden=!t; c.textContent=t;};
  // camadas do painel único (js/webgis.js) aplicadas sobre o relevo: ver js/camadas3d.js
  const ESP=criarEspelho({THREE,g,grp,ren,cam,ctl,view,M,Wm:(M.W-1)*M.res,Hm:(M.H-1)*M.res,wx,wz,zM,ex:()=>ex,ll2utm,utm2ll,dentroPol,aviso:t=>{ro.textContent=t;}});
