@@ -1,9 +1,10 @@
 /* Blocos de mapa pedidos ao vivo e aplicados sobre o relevo 3D conforme a câmera chega perto. Dois usos:
    satélite (World Imagery, Esri, só com a chave em js/satelite.js), por cima da imagem CBERS-4A de 2 m; e
    ruas (OpenStreetMap), por cima do mapa de ruas geral, montado por mapaGeral(). Se um bloco falhar, vale o que está embaixo.
-   Opções: url; zMin e z1, menor e maior nível desenhados; topo, metros por pixel a partir dos quais entra; fino, usa a densidade da tela. */
+   Opções: url; zMin e z1, menor e maior nível desenhados; topo, metros por pixel a partir dos quais entra; fino, usa a densidade da tela;
+   perto, metros por pixel até onde vale o detalhe pleno: além dele, se os blocos passarem do limite, só os de longe engrossam. */
 export function criarPerto(o){
- const {THREE,grp,ren,cam,M,gp,gn,nx,ny,cellM,wx,wz,zM,utm2ll,ll2utm,url,zMin,z1:Z1,topo:TOPO,fino}=o;
+ const {THREE,grp,ren,cam,M,gp,gn,nx,ny,cellM,wx,wz,zM,utm2ll,ll2utm,url,zMin,z1:Z1,topo:TOPO,fino,perto:PLENO=1/0}=o;
  if(!url)return {quadro(){return false;}};
  const fraco=matchMedia('(pointer:coarse)').matches, MAX=fraco?30:70, GUARDA=fraco?50:130, Z0=Math.min(14,zMin), R=6378137*Math.PI*2;
  const merX=lo=>(lo+180)/360, merY=la=>(1-Math.asinh(Math.tan(la*Math.PI/180))/Math.PI)/2, lat=v=>Math.atan(Math.sinh(Math.PI*(1-2*v)))*180/Math.PI;
@@ -26,12 +27,12 @@ export function criarPerto(o){
  /* op: opacidade do satélite (0 a 1); ex: exagero vertical. Devolve true quando há blocos na tela, para mostrar o crédito. */
  function quadro(op,ex){ if(op<=0||falhas>=6){blocos.forEach(b=>{if(b.me)b.me.visible=false;}); return false;}
   pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse); fr.setFromProjectionMatrix(pm);
-  const k=2*Math.tan(cam.fov*Math.PI/360)/(ren.domElement.clientHeight||600)*1000, dpr=fino?Math.min(ren.getPixelRatio(),fraco?1.5:2):1, quer=[];
+  const k=2*Math.tan(cam.fov*Math.PI/360)/(ren.domElement.clientHeight||600)*1000, dpr=fino?Math.min(ren.getPixelRatio(),fraco?1.5:2):1; let quer=[], folga=1;
   const visita=(z,x,y)=>{const c=caixa(z,x,y); if(c.fora)return; const X=Math.min(M.x1,Math.max(M.x0,c.X)), Y=Math.min(M.y1,Math.max(M.y0,c.Y)), alt=zM(X,Y), lado=(c.xb-c.xa)/2000;
    bb.min.set(wx(c.xa),(alt-lado)*ex,wz(c.yb)); bb.max.set(wx(c.xb),(alt+lado)*ex,wz(c.ya)); if(!fr.intersectsBox(bb))return;
    const res=bb.distanceToPoint(cam.position)*k, ponto=R*Math.cos(20.4*Math.PI/180)/2**z/256; if(res>TOPO)return;
-   if(z<zMin||(z<Z1&&res/dpr<ponto*.8)){for(let i=0;i<4;i++)visita(z+1,2*x+(i&1),2*y+(i>>1)); return;} quer.push([z,x,y,res]);};
-  const n=2**Z0, c0=utm2ll(M.x0,M.y1), c1=utm2ll(M.x1,M.y0); for(let y=Math.floor(merY(c0[0])*n);y<=Math.floor(merY(c1[0])*n);y++)for(let x=Math.floor(merX(c0[1])*n);x<=Math.floor(merX(c1[1])*n);x++)visita(Z0,x,y);
+   if(z<zMin||(z<Z1&&res/(res>PLENO?1:dpr)*(res>PLENO?folga:1)<ponto*.8)){for(let i=0;i<4;i++)visita(z+1,2*x+(i&1),2*y+(i>>1)); return;} quer.push([z,x,y,res]);};
+  const n=2**Z0, c0=utm2ll(M.x0,M.y1), c1=utm2ll(M.x1,M.y0), varre=()=>{quer=[]; for(let y=Math.floor(merY(c0[0])*n);y<=Math.floor(merY(c1[0])*n);y++)for(let x=Math.floor(merX(c0[1])*n);x<=Math.floor(merX(c1[1])*n);x++)visita(Z0,x,y);}; varre(); while(quer.length>MAX&&PLENO<TOPO&&folga<8){folga*=1.5; varre();}
   quer.sort((a,b)=>a[3]-b[3]); const agora=performance.now(), mostra=new Set();
   quer.slice(0,MAX).forEach(([z,x,y])=>{let c=z+'/'+x+'/'+y; pede(z,x,y,c); for(;;){const b=blocos.get(c); if(b&&b.me){mostra.add(c); break;} if(--z<zMin)return; x>>=1; y>>=1; c=z+'/'+x+'/'+y;}});
   let tem=false; blocos.forEach((b,c)=>{const v=mostra.has(c); if(v)b.uso=agora; if(b.me){b.me.visible=v; b.me.renderOrder=1.5+ +c.slice(0,2)/1000; b.me.material.opacity=op; tem=tem||v;}});
