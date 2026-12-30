@@ -31,7 +31,7 @@ export function criarPerto(o){
   pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse); fr.setFromProjectionMatrix(pm);
   const k=2*Math.tan(cam.fov*Math.PI/360)/(ren.domElement.clientHeight||600)*1000, dpr=fino?Math.min(ren.getPixelRatio(),fraco?1.5:2):1, ponto=R*Math.cos(20.4*Math.PI/180)/256;
   // bloco à vista: res, metros por pixel no trecho mais próximo; falta, quantas vezes está mais grosso que o necessário
-  const mede=(z,x,y)=>{const c=caixa(z,x,y); if(c.fora)return null; const X=Math.min(M.x1,Math.max(M.x0,c.X)), Y=Math.min(M.y1,Math.max(M.y0,c.Y)), alt=zM(X,Y), lado=(c.xb-c.xa)/2000;
+  const mede=(z,x,y)=>{const c=caixa(z,x,y); if(c.fora)return null; const X=Math.min(M.x1,Math.max(M.x0,c.X)), Y=Math.min(M.y1,Math.max(M.y0,c.Y)), alt=zM(X,Y), lado=Math.min(1.4,(c.xb-c.xa)/2000);
    bb.min.set(wx(c.xa),(alt-lado)*ex,wz(c.yb)); bb.max.set(wx(c.xb),(alt+lado)*ex,wz(c.ya)); if(!fr.intersectsBox(bb))return null;
    const km=bb.distanceToPoint(cam.position), res=km*k; return res>TOPO||km>longe?null:{z,x,y,res,falta:z<Z1?ponto/2**z*.8/Math.max(1e-6,res>PLENO?res:res/dpr):0};};
   const n=2**zMin, c0=utm2ll(M.x0,M.y1), c1=utm2ll(M.x1,M.y0), raiz=[]; for(let y=Math.floor(merY(c0[0])*n);y<=Math.floor(merY(c1[0])*n);y++)for(let x=Math.floor(merX(c0[1])*n);x<=Math.floor(merX(c1[1])*n);x++){const q=mede(zMin,x,y); if(q)raiz.push(q);}
