@@ -1,7 +1,18 @@
 {
- "atualizado": "2026-12-25",
- "ultima_busca": "2026-12-30",
+ "atualizado": "2026-12-31",
+ "ultima_busca": "2026-12-31",
  "itens": [
+  {
+   "tema": "agua",
+   "noticias": [
+    {
+     "titulo": "Saneouro informa sobre mudanças na fatura após reforma tributária",
+     "veiculo": "Jornal Geraes",
+     "data": "2026-12-30",
+     "url": "https://jornalgeraes.com.br/saneouro-informa-sobre-mudancas-na-fatura-apos-reforma-tributaria/"
+    }
+   ]
+  },
   {
    "tema": "agua",
    "noticias": [
