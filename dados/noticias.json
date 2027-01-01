@@ -1,10 +1,38 @@
 {
- "atualizado": "2026-12-31",
- "ultima_busca": "2026-12-31",
+ "atualizado": "2027-01-01",
+ "ultima_busca": "2027-01-01",
  "itens": [
+  {
+   "tema": "atrativos",
+   "noticias": [
+    {
+     "titulo": "Onde nasce o Rio das Velhas há um parque com entrada grátis em Ouro Preto",
+     "veiculo": "Mais Minas",
+     "data": "2027-01-01",
+     "url": "https://maisminas.com.br/noticias-de-ouro-preto/onde-nasce-o-rio-das-velhas-ha-um-parque-com-entrada-gratis-em-ouro-preto/"
+    }
+   ]
+  },
+  {
+   "tema": "patrimonio",
+   "noticias": [
+    {
+     "titulo": "Festa do Reinado abre programação cultural de Ouro Preto em 2027",
+     "veiculo": "Jornal Geraes",
+     "data": "2026-12-31",
+     "url": "https://jornalgeraes.com.br/festa-do-reinado-em-ouro-preto-2027/"
+    }
+   ]
+  },
   {
    "tema": "agua",
    "noticias": [
+    {
+     "titulo": "Conta de água em Ouro Preto só muda em março, e não nesta sexta como avisado",
+     "veiculo": "Mais Minas",
+     "data": "2026-12-31",
+     "url": "https://maisminas.com.br/noticias-de-ouro-preto/conta-de-agua-em-ouro-preto-so-muda-em-marco-e-nao-nesta-sexta-como-avisado/"
+    },
     {
      "titulo": "Saneouro informa sobre mudanças na fatura após reforma tributária",
      "veiculo": "Jornal Geraes",
